@@ -54,7 +54,10 @@ export const TOWN_CLASSES = [
   "board", "clinic", "pharmacy", "fast_food", "bar", "nightclub", "beer", "pub", "cafe",
   "alcohol_shop", "bakery", "butcher", "fire_station", "police", "town_hall", "courthouse",
   "community_centre", "library", "books", "art_gallery", "stadium", "pitch", "playground",
-  "waste_basket", "dormitory", "charging_station", "laundry"
+  "waste_basket", "dormitory", "charging_station", "laundry",
+  // Mapy shows none of these in a village at its z15 to z17
+  "restaurant", "ice_cream", "office", "company", "veterinary", "bicycle", "bicycle_rental",
+  "toilets"
 ];
 /** Style zoom (Mapy's z18) from which the default map shows them. */
 export const TOWN_POI_Z = 17;
