@@ -272,7 +272,7 @@ export const THEMES = {
     dam: "#b0a898",
     embankment: "#a89078",
     wall: "#8a7a66",
-    fence: "#a8a08e",
+    fence: "#929292",
     hedge: "#9dc088",
     // Mapy draws a power line a plain mid grey, not the lilac we had
     powerLine: "#a0a0a0",
@@ -5124,7 +5124,7 @@ export function buildStyle({
       ["hedge", "Živé ploty", ["hedge"], "hedge",
         [[15, 0.9], [17, 1.8], [20, 4]], null, 15],
       ["fence", "Ploty a zábradlia", ["fence"], "fence",
-        [[15, 0.4], [17, 0.8], [20, 1.8]], null, 15],
+        [[15, 0.8], [17, 1.2], [20, 2.4]], null, 15],
       ["tree-row", "Stromoradia", ["tree_row"], "treeRow",
         [[14, 0.9], [16, 1.8], [20, 4]], [1, 1.5], 14],
       ["gully", "Výmole a zrázy", ["gully", "earth_bank"], "embankment",
