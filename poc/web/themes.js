@@ -1642,6 +1642,8 @@ export function shieldShapeFor(id, fallback, overrides) {
 export const RIVER_WIDTH = [[8, 1], [11, 2.4], [12, 3], [16, 5], [20, 18]];
 export const STREAM_WIDTH = [[11, 0.7], [12, 1.2], [14, 1.6], [16, 2.4], [20, 7]];
 export const STREAM_MINZOOM = 11;
+/** Mapy's intermittent stream: dashes twice as long as their gaps, in line widths. */
+export const INTERMITTENT_DASH = [3, 1.5];
 
 /** Px between heights on one contour; Mapy writes one or two per screen. */
 export const CONTOUR_LABEL_SPACING = 600;
@@ -4351,6 +4353,9 @@ export function buildStyle({
     },
     ["voda", "Rieky a kanály", "line", { "line-color": "river" }]
   );
+  const minorStream = ["in", str("class"), ["literal", ["stream", "ditch", "drain"]]];
+  // the base map says 1, the water package "yes"
+  const intermittent = ["in", ["to-string", ["get", "intermittent"]], ["literal", ["1", "yes"]]];
   add(
     {
       // potoky, priekopy – Mapy ich kreslí od svojho z12
@@ -4358,13 +4363,30 @@ export function buildStyle({
       type: "line",
       ...waterLines,
       minzoom: STREAM_MINZOOM,
-      filter: ["in", str("class"), ["literal", ["stream", "ditch", "drain"]]],
+      filter: ["all", minorStream, ["!", intermittent]],
       paint: {
         "line-color": c.river,
         "line-width": zw(STREAM_WIDTH)
       }
     },
     ["voda", "Potoky a priekopy", "line", { "line-color": "river" }]
+  );
+  // a stream that runs only part of the year is dashed, as on Mapy.com
+  add(
+    {
+      id: "waterway-minor-intermittent",
+      type: "line",
+      ...waterLines,
+      minzoom: STREAM_MINZOOM,
+      filter: ["all", minorStream, intermittent],
+      layout: { "line-cap": "butt" },
+      paint: {
+        "line-color": c.river,
+        "line-width": zw(STREAM_WIDTH),
+        "line-dasharray": INTERMITTENT_DASH
+      }
+    },
+    ["voda", "Občasné potoky", "line", { "line-color": "river" }]
   );
 
   // vrstevnice sú nad vodou a pod budovami a cestami, ale nad tieňovaním
