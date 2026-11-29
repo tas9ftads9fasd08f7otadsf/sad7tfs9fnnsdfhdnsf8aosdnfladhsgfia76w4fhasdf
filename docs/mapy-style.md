@@ -36,6 +36,8 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
 | State border | opaque light grey `#d1d4c3` band ~11 px at z14 with a dark `#64655b` dash-dot line ~1.5 px | `boundary-country`, `boundary-country-line` | follows | 596 |
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
+| Via ferratas | from z14 red `#c90000` dots ~2.5 px along each section, a square red badge with a ladder and the grade (A, B, B+, C from `via_ferrata_scale` 1, 2, 2+, 3); where badges crowd the hardest stays | `feature-via-ferrata`, `feature-via-ferrata-grade` from the features package | follows, without the ladder | 601 |
+| Climbing crags and routes | not drawn, even at z17 (Plavecké Podhradie quarry) | — | not drawn | 601 |
 | Memorials, graves | none at z15 | POI | follows | |
 
 Add a row for each element you compare, followed or not; "to do" rows are the next work.

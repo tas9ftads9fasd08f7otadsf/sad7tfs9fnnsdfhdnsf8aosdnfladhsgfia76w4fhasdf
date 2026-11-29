@@ -44,7 +44,8 @@ import { SHIELD_SHAPE_IDS } from "./shields.js";
 import {
   ROUTE_SHIELD_NETWORKS,
   routeShieldName,
-  routeShieldTextColor
+  routeShieldTextColor,
+  ferrataBadgeName
 } from "./route-shields.js";
 import {
   MAP_TYPE_IDS,
@@ -275,6 +276,7 @@ export const THEMES = {
     embankment: "#a89078",
     wall: "#8a7a66",
     fence: "#929292",
+    viaFerrata: "#c90000",
     hedge: "#9dc088",
     // Mapy draws a power line a plain mid grey, not the lilac we had
     powerLine: "#a0a0a0",
@@ -418,6 +420,7 @@ export const THEMES = {
     embankment: "#5a4c3e",
     wall: "#4e463a",
     fence: "#3e3a34",
+    viaFerrata: "#e0483c",
     hedge: "#2a4028",
     powerLine: "#4a4658",
     cutline: "#3a352c",
@@ -557,6 +560,7 @@ export const THEMES = {
     embankment: "#9a7f60",
     wall: "#7d6a52",
     fence: "#a09680",
+    viaFerrata: "#b81c10",
     hedge: "#8ab86a",
     powerLine: "#8e8898",
     cutline: "#c2b596",
@@ -696,6 +700,7 @@ export const THEMES = {
     embankment: "#b89476",
     wall: "#a08a70",
     fence: "#c0b4a4",
+    viaFerrata: "#c0302a",
     hedge: "#b0cc98",
     powerLine: "#b0a8b8",
     cutline: "#ddd0b8",
@@ -943,6 +948,7 @@ export const PALETTE_GROUPS = [
       ["embankment", "Násyp a zárez"],
       ["wall", "Múr a hradby"],
       ["fence", "Plot a zábradlie"],
+      ["viaFerrata", "Ferrata – bodky a stupeň"],
       ["hedge", "Živý plot"],
       ["powerLine", "Elektrické vedenie"],
       ["cutline", "Priesek"],
@@ -3597,6 +3603,21 @@ export const EURO_NETWORK = "e-road";
 /** Koľko `route_N_*` párov OpenMapTiles vydáva. */
 export const ROUTE_SLOTS = 6;
 
+/** Mapy.com shows a via ferrata from its z14. */
+export const VIA_FERRATA_MIN_Z = 13;
+/** Dot diameter by zoom: Mapy's dots are 2.5 px at its z17. */
+export const VIA_FERRATA_DOT = [[13, 1.6], [16, 2.5], [20, 5]];
+/** A zero dash with round caps is a dot; the gap is in dot widths, ~6 px at z16. */
+export const VIA_FERRATA_DASH = [0, 2.4];
+
+/** OSM's `via_ferrata_scale` 1–6 as the Hüsler letter A–F Mapy writes, a "+" kept. */
+export function ferrataGrade(scale) {
+  const s = ["to-string", scale];
+  return ["concat",
+    ["match", ["slice", s, 0, 1], "1", "A", "2", "B", "3", "C", "4", "D", "5", "E", "6", "F", ""],
+    ["slice", s, 1]];
+}
+
 export const SHIELD_DEFS = [
   ["motorway", "Štítky diaľnic a rýchlostných ciest", ["motorway", "trunk"],
     "shieldMotorway", 7, "shield", "shieldText", "shieldBorder"],
@@ -5240,6 +5261,60 @@ export function buildStyle({
         }
       },
       ["prvky", "Napätie vedenia", "text", { "text-color": "powerLine", "text-halo-color": "textHalo" }]
+    );
+  }
+
+  // 601 Mapy.com draws a via ferrata as red dots and badges each section with its grade
+  if (featuresUrl) {
+    const ferrata = ["==", str("class"), "via_ferrata"];
+    add(
+      {
+        id: "feature-via-ferrata",
+        type: "line",
+        source: "features",
+        "source-layer": "feature_line",
+        minzoom: VIA_FERRATA_MIN_Z,
+        filter: ferrata,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": c.viaFerrata,
+          "line-width": zl(VIA_FERRATA_DOT),
+          "line-dasharray": VIA_FERRATA_DASH
+        }
+      },
+      ["prvky", "Ferraty", "line", { "line-color": "viaFerrata" }]
+    );
+    const badge = hasIcon(ferrataBadgeName()) ? ferrataBadgeName() : null;
+    add(
+      {
+        id: "feature-via-ferrata-grade",
+        type: "symbol",
+        source: "features",
+        "source-layer": "feature_line",
+        minzoom: VIA_FERRATA_MIN_Z,
+        filter: ["all", ["==", str("class"), "via_ferrata_grade"], ["has", "grade"]],
+        layout: {
+          // where badges crowd, the hardest section keeps its badge, as on Mapy
+          "symbol-sort-key": ["-", 0, ["to-number", ["slice", ["to-string", ["get", "grade"]], 0, 1], 0]],
+          "text-field": ferrataGrade(["get", "grade"]),
+          "text-font": BOLD,
+          "text-size": zl([[13, 9], [17, 11]]),
+          "text-rotation-alignment": "viewport",
+          "text-padding": 2,
+          ...(badge
+            ? {
+                "icon-image": badge,
+                "icon-text-fit": "both",
+                "icon-text-fit-padding": [1, 2, 1, 2],
+                "icon-rotation-alignment": "viewport"
+              }
+            : {})
+        },
+        paint: badge
+          ? { "text-color": "#ffffff" }
+          : { "text-color": "#ffffff", "text-halo-color": c.viaFerrata, "text-halo-width": 2.5 }
+      },
+      ["prvky", "Stupeň ferraty", "text", badge ? {} : { "text-halo-color": "viaFerrata" }]
     );
   }
 
