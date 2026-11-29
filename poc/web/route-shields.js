@@ -6,7 +6,7 @@
  * Americana), tvary v `route-shield-shapes.js`. Tu z toho vzniká obrázok pre
  * sprite a meno, ktorým si ho štýl pýta. Rozpis v `docs/stitky-ciest.md`.
  */
-import { ROUTE_SHIELD_SHAPES, ROUTE_SHIELD_BY_NETWORK } from "./route-shield-defs.js";
+import { ROUTE_SHIELD_SHAPES, ROUTE_SHIELD_BY_NETWORK, FERRATA_BADGE_INDEX } from "./route-shield-defs.js";
 import { SHIELD_SIZE, blankWidth, blankHeight, stretchable, outline }
   from "./route-shield-shapes.js";
 
@@ -33,6 +33,11 @@ export function routeShieldName(network) {
 }
 
 const recipeName = (def, i) => `${ROUTE_SHIELD_PREFIX}-${def.shape}-${i}`;
+
+/** The sprite name of the via ferrata grade badge. */
+export function ferrataBadgeName() {
+  return recipeName(ROUTE_SHIELD_SHAPES[FERRATA_BADGE_INDEX], FERRATA_BADGE_INDEX);
+}
 
 /** Farba čísla na štítku tej siete. */
 export function routeShieldTextColor(network) {

@@ -187,6 +187,32 @@ layers:
           - key: class
             type: match_value
 
+      # a via ferrata section, graded 1–6 (A–F); OpenMapTiles drops `highway=via_ferrata`
+      - source: osm
+        geometry: line
+        min_zoom: 13
+        include_when:
+          highway: via_ferrata
+        attributes:
+          - key: name
+          - key: class
+            value: via_ferrata
+          - key: grade
+            value:
+              tag_value: via_ferrata_scale
+      # its badge at the middle: a line label drops off a section shorter than itself
+      - source: osm
+        geometry: line_midpoint
+        min_zoom: 13
+        include_when:
+          highway: via_ferrata
+        attributes:
+          - key: class
+            value: via_ferrata_grade
+          - key: grade
+            value:
+              tag_value: via_ferrata_scale
+
     # OSM splits a feature into dozens of short ways; merged it is smaller and dashes repeat
     tile_post_process:
       merge_line_strings:
@@ -295,4 +321,46 @@ examples:
         name: B
         ref: B
         class: military_range
-
+  # 601 a via ferrata section keeps its grade for the badge
+  - name: A via ferrata section is a line with its grade
+    input:
+      source: osm
+      geometry: line
+      tags:
+        highway: via_ferrata
+        via_ferrata_scale: 2+
+        name: 5. (C)
+    output:
+      - layer: feature_line
+        geometry: line
+        min_zoom: 13
+        tags:
+          name: 5. (C)
+          class: via_ferrata
+          grade: 2+
+      - layer: feature_line
+        geometry: point
+        min_zoom: 13
+        tags:
+          class: via_ferrata_grade
+          grade: 2+
+  - name: A graded via ferrata section has its badge at the middle
+    input:
+      source: osm
+      geometry: line
+      tags:
+        highway: via_ferrata
+        via_ferrata_scale: "3"
+    output:
+      - layer: feature_line
+        geometry: line
+        min_zoom: 13
+        tags:
+          class: via_ferrata
+          grade: "3"
+      - layer: feature_line
+        geometry: point
+        min_zoom: 13
+        tags:
+          class: via_ferrata_grade
+          grade: "3"

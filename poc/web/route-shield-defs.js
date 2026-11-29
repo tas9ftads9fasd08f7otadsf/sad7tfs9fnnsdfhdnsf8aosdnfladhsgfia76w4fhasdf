@@ -21,6 +21,11 @@ export const EXTRA_SHIELDS = {
   "sk:regional": SK_ROAD_SHIELD
 };
 
+// Mapy.com's grade badge on a via ferrata: a square red box
+export const FERRATA_BADGE = {
+  shape: "roundedRectangle", fill: "#c90000", text: "#ffffff", width: 20, radius: 0
+};
+
 const shapes = [...AMERICANA_SHAPES];
 const byNetwork = { ...AMERICANA_NETWORKS };
 const kluce = new Map(shapes.map((s, i) => [JSON.stringify(s), i]));
@@ -34,6 +39,13 @@ for (const [network, def] of Object.entries(EXTRA_SHIELDS)) {
   }
   byNetwork[network] = kluce.get(kluc);
 }
+
+const badgeKey = JSON.stringify(FERRATA_BADGE);
+if (!kluce.has(badgeKey)) {
+  kluce.set(badgeKey, shapes.length);
+  shapes.push(FERRATA_BADGE);
+}
+export const FERRATA_BADGE_INDEX = kluce.get(badgeKey);
 
 export const ROUTE_SHIELD_SHAPES = shapes;
 export const ROUTE_SHIELD_BY_NETWORK = byNetwork;
