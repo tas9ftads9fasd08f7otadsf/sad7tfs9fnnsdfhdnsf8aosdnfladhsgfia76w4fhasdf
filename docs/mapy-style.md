@@ -46,6 +46,9 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Via ferratas | from z14 red `#c90000` dots ~2.5 px along each section, a square red badge with a ladder and the grade (A, B, B+, C from `via_ferrata_scale` 1, 2, 2+, 3); where badges crowd the hardest stays | `feature-via-ferrata`, `feature-via-ferrata-grade` from the features package | follows, without the ladder | 601 |
 | Climbing crags and routes | not drawn, even at z17 (Plavecké Podhradie quarry) | — | not drawn | 601 |
 | Paved tracks | z15 a solid brown `#9d9377` line ~1.5 px; from z16 a light `#ececf1` lane between brown `#9e9477` edges, ~3.5 px in all | `road-track__var1` (`surface=paved`) and its outline | follows | 598 |
+| Buildings | roofs `#dfd3b9`, walls a soft `#bfb8a9` edge at z17–z18; no dark band | `building-3d` `#d8ccb1` under a 0.15 light (`BUILDING_LIGHT`) | follows | 604 |
+| Garden colonies | the residential land's colour, `#e1d4b6` far out and `#efe6d4` close up (Malá Osada, Studený Dolec) | `landcover-garden` variant `allotments` | follows | 604 |
+| Building names | palaces, galleries, chapels named from z15 (Mirbachov palác, Galéria HIT) | `building-pkg-name` from z16, POI | to do: Mapy names many more buildings | |
 | Memorials, graves | none at z15 | POI | follows | |
 
 Add a row for each element you compare, followed or not; "to do" rows are the next work.
