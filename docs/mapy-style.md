@@ -29,15 +29,18 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Hill shading | strong far out, light close up: forest 10th/25th percentile of luminance 150/169 at z13, 166/182 at z14, 184/198 at z15, 192/201 at z16, 198/204 at z17 | `hillshade` exaggeration 0.9 → 0.55 → 0.45 → 0.4 at style z12–z16, shadow `#1f2e19d9` | follows within ~3 levels from z14; median 10 darker at z13 | 571, 588, 593 |
 | Railway | grey `#717170` band with white dashes in its middle, dash = gap ≈ 4× dash width; ~4 px at z12, ~2.5 px per track at z14, ~4.5 px at z16 | `rail-bg`, `rail-hatch` (dash `rail-centre`) | follows | 575 |
 | Road numbers | motorways and first- and second-class roads numbered; third-class roads (four digits) never | `road-shield-*`; hiking map gates `tertiary` off | follows | 576 |
+| Road-number shields | first- and second-class roads alike: blue `#4a7fc1` box, white ring, darker rim, white number, ~25 × 16 px around "503" at z15; from z12 | `route-shield-*` `sk:primary`, `sk:regional`, `SHIELD_PADDING` | follows from z13; to do: our tiles name these roads only from style z12 (Mapy's z13) | 597 |
 | Vineyards | pale green with small vine icons about 20 px apart from z13 | `landcover-vineyard-icons` from z12, pattern tile 20 px | follows | 577 |
 | Town points of interest | restaurants, shops, offices, companies, toilets only from z18; huts, water, churches, museums earlier | `TOWN_CLASSES` gated to style z17 | follows; drinking water kept for hikers | 592 |
 | Fences | from z16 a thin grey `#929292` line, ~1 px | `feature-fence` from z15 | follows; we draw every garden fence OSM has | 591 |
 | Intermittent streams | dashed blue, dashes twice their gaps | `waterway-minor-intermittent` | follows | 594 |
 | Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
 | State border | opaque light grey `#d1d4c3` band ~11 px at z14 with a dark `#64655b` dash-dot line ~1.5 px | `boundary-country`, `boundary-country-line` | follows | 596 |
+| Road edges far out | from z12 secondary roads edged olive `#ccbf35`, tertiary roads grey-brown `#b5ab92`, from z13 town streets `#c2b79b`, ~1 px a side; a secondary road 3.5 px of yellow at z13 | `ROAD_CASING_FAR`, `ROAD_CASING_EDGE_FAR`, `road-*-casing` colours | follows | 599 |
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
 | Via ferratas | from z14 red `#c90000` dots ~2.5 px along each section, a square red badge with a ladder and the grade (A, B, B+, C from `via_ferrata_scale` 1, 2, 2+, 3); where badges crowd the hardest stays | `feature-via-ferrata`, `feature-via-ferrata-grade` from the features package | follows, without the ladder | 601 |
 | Climbing crags and routes | not drawn, even at z17 (Plavecké Podhradie quarry) | — | not drawn | 601 |
+| Paved tracks | z15 a solid brown `#9d9377` line ~1.5 px; from z16 a light `#ececf1` lane between brown `#9e9477` edges, ~3.5 px in all | `road-track__var1` (`surface=paved`) and its outline | follows | 598 |
 | Memorials, graves | none at z15 | POI | follows | |
 
 Add a row for each element you compare, followed or not; "to do" rows are the next work.

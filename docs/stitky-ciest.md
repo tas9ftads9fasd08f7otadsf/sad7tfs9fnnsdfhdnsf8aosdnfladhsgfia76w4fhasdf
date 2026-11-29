@@ -34,9 +34,10 @@ Vynecháva **453 sietí kreslených hotovým obrázkom** (`spriteBlank`) – ame
 recept, a ostáva im záloha podľa triedy cesty.
 
 Vlastné siete idú do `EXTRA_SHIELDS` v `poc/web/route-shield-defs.js`, aby ich
-ďalší import nezmazal. Sú tam dve: `sk:primary` (I. trieda, modrá tabuľka) a
-`sk:regional` (II./III. trieda, biela). Americana ich nemá a bez nich by na
-slovenskej mape mali vlastný štítok len diaľnice.
+ďalší import nezmazal. Sú tam dve: `sk:primary` (I. trieda) a `sk:regional`
+(II. trieda). Obe majú štítok ako na Mapy.com: modré pole `#4a7fc1`, biely prúžok
+a tenký tmavší okraj (`rim`), malé okolo čísla (`SHIELD_PADDING`). Americana ich
+nemá a bez nich by na slovenskej mape mali vlastný štítok len diaľnice.
 
 ## Ako to drží pokope
 

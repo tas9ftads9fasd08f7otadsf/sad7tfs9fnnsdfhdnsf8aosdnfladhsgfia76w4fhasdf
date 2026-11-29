@@ -8,18 +8,17 @@ import { AMERICANA_SHAPES, AMERICANA_NETWORKS } from "./route-shield-americana.j
 
 /**
  * Siete, ktoré Americana nepozná. Bez nich by na slovenskej mape mali vlastný
- * štítok len diaľnice: `sk:national` sú D a R, čísla I. a II./III. triedy sú
- * inde a majú vlastnú tabuľku – modrú a bielu.
+ * štítok len diaľnice: `sk:national` sú D a R, čísla I. a II. triedy sú inde.
  */
+// Mapy.com čísluje obe triedy rovnako: modré pole, biely prúžok, modrý okraj
+export const SK_ROAD_SHIELD = {
+  shape: "roundedRectangle", fill: "#4a7fc1", stroke: "#ffffff", rim: "#3f6fae",
+  text: "#ffffff", width: 34, radius: 1
+};
+
 export const EXTRA_SHIELDS = {
-  "sk:primary": {
-    shape: "roundedRectangle", fill: "#003f87", stroke: "#ffffff",
-    text: "#ffffff", width: 34, radius: 2
-  },
-  "sk:regional": {
-    shape: "roundedRectangle", fill: "#ffffff", stroke: "#000000",
-    text: "#000000", width: 34, radius: 2
-  }
+  "sk:primary": SK_ROAD_SHIELD,
+  "sk:regional": SK_ROAD_SHIELD
 };
 
 // Mapy.com's grade badge on a via ferrata: a square red box

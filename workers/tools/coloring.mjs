@@ -11,7 +11,7 @@
  *   node workers/tools/coloring.mjs compare 48.462,17.260 14 [--width=512 --height=512]   the page's two maps
  *
  * COLORING_SITE is the deployed viewer (tiles/manifest.json under it), MAPY_API_KEY the reference key.
- * Flags: --theme=tmava draws our side in the dark theme, --tiles=<dir> serves the region's .pmtiles from a local build, --state=<edits json> (default coloring/edits.json), --out=<dir> (default coloring/), --region=<key>.
+ * Flags: --theme=tmava draws our side in the dark theme, --tiles=<dir> serves the region's .pmtiles from a local build, --sprites=<dir> the sprite, --state=<edits json> (default coloring/edits.json), --out=<dir> (default coloring/), --region=<key>.
  */
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -111,6 +111,14 @@ async function openPage(state, { width = 1200, height = 900, scale = 1 } = {}) {
     await page.route(`${site}/tiles/*.pmtiles`, (route) => {
       const file = join(args.tiles, new URL(route.request().url()).pathname.split("/").pop());
       return existsSync(file) ? fulfillRange(route, file) : route.continue();
+    });
+  }
+  if (args.sprites) {
+    await page.route(`${site}/sprites/*`, (route) => {
+      const file = join(args.sprites, new URL(route.request().url()).pathname.split("/").pop());
+      return existsSync(file)
+        ? route.fulfill({ body: readFileSync(file), contentType: TYPES[extname(file)] || "image/png" })
+        : route.continue();
     });
   }
   await page.addInitScript((key) => {
