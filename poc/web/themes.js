@@ -6903,8 +6903,9 @@ export function buildStyle({
         id: "names-locality",
         type: "symbol",
         source: "names",
-        "source-layer": "locality",
+        "source-layer": "area",
         minzoom: LOCALITY_NAME_MIN_Z,
+        filter: ["==", str("class"), "locality"],
         layout: {
           "text-field": nameExpr,
           "text-font": REG,

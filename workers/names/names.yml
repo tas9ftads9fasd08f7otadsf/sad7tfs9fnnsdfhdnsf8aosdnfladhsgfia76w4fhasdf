@@ -99,21 +99,6 @@ layers:
           __all__: [*settlement_tags, *named]
         attributes: *name_attrs
 
-  - id: locality
-    features:
-      - source: osm
-        geometry: point
-        min_zoom: 13
-        include_when:
-          __all__: [*locality_tags, *named]
-        attributes: *name_attrs
-      - source: osm
-        geometry: polygon_point_on_surface
-        min_zoom: 13
-        include_when:
-          __all__: [*locality_tags, *named]
-        attributes: *name_attrs
-
   # 4. mountains: ranges and ridges, peaks and hills
   - id: mountain
     features:
@@ -201,6 +186,19 @@ layers:
   # 8. named woods, forests, meadows, heaths and wetlands, one point each
   - id: area
     features:
+      # a locality is an area's name too; the app switches it with the woods and meadows
+      - source: osm
+        geometry: point
+        min_zoom: 13
+        include_when:
+          __all__: [*locality_tags, *named]
+        attributes: *name_attrs
+      - source: osm
+        geometry: polygon_point_on_surface
+        min_zoom: 13
+        include_when:
+          __all__: [*locality_tags, *named]
+        attributes: *name_attrs
       - source: osm
         geometry: polygon_point_on_surface
         min_zoom: 11
@@ -219,7 +217,7 @@ examples:
         place: locality
         name: Hubalová
     output:
-      layer: locality
+      layer: area
       geometry: point
       min_zoom: 13
       tags:

@@ -16,7 +16,8 @@ const style = buildStyle({
 test("a locality is named in plain grey from Mapy's z15", () => {
   const layer = style.layers.find((l) => l.id === "names-locality");
   assert.equal(layer.source, "names");
-  assert.equal(layer["source-layer"], "locality");
+  assert.equal(layer["source-layer"], "area", "the app's switch for named areas covers it");
+  assert.deepEqual(layer.filter, ["==", ["coalesce", ["get", "class"], ""], "locality"]);
   assert.equal(layer.minzoom, LOCALITY_NAME_MIN_Z);
   assert.equal(LOCALITY_NAME_MIN_Z, 14, "Mapy's z15; its z14 names none");
   assert.match(layer.layout["text-font"][0], /Regular/);
@@ -27,7 +28,7 @@ test("a locality is named in plain grey from Mapy's z15", () => {
 // 595 the names package carries them from z13, so the style's z14 has tiles
 test("the names package keeps localities", () => {
   const yml = readFileSync(new URL("../names/names.yml", import.meta.url), "utf8");
-  assert.match(yml, /- id: locality\n/);
+  assert.match(yml, /- id: area\n    features:\n.*\n.*\n.*\n.*\n\s+__all__: \[\*locality_tags/);
   assert.match(yml, /&locality_tags\n\s+place: \[locality\]/);
   assert.match(readFileSync(new URL("../names/filter.txt", import.meta.url), "utf8"), /^nwr\/place$/m);
 });
