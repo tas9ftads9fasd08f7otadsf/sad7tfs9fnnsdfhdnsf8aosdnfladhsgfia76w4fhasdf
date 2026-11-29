@@ -88,18 +88,23 @@ export function renderRouteShield(def, pixelRatio = 1) {
 
   const pole = rozlozFarbu(def.fill);
   const obrys = def.stroke ? rozlozFarbu(def.stroke) : null;
+  const okraj = def.rim ? rozlozFarbu(def.rim) : null;
   const kryt = (d, hranica) => Math.max(0, Math.min(1, 0.5 - (d - hranica)));
+  // okraj je pol pixela zvonka obrysu, aby biely obrys nesplynul so svetlou zemou
+  const rimW = okraj ? r / 2 : 0;
 
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const d = distance(x + 0.5 - pad, y + 0.5 - pad, pts);
       const aVonku = kryt(d, 0);
       if (aVonku <= 0) continue;
-      const aPole = obrys ? kryt(d, -line) : aVonku;
+      const aObrys = okraj ? kryt(d, -rimW) : aVonku;
+      const aPole = obrys ? kryt(d, -rimW - line) : aObrys;
 
       const i = (y * width + x) * 4;
       for (let k = 0; k < 3; k += 1) {
-        const v = (obrys ? obrys[k] : pole[k]) * (aVonku - aPole) + pole[k] * aPole;
+        const v = (okraj ? okraj[k] : 0) * (aVonku - aObrys)
+          + (obrys ? obrys[k] : pole[k]) * (aObrys - aPole) + pole[k] * aPole;
         data[i + k] = Math.round(Math.min(255, v / aVonku));
       }
       data[i + 3] = Math.round(255 * aVonku);
@@ -117,6 +122,6 @@ export function renderRouteShield(def, pixelRatio = 1) {
     data,
     stretchX: [[od, Math.max(od + 1, width - pad - rr)]],
     stretchY: [[od, Math.max(od + 1, height - pad - rr)]],
-    content: [pad + line, pad + line, width - pad - line, height - pad - line]
+    content: [pad + line + rimW, pad + line + rimW, width - pad - line - rimW, height - pad - line - rimW]
   };
 }

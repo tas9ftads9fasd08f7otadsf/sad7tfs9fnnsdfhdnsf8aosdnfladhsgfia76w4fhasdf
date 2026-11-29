@@ -263,12 +263,12 @@ export const THEMES = {
     roadProposed: "#b0a48c",
     shieldMotorway: "#ba1e10",
     shieldEuro: "#008c27",
-    shieldPrimary: "#1f5aa6",
-    shieldSecondary: "#ffffff",
+    shieldPrimary: "#4a7fc1",
+    shieldSecondary: "#4a7fc1",
     shieldText: "#ffffff",
-    shieldTextDark: "#1a1a1a",
+    shieldTextDark: "#ffffff",
     shieldBorder: "#ffffff",
-    shieldBorderDark: "#3a3a3a",
+    shieldBorderDark: "#ffffff",
     parking: "#e8e4f0",
     farmyard: "#eee4d2",
     dam: "#b0a898",
@@ -841,9 +841,9 @@ export const PALETTE_GROUPS = [
       ["shieldPrimary", "Štítok cesty I. triedy"],
       ["shieldSecondary", "Štítok cesty II./III. triedy"],
       ["shieldText", "Číslo na farebnom štítku"],
-      ["shieldTextDark", "Číslo na bielom štítku (II./III.)"],
+      ["shieldTextDark", "Číslo na štítku II./III. triedy"],
       ["shieldBorder", "Orámovanie farebného štítka"],
-      ["shieldBorderDark", "Orámovanie bieleho štítka (II./III.)"]
+      ["shieldBorderDark", "Orámovanie štítka II./III. triedy"]
     ]
   },
   {
@@ -3597,6 +3597,9 @@ export const EURO_NETWORK = "e-road";
 /** Koľko `route_N_*` párov OpenMapTiles vydáva. */
 export const ROUTE_SLOTS = 6;
 
+// top, right, bottom, left around the number: Mapy's box is 25 × 16 px around "503"
+export const SHIELD_PADDING = [1, 3, 1, 3];
+
 export const SHIELD_DEFS = [
   ["motorway", "Štítky diaľnic a rýchlostných ciest", ["motorway", "trunk"],
     "shieldMotorway", 7, "shield", "shieldText", "shieldBorder"],
@@ -6233,7 +6236,7 @@ export function buildStyle({
                 "icon-image": shieldIcon,
                 "icon-text-fit": "both",
                 // hore/dole menej, po stranách viac – rovnako miesta na oko
-                "icon-text-fit-padding": [3, 7, 3, 7],
+                "icon-text-fit-padding": SHIELD_PADDING,
                 "icon-rotation-alignment": "viewport",
                 "icon-pitch-alignment": "viewport"
               }
