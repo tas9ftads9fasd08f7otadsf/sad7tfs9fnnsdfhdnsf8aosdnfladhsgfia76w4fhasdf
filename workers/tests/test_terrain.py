@@ -2,9 +2,9 @@ import io
 import json
 import math
 import os
+import subprocess
 import tempfile
 import time
-import subprocess
 import unittest
 import unittest.mock
 
@@ -416,9 +416,11 @@ class WarpWithoutListing(unittest.TestCase):
             src = os.path.join(d, "src.raw")
             (np.arange(200 * 100, dtype="<f4").reshape(100, 200) % 500).tofile(src)
             with open(os.path.join(d, "src.hdr"), "w") as f:
-                f.write("ENVI\nsamples = 200\nlines = 100\nbands = 1\nheader offset = 0\n"
-                        "file type = ENVI Standard\ndata type = 4\ninterleave = bsq\nbyte order = 0\n"
-                        "map info = {Geographic Lat/Lon, 1, 1, 17.0, 48.6, 0.01, 0.01, WGS-84}\n")
+                f.write(
+                    "ENVI\nsamples = 200\nlines = 100\nbands = 1\nheader offset = 0\n"
+                    "file type = ENVI Standard\ndata type = 4\ninterleave = bsq\nbyte order = 0\n"
+                    "map info = {Geographic Lat/Lon, 1, 1, 17.0, 48.6, 0.01, 0.01, WGS-84}\n"
+                )
             dem = os.path.join(d, "dem.tif")
             subprocess.run(["gdal_translate", "-q", "-of", "GTiff", src, dem], check=True)
             out = os.path.join(d, "edge.raw")
