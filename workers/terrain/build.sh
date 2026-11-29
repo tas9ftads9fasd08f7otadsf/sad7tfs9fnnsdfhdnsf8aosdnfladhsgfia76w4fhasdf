@@ -116,7 +116,8 @@ if ! have_tiles; then
   # a whole region only: a range is cut to its box, and `DEM_FILL` goes beyond it
   ABROAD=()
   if [ "$CUT_KEY" = whole ] && [ -s data/state.geojson ]; then
-    export GDAL_HTTP_MAX_RETRY=4 GDAL_HTTP_RETRY_DELAY=5 GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR
+    # TRUE, not EMPTY_DIR: that hides gdalwarp's own ENVI header and it exits 1 silently
+    export GDAL_HTTP_MAX_RETRY=4 GDAL_HTTP_RETRY_DELAY=5 GDAL_DISABLE_READDIR_ON_OPEN=TRUE
     python3 workers/terrain/abroad.py --bbox="$BBOX" --out=dem/abroad.vrt \
       && ABROAD=(--state=data/state.geojson --abroad-dem=dem/abroad.vrt)
   fi

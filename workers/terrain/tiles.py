@@ -155,6 +155,14 @@ def is_flat(heights, px_m):
     return float(np.abs(np.diff(heights, axis=1)).max()) <= cap and float(np.abs(np.diff(heights, axis=0)).max()) <= cap
 
 
+def warp_env():
+    """The environment for gdalwarp, which can't write ENVI when told every folder is empty."""
+    env = dict(os.environ)
+    if env.get("GDAL_DISABLE_READDIR_ON_OPEN", "").upper() == "EMPTY_DIR":
+        env["GDAL_DISABLE_READDIR_ON_OPEN"] = "TRUE"
+    return env
+
+
 def warp_level(dem, path, minx, miny, maxx, maxy, width, height, resample):
     """Resample the DEM to a grid aligned to the zoom's tiles."""
     # Float32 keeps the fraction; a zero nodata was sea level and made a wall
@@ -182,6 +190,7 @@ def warp_level(dem, path, minx, miny, maxx, maxy, width, height, resample):
         ],
         capture_output=True,
         text=True,
+        env=warp_env(),
     )
     # the output is shown only on failure: a run printed none and left nothing to go on
     if done.returncode:
