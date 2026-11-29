@@ -237,6 +237,7 @@ export const THEMES = {
     peakText: "#251d12",
     geoText: "#6a6252",
     valleyText: "#453833",
+    localityText: "#585858",
     peakIcon: "#3a2e1c",
     aerodromeIcon: "#6a6a80",
     onewayIcon: "#8a7a6a",
@@ -379,6 +380,7 @@ export const THEMES = {
     peakText: "#a8a08a",
     geoText: "#a8a090",
     valleyText: "#b8ad98",
+    localityText: "#a0a0a0",
     peakIcon: "#b09a70",
     aerodromeIcon: "#8a8ab0",
     onewayIcon: "#7a7a90",
@@ -516,6 +518,7 @@ export const THEMES = {
     peakText: "#2a170a",
     geoText: "#5a4a2e",
     valleyText: "#45382e",
+    localityText: "#585858",
     peakIcon: "#4a2410",
     aerodromeIcon: "#4a5a7a",
     onewayIcon: "#6a5a45",
@@ -653,6 +656,7 @@ export const THEMES = {
     peakText: "#35271c",
     geoText: "#8a7362",
     valleyText: "#5a4a40",
+    localityText: "#5e5850",
     peakIcon: "#5a3f2a",
     aerodromeIcon: "#7a7a95",
     onewayIcon: "#a89080",
@@ -916,6 +920,7 @@ export const PALETTE_GROUPS = [
       ["textHalo", "Obrys písmen (čitateľnosť)"],
       ["geoText", "Názov pohoria / oblasti"],
       ["valleyText", "Názov doliny"],
+      ["localityText", "Názov lokality"],
       ["poiText", "Popisok POI"],
       ["poiIcon", "Ikona POI"],
       ["poiIconHalo", "Obrys ikony POI"],
@@ -1341,6 +1346,10 @@ export const VINEYARD_ICON_PX = 20;
 export const MILITARY_NAME_MIN_Z = 10;
 export const MILITARY_NAME_SIZE = [[10, 13], [11, 15], [13, 15], [14, 13]];
 export const MILITARY_RANGE_SIZE = [[10, 17], [11, 22]];
+
+/** Mapy.com names a locality from its z15. */
+export const LOCALITY_NAME_MIN_Z = 14;
+export const LOCALITY_TEXT_SIZE = [[14, 11.5], [17, 13]];
 
 /** Mapy.com names valleys from its z14, along the valley, letters well apart. */
 export const VALLEY_NAME_MIN_Z = 13;
@@ -6906,6 +6915,29 @@ export function buildStyle({
         paint: valleyPaint
       },
       ["geo", "Doliny (balík názvy)", "text", valleyPalette]
+    );
+  }
+
+  // a named spot in the forest, in plain grey, as on Mapy.com from its z15
+  if (namesUrl) {
+    add(
+      {
+        id: "names-locality",
+        type: "symbol",
+        source: "names",
+        "source-layer": "area",
+        minzoom: LOCALITY_NAME_MIN_Z,
+        filter: ["==", str("class"), "locality"],
+        layout: {
+          "text-field": nameExpr,
+          "text-font": REG,
+          "text-size": zl(LOCALITY_TEXT_SIZE),
+          "text-max-width": 8,
+          "text-padding": 4
+        },
+        paint: { "text-color": c.localityText, "text-halo-color": c.textHalo, "text-halo-width": 1.4 }
+      },
+      ["geo", "Lokality (balík názvy)", "text", { "text-color": "localityText", "text-halo-color": "textHalo" }]
     );
   }
 

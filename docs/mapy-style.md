@@ -26,13 +26,14 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Valley names | from z14, once along the valley, lower-case italics in dark brown `#453833`, letters well apart, bending with the valley | `names-valley-line` (`line-center`), `names-valley` for points, from z13 | follows; the names package keeps a valley's line 128 px past each tile edge | 566 |
 | Military district | no fill: the land shows; a light grey wash to z13; a grey translucent band inside the border, 7 px at z12, 20 px at z14, 30 px at z16 (2×); shooting ranges paler grey with a letter | `landuse-military` to z12, `military-band` | follows; the district's name and the range letters too (568) | 567 |
 | Contours | from z13 a faint line every 10 m, every 50 m a stronger one named in bold dark green-grey, its top uphill; no 5 m lines | `contour-minor` from z12, `contour-major`, `contour-label` from z13 | follows; old archives keep upright heights (`contour-label-upright`) | 570 |
-| Hill shading | dark green-grey shadows that stay dark close up (10th percentile of shading luminance 154 at z14, 174 at z16 in Malá Fatra) | `hillshade`, palette `hillShadow` `#1f2e19d9`, exaggeration 0.85 from z12 | follows; at z16 a little darker than Mapy (163 against 174) | 571, 588 |
+| Hill shading | strong far out, light close up: forest 10th/25th percentile of luminance 150/169 at z13, 166/182 at z14, 184/198 at z15, 192/201 at z16, 198/204 at z17 | `hillshade` exaggeration 0.9 → 0.55 → 0.45 → 0.4 at style z12–z16, shadow `#1f2e19d9` | follows within ~3 levels from z14; median 10 darker at z13 | 571, 588, 593 |
 | Railway | grey `#717170` band with white dashes in its middle, dash = gap ≈ 4× dash width; ~4 px at z12, ~2.5 px per track at z14, ~4.5 px at z16 | `rail-bg`, `rail-hatch` (dash `rail-centre`) | follows | 575 |
 | Road numbers | motorways and first- and second-class roads numbered; third-class roads (four digits) never | `road-shield-*`; hiking map gates `tertiary` off | follows | 576 |
 | Vineyards | pale green with small vine icons about 20 px apart from z13 | `landcover-vineyard-icons` from z12, pattern tile 20 px | follows | 577 |
 | Town points of interest | restaurants, shops, offices, companies, toilets only from z18; huts, water, churches, museums earlier | `TOWN_CLASSES` gated to style z17 | follows; drinking water kept for hikers | 592 |
 | Fences | from z16 a thin grey `#929292` line, ~1 px | `feature-fence` from z15 | follows; we draw every garden fence OSM has | 591 |
 | Intermittent streams | dashed blue, dashes twice their gaps | `waterway-minor-intermittent` | follows | 594 |
+| Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
 | Memorials, graves | none at z15 | POI | follows | |
 
