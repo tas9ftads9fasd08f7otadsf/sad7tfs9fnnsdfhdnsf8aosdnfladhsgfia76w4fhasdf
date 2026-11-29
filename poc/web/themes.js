@@ -276,6 +276,8 @@ export const THEMES = {
     embankment: "#a89078",
     wall: "#8a7a66",
     fence: "#929292",
+    alpinePath: "#8a8566",
+    alpinePathText: "#6b6b6b",
     closedPath: "#d0605a",
     viaFerrata: "#c90000",
     hedge: "#9dc088",
@@ -421,6 +423,8 @@ export const THEMES = {
     embankment: "#5a4c3e",
     wall: "#4e463a",
     fence: "#3e3a34",
+    alpinePath: "#a8a48a",
+    alpinePathText: "#b0b0b0",
     closedPath: "#e07068",
     viaFerrata: "#e0483c",
     hedge: "#2a4028",
@@ -562,6 +566,8 @@ export const THEMES = {
     embankment: "#9a7f60",
     wall: "#7d6a52",
     fence: "#a09680",
+    alpinePath: "#7a7458",
+    alpinePathText: "#5e5a50",
     closedPath: "#c0504a",
     viaFerrata: "#b81c10",
     hedge: "#8ab86a",
@@ -703,6 +709,8 @@ export const THEMES = {
     embankment: "#b89476",
     wall: "#a08a70",
     fence: "#c0b4a4",
+    alpinePath: "#8c8268",
+    alpinePathText: "#6e665a",
     closedPath: "#c86058",
     viaFerrata: "#c0302a",
     hedge: "#b0cc98",
@@ -952,6 +960,8 @@ export const PALETTE_GROUPS = [
       ["embankment", "Násyp a zárez"],
       ["wall", "Múr a hradby"],
       ["fence", "Plot a zábradlie"],
+      ["alpinePath", "Horolezecký a vysokohorský chodník"],
+      ["alpinePathText", "Názov horolezeckého chodníka"],
       ["closedPath", "Krížik na zakázanom chodníku"],
       ["viaFerrata", "Ferrata – bodky a stupeň"],
       ["hedge", "Živý plot"],
@@ -3638,6 +3648,18 @@ export const WATERWAY_NAME_MAX_ANGLE = 70;
 /** Mapy's mark on a path closed to walkers, from its z15. */
 export const CLOSED_PATH_MIN_Z = 14;
 
+/** `sac_scale` values Mapy draws as a dotted line rather than a path. */
+export const ALPINE_SAC_SCALES = ["demanding_alpine_hiking", "difficult_alpine_hiking"];
+/** Mapy dots them from its z15 and names them close up. */
+export const ALPINE_PATH_MIN_Z = 14;
+export const ALPINE_PATH_NAME_MIN_Z = 15;
+/** Dot size: Mapy's are 1.5 px at its z17. */
+export const ALPINE_PATH_DOT = [[14, 1.3], [16, 1.6], [20, 3]];
+/** A zero dash with round caps is a dot; Mapy's are about 4 px apart. */
+export const ALPINE_PATH_DASH = [0, 2.5];
+/** Wide enough to cover the base map's dashed path beneath. */
+export const ALPINE_PATH_HALO = [[14, 3], [16, 4], [20, 9.5]];
+
 export const SHIELD_DEFS = [
   ["motorway", "Štítky diaľnic a rýchlostných ciest", ["motorway", "trunk"],
     "shieldMotorway", 7, "shield", "shieldText", "shieldBorder"],
@@ -3677,6 +3699,8 @@ export const SHIELD_DEFS = [
  * @param {string} [opts.transportUrl] dopravná sieť (balík `cesty`); štýl z nej
  *                                    kreslí len obmedzenia na ceste
  * @param {number} [opts.transportMaxzoom]
+ * @param {string} [opts.pathsUrl]  chodníky (balík `chodníky`): náročnosť a lezecké cesty
+ * @param {number} [opts.pathsMaxzoom]
  * @param {boolean} [opts.roadSigns] vrstva `traffic_sign` (základná mapa aj cesty) má obrázky
  * @param {string} [opts.skiUrl]      lyžovanie a zima: zjazdovky, bežky a všetky lanovky v prevádzke
  * @param {number} [opts.skiMaxzoom]
@@ -3724,6 +3748,8 @@ export function buildStyle({
   pointsMaxzoom = 15,
   transportUrl = null,
   transportMaxzoom = 14,
+  pathsUrl = null,
+  pathsMaxzoom = 14,
   roadSigns = false,
   boundariesUrl = null,
   boundariesMaxzoom = 12,
@@ -3863,6 +3889,15 @@ export function buildStyle({
   }
   // dopravná sieť (balík `cesty`): štýl z nej kreslí obmedzenia na ceste a ulice
   // pred z12; ostatné čiary ciest sú v základnej mape.
+  if (pathsUrl) {
+    style.sources.paths = {
+      type: "vector",
+      url: pathsUrl,
+      maxzoom: pathsMaxzoom,
+      attribution:
+        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    };
+  }
   if (transportUrl) {
     style.sources.transport = {
       type: "vector",
@@ -5175,6 +5210,71 @@ export function buildStyle({
     },
     ["cesty", "Zakázané chodníky a cesty", "text", { "text-color": "closedPath", "text-halo-color": "textHalo" }]
   );
+
+  // 603 Mapy dots a climbing route or an alpine path and names it; ours was a plain path.
+  // The halo hides the base map's dashes along the same way: the base tiles can't tell it apart.
+  if (pathsUrl) {
+    const alpine = ["any",
+      ["==", str("climbing"), "route"],
+      ["in", str("sac_scale"), ["literal", ALPINE_SAC_SCALES]],
+      ["in", str("trail_visibility"), ["literal", ["bad", "horrible", "no"]]]];
+    add(
+      {
+        id: "path-alpine-halo",
+        type: "line",
+        source: "paths",
+        "source-layer": "paths",
+        minzoom: ALPINE_PATH_MIN_Z,
+        filter: alpine,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": c.background, "line-width": zl(ALPINE_PATH_HALO), "line-opacity": 0.85 }
+      },
+      ["cesty", "Horolezecké a vysokohorské chodníky – podklad", "line", { "line-color": "background" }]
+    );
+    add(
+      {
+        id: "path-alpine",
+        type: "line",
+        source: "paths",
+        "source-layer": "paths",
+        minzoom: ALPINE_PATH_MIN_Z,
+        filter: alpine,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": c.alpinePath,
+          "line-width": zl(ALPINE_PATH_DOT),
+          "line-dasharray": ALPINE_PATH_DASH
+        }
+      },
+      ["cesty", "Horolezecké a vysokohorské chodníky", "line", { "line-color": "alpinePath" }]
+    );
+    add(
+      {
+        id: "path-alpine-name",
+        type: "symbol",
+        source: "paths",
+        "source-layer": "paths",
+        minzoom: ALPINE_PATH_NAME_MIN_Z,
+        filter: ["all", alpine, ["has", "name"]],
+        layout: {
+          "symbol-placement": "line",
+          "symbol-spacing": 300,
+          "text-field": nameExpr,
+          "text-font": REG,
+          "text-size": zl([[15, 10], [18, 12]]),
+          "text-offset": [0, 0.8],
+          "text-max-angle": 40
+        },
+        paint: {
+          "text-color": c.alpinePathText,
+          "text-halo-color": c.textHalo,
+          "text-halo-width": 1.2
+        }
+      },
+      ["popisky", "Názvy horolezeckých chodníkov", "text",
+        { "text-color": "alpinePathText", "text-halo-color": "textHalo" }]
+    );
+  }
 
   // krajinné prvky (línie) z vlastného .pmtiles; nad cestami, lebo násyp
   // aj zárez sú hrany pri ceste

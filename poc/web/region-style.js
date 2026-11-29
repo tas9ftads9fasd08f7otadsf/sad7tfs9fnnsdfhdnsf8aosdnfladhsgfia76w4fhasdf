@@ -38,6 +38,8 @@ export function regionStyle({ manifest, regionKey, baseUrl, set, overrides, them
     pointsMaxzoom: region.points_maxzoom || 15,
     transportUrl: archive("transport"),
     transportMaxzoom: region.transport_maxzoom || 14,
+    pathsUrl: archive("paths"),
+    pathsMaxzoom: region.paths_maxzoom || 14,
     roadSigns: !!region.road_sign_sprite,
     boundariesUrl: archive("boundaries"),
     boundariesMaxzoom: region.boundaries_maxzoom || 12,

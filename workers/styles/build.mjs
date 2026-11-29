@@ -73,6 +73,8 @@ const pointsMaxzoom = Number(args["points-maxzoom"] || featuresMaxzoom);
 const hasPoints = args.points === "true" || args.points === "1";
 const transportMaxzoom = Number(args["transport-maxzoom"] || 14);
 const hasTransport = args.transport === "true" || args.transport === "1";
+const pathsMaxzoom = Number(args["paths-maxzoom"] || 14);
+const hasPaths = args.paths === "true" || args.paths === "1";
 const hasRoadSigns = args["road-signs"] === "true" || args["road-signs"] === "1";
 const boundariesMaxzoom = Number(args["boundaries-maxzoom"] || 12);
 const hasBoundaries = args.boundaries === "true" || args.boundaries === "1";
@@ -284,6 +286,10 @@ for (const type of MAP_TYPES) {
         ? `pmtiles://${baseUrl}/tiles/${region}-transport.pmtiles`
         : null,
       transportMaxzoom,
+      pathsUrl: hasPaths
+        ? `pmtiles://${baseUrl}/tiles/${region}-paths.pmtiles`
+        : null,
+      pathsMaxzoom,
       roadSigns: hasRoadSigns,
       boundariesUrl: hasBoundaries
         ? `pmtiles://${baseUrl}/tiles/${region}-boundaries.pmtiles`

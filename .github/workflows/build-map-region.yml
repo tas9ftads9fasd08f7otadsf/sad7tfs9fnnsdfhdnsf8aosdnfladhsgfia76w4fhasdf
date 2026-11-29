@@ -1130,6 +1130,8 @@ jobs:
             --transport='${{ needs.transport.outputs.enabled || 'false' }}' \
             --transport-maxzoom='${{ needs.transport.outputs.maxzoom || '14' }}' \
             --road-signs='${{ needs.transport.outputs.roadsigns_enabled || 'false' }}' \
+            --paths='${{ needs.transport.outputs.paths_enabled || 'false' }}' \
+            --paths-maxzoom='${{ needs.transport.outputs.maxzoom || '14' }}' \
             --boundaries='${{ needs.boundaries.outputs.enabled || 'false' }}' \
             --boundaries-maxzoom='${{ needs.boundaries.outputs.maxzoom || '12' }}' \
             --water='${{ needs.water.outputs.enabled || 'false' }}' \
