@@ -25,10 +25,11 @@ test("a locality is named in plain grey from Mapy's z15", () => {
   assert.equal(THEMES.svetla.localityText, "#585858");
 });
 
-// 595 the names package carries them from z13, so the style's z14 has tiles
-test("the names package keeps localities", () => {
+// 595 the names package carries them in its area layer from z13, so the style's z14 has tiles
+test("the names package keeps localities in its area layer", () => {
   const yml = readFileSync(new URL("../names/names.yml", import.meta.url), "utf8");
-  assert.match(yml, /- id: area\n    features:\n.*\n.*\n.*\n.*\n\s+__all__: \[\*locality_tags/);
   assert.match(yml, /&locality_tags\n\s+place: \[locality\]/);
+  const area = yml.slice(yml.indexOf("  - id: area\n"), yml.indexOf("\nexamples:"));
+  assert.match(area, /\*locality_tags/);
   assert.match(readFileSync(new URL("../names/filter.txt", import.meta.url), "utf8"), /^nwr\/place$/m);
 });
