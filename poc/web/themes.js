@@ -1615,6 +1615,10 @@ export const TRAIL_TYPES = [
 ];
 
 export const TRAIL_TYPE_IDS = TRAIL_TYPES.map((t) => t.id);
+/** A trail's name sits this far (in ems) off its line, on its kind's side. */
+export const TRAIL_LABEL_OFFSET = 0.8;
+/** Kinds whose name Mapy writes after the route's number. */
+export const TRAIL_REF_WITH_NAME = ["bicycle", "mtb"];
 
 /** Route kinds Mapy draws solid where they run on a cycleway (`cycleway` in the tiles). */
 export const TRAIL_SOLID_ON_CYCLEWAY = ["bicycle"];
@@ -5642,6 +5646,9 @@ export function buildStyle({
       ["get", "ref"],
       ""
     ];
+    // 608 Mapy writes a cycle route's number before its name: "047 Štefánikova cyklomagistrála"
+    const trailRefAndName = ["case", ["has", "ref"],
+      ["concat", ["get", "ref"], " ", ["get", "name"]], ["get", "name"]];
     // diaľkové trasy sa popisujú prednostne
     const trailSort = [
       "match",
@@ -5908,7 +5915,9 @@ export function buildStyle({
       );
     }
 
-    for (const { id, label, palette: paletteKey } of trailTypes) {
+    for (const { id, label, palette: paletteKey, side } of trailTypes) {
+      // 608 each kind on the side its stripe runs, so a hiking and a cycle name both fit
+      const labelOffset = [0, TRAIL_LABEL_OFFSET * (side ?? 1)];
       add(
         {
           id: `trail-${id}-label`,
@@ -5920,7 +5929,7 @@ export function buildStyle({
           filter: ["all", ["==", str("route"), id], ["has", "name"]],
           layout: {
             "symbol-placement": "line",
-            "text-field": trailLabel,
+            "text-field": TRAIL_REF_WITH_NAME.includes(id) ? trailRefAndName : trailLabel,
             "text-font": REG,
             "text-size": zl([[12, 9], [14, 10.5], [18, 13]]),
             // a route is a few hundred px long in a tile; at 420 most got no label at all
@@ -5929,7 +5938,7 @@ export function buildStyle({
             "text-max-angle": 90,
             "text-padding": 6,
             // popisok sa odsunie nabok, nech neleží na pásikoch
-            "text-offset": [0, 0.8],
+            "text-offset": labelOffset,
             "symbol-sort-key": trailSort
           },
           paint: {
@@ -5964,7 +5973,7 @@ export function buildStyle({
             "symbol-spacing": zl([[12, 170], [16, 230]]),
             "text-max-angle": TRAIL_REF_MAX_ANGLE,
             "text-padding": 6,
-            "text-offset": [0, 0.8],
+            "text-offset": labelOffset,
             "symbol-sort-key": trailSort
           },
           paint: {

@@ -152,6 +152,8 @@ export const MAP_TYPES = [
       { match: { id: "trail-halo" }, minzoom: OVERVIEW_DETAIL_Z + 2 },
       // Mapy's contours start at its z13; the index lines alone drew hundreds at its z12
       { match: { id: "contour-major" }, minzoomFloor: OVERVIEW_DETAIL_Z + 1 },
+      // 608 Mapy writes a hiking route's name, never its number; "0701" took the name's place
+      { match: { id: "trail-hiking-ref" }, visible: false },
       // Mapy numbers no third-class road at any zoom; ours wrote "1083" from its z13
       { match: { id: "road-shield-secondary" }, classesFrom: { minzoom: NEVER_Z, classes: ["tertiary"] } },
       // a town centre held 76 memorials and 18 graves at Mapy's z15, which shows none
