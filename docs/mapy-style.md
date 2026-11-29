@@ -33,6 +33,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Town points of interest | restaurants, shops, offices, companies, toilets only from z18; huts, water, churches, museums earlier | `TOWN_CLASSES` gated to style z17 | follows; drinking water kept for hikers | 592 |
 | Fences | from z16 a thin grey `#929292` line, ~1 px | `feature-fence` from z15 | follows; we draw every garden fence OSM has | 591 |
 | Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
+| State border | opaque light grey `#d1d4c3` band ~11 px at z14 with a dark `#64655b` dash-dot line ~1.5 px | `boundary-country`, `boundary-country-line` | follows | 596 |
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
 | Memorials, graves | none at z15 | POI | follows | |
 

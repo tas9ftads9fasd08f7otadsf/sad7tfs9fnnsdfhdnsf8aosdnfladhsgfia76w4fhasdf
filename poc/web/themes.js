@@ -224,7 +224,8 @@ export const THEMES = {
     aerialwayCabin: "#ffffff",
     pier: "#e8e4dc",
     boundary: "#9e7bb5",
-    boundaryBand: "#4f7a3e",
+    boundaryBand: "#d1d4c3",
+    boundaryCountry: "#64655b",
     boundaryLocal: "#b8a0c8",
     placeText: "#333333",
     // Mapy sets a street name in pure black (darkest pixels #000000, ours were #605142)
@@ -368,7 +369,8 @@ export const THEMES = {
     aerialwayCabin: "#1a1a22",
     pier: "#2a2833",
     boundary: "#7a5f95",
-    boundaryBand: "#6a9a5a",
+    boundaryBand: "#4a4a48",
+    boundaryCountry: "#b0b0a8",
     boundaryLocal: "#5f4a75",
     placeText: "#c8c8d8",
     roadText: "#9a8f80",
@@ -506,7 +508,8 @@ export const THEMES = {
     aerialwayCabin: "#ffffff",
     pier: "#e0dac8",
     boundary: "#8a6aa0",
-    boundaryBand: "#4f7a3e",
+    boundaryBand: "#d1d4c3",
+    boundaryCountry: "#64655b",
     boundaryLocal: "#a880b8",
     placeText: "#2a2a1a",
     roadText: "#4a3a2a",
@@ -644,7 +647,8 @@ export const THEMES = {
     aerialwayCabin: "#f6efe4",
     pier: "#f0e6da",
     boundary: "#c090a8",
-    boundaryBand: "#7a9a6a",
+    boundaryBand: "#d6d2c4",
+    boundaryCountry: "#6a6458",
     boundaryLocal: "#c8a0b8",
     placeText: "#5a4a45",
     roadText: "#7a5a4a",
@@ -909,6 +913,7 @@ export const PALETTE_GROUPS = [
     keys: [
       ["boundary", "Štátna / krajská hranica"],
       ["boundaryBand", "Pás pri štátnej hranici"],
+      ["boundaryCountry", "Štátna hranica"],
       ["boundaryLocal", "Okresná / obecná hranica"]
     ]
   },
@@ -1346,6 +1351,10 @@ export const VINEYARD_ICON_PX = 20;
 export const MILITARY_NAME_MIN_Z = 10;
 export const MILITARY_NAME_SIZE = [[10, 13], [11, 15], [13, 15], [14, 13]];
 export const MILITARY_RANGE_SIZE = [[10, 17], [11, 22]];
+
+/** Mapy.com's state border: an opaque light grey band and a dark dash-dot line on it. */
+export const STATE_BORDER_BAND = [[4, 2], [8, 4], [11, 8], [13, 12], [16, 15], [20, 20]];
+export const STATE_BORDER_DASH = [6, 2, 1, 2];
 
 /** Mapy.com names a locality from its z15. */
 export const LOCALITY_NAME_MIN_Z = 14;
@@ -5788,7 +5797,7 @@ export function buildStyle({
     },
     ["hranice", "Hranice krajov", "line", { "line-color": "boundary" }]
   );
-  // a soft band with a thin dashed line in it, as on Mapy; a solid line read as a road
+  // a light grey band with a dark dash-dot line on it, as on Mapy; a solid line read as a road
   add(
     {
       id: "boundary-country",
@@ -5797,9 +5806,9 @@ export function buildStyle({
       filter: ["<=", num("admin_level", 99), 2],
       paint: {
         "line-color": c.boundaryBand,
-        "line-width": zl([[4, 2], [8, 4], [12, 9], [14, 14], [20, 20]]),
-        "line-blur": zl([[4, 1], [12, 3], [20, 6]]),
-        "line-opacity": 0.45
+        "line-width": zl(STATE_BORDER_BAND),
+        "line-blur": 1,
+        "line-opacity": 0.9
       }
     },
     ["hranice", "Štátne hranice (pás)", "line", { "line-color": "boundaryBand" }]
@@ -5811,12 +5820,12 @@ export function buildStyle({
       "source-layer": "boundary",
       filter: ["<=", num("admin_level", 99), 2],
       paint: {
-        "line-color": c.boundary,
-        "line-width": zl([[4, 0.6], [12, 1.1], [20, 2]]),
-        "line-dasharray": [4, 2]
+        "line-color": c.boundaryCountry,
+        "line-width": zl([[4, 0.8], [11, 1.4], [14, 1.8], [20, 2.8]]),
+        "line-dasharray": STATE_BORDER_DASH
       }
     },
-    ["hranice", "Štátne hranice", "line", { "line-color": "boundary" }]
+    ["hranice", "Štátne hranice", "line", { "line-color": "boundaryCountry" }]
   );
 
   // ================= popisky =================
