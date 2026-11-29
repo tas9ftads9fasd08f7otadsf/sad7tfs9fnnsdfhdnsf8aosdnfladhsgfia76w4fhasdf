@@ -2,9 +2,11 @@ import io
 import json
 import math
 import os
+import subprocess
 import tempfile
 import time
 import unittest
+import unittest.mock
 
 from load import needs, needs_cmd, worker
 
@@ -387,3 +389,43 @@ class AdvancedSite(unittest.TestCase):
             self.site(root, archive=False)
             self.assertIsNone(self.a.add(root, "bratislavsky"))
             self.assertNotIn("terrain_advanced", self.region(root))
+
+
+# 600 bug: with GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR gdalwarp lost its ENVI header, exit 1 unsaid
+class WarpWithoutListing(unittest.TestCase):
+    @needs("numpy")
+    def test_the_warp_never_gets_empty_dir(self):
+        tiles = worker("terrain/tiles.py")
+        with unittest.mock.patch.dict(os.environ, {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}):
+            self.assertEqual(tiles.warp_env()["GDAL_DISABLE_READDIR_ON_OPEN"], "TRUE")
+        with unittest.mock.patch.dict(os.environ, {"GDAL_DISABLE_READDIR_ON_OPEN": "NO"}):
+            self.assertEqual(tiles.warp_env()["GDAL_DISABLE_READDIR_ON_OPEN"], "NO")
+
+    def test_the_build_exports_no_empty_dir(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "terrain", "build.sh")) as f:
+            exports = [line for line in f if line.strip().startswith("export")]
+        self.assertFalse([line for line in exports if "EMPTY_DIR" in line])
+
+    @needs("numpy")
+    @needs_cmd("gdalwarp", "gdal_translate")
+    def test_a_warp_to_envi_works_under_empty_dir(self):
+        import numpy as np
+
+        tiles = worker("terrain/tiles.py")
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "src.raw")
+            (np.arange(200 * 100, dtype="<f4").reshape(100, 200) % 500).tofile(src)
+            with open(os.path.join(d, "src.hdr"), "w") as f:
+                f.write(
+                    "ENVI\nsamples = 200\nlines = 100\nbands = 1\nheader offset = 0\n"
+                    "file type = ENVI Standard\ndata type = 4\ninterleave = bsq\nbyte order = 0\n"
+                    "map info = {Geographic Lat/Lon, 1, 1, 17.0, 48.6, 0.01, 0.01, WGS-84}\n"
+                )
+            dem = os.path.join(d, "dem.tif")
+            subprocess.run(["gdal_translate", "-q", "-of", "GTiff", src, dem], check=True)
+            out = os.path.join(d, "edge.raw")
+            minx, maxx = tiles.merc_x(17.2), tiles.merc_x(18.8)
+            miny, maxy = tiles.merc_y(47.8), tiles.merc_y(48.4)
+            with unittest.mock.patch.dict(os.environ, {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}):
+                tiles.warp_level(dem, out, minx, miny, maxx, maxy, 64, 32, "average")
+            self.assertEqual(os.path.getsize(out), 64 * 32 * 4)
