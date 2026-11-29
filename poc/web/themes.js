@@ -332,8 +332,9 @@ export const THEMES = {
     cemetery: "#1a231c",
     hospital: "#281b20",
     school: "#242015",
-    military: "#3a3a38",
-    militaryBorder: "#8a8a86",
+    // 609 a lighter wash and band made an army area glow over the night land
+    military: "#0e0e0d",
+    militaryBorder: "#4a4a46",
     militaryText: "#8a8a86",
     quarry: "#242028",
     pitch: "#26281d",
