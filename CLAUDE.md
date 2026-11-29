@@ -53,7 +53,7 @@ Vector map pipeline for Slovakia (OSM ─► PMTiles): `workers/` holds the step
 = step), `.github/workflows/` the CI, `poc/web/` the web viewer, `docs/` proposals and analyses.
 Details: `workers/README.md`. Book in rikimaps too only when the ticket needs code in the app.
 Tests: `unittest` and `node --test` in `workers/tests/`, Playwright (`workers/tests/browser.mjs`);
-`tools/ready.py` runs them with the workers' lints and the catalog check.
+`tools/ready/ready.py` runs them with the workers' lints and the catalog check.
 
 Comments are lower case (`# GDAL rounds down, hence +1`). Identifiers, JSON keys, log messages and
 workflow names are English too.
