@@ -37,6 +37,9 @@ definitions:
     natural: [plain, plateau, basin]
   - &region_tags
     place: [region, state, province, county]
+  # a named spot in the open, mostly in a forest: Hubalová, Šingráben
+  - &locality_tags
+    place: [locality]
   # a wood, a forest or a meadow one asks for by its name
   - &area_tags
     __any__:
@@ -94,6 +97,21 @@ layers:
         min_zoom: 12
         include_when:
           __all__: [*settlement_tags, *named]
+        attributes: *name_attrs
+
+  - id: locality
+    features:
+      - source: osm
+        geometry: point
+        min_zoom: 13
+        include_when:
+          __all__: [*locality_tags, *named]
+        attributes: *name_attrs
+      - source: osm
+        geometry: polygon_point_on_surface
+        min_zoom: 13
+        include_when:
+          __all__: [*locality_tags, *named]
         attributes: *name_attrs
 
   # 4. mountains: ranges and ridges, peaks and hills
@@ -192,6 +210,22 @@ layers:
 
 # TESTS: `workers/lib/verify-schema.sh workers/names/names.yml`
 examples:
+  # 595 Mapy names Hubalová and Šingráben in the forest; the package left localities out
+  - name: A locality is named from z13
+    input:
+      source: osm
+      geometry: point
+      tags:
+        place: locality
+        name: Hubalová
+    output:
+      layer: locality
+      geometry: point
+      min_zoom: 13
+      tags:
+        class: locality
+        name: Hubalová
+
   - name: A city is named from z4, with its population
     input:
       source: osm
