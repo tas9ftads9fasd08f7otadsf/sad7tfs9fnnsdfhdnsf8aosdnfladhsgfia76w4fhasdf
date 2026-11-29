@@ -276,6 +276,7 @@ export const THEMES = {
     embankment: "#a89078",
     wall: "#8a7a66",
     fence: "#929292",
+    closedPath: "#d0605a",
     viaFerrata: "#c90000",
     hedge: "#9dc088",
     // Mapy draws a power line a plain mid grey, not the lilac we had
@@ -420,6 +421,7 @@ export const THEMES = {
     embankment: "#5a4c3e",
     wall: "#4e463a",
     fence: "#3e3a34",
+    closedPath: "#e07068",
     viaFerrata: "#e0483c",
     hedge: "#2a4028",
     powerLine: "#4a4658",
@@ -560,6 +562,7 @@ export const THEMES = {
     embankment: "#9a7f60",
     wall: "#7d6a52",
     fence: "#a09680",
+    closedPath: "#c0504a",
     viaFerrata: "#b81c10",
     hedge: "#8ab86a",
     powerLine: "#8e8898",
@@ -700,6 +703,7 @@ export const THEMES = {
     embankment: "#b89476",
     wall: "#a08a70",
     fence: "#c0b4a4",
+    closedPath: "#c86058",
     viaFerrata: "#c0302a",
     hedge: "#b0cc98",
     powerLine: "#b0a8b8",
@@ -948,6 +952,7 @@ export const PALETTE_GROUPS = [
       ["embankment", "Násyp a zárez"],
       ["wall", "Múr a hradby"],
       ["fence", "Plot a zábradlie"],
+      ["closedPath", "Krížik na zakázanom chodníku"],
       ["viaFerrata", "Ferrata – bodky a stupeň"],
       ["hedge", "Živý plot"],
       ["powerLine", "Elektrické vedenie"],
@@ -3627,6 +3632,12 @@ export function ferrataGrade(scale) {
 // top, right, bottom, left around the number: Mapy's box is 25 × 16 px around "503"
 export const SHIELD_PADDING = [1, 3, 1, 3];
 
+/** Bend a stream's name may follow between letters, in degrees. */
+export const WATERWAY_NAME_MAX_ANGLE = 70;
+
+/** Mapy's mark on a path closed to walkers, from its z15. */
+export const CLOSED_PATH_MIN_Z = 14;
+
 export const SHIELD_DEFS = [
   ["motorway", "Štítky diaľnic a rýchlostných ciest", ["motorway", "trunk"],
     "shieldMotorway", 7, "shield", "shieldText", "shieldBorder"],
@@ -5134,6 +5145,37 @@ export function buildStyle({
     );
   }
 
+  // 602 Mapy crosses out a path or track walkers may not use, as in a reserve's core zone
+  add(
+    {
+      id: "road-closed-mark",
+      type: "symbol",
+      "source-layer": "transportation",
+      minzoom: CLOSED_PATH_MIN_Z,
+      filter: ["all",
+        ["in", str("class"), ["literal", ["path", "track"]]],
+        ["==", str("access"), "no"],
+        ["!=", str("foot"), "yes"]],
+      layout: {
+        "symbol-placement": "line",
+        "symbol-spacing": zl([[14, 40], [17, 70]]),
+        "text-field": "\u00d7",
+        "text-font": BOLD,
+        "text-size": zl([[14, 10], [17, 13]]),
+        "text-rotation-alignment": "map",
+        "text-keep-upright": false,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      paint: {
+        "text-color": c.closedPath,
+        "text-halo-color": c.textHalo,
+        "text-halo-width": 1
+      }
+    },
+    ["cesty", "Zakázané chodníky a cesty", "text", { "text-color": "closedPath", "text-halo-color": "textHalo" }]
+  );
+
   // krajinné prvky (línie) z vlastného .pmtiles; nad cestami, lebo násyp
   // aj zárez sú hrany pri ceste
   if (featuresUrl) {
@@ -5934,6 +5976,50 @@ export function buildStyle({
     ["hranice", "Štátne hranice", "line", { "line-color": "boundaryCountry" }]
   );
 
+  // Slovak protection classes shortened as on the signs; buffer zones aren't named
+  const parkPrefix = [
+    "match", str("class"),
+    "národná_prírodná_rezervácia", "NPR ", "prírodná_rezervácia", "PR ",
+    "národná_prírodná_pamiatka", "NPP ", "prírodná_pamiatka", "PP ", "chránený_areál", "CHA ",
+    ""
+  ];
+  const CHKO_TITLE = "Chránená krajinná oblasť ";
+  // OSM spells the title out; Mapy writes "CHKO Východné Karpaty"
+  const parkName = ["case",
+    ["all", ["==", str("class"), "chránená_krajinná_oblasť"], ["in", CHKO_TITLE, nameExpr]],
+    ["concat", "CHKO ", ["slice", nameExpr, ["+", ["index-of", CHKO_TITLE, nameExpr], CHKO_TITLE.length]]],
+    ["==", str("class"), "chránená_krajinná_oblasť"], ["concat", "CHKO ", nameExpr],
+    ["concat", parkPrefix, nameExpr]];
+  const parkLabel = (id, minzoom, maxzoom, geometry) => add(
+    {
+      id,
+      type: "symbol",
+      "source-layer": "park",
+      filter: ["all", ["in", ["geometry-type"], ["literal", [geometry, `Multi${geometry}`]]],
+        PARK_MARKED],
+      minzoom,
+      ...(maxzoom ? { maxzoom } : {}),
+      layout: {
+        "text-field": parkName,
+        "text-font": ITAL,
+        "text-size": zl([[11, 10], [14, 12], [16, 14]]),
+        "text-max-width": 8,
+        "text-padding": 24
+      },
+      paint: {
+        "text-color": c.parkText,
+        "text-halo-color": c.textHalo,
+        "text-halo-width": 1.2
+      }
+    },
+    ["popisky", geometry === "Point" ? "Názvy chránených území" : "Názvy chránených území (v ploche)",
+      "text", { "text-color": "parkText", "text-halo-color": "textHalo" }]
+  );
+  // one label point per area from afar; close up the area names itself, as on Mapy.com
+  // 602 placed after stream names: Mapy keeps a stream's name where the reserve's would sit
+  parkLabel("park-name", 11, 13, "Point");
+  parkLabel("park-area-name", 13, null, "Polygon");
+
   // ================= popisky =================
   // pri balíku `vodstvo` sa tie isté mená kreslia z neho (meno je tam na
   // geometrii, nie vedľa nej) – dvakrát by sa prekrývali
@@ -5952,6 +6038,8 @@ export function buildStyle({
         "text-field": nameExpr,
         "text-font": ITAL,
         "text-size": zl(size),
+        // a forest stream winds; Mapy names it all the same
+        "text-max-angle": WATERWAY_NAME_MAX_ANGLE,
         ...(extra.source || !waterUrl ? {} : { visibility: "none" })
       },
       paint: {
@@ -6164,48 +6252,6 @@ export function buildStyle({
     }
   }
 
-  // Slovak protection classes shortened as on the signs; buffer zones aren't named
-  const parkPrefix = [
-    "match", str("class"),
-    "národná_prírodná_rezervácia", "NPR ", "prírodná_rezervácia", "PR ",
-    "národná_prírodná_pamiatka", "NPP ", "prírodná_pamiatka", "PP ", "chránený_areál", "CHA ",
-    ""
-  ];
-  const CHKO_TITLE = "Chránená krajinná oblasť ";
-  // OSM spells the title out; Mapy writes "CHKO Východné Karpaty"
-  const parkName = ["case",
-    ["all", ["==", str("class"), "chránená_krajinná_oblasť"], ["in", CHKO_TITLE, nameExpr]],
-    ["concat", "CHKO ", ["slice", nameExpr, ["+", ["index-of", CHKO_TITLE, nameExpr], CHKO_TITLE.length]]],
-    ["==", str("class"), "chránená_krajinná_oblasť"], ["concat", "CHKO ", nameExpr],
-    ["concat", parkPrefix, nameExpr]];
-  const parkLabel = (id, minzoom, maxzoom, geometry) => add(
-    {
-      id,
-      type: "symbol",
-      "source-layer": "park",
-      filter: ["all", ["in", ["geometry-type"], ["literal", [geometry, `Multi${geometry}`]]],
-        PARK_MARKED],
-      minzoom,
-      ...(maxzoom ? { maxzoom } : {}),
-      layout: {
-        "text-field": parkName,
-        "text-font": ITAL,
-        "text-size": zl([[11, 10], [14, 12], [16, 14]]),
-        "text-max-width": 8,
-        "text-padding": 24
-      },
-      paint: {
-        "text-color": c.parkText,
-        "text-halo-color": c.textHalo,
-        "text-halo-width": 1.2
-      }
-    },
-    ["popisky", geometry === "Point" ? "Názvy chránených území" : "Názvy chránených území (v ploche)",
-      "text", { "text-color": "parkText", "text-halo-color": "textHalo" }]
-  );
-  // one label point per area from afar; close up the area names itself, as on Mapy.com
-  parkLabel("park-name", 11, 13, "Point");
-  parkLabel("park-area-name", 13, null, "Polygon");
 
   // štítky s číslom cesty. Idú pred `road-name` zámerne: MapLibre umiestňuje
   // popisky v poradí vrstiev a keď sa nezmestí meno aj číslo, má ostať číslo.
@@ -6800,7 +6846,8 @@ export function buildStyle({
       minzoom: 9,
       // von idú všetky triedy, čo prídu ako línia – hrebeň, areta aj bralo;
       // `cliff` tu chýbal, takže každá hrana dostala trojuholníček vrcholu
-      filter: ["!", ["in", str("class"), ["literal", PEAK_LINE_CLASSES]]],
+      // 602 Mapy draws no unnamed peak; ours left a bare triangle on every knoll
+      filter: ["all", ["!", ["in", str("class"), ["literal", PEAK_LINE_CLASSES]]], ["!=", nameExpr, ""]],
       layout: {
         "icon-image": [
           "case",
@@ -6822,7 +6869,8 @@ export function buildStyle({
         "text-size": zl([[9, 9.5], [14, 12.5], [20, 15]]),
         "text-line-height": 1.3,
         "text-anchor": "center",
-        "text-optional": true,
+        // 602 a peak whose name doesn't fit goes whole; a bare triangle said nothing, Mapy drops it
+        "text-optional": false,
         "symbol-sort-key": num("rank", 100)
       },
       paint: {
