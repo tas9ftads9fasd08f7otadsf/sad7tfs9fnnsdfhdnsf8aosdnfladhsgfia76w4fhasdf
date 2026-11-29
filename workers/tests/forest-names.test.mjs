@@ -37,7 +37,9 @@ test("a stream's name is placed before a reserve's, and may follow a winding str
 test("a peak shows only with its name", { skip: !spec && NEEDS_SPEC }, () => {
   const peak = byId("mountain-peak");
   assert.equal(peak.layout["text-optional"], false);
-  assert.equal(passes(peak.filter, { class: "peak", rank: 1 }, "Point"), false, "no name");
+  assert.equal(passes(peak.filter, { class: "peak", rank: 1 }, "Point"), false, "no name, no height");
+  // 605 bug: 602 dropped the unnamed 501 m peak too; Mapy shows its triangle and height
+  assert.equal(passes(peak.filter, { class: "peak", rank: 3, ele: 501 }, "Point"), true, "a height alone");
   assert.equal(passes(peak.filter, { class: "peak", rank: 1, name: "Sedlo" }, "Point"), true);
 });
 

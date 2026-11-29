@@ -46,3 +46,28 @@ test("a rimmed shield draws the rim, then the white ring, then the field", () =>
   const [x0, y0] = img.content;
   assert.ok(x0 >= edge + 2 && y0 >= edge + 2, "the number keeps off the rings");
 });
+
+// 605 bug: near Dunajská Lužná the E 575 shield took R7's place; Mapy shows both
+test("national shields are placed before the E-road ones", () => {
+  const style = buildStyle({
+    theme: "svetla", mapType: "turisticka", tilesUrl: "https://x/t.pmtiles",
+    spriteUrl: "https://x/sprite", glyphsUrl: "https://x/f/{fontstack}/{range}.pbf"
+  });
+  const at = (id) => style.layers.findIndex((l) => l.id === id);
+  // MapLibre places the later layer first
+  for (const id of ["motorway", "primary", "secondary"]) {
+    assert.ok(at("road-shield-euro") < at(`road-shield-${id}`), id);
+  }
+});
+
+// 605 an E-road shield sat on top of the national one and took its place; now they alternate
+test("E-road numbers are spaced wider than national ones and sit on the road itself", async () => {
+  const { SHIELD_SPACING, EURO_SHIELD_SPACING } = await import("../../poc/web/themes.js");
+  const style = buildStyle({
+    theme: "svetla", mapType: "turisticka", tilesUrl: "https://x/t.pmtiles",
+    spriteUrl: "https://x/sprite", glyphsUrl: "https://x/f/{fontstack}/{range}.pbf"
+  });
+  const euro = style.layers.find((l) => l.id === "road-shield-euro");
+  assert.equal(euro.layout["text-offset"], undefined);
+  EURO_SHIELD_SPACING.forEach(([z, s], i) => assert.ok(s > SHIELD_SPACING[i][1] * 1.5, `z${z}`));
+});
