@@ -1165,10 +1165,16 @@ const widen = (stops, extra) => stops.map(([z, w]) => [z, w + extra]);
 /** A road's border per side from `ROAD_CASING_FROM_Z`, in screen px as Mapy keeps it at every zoom. */
 export const ROAD_CASING_EDGE = { primary: 1.6, secondary: 1.6, tertiary: 1.6, minor: 1.25, service: 1.25, pedestrian: 1.75 };
 export const ROAD_CASING_FROM_Z = 13;
+/** Classes Mapy already edges further out, from this zoom, with a thinner edge per side. */
+export const ROAD_CASING_FAR = { secondary: 11, tertiary: 11, minor: 12 };
+export const ROAD_CASING_EDGE_FAR = 1.1;
+/** The zoom a class's casing turns from paper colour to an edge. */
+export const roadCasingFromZ = (id) => ROAD_CASING_FAR[id] ?? ROAD_CASING_FROM_Z;
 // below it the casing is the paper's colour, so a wider one would rub out what lies beside
 const casingStops = (id, stops, extra) => (ROAD_CASING_EDGE[id] === undefined
   ? widen(stops, extra)
-  : stops.map(([z, w]) => [z, w + (z >= ROAD_CASING_FROM_Z ? 2 * ROAD_CASING_EDGE[id] : extra)]));
+  : stops.map(([z, w]) => [z, w + (z >= ROAD_CASING_FROM_Z ? 2 * ROAD_CASING_EDGE[id]
+    : z >= roadCasingFromZ(id) ? 2 * ROAD_CASING_EDGE_FAR : extra)]));
 
 /** Bezpečné čítanie atribútu pre `in`/porovnania (chýbajúci atribút = ""). */
 const str = (prop) => ["coalesce", ["get", prop], ""];
@@ -3545,13 +3551,13 @@ export const ROAD_DEFS = [
   ["primary", "Cesty I. triedy", ["primary"], "primary", "roadCasing",
     [[6, 0.36], [8, 0.65], [10, 1.9], [14, 5.2], [16, 12.5], [20, 112]], 2.4, 6],
   ["secondary", "Cesty II. triedy", ["secondary"], "secondary", "roadCasing",
-    [[8, 0.4], [10, 0.7], [12, 2], [14, 5], [16, 12], [20, 108]], 2, 8],
+    [[8, 0.4], [10, 0.7], [11, 1.6], [12, 3], [14, 5], [16, 12], [20, 108]], 2, 8],
   ["tertiary", "Cesty III. triedy", ["tertiary"], "secondary", "roadCasing",
-    [[9, 0.35], [11, 1.9], [12, 2.75], [13, 3.5], [14, 4.75], [15, 7.5], [16, 12.5], [20, 90]], 1.8, 9],
+    [[9, 0.35], [11, 2.4], [12, 2.75], [13, 3.5], [14, 4.75], [15, 7.5], [16, 12.5], [20, 90]], 1.8, 9],
   // `living_street` schéma nevydáva – `highway=living_street` mapuje na
   // `minor` rovnako ako `residential` a `unclassified`.
   ["minor", "Miestne cesty", ["minor", "raceway", "busway", "bus_guideway"], "minor", "roadCasing",
-    [[11, 0.3], [12, 0.6], [13, 1.3], [14, 1.6], [15, 3.9], [16, 8], [20, 81]], 1.6, 11],
+    [[11, 0.3], [12, 1.2], [13, 1.3], [14, 1.6], [15, 3.9], [16, 8], [20, 81]], 1.6, 11],
   ["service", "Účelové cesty", ["service"], "service", "roadCasing",
     [[12, 0.3], [13, 0.5], [14, 1], [15, 2.5], [16, 5.25], [20, 54]], 1.2, 12],
   ["pedestrian", "Pešie zóny", ["pedestrian"], "pedestrian", "roadCasing",

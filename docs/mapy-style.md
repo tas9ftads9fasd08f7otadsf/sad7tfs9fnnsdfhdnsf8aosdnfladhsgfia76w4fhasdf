@@ -36,6 +36,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Intermittent streams | dashed blue, dashes twice their gaps | `waterway-minor-intermittent` | follows | 594 |
 | Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
 | State border | opaque light grey `#d1d4c3` band ~11 px at z14 with a dark `#64655b` dash-dot line ~1.5 px | `boundary-country`, `boundary-country-line` | follows | 596 |
+| Road edges far out | from z12 secondary roads edged olive `#ccbf35`, tertiary roads grey-brown `#b5ab92`, from z13 town streets `#c2b79b`, ~1 px a side; a secondary road 3.5 px of yellow at z13 | `ROAD_CASING_FAR`, `ROAD_CASING_EDGE_FAR`, `road-*-casing` colours | follows | 599 |
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
 | Paved tracks | z15 a solid brown `#9d9377` line ~1.5 px; from z16 a light `#ececf1` lane between brown `#9e9477` edges, ~3.5 px in all | `road-track__var1` (`surface=paved`) and its outline | follows | 598 |
 | Memorials, graves | none at z15 | POI | follows | |
