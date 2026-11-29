@@ -155,7 +155,8 @@ test("a contour label is the bare height in bold", () => {
   });
   const label = withContours.layers.find((l) => l.id === "contour-label").layout;
   assert.doesNotMatch(JSON.stringify(label["text-field"]), / m"/);
-  assert.deepEqual(label["text-font"], ["Noto Sans Bold"]);
+  // 607 Mapy's heights are bold only far out
+  assert.deepEqual(label["text-font"][2], ["literal", ["Noto Sans Bold"]]);
 });
 
 // 554 Mapy draws a wall as a thin grey line with ticks along it, ours was a thick brown line

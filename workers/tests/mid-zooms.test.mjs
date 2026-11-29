@@ -21,8 +21,11 @@ const byId = (id) => style.layers.find((l) => l.id === id);
 test("the trail halo and index contours wait, height labels are sparse", () => {
   assert.ok(byId("trail-halo").minzoom >= OVERVIEW_DETAIL_Z + 2);
   assert.ok(byId("contour-major").minzoom >= OVERVIEW_DETAIL_Z + 1);
-  assert.equal(byId("contour-label").layout["symbol-spacing"], CONTOUR_LABEL_SPACING);
+  // 607 sparse to Mapy's z15; closer in Mapy writes every index line's height
+  const spacing = byId("contour-label").layout["symbol-spacing"];
+  assert.equal(spacing[2], CONTOUR_LABEL_SPACING);
   assert.ok(CONTOUR_LABEL_SPACING >= 600);
+  assert.ok(spacing[3] >= 14, "sparse up to Mapy's z15");
 });
 
 // 477 memorials and graves crowded town centres at Mapy's z15

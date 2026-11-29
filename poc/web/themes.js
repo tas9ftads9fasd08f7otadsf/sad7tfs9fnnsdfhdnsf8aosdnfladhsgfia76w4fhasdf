@@ -253,7 +253,7 @@ export const THEMES = {
     winterSports: "#e0eef6",
     contour: "#8b8676",
     contourMajor: "#77725f",
-    contourText: "#525a48",
+    contourText: "#5e6656",
     rockArea: "#9c9286",
     rockPattern: "#6b6154",
     // prvky mimo schémy OpenMapTiles (workers/features/features.yml)
@@ -1683,6 +1683,10 @@ export const INTERMITTENT_DASH = [3, 1.5];
 
 /** Px between heights on one contour; Mapy writes one or two per screen. */
 export const CONTOUR_LABEL_SPACING = 600;
+/** From this zoom a height is written in the regular weight, as on Mapy. */
+export const CONTOUR_LABEL_PLAIN_Z = 14;
+/** Close up the heights repeat this often along a line. */
+export const CONTOUR_LABEL_SPACING_NEAR = 300;
 /** Mapy.com's contours: every 10 m, every 50 m stronger and named, all from its z13. */
 export const CONTOUR_STEP_M = 10;
 export const CONTOUR_INDEX_M = 50;
@@ -4528,9 +4532,12 @@ export function buildStyle({
           "symbol-placement": "line",
           // `ele` môže z GDALu prísť ako desatinné číslo
           "text-field": ["to-string", ["round", ele]],
-          "text-font": BOLD,
+          // 607 Mapy's heights are bold far out and plain from its z15
+          "text-font": ["step", ["zoom"], ["literal", BOLD], CONTOUR_LABEL_PLAIN_Z, ["literal", REG]],
           "text-size": zl(CONTOUR_LABEL_SIZE),
-          "symbol-spacing": CONTOUR_LABEL_SPACING,
+          // 607 sparse far out; Mapy writes every index line's height close up
+          "symbol-spacing": ["step", ["zoom"], CONTOUR_LABEL_SPACING, CONTOUR_LABEL_PLAIN_Z,
+            CONTOUR_LABEL_SPACING_NEAR],
           "text-max-angle": 25,
           "text-padding": 8,
           "text-keep-upright": !uphill

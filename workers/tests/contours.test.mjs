@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildStyle, normalizeOverrides, CONTOUR_MIN_Z, CONTOUR_LABEL_MIN_Z } from "../../poc/web/themes.js";
+import {
+  buildStyle, normalizeOverrides, CONTOUR_MIN_Z, CONTOUR_LABEL_MIN_Z, CONTOUR_LABEL_PLAIN_Z
+} from "../../poc/web/themes.js";
 import { valueAtZoom } from "../../poc/web/layer-style.js";
 import { styleSpec, NEEDS_SPEC } from "./spec.mjs";
 
@@ -56,9 +58,19 @@ test("heights have no white rim and the lines are stronger than before", () => {
   const layer = (id) => tuned.layers.find((l) => l.id === id);
   for (const id of ["contour-label", "contour-label-upright"]) {
     assert.equal(layer(id).paint["text-halo-width"], undefined, id);
-    assert.deepEqual(layer(id).layout["text-font"], ["Noto Sans Bold"], id);
+    // 607 bold far out; plain from Mapy's z15, where its heights are a regular weight
+    assert.deepEqual(layer(id).layout["text-font"],
+      ["step", ["zoom"], ["literal", ["Noto Sans Bold"]], CONTOUR_LABEL_PLAIN_Z, ["literal", ["Noto Sans Regular"]]], id);
   }
   const at16 = (id, prop) => valueAtZoom(layer(id).paint[prop], 16);
   assert.ok(at16("contour-minor", "line-opacity") >= 0.3);
   assert.ok(at16("contour-major", "line-opacity") >= 0.45);
+});
+
+// 607 Mapy writes a height in #5e6656, plain from its z15, with half the ink of our bold
+test("a height is Mapy's grey, bold far out and plain close up", () => {
+  const label = byId("contour-label");
+  assert.equal(label.paint["text-color"], "#5e6656");
+  assert.equal(CONTOUR_LABEL_PLAIN_Z, 14, "Mapy's z15");
+  assert.ok(CONTOUR_LABEL_PLAIN_Z > CONTOUR_LABEL_MIN_Z, "bold where heights first appear");
 });
