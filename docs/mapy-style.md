@@ -36,6 +36,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
 | State border | opaque light grey `#d1d4c3` band ~11 px at z14 with a dark `#64655b` dash-dot line ~1.5 px | `boundary-country`, `boundary-country-line` | follows | 596 |
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
+| Paved tracks | z15 a solid brown `#9d9377` line ~1.5 px; from z16 a light `#ececf1` lane between brown `#9e9477` edges, ~3.5 px in all | `road-track__var1` (`surface=paved`) and its outline | follows | 598 |
 | Memorials, graves | none at z15 | POI | follows | |
 
 Add a row for each element you compare, followed or not; "to do" rows are the next work.
