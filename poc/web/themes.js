@@ -3660,6 +3660,9 @@ export const ALPINE_PATH_DASH = [0, 2.5];
 /** Wide enough to cover the base map's dashed path beneath. */
 export const ALPINE_PATH_HALO = [[14, 3], [16, 4], [20, 9.5]];
 
+/** Light on 3D buildings: walls come out Mapy's soft `#bfb8a9` edge, not a dark band. */
+export const BUILDING_LIGHT = 0.15;
+
 export const SHIELD_DEFS = [
   ["motorway", "Štítky diaľnic a rýchlostných ciest", ["motorway", "trunk"],
     "shieldMotorway", 7, "shield", "shieldText", "shieldBorder"],
@@ -3810,6 +3813,8 @@ export function buildStyle({
 
   const style = {
     version: 8,
+    // 604 the default light (0.5) shaded walls almost black; Mapy's buildings cast a soft edge
+    light: { anchor: "viewport", color: "#ffffff", intensity: BUILDING_LIGHT },
     name: name || `FricoMaps – ${c.label}`,
     metadata: {
       "frico:theme": theme,
