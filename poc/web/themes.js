@@ -3642,6 +3642,11 @@ export function ferrataGrade(scale) {
 // top, right, bottom, left around the number: Mapy's box is 25 × 16 px around "503"
 export const SHIELD_PADDING = [1, 3, 1, 3];
 
+/** Spacing of national road numbers along a road, by zoom. */
+export const SHIELD_SPACING = [[7, 260], [12, 290], [16, 350]];
+/** E-road numbers: far enough apart to fall between the national ones. */
+export const EURO_SHIELD_SPACING = [[7, 450], [12, 500], [16, 600]];
+
 /** Bend a stream's name may follow between letters, in degrees. */
 export const WATERWAY_NAME_MAX_ANGLE = 70;
 
@@ -3664,16 +3669,17 @@ export const ALPINE_PATH_HALO = [[14, 3], [16, 4], [20, 9.5]];
 export const BUILDING_LIGHT = 0.15;
 
 export const SHIELD_DEFS = [
+  // 605 first in the list, so placed last: an E 575 shield took R7's place, Mapy shows both
+  // európska cesta je iné číslo než národné, nie jeho náhrada – kreslia sa
+  // obe. Preto sa nefiltruje podľa `class`, ale podľa siete v `route_*`.
+  ["euro", "Štítky európskych ciest (E75)", null,
+    "shieldEuro", 8, "shield", "shieldText", "shieldBorder", EURO_NETWORK],
   ["motorway", "Štítky diaľnic a rýchlostných ciest", ["motorway", "trunk"],
     "shieldMotorway", 7, "shield", "shieldText", "shieldBorder"],
   ["primary", "Štítky ciest I. triedy", ["primary"],
     "shieldPrimary", 8, "shield", "shieldText", "shieldBorder"],
   ["secondary", "Štítky ciest II. a III. triedy", ["secondary", "tertiary"],
-    "shieldSecondary", 10, "shield", "shieldTextDark", "shieldBorderDark"],
-  // európska cesta je iné číslo než národné, nie jeho náhrada – kreslia sa
-  // obe. Preto sa nefiltruje podľa `class`, ale podľa siete v `route_*`.
-  ["euro", "Štítky európskych ciest (E75)", null,
-    "shieldEuro", 8, "shield", "shieldText", "shieldBorder", EURO_NETWORK]
+    "shieldSecondary", 10, "shield", "shieldTextDark", "shieldBorderDark"]
 ];
 
 /**
@@ -6454,15 +6460,14 @@ export function buildStyle({
         layout: {
           "symbol-placement": "line",
           // číslo cesty je značka – má sa dať prečítať kdekoľvek na nej
-          "symbol-spacing": zl([[7, 260], [12, 290], [16, 350]]),
+          // 605 a wider spacing puts the E-road number between the national ones, as on Mapy
+          "symbol-spacing": network ? zl(EURO_SHIELD_SPACING) : zl(SHIELD_SPACING),
           "text-field": network ? routeRef(network) : ["get", "ref"],
           "text-font": BOLD,
           "text-size": zl([[7, 9], [12, 10], [16, 12]]),
           "text-rotation-alignment": "viewport",
           "text-pitch-alignment": "viewport",
           "text-padding": 2,
-          // E-štítok sedí pod národným: na tom istom úseku sú obe čísla
-          ...(network ? { "text-offset": [0, 1.5] } : {}),
           ...(shieldIcon
             ? {
                 "icon-image": shieldIcon,
@@ -6951,8 +6956,9 @@ export function buildStyle({
       minzoom: 9,
       // von idú všetky triedy, čo prídu ako línia – hrebeň, areta aj bralo;
       // `cliff` tu chýbal, takže každá hrana dostala trojuholníček vrcholu
-      // 602 Mapy draws no unnamed peak; ours left a bare triangle on every knoll
-      filter: ["all", ["!", ["in", str("class"), ["literal", PEAK_LINE_CLASSES]]], ["!=", nameExpr, ""]],
+      // 602 Mapy draws no bare peak; one with a height but no name keeps triangle and height
+      filter: ["all", ["!", ["in", str("class"), ["literal", PEAK_LINE_CLASSES]]],
+        ["any", ["!=", nameExpr, ""], ["has", "ele"]]],
       layout: {
         "icon-image": [
           "case",

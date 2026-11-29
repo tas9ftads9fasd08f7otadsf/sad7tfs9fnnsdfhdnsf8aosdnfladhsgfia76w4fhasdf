@@ -30,6 +30,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Railway | grey `#717170` band with white dashes in its middle, dash = gap ≈ 4× dash width; ~4 px at z12, ~2.5 px per track at z14, ~4.5 px at z16 | `rail-bg`, `rail-hatch` (dash `rail-centre`) | follows | 575 |
 | Road numbers | motorways and first- and second-class roads numbered; third-class roads (four digits) never | `road-shield-*`; hiking map gates `tertiary` off | follows | 576 |
 | Road-number shields | first- and second-class roads alike: blue `#4a7fc1` box, white ring, darker rim, white number, ~25 × 16 px around "503" at z15; from z12 | `route-shield-*` `sk:primary`, `sk:regional`, `SHIELD_PADDING` | follows from z13; to do: our tiles name these roads only from style z12 (Mapy's z13) | 597 |
+| E-road numbers | green `E 575` between the national numbers along the same road, never on top of them | `road-shield-euro`, placed after the national ones, `EURO_SHIELD_SPACING` | follows; on a short stretch only the national number fits | 605 |
 | Vineyards | pale green with small vine icons about 20 px apart from z13 | `landcover-vineyard-icons` from z12, pattern tile 20 px | follows | 577 |
 | Town points of interest | restaurants, shops, offices, companies, toilets only from z18; huts, water, churches, museums earlier | `TOWN_CLASSES` gated to style z17 | follows; drinking water kept for hikers | 592 |
 | Fences | from z16 a thin grey `#929292` line, ~1 px | `feature-fence` from z15 | follows; we draw every garden fence OSM has | 591 |
@@ -40,7 +41,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
 | Climbing routes, alpine paths | from z15 a grey `#8a8566` dotted line (dots ~1.5 px, ~4 px apart) for `climbing=route`, alpine `sac_scale` and poor `trail_visibility`; named in grey along it close up (Martinovka on Gerlach); crags, ice falls and boulders not drawn | `path-alpine`, `path-alpine-halo`, `path-alpine-name` from the paths package | follows; a light halo hides the base map's dashes | 603 |
 | Closed paths and tracks | from z15 small red `×` with a white halo along a path or track with `access=no` (NPR Roštún) | `road-closed-mark` | follows | 602 |
-| Peaks | only named, name and height together; nothing where the name doesn't fit | `mountain-peak` | follows; Mapy's serif italic needs a serif font we don't serve | 602 |
+| Peaks | named with height, or a height alone ("501"); nothing where the label doesn't fit | `mountain-peak` | follows; Mapy's serif italic needs a serif font we don't serve | 602, 605 |
 | Stream names in forests | serif blue italic along winding forest streams, before a reserve's name | `water-pkg-waterway-name`, reserve names placed below it | names more streams (Sološnický potok); to do: Parná in NPR Roštún still unnamed | 602 |
 | Route names | "Cesta hrdinov SNP" in the trail's colour along it from z15 | `trail-hiking-label` | to do: ours rarely places it | |
 | Via ferratas | from z14 red `#c90000` dots ~2.5 px along each section, a square red badge with a ladder and the grade (A, B, B+, C from `via_ferrata_scale` 1, 2, 2+, 3); where badges crowd the hardest stays | `feature-via-ferrata`, `feature-via-ferrata-grade` from the features package | follows, without the ladder | 601 |
