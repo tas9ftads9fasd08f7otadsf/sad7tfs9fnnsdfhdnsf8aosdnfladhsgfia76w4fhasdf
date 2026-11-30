@@ -182,3 +182,10 @@ class EveryLimit(unittest.TestCase):
     def test_and_the_dead_end_sign(self):
         used = sp.with_computed("sk", {})
         self.assertEqual(sp.needed("sk", used).get("sk.ts.dead-end"), "information/dead-end")
+
+    # 612 TestFlight AAMD: against a one-way the card drew our red disc, not Slovakia's sign
+    def test_and_the_route_signs_the_app_draws(self):
+        needed = sp.needed("sk", sp.with_computed("sk", {}))
+        self.assertEqual(needed.get("sk.ts.no-entry"), "regulatory/no-entry")
+        for side in ("", "-left", "-right"):
+            self.assertEqual(needed.get(f"sk.ts.one-way-road{side}"), f"information/one-way-road{side}")

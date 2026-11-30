@@ -14,6 +14,9 @@ from signs import MAPPING, folders, generic  # noqa: E402
 
 # `speed.py`'s dead-end sign, drawn as the country's `<cc>.ts.dead-end`
 DEAD_END = "information/dead-end"
+# the app's route signs (rikimaps `RouteSigns.countryFolders`): no node has to name them
+ROUTE_SIGNS = ("regulatory/no-entry", "information/one-way-road",
+               "information/one-way-road-left", "information/one-way-road-right")
 
 # side of the box a sign fits in, at 1x
 SIDE = 24
@@ -37,12 +40,13 @@ def needed(country, used, mapping=MAPPING):
 
 
 def with_computed(country, used, mapping=MAPPING):
-    """`used` plus each speed limit and the dead-end sign: the map draws computed signs no node names."""
+    """`used` plus each limit, the dead-end and the route signs: drawn though no node names them."""
     out = dict(used)
     for name in supported(country, mapping):
         if ".ts.maxspeed-" in name and not name.endswith("_end"):
             out.setdefault(name, 0)
-    out.setdefault(generic(country, DEAD_END), 0)
+    for folder in (DEAD_END, *ROUTE_SIGNS):
+        out.setdefault(generic(country, folder), 0)
     return out
 
 
