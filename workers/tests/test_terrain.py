@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 import unittest.mock
+from concurrent.futures import ThreadPoolExecutor
 
 from load import needs, needs_cmd, worker
 
@@ -429,3 +430,45 @@ class WarpWithoutListing(unittest.TestCase):
             with unittest.mock.patch.dict(os.environ, {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}):
                 tiles.warp_level(dem, out, minx, miny, maxx, maxy, 64, 32, "average")
             self.assertEqual(os.path.getsize(out), 64 * 32 * 4)
+
+
+# 611 the advanced height model took 85–107 min a region on one of four cores
+class TilesOnEveryCore(unittest.TestCase):
+    @needs("numpy")
+    def test_threaded_fill_matches_serial(self):
+        import numpy as np
+
+        height = worker("terrain/height.py")
+        rng = np.random.default_rng(611)
+        grid = (300 + 50 * rng.random((300, 400))).astype("<f4")
+        missing = np.zeros(grid.shape, bool)
+        missing[:, 350:] = True
+        missing[250:, :] = True
+        missing[rng.random(grid.shape) < 0.05] = True
+        serial = height.fill_nodata(grid, missing)
+        with ThreadPoolExecutor(4) as pool:
+            threaded = height.fill_nodata(grid, missing, pool)
+        np.testing.assert_array_equal(serial, threaded)
+        self.assertFalse((threaded <= height.NODATA + 1).any())
+        np.testing.assert_array_equal(threaded[~missing], grid[~missing])
+
+    @needs("numpy")
+    def test_the_warp_uses_every_core(self):
+        tiles = worker("terrain/tiles.py")
+        done = subprocess.CompletedProcess([], 0, "", "")
+        with unittest.mock.patch.object(tiles.subprocess, "run", return_value=done) as run:
+            tiles.warp_level("dem.tif", "/tmp/x.raw", 0, 0, 1, 1, 8, 8, "average")
+        cmd = run.call_args.args[0]
+        self.assertIn("-multi", cmd)
+        self.assertEqual(cmd[cmd.index("-wo") + 1], "NUM_THREADS=ALL_CPUS")
+
+    @needs("numpy", "PIL")
+    def test_a_tile_is_written_with_its_size(self):
+        import numpy as np
+
+        tiles = worker("terrain/tiles.py")
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "16", "3", "5.webp")
+            heights = np.full((tiles.TILE, tiles.TILE), 412.5, "<f4")
+            size = tiles.write_tile((path, heights, None), tiles.webp_rgb, None, 6)
+            self.assertEqual(os.path.getsize(path), size)
