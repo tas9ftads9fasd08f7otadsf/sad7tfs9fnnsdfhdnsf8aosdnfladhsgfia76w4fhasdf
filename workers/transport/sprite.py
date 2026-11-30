@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """A region's signs, mapped by `road-signs.json` to traffic-signs images → sprite `{region}-roadsigns`."""
+
 import argparse
 import io
 import json
@@ -14,6 +15,13 @@ from signs import MAPPING, folders, generic  # noqa: E402
 
 # `speed.py`'s dead-end sign, drawn as the country's `<cc>.ts.dead-end`
 DEAD_END = "information/dead-end"
+# the app's route signs (rikimaps `RouteSigns.countryFolders`): no node has to name them
+ROUTE_SIGNS = (
+    "regulatory/no-entry",
+    "information/one-way-road",
+    "information/one-way-road-left",
+    "information/one-way-road-right",
+)
 
 # side of the box a sign fits in, at 1x
 SIDE = 24
@@ -37,12 +45,13 @@ def needed(country, used, mapping=MAPPING):
 
 
 def with_computed(country, used, mapping=MAPPING):
-    """`used` plus each speed limit and the dead-end sign: the map draws computed signs no node names."""
+    """`used` plus each limit, the dead-end and the route signs: drawn though no node names them."""
     out = dict(used)
     for name in supported(country, mapping):
         if ".ts.maxspeed-" in name and not name.endswith("_end"):
             out.setdefault(name, 0)
-    out.setdefault(generic(country, DEAD_END), 0)
+    for folder in (DEAD_END, *ROUTE_SIGNS):
+        out.setdefault(generic(country, folder), 0)
     return out
 
 
@@ -60,8 +69,9 @@ def entries(root, country, used, mapping=MAPPING):
             image = os.path.join(folder, country, (json.load(f).get("image") or {}).get("file") or "")
         if not os.path.isfile(image):
             continue
-        entry = out.setdefault(image, {"names": [], "sign": sign, "uses": 0,
-                                       "label": labels(folder, slug, sign, translated)})
+        entry = out.setdefault(
+            image, {"names": [], "sign": sign, "uses": 0, "label": labels(folder, slug, sign, translated)}
+        )
         entry["names"].append(name)
         entry["uses"] += used[name]
     return out
@@ -107,9 +117,11 @@ def raster(path, side):
     from PIL import Image
 
     if path.endswith(".svg"):
-        png = subprocess.run(["rsvg-convert", "-w", str(side), "-h", str(side),
-                              "--keep-aspect-ratio", path],
-                             check=True, capture_output=True).stdout
+        png = subprocess.run(
+            ["rsvg-convert", "-w", str(side), "-h", str(side), "--keep-aspect-ratio", path],
+            check=True,
+            capture_output=True,
+        ).stdout
         return Image.open(io.BytesIO(png)).convert("RGBA")
     img = Image.open(path).convert("RGBA")
     if max(img.size) < side:
@@ -143,10 +155,19 @@ def write(found, base, width=1024):
             sheet.paste(img, (cx, cy))
             e = found[path]
             for name in e["names"]:
-                index.setdefault(name, {"x": cx, "y": cy, "width": img.width,
-                                        "height": img.height, "pixelRatio": ratio,
-                                        "category": e["sign"].split("/")[0], "uses": e["uses"],
-                                        "label": e["label"]})
+                index.setdefault(
+                    name,
+                    {
+                        "x": cx,
+                        "y": cy,
+                        "width": img.width,
+                        "height": img.height,
+                        "pixelRatio": ratio,
+                        "category": e["sign"].split("/")[0],
+                        "uses": e["uses"],
+                        "label": e["label"],
+                    },
+                )
         sheet.save(f"{base}{suffix}.png", optimize=True)
         with open(f"{base}{suffix}.json", "w", encoding="utf-8") as f:
             json.dump(index, f, indent=1, sort_keys=True)
@@ -157,8 +178,7 @@ def write(found, base, width=1024):
 def plain_svg(path):
     """The SVG re-drawn by rsvg in Cairo's shape, its glyphs as plain groups."""
     # the app's renderer refuses an unnamed group in `<defs>` and draws no `<symbol>`
-    svg = subprocess.run(["rsvg-convert", "-f", "svg", path],
-                         check=True, capture_output=True, text=True).stdout
+    svg = subprocess.run(["rsvg-convert", "-f", "svg", path], check=True, capture_output=True, text=True).stdout
     svg = re.sub(r"<defs>\s*<g>(.*?)</g>\s*</defs>", r"<defs>\1</defs>", svg, flags=re.S)
     svg = re.sub(r"<symbol\b([^>]*)>", r"<g\1>", svg).replace("</symbol>", "</g>")
     return re.sub(r">\s+<", "><", svg)
@@ -191,8 +211,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--country", required=True)
     ap.add_argument("--used", required=True, help="the region's names, `signs.py --names`")
-    ap.add_argument("--folders", action="store_true",
-                    help="print the collection folders to fetch, one per line, and stop")
+    ap.add_argument(
+        "--folders", action="store_true", help="print the collection folders to fetch, one per line, and stop"
+    )
     ap.add_argument("--signs", help="checkout of skifahrer/traffic-signs")
     ap.add_argument("--out", help="base name, without .json/.png")
     a = ap.parse_args()
@@ -210,8 +231,7 @@ def main():
     n = write(found, a.out)
     vectors = write_svg(found, a.out)
     names = sum(len(v["names"]) for v in found.values())
-    print(f"Road signs {a.country}: {n} images, {names} names → {a.out}.json/.png (+@2x, @4x),"
-          f" {vectors} SVGs")
+    print(f"Road signs {a.country}: {n} images, {names} names → {a.out}.json/.png (+@2x, @4x), {vectors} SVGs")
 
 
 if __name__ == "__main__":
