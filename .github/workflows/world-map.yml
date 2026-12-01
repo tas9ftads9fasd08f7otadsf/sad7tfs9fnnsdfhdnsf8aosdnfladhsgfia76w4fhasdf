@@ -78,12 +78,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Planetiler needs Java 21, the runner defaults to 17
-      - name: Setup Java 21
+      # Planetiler needs Java 25, the runner defaults to 17
+      - name: Setup Java 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       # weekly key without `restore-keys`; the variant is in it, `basic` caches only three sources
       - name: Sources key
