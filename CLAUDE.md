@@ -38,7 +38,7 @@ docstring is one sentence; English. No history, examples, commented-out code or 
 separators. Directives, shebangs and licence headers are exempt.
 
 `tools/ready/` but `custom/` is the same in all nine repos: change it in all, then this sha256 of
-its files: sha256 `927fce1ca0c1690ecd1be305d7efd92687c340be0d01727726c9516006793a34`.
+its files: sha256 `00526dc54d278481b778861b759bbd0b855f824fce5dfd19c26f4a12dfe08a50`.
 
 # Maptiles
 

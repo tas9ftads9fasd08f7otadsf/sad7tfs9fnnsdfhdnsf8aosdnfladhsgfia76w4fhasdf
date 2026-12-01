@@ -32,6 +32,10 @@ class JudgingTests(unittest.TestCase):
         self.assertIsNone(branch.branch_fault("bug/buildings-stand-at-zoom-17"))
         # 3538 a hang fix books on a hang branch
         self.assertIsNone(branch.branch_fault("hang/tones-off-main"))
+        # 3981 bugfix/ beside bug/, and docs/ and plan/ as before
+        for kind in ("bugfix", "docs", "plan"):
+            with self.subTest(kind):
+                self.assertIsNone(branch.branch_fault(f"{kind}/the-store-opens"))
         for wrong in ("master", "main", "", "claude/fix-things", "bug/", "buildings"):
             with self.subTest(wrong):
                 self.assertIsNotNone(branch.branch_fault(wrong))
@@ -508,21 +512,24 @@ class StateTests(unittest.TestCase):
     def deleted(self):
         return [asked[2].rsplit("/", 1)[-1] for asked in self.asked if asked[:2] == ["-X", "DELETE"]]
 
-    # 3955
+    # 3955 red first, green last; 3980 every state its own colour, and none passes for done
     def test_the_palette_runs_from_red_to_green(self):
-        hues = []
-        for name, _ in states.LABELS:
+        def hue(name):
             red, green, blue = (int(states.colour(name)[at : at + 2], 16) / 255 for at in (0, 2, 4))
-            hues.append(colorsys.rgb_to_hls(red, green, blue)[0] * 360)
+            return colorsys.rgb_to_hls(red, green, blue)[0] * 360
+
         self.assertEqual(states.LABELS[0][0], "blocked")
         self.assertEqual(states.LABELS[-1][0], "done-full")
-        self.assertAlmostEqual(hues[0], 0, delta=1)
-        # 3968 what ready passed is green, and the states stop short of it
-        self.assertAlmostEqual(hues[-1], 120, delta=1)
-        self.assertAlmostEqual(hues[-2], 120, delta=1)
-        self.assertLess(hues[len(states.NAMES) - 1], 110)
-        self.assertEqual(hues, sorted(hues))
+        self.assertAlmostEqual(hue("blocked"), 0, delta=1)
+        self.assertEqual(len(states.HUES), len(states.NAMES))
+        for name in states.NAMES:
+            with self.subTest(name):
+                self.assertFalse(90 <= hue(name) <= 160, "a state as green as done")
+        for name in ("done-basic", "done-full"):
+            self.assertAlmostEqual(hue(name), 122, delta=5)
         self.assertEqual(len({states.colour(name) for name, _ in states.LABELS}), len(states.LABELS))
+        steps = [h if h <= 90 else 450 - h for h in map(hue, states.NAMES)]
+        self.assertEqual(steps, sorted(steps), "the states step from red towards green in order")
 
     # 3968 where a PR was booked has a colour of its own: cloud light blue, a Mac near white
     def test_the_places_have_their_colours(self):
