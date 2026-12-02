@@ -28,6 +28,7 @@ import struct
 import subprocess
 import sys
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -155,13 +156,20 @@ def is_flat(heights, px_m):
     return float(np.abs(np.diff(heights, axis=1)).max()) <= cap and float(np.abs(np.diff(heights, axis=0)).max()) <= cap
 
 
+def warp_env():
+    """The environment for gdalwarp, which can't write ENVI when told every folder is empty."""
+    env = dict(os.environ)
+    if env.get("GDAL_DISABLE_READDIR_ON_OPEN", "").upper() == "EMPTY_DIR":
+        env["GDAL_DISABLE_READDIR_ON_OPEN"] = "TRUE"
+    return env
+
+
 def warp_level(dem, path, minx, miny, maxx, maxy, width, height, resample):
     """Resample the DEM to a grid aligned to the zoom's tiles."""
     # Float32 keeps the fraction; a zero nodata was sea level and made a wall
-    subprocess.run(
+    done = subprocess.run(
         [
             "gdalwarp",
-            "-q",
             "-overwrite",
             "-t_srs",
             "EPSG:3857",
@@ -172,6 +180,10 @@ def warp_level(dem, path, minx, miny, maxx, maxy, width, height, resample):
             str(height),
             "-r",
             resample,
+            # 611 the warp of a z16 strip took a fifth of the run on one of four cores
+            "-multi",
+            "-wo",
+            "NUM_THREADS=ALL_CPUS",
             "-ot",
             "Float32",
             "-dstnodata",
@@ -181,8 +193,26 @@ def warp_level(dem, path, minx, miny, maxx, maxy, width, height, resample):
             dem,
             path,
         ],
-        check=True,
+        capture_output=True,
+        text=True,
+        env=warp_env(),
     )
+    # the output is shown only on failure: a run printed none and left nothing to go on
+    if done.returncode:
+        said = (done.stderr + done.stdout).strip()[-2000:] or "(gdalwarp printed nothing)"
+        raise RuntimeError(f"gdalwarp to {path} failed with exit {done.returncode}: {said}")
+
+
+def write_tile(job, encode, plane, bits):
+    """Encode one tile and write it; returns its size in bytes."""
+    path, heights, ground = job
+    if ground is not None:
+        heights = off_the_plane(heights, ground, plane, bits)
+    data = encode(terrarium(heights, bits))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(data)
+    return len(data)
 
 
 def load_mask(poly, bbox):
@@ -350,6 +380,8 @@ def main():
         flush=True,
     )
 
+    # threads, not processes: the encoders release the GIL and a strip is too big to copy
+    pool = ThreadPoolExecutor(max_workers=os.cpu_count() or 1)
     for z in range(args.minzoom, args.maxzoom + 1):
         x0, x1, y0, y1 = tile_range(z, w, s, e, n)
         px_m = tile_m_per_px(z, lat)
@@ -390,7 +422,7 @@ def main():
             grid = np.fromfile("/tmp/level.raw", dtype="<f4").reshape(height, width)
             # `missing` is kept apart: a filled grid can't be told from a real one
             missing = grid <= NODATA + 1.0
-            grid = fill_nodata(grid, missing)
+            grid = fill_nodata(grid, missing, pool)
 
             # a negative `--edge` keeps the plane's wall inside: the app draws no `outside` fill
             keep = None
@@ -417,6 +449,7 @@ def main():
                 home = rm.pixel_mask(state, (minx, miny, maxx, maxy), width, height, grow=args.edge)
                 grid, ground = fill_abroad(grid, keep, home, fill, fill <= NODATA + 1.0)
 
+            jobs = []
             for ty in range(ry, ry_end + 1):
                 for tx in range(x0, x1 + 1):
                     # checked here, not before the warp: the warp runs on the whole strip
@@ -445,19 +478,17 @@ def main():
                     if not args.keep_flat and z > args.minzoom and is_flat(heights, px_m):
                         flat += 1
                         continue
-                    d = os.path.join(args.out, str(z), str(tx))
-                    os.makedirs(d, exist_ok=True)
+                    tile_ground = None
                     if ground is not None:
                         tile_ground = ground[
                             (ty - ry) * TILE : (ty - ry + 1) * TILE, (tx - x0) * TILE : (tx - x0 + 1) * TILE
                         ]
-                        heights = off_the_plane(heights, tile_ground, plane, bits)
-                    data = encode(terrarium(heights, bits))
-                    with open(os.path.join(d, f"{ty}.{args.format}"), "wb") as f:
-                        f.write(data)
-                    zbytes += len(data)
-                    total_tiles += 1
-                    written += 1
+                    jobs.append((os.path.join(args.out, str(z), str(tx), f"{ty}.{args.format}"), heights, tile_ground))
+            # 611 one tile at a time left three of four cores idle for half the run
+            for size_written in pool.map(lambda j: write_tile(j, encode, plane, bits), jobs):
+                zbytes += size_written
+                total_tiles += 1
+                written += 1
         total_bytes += zbytes
         made = z
         in_plan = next(k for zz, k, _ in plan if zz == z)

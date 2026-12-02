@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Whoever runs Planetiler needs `actions/setup-java` in the job – and the same version.
 
-The JAR targets Java 21 and `ubuntu-latest` has 17, so without that step
+The JAR targets Java 25 and `ubuntu-latest` has 17, so without that step
 `java -jar` doesn't start. `setup-java` is an action and can't move into bash.
 
   1. every job running Planetiler (also through `workers/*.sh`) has `setup-java`;

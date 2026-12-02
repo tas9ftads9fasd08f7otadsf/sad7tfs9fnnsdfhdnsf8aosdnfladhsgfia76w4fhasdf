@@ -28,11 +28,13 @@ test("contours fade from z14 and orchards are a plain variant", () => {
   assert.ok(L["landcover-garden"].variants.some((v) => v.values.includes("orchard")));
 });
 
-// 455 a secondary road has no dark edge at Mapy's z13
-test("a secondary road's casing is its own colour at z12", () => {
+// 455 a secondary road had no dark edge at Mapy's z13
+// 599 Mapy now edges it in olive from its z12: 2 px of #ccbf35 a side at z13 near Pezinok
+test("a secondary road's casing is its own colour far out, olive from z11", () => {
   const casing = byId("road-secondary-casing").paint["line-color"];
-  assert.equal(valueAtZoom(casing, 12), valueAtZoom(byId("road-secondary").paint["line-color"], 12));
-  assert.notEqual(valueAtZoom(casing, 14), valueAtZoom(byId("road-secondary").paint["line-color"], 14));
+  const fill = byId("road-secondary").paint["line-color"];
+  assert.equal(valueAtZoom(casing, 10), valueAtZoom(fill, 10));
+  for (const z of [11, 12, 14]) assert.notEqual(valueAtZoom(casing, z), valueAtZoom(fill, z), `z${z}`);
 });
 
 // 455 power lines wait for z13 on the default map

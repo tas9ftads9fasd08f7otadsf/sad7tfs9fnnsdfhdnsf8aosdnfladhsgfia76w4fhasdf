@@ -352,7 +352,7 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           FILES=(out/*.tif)
-          echo "Uploading ${#FILES[@]} files to store $STORE…"
+          echo "Uploading ${#FILES[@]} files to store ${STORE}…"
           python3 workers/drive/store.py --put --store="$STORE" \
             --file="${FILES[*]}" --file="out/${{ steps.meta.outputs.meta }}" \
             --note="From DMR 5.0 in ETRS89, read over HTTP Range. Source: ÚGKK SR, free to use with attribution."

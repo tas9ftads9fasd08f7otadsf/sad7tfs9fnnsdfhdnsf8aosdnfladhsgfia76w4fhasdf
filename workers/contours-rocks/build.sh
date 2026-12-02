@@ -166,7 +166,7 @@ else
   case "$SMOOTH" in ''|*[!0-9.]*) SMOOTH=0 ;; esac
   if [ "${SMOOTH%%.*}" -gt 0 ] 2>/dev/null; then
     RES=$(python3 -c "print(f'{$SMOOTH / 3600:.8f}')")
-    echo "DEM coarsening: ${SMOOTH}″ (grid $RES°)"
+    echo "DEM coarsening: ${SMOOTH}″ (grid ${RES}°)"
     python3 workers/lib/watch.py --label="DEM clip" --watch-file=work/clip.tif \
       -- gdalwarp -overwrite -te "$W" "$S" "$E" "$N" "${CUT[@]}" \
          -tr "$RES" "$RES" -r average "$CONTOUR_VRT" work/clip.tif

@@ -17,11 +17,13 @@ const style = buildStyle({
 const paint = style.layers.find((l) => l.id === "hillshade").paint;
 const alpha = (hex) => parseInt(hex.slice(7, 9), 16) / 255;
 
-// 571 the owner: Mapy's shaded slopes are darker; ours were 12 levels lighter at its z13
-test("shaded slopes are as dark as Mapy's far out and lighten close up", () => {
-  assert.ok(alpha(paint["hillshade-shadow-color"]) >= 0.75, paint["hillshade-shadow-color"]);
+// 593 measured at four Malé Karpaty places, Mapy z13–z17: its shadows are strong far out
+// and light close up; 588's dark curve was 12–24 levels too dark from Mapy's z15
+test("shaded slopes are as dark as Mapy's at each zoom: strong far out, light close up", () => {
+  assert.ok(alpha(paint["hillshade-shadow-color"]) >= 0.85, paint["hillshade-shadow-color"]);
   const at = (z) => valueAtZoom(paint["hillshade-exaggeration"], z);
-  assert.ok(at(12) >= 0.85, `z12 ${at(12)}`);
-  assert.ok(at(13) >= 0.75, `z13 ${at(13)}`);
-  assert.ok(at(16) < at(13), "lighter close up, as on Mapy");
+  assert.ok(at(12) >= 0.85, `Mapy's z13 ${at(12)}`);
+  assert.ok(at(13) >= 0.5 && at(13) <= 0.6, `Mapy's z14 ${at(13)}`);
+  for (const z of [14, 15]) assert.ok(at(z) >= 0.4 && at(z) <= 0.5, `z${z} ${at(z)}`);
+  assert.ok(at(16) <= 0.45, `Mapy's z17 ${at(16)}`);
 });

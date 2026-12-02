@@ -54,7 +54,10 @@ export const TOWN_CLASSES = [
   "board", "clinic", "pharmacy", "fast_food", "bar", "nightclub", "beer", "pub", "cafe",
   "alcohol_shop", "bakery", "butcher", "fire_station", "police", "town_hall", "courthouse",
   "community_centre", "library", "books", "art_gallery", "stadium", "pitch", "playground",
-  "waste_basket", "dormitory", "charging_station", "laundry"
+  "waste_basket", "dormitory", "charging_station", "laundry",
+  // Mapy shows none of these in a village at its z15 to z17
+  "restaurant", "ice_cream", "office", "company", "veterinary", "bicycle", "bicycle_rental",
+  "toilets"
 ];
 /** Style zoom (Mapy's z18) from which the default map shows them. */
 export const TOWN_POI_Z = 17;
@@ -74,6 +77,8 @@ const OTHER_TRAILS = /^trail-(hiking|bicycle|mtb|horse)(-icon|-mark|-label)?$/;
 const SKI_TRAILS = /^trail-ski(-icon|-mark|-label)?$/;
 /** Všetky značené trasy vrátane podkladu pod pásikmi. */
 const ALL_TRAILS = /^trail-/;
+/** Style zoom (Mapy's z16) from which the hiking map draws fences. */
+export const FENCE_MIN_Z = 15;
 /** Past the deepest zoom any map draws: a class gated from here never shows. */
 const NEVER_Z = 25;
 /** Style zoom (Mapy's z12) where the default map adds paths, local trails and minor peaks. */
@@ -123,7 +128,9 @@ export const MAP_TYPES = [
       // na turistickej mape patria k tomu najužitočnejšiemu, takže ostávajú
       // tak, ako ich dáva štýl. Ploty naopak až celkom zblízka, inak by
       // z okrajov obcí bola šeď.
-      { match: { id: BARRIERS }, minzoomFloor: 16 },
+      { match: { id: ["feature-wall", "feature-hedge"] }, minzoomFloor: 16 },
+      // Mapy draws fences from its z16, thin and dark enough to read on a town's ground
+      { match: { id: "feature-fence" }, minzoomFloor: FENCE_MIN_Z },
       // a power line across open country isn't Mapy's overview
       { match: { id: INFRA }, minzoomFloor: 13 },
       // Chodníky sa objavia skôr než na základnej mape. Skaly tu pravidlo
@@ -145,6 +152,8 @@ export const MAP_TYPES = [
       { match: { id: "trail-halo" }, minzoom: OVERVIEW_DETAIL_Z + 2 },
       // Mapy's contours start at its z13; the index lines alone drew hundreds at its z12
       { match: { id: "contour-major" }, minzoomFloor: OVERVIEW_DETAIL_Z + 1 },
+      // 608 Mapy writes a hiking route's name, never its number; "0701" took the name's place
+      { match: { id: "trail-hiking-ref" }, visible: false },
       // Mapy numbers no third-class road at any zoom; ours wrote "1083" from its z13
       { match: { id: "road-shield-secondary" }, classesFrom: { minzoom: NEVER_Z, classes: ["tertiary"] } },
       // a town centre held 76 memorials and 18 graves at Mapy's z15, which shows none

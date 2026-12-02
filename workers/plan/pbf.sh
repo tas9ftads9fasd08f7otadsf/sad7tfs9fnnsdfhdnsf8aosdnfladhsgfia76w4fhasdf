@@ -65,7 +65,9 @@ if [ -n "$CUSTOM_URL" ]; then
   ISO=""
   ROUTING_AREA=""
   [ -n "$NAME" ] || NAME=$(basename "$CUSTOM_URL" .osm.pbf)
-  KEY=$(echo "$NAME" | LC_ALL=C.UTF-8 iconv -f utf8 -t ascii//TRANSLIT | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '_' | sed 's/^_//;s/_*$//')
+  # accents dropped by Python: glibc's and macOS's `iconv //TRANSLIT` disagree
+  KEY=$(python3 -c 'import sys, unicodedata as u; print("".join(c for c in u.normalize("NFKD", sys.argv[1]) if not u.combining(c)))' "$NAME" \
+    | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '_' | sed 's/^_//;s/_*$//')
   download "$CUSTOM_URL" || { echo "::error::Couldn't download $CUSTOM_URL"; exit 1; }
 
   BBOX="$OPT_CUSTOM_BBOX"
@@ -112,7 +114,7 @@ else
     if [ -z "$CACHED" ]; then
       outline_from data/region.osm.pbf
       if [ ! -s "$POLY" ]; then
-        echo "::error::The region outline ($POLY) is missing – without it the map “$NAME” would carry a strip beyond the state border, unseen from the run. workers/plan/region-poly.py makes it from the \`boundary=administrative\` relation in the downloaded PBF; when it found none, it said why a line above."
+        echo "::error::The region outline ($POLY) is missing – without it the map “${NAME}” would carry a strip beyond the state border, unseen from the run. workers/plan/region-poly.py makes it from the \`boundary=administrative\` relation in the downloaded PBF; when it found none, it said why a line above."
         exit 1
       fi
       need_osmium

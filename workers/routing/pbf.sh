@@ -58,7 +58,7 @@ else
   echo "::endgroup::"
 fi
 
-MB=$(( $(stat -c%s data/routing.osm.pbf) / 1048576 ))
+MB=$(( $(wc -c < data/routing.osm.pbf) / 1048576 ))  # not GNU `stat -c`: tests run it on a Mac
 echo "PBF for the graph: ${MB} MB"
 echo "pbf_mb=$MB" >> "$GITHUB_OUTPUT"
 printf '%s\t%s\t%s\t%s\n' "10" "PBF for the routing graph" "$(( $(date +%s) - T ))" \

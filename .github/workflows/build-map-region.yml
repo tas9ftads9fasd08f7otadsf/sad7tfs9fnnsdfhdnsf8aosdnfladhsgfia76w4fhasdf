@@ -224,6 +224,8 @@ jobs:
       opt_terrain_maxzoom: ${{ needs.plan.outputs.opt_terrain_maxzoom }}
       opt_terrain_frac_bits: ${{ needs.plan.outputs.opt_terrain_frac_bits }}
       opt_terrain_format: ${{ needs.plan.outputs.opt_terrain_format }}
+      opt_terrain_advanced: ${{ needs.plan.outputs.opt_terrain_advanced }}
+      opt_terrain_advanced_maxzoom: ${{ needs.plan.outputs.opt_terrain_advanced_maxzoom }}
       opt_contours_rebuild: ${{ needs.plan.outputs.opt_contours_rebuild }}
       opt_rocks_rebuild: ${{ needs.plan.outputs.opt_rocks_rebuild }}
       opt_terrain_rebuild: ${{ needs.plan.outputs.opt_terrain_rebuild }}
@@ -358,6 +360,8 @@ jobs:
       opt_terrain_maxzoom: ${{ steps.opts.outputs.opt_terrain_maxzoom }}
       opt_terrain_frac_bits: ${{ steps.opts.outputs.opt_terrain_frac_bits }}
       opt_terrain_format: ${{ steps.opts.outputs.opt_terrain_format }}
+      opt_terrain_advanced: ${{ steps.opts.outputs.opt_terrain_advanced }}
+      opt_terrain_advanced_maxzoom: ${{ steps.opts.outputs.opt_terrain_advanced_maxzoom }}
       opt_terrain_3d: ${{ steps.opts.outputs.opt_terrain_3d }}
       opt_rocks: ${{ steps.opts.outputs.opt_rocks }}
       opt_rock_slope: ${{ steps.opts.outputs.opt_rock_slope }}
@@ -578,11 +582,11 @@ jobs:
           name: region-poly
           path: data
 
-      - name: Setup Java 21
+      - name: Setup Java 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       - name: Planetiler cache (restore)
         id: planetiler-cache
@@ -675,11 +679,11 @@ jobs:
           name: region-poly
           path: data
 
-      - name: Setup Java 21
+      - name: Setup Java 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       - name: Planetiler cache (restore)
         id: planetiler-cache
@@ -902,11 +906,11 @@ jobs:
           name: region-poly
           path: data
 
-      - name: Setup Java 21
+      - name: Setup Java 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       # two steps, not one: saved right after the download, not only on success
       - name: Planetiler source data cache (restore)
@@ -1126,6 +1130,8 @@ jobs:
             --transport='${{ needs.transport.outputs.enabled || 'false' }}' \
             --transport-maxzoom='${{ needs.transport.outputs.maxzoom || '14' }}' \
             --road-signs='${{ needs.transport.outputs.roadsigns_enabled || 'false' }}' \
+            --paths='${{ needs.transport.outputs.paths_enabled || 'false' }}' \
+            --paths-maxzoom='${{ needs.transport.outputs.maxzoom || '14' }}' \
             --boundaries='${{ needs.boundaries.outputs.enabled || 'false' }}' \
             --boundaries-maxzoom='${{ needs.boundaries.outputs.maxzoom || '12' }}' \
             --water='${{ needs.water.outputs.enabled || 'false' }}' \
@@ -1248,6 +1254,18 @@ jobs:
           BUILDINGS: ${{ needs.settlements.outputs.enabled }}
           PAGES_BUILD_TYPE: ${{ needs.plan.outputs.pages_build_type }}
         run: workers/deploy/smoke-test.sh
+
+      # after Pages: the advanced height model is 1–3 GB, a package for Drive alone
+      - name: Add the advanced height model (Drive only)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: drive-terrain-advanced
+          path: _site
+      - name: Name the advanced height model in the manifest
+        env:
+          REGION_KEY: ${{ needs.plan.outputs.key }}
+        run: python3 workers/terrain/advanced-site.py --site=_site --region="$REGION_KEY"
 
       # after Pages: the cut doubles the base tiles, more than the page budget holds
       - name: Cut the base map's tiles and styles into its packages
@@ -1420,6 +1438,12 @@ jobs:
         with:
           name: cuts
           path: _site/tiles
+      - name: Collect the advanced height model
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: drive-terrain-advanced
+          path: _site
       - name: Pack and upload .aar to Drive
         id: publish
         env:

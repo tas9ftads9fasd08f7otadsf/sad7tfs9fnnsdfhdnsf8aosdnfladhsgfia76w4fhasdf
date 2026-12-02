@@ -1,9 +1,15 @@
 import io
+import json
 import math
 import os
+import subprocess
+import tempfile
+import time
 import unittest
+import unittest.mock
+from concurrent.futures import ThreadPoolExecutor
 
-from load import needs, worker
+from load import needs, needs_cmd, worker
 
 rmask = worker("lib/region-mask.py")
 SQUARE = [([(19.0, 49.0), (20.0, 49.0), (20.0, 50.0), (19.0, 50.0)], False)]
@@ -22,6 +28,28 @@ class RegionMask(unittest.TestCase):
         self.assertFalse(m.touches(20.2, 49.0, 20.4, 49.5))
         self.assertFalse(m.touches(30.0, 49.0, 31.0, 50.0))
         self.assertAlmostEqual(m.pct, 100 / 9, delta=1)
+
+    @needs("numpy")
+    def test_a_fine_outline_masks_in_seconds(self):
+        # 586 a full-detail region outline kept the terrain job in its mask for minutes
+        ring = [
+            (19.5 + 0.4 * math.cos(2 * math.pi * k / 20000), 49.5 + 0.4 * math.sin(2 * math.pi * k / 20000))
+            for k in range(20000)
+        ]
+        started = time.monotonic()
+        m = rmask.Mask([(ring, False)], (19.0, 49.0, 20.0, 50.0), cells=2048)
+        self.assertLess(time.monotonic() - started, 20)
+        self.assertAlmostEqual(m.pct, 100 * math.pi * 0.4**2, delta=0.5)
+
+    def test_numpy_and_plain_masks_agree(self):
+        # 586 the scanline grid must flag the cells the ray cast does, holes included
+        bbox = (18.0, 48.0, 21.0, 51.0)
+        fast = rmask._grid(WITH_HOLE, bbox, 48, 48)
+        plain = bytearray(48 * 48)
+        for j in range(48):
+            for i in range(48):
+                plain[j * 48 + i] = rmask.inside(WITH_HOLE, 18.0 + (i + 0.5) / 16, 48.0 + (j + 0.5) / 16)
+        self.assertEqual(fast, plain)
 
     def tile_at(self, z, lon, lat):
         n = 2**z
@@ -215,6 +243,14 @@ class TerrainTiles(unittest.TestCase):
         self.assertFalse(self.t.is_flat(hill, 10))
         self.assertFalse(self.t.is_flat(np.zeros((1, 4)), 10))
 
+    @needs_cmd("gdalwarp")
+    def test_a_failed_warp_says_why(self):
+        # 586 a failed warp in CI exited 1 with no word; its message must reach the log
+        with self.assertRaises(RuntimeError) as err:
+            self.t.warp_level("/nonexistent/all.vrt", os.devnull, 0, 0, 10, 10, 2, 2, "average")
+        self.assertIn("failed with exit", str(err.exception))
+        self.assertIn("/nonexistent/all.vrt", str(err.exception))
+
     def test_png_reads_back(self):
         from PIL import Image
 
@@ -308,3 +344,131 @@ class TerrainPlane(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AdvancedSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.a = worker("terrain/advanced-site.py")
+
+    def site(self, root, manifest=True, archive=True):
+        os.makedirs(os.path.join(root, "tiles"))
+        if manifest:
+            with open(os.path.join(root, "tiles", "manifest.json"), "w") as f:
+                json.dump({"regions": {"bratislavsky": {"pmtiles": "tiles/bratislavsky.pmtiles"}}}, f)
+        if archive:
+            head = bytearray(127)
+            head[:7] = b"PMTiles"
+            head[7] = 3
+            head[100], head[101] = 5, 16
+            with open(os.path.join(root, "tiles", "bratislavsky-terrain-advanced.pmtiles"), "wb") as f:
+                f.write(head)
+
+    def region(self, root):
+        return json.load(open(os.path.join(root, "tiles", "manifest.json")))["regions"]["bratislavsky"]
+
+    def test_the_manifest_names_the_advanced_file(self):
+        # 590 the advanced model joins `_site` after the Pages deploy, so packaging needs its key
+        with tempfile.TemporaryDirectory() as root:
+            self.site(root)
+            self.assertEqual(self.a.add(root, "bratislavsky"), 16)
+            reg = self.region(root)
+            self.assertEqual(reg["terrain_advanced"], "tiles/bratislavsky-terrain-advanced.pmtiles")
+            self.assertEqual(reg["terrain_advanced_maxzoom"], 16)
+            self.assertEqual(reg["pmtiles"], "tiles/bratislavsky.pmtiles")
+
+    def test_a_regeneration_without_a_manifest_gets_one(self):
+        # 590 regenerating the package alone has no `site.sh` manifest to add to
+        with tempfile.TemporaryDirectory() as root:
+            self.site(root, manifest=False)
+            self.assertEqual(self.a.add(root, "bratislavsky"), 16)
+            self.assertEqual(self.region(root)["terrain_advanced_maxzoom"], 16)
+
+    def test_without_the_file_the_manifest_stays(self):
+        # 590 a region without the advanced model must not point at a missing file
+        with tempfile.TemporaryDirectory() as root:
+            self.site(root, archive=False)
+            self.assertIsNone(self.a.add(root, "bratislavsky"))
+            self.assertNotIn("terrain_advanced", self.region(root))
+
+
+# 600 bug: with GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR gdalwarp lost its ENVI header, exit 1 unsaid
+class WarpWithoutListing(unittest.TestCase):
+    @needs("numpy")
+    def test_the_warp_never_gets_empty_dir(self):
+        tiles = worker("terrain/tiles.py")
+        with unittest.mock.patch.dict(os.environ, {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}):
+            self.assertEqual(tiles.warp_env()["GDAL_DISABLE_READDIR_ON_OPEN"], "TRUE")
+        with unittest.mock.patch.dict(os.environ, {"GDAL_DISABLE_READDIR_ON_OPEN": "NO"}):
+            self.assertEqual(tiles.warp_env()["GDAL_DISABLE_READDIR_ON_OPEN"], "NO")
+
+    def test_the_build_exports_no_empty_dir(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "terrain", "build.sh")) as f:
+            exports = [line for line in f if line.strip().startswith("export")]
+        self.assertFalse([line for line in exports if "EMPTY_DIR" in line])
+
+    @needs("numpy")
+    @needs_cmd("gdalwarp", "gdal_translate")
+    def test_a_warp_to_envi_works_under_empty_dir(self):
+        import numpy as np
+
+        tiles = worker("terrain/tiles.py")
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "src.raw")
+            (np.arange(200 * 100, dtype="<f4").reshape(100, 200) % 500).tofile(src)
+            with open(os.path.join(d, "src.hdr"), "w") as f:
+                f.write(
+                    "ENVI\nsamples = 200\nlines = 100\nbands = 1\nheader offset = 0\n"
+                    "file type = ENVI Standard\ndata type = 4\ninterleave = bsq\nbyte order = 0\n"
+                    "map info = {Geographic Lat/Lon, 1, 1, 17.0, 48.6, 0.01, 0.01, WGS-84}\n"
+                )
+            dem = os.path.join(d, "dem.tif")
+            subprocess.run(["gdal_translate", "-q", "-of", "GTiff", src, dem], check=True)
+            out = os.path.join(d, "edge.raw")
+            minx, maxx = tiles.merc_x(17.2), tiles.merc_x(18.8)
+            miny, maxy = tiles.merc_y(47.8), tiles.merc_y(48.4)
+            with unittest.mock.patch.dict(os.environ, {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}):
+                tiles.warp_level(dem, out, minx, miny, maxx, maxy, 64, 32, "average")
+            self.assertEqual(os.path.getsize(out), 64 * 32 * 4)
+
+
+# 611 the advanced height model took 85–107 min a region on one of four cores
+class TilesOnEveryCore(unittest.TestCase):
+    @needs("numpy")
+    def test_threaded_fill_matches_serial(self):
+        import numpy as np
+
+        height = worker("terrain/height.py")
+        rng = np.random.default_rng(611)
+        grid = (300 + 50 * rng.random((300, 400))).astype("<f4")
+        missing = np.zeros(grid.shape, bool)
+        missing[:, 350:] = True
+        missing[250:, :] = True
+        missing[rng.random(grid.shape) < 0.05] = True
+        serial = height.fill_nodata(grid, missing)
+        with ThreadPoolExecutor(4) as pool:
+            threaded = height.fill_nodata(grid, missing, pool)
+        np.testing.assert_array_equal(serial, threaded)
+        self.assertFalse((threaded <= height.NODATA + 1).any())
+        np.testing.assert_array_equal(threaded[~missing], grid[~missing])
+
+    @needs("numpy")
+    def test_the_warp_uses_every_core(self):
+        tiles = worker("terrain/tiles.py")
+        done = subprocess.CompletedProcess([], 0, "", "")
+        with unittest.mock.patch.object(tiles.subprocess, "run", return_value=done) as run:
+            tiles.warp_level("dem.tif", "/tmp/x.raw", 0, 0, 1, 1, 8, 8, "average")
+        cmd = run.call_args.args[0]
+        self.assertIn("-multi", cmd)
+        self.assertEqual(cmd[cmd.index("-wo") + 1], "NUM_THREADS=ALL_CPUS")
+
+    @needs("numpy", "PIL")
+    def test_a_tile_is_written_with_its_size(self):
+        import numpy as np
+
+        tiles = worker("terrain/tiles.py")
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "16", "3", "5.webp")
+            heights = np.full((tiles.TILE, tiles.TILE), 412.5, "<f4")
+            size = tiles.write_tile((path, heights, None), tiles.webp_rgb, None, 6)
+            self.assertEqual(os.path.getsize(path), size)

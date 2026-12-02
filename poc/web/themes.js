@@ -44,7 +44,8 @@ import { SHIELD_SHAPE_IDS } from "./shields.js";
 import {
   ROUTE_SHIELD_NETWORKS,
   routeShieldName,
-  routeShieldTextColor
+  routeShieldTextColor,
+  ferrataBadgeName
 } from "./route-shields.js";
 import {
   MAP_TYPE_IDS,
@@ -224,7 +225,8 @@ export const THEMES = {
     aerialwayCabin: "#ffffff",
     pier: "#e8e4dc",
     boundary: "#9e7bb5",
-    boundaryBand: "#4f7a3e",
+    boundaryBand: "#d1d4c3",
+    boundaryCountry: "#64655b",
     boundaryLocal: "#b8a0c8",
     placeText: "#333333",
     // Mapy sets a street name in pure black (darkest pixels #000000, ours were #605142)
@@ -237,6 +239,7 @@ export const THEMES = {
     peakText: "#251d12",
     geoText: "#6a6252",
     valleyText: "#453833",
+    localityText: "#585858",
     peakIcon: "#3a2e1c",
     aerodromeIcon: "#6a6a80",
     onewayIcon: "#8a7a6a",
@@ -250,7 +253,7 @@ export const THEMES = {
     winterSports: "#e0eef6",
     contour: "#8b8676",
     contourMajor: "#77725f",
-    contourText: "#525a48",
+    contourText: "#5e6656",
     rockArea: "#9c9286",
     rockPattern: "#6b6154",
     // prvky mimo schémy OpenMapTiles (workers/features/features.yml)
@@ -261,18 +264,22 @@ export const THEMES = {
     roadProposed: "#b0a48c",
     shieldMotorway: "#ba1e10",
     shieldEuro: "#008c27",
-    shieldPrimary: "#1f5aa6",
-    shieldSecondary: "#ffffff",
+    shieldPrimary: "#4a7fc1",
+    shieldSecondary: "#4a7fc1",
     shieldText: "#ffffff",
-    shieldTextDark: "#1a1a1a",
+    shieldTextDark: "#ffffff",
     shieldBorder: "#ffffff",
-    shieldBorderDark: "#3a3a3a",
+    shieldBorderDark: "#ffffff",
     parking: "#e8e4f0",
     farmyard: "#eee4d2",
     dam: "#b0a898",
     embankment: "#a89078",
     wall: "#8a7a66",
-    fence: "#a8a08e",
+    fence: "#929292",
+    alpinePath: "#8a8566",
+    alpinePathText: "#6b6b6b",
+    closedPath: "#d0605a",
+    viaFerrata: "#c90000",
     hedge: "#9dc088",
     // Mapy draws a power line a plain mid grey, not the lilac we had
     powerLine: "#a0a0a0",
@@ -325,8 +332,9 @@ export const THEMES = {
     cemetery: "#1a231c",
     hospital: "#281b20",
     school: "#242015",
-    military: "#3a3a38",
-    militaryBorder: "#8a8a86",
+    // 609 a lighter wash and band made an army area glow over the night land
+    military: "#0e0e0d",
+    militaryBorder: "#4a4a46",
     militaryText: "#8a8a86",
     quarry: "#242028",
     pitch: "#26281d",
@@ -367,7 +375,8 @@ export const THEMES = {
     aerialwayCabin: "#1a1a22",
     pier: "#2a2833",
     boundary: "#7a5f95",
-    boundaryBand: "#6a9a5a",
+    boundaryBand: "#4a4a48",
+    boundaryCountry: "#b0b0a8",
     boundaryLocal: "#5f4a75",
     placeText: "#c8c8d8",
     roadText: "#9a8f80",
@@ -379,6 +388,7 @@ export const THEMES = {
     peakText: "#a8a08a",
     geoText: "#a8a090",
     valleyText: "#b8ad98",
+    localityText: "#a0a0a0",
     peakIcon: "#b09a70",
     aerodromeIcon: "#8a8ab0",
     onewayIcon: "#7a7a90",
@@ -414,6 +424,10 @@ export const THEMES = {
     embankment: "#5a4c3e",
     wall: "#4e463a",
     fence: "#3e3a34",
+    alpinePath: "#a8a48a",
+    alpinePathText: "#b0b0b0",
+    closedPath: "#e07068",
+    viaFerrata: "#e0483c",
     hedge: "#2a4028",
     powerLine: "#4a4658",
     cutline: "#3a352c",
@@ -426,21 +440,22 @@ export const THEMES = {
     hillHighlight: "#4a4a605c",
     hillAccent: "#2a2a3a38",
     // v tmavej téme sú značky svetlejšie – čierna by na podklade zmizla
-    trailRed: "#ff6a6a",
-    trailBlue: "#7aa4ff",
-    trailGreen: "#5ecb6a",
-    trailYellow: "#ffd45a",
-    trailBlack: "#b4b4c2",
-    trailWhite: "#ffffff",
-    trailOrange: "#ffa350",
-    trailBrown: "#c48a5c",
-    trailPurple: "#c481e0",
-    trailGray: "#9c9caa",
-    trailHiking: "#e07a7a",
-    trailCycling: "#f07ad2",
-    trailMtb: "#b47ade",
-    trailSki: "#5ad0e8",
-    trailHorse: "#c0a070",
+    // 610 lighter than the land, not so bright that they glare over it
+    trailRed: "#d05a52",
+    trailBlue: "#5a80c8",
+    trailGreen: "#4ea85a",
+    trailYellow: "#d4b440",
+    trailBlack: "#9a9aa6",
+    trailWhite: "#c4c4cc",
+    trailOrange: "#d08a40",
+    trailBrown: "#a87a50",
+    trailPurple: "#9c70c0",
+    trailGray: "#82828e",
+    trailHiking: "#c06a6a",
+    trailCycling: "#c868ae",
+    trailMtb: "#9068b8",
+    trailSki: "#48a8c0",
+    trailHorse: "#a08860",
     trailHalo: "#14141f"
   },
   outdoor: {
@@ -504,7 +519,8 @@ export const THEMES = {
     aerialwayCabin: "#ffffff",
     pier: "#e0dac8",
     boundary: "#8a6aa0",
-    boundaryBand: "#4f7a3e",
+    boundaryBand: "#d1d4c3",
+    boundaryCountry: "#64655b",
     boundaryLocal: "#a880b8",
     placeText: "#2a2a1a",
     roadText: "#4a3a2a",
@@ -516,6 +532,7 @@ export const THEMES = {
     peakText: "#2a170a",
     geoText: "#5a4a2e",
     valleyText: "#45382e",
+    localityText: "#585858",
     peakIcon: "#4a2410",
     aerodromeIcon: "#4a5a7a",
     onewayIcon: "#6a5a45",
@@ -551,6 +568,10 @@ export const THEMES = {
     embankment: "#9a7f60",
     wall: "#7d6a52",
     fence: "#a09680",
+    alpinePath: "#7a7458",
+    alpinePathText: "#5e5a50",
+    closedPath: "#c0504a",
+    viaFerrata: "#b81c10",
     hedge: "#8ab86a",
     powerLine: "#8e8898",
     cutline: "#c2b596",
@@ -641,7 +662,8 @@ export const THEMES = {
     aerialwayCabin: "#f6efe4",
     pier: "#f0e6da",
     boundary: "#c090a8",
-    boundaryBand: "#7a9a6a",
+    boundaryBand: "#d6d2c4",
+    boundaryCountry: "#6a6458",
     boundaryLocal: "#c8a0b8",
     placeText: "#5a4a45",
     roadText: "#7a5a4a",
@@ -653,6 +675,7 @@ export const THEMES = {
     peakText: "#35271c",
     geoText: "#8a7362",
     valleyText: "#5a4a40",
+    localityText: "#5e5850",
     peakIcon: "#5a3f2a",
     aerodromeIcon: "#7a7a95",
     onewayIcon: "#a89080",
@@ -688,6 +711,10 @@ export const THEMES = {
     embankment: "#b89476",
     wall: "#a08a70",
     fence: "#c0b4a4",
+    alpinePath: "#8c8268",
+    alpinePathText: "#6e665a",
+    closedPath: "#c86058",
+    viaFerrata: "#c0302a",
     hedge: "#b0cc98",
     powerLine: "#b0a8b8",
     cutline: "#ddd0b8",
@@ -833,9 +860,9 @@ export const PALETTE_GROUPS = [
       ["shieldPrimary", "Štítok cesty I. triedy"],
       ["shieldSecondary", "Štítok cesty II./III. triedy"],
       ["shieldText", "Číslo na farebnom štítku"],
-      ["shieldTextDark", "Číslo na bielom štítku (II./III.)"],
+      ["shieldTextDark", "Číslo na štítku II./III. triedy"],
       ["shieldBorder", "Orámovanie farebného štítka"],
-      ["shieldBorderDark", "Orámovanie bieleho štítka (II./III.)"]
+      ["shieldBorderDark", "Orámovanie štítka II./III. triedy"]
     ]
   },
   {
@@ -905,6 +932,7 @@ export const PALETTE_GROUPS = [
     keys: [
       ["boundary", "Štátna / krajská hranica"],
       ["boundaryBand", "Pás pri štátnej hranici"],
+      ["boundaryCountry", "Štátna hranica"],
       ["boundaryLocal", "Okresná / obecná hranica"]
     ]
   },
@@ -916,6 +944,7 @@ export const PALETTE_GROUPS = [
       ["textHalo", "Obrys písmen (čitateľnosť)"],
       ["geoText", "Názov pohoria / oblasti"],
       ["valleyText", "Názov doliny"],
+      ["localityText", "Názov lokality"],
       ["poiText", "Popisok POI"],
       ["poiIcon", "Ikona POI"],
       ["poiIconHalo", "Obrys ikony POI"],
@@ -933,6 +962,10 @@ export const PALETTE_GROUPS = [
       ["embankment", "Násyp a zárez"],
       ["wall", "Múr a hradby"],
       ["fence", "Plot a zábradlie"],
+      ["alpinePath", "Horolezecký a vysokohorský chodník"],
+      ["alpinePathText", "Názov horolezeckého chodníka"],
+      ["closedPath", "Krížik na zakázanom chodníku"],
+      ["viaFerrata", "Ferrata – bodky a stupeň"],
       ["hedge", "Živý plot"],
       ["powerLine", "Elektrické vedenie"],
       ["cutline", "Priesek"],
@@ -1155,10 +1188,16 @@ const widen = (stops, extra) => stops.map(([z, w]) => [z, w + extra]);
 /** A road's border per side from `ROAD_CASING_FROM_Z`, in screen px as Mapy keeps it at every zoom. */
 export const ROAD_CASING_EDGE = { primary: 1.6, secondary: 1.6, tertiary: 1.6, minor: 1.25, service: 1.25, pedestrian: 1.75 };
 export const ROAD_CASING_FROM_Z = 13;
+/** Classes Mapy already edges further out, from this zoom, with a thinner edge per side. */
+export const ROAD_CASING_FAR = { secondary: 11, tertiary: 11, minor: 12 };
+export const ROAD_CASING_EDGE_FAR = 1.1;
+/** The zoom a class's casing turns from paper colour to an edge. */
+export const roadCasingFromZ = (id) => ROAD_CASING_FAR[id] ?? ROAD_CASING_FROM_Z;
 // below it the casing is the paper's colour, so a wider one would rub out what lies beside
 const casingStops = (id, stops, extra) => (ROAD_CASING_EDGE[id] === undefined
   ? widen(stops, extra)
-  : stops.map(([z, w]) => [z, w + (z >= ROAD_CASING_FROM_Z ? 2 * ROAD_CASING_EDGE[id] : extra)]));
+  : stops.map(([z, w]) => [z, w + (z >= ROAD_CASING_FROM_Z ? 2 * ROAD_CASING_EDGE[id]
+    : z >= roadCasingFromZ(id) ? 2 * ROAD_CASING_EDGE_FAR : extra)]));
 
 /** Bezpečné čítanie atribútu pre `in`/porovnania (chýbajúci atribút = ""). */
 const str = (prop) => ["coalesce", ["get", prop], ""];
@@ -1341,6 +1380,14 @@ export const VINEYARD_ICON_PX = 20;
 export const MILITARY_NAME_MIN_Z = 10;
 export const MILITARY_NAME_SIZE = [[10, 13], [11, 15], [13, 15], [14, 13]];
 export const MILITARY_RANGE_SIZE = [[10, 17], [11, 22]];
+
+/** Mapy.com's state border: an opaque light grey band and a dark dash-dot line on it. */
+export const STATE_BORDER_BAND = [[4, 2], [8, 4], [11, 8], [13, 12], [16, 15], [20, 20]];
+export const STATE_BORDER_DASH = [6, 2, 1, 2];
+
+/** Mapy.com names a locality from its z15. */
+export const LOCALITY_NAME_MIN_Z = 14;
+export const LOCALITY_TEXT_SIZE = [[14, 11.5], [17, 13]];
 
 /** Mapy.com names valleys from its z14, along the valley, letters well apart. */
 export const VALLEY_NAME_MIN_Z = 13;
@@ -1570,6 +1617,10 @@ export const TRAIL_TYPES = [
 ];
 
 export const TRAIL_TYPE_IDS = TRAIL_TYPES.map((t) => t.id);
+/** A trail's name sits this far (in ems) off its line, on its kind's side. */
+export const TRAIL_LABEL_OFFSET = 0.8;
+/** Kinds whose name Mapy writes after the route's number. */
+export const TRAIL_REF_WITH_NAME = ["bicycle", "mtb"];
 
 /** Route kinds Mapy draws solid where they run on a cycleway (`cycleway` in the tiles). */
 export const TRAIL_SOLID_ON_CYCLEWAY = ["bicycle"];
@@ -1633,9 +1684,15 @@ export function shieldShapeFor(id, fallback, overrides) {
 export const RIVER_WIDTH = [[8, 1], [11, 2.4], [12, 3], [16, 5], [20, 18]];
 export const STREAM_WIDTH = [[11, 0.7], [12, 1.2], [14, 1.6], [16, 2.4], [20, 7]];
 export const STREAM_MINZOOM = 11;
+/** Mapy's intermittent stream: dashes twice as long as their gaps, in line widths. */
+export const INTERMITTENT_DASH = [3, 1.5];
 
 /** Px between heights on one contour; Mapy writes one or two per screen. */
 export const CONTOUR_LABEL_SPACING = 600;
+/** From this zoom a height is written in the regular weight, as on Mapy. */
+export const CONTOUR_LABEL_PLAIN_Z = 14;
+/** Close up the heights repeat this often along a line. */
+export const CONTOUR_LABEL_SPACING_NEAR = 300;
 /** Mapy.com's contours: every 10 m, every 50 m stronger and named, all from its z13. */
 export const CONTOUR_STEP_M = 10;
 export const CONTOUR_INDEX_M = 50;
@@ -3525,13 +3582,13 @@ export const ROAD_DEFS = [
   ["primary", "Cesty I. triedy", ["primary"], "primary", "roadCasing",
     [[6, 0.36], [8, 0.65], [10, 1.9], [14, 5.2], [16, 12.5], [20, 112]], 2.4, 6],
   ["secondary", "Cesty II. triedy", ["secondary"], "secondary", "roadCasing",
-    [[8, 0.4], [10, 0.7], [12, 2], [14, 5], [16, 12], [20, 108]], 2, 8],
+    [[8, 0.4], [10, 0.7], [11, 1.6], [12, 3], [14, 5], [16, 12], [20, 108]], 2, 8],
   ["tertiary", "Cesty III. triedy", ["tertiary"], "secondary", "roadCasing",
-    [[9, 0.35], [11, 1.9], [12, 2.75], [13, 3.5], [14, 4.75], [15, 7.5], [16, 12.5], [20, 90]], 1.8, 9],
+    [[9, 0.35], [11, 2.4], [12, 2.75], [13, 3.5], [14, 4.75], [15, 7.5], [16, 12.5], [20, 90]], 1.8, 9],
   // `living_street` schéma nevydáva – `highway=living_street` mapuje na
   // `minor` rovnako ako `residential` a `unclassified`.
   ["minor", "Miestne cesty", ["minor", "raceway", "busway", "bus_guideway"], "minor", "roadCasing",
-    [[11, 0.3], [12, 0.6], [13, 1.3], [14, 1.6], [15, 3.9], [16, 8], [20, 81]], 1.6, 11],
+    [[11, 0.3], [12, 1.2], [13, 1.3], [14, 1.6], [15, 3.9], [16, 8], [20, 81]], 1.6, 11],
   ["service", "Účelové cesty", ["service"], "service", "roadCasing",
     [[12, 0.3], [13, 0.5], [14, 1], [15, 2.5], [16, 5.25], [20, 54]], 1.2, 12],
   ["pedestrian", "Pešie zóny", ["pedestrian"], "pedestrian", "roadCasing",
@@ -3577,17 +3634,62 @@ export const EURO_NETWORK = "e-road";
 /** Koľko `route_N_*` párov OpenMapTiles vydáva. */
 export const ROUTE_SLOTS = 6;
 
+/** Mapy.com shows a via ferrata from its z14. */
+export const VIA_FERRATA_MIN_Z = 13;
+/** Dot diameter by zoom: Mapy's dots are 2.5 px at its z17. */
+export const VIA_FERRATA_DOT = [[13, 1.6], [16, 2.5], [20, 5]];
+/** A zero dash with round caps is a dot; the gap is in dot widths, ~6 px at z16. */
+export const VIA_FERRATA_DASH = [0, 2.4];
+
+/** OSM's `via_ferrata_scale` 1–6 as the Hüsler letter A–F Mapy writes, a "+" kept. */
+export function ferrataGrade(scale) {
+  const s = ["to-string", scale];
+  return ["concat",
+    ["match", ["slice", s, 0, 1], "1", "A", "2", "B", "3", "C", "4", "D", "5", "E", "6", "F", ""],
+    ["slice", s, 1]];
+}
+
+// top, right, bottom, left around the number: Mapy's box is 25 × 16 px around "503"
+export const SHIELD_PADDING = [1, 3, 1, 3];
+
+/** Spacing of national road numbers along a road, by zoom. */
+export const SHIELD_SPACING = [[7, 260], [12, 290], [16, 350]];
+/** E-road numbers: far enough apart to fall between the national ones. */
+export const EURO_SHIELD_SPACING = [[7, 450], [12, 500], [16, 600]];
+
+/** Bend a stream's name may follow between letters, in degrees. */
+export const WATERWAY_NAME_MAX_ANGLE = 70;
+
+/** Mapy's mark on a path closed to walkers, from its z15. */
+export const CLOSED_PATH_MIN_Z = 14;
+
+/** `sac_scale` values Mapy draws as a dotted line rather than a path. */
+export const ALPINE_SAC_SCALES = ["demanding_alpine_hiking", "difficult_alpine_hiking"];
+/** Mapy dots them from its z15 and names them close up. */
+export const ALPINE_PATH_MIN_Z = 14;
+export const ALPINE_PATH_NAME_MIN_Z = 15;
+/** Dot size: Mapy's are 1.5 px at its z17. */
+export const ALPINE_PATH_DOT = [[14, 1.3], [16, 1.6], [20, 3]];
+/** A zero dash with round caps is a dot; Mapy's are about 4 px apart. */
+export const ALPINE_PATH_DASH = [0, 2.5];
+/** Wide enough to cover the base map's dashed path beneath. */
+export const ALPINE_PATH_HALO = [[14, 3], [16, 4], [20, 9.5]];
+
+/** Light on 3D buildings: walls come out Mapy's soft `#bfb8a9` edge, not a dark band. */
+export const BUILDING_LIGHT = 0.15;
+
 export const SHIELD_DEFS = [
+  // 605 first in the list, so placed last: an E 575 shield took R7's place, Mapy shows both
+  // európska cesta je iné číslo než národné, nie jeho náhrada – kreslia sa
+  // obe. Preto sa nefiltruje podľa `class`, ale podľa siete v `route_*`.
+  ["euro", "Štítky európskych ciest (E75)", null,
+    "shieldEuro", 8, "shield", "shieldText", "shieldBorder", EURO_NETWORK],
   ["motorway", "Štítky diaľnic a rýchlostných ciest", ["motorway", "trunk"],
     "shieldMotorway", 7, "shield", "shieldText", "shieldBorder"],
   ["primary", "Štítky ciest I. triedy", ["primary"],
     "shieldPrimary", 8, "shield", "shieldText", "shieldBorder"],
   ["secondary", "Štítky ciest II. a III. triedy", ["secondary", "tertiary"],
-    "shieldSecondary", 10, "shield", "shieldTextDark", "shieldBorderDark"],
-  // európska cesta je iné číslo než národné, nie jeho náhrada – kreslia sa
-  // obe. Preto sa nefiltruje podľa `class`, ale podľa siete v `route_*`.
-  ["euro", "Štítky európskych ciest (E75)", null,
-    "shieldEuro", 8, "shield", "shieldText", "shieldBorder", EURO_NETWORK]
+    "shieldSecondary", 10, "shield", "shieldTextDark", "shieldBorderDark"]
 ];
 
 /**
@@ -3616,6 +3718,8 @@ export const SHIELD_DEFS = [
  * @param {string} [opts.transportUrl] dopravná sieť (balík `cesty`); štýl z nej
  *                                    kreslí len obmedzenia na ceste
  * @param {number} [opts.transportMaxzoom]
+ * @param {string} [opts.pathsUrl]  chodníky (balík `chodníky`): náročnosť a lezecké cesty
+ * @param {number} [opts.pathsMaxzoom]
  * @param {boolean} [opts.roadSigns] vrstva `traffic_sign` (základná mapa aj cesty) má obrázky
  * @param {string} [opts.skiUrl]      lyžovanie a zima: zjazdovky, bežky a všetky lanovky v prevádzke
  * @param {number} [opts.skiMaxzoom]
@@ -3663,6 +3767,8 @@ export function buildStyle({
   pointsMaxzoom = 15,
   transportUrl = null,
   transportMaxzoom = 14,
+  pathsUrl = null,
+  pathsMaxzoom = 14,
   roadSigns = false,
   boundariesUrl = null,
   boundariesMaxzoom = 12,
@@ -3723,6 +3829,8 @@ export function buildStyle({
 
   const style = {
     version: 8,
+    // 604 the default light (0.5) shaded walls almost black; Mapy's buildings cast a soft edge
+    light: { anchor: "viewport", color: "#ffffff", intensity: BUILDING_LIGHT },
     name: name || `FricoMaps – ${c.label}`,
     metadata: {
       "frico:theme": theme,
@@ -3802,6 +3910,15 @@ export function buildStyle({
   }
   // dopravná sieť (balík `cesty`): štýl z nej kreslí obmedzenia na ceste a ulice
   // pred z12; ostatné čiary ciest sú v základnej mape.
+  if (pathsUrl) {
+    style.sources.paths = {
+      type: "vector",
+      url: pathsUrl,
+      maxzoom: pathsMaxzoom,
+      attribution:
+        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    };
+  }
   if (transportUrl) {
     style.sources.transport = {
       type: "vector",
@@ -4342,6 +4459,9 @@ export function buildStyle({
     },
     ["voda", "Rieky a kanály", "line", { "line-color": "river" }]
   );
+  const minorStream = ["in", str("class"), ["literal", ["stream", "ditch", "drain"]]];
+  // the base map says 1, the water package "yes"
+  const intermittent = ["in", ["to-string", ["get", "intermittent"]], ["literal", ["1", "yes"]]];
   add(
     {
       // potoky, priekopy – Mapy ich kreslí od svojho z12
@@ -4349,13 +4469,30 @@ export function buildStyle({
       type: "line",
       ...waterLines,
       minzoom: STREAM_MINZOOM,
-      filter: ["in", str("class"), ["literal", ["stream", "ditch", "drain"]]],
+      filter: ["all", minorStream, ["!", intermittent]],
       paint: {
         "line-color": c.river,
         "line-width": zw(STREAM_WIDTH)
       }
     },
     ["voda", "Potoky a priekopy", "line", { "line-color": "river" }]
+  );
+  // a stream that runs only part of the year is dashed, as on Mapy.com
+  add(
+    {
+      id: "waterway-minor-intermittent",
+      type: "line",
+      ...waterLines,
+      minzoom: STREAM_MINZOOM,
+      filter: ["all", minorStream, intermittent],
+      layout: { "line-cap": "butt" },
+      paint: {
+        "line-color": c.river,
+        "line-width": zw(STREAM_WIDTH),
+        "line-dasharray": INTERMITTENT_DASH
+      }
+    },
+    ["voda", "Občasné potoky", "line", { "line-color": "river" }]
   );
 
   // vrstevnice sú nad vodou a pod budovami a cestami, ale nad tieňovaním
@@ -4401,9 +4538,12 @@ export function buildStyle({
           "symbol-placement": "line",
           // `ele` môže z GDALu prísť ako desatinné číslo
           "text-field": ["to-string", ["round", ele]],
-          "text-font": BOLD,
+          // 607 Mapy's heights are bold far out and plain from its z15
+          "text-font": ["step", ["zoom"], ["literal", BOLD], CONTOUR_LABEL_PLAIN_Z, ["literal", REG]],
           "text-size": zl(CONTOUR_LABEL_SIZE),
-          "symbol-spacing": CONTOUR_LABEL_SPACING,
+          // 607 sparse far out; Mapy writes every index line's height close up
+          "symbol-spacing": ["step", ["zoom"], CONTOUR_LABEL_SPACING, CONTOUR_LABEL_PLAIN_Z,
+            CONTOUR_LABEL_SPACING_NEAR],
           "text-max-angle": 25,
           "text-padding": 8,
           "text-keep-upright": !uphill
@@ -5064,6 +5204,102 @@ export function buildStyle({
     );
   }
 
+  // 602 Mapy crosses out a path or track walkers may not use, as in a reserve's core zone
+  add(
+    {
+      id: "road-closed-mark",
+      type: "symbol",
+      "source-layer": "transportation",
+      minzoom: CLOSED_PATH_MIN_Z,
+      filter: ["all",
+        ["in", str("class"), ["literal", ["path", "track"]]],
+        ["==", str("access"), "no"],
+        ["!=", str("foot"), "yes"]],
+      layout: {
+        "symbol-placement": "line",
+        "symbol-spacing": zl([[14, 40], [17, 70]]),
+        "text-field": "\u00d7",
+        "text-font": BOLD,
+        "text-size": zl([[14, 10], [17, 13]]),
+        "text-rotation-alignment": "map",
+        "text-keep-upright": false,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      paint: {
+        "text-color": c.closedPath,
+        "text-halo-color": c.textHalo,
+        "text-halo-width": 1
+      }
+    },
+    ["cesty", "Zakázané chodníky a cesty", "text", { "text-color": "closedPath", "text-halo-color": "textHalo" }]
+  );
+
+  // 603 Mapy dots a climbing route or an alpine path and names it; ours was a plain path.
+  // The halo hides the base map's dashes along the same way: the base tiles can't tell it apart.
+  if (pathsUrl) {
+    const alpine = ["any",
+      ["==", str("climbing"), "route"],
+      ["in", str("sac_scale"), ["literal", ALPINE_SAC_SCALES]],
+      ["in", str("trail_visibility"), ["literal", ["bad", "horrible", "no"]]]];
+    add(
+      {
+        id: "path-alpine-halo",
+        type: "line",
+        source: "paths",
+        "source-layer": "paths",
+        minzoom: ALPINE_PATH_MIN_Z,
+        filter: alpine,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": c.background, "line-width": zl(ALPINE_PATH_HALO), "line-opacity": 0.85 }
+      },
+      ["cesty", "Horolezecké a vysokohorské chodníky – podklad", "line", { "line-color": "background" }]
+    );
+    add(
+      {
+        id: "path-alpine",
+        type: "line",
+        source: "paths",
+        "source-layer": "paths",
+        minzoom: ALPINE_PATH_MIN_Z,
+        filter: alpine,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": c.alpinePath,
+          "line-width": zl(ALPINE_PATH_DOT),
+          "line-dasharray": ALPINE_PATH_DASH
+        }
+      },
+      ["cesty", "Horolezecké a vysokohorské chodníky", "line", { "line-color": "alpinePath" }]
+    );
+    add(
+      {
+        id: "path-alpine-name",
+        type: "symbol",
+        source: "paths",
+        "source-layer": "paths",
+        minzoom: ALPINE_PATH_NAME_MIN_Z,
+        filter: ["all", alpine, ["has", "name"]],
+        layout: {
+          "symbol-placement": "line",
+          "symbol-spacing": 300,
+          "text-field": nameExpr,
+          "text-font": REG,
+          "text-size": zl([[15, 10], [18, 12]]),
+          "text-offset": [0, 0.8],
+          "text-max-angle": 40
+        },
+        paint: {
+          "text-color": c.alpinePathText,
+          "text-halo-color": c.textHalo,
+          "text-halo-width": 1.2
+        }
+      },
+      ["popisky", "Názvy horolezeckých chodníkov", "text",
+        { "text-color": "alpinePathText", "text-halo-color": "textHalo" }]
+    );
+  }
+
   // krajinné prvky (línie) z vlastného .pmtiles; nad cestami, lebo násyp
   // aj zárez sú hrany pri ceste
   if (featuresUrl) {
@@ -5124,7 +5360,7 @@ export function buildStyle({
       ["hedge", "Živé ploty", ["hedge"], "hedge",
         [[15, 0.9], [17, 1.8], [20, 4]], null, 15],
       ["fence", "Ploty a zábradlia", ["fence"], "fence",
-        [[15, 0.4], [17, 0.8], [20, 1.8]], null, 15],
+        [[15, 0.8], [17, 1.2], [20, 2.4]], null, 15],
       ["tree-row", "Stromoradia", ["tree_row"], "treeRow",
         [[14, 0.9], [16, 1.8], [20, 4]], [1, 1.5], 14],
       ["gully", "Výmole a zrázy", ["gully", "earth_bank"], "embankment",
@@ -5200,6 +5436,60 @@ export function buildStyle({
         }
       },
       ["prvky", "Napätie vedenia", "text", { "text-color": "powerLine", "text-halo-color": "textHalo" }]
+    );
+  }
+
+  // 601 Mapy.com draws a via ferrata as red dots and badges each section with its grade
+  if (featuresUrl) {
+    const ferrata = ["==", str("class"), "via_ferrata"];
+    add(
+      {
+        id: "feature-via-ferrata",
+        type: "line",
+        source: "features",
+        "source-layer": "feature_line",
+        minzoom: VIA_FERRATA_MIN_Z,
+        filter: ferrata,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": c.viaFerrata,
+          "line-width": zl(VIA_FERRATA_DOT),
+          "line-dasharray": VIA_FERRATA_DASH
+        }
+      },
+      ["prvky", "Ferraty", "line", { "line-color": "viaFerrata" }]
+    );
+    const badge = hasIcon(ferrataBadgeName()) ? ferrataBadgeName() : null;
+    add(
+      {
+        id: "feature-via-ferrata-grade",
+        type: "symbol",
+        source: "features",
+        "source-layer": "feature_line",
+        minzoom: VIA_FERRATA_MIN_Z,
+        filter: ["all", ["==", str("class"), "via_ferrata_grade"], ["has", "grade"]],
+        layout: {
+          // where badges crowd, the hardest section keeps its badge, as on Mapy
+          "symbol-sort-key": ["-", 0, ["to-number", ["slice", ["to-string", ["get", "grade"]], 0, 1], 0]],
+          "text-field": ferrataGrade(["get", "grade"]),
+          "text-font": BOLD,
+          "text-size": zl([[13, 9], [17, 11]]),
+          "text-rotation-alignment": "viewport",
+          "text-padding": 2,
+          ...(badge
+            ? {
+                "icon-image": badge,
+                "icon-text-fit": "both",
+                "icon-text-fit-padding": [1, 2, 1, 2],
+                "icon-rotation-alignment": "viewport"
+              }
+            : {})
+        },
+        paint: badge
+          ? { "text-color": "#ffffff" }
+          : { "text-color": "#ffffff", "text-halo-color": c.viaFerrata, "text-halo-width": 2.5 }
+      },
+      ["prvky", "Stupeň ferraty", "text", badge ? {} : { "text-halo-color": "viaFerrata" }]
     );
   }
 
@@ -5365,6 +5655,9 @@ export function buildStyle({
       ["get", "ref"],
       ""
     ];
+    // 608 Mapy writes a cycle route's number before its name: "047 Štefánikova cyklomagistrála"
+    const trailRefAndName = ["case", ["has", "ref"],
+      ["concat", ["get", "ref"], " ", ["get", "name"]], ["get", "name"]];
     // diaľkové trasy sa popisujú prednostne
     const trailSort = [
       "match",
@@ -5631,7 +5924,9 @@ export function buildStyle({
       );
     }
 
-    for (const { id, label, palette: paletteKey } of trailTypes) {
+    for (const { id, label, palette: paletteKey, side } of trailTypes) {
+      // 608 each kind on the side its stripe runs, so a hiking and a cycle name both fit
+      const labelOffset = [0, TRAIL_LABEL_OFFSET * (side ?? 1)];
       add(
         {
           id: `trail-${id}-label`,
@@ -5643,7 +5938,7 @@ export function buildStyle({
           filter: ["all", ["==", str("route"), id], ["has", "name"]],
           layout: {
             "symbol-placement": "line",
-            "text-field": trailLabel,
+            "text-field": TRAIL_REF_WITH_NAME.includes(id) ? trailRefAndName : trailLabel,
             "text-font": REG,
             "text-size": zl([[12, 9], [14, 10.5], [18, 13]]),
             // a route is a few hundred px long in a tile; at 420 most got no label at all
@@ -5652,7 +5947,7 @@ export function buildStyle({
             "text-max-angle": 90,
             "text-padding": 6,
             // popisok sa odsunie nabok, nech neleží na pásikoch
-            "text-offset": [0, 0.8],
+            "text-offset": labelOffset,
             "symbol-sort-key": trailSort
           },
           paint: {
@@ -5687,7 +5982,7 @@ export function buildStyle({
             "symbol-spacing": zl([[12, 170], [16, 230]]),
             "text-max-angle": TRAIL_REF_MAX_ANGLE,
             "text-padding": 6,
-            "text-offset": [0, 0.8],
+            "text-offset": labelOffset,
             "symbol-sort-key": trailSort
           },
           paint: {
@@ -5779,7 +6074,7 @@ export function buildStyle({
     },
     ["hranice", "Hranice krajov", "line", { "line-color": "boundary" }]
   );
-  // a soft band with a thin dashed line in it, as on Mapy; a solid line read as a road
+  // a light grey band with a dark dash-dot line on it, as on Mapy; a solid line read as a road
   add(
     {
       id: "boundary-country",
@@ -5788,9 +6083,9 @@ export function buildStyle({
       filter: ["<=", num("admin_level", 99), 2],
       paint: {
         "line-color": c.boundaryBand,
-        "line-width": zl([[4, 2], [8, 4], [12, 9], [14, 14], [20, 20]]),
-        "line-blur": zl([[4, 1], [12, 3], [20, 6]]),
-        "line-opacity": 0.45
+        "line-width": zl(STATE_BORDER_BAND),
+        "line-blur": 1,
+        "line-opacity": 0.9
       }
     },
     ["hranice", "Štátne hranice (pás)", "line", { "line-color": "boundaryBand" }]
@@ -5802,13 +6097,57 @@ export function buildStyle({
       "source-layer": "boundary",
       filter: ["<=", num("admin_level", 99), 2],
       paint: {
-        "line-color": c.boundary,
-        "line-width": zl([[4, 0.6], [12, 1.1], [20, 2]]),
-        "line-dasharray": [4, 2]
+        "line-color": c.boundaryCountry,
+        "line-width": zl([[4, 0.8], [11, 1.4], [14, 1.8], [20, 2.8]]),
+        "line-dasharray": STATE_BORDER_DASH
       }
     },
-    ["hranice", "Štátne hranice", "line", { "line-color": "boundary" }]
+    ["hranice", "Štátne hranice", "line", { "line-color": "boundaryCountry" }]
   );
+
+  // Slovak protection classes shortened as on the signs; buffer zones aren't named
+  const parkPrefix = [
+    "match", str("class"),
+    "národná_prírodná_rezervácia", "NPR ", "prírodná_rezervácia", "PR ",
+    "národná_prírodná_pamiatka", "NPP ", "prírodná_pamiatka", "PP ", "chránený_areál", "CHA ",
+    ""
+  ];
+  const CHKO_TITLE = "Chránená krajinná oblasť ";
+  // OSM spells the title out; Mapy writes "CHKO Východné Karpaty"
+  const parkName = ["case",
+    ["all", ["==", str("class"), "chránená_krajinná_oblasť"], ["in", CHKO_TITLE, nameExpr]],
+    ["concat", "CHKO ", ["slice", nameExpr, ["+", ["index-of", CHKO_TITLE, nameExpr], CHKO_TITLE.length]]],
+    ["==", str("class"), "chránená_krajinná_oblasť"], ["concat", "CHKO ", nameExpr],
+    ["concat", parkPrefix, nameExpr]];
+  const parkLabel = (id, minzoom, maxzoom, geometry) => add(
+    {
+      id,
+      type: "symbol",
+      "source-layer": "park",
+      filter: ["all", ["in", ["geometry-type"], ["literal", [geometry, `Multi${geometry}`]]],
+        PARK_MARKED],
+      minzoom,
+      ...(maxzoom ? { maxzoom } : {}),
+      layout: {
+        "text-field": parkName,
+        "text-font": ITAL,
+        "text-size": zl([[11, 10], [14, 12], [16, 14]]),
+        "text-max-width": 8,
+        "text-padding": 24
+      },
+      paint: {
+        "text-color": c.parkText,
+        "text-halo-color": c.textHalo,
+        "text-halo-width": 1.2
+      }
+    },
+    ["popisky", geometry === "Point" ? "Názvy chránených území" : "Názvy chránených území (v ploche)",
+      "text", { "text-color": "parkText", "text-halo-color": "textHalo" }]
+  );
+  // one label point per area from afar; close up the area names itself, as on Mapy.com
+  // 602 placed after stream names: Mapy keeps a stream's name where the reserve's would sit
+  parkLabel("park-name", 11, 13, "Point");
+  parkLabel("park-area-name", 13, null, "Polygon");
 
   // ================= popisky =================
   // pri balíku `vodstvo` sa tie isté mená kreslia z neho (meno je tam na
@@ -5828,6 +6167,8 @@ export function buildStyle({
         "text-field": nameExpr,
         "text-font": ITAL,
         "text-size": zl(size),
+        // a forest stream winds; Mapy names it all the same
+        "text-max-angle": WATERWAY_NAME_MAX_ANGLE,
         ...(extra.source || !waterUrl ? {} : { visibility: "none" })
       },
       paint: {
@@ -6040,48 +6381,6 @@ export function buildStyle({
     }
   }
 
-  // Slovak protection classes shortened as on the signs; buffer zones aren't named
-  const parkPrefix = [
-    "match", str("class"),
-    "národná_prírodná_rezervácia", "NPR ", "prírodná_rezervácia", "PR ",
-    "národná_prírodná_pamiatka", "NPP ", "prírodná_pamiatka", "PP ", "chránený_areál", "CHA ",
-    ""
-  ];
-  const CHKO_TITLE = "Chránená krajinná oblasť ";
-  // OSM spells the title out; Mapy writes "CHKO Východné Karpaty"
-  const parkName = ["case",
-    ["all", ["==", str("class"), "chránená_krajinná_oblasť"], ["in", CHKO_TITLE, nameExpr]],
-    ["concat", "CHKO ", ["slice", nameExpr, ["+", ["index-of", CHKO_TITLE, nameExpr], CHKO_TITLE.length]]],
-    ["==", str("class"), "chránená_krajinná_oblasť"], ["concat", "CHKO ", nameExpr],
-    ["concat", parkPrefix, nameExpr]];
-  const parkLabel = (id, minzoom, maxzoom, geometry) => add(
-    {
-      id,
-      type: "symbol",
-      "source-layer": "park",
-      filter: ["all", ["in", ["geometry-type"], ["literal", [geometry, `Multi${geometry}`]]],
-        PARK_MARKED],
-      minzoom,
-      ...(maxzoom ? { maxzoom } : {}),
-      layout: {
-        "text-field": parkName,
-        "text-font": ITAL,
-        "text-size": zl([[11, 10], [14, 12], [16, 14]]),
-        "text-max-width": 8,
-        "text-padding": 24
-      },
-      paint: {
-        "text-color": c.parkText,
-        "text-halo-color": c.textHalo,
-        "text-halo-width": 1.2
-      }
-    },
-    ["popisky", geometry === "Point" ? "Názvy chránených území" : "Názvy chránených území (v ploche)",
-      "text", { "text-color": "parkText", "text-halo-color": "textHalo" }]
-  );
-  // one label point per area from afar; close up the area names itself, as on Mapy.com
-  parkLabel("park-name", 11, 13, "Point");
-  parkLabel("park-area-name", 13, null, "Polygon");
 
   // štítky s číslom cesty. Idú pred `road-name` zámerne: MapLibre umiestňuje
   // popisky v poradí vrstiev a keď sa nezmestí meno aj číslo, má ostať číslo.
@@ -6179,21 +6478,20 @@ export function buildStyle({
         layout: {
           "symbol-placement": "line",
           // číslo cesty je značka – má sa dať prečítať kdekoľvek na nej
-          "symbol-spacing": zl([[7, 260], [12, 290], [16, 350]]),
+          // 605 a wider spacing puts the E-road number between the national ones, as on Mapy
+          "symbol-spacing": network ? zl(EURO_SHIELD_SPACING) : zl(SHIELD_SPACING),
           "text-field": network ? routeRef(network) : ["get", "ref"],
           "text-font": BOLD,
           "text-size": zl([[7, 9], [12, 10], [16, 12]]),
           "text-rotation-alignment": "viewport",
           "text-pitch-alignment": "viewport",
           "text-padding": 2,
-          // E-štítok sedí pod národným: na tom istom úseku sú obe čísla
-          ...(network ? { "text-offset": [0, 1.5] } : {}),
           ...(shieldIcon
             ? {
                 "icon-image": shieldIcon,
                 "icon-text-fit": "both",
                 // hore/dole menej, po stranách viac – rovnako miesta na oko
-                "icon-text-fit-padding": [3, 7, 3, 7],
+                "icon-text-fit-padding": SHIELD_PADDING,
                 "icon-rotation-alignment": "viewport",
                 "icon-pitch-alignment": "viewport"
               }
@@ -6676,7 +6974,9 @@ export function buildStyle({
       minzoom: 9,
       // von idú všetky triedy, čo prídu ako línia – hrebeň, areta aj bralo;
       // `cliff` tu chýbal, takže každá hrana dostala trojuholníček vrcholu
-      filter: ["!", ["in", str("class"), ["literal", PEAK_LINE_CLASSES]]],
+      // 602 Mapy draws no bare peak; one with a height but no name keeps triangle and height
+      filter: ["all", ["!", ["in", str("class"), ["literal", PEAK_LINE_CLASSES]]],
+        ["any", ["!=", nameExpr, ""], ["has", "ele"]]],
       layout: {
         "icon-image": [
           "case",
@@ -6698,7 +6998,8 @@ export function buildStyle({
         "text-size": zl([[9, 9.5], [14, 12.5], [20, 15]]),
         "text-line-height": 1.3,
         "text-anchor": "center",
-        "text-optional": true,
+        // 602 a peak whose name doesn't fit goes whole; a bare triangle said nothing, Mapy drops it
+        "text-optional": false,
         "symbol-sort-key": num("rank", 100)
       },
       paint: {
@@ -6884,6 +7185,29 @@ export function buildStyle({
         paint: valleyPaint
       },
       ["geo", "Doliny (balík názvy)", "text", valleyPalette]
+    );
+  }
+
+  // a named spot in the forest, in plain grey, as on Mapy.com from its z15
+  if (namesUrl) {
+    add(
+      {
+        id: "names-locality",
+        type: "symbol",
+        source: "names",
+        "source-layer": "area",
+        minzoom: LOCALITY_NAME_MIN_Z,
+        filter: ["==", str("class"), "locality"],
+        layout: {
+          "text-field": nameExpr,
+          "text-font": REG,
+          "text-size": zl(LOCALITY_TEXT_SIZE),
+          "text-max-width": 8,
+          "text-padding": 4
+        },
+        paint: { "text-color": c.localityText, "text-halo-color": c.textHalo, "text-halo-width": 1.4 }
+      },
+      ["geo", "Lokality (balík názvy)", "text", { "text-color": "localityText", "text-halo-color": "textHalo" }]
     );
   }
 
