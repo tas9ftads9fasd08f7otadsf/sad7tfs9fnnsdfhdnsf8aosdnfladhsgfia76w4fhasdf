@@ -150,7 +150,7 @@ jobs:
             vlastné|vlastne|custom)
               URL="$CUSTOM"; REL=dem-dmr35; LABEL="custom URL" ;;
             *)
-              echo "::error::Unknown “$WHAT”. Known: dmr35, sonny, sonny1, ugkk, dmr5, custom."
+              echo "::error::Unknown “${WHAT}”. Known: dmr35, sonny, sonny1, ugkk, dmr5, custom."
               exit 1 ;;
           esac
           # `custom_url` overrides the choice's URL
@@ -159,7 +159,7 @@ jobs:
           fi
           [ -n '${{ inputs.store }}' ] && REL='${{ inputs.store }}'
           if [ "$KEY" != "sonny" ] && [ "$KEY" != "sonny1" ] && [ -z "${URL//[[:space:]]/}" ]; then
-            echo "::error::“$KEY” needs a URL – fill in custom_url."
+            echo "::error::“${KEY}” needs a URL – fill in custom_url."
             exit 1
           fi
           {
