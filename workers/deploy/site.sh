@@ -50,7 +50,7 @@ if [ -d _site/styles ]; then
       else "false 0" end' _site/styles/*.json 2>/dev/null || echo "false 0")"
   case "$TERRAIN_3D" in true|false) ;; *) TERRAIN_3D=false; TERRAIN_EXAG=0 ;; esac
 fi
-echo "3D terrain in the style: $TERRAIN_3D (exaggeration $TERRAIN_EXAG×)"
+echo "3D terrain in the style: $TERRAIN_3D (exaggeration ${TERRAIN_EXAG}×)"
 
 # the app leaves the plane out where it cuts or merges two regions' heights
 DEM_PLANE=null

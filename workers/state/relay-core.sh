@@ -227,7 +227,7 @@ relay_main() {
   # end of the chain
   summary "**The batch is done.**"
   if [ "$FAILED" -gt 0 ]; then
-    echo "::error::The batch for $COUNTRY finished, but $FAILED region(s) failed – the country's map has a hole. The list is in the summary; run the failed regions again one by one with “$REGION_NAME”."
+    echo "::error::The batch for $COUNTRY finished, but $FAILED region(s) failed – the country's map has a hole. The list is in the summary; run the failed regions again one by one with “${REGION_NAME}”."
     exit 1
   fi
   log "The batch for $COUNTRY is done – every region passed."

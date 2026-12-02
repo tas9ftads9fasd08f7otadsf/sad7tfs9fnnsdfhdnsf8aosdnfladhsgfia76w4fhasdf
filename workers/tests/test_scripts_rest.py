@@ -40,7 +40,8 @@ class Guards(unittest.TestCase):
 
     def test_apple_archive_needs_aa_and_a_site(self):
         work = work_dir(self)
-        r = self.run_in(work, "workers/deploy/apple-archive.sh", PATH="/usr/bin:/bin")
+        # `/bin` alone: a Mac keeps `aa` in /usr/bin, and the guard is what's tested
+        r = self.run_in(work, "workers/deploy/apple-archive.sh", PATH="/bin")
         self.assertEqual(r.returncode, 1)
         self.assertIn("macos-15-intel", r.stdout)
         with Stubs(aa=[{"match": ".*"}]) as s:
