@@ -32,7 +32,7 @@ if [ -z "$BOX" ]; then
   exit 0
 fi
 
-BEFORE=$(stat -c%s "$PBF")
+BEFORE=$(wc -c < "$PBF")  # not GNU `stat -c`: the tests run this on a Mac too
 osmium extract --overwrite -s smart -b "$BOX" -o "${PBF%.osm.pbf}-cut.osm.pbf" "$PBF"
 mv "${PBF%.osm.pbf}-cut.osm.pbf" "$PBF"
-echo "Cut to region ($BOX): $(( BEFORE / 1048576 )) MB → $(( $(stat -c%s "$PBF") / 1048576 )) MB" >&2
+echo "Cut to region ($BOX): $(( BEFORE / 1048576 )) MB → $(( $(wc -c < "$PBF") / 1048576 )) MB" >&2

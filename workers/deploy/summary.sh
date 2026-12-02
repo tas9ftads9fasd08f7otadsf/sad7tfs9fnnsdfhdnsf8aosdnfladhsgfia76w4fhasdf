@@ -10,12 +10,14 @@
 set -uo pipefail
 S="$GITHUB_STEP_SUMMARY"
 hms() { printf '%d:%02d:%02d' $(( $1 / 3600 )) $(( $1 % 3600 / 60 )) $(( $1 % 60 )); }
+# GitHub's UTC timestamp as epoch seconds; GNU `date -d` first, BSD `date -j` on a Mac
+epoch() { date -d "$1" +%s 2>/dev/null || date -j -u -f '%Y-%m-%dT%H:%M:%SZ' "$1" +%s; }
 
 # the total is the workflow's time, not this job's – jobs run in parallel
 STARTED=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
   -q .run_started_at 2>/dev/null || echo '')
 if [ -n "$STARTED" ]; then
-  TOTAL=$(( $(date +%s) - $(date -d "$STARTED" +%s) ))
+  TOTAL=$(( $(date +%s) - $(epoch "$STARTED") ))
 else
   TOTAL=0
 fi
@@ -311,7 +313,7 @@ if [ -n "$FAILED" ]; then
   while IFS=$'\t' read -r jid jname jconcl jstart jend jstep jurl; do
     [ -n "${jname:-}" ] || continue
     if [ -n "${jstart:-}" ] && [ -n "${jend:-}" ]; then
-      TOOK=$(( $(date -d "$jend" +%s) - $(date -d "$jstart" +%s) ))
+      TOOK=$(( $(epoch "$jend") - $(epoch "$jstart") ))
     else
       TOOK=0
     fi

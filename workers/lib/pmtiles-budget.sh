@@ -22,7 +22,8 @@ pmtiles_in_budget() { # $1 schema $2 output $3 maxzoom $4 cap MB $5 floor $6 lab
       --min_feature_size_at_max_zoom=0 \
       --force
 
-    PM_MB=$(( $(stat -c%s "$2") / 1048576 ))
+    # `wc -c`, not GNU `stat -c`: the tests run this on a Mac too
+    PM_MB=$(( $(wc -c < "$2") / 1048576 ))
     echo "$6 maxzoom $PM_Z → ${PM_MB} MB (cap ${4} MB)"
 
     if [ "$PM_MB" -gt "$4" ]; then
