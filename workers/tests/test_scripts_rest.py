@@ -3,10 +3,8 @@ import os
 import shutil
 import subprocess
 import tempfile
-import time
 import unittest
 
-import mini_region
 from load import WORKERS, needs, needs_cmd
 from stubs import Stubs, shadow_workers
 

@@ -22,6 +22,7 @@ Quiet things:
      side, or archives quietly and forever go without it;
   7. a GitHub form can't read a list from a file, so it's written twice.
 """
+
 import json
 import os
 import re
@@ -45,8 +46,7 @@ GRAPH_SH = os.path.join(_WORKERS, "routing", "graph.sh")
 BUILD_SH = os.path.join(_WORKERS, "routing", "build.sh")
 
 # listed in graph.sh too on purpose: there the run is checked, here the script
-REQUIRED = ("valhalla_tiles.tar", "valhalla.json", "admins.sqlite",
-            "timezones.sqlite")
+REQUIRED = ("valhalla_tiles.tar", "valhalla.json", "admins.sqlite", "timezones.sqlite")
 
 bad = []
 
@@ -63,30 +63,38 @@ def national_graph(areas, regions, countries):
     for key, area in areas.items():
         rk = area.get("region_key")
         if rk not in regions:
-            err(rel_areas,
+            err(
+                rel_areas,
                 f"scope `{key}` has `region_key: {rk}`, which `regions` of map-settings.json "
                 f"lacks – `publish-map.py` couldn't build its Drive path from it "
-                f"and the package would end up in `other/`.")
+                f"and the package would end up in `other/`.",
+            )
             continue
         r = regions[rk]
         if r.get("admin_level") != 2:
-            err(rel_regions,
+            err(
+                rel_regions,
                 f"`{rk}` has `admin_level: {r.get('admin_level')}`. The graph isn't "
                 f"a region map – with another value `publish-map.py` would give it "
-                f"a region level it doesn't have.")
+                f"a region level it doesn't have.",
+            )
         if r.get("country") != rk:
-            err(rel_regions,
+            err(
+                rel_regions,
                 f"`{rk}` has `country: {r.get('country')}`, which ISN'T its key. "
                 f"At `admin_level: 2` `country` is also a node in `maps.json`, "
                 f"so two scopes with the same `country` OVERWRITE each other's "
                 f"item: both packages stay on Drive, the catalog knows the last "
-                f"one. Set `country: {rk}` – the same as `svet_basic`.")
+                f"one. Set `country: {rk}` – the same as `svet_basic`.",
+            )
         for c in area.get("countries") or []:
             if c not in countries:
-                err(rel_areas,
+                err(
+                    rel_areas,
                     f"scope `{key}` covers `{c}`, but the `vignettes` of `routing.json` don't "
                     f"know that country – the `vignettes` option asks nothing "
-                    f"there, and silence can't be told from “no vignette needed”.")
+                    f"there, and silence can't be told from “no vignette needed”.",
+                )
         if not area.get("pbf"):
             err(rel_areas, f"scope `{key}` has not a single PBF.")
 
@@ -96,74 +104,92 @@ def national_graph(areas, regions, countries):
         code = re.sub(r"^[ \t]*#.*$", "", pbf, flags=re.M)
         for wrong in ("osmium extract", "--polygon", "--bbox"):
             if wrong in code:
-                err("workers/routing/pbf.sh",
+                err(
+                    "workers/routing/pbf.sh",
                     f"the script cuts the PBF (`{wrong}`). The graph must not be "
                     f"built from a cutout: an edge missing its other end is a "
                     f"dead end and no route passes it – yet the graph builds "
-                    f"and the run goes green.")
-        if "osmium merge" not in code and any(
-                len(a.get("pbf") or []) > 1 for a in areas.values()):
-            err("workers/routing/pbf.sh",
+                    f"and the run goes green.",
+                )
+        if "osmium merge" not in code and any(len(a.get("pbf") or []) > 1 for a in areas.values()):
+            err(
+                "workers/routing/pbf.sh",
                 "the lookup has a scope with several extracts, but the script "
                 "doesn't join them with `osmium merge`. PBFs can't be concatenated "
                 "(each has its own header) and duplicate border nodes would turn "
-                "the graph into two unconnected networks.")
+                "the graph into two unconnected networks.",
+            )
     else:
         err("workers/routing/pbf.sh", "the script doesn't exist.")
 
     if not os.path.exists(GRAPH_SH):
-        err("workers/routing/graph.sh",
+        err(
+            "workers/routing/graph.sh",
             "the script doesn't exist. Valhalla's graph is no longer built per "
             "region, but it stays as the REFERENCE build – without it the new "
-            "engine has nothing to be checked against.")
+            "engine has nothing to be checked against.",
+        )
         return
     graph = open(GRAPH_SH, encoding="utf-8").read()
     for f in REQUIRED:
         if f not in graph:
-            err("workers/routing/graph.sh",
+            err(
+                "workers/routing/graph.sh",
                 f"the script doesn't check `{f}`. Valhalla's image may exit with "
                 f"zero even when it didn't make that file – and an incomplete "
                 f"graph shows as “no route found”, an app error, not a build "
-                f"error.")
+                f"error.",
+            )
     if "valhalla" not in graph or "--version" not in graph:
-        err("workers/routing/graph.sh",
+        err(
+            "workers/routing/graph.sh",
             "the script doesn't read Valhalla's version. The graph and the library "
             "reading it must match; a version mismatch looks like a broken route, "
-            "not a version mismatch.")
+            "not a version mismatch.",
+        )
     if '"border"' not in graph:
-        err("workers/routing/graph.sh",
+        err(
+            "workers/routing/graph.sh",
             "`graph.json` doesn't say where a route in that graph may go – and "
-            "silence reads as a broken graph, not as a scope.")
+            "silence reads as a broken graph, not as a scope.",
+        )
 
 
 def region_network():
     """`<region>-routing.pmtiles`: the map's PBF, manifest, check, packaging."""
     if not os.path.exists(BUILD_SH):
-        err("workers/routing/build.sh", "the script doesn't exist – the region "
-                                        "would go without a routing network.")
+        err("workers/routing/build.sh", "the script doesn't exist – the region would go without a routing network.")
     else:
         build = open(BUILD_SH, encoding="utf-8").read()
         if "data/region.osm.pbf" not in build:
-            err("workers/routing/build.sh",
+            err(
+                "workers/routing/build.sh",
                 "the region network isn't built from `data/region.osm.pbf`. That "
                 "PBF is cut exactly at the region border, so it alone keeps "
                 "routing to the same region as the map – another extract would "
-                "quietly extend it past the border.")
+                "quietly extend it past the border.",
+            )
         if "workers/routing/tiles.py" not in build:
-            err("workers/routing/build.sh",
+            err(
+                "workers/routing/build.sh",
                 "the archive isn't built by `workers/routing/tiles.py`. A second "
                 "script would be a second truth about what the archive holds and "
-                "in what format.")
+                "in what format.",
+            )
         if "workers/lint/routing-tiles.py" not in build:
-            err("workers/routing/build.sh",
+            err(
+                "workers/routing/build.sh",
                 "the finished archive isn't checked by `workers/lint/routing-tiles.py`. "
                 "A broken archive shows on the phone as “no route found”, an app "
-                "error – while the run is green.")
+                "error – while the run is green.",
+            )
         if "tags.py --filter" not in build:
-            err("workers/routing/build.sh",
+            err(
+                "workers/routing/build.sh",
                 "the PBF prefilter doesn't take its class list from the dictionary "
                 "(`tags.py --filter`). A second list drifts, and drifts quietly: a "
-                "class drops out of the archive and the profile keeps offering it.")
+                "class drops out of the archive and the profile keeps offering it.",
+            )
 
     if not os.path.exists(REGION_WORKFLOW):
         err(".github/workflows/navigation-region.yml", "the workflow doesn't exist.")
@@ -172,49 +198,62 @@ def region_network():
     # comments out – the header names `graph.sh` precisely because it's no longer called
     code = re.sub(r"^[ \t]*#.*$", "", wtext, flags=re.M)
     if "workers/routing/build.sh" not in code:
-        err(".github/workflows/navigation-region.yml",
-            "the region isn't built by `workers/routing/build.sh`.")
+        err(".github/workflows/navigation-region.yml", "the region isn't built by `workers/routing/build.sh`.")
     if "workers/routing/graph.sh" in code:
-        err(".github/workflows/navigation-region.yml",
+        err(
+            ".github/workflows/navigation-region.yml",
             "the region builds Valhalla's graph again. It weighed 176 – 192 MB per "
             "region and ended at the region border; tag tiles replaced it "
-            "(`docs/navigation.md` §10). The national `navigation.yml` stays.")
+            "(`docs/navigation.md` §10). The national `navigation.yml` stays.",
+        )
     if "name: site-routing" not in wtext:
-        err(".github/workflows/navigation-region.yml",
+        err(
+            ".github/workflows/navigation-region.yml",
             "the archive isn't uploaded as `site-routing`. Only through it does it "
             "reach `_site` – and so the manifest, the map and `roads`; `deploy` "
-            "merges exactly `site-*`.")
+            "merges exactly `site-*`.",
+        )
     if "routing/order" in code or "routing-order" in code:
-        err(".github/workflows/navigation-region.yml",
+        err(
+            ".github/workflows/navigation-region.yml",
             "the region build still asks for a node order. The app no longer "
-            "contracts (rikimaps FRP-011C), so nothing reads it.")
+            "contracts (rikimaps FRP-011C), so nothing reads it.",
+        )
     if "name: pbf" not in wtext:
-        err(".github/workflows/navigation-region.yml",
+        err(
+            ".github/workflows/navigation-region.yml",
             "the job doesn't download the `pbf` artifact from the plan, so it has "
             "nothing to build the network from – or it fetches an extract itself, "
-            "a second truth about the area routing covers.")
+            "a second truth about the area routing covers.",
+        )
 
     if os.path.exists(BUILD_MAP):
         bm = open(BUILD_MAP, encoding="utf-8").read()
         if "navigation-region.yml" not in bm:
-            err(".github/workflows/build-map-region.yml",
+            err(
+                ".github/workflows/build-map-region.yml",
                 "the map build doesn't call `navigation-region.yml`, so no routing "
                 "network is built for the region map – and nobody says so: the "
-                "map is fine, you just can't route anywhere in it.")
+                "map is fine, you just can't route anywhere in it.",
+            )
         if "ROUTING_ENABLED" not in bm:
-            err(".github/workflows/build-map-region.yml",
+            err(
+                ".github/workflows/build-map-region.yml",
                 "the manifest isn't told whether the network was made "
                 "(`ROUTING_ENABLED`). The map and `roads` are then assembled by "
                 "file names alone, and when no network was made the map pretends "
-                "to have one.")
+                "to have one.",
+            )
 
     if os.path.exists(SITE_SH):
         site = open(SITE_SH, encoding="utf-8").read()
         if "routing:" not in site:
-            err("workers/deploy/site.sh",
+            err(
+                "workers/deploy/site.sh",
                 "the manifest doesn't carry `routing`. The manifest is the one place "
                 "that knows what the map really holds – without it the network is "
-                "put into the map and `roads` by the name-suffix fallback.")
+                "put into the map and `roads` by the name-suffix fallback.",
+            )
 
 
 def package():
@@ -227,31 +266,42 @@ def package():
     packages = {p["key"]: p for p in reg.get("packages") or []}
     retired = {r["key"] for r in reg.get("retired") or []}
     if "routing" in packages:
-        err("config/packages.json",
+        err(
+            "config/packages.json",
             "package `routing` is alive again. Routing rides in the map and in "
-            "`roads`; a third ZIP would be downloaded for nothing.")
+            "`roads`; a third ZIP would be downloaded for nothing.",
+        )
     if "routing" not in retired:
-        err("config/packages.json",
+        err(
+            "config/packages.json",
             "`routing` isn't in `retired`, so the old `-navigacia.zip` stays on "
-            "Drive and the catalog keeps offering it.")
+            "Drive and the catalog keeps offering it.",
+        )
     roads = packages.get("roads")
     if not roads:
-        err("config/packages.json",
+        err(
+            "config/packages.json",
             "package `roads` isn't in the registry – “the networks to travel on, "
-            "not the rest of the map” has no answer.")
+            "not the rest of the map” has no answer.",
+        )
     elif "transport" not in (roads.get("manifest") or []):
-        err("config/packages.json",
-            "package `roads` doesn't take `transport` from the manifest – an empty "
-            "package with a promise in its name.")
+        err(
+            "config/packages.json",
+            "package `roads` doesn't take `transport` from the manifest – an empty package with a promise in its name.",
+        )
     elif "routing" not in (roads.get("manifest") or []):
-        err("config/packages.json",
+        err(
+            "config/packages.json",
             "package `roads` doesn't take `routing` from the manifest. Who takes "
-            "only the networks must get the one routes are computed on.")
+            "only the networks must get the one routes are computed on.",
+        )
     elif "-routing.pmtiles" not in (roads.get("suffixes") or []):
-        err("config/packages.json",
+        err(
+            "config/packages.json",
             "package `roads` has no suffix fallback (`-routing.pmtiles`). "
             "Regenerating one layer runs without a manifest, so it would come out "
-            "without the network.")
+            "without the network.",
+        )
 
 
 def form(areas):
@@ -264,14 +314,16 @@ def form(areas):
         with open(path, encoding="utf-8") as f:
             wf = yaml.safe_load(f)
         on = wf.get("on", wf.get(True)) or {}
-        inp = ((on.get("workflow_dispatch") or {}).get("inputs") or {})
+        inp = (on.get("workflow_dispatch") or {}).get("inputs") or {}
         opts = set((inp.get("area") or {}).get("options") or [])
         if opts != set(areas):
-            err(rel,
+            err(
+                rel,
                 f"the form's `area` choice has {sorted(opts)}, the lookup "
                 f"{sorted(areas)}. GitHub's `choice` can't read a file, so it's "
                 f"written twice – and a scope missing from the choice can't be "
-                f"picked.")
+                f"picked.",
+            )
 
 
 def main():
@@ -292,11 +344,13 @@ def main():
     if bad:
         print(f"\n{len(bad)} problem(s) in routing.")
         return 1
-    print("Routing: the region network stands on the map's PBF, rides in the map "
-          "and in `roads` and the run checks it; a region build computes and saves "
-          "the node order and every side of the cache key reads the same; Valhalla's "
-          "national graph stays as the reference build, its PBF isn't cut and the "
-          "forms match the lookup.")
+    print(
+        "Routing: the region network stands on the map's PBF, rides in the map "
+        "and in `roads` and the run checks it; a region build computes and saves "
+        "the node order and every side of the cache key reads the same; Valhalla's "
+        "national graph stays as the reference build, its PBF isn't cut and the "
+        "forms match the lookup."
+    )
     return 0
 
 

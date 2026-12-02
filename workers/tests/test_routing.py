@@ -2,7 +2,6 @@ import datetime
 import gzip
 import io
 import os
-import random
 import sys
 import tempfile
 import unittest
@@ -16,8 +15,9 @@ profile = worker("routing/profile.py")
 
 def grid(n):
     """An n×n street grid as a network: nodes in e7, edges between neighbours."""
-    nodes = {r * n + c + 1: (int((48 + r * 0.001) * 1e7), int((17 + c * 0.001) * 1e7))
-             for r in range(n) for c in range(n)}
+    nodes = {
+        r * n + c + 1: (int((48 + r * 0.001) * 1e7), int((17 + c * 0.001) * 1e7)) for r in range(n) for c in range(n)
+    }
     edges = []
     for r in range(n):
         for c in range(n):
@@ -33,8 +33,56 @@ def grid(n):
             out[h["from"]].add(h["to"])
             out[h["to"]].add(h["from"])
         return out
+
     return SimpleNamespace(nodes=nodes, edges=edges, neighbours=neighbours)
 
+
+PROFILES = {
+    "modes": {
+        "auto": {
+            "options": ["avoid_motorway", "top_speed", "vignettes", "surface"],
+            "costing": {"valhalla": "auto", "graphhopper": "car"},
+        },
+        "bus": {"options": [], "costing": {"valhalla": "bus"}, "needs_gtfs": True},
+    },
+    "options": {
+        "avoid_motorway": {
+            "name": "a",
+            "type": "switch",
+            "valhalla": {"set": {"use_highways": 0}},
+            "graphhopper": {"priority": [{"if": "road_class == MOTORWAY", "multiply_by": "0"}]},
+        },
+        "top_speed": {
+            "name": "t",
+            "type": "speed",
+            "range": [30, 160],
+            "valhalla": {"set_value": "top_speed"},
+            "graphhopper": {"speed": [{"if": "true", "limit_to": "{value}"}]},
+        },
+        "surface": {
+            "name": "s",
+            "type": "enum",
+            "values": ["paved", "any"],
+            "valhalla": {"unsupported": ["no such knob"]},
+            "graphhopper": {},
+        },
+        "vignettes": {
+            "name": "v",
+            "type": "switch",
+            "valhalla": {"unsupported": ["no vignettes"]},
+            "graphhopper": {"priority_template": [{"if": "country == {alpha3} && ({classes})", "multiply_by": "0"}]},
+        },
+    },
+    "engines": {"valhalla": {}, "graphhopper": {}},
+}
+VIGNETTES = {
+    "countries": {
+        "SK": {"sells_vignette": True, "alpha3": "SVK", "required_on": ["motorway"], "state": "verified"},
+        "AT": {"sells_vignette": True, "alpha3": "AUT", "required_on": ["motorway", "trunk"], "state": "unverified"},
+        "PL": {"sells_vignette": False},
+    }
+}
+TRIP = datetime.date(2026, 9, 1)
 
 
 class Profile(unittest.TestCase):
@@ -65,17 +113,28 @@ class Profile(unittest.TestCase):
         self.assertEqual(avoid, {})
 
     def test_valhalla_says_what_it_cant(self):
-        out = self.p.compile("auto", {"avoid_motorway": True, "top_speed": 110.0, "surface": "paved",
-                                      "vignettes": True}, {"SK": "no"}, TRIP, "valhalla")
+        out = self.p.compile(
+            "auto",
+            {"avoid_motorway": True, "top_speed": 110.0, "surface": "paved", "vignettes": True},
+            {"SK": "no"},
+            TRIP,
+            "valhalla",
+        )
         self.assertEqual(out["costing_options"]["auto"], {"use_highways": 0, "top_speed": 110.0})
         self.assertEqual(sorted(m["option"] for m in out["_unsupported"]), ["surface", "vignettes"])
 
     def test_graphhopper_model(self):
-        out = self.p.compile("auto", {"top_speed": 110.0, "avoid_motorway": False, "vignettes": True},
-                             {"SK": "no", "AT": "yes"}, TRIP, "graphhopper")
+        out = self.p.compile(
+            "auto",
+            {"top_speed": 110.0, "avoid_motorway": False, "vignettes": True},
+            {"SK": "no", "AT": "yes"},
+            TRIP,
+            "graphhopper",
+        )
         self.assertEqual(out["custom_model"]["speed"], [{"if": "true", "limit_to": "110"}])
-        self.assertEqual(out["custom_model"]["priority"],
-                         [{"if": "country == SVK && (road_class == MOTORWAY)", "multiply_by": "0"}])
+        self.assertEqual(
+            out["custom_model"]["priority"], [{"if": "country == SVK && (road_class == MOTORWAY)", "multiply_by": "0"}]
+        )
         self.assertTrue(out["ch.disable"])
 
     def test_missing_costing_and_gtfs_note(self):
@@ -120,6 +179,7 @@ class Crosscheck(unittest.TestCase):
 class Fixture(unittest.TestCase):
     def test_archives_read_back(self):
         from pmtiles.reader import MmapSource, Reader, all_tiles
+
         fixture = worker("routing/fixture.py")
         fmt = fixture.fmt
         with tempfile.TemporaryDirectory() as tmp:
@@ -132,7 +192,9 @@ class Fixture(unittest.TestCase):
             names = sorted(n for n in os.listdir(tmp) if n.endswith(".pmtiles"))
             self.assertEqual(len(names), 6)
             orders, splits = {}, {}
-            for path in [os.path.join(tmp, n) for n in names] + [os.path.join(tmp, "other-order", "routing-fixture-east.pmtiles")]:
+            for path in [os.path.join(tmp, n) for n in names] + [
+                os.path.join(tmp, "other-order", "routing-fixture-east.pmtiles")
+            ]:
                 with open(path, "r+b") as f:
                     reader = Reader(MmapSource(f))
                     graph = reader.metadata()["graph"]

@@ -303,7 +303,7 @@ def main():
         "format_version": fmt.VERSION,
         "dictionary": f"{dictionary.id:08x}",
         "dictionary_version": dictionary.version,
-        "order": f"{order.id:08x}" if order else None,
+        "order": None,
         "country": args.country or None,
         "zoom": ZOOM,
         "zoom_max": zoom_max,
