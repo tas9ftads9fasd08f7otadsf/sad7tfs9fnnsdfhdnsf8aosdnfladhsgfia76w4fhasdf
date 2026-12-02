@@ -117,53 +117,6 @@ class PublishResults(unittest.TestCase):
 
 @needs_cmd("osmium")
 @needs("osmium")
-class NodeOrder(unittest.TestCase):
-    def setUp(self):
-        osm = os.path.join(tempfile.mkdtemp(), "mini.osm")
-        self.addCleanup(shutil.rmtree, os.path.dirname(osm))
-        with open(osm, "w", encoding="utf-8") as f:
-            f.write(mini_region.build().xml())
-        fake_pbf = f"#!/usr/bin/env bash\nosmium cat --overwrite {osm} -o data/routing.osm.pbf\n"
-        self.work = work_dir(self, {"routing/pbf.sh": fake_pbf})
-        os.chmod(os.path.join(self.work, "workers/routing/pbf.sh"), 0o755)
-        os.makedirs(os.path.join(self.work, "data"))
-
-    def order(self, **env):
-        out = os.path.join(self.work, "out")
-        open(out, "w").close()
-        r = subprocess.run(
-            ["bash", "workers/routing/order.sh"],
-            cwd=self.work,
-            capture_output=True,
-            text=True,
-            env={**os.environ, "AREA": "mini", "GITHUB_OUTPUT": out, **env},
-        )
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        with open(out) as f:
-            return dict(line.split("=", 1) for line in f.read().split())
-
-    def cached(self, name="mini", days=0):
-        with open(os.path.join(self.work, "data/routing-order.json")) as f:
-            raw = json.load(f)
-        raw["name"] = name
-        raw["built_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.localtime(time.time() - days * 86400 - 60))
-        with open(os.path.join(self.work, "data/routing-order.json"), "w") as f:
-            json.dump(raw, f)
-
-    def test_computed_then_taken_then_recomputed(self):
-        first = self.order()
-        self.assertEqual(first["computed"], "true")
-        self.assertGreater(int(first["nodes"]), 10)
-        self.cached(days=3)
-        self.assertEqual(self.order(), dict(first, computed="false"))
-        self.cached(days=40)
-        self.assertEqual(self.order()["computed"], "true", "older than the cap")
-        self.cached(name="slovensko")
-        self.assertEqual(self.order()["computed"], "true", "another area's order")
-        self.cached(days=1)
-        self.assertEqual(self.order(FORCE="true")["computed"], "true")
-
-
 class Summary(unittest.TestCase):
     ENV = {
         "REGION_NAME": "Trnavský kraj",

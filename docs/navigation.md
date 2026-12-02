@@ -429,9 +429,9 @@ podjazd a v builde nespadne nič.
 | lístok | čo |
 |---|---|
 | **P1** ✓ | `config/routing.json` (`tags`) – slovník značiek; je to zároveň páka na veľkosť |
-| **P2** ✓ | `workers/routing/tiles.py` – archív z `data/region.osm.pbf` na mriežke z9, s OSM id uzlov; `graf` v metadátach archívu s verziou formátu, id slovníka, id poradia a počtom hrán |
-| **P3** ✓ | `workers/routing/order.py` – poradie uzlov (nested dissection) nad **celým stavaným územím**, jedno číslo na uzol; ráta ho workflow `routing-order.yml` a build kraja si ho berie z cache. Viď §11; rez je zatiaľ inerciálny, nie InertialFlowCutter |
-| **P4** ✓ | `workers/lint/routing-tiles.py` – každá značka je v slovníku, spoločné prvky okrajových dlaždíc susedov sa nerozchádzajú, všetky archívy jedného behu majú to isté id poradia, žiadna dlaždica neprekročí rozpočet |
+| **P2** ✓ | `workers/routing/tiles.py` – archív z `data/region.osm.pbf` na mriežke z9, s OSM id uzlov; `graf` v metadátach archívu s verziou formátu, id slovníka, id poradia (0, odkedy sa poradie nepočíta) a počtom hrán |
+| **P3** ✗ | ~~`workers/routing/order.py` – poradie uzlov pre CCH~~; zrušené s CCH v appke (rikimaps FRP-011C), viď §11 |
+| **P4** ✓ | `workers/lint/routing-tiles.py` – každá značka je v slovníku, spoločné prvky okrajových dlaždíc susedov sa nerozchádzajú; žiadna dlaždica neprekročí rozpočet |
 | **P5** ✓ | `navigation-region.yml` publikuje nový archív; položka v katalógu pod `maps.navigacia` namiesto Valhally |
 | **P6** ✓ | balík grafu kraja sa prestal publikovať. `graph.sh` a celoštátny job ostávajú – sú referenčná stavba, proti ktorej sa nový motor krížom kontroluje |
 | **P7** ✓ | `workers/lint/roadtypes.mjs` – zoznam typov ciest proti triedam v štýle. `.mjs`, nie `.py`: tabuľky ciest sú v štýle (`poc/web/themes.js`) a ten sa v tomto repozitári kontroluje z nodu (`style.mjs`, `shields.mjs`) |
@@ -450,68 +450,33 @@ Valhally, pri ktorom to platilo naopak. Balík grafu kraja zanikol;
 `workers/routing/graph.sh` a celoštátny `navigation.yml` ostali ako
 referenčná stavba.
 
-**Poradie uzlov (P3) chodí do archívu kraja cez cache na Drive.** Počíta sa nad
-CELÝM stavaným územím (`workers/routing/order.sh`) a build kraja si ho vezme
-z cache pod kľúčom `routing-order-v1-<územie>-<run_id>` cez `restore-keys` –
-teda najnovšie poradie toho územia. Keď tam nie je alebo je staršie než 30
-dní, build kraja ho **dopočíta sám a uloží**; „Navigácia · poradie uzlov"
-(`routing-order.yml`) ho tým istým skriptom prepočíta skôr. Ktoré územie to je, hovorí
-`routing_area` pri krajine v `regions` nastavení; všetky kraje krajiny musia stáť na
-tom istom, inak sa ich archívy v telefóne spojiť nesmú.
-
-**Neprepočítava sa pri každom builde** a nemusí: závisí len od tvaru siete.
-Uzol, ktorý pribudol po jeho výpočte, dostane rank na konci podľa svojho OSM id
-– je to stále globálne poradie, takže mierne zastarané poradie je stále platné
-a archívy sa dajú spojiť ďalej. Koľko takých uzlov bolo, `tiles.py` vypíše;
-keď ich je veľa, workflow sa pustí znova. Kým cache nič nemá, archív ide bez
-poradia, povie to o sebe (`poradie: null`) a telefón si ho doráta sám –
-sekundy pre Slovensko, teda zbytočná práca, nie pokazená trasa.
-
 **Neoverené na pravých dátach:** skúšané je to na vyrobených PBF (mriežka ulíc,
 jednosmerka, trajekt, zákaz odbočenia, územie cez deväť dlaždíc), lebo v tomto
 prostredí nie je PBF kraja – takže odhad veľkosti z tabuľky vyššie ostáva
 odhadom. Prvý ostrý beh ho má potvrdiť; `build.sh` veľkosť vypíše a porovná
 s podielom `BUDGET_ROUTING_PCT` (3 % rozpočtu stránky).
 
-## 11. Jedna drahá vec, ktorá patrí sem a nie do telefónu
+## 11. Poradie uzlov – zrušené
 
-Motor v telefóne je **CCH** (Customizable Contraction Hierarchies) – rozbor
-a namerané čísla sú v pláne v rikimaps, §4. Pre pipeline z toho vyplýva jediná,
-ale podstatná povinnosť.
+Kým bol motor v telefóne **CCH** (Customizable Contraction Hierarchies),
+pipeline mu počítala poradie uzlov nad celým územím a písala ho do archívu ako
+`rank` na uzle. Appka CCH zrušila (rikimaps FRP-011C, plán
+`.planning/fast-routing.md`): váhy sa do pamäte telefónu nezmestili a obchádzka
+cez ne nebola rýchlejšia než presné hľadanie. Telefón dnes hľadá presne,
+z oboch koncov naraz, a obchádzku vedie spätným hľadaním od konca úseku.
+`order.py`, `order.sh`, workflow „Navigácia · poradie uzlov", cache poradia
+a `routing_area` sú preč; archív ide bez poradia (`poradie` vypnuté, `id`
+poradia 0). Pole `rank` vo formáte ostáva, aby sa staršie archívy dali čítať.
 
-CCH delí prípravu na dve časti a **len jedna z nich závisí od profilu**:
-
-| časť | závisí od | kde beží |
-|---|---|---|
-| poradie uzlov (nested dissection) | len od **tvaru siete** | **tu, v pipeline** |
-| kontrakcia podľa poradia | tvar siete | telefón, raz na zostavu krajov |
-| customizácia (dosadenie cien) | profil používateľa | telefón, pri každej úprave profilu |
-| hľadanie trasy | – | telefón, 0,31 ms |
-
-Poradie je **nezávislé od profilu aj od cien**, takže ho počítať v telefóne by
-bola čistá strata: pre západnú Európu je to 256 s na stroji s viacerými
-jadrami, pre Slovensko sekundy. Ide do archívu ako **jedno číslo (rank) na
-uzol**, ~2 – 3 bajty s varintom.
-
-Dve veci z toho treba dodržať, inak sa to nedá spojiť:
-
-* **Poradie sa počíta nad celým stavaným územím**, nie po krajoch. Zúženie
-  globálneho poradia na podgraf je stále platné poradie preň; poradia počítané
-  po krajoch zvlášť sa spojiť nedajú.
-* **Každý archív nesie `id poradia`.** Kraj postavený proti inému poradiu sa
-  s týmto spojiť nesmie a klient to musí vedieť odmietnuť – nesúlad by sa
-  navonok javil ako pokazená trasa, presne ako nesúlad verzie motora
-  a grafu pri Valhalle (§7b).
-
-A ešte jedna vec do formátu: **odbočovacie zákazy musia byť v archíve ako
-plnohodnotné dáta**, nie ako príloha. CCH beží na hranovo rozvinutom grafe
+Jedna vec z čias CCH platí ďalej: **odbočovacie zákazy musia byť v archíve ako
+plnohodnotné dáta**, nie ako príloha. Hľadanie beží na hranovo rozvinutom grafe
 (hrany sa stanú vrcholmi, odbočky hranami) a ten si telefón odvodí z hrán
 a zákazov. Merané (Buchhold a spol., ATMOS 2020): kompaktný model s tabuľkami
 odbočiek je pri CCH 34× pomalší na customizácii, 53× na dotazoch – a zaberie
 viac miesta než rozvinutý graf, teda presne naopak, než na čo bol vymyslený.
 
-Obe polia – `rank` na uzle aj zákazy – musia byť v archíve **od prvej verzie**.
-Doplniť ich neskôr znamená zmenu formátu a znovustiahnutie každého kraja.
+Zákazy preto boli v archíve **od prvej verzie**; doplniť ich neskôr by
+znamenalo zmenu formátu a znovustiahnutie každého kraja.
 
 ## 12. Čo z OSM ide do grafu: len križovatky
 
@@ -528,7 +493,7 @@ Namerané ([Engineering Data Reduction for Nested Dissection](https://arxiv.org/
 | DIMACS Európa (čistený graf) | 18 mil. | 42 mil. |
 
 **82 % vrcholov OSM je geometria, nie križovatka** – body, ktoré ohýbajú cestu
-a nerozhoduje sa v nich o ničom. Všetky čísla z literatúry (aj tie v §11) sú
+a nerozhoduje sa v nich o ničom. Všetky čísla z literatúry sú
 merané na tom čistenom grafe s 18 miliónmi vrcholov. Kto pošle do algoritmu
 surové OSM, počíta na grafe o rád väčšom, než na akom sa merali – na serveri je
 to trápne, v telefóne smrteľné.
@@ -539,9 +504,9 @@ Do archívu preto ide **graf križovatiek**:
 * tvar cesty je **vnútorná geometria hrany** – body bez id, ktoré nikdy nie sú
   vrcholom grafu; sú tam na kreslenie trasy a na výpočet dĺžky, nie na hľadanie.
 
-Je to zároveň zavedený postup práve pre nested dissection, teda pre prípravu,
-ktorú §11 posiela do pipeline: po odstránení simpliciálnych uzlov a uzlov
-stupňa 2 ostane z OSM inštancií „menej než 20 % uzlov".
+Je to zároveň zavedený postup pre nested dissection, prípravu, ktorú pipeline
+robila pre CCH (§11): po odstránení simpliciálnych uzlov a uzlov stupňa 2
+ostane z OSM inštancií „menej než 20 % uzlov".
 
 Aj potom si OSM svoju daň vyberie a je vidieť v meraniach: dotazy nad **OSM
 Nemeckom** trvajú ~440 µs proti ~300 µs nad DIMACS Európou – **hoci je Nemecko

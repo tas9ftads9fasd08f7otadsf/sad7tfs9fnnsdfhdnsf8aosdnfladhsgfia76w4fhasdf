@@ -67,7 +67,7 @@ DATED = ("pbf-v6-", "pbf-mountain-v3-", "planetiler-latest-")
 # a run started yesterday may still restore yesterday's key
 DATED_GRACE_DAYS = 1
 # saved as prefix + run id, restored by prefix: only the newest is ever read
-TOPPED_UP = ("slope-v1-", "shading-tiles-", "shading-vector-", "routing-order-v1-", "wiki-v3-")
+TOPPED_UP = ("slope-v1-", "shading-tiles-", "shading-vector-", "wiki-v3-")
 # key versions no workflow asks for any more; height tiles were a copy of the model stores
 RETIRED = ("demtiles-", "terrain-v4-", "terrain-v5-", "terrain-v6-", "terrain-v7-",
            "rocks-v1-", "rocks-v2-", "aerial-v1-", "pbf-mountain-v2-")
@@ -119,7 +119,6 @@ KINDS = (
     ("shading-tiles-", "Shaded relief tiles", "Data · shaded rocks (also inside height-model layers)"),
     ("shading-vector-", "Rock outlines from shading", "Data · shaded rocks (also inside height-model layers)"),
     ("aerial-", "Aerial photos", "Build mountain package"),
-    ("routing-order-", "Routing node order", "Routing · node order, region routing network"),
     ("wiki-", "Wiki texts", "Build wiki"),
     ("world-src-", "World map base data", "Build world"),
 )

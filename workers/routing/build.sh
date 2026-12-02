@@ -96,12 +96,6 @@ else
   no_heights
 fi
 
-# the node order over the WHOLE area (`order.sh`); without it `tiles.py` says so
-ORDER=()
-if [ -s data/routing-order.json ]; then
-  ORDER=(--order=data/routing-order.json)
-fi
-
 COUNTRY="${ROUTING_COUNTRY:-}"
 if [ -z "$COUNTRY" ]; then
   echo "::warning::The region has no ISO country code (\`iso\` in regions of config/map-settings.json), so archive edges say nothing of their country and the vignette has nothing to stand on."
@@ -115,7 +109,7 @@ python3 workers/routing/tiles.py \
   --region-key="$REGION_KEY" \
   --name="$REGION_NAME" \
   --country="$COUNTRY" \
-  "${ORDER[@]}" "${DEM[@]}"
+  "${DEM[@]}"
 
 if [ ! -s "$OUT" ]; then
   echo "::warning::No routing archive came out – nothing in the area one could take."

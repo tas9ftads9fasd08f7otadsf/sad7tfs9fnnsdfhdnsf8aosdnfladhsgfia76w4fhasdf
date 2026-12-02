@@ -100,7 +100,7 @@ def try_split(fmt, lint):
     dictionary = tiles.tags_mod.dictionary()
     network = _dense_network(fmt)
     budget = 1500
-    bodies = tiles.split(network, dictionary, "SK", tiles.Order(), budget=budget)
+    bodies = tiles.split(network, dictionary, "SK", budget=budget)
 
     edges, restrictions = 0, 0
     for zxy, body in bodies.items():
@@ -199,7 +199,7 @@ def archives(paths, dictionary, fmt, lint):
                  "archives are to be checked, but `pmtiles` isn't in this "
                  "environment (`pip install pmtiles`).")
         return
-    orders, content = {}, {}
+    content = {}
     for path in paths:
         with open(path, "rb") as f:
             r = Reader(MmapSource(f))
@@ -214,7 +214,6 @@ def archives(paths, dictionary, fmt, lint):
                                f"`{graph.get('dictionary')}`, while the repository "
                                f"has `{dictionary.id:08x}`. A tag index would point "
                                f"at another value – build the archive again.")
-            orders.setdefault(graph.get("order"), []).append(path)
             for (z, x, y), body in all_tiles(MmapSource(f)):
                 if len(body) > fmt.BUDGET_KB * 1024:
                     lint.err(path, f"tile {z}/{x}/{y} has {len(body)//1024} kB, "
@@ -232,12 +231,6 @@ def archives(paths, dictionary, fmt, lint):
                 _tagsets(path, z, x, y, d, dictionary, lint)
                 _profile(path, z, x, y, d, lint)
                 content.setdefault((z, x, y), {})[path] = d
-    if len(orders) > 1:
-        lint.err("workers/routing/order.py",
-                 "archives of one run have different node orders: "
-                 + "; ".join(f"{o or 'none'} → {', '.join(map(os.path.basename, p))}"
-                             for o, p in orders.items())
-                 + ". They must not be joined and the client has to refuse it.")
     _overlap(content, dictionary, lint)
 
 
@@ -323,20 +316,16 @@ def _edges_by_id(d, dictionary):
 
 
 def _nodes(zxy, first_path, a, second_path, b, lint):
-    """The same node must have the same coordinates and rank in both archives."""
-    first = {u[0]: (u[1], u[2], u[4]) for u in a["nodes"]}
-    second = {u[0]: (u[1], u[2], u[4]) for u in b["nodes"]}
-    ordered = a["order"] and b["order"]
-    differ = [osm for osm in set(first) & set(second)
-              if first[osm][:2] != second[osm][:2]
-              or (ordered and first[osm][2] != second[osm][2])]
+    """The same node must have the same coordinates in both archives."""
+    first = {u[0]: (u[1], u[2]) for u in a["nodes"]}
+    second = {u[0]: (u[1], u[2]) for u in b["nodes"]}
+    differ = [osm for osm in set(first) & set(second) if first[osm] != second[osm]]
     if not differ:
         return 0
     lint.err(second_path, f"tile {zxy[0]}/{zxy[1]}/{zxy[2]} is also in "
                           f"{os.path.basename(first_path)} and {len(differ)} shared "
-                          f"nodes differ between them. The rank is computed over "
-                          f"the whole area, so a difference means two orders "
-                          f"under one `id`.")
+                          f"nodes differ between them, so the two archives would "
+                          f"join a road in two places.")
     return 1
 
 

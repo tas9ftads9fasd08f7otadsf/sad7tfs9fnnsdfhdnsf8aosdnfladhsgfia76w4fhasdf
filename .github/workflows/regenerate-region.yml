@@ -148,8 +148,6 @@ jobs:
       key: ${{ steps.region.outputs.key }}
       name: ${{ steps.region.outputs.name }}
       iso: ${{ steps.region.outputs.iso }}
-      # the area the CCH node order is over
-      routing_area: ${{ steps.region.outputs.routing_area }}
       bbox: ${{ steps.region.outputs.bbox }}
       day: ${{ steps.day.outputs.d }}
       package: ${{ steps.what.outputs.package }}
@@ -527,12 +525,10 @@ jobs:
     needs: plan
     if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.what == 'roads' }}
     uses: ./.github/workflows/navigation-region.yml
-    secrets: inherit                      # cache with the node order on Drive
     with:
       region_key: ${{ needs.plan.outputs.key }}
       region_name: ${{ needs.plan.outputs.name }}
       routing_country: ${{ needs.plan.outputs.iso }}
-      routing_area: ${{ needs.plan.outputs.routing_area }}
       dem_bbox: ${{ needs.plan.outputs.dem_bbox }}
       size_limit_mb: ${{ needs.plan.outputs.opt_size_limit_mb }}
       budget_pct: ${{ needs.plan.outputs.budget_routing_pct }}

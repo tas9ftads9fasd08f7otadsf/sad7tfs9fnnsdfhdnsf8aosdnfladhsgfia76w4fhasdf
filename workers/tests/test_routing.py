@@ -11,7 +11,6 @@ from types import SimpleNamespace
 
 from load import needs, worker
 
-order = worker("routing/order.py", name="order")
 profile = worker("routing/profile.py")
 
 
@@ -36,67 +35,6 @@ def grid(n):
         return out
     return SimpleNamespace(nodes=nodes, edges=edges, neighbours=neighbours)
 
-
-class Order(unittest.TestCase):
-    def test_a_permutation(self):
-        net = grid(20)
-        got = order.order(list(net.nodes), order.Neighbours(net))
-        self.assertEqual(sorted(got), sorted(net.nodes))
-
-    def test_separator_splits_and_goes_last(self):
-        net = grid(20)
-        nb = order.Neighbours(net)
-        a, b, sep = order._cut(sorted(net.nodes), nb)
-        self.assertTrue(a and b and sep)
-        self.assertLessEqual(len(sep), 25, "a straight cut across a 20×20 grid")
-        a_set = set(a)
-        self.assertFalse([u for u in b if nb[u] & a_set], "the halves touch past the separator")
-        got = order.order(list(net.nodes), nb)
-        self.assertEqual(set(got[-len(sep):]), set(sep))
-
-    def test_small_group_isnt_cut(self):
-        net = grid(5)
-        self.assertEqual(order.order(list(net.nodes), order.Neighbours(net)), sorted(net.nodes))
-
-    def test_cover_covers_every_edge(self):
-        rnd = random.Random(3)
-        edges = [(rnd.randrange(30), rnd.randrange(30, 60)) for _ in range(80)]
-        cover = order._cover(edges)
-        self.assertTrue(all(u in cover or v in cover for u, v in edges))
-
-    def test_components(self):
-        nb = {1: {2}, 2: {1}, 3: {4, 5}, 4: {3}, 5: {3}, 6: set()}
-        self.assertEqual(order._components(list(nb), nb), [[3, 4, 5], [1, 2], [6]])
-
-    def test_id_stable(self):
-        self.assertEqual(order._id({1: 0, 2: 1}), order._id({2: 1, 1: 0}))
-        self.assertNotEqual(order._id({1: 0, 2: 1}), order._id({1: 1, 2: 0}))
-
-
-PROFILES = {
-    "modes": {"auto": {"options": ["avoid_motorway", "top_speed", "vignettes", "surface"],
-                       "costing": {"valhalla": "auto", "graphhopper": "car"}},
-              "bus": {"options": [], "costing": {"valhalla": "bus"}, "needs_gtfs": True}},
-    "options": {
-        "avoid_motorway": {"name": "a", "type": "switch",
-                           "valhalla": {"set": {"use_highways": 0}},
-                           "graphhopper": {"priority": [{"if": "road_class == MOTORWAY", "multiply_by": "0"}]}},
-        "top_speed": {"name": "t", "type": "speed", "range": [30, 160],
-                      "valhalla": {"set_value": "top_speed"},
-                      "graphhopper": {"speed": [{"if": "true", "limit_to": "{value}"}]}},
-        "surface": {"name": "s", "type": "enum", "values": ["paved", "any"],
-                    "valhalla": {"unsupported": ["no such knob"]}, "graphhopper": {}},
-        "vignettes": {"name": "v", "type": "switch", "valhalla": {"unsupported": ["no vignettes"]},
-                      "graphhopper": {"priority_template": [{"if": "country == {alpha3} && ({classes})",
-                                                             "multiply_by": "0"}]}},
-    },
-    "engines": {"valhalla": {}, "graphhopper": {}},
-}
-VIGNETTES = {"countries": {
-    "SK": {"sells_vignette": True, "alpha3": "SVK", "required_on": ["motorway"], "state": "verified"},
-    "AT": {"sells_vignette": True, "alpha3": "AUT", "required_on": ["motorway", "trunk"], "state": "unverified"},
-    "PL": {"sells_vignette": False}}}
-TRIP = datetime.date(2026, 9, 1)
 
 
 class Profile(unittest.TestCase):

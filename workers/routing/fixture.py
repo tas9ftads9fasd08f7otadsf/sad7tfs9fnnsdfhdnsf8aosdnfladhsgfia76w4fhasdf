@@ -9,7 +9,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import format as fmt  # noqa: E402
-import order  # noqa: E402
 import tags as tags_mod  # noqa: E402
 import tiles  # noqa: E402
 
@@ -269,28 +268,15 @@ def _is_west(node):
     return node[1] < e7(HALF)
 
 
-class Neighbours:
-    """What `order.order` expects of a network: a node's neighbours and position."""
-
-    def __init__(self, s):
-        self.xy = s.nodes
-        self._neighbours = {osm: set() for osm in s.nodes}
-        for h in s.edges:
-            self._neighbours[h["from"]].add(h["to"])
-            self._neighbours[h["to"]].add(h["from"])
-
-    def __getitem__(self, osm):
-        return self._neighbours.get(osm, ())
-
-
 class Order:
-    """A rank for every node, so the tile has the order flag."""
+    """A rank for every node, so the app's reader of the order flag stays tested.
+
+    The app no longer contracts (rikimaps FRP-011C), so OSM id order will do.
+    """
 
     def __init__(self, s, order_id=ORDER_ID, shift=0):
         self.id = order_id
-        # the region's nested dissection, not OSM id order, or CCH looks useless
-        elimination = order.order(sorted(s.nodes), Neighbours(s))
-        self._rank = {osm: i + shift for i, osm in enumerate(elimination)}
+        self._rank = {osm: i + shift for i, osm in enumerate(sorted(s.nodes))}
 
     def __bool__(self):
         return True

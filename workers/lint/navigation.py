@@ -37,7 +37,6 @@ ROUTING = os.path.join(_DATA, "routing.json")
 REGIONS = os.path.join(_DATA, "map-settings.json")
 REGISTRY = os.path.join(_DATA, "packages.json")
 WORKFLOW = os.path.join(".github", "workflows", "navigation.yml")
-ORDER_WORKFLOW = os.path.join(".github", "workflows", "routing-order.yml")
 REGION_WORKFLOW = os.path.join(".github", "workflows", "navigation-region.yml")
 BUILD_MAP = os.path.join(".github", "workflows", "build-map-region.yml")
 SITE_SH = os.path.join(_WORKERS, "deploy", "site.sh")
@@ -185,16 +184,10 @@ def region_network():
             "the archive isn't uploaded as `site-routing`. Only through it does it "
             "reach `_site` – and so the manifest, the map and `roads`; `deploy` "
             "merges exactly `site-*`.")
-    if "workers/routing/order.sh" not in code:
+    if "routing/order" in code or "routing-order" in code:
         err(".github/workflows/navigation-region.yml",
-            "the region build doesn't compute the node order (`workers/routing/"
-            "order.sh`). An order from the cache is then up to a manual workflow "
-            "nobody runs – and archives go without it forever.")
-    if "actions/cache-save" not in code:
-        err(".github/workflows/navigation-region.yml",
-            "a computed order isn't saved to the cache (`cache-save`). Every region "
-            "would compute it again and each would get a different one – and such "
-            "archives must not be joined on the phone.")
+            "the region build still asks for a node order. The app no longer "
+            "contracts (rikimaps FRP-011C), so nothing reads it.")
     if "name: pbf" not in wtext:
         err(".github/workflows/navigation-region.yml",
             "the job doesn't download the `pbf` artifact from the plan, so it has "
@@ -222,72 +215,6 @@ def region_network():
                 "the manifest doesn't carry `routing`. The manifest is the one place "
                 "that knows what the map really holds – without it the network is "
                 "put into the map and `roads` by the name-suffix fallback.")
-
-
-def node_order(areas, regions):
-    """Node order: a region build takes it from the cache, else computes and saves it.
-
-    `routing-order.yml` stays as a manual recompute. The cache key is the only
-    link between them and it's a STRING in three places – when it drifts, a
-    region build just never finds anything, archives go without an order and
-    nothing fails.
-    """
-    rel_regions = "config/map-settings.json"
-    for key, r in regions.items():
-        area = r.get("routing_area")
-        if area and area not in areas:
-            err(rel_regions,
-                f"`{key}` has `routing_area: {area}`, which "
-                f"the `areas` of `config/routing.json` lack. The region build would "
-                f"look for an order nobody computes.")
-
-    if not os.path.exists(ORDER_WORKFLOW):
-        err(".github/workflows/routing-order.yml",
-            "the workflow doesn't exist. It's the manual recompute of the order over "
-            "the WHOLE area – without it a new order can only be forced by letting "
-            "the old one go stale.")
-        return
-    ord_text = open(ORDER_WORKFLOW, encoding="utf-8").read()
-    if "workers/routing/order.sh" not in ord_text:
-        err(".github/workflows/routing-order.yml",
-            "the workflow doesn't use `workers/routing/order.sh` – the same script a "
-            "region build computes the order with. A second procedure would be a "
-            "second truth about which PBF and which code the order comes from.")
-    order_sh = os.path.join(_WORKERS, "routing", "order.sh")
-    if not os.path.exists(order_sh):
-        err("workers/routing/order.sh", "the script doesn't exist.")
-    else:
-        text = open(order_sh, encoding="utf-8").read()
-        for script, why in (
-                ("workers/routing/pbf.sh",
-                 "a second PBF source would be a second truth about the area the "
-                 "order is computed over"),
-                ("workers/routing/order.py",
-                 "the order must be computed by the same code whose id goes into "
-                 "the archive")):
-            if script not in text:
-                err("workers/routing/order.sh",
-                    f"the script doesn't use `{script}` – {why}.")
-
-    keys = {ORDER_WORKFLOW: _cache_keys(ord_text)}
-    if os.path.exists(REGION_WORKFLOW):
-        keys[REGION_WORKFLOW] = _cache_keys(
-            open(REGION_WORKFLOW, encoding="utf-8").read())
-    for f in [f for f, k in keys.items() if not k]:
-        err(f, "it has no node-order cache key (`routing-order-…`). The order "
-               "travels between runs only through it.")
-    values = set().union(*keys.values())
-    if len(values) > 1:
-        err(".github/workflows/routing-order.yml",
-            f"the order cache key reads differently on each side ({sorted(values)}). "
-            f"A region build then finds nothing, archives go without an order – "
-            f"and nothing fails.")
-
-
-def _cache_keys(text):
-    """Order cache key prefixes – without `run_id`, which differs on purpose."""
-    return {m.rstrip("-")
-            for m in re.findall(r"key: (routing-order-[a-z0-9-]*)", text)}
 
 
 def package():
@@ -329,7 +256,7 @@ def package():
 
 def form(areas):
     """The scope choice in a form must match the lookup."""
-    for path in (WORKFLOW, ORDER_WORKFLOW):
+    for path in (WORKFLOW,):
         rel = path.replace(os.sep, "/")
         if not os.path.exists(path):
             err(rel, "the workflow doesn't exist.")
@@ -357,7 +284,6 @@ def main():
 
     national_graph(areas, regions, countries)
     region_network()
-    node_order(areas, regions)
     package()
     form(areas)
 
