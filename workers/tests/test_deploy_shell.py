@@ -144,6 +144,20 @@ class SiteCheck(unittest.TestCase):
         r = self.check(self.site(style=style))
         self.assertIn("fontstack 'Noto Sans Regular'", r.stdout)
 
+    def test_font_expression_is_not_read_as_fonts(self):
+        # 631 a `step` by zoom gave fonts 'step', 'zoom', 'literal' and '14'; Slovak builds failed
+        style = {"glyphs": "https://me/fonts/{fontstack}/{range}.pbf", "sources": {},
+                 "layers": [{"id": "l", "layout": {"text-font": [
+                     "step", ["zoom"], ["literal", ["Noto Sans Bold"]], 14, ["literal", ["Noto Sans Regular"]]]}}]}
+        site = self.site(style=style)
+        os.makedirs(os.path.join(site, "fonts", "Noto Sans Bold"))
+        with open(os.path.join(site, "fonts", "Noto Sans Bold", "0-255.pbf"), "wb") as f:
+            f.write(b"x")
+        r = self.check(site)
+        self.assertNotIn("fontstack 'step'", r.stdout)
+        self.assertNotIn("fontstack 'Noto Sans Bold'", r.stdout)
+        self.assertIn("fontstack 'Noto Sans Regular'", r.stdout)
+
     def test_over_budget(self):
         r = self.check(self.site(), limit="0")
         self.assertEqual(r.returncode, 1)
