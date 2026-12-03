@@ -4190,8 +4190,8 @@ Každá krajina je samostatná štafeta, takže zrušenie jednej ostatné nezast
 
 **Raz týždenne sa spustí sama**, s voľbou `all` a predvolenými nastaveniami
 formulára: v noci zo soboty na nedeľu o 23:05 UTC (v zime 00:05 u nás, v lete
-01:05). Je to jediná pipeline, ktorá stavia mapy sama; „Wiki state" sa púšťa
-už len ručne, lebo články si každý kraj spustí v tom istom behu. Týždenné
+01:05). Krajiny sama stavia len táto pipeline (pohoria majú svoj deň, stredu);
+„Wiki state" sa púšťa už len ručne, lebo články si každý kraj spustí v tom istom behu. Týždenné
 upratovanie (`cleanup.yml`) beží v sobotu 20:20 UTC, pred dávkou, aby jej
 behom nezmazalo artefakty.
 
