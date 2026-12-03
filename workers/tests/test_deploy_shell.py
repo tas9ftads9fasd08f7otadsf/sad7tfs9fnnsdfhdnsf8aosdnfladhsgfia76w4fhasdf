@@ -40,8 +40,14 @@ class CatalogCommit(unittest.TestCase):
             f.write(json.dumps(data, separators=(",", ":"), sort_keys=True) + "\n")
 
     def read_origin(self):
-        return json.loads(subprocess.run(["git", "--git-dir", self.origin, "show", "master:maps.json"],
-                                         capture_output=True, text=True, check=True).stdout)
+        return json.loads(
+            subprocess.run(
+                ["git", "--git-dir", self.origin, "show", "master:maps.json"],
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout
+        )
 
     def clone(self, schema=SCHEMA_OK):
         """A job's checkout, as the run started; `maps.json.base` is what catalog.py found."""
@@ -54,8 +60,11 @@ class CatalogCommit(unittest.TestCase):
     def commit(self, job, mine):
         self.write(job, mine)
         with Stubs(sleep=[{"match": ".*"}]) as s:
-            return s.run(["bash", "workers/deploy/catalog.sh"], cwd=job,
-                         env=s.env(MAPS_JSON="maps.json", BRANCH="master", RUN_URL="http://run/1"))
+            return s.run(
+                ["bash", "workers/deploy/catalog.sh"],
+                cwd=job,
+                env=s.env(MAPS_JSON="maps.json", BRANCH="master", RUN_URL="http://run/1"),
+            )
 
     def run_job(self, mine, schema=SCHEMA_OK):
         return self.commit(self.clone(schema), mine)
@@ -100,10 +109,12 @@ class SiteCheck(unittest.TestCase):
     def site(self, style=None, sprite2x=SPRITE, tiles=("r.pmtiles",)):
         site = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, site)
-        style = style or {"glyphs": "https://fonts.openmaptiles.org/{fontstack}", "sources": {"base": {}},
-                          "layers": [{"id": "poi", "layout": {"icon-image": "bus"}}]}
-        for rel, data in (("styles/r-svetla.json", style), ("sprites/s.json", SPRITE),
-                          ("sprites/s@2x.json", sprite2x)):
+        style = style or {
+            "glyphs": "https://fonts.openmaptiles.org/{fontstack}",
+            "sources": {"base": {}},
+            "layers": [{"id": "poi", "layout": {"icon-image": "bus"}}],
+        }
+        for rel, data in (("styles/r-svetla.json", style), ("sprites/s.json", SPRITE), ("sprites/s@2x.json", sprite2x)):
             os.makedirs(os.path.dirname(os.path.join(site, rel)), exist_ok=True)
             if data is not None:
                 with open(os.path.join(site, rel), "w") as f:
@@ -115,8 +126,13 @@ class SiteCheck(unittest.TestCase):
         return site
 
     def check(self, site, limit="900"):
-        return subprocess.run(["bash", "workers/deploy/check.sh"], cwd=ROOT, capture_output=True, text=True,
-                              env={**os.environ, "SPRITE": "s", "REGION_KEY": "r", "LIMIT_MB": limit, "SITE": site})
+        return subprocess.run(
+            ["bash", "workers/deploy/check.sh"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            env={**os.environ, "SPRITE": "s", "REGION_KEY": "r", "LIMIT_MB": limit, "SITE": site},
+        )
 
     def test_whole_site_passes(self):
         r = self.check(self.site())
@@ -128,8 +144,11 @@ class SiteCheck(unittest.TestCase):
         self.assertIn("lacks images the 1× has: mark-white-red-bar", r.stdout)
 
     def test_icon_not_in_the_sprite(self):
-        style = {"glyphs": "https://fonts.openmaptiles.org/x", "sources": {},
-                 "layers": [{"id": "poi", "layout": {"icon-image": "train"}}]}
+        style = {
+            "glyphs": "https://fonts.openmaptiles.org/x",
+            "sources": {},
+            "layers": [{"id": "poi", "layout": {"icon-image": "train"}}],
+        }
         r = self.check(self.site(style=style))
         self.assertIn("icon 'train', which isn't in the sprite", r.stdout)
 
@@ -139,16 +158,34 @@ class SiteCheck(unittest.TestCase):
         self.assertIn("the style uses contours, but", r.stdout)
 
     def test_own_glyphs_must_be_there(self):
-        style = {"glyphs": "https://me/fonts/{fontstack}/{range}.pbf", "sources": {},
-                 "layers": [{"id": "l", "layout": {"text-font": ["Noto Sans Regular"]}}]}
+        style = {
+            "glyphs": "https://me/fonts/{fontstack}/{range}.pbf",
+            "sources": {},
+            "layers": [{"id": "l", "layout": {"text-font": ["Noto Sans Regular"]}}],
+        }
         r = self.check(self.site(style=style))
         self.assertIn("fontstack 'Noto Sans Regular'", r.stdout)
 
     def test_font_expression_is_not_read_as_fonts(self):
         # 631 a `step` by zoom gave fonts 'step', 'zoom', 'literal' and '14'; Slovak builds failed
-        style = {"glyphs": "https://me/fonts/{fontstack}/{range}.pbf", "sources": {},
-                 "layers": [{"id": "l", "layout": {"text-font": [
-                     "step", ["zoom"], ["literal", ["Noto Sans Bold"]], 14, ["literal", ["Noto Sans Regular"]]]}}]}
+        style = {
+            "glyphs": "https://me/fonts/{fontstack}/{range}.pbf",
+            "sources": {},
+            "layers": [
+                {
+                    "id": "l",
+                    "layout": {
+                        "text-font": [
+                            "step",
+                            ["zoom"],
+                            ["literal", ["Noto Sans Bold"]],
+                            14,
+                            ["literal", ["Noto Sans Regular"]],
+                        ]
+                    },
+                }
+            ],
+        }
         site = self.site(style=style)
         os.makedirs(os.path.join(site, "fonts", "Noto Sans Bold"))
         with open(os.path.join(site, "fonts", "Noto Sans Bold", "0-255.pbf"), "wb") as f:
