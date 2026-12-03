@@ -1,5 +1,5 @@
 name: Map · Build mountain package
-run-name: "${{ github.workflow }} · ${{ inputs.mountain }}"
+run-name: "${{ github.workflow }} · ${{ inputs.mountain || 'all' }}"
 
 # ONE MOUNTAIN RANGE IN DETAIL – 5 m contours, rocks and a height model
 # from DMR 5.0 at 1 m (Sonny's 20 m beyond the Slovak border), roads, paths, waymarked trails,
@@ -16,6 +16,10 @@ run-name: "${{ github.workflow }} · ${{ inputs.mountain }}"
 # countries; the app draws a range alone or over the regions it crosses.
 
 on:
+  # every range once a week, with the form's defaults
+  schedule:
+    # Wednesday 11:00 in Slovakia in winter (12:00 in summer); GitHub's cron is UTC
+    - cron: "0 10 * * 3"
   workflow_dispatch:
     inputs:
       mountain:
@@ -87,14 +91,15 @@ jobs:
           WORKFLOW: .github/workflows/mountain.yml
           # `all` has no settings of its own; each range run prints its own
           OPT_MOUNTAIN: ${{ inputs.mountain != 'all' && inputs.mountain || '' }}
-          OPT_REBUILD: ${{ inputs.rebuild }}
-          OPT_TEST: ${{ inputs.test }}
+          OPT_REBUILD: ${{ inputs.rebuild || 'nothing' }}
+          OPT_TEST: ${{ inputs.test || false }}
         run: workers/plan/settings.sh
 
   # every other job needs `plan`, so `all` runs only this one
   all:
     name: One run per range
-    if: ${{ inputs.mountain == 'all' }}
+    # a schedule has no form, so it builds every range
+    if: ${{ github.event_name == 'schedule' || inputs.mountain == 'all' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -107,13 +112,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
-          REBUILD: ${{ inputs.rebuild }}
-          TEST: ${{ inputs.test }}
+          REBUILD: ${{ inputs.rebuild || 'nothing' }}
+          TEST: ${{ inputs.test || false }}
         run: workers/mountain/all.sh
 
   plan:
     name: Preparation (range, settings)
-    if: ${{ inputs.mountain != 'all' }}
+    if: ${{ github.event_name != 'schedule' && inputs.mountain != 'all' }}
     runs-on: ubuntu-latest
     outputs:
       key: ${{ steps.mountain.outputs.key }}
