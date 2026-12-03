@@ -101,8 +101,9 @@ Mapa · Build wiki            objekty regiónu s `wikipedia`/`wikidata`
 Build map ako vlastný beh)   ─► {región}-wikipedia.zip na Drive
                              ▲ na Pages NEJDE – do `_site` z toho nič
                              ▲ vlastná pipeline: iná sieť, iná životnosť
-                             ▲ týždenne v celej krajine: „Mapa · Wiki state"
-                               (`wiki-state.yml`, štafeta kraj po kraji)
+                             ▲ ručne v celej krajine: „Mapa · Wiki state"
+                               (`wiki-state.yml`, štafeta kraj po kraji);
+                               týždenne ho spúšťa sobotný „Build map state"
 
 Mapa · Build svet            základná mapa CELÉHO sveta – podklad pod výber
 (manuálne, raz za dlho)      „ktorý kus si stiahnuť":
@@ -4186,6 +4187,13 @@ behov je vidieť, kde dávka je.
 Voľba **`all`** spustí pre každú krajinu, ktorá má kraje, jej vlastnú dávku
 a skončí. Krajiny tak bežia naraz, kraje v každej z nich jeden po druhom.
 Každá krajina je samostatná štafeta, takže zrušenie jednej ostatné nezastaví.
+
+**Raz týždenne sa spustí sama**, s voľbou `all` a predvolenými nastaveniami
+formulára: v noci zo soboty na nedeľu o 23:05 UTC (v zime 00:05 u nás, v lete
+01:05). Je to jediná pipeline, ktorá stavia mapy sama; „Wiki state" sa púšťa
+už len ručne, lebo články si každý kraj spustí v tom istom behu. Týždenné
+upratovanie (`cleanup.yml`) beží v sobotu 20:20 UTC, pred dávkou, aby jej
+behom nezmazalo artefakty.
 
 ### Prečo je to štafeta a nie jeden dlhý job
 
