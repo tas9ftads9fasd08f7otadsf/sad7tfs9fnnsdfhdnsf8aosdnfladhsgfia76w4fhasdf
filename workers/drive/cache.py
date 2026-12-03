@@ -17,6 +17,7 @@ Nothing deletes itself – the weekly `--prune` thins it at two speeds.
     python3 workers/drive/cache.py --prune --keep-days=30 --keep-gb=100
     python3 workers/drive/cache.py --prune --dead-only   # after a build
 """
+
 import argparse
 import calendar
 import csv
@@ -67,10 +68,19 @@ DATED = ("pbf-v6-", "pbf-mountain-v3-", "planetiler-latest-")
 # a run started yesterday may still restore yesterday's key
 DATED_GRACE_DAYS = 1
 # saved as prefix + run id, restored by prefix: only the newest is ever read
-TOPPED_UP = ("slope-v1-", "shading-tiles-", "shading-vector-", "routing-order-v1-", "wiki-v3-")
+TOPPED_UP = ("slope-v1-", "shading-tiles-", "shading-vector-", "wiki-v3-")
 # key versions no workflow asks for any more; height tiles were a copy of the model stores
-RETIRED = ("demtiles-", "terrain-v4-", "terrain-v5-", "terrain-v6-", "terrain-v7-",
-           "rocks-v1-", "rocks-v2-", "aerial-v1-", "pbf-mountain-v2-")
+RETIRED = (
+    "demtiles-",
+    "terrain-v4-",
+    "terrain-v5-",
+    "terrain-v6-",
+    "terrain-v7-",
+    "rocks-v1-",
+    "rocks-v2-",
+    "aerial-v1-",
+    "pbf-mountain-v2-",
+)
 _DAY = re.compile(r"-(\d{4}-\d{2}-\d{2})$")
 _RUN = re.compile(r"\d{5,}(-s)?$")
 
@@ -94,19 +104,17 @@ def dead(items, today):
             m = _RUN.search(key)
             if not m:
                 continue
-            prefix = key[:m.start()]
+            prefix = key[: m.start()]
             if prefix in newest:
                 out.append((e, "superseded – only the newest of its prefix is restored"))
             newest.add(prefix)
     return out
 
 
-HEIGHT = ("Height-model layers (in Build map region, Build mountain package, "
-          "Regenerate region layer)")
+HEIGHT = "Height-model layers (in Build map region, Build mountain package, Regenerate region layer)"
 # (key prefix, what it is, pipelines that save it); the first matching prefix wins
 KINDS = (
-    ("planetiler-latest-", "Planetiler jar",
-     "Build map region, Build mountain package, Regenerate region layer"),
+    ("planetiler-latest-", "Planetiler jar", "Build map region, Build mountain package, Regenerate region layer"),
     ("planetiler-sources-", "Planetiler base data", "Build map region"),
     ("pbf-mountain-", "OSM cut-out of a range", "Build mountain package"),
     ("pbf-", "OSM extract of a region", "Build map region, Regenerate region layer"),
@@ -119,7 +127,6 @@ KINDS = (
     ("shading-tiles-", "Shaded relief tiles", "Data · shaded rocks (also inside height-model layers)"),
     ("shading-vector-", "Rock outlines from shading", "Data · shaded rocks (also inside height-model layers)"),
     ("aerial-", "Aerial photos", "Build mountain package"),
-    ("routing-order-", "Routing node order", "Routing · node order, region routing network"),
     ("wiki-", "Wiki texts", "Build wiki"),
     ("world-src-", "World map base data", "Build world"),
 )
@@ -163,15 +170,22 @@ def kinds(items, keep_days=30, keep_days_layers=180):
             by_md5.setdefault(e.get("md5") or ("size", e["size"]), []).append(e["size"])
             by_size.setdefault(e["size"], 0)
             by_size[e["size"]] += 1
-        rows.append({
-            "prefix": prefix, "what": what, "pipelines": pipelines,
-            "kept": kept(prefix, keep_days, keep_days_layers),
-            "count": len(es), "total": sum(sizes), "median": median(sizes),
-            "smallest": min(sizes), "largest": max(sizes),
-            "same_size": sum(n for n in by_size.values() if n > 1),
-            "copies": sum(len(g) - 1 for g in by_md5.values()),
-            "wasted": sum(sum(g[1:]) for g in by_md5.values()),
-        })
+        rows.append(
+            {
+                "prefix": prefix,
+                "what": what,
+                "pipelines": pipelines,
+                "kept": kept(prefix, keep_days, keep_days_layers),
+                "count": len(es),
+                "total": sum(sizes),
+                "median": median(sizes),
+                "smallest": min(sizes),
+                "largest": max(sizes),
+                "same_size": sum(n for n in by_size.values() if n > 1),
+                "copies": sum(len(g) - 1 for g in by_md5.values()),
+                "wasted": sum(sum(g[1:]) for g in by_md5.values()),
+            }
+        )
     rows.sort(key=lambda r: r["total"], reverse=True)
     return rows
 
@@ -192,15 +206,14 @@ def log(msg):
 
 def safe(key):
     """Key → file name, character for character so a prefix stays a prefix."""
-    return "".join(c if (c.isalnum() and c.isascii()) or c in "._-" else "_"
-                   for c in key)
+    return "".join(c if (c.isalnum() and c.isascii()) or c in "._-" else "_" for c in key)
 
 
 def entry_key(name):
     """File name → key (without suffix), or None when it isn't an entry."""
     for suf in SUFFIXES:
         if name.endswith(suf):
-            return name[:-len(suf)]
+            return name[: -len(suf)]
     return None
 
 
@@ -213,24 +226,31 @@ def creds_or_die(what):
             "environment has no owner token. Add the secret GDRIVE_CREDENTIALS "
             "(or the variable DRIVE_CLIENT and secrets DRIVE_SECRET / "
             "DRIVE_REFRESH) and pass it to the job through `env:` – the "
-            "workflow \"Maintenance · Drive sign-in\" makes them.")
+            'workflow "Maintenance · Drive sign-in" makes them.'
+        )
     return creds
 
 
 def entries(creds):
     """Cache entries in the folder, newest first; files without a suffix are left alone."""
-    files, _skipped = folder.listing(creds, FOLDER_ID,
-                                     extra="createdTime,description,md5Checksum")
+    files, _skipped = folder.listing(creds, FOLDER_ID, extra="createdTime,description,md5Checksum")
     out = []
     for f in files:
         key = entry_key(f["name"])
         if key is None:
             continue
         raw = f.get("raw") or {}
-        out.append({"id": f["id"], "name": f["name"], "key": key,
-                    "full_key": raw.get("description") or key,
-                    "size": f["size"], "created": raw.get("createdTime") or "",
-                    "md5": raw.get("md5Checksum") or ""})
+        out.append(
+            {
+                "id": f["id"],
+                "name": f["name"],
+                "key": key,
+                "full_key": raw.get("description") or key,
+                "size": f["size"],
+                "created": raw.get("createdTime") or "",
+                "md5": raw.get("md5Checksum") or "",
+            }
+        )
     out.sort(key=lambda e: e["created"], reverse=True)
     return out
 
@@ -259,21 +279,21 @@ def pack(paths, dest):
         if p not in present:
             log(f"  ({p} isn't in the work dir – leaving it out)")
     if not present:
-        raise SystemExit("::error::Not one of the paths exists – nothing to "
-                         "save. (The calling step should guard it with `hashFiles`.)")
+        raise SystemExit(
+            "::error::Not one of the paths exists – nothing to "
+            "save. (The calling step should guard it with `hashFiles`.)"
+        )
     cmd = ["tar", "--zstd" if dest.endswith(ZSTD) else "-z", "-cf", dest, *present]
     t0 = time.time()
     subprocess.run(cmd, check=True)
-    log(f"  packed {', '.join(present)} → {human(os.path.getsize(dest))} "
-        f"in {time.time() - t0:.0f} s")
+    log(f"  packed {', '.join(present)} → {human(os.path.getsize(dest))} in {time.time() - t0:.0f} s")
     return present
 
 
 def unpack(src):
     """Unpack an archive into the work dir."""
     t0 = time.time()
-    subprocess.run(["tar", "--zstd" if src.endswith(ZSTD) else "-z", "-xf", src],
-                   check=True)
+    subprocess.run(["tar", "--zstd" if src.endswith(ZSTD) else "-z", "-xf", src], check=True)
     log(f"  unpacked in {time.time() - t0:.0f} s")
 
 
@@ -282,11 +302,9 @@ def download(creds, item, dest):
     pool = drive.Pool(creds=creds)
     progress = folder.Progress(item["size"])
     t0 = time.time()
-    folder.fetch(pool, {"id": item["id"], "name": item["name"],
-                        "size": item["size"]}, dest, progress)
+    folder.fetch(pool, {"id": item["id"], "name": item["name"], "size": item["size"]}, dest, progress)
     el = max(time.time() - t0, 1e-6)
-    log(f"  downloaded {human(item['size'])} in {el / 60:.1f} min "
-        f"({item['size'] / el / 1e6:.1f} MB/s)")
+    log(f"  downloaded {human(item['size'])} in {el / 60:.1f} min ({item['size'] / el / 1e6:.1f} MB/s)")
 
 
 def out(name, value):
@@ -304,29 +322,29 @@ def do_restore(args):
     hit, exact = find(items, args.key, args.restore_keys)
     out("cache-primary-key", args.key)
     if hit is None:
-        log(f"Drive cache: nothing for `{args.key}`"
-            + (f" nor for prefixes {args.restore_keys}" if args.restore_keys
-               else "")
-            + f" ({len(items)} entries in the folder)")
+        log(
+            f"Drive cache: nothing for `{args.key}`"
+            + (f" nor for prefixes {args.restore_keys}" if args.restore_keys else "")
+            + f" ({len(items)} entries in the folder)"
+        )
         out("cache-hit", "false")
         out("cache-matched-key", "")
         return 0
     # a prefix match takes something not made with today's key – a `::notice::`
     if exact:
-        log(f"Drive cache: exact match – {hit['name']} "
-            f"({human(hit['size'])}, {hit['created'][:19]})")
+        log(f"Drive cache: exact match – {hit['name']} ({human(hit['size'])}, {hit['created'][:19]})")
     else:
-        log(f"::notice::Drive cache: prefix match – taking "
+        log(
+            f"::notice::Drive cache: prefix match – taking "
             f"`{hit['full_key']}` ({human(hit['size'])}, "
-            f"{hit['created'][:19]}) instead of `{args.key}`.")
-    tmp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"),
-                       "drive-cache-" + os.path.basename(hit["name"]))
+            f"{hit['created'][:19]}) instead of `{args.key}`."
+        )
+    tmp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "drive-cache-" + os.path.basename(hit["name"]))
     # AN UNUSABLE ENTRY MUST NOT BLOCK THE BUILD: warn, recompute, delete a broken one
     try:
         download(creds, hit, tmp)
     except (RuntimeError, OSError) as exc:
-        print(f"::warning::Entry `{hit['name']}` couldn't be downloaded "
-              f"({exc}) – computing anew.")
+        print(f"::warning::Entry `{hit['name']}` couldn't be downloaded ({exc}) – computing anew.")
         _clean(tmp)
         out("cache-hit", "false")
         out("cache-matched-key", "")
@@ -334,8 +352,7 @@ def do_restore(args):
     try:
         unpack(tmp)
     except subprocess.CalledProcessError as exc:
-        print(f"::warning::Entry `{hit['name']}` can't be unpacked ({exc}) – "
-              f"deleting it and computing anew.")
+        print(f"::warning::Entry `{hit['name']}` can't be unpacked ({exc}) – deleting it and computing anew.")
         auth.api_delete(creds, hit["id"])
         _clean(tmp)
         out("cache-hit", "false")
@@ -368,14 +385,12 @@ def do_save(args):
     creds = creds_or_die("saving the cache")
     # THE SCOPE IS ASKED BEFORE PACKING: a readonly token would fail only after packing 500 MB
     if auth.can_write(creds) is False:
-        raise SystemExit(f"::error::Saving cache `{args.key}` to Drive wasn't "
-                         f"even tried: {auth.scope_hint()}")
+        raise SystemExit(f"::error::Saving cache `{args.key}` to Drive wasn't even tried: {auth.scope_hint()}")
     items = entries(creds)
     hit, exact = find(items, args.key, [])
     if exact:
         # as on GitHub, an existing key isn't overwritten; refillable keys carry a run number
-        log(f"Drive cache: `{args.key}` is already there "
-            f"({human(hit['size'])}, {hit['created'][:19]}) – not saving.")
+        log(f"Drive cache: `{args.key}` is already there ({human(hit['size'])}, {hit['created'][:19]}) – not saving.")
         return 0
     name = safe(args.key) + (ZSTD if have("zstd") else GZIP)
     tmp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), name)
@@ -386,12 +401,10 @@ def do_save(args):
         t0 = time.time()
         folder.upload(creds, tmp, name, FOLDER_ID, args.key)
         el = max(time.time() - t0, 1e-6)
-        log(f"  uploaded {human(size)} in {el / 60:.1f} min "
-            f"({size / el / 1e6:.1f} MB/s)")
+        log(f"  uploaded {human(size)} in {el / 60:.1f} min ({size / el / 1e6:.1f} MB/s)")
     except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
         # loud: an unsaved cache costs the next run hours; the step has `continue-on-error`
-        raise SystemExit(f"::error::Saving cache `{args.key}` to Drive "
-                         f"failed: {exc}")
+        raise SystemExit(f"::error::Saving cache `{args.key}` to Drive failed: {exc}")
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
@@ -424,9 +437,11 @@ def do_list(args):
     rows = kinds(items, args.keep_days, args.keep_days_layers)
     log("")
     for r in rows:
-        log(f"{r['prefix']:<22} {r['count']:>4} × ~{human(r['median']):>9} = "
+        log(
+            f"{r['prefix']:<22} {r['count']:>4} × ~{human(r['median']):>9} = "
             f"{human(r['total']):>9}  copies {r['copies']} ({human(r['wasted'])})  "
-            f"{r['what']} – {r['pipelines']}")
+            f"{r['what']} – {r['pipelines']}"
+        )
     if args.summary:
         with open(args.summary, "a") as f:
             f.write(list_markdown(items, rows))
@@ -435,8 +450,9 @@ def do_list(args):
             w = csv.writer(f)
             w.writerow(["created", "size", "md5", "kind", "key", "name"])
             for e in items:
-                w.writerow([e["created"], e["size"], e.get("md5", ""),
-                            kind_of(e["full_key"])[0], e["full_key"], e["name"]])
+                w.writerow(
+                    [e["created"], e["size"], e.get("md5", ""), kind_of(e["full_key"])[0], e["full_key"], e["name"]]
+                )
     return 0
 
 
@@ -444,20 +460,21 @@ def list_markdown(items, rows):
     """The step summary: one table by kind, then every entry folded away."""
     total = sum(e["size"] for e in items)
     wasted = sum(r["wasted"] for r in rows)
-    out = [f"### Drive cache: {len(items)} entries, {human(total)}\n",
-           f"Copies of another entry (same content): {human(wasted)}.\n",
-           "| kind | what | pipelines | kept | usual size | range | entries | total "
-           "| same size | copies (wasted) |",
-           "|---|---|---|---|--:|--:|--:|--:|--:|--:|"]
+    out = [
+        f"### Drive cache: {len(items)} entries, {human(total)}\n",
+        f"Copies of another entry (same content): {human(wasted)}.\n",
+        "| kind | what | pipelines | kept | usual size | range | entries | total | same size | copies (wasted) |",
+        "|---|---|---|---|--:|--:|--:|--:|--:|--:|",
+    ]
     for r in rows:
-        out.append(f"| `{r['prefix']}` | {r['what']} | {r['pipelines']} | {r['kept']} "
-                   f"| {human(r['median'])} | {human(r['smallest'])}–{human(r['largest'])} "
-                   f"| {r['count']} | {human(r['total'])} | {r['same_size']} "
-                   f"| {r['copies']} ({human(r['wasted'])}) |")
-    out += ["", "<details><summary>Every entry</summary>\n",
-            "| created | size | key |", "|---|--:|---|"]
-    out += [f"| {e['created'][:19]} | {human(e['size'])} | `{e['full_key']}` |"
-            for e in items]
+        out.append(
+            f"| `{r['prefix']}` | {r['what']} | {r['pipelines']} | {r['kept']} "
+            f"| {human(r['median'])} | {human(r['smallest'])}–{human(r['largest'])} "
+            f"| {r['count']} | {human(r['total'])} | {r['same_size']} "
+            f"| {r['copies']} ({human(r['wasted'])}) |"
+        )
+    out += ["", "<details><summary>Every entry</summary>\n", "| created | size | key |", "|---|--:|---|"]
+    out += [f"| {e['created'][:19]} | {human(e['size'])} | `{e['full_key']}` |" for e in items]
     out += ["", "</details>", ""]
     return "\n".join(out) + "\n"
 
@@ -477,7 +494,7 @@ def do_prune(args):
             reason[e["id"]] = why
 
     seen = set()
-    for e in items:                      # newest first
+    for e in items:  # newest first
         if e["key"] in seen:
             mark(e, "duplicate (a newer entry with the same key exists)")
         seen.add(e["key"])
@@ -493,15 +510,13 @@ def do_prune(args):
             if days <= 0 or not e["created"]:
                 continue
             if _epoch(e["created"]) < time.time() - days * 86400:
-                mark(e, f"older than {days:g} days"
-                        + (" (finished layer)" if is_layer(e["full_key"]) else ""))
+                mark(e, f"older than {days:g} days" + (" (finished layer)" if is_layer(e["full_key"]) else ""))
 
         if args.keep_gb > 0:
             cap = args.keep_gb * 1e9
             kept = 0
             # keeping order: finished layers first, what can be fetched again is sacrificed
-            by_cost = ([e for e in items if is_layer(e["full_key"])]
-                       + [e for e in items if not is_layer(e["full_key"])])
+            by_cost = [e for e in items if is_layer(e["full_key"])] + [e for e in items if not is_layer(e["full_key"])]
             for e in by_cost:
                 if e["id"] in reason:
                     continue
@@ -512,8 +527,7 @@ def do_prune(args):
     freed = sum(e["size"] for e in doomed)
     log(f"To delete: {len(doomed)} entries, {human(freed)}")
     for e in doomed:
-        log(f"  {e['created'][:19]}  {human(e['size']):>9}  {e['full_key']} "
-            f"– {reason[e['id']]}")
+        log(f"  {e['created'][:19]}  {human(e['size']):>9}  {e['full_key']} – {reason[e['id']]}")
     if args.dry_run:
         log("Listing only, nothing deleted.")
     else:
@@ -527,16 +541,16 @@ def do_prune(args):
             if args.dead_only:
                 f.write("Only entries no future run can restore.\n\n")
             else:
-                f.write(f"Finished layers (contours, rocks, hillshading) are kept "
-                        f"{args.keep_days_layers:g} days, the rest "
-                        f"{args.keep_days:g}.\n\n")
+                f.write(
+                    f"Finished layers (contours, rocks, hillshading) are kept "
+                    f"{args.keep_days_layers:g} days, the rest "
+                    f"{args.keep_days:g}.\n\n"
+                )
             f.write("| item | value |\n|---|--:|\n")
             f.write(f"| entries before | {len(items)} |\n")
             f.write(f"| size before | {human(total)} |\n")
-            f.write(f"| {'to delete' if args.dry_run else 'deleted'} "
-                    f"| {len(doomed)} |\n")
-            f.write(f"| {'would be freed' if args.dry_run else 'freed'} "
-                    f"| {human(freed)} |\n")
+            f.write(f"| {'to delete' if args.dry_run else 'deleted'} | {len(doomed)} |\n")
+            f.write(f"| {'would be freed' if args.dry_run else 'freed'} | {human(freed)} |\n")
             f.write(f"| left | {human(total - freed)} |\n\n")
     return 0
 
@@ -556,25 +570,29 @@ def do_check(args):
     print(f"Cache on Google Drive, folder {FOLDER_ID}")
     print(f"  account {who.get('emailAddress', '?')} (details from {creds.source})")
     write = auth.can_write(creds)
-    print("  scope   " + {True: "reads and writes ✓",
-                          False: "READ ONLY – nothing will save",
-                          None: "can't be told"}[write])
-    info = auth.api_get(creds, f"/drive/v3/files/{FOLDER_ID}"
-                               "?fields=id,name,ownedByMe,capabilities("
-                               "canAddChildren,canListChildren)"
-                               "&supportsAllDrives=true")
+    print(
+        "  scope   "
+        + {True: "reads and writes ✓", False: "READ ONLY – nothing will save", None: "can't be told"}[write]
+    )
+    info = auth.api_get(
+        creds,
+        f"/drive/v3/files/{FOLDER_ID}"
+        "?fields=id,name,ownedByMe,capabilities("
+        "canAddChildren,canListChildren)"
+        "&supportsAllDrives=true",
+    )
     caps = info.get("capabilities") or {}
-    print(f"  folder  \"{info.get('name', '?')}\" – "
-          f"{'own' if info.get('ownedByMe') else 'someone else’s'}, "
-          f"adding {'yes' if caps.get('canAddChildren') else 'NO'}")
+    print(
+        f'  folder  "{info.get("name", "?")}" – '
+        f"{'own' if info.get('ownedByMe') else 'someone else’s'}, "
+        f"adding {'yes' if caps.get('canAddChildren') else 'NO'}"
+    )
     items = entries(creds)
-    print(f"  content {len(items)} entries, "
-          f"{human(sum(e['size'] for e in items))}")
+    print(f"  content {len(items)} entries, {human(sum(e['size'] for e in items))}")
     quota = auth.api_get(creds, "/drive/v3/about?fields=storageQuota(limit,usage)")
     q = quota.get("storageQuota") or {}
     if q.get("limit"):
-        print(f"  account {human(int(q.get('usage', 0)))} of "
-              f"{human(int(q['limit']))}")
+        print(f"  account {human(int(q.get('usage', 0)))} of {human(int(q['limit']))}")
     if write is False or not caps.get("canAddChildren"):
         print(f"::error::{auth.scope_hint()}")
         return 1
@@ -590,8 +608,7 @@ def lines(values):
 
 
 def main():
-    ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--restore", action="store_true")
     ap.add_argument("--lookup", action="store_true")
     ap.add_argument("--save", action="store_true")
@@ -600,24 +617,24 @@ def main():
     ap.add_argument("--prune", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--key", default="", help="the entry key")
-    ap.add_argument("--path", action="append", default=[],
-                    help="what is packed; repeatable, or one per line")
-    ap.add_argument("--restore-keys", action="append", default=[],
-                    help="prefixes searched when the key doesn't match")
-    ap.add_argument("--keep-days", type=float, default=30,
-                    help="with --prune: older goes (0 = never)")
-    ap.add_argument("--keep-days-layers", type=float, default=180,
-                    help="with --prune: the same for finished layers (contours, "
-                         "rocks, hillshading) – hours of work, asked for months later")
-    ap.add_argument("--keep-gb", type=float, default=100,
-                    help="with --prune: a cap on the whole folder (0 = none)")
-    ap.add_argument("--dead-only", action="store_true",
-                    help="with --prune: only what no future run can restore (after a build)")
-    ap.add_argument("--dry-run", action="store_true",
-                    help="only print what would happen")
-    ap.add_argument("--summary", default="",
-                    help="with --prune or --list: where to append the summary "
-                         "(GITHUB_STEP_SUMMARY)")
+    ap.add_argument("--path", action="append", default=[], help="what is packed; repeatable, or one per line")
+    ap.add_argument("--restore-keys", action="append", default=[], help="prefixes searched when the key doesn't match")
+    ap.add_argument("--keep-days", type=float, default=30, help="with --prune: older goes (0 = never)")
+    ap.add_argument(
+        "--keep-days-layers",
+        type=float,
+        default=180,
+        help="with --prune: the same for finished layers (contours, "
+        "rocks, hillshading) – hours of work, asked for months later",
+    )
+    ap.add_argument("--keep-gb", type=float, default=100, help="with --prune: a cap on the whole folder (0 = none)")
+    ap.add_argument(
+        "--dead-only", action="store_true", help="with --prune: only what no future run can restore (after a build)"
+    )
+    ap.add_argument("--dry-run", action="store_true", help="only print what would happen")
+    ap.add_argument(
+        "--summary", default="", help="with --prune or --list: where to append the summary (GITHUB_STEP_SUMMARY)"
+    )
     ap.add_argument("--csv", default="", help="with --list: every entry into this CSV")
     args = ap.parse_args()
     args.path = lines(args.path)
@@ -650,8 +667,7 @@ def main():
     except RuntimeError as exc:
         print(f"::error::{exc}")
         return 1
-    ap.error("say what to do: --restore / --lookup / --save / --delete / --list / "
-             "--prune / --check")
+    ap.error("say what to do: --restore / --lookup / --save / --delete / --list / --prune / --check")
 
 
 if __name__ == "__main__":

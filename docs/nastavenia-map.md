@@ -98,7 +98,7 @@ v SK aj PL a robia sa inak než kraj. Pohorie preto **nededí nič zo Slovenska*
 len z `defaults` a z `maps.mountains`.
 
 **Aj miesta sú v ňom** (tiket 384): `regions` (každá mapa – meno, bbox,
-výrez na osm.fr, krajina, `iso`, `routing_area`) a `areas` (pomenované výrezy)
+výrez na osm.fr, krajina, `iso`) a `areas` (pomenované výrezy)
 sú v koreni súboru, presne ako boli v `regions.json` a `areas.json`. Pohorie
 má svoj výrez (`area`), krajiny (`countries`), OSM výrezy (`osm`) a obrys
 (`outline`) priamo vo svojom záznami v `maps.mountains.ranges`, vedľa

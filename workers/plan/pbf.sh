@@ -63,7 +63,6 @@ if [ -n "$CUSTOM_URL" ]; then
   # ----- own region (Europe / world) -----
   NAME="$OPT_CUSTOM_NAME"
   ISO=""
-  ROUTING_AREA=""
   [ -n "$NAME" ] || NAME=$(basename "$CUSTOM_URL" .osm.pbf)
   # accents dropped by Python: glibc's and macOS's `iconv //TRANSLIT` disagree
   KEY=$(python3 -c 'import sys, unicodedata as u; print("".join(c for c in u.normalize("NFKD", sys.argv[1]) if not u.combining(c)))' "$NAME" \
@@ -89,8 +88,6 @@ else
   DIR=$(jq -r --arg r "$KEY" '.regions[$r].osmfr.dir' "$SETTINGS")
   # the country ISO for routing: an edge carries its country, for vignettes
   ISO=$(jq -r --arg r "$KEY" '.regions as $d | ($d[$r].iso // $d[$d[$r].country].iso // "")' "$SETTINGS")
-  # the CCH node order area – the same for all regions of a country, or their archives won't join
-  ROUTING_AREA=$(jq -r --arg r "$KEY" '.regions as $d | ($d[$r].routing_area // $d[$d[$r].country].routing_area // "")' "$SETTINGS")
   # the parent is another region key of the same registry, not a second URL
   PARENT=$(jq -r --arg r "$KEY" '.regions[$r].osmfr.parent // ""' "$SETTINGS")
   if [ "$NAME" = "null" ]; then echo "::error::Unknown region: $KEY"; exit 1; fi
@@ -256,7 +253,6 @@ fi
 echo "key=$KEY"   >> "$GITHUB_OUTPUT"
 echo "name=$NAME" >> "$GITHUB_OUTPUT"
 echo "iso=$ISO"   >> "$GITHUB_OUTPUT"
-echo "routing_area=$ROUTING_AREA" >> "$GITHUB_OUTPUT"
 echo "bbox=$BBOX" >> "$GITHUB_OUTPUT"
 echo "dem_bbox=$DEM_BBOX" >> "$GITHUB_OUTPUT"
 # the bbox safe for a cache key, from `dem_bbox`: only DEM layer caches use it

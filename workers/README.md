@@ -2212,7 +2212,7 @@ Dve veci, ktoré z toho plynú:
   (`drive-cleanup`) zmaže, čo už žiadny ďalší beh neobnoví: PBF výrezy
   a Planetiler s dátumom starším než včera (kľúč nesie deň a obnovuje sa len
   presne) a staršie kópie dopĺňaných záznamov (`slope`, `shading-tiles`,
-  `shading-vector`, `routing-order`, `wiki`), z ktorých sa po predpone berie
+  `shading-vector`, `wiki`), z ktorých sa po predpone berie
   vždy len najnovšia. Vek a strop ostávajú na týždennom upratovaní, ktoré
   pravidlá mŕtvych použije tiež (`dead` vo [`workers/drive/cache.py`](drive/cache.py)).
 - **Výškový model sa do cache neukladá.** Vrstevnice, skaly aj tieňovanie si ho
@@ -2463,19 +2463,12 @@ s OSM `id` uzlov a s tagmi, a cenu ráta telefón podľa profilu používateľa.
 Stavia to [`workers/routing/build.sh`](routing/build.sh) →
 [`tiles.py`](routing/tiles.py) zo slovníka
 `tags` v [`config/routing.json`](../config/routing.json), výšku na uzol
-odoberá zo Sonnyho [`heights.py`](routing/heights.py), poradie uzlov pre
-CCH počíta [`workers/routing/order.py`](routing/order.py) a strážia to
+odoberá zo Sonnyho [`heights.py`](routing/heights.py) a strážia to
 [`workers/lint/routing-tiles.py`](lint/routing-tiles.py)
 a [`roadtypes.mjs`](lint/roadtypes.mjs). Formát je
 v [docs/routing-tiles.md](../docs/routing-tiles.md), dôvod
-v [docs/navigation.md](../docs/navigation.md) §10. Poradie uzlov sa počíta nad
-CELÝM územím ([`order.sh`](routing/order.sh)) a leží v cache na Drive: build
-kraja si ho odtiaľ vezme, a keď tam nie je alebo je staršie než 30 dní,
-dopočíta ho sám a uloží – prvý kraj štafety ho vyrobí, ostatné ho vezmú.
-Skôr ho prepočíta **„Navigácia · poradie uzlov"**
-([`routing-order.yml`](../.github/workflows/routing-order.yml)). Ktoré
-územie to je, hovorí `routing_area` pri krajine v
-`regions` v [`config/map-settings.json`](../config/map-settings.json). Graf Valhally ostáva ako
+v [docs/navigation.md](../docs/navigation.md) §10. Poradie uzlov pre CCH sa
+už nepočíta: appka CCH zrušila (§11 tamže). Graf Valhally ostáva ako
 CELOŠTÁTNA referenčná stavba (`navigation.yml`), proti ktorej sa nový motor dá
 krížom skontrolovať – po krajoch sa už nestavia.
 

@@ -48,7 +48,7 @@ class Tile:
     def __init__(self, zxy, dictionary):
         self.zxy = zxy
         self.dictionary = dictionary
-        self.nodes = {}  # osm id -> (lat, lon, height, rank)
+        self.nodes = {}  # osm id -> (lat, lon, height, rank); the rank is 0 without an order
         self.edges = []
         self.restrictions = []
         self._tagsets = {}
@@ -194,7 +194,9 @@ def sample_heights(network, dem, step_m=0.0):
         )
 
 
-def split(network, dictionary, country, order, budget=None, step_dm=fmt.STEP_DM):
+def split(network, dictionary, country, order=None, budget=None, step_dm=fmt.STEP_DM):
+    """`order` only for the test fixtures; the app no longer contracts (rikimaps FRP-011C)."""
+    order = order or NO_ORDER
     """z9 tiles; one whose body won't fit the budget is cut deeper.
 
     The same grid is split, so a child lies wholly in its z9 and that `z/x/y`
@@ -215,31 +217,19 @@ def split(network, dictionary, country, order, budget=None, step_dm=fmt.STEP_DM)
     return bodies
 
 
-class Order:
-    """A rank per node – also for a node the order doesn't have."""
+class _NoOrder:
+    """No rank: the archive goes without the order flag."""
 
-    def __init__(self, path=""):
-        self.id, self._rank = 0, {}
-        if path:
-            with open(path, encoding="utf-8") as f:
-                raw = json.load(f)
-            self.id = int(raw["id"], 16)
-            self._rank = {int(k): v for k, v in raw["rank"].items()}
-        self._end = len(self._rank)
+    id = 0
 
     def __bool__(self):
-        return bool(self._rank)
+        return False
 
-    def rank(self, osm_id):
-        """A node added after the order goes last by OSM id – still a GLOBAL order.
+    def rank(self, _osm_id):
+        return 0
 
-        OSM ids are world-wide, so two regions give a node the same number.
-        """
-        r = self._rank.get(osm_id)
-        return r if r is not None else self._end + osm_id
 
-    def missing(self, nodes):
-        return sum(1 for u in nodes if u not in self._rank)
+NO_ORDER = _NoOrder()
 
 
 def main():
@@ -249,7 +239,6 @@ def main():
     ap.add_argument("--region-key", required=True)
     ap.add_argument("--name", default="")
     ap.add_argument("--country", default="", help="the archive's ISO country code – input for the vignette")
-    ap.add_argument("--order", default="", help="node order file from workers/routing/order.py")
     ap.add_argument("--dem", default="", help="elevation model mosaic (VRT) – heights and profiles")
     ap.add_argument("--dictionary", default="", help="`rail` for the track graph's tag dictionary, else the road's")
     ap.add_argument(
@@ -286,27 +275,8 @@ def main():
             "dash instead of the climb."
         )
 
-    order = Order(args.order)
-    if args.order:
-        missing = order.missing(network.nodes)
-        if missing:
-            print(
-                f"::warning::{missing} of {len(network.nodes)} nodes aren't in the "
-                f"order from {args.order} – the network changed since it was "
-                f"computed. They rank last by OSM id, so archives still join; "
-                f"if there are many, recompute the order "
-                f"(workflow “Routing · node order”)."
-            )
-    else:
-        print(
-            "::warning::The archive goes WITHOUT A NODE ORDER (`--order`). Routes "
-            "still compute, but the phone must work out the order itself – the "
-            "one expensive part of CCH that doesn't belong on a phone "
-            "(docs/navigation.md §11)."
-        )
-
     step_dm = max(1, int(round(args.profile_step * 10)))
-    bodies = split(network, dictionary, args.country, order, step_dm=step_dm)
+    bodies = split(network, dictionary, args.country, step_dm=step_dm)
     if not bodies:
         print("::warning::This area has no road one could take – no routing archive is made.")
         return 0
@@ -333,7 +303,7 @@ def main():
         "format_version": fmt.VERSION,
         "dictionary": f"{dictionary.id:08x}",
         "dictionary_version": dictionary.version,
-        "order": f"{order.id:08x}" if order else None,
+        "order": None,
         "country": args.country or None,
         "zoom": ZOOM,
         "zoom_max": zoom_max,

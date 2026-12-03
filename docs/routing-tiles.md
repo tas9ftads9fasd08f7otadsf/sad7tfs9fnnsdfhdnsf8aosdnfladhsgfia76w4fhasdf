@@ -132,45 +132,18 @@ v obci. Číslo v archíve nie je; telefón ho berie z `regulations/<krajina>.js
 v traffic-signs podľa vozidla. Prečo a čo ďalej: [`computed-signs.md`](computed-signs.md).
 Kľúč je v slovníku posledný, takže indexy starších sa nepohli.
 
-## Poradie uzlov
+## Poradie uzlov – už sa nepočíta
 
-`rank` je miesto uzla v poradí eliminácie pre CCH a počíta sa **nad celým
-stavaným územím** ([`workers/routing/order.py`](../workers/routing/order.py)),
-nie po krajoch – poradia počítané po krajoch sa spojiť nedajú. Je nezávislé od
-profilu aj od cien, takže v telefóne by bolo čistou stratou (§11).
+Kým appka v telefóne kontrahovala sieť (CCH), pipeline jej k uzlom písala
+`rank`, miesto v poradí eliminácie nad celým územím. Appka CCH zrušila
+(rikimaps FRP-011C): hľadá presne, z oboch koncov naraz, a obchádzku vedie
+spätným hľadaním od konca úseku. Poradie preto nikto nečíta, `order.py`,
+`order.sh` a workflow „Navigácia · poradie uzlov" sú preč a `tiles.py` píše
+archívy bez poradia (príznak `poradie` je vypnutý, `id` poradia je 0).
 
-Dnešný rez je **inerciálny**: zo štyroch smerov ten, ktorý pretne najmenej
-hrán, a z prerezaných hrán hladivý vrcholový oddeľovač. Merané na mriežke
-40 × 40 dáva proti náhodnému poradiu 7,8× menej dopočítaných hrán a maximálny
-stupeň nahor 59 namiesto 511; 100 000 uzlov trvá 2,5 s. InertialFlowCutter
-(rez maximálnym tokom namiesto mediánu) dá lepší oddeľovač a je to miesto, kam
-sa vráti, keď bude na čom merať – nie zmena formátu.
-
-Poradie ráta [`workers/routing/order.sh`](../workers/routing/order.sh) nad
-PBF celého územia (`workers/routing/pbf.sh`, ten istý, z akého sa stavia
-celoštátny graf) a leží v cache na Drive pod kľúčom
-`routing-order-v1-<územie>-<run_id>`. **Build kraja si ho odtiaľ vezme** cez
-`restore-keys`, teda najnovšie uložené poradie toho územia – a keď tam nie je
-alebo je staršie než 30 dní (`order_max_age_days`), **dopočíta ho sám a uloží**,
-takže prvý kraj štafety ho vyrobí a ostatné ho vezmú. Ručne ho skôr prepočíta
-**„Navigácia · poradie uzlov"** ([`routing-order.yml`](../.github/workflows/routing-order.yml))
-tým istým skriptom. Ktoré územie to je, hovorí `routing_area` pri krajine
-vo `regions` vo `config/map-settings.json` – všetky kraje krajiny musia stáť na tom istom.
-Že kľúč znie na všetkých stranách rovnako, stráži
-[`workers/lint/navigation.py`](../workers/lint/navigation.py): keby sa rozišiel,
-build kraja by nenašiel nič, archívy by šli bez poradia a nespadlo by pri tom
-nič.
-
-**Poradie sa preto neprepočítava pri každom builde** a nemusí: závisí len od
-tvaru siete. Uzol, ktorý pribudol po jeho výpočte, dostane rank **na konci
-podľa svojho OSM id** – je to stále globálne poradie (OSM id je jedno na celý
-svet, takže dva kraje dosadia tomu istému uzlu to isté číslo), takže mierne
-zastarané poradie je stále platné poradie. `tiles.py` vypíše, koľko takých
-uzlov bolo; keď ich je veľa, workflow sa spustí znova.
-
-Archív bez poradia (`tiles.py` bez `--order`, teda kým cache ešte nič nemá)
-sa postaviť dá a `graf` v metadátach archívu to o sebe povie
-(`poradie: null`); telefón si vtedy poradie musí dorátať sám.
+Formát pole `rank` a príznak `poradie` ponecháva, aby sa staršie archívy dali
+čítať; vzorové archívy z `fixture.py` ho nesú, aby čítačka v appke zostala
+otestovaná.
 
 ## Ako sa kraje spájajú
 
@@ -214,14 +187,9 @@ referenčná stavba; po krajoch sa už nestavia.
 ## Ako sa to spúšťa
 
 ```bash
-# poradie – nad celým územím, nie po krajoch (workflow to robí za teba)
-python3 workers/routing/order.py --pbf=data/routing.osm.pbf \
-    --out=data/routing-order.json --name=Slovensko
-
 python3 workers/routing/tiles.py --pbf=data/region.osm.pbf \
     --out=_site/tiles/presovsky-routing.pmtiles \
     --region-key=presovsky --name=Prešovský --country=SK \
-    --order=data/routing-order.json \
     --dem=dem/dmr5/all.vrt --profile-step=5
 
 python3 workers/lint/routing-tiles.py _site/tiles/*-routing.pmtiles
@@ -239,8 +207,8 @@ poľnou cestou, raz krátkou a raz dlhou, cestu cez hrebeň, ktorá jediná má
 výšky a profily (dve vlny na hrane, aby sa stúpanie z profilu nedalo
 zameniť s rozdielom koncov), a sieť križovatiek na pokyny: diaľnica s výjazdom a nájazdom,
 kruhový objazd so štyrmi ramenami, vidlica, zmena mena ulice a slepý koniec
-s jedinou odbočkou. Poradie uzlov je nad všetkým, čo `fixture.py` píše, takže
-archívy sa dajú čítať aj spolu.
+s jedinou odbočkou. Rank uzla je jeho miesto podľa OSM id nad všetkým, čo
+`fixture.py` píše, takže archívy sa dajú čítať aj spolu.
 
 Vedľa nich ešte `other-order/routing-fixture-east.pmtiles`: ten istý východný
 výrez pod iným `id` poradia a s inými rankmi. Je tam preto, aby ho mala appka

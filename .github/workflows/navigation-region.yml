@@ -30,13 +30,6 @@ on:
         required: false
         default: ""
         type: string
-      # the same for every region of a country – archives with different orders
-      # must not be joined on the phone
-      routing_area:
-        description: "The area the node order is over (`routing_area` in regions of map-settings.json)"
-        required: false
-        default: ""
-        type: string
       # heights and edge profiles; without a bbox the archive goes without both
       dem_bbox:
         description: "Elevation model bbox W,S,E,N (`dem_bbox` from the plan)"
@@ -58,20 +51,6 @@ on:
         required: false
         default: "3"
         type: string
-      order_max_age_days:
-        description: "After how many days a cached node order is recomputed (0 = always)"
-        required: false
-        default: "30"
-        type: string
-    # `workflow_call` doesn't inherit secrets; without them the Drive cache can't
-    # open and the archive would go without node order and heights.
-    secrets:
-      GDRIVE_CREDENTIALS:
-        required: false
-      DRIVE_SECRET:
-        required: false
-      DRIVE_REFRESH:
-        required: false
     outputs:
       enabled:
         description: "Was an archive made? (a cutout may hold no road)"
@@ -80,12 +59,7 @@ on:
         description: "Archive size in MB"
         value: ${{ jobs.routing.outputs.size_mb }}
 
-# Drive sign-in for the whole workflow: the node-order cache
 env:
-  GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
-  DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
-  DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
-  DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
   OSMFR_BASE: https://download.openstreetmap.fr/extracts
 
 jobs:
@@ -108,43 +82,6 @@ jobs:
         with:
           name: pbf
           path: data
-
-      # The CCH node order is computed over the WHOLE area, not the region –
-      # regions with different orders must not be joined on the phone. It comes
-      # from the cache (the key is a prefix, so the area's newest order); when
-      # missing or older than `order_max_age_days` it's computed HERE and saved,
-      # so the relay's first region makes it and the rest take it.
-      # `continue-on-error`: an archive without an order is still valid, the
-      # phone just computes it itself – and `build.sh` says so.
-      - name: Take the node order from the cache
-        if: ${{ inputs.routing_area != '' }}
-        continue-on-error: true
-        uses: ./.github/actions/cache-restore
-        with:
-          path: data/routing-order.json
-          key: routing-order-v1-${{ inputs.routing_area }}
-          restore-keys: routing-order-v1-${{ inputs.routing_area }}-
-
-      # described in `workers/routing/order.sh` – the same script
-      # “Routing · node order” recomputes it with by hand
-      - name: Node order – from the cache, or computed
-        id: order
-        if: ${{ inputs.routing_area != '' }}
-        continue-on-error: true
-        env:
-          AREA: ${{ inputs.routing_area }}
-          ORDER_MAX_AGE_DAYS: ${{ inputs.order_max_age_days }}
-        run: workers/routing/order.sh
-
-      # the key carries `run_id` since an existing one isn't overwritten; it's
-      # found through `restore-keys` (a prefix, the newest entry wins)
-      - name: Save the computed order to the Drive cache
-        if: ${{ steps.order.outputs.computed == 'true' }}
-        continue-on-error: true
-        uses: ./.github/actions/cache-save
-        with:
-          path: data/routing-order.json
-          key: routing-order-v1-${{ inputs.routing_area }}-${{ github.run_id }}
 
       # described in `workers/routing/build.sh`
       - name: Routing network from OSM → PMTiles

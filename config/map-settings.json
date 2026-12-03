@@ -680,7 +680,6 @@
       "osm_name": "Slovensko",
       "admin_level": 2,
       "iso": "SK",
-      "routing_area": "slovensko",
       "bbox": [
         16.815,
         47.71,
@@ -693,7 +692,7 @@
           "slovakia-latest"
         ]
       },
-      "note": "All of Slovakia as one region – and the PARENT of its regions: each has `osmfr.parent: slovensko` and `workers/plan/pbf.sh` cuts it out of this extract (`osmium extract -s smart`). osm.fr's ready `{region}-latest.osm.pbf` is NOT USED – it isn't referentially complete, so an area reaching into a neighbouring region (CHKO Malé Karpaty, CHKO Záhorie, the Záhorie forests) lacks members and Planetiler drops it WHOLE, the in-region part too. Measured, with figures in the pbf.sh header. `iso` is the two-letter country code, here for ROUTING: an archive edge carries its country, or the vignette has nothing to stand on (the `vignettes` of `config/routing.json`). Regions take it through their `country`, so it's written once. `routing_area` is the key of `areas` in `config/routing.json` the CCH NODE ORDER is computed over – every region of a country must stand on the same one, or their archives must not be joined on the phone."
+      "note": "All of Slovakia as one region – and the PARENT of its regions: each has `osmfr.parent: slovensko` and `workers/plan/pbf.sh` cuts it out of this extract (`osmium extract -s smart`). osm.fr's ready `{region}-latest.osm.pbf` is NOT USED – it isn't referentially complete, so an area reaching into a neighbouring region (CHKO Malé Karpaty, CHKO Záhorie, the Záhorie forests) lacks members and Planetiler drops it WHOLE, the in-region part too. Measured, with figures in the pbf.sh header. `iso` is the two-letter country code, here for ROUTING: an archive edge carries its country, or the vignette has nothing to stand on (the `vignettes` of `config/routing.json`). Regions take it through their `country`, so it's written once."
     },
     "bratislavsky": {
       "id": "slovakia-bratislavsky",
@@ -890,7 +889,6 @@
       "osm_name": "Česko",
       "admin_level": 2,
       "iso": "CZ",
-      "routing_area": "cesko",
       "bbox": [
         12.09,
         48.551,
@@ -1192,7 +1190,6 @@
       "osm_name": "Österreich",
       "admin_level": 2,
       "iso": "AT",
-      "routing_area": "rakusko",
       "bbox": [
         9.53,
         46.371,
