@@ -49,7 +49,10 @@ if jq -e '.glyphs | contains("openmaptiles.org") | not' "$STYLE" >/dev/null; the
       echo "::error::the style uses fontstack '$stack', but $SITE/fonts/$stack/0-255.pbf doesn't exist"
       fail=1
     fi
-  done < <(jq -r '[.layers[].layout["text-font"] // empty] | flatten | unique | .[]' "$STYLE")
+  # an expression (`step` by zoom) names its stacks only in its `literal`s
+  done < <(jq -r '[.layers[].layout["text-font"] // empty
+    | if all(type == "string") then . else [.. | arrays | select(.[0] == "literal") | .[1][]?] end]
+    | flatten | unique | .[]' "$STYLE")
 fi
 
 # fixed icon names must be in the sprite (expression names come from the sprite index)
