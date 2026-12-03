@@ -1,12 +1,9 @@
 name: Map · Wiki state
 
 # “Build wiki” over every region of a country, a relay like “Build map state”.
-# Weekly, so packages carry new and edited articles.
+# by hand only: the weekly “Build map state” starts each region's articles itself.
 
 on:
-  schedule:
-    # Saturday 02:40 UTC, the day before cleanup
-    - cron: "40 2 * * 6"
   workflow_dispatch:
     inputs:
       # the list is `regions` of config/map-settings.json

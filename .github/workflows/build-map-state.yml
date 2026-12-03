@@ -11,8 +11,13 @@ name: Map · Build map state
 #
 # A failed region doesn't stop the batch (the last leg fails on it); a
 # CANCEL does (`workers/state/relay-core.sh`).
+#
+# every country starts on its own each Saturday night; mountain.yml has its own day
 
 on:
+  schedule:
+    # Sunday 00:05 in Slovakia in winter (01:05 in summer); GitHub's cron is UTC
+    - cron: "5 23 * * 6"
   workflow_dispatch:
     inputs:
       # the list is `regions` of config/map-settings.json (the workflow lint guards it)
@@ -76,16 +81,17 @@ jobs:
           WORKFLOW: .github/workflows/build-map-state.yml
           # `all` has no settings of its own; each region run prints its own
           OPT_REGION: ${{ inputs.country != 'all' && inputs.country || '' }}
-          OPT_REBUILD: ${{ inputs.rebuild }}
-          OPT_TEST: ${{ inputs.test }}
+          OPT_REBUILD: ${{ inputs.rebuild || 'nothing' }}
+          OPT_TEST: ${{ inputs.test || false }}
         run: workers/plan/settings.sh
       - name: Wait for the region, start the next and hand over the relay
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
-          COUNTRY: ${{ inputs.country }}
+          # a schedule has no form: every country, the form's defaults
+          COUNTRY: ${{ inputs.country || 'all' }}
           CONTINUATION: ${{ inputs.continuation }}
-          REBUILD: ${{ inputs.rebuild }}
-          TEST: ${{ inputs.test }}
+          REBUILD: ${{ inputs.rebuild || 'nothing' }}
+          TEST: ${{ inputs.test || false }}
         run: workers/state/relay.sh

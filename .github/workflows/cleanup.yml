@@ -62,8 +62,8 @@ on:
         default: "90"
         type: string
   schedule:
-    # Sunday 03:20 UTC – outside the hours builds are started by hand
-    - cron: "20 3 * * 0"
+    # Saturday 20:20 UTC, before the weekly map build, whose runs need their artifacts
+    - cron: "20 20 * * 6"
 
 permissions:
   contents: read
