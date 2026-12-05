@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Workers lie in a folder per job – exactly one level deep.
 
-  1. no runnable worker lies in `workers/` itself;
-  2. the depth is exactly one – modules find shared things through
-     `os.path.dirname(_HERE)`, which is `workers/` only from `workers/<job>/`;
-  3. the folder must be known: add a new job here and to `workers/README.md`.
+1. no runnable worker lies in `workers/` itself;
+2. the depth is exactly one – modules find shared things through
+   `os.path.dirname(_HERE)`, which is `workers/` only from `workers/<job>/`;
+3. the folder must be known: add a new job here and to `workers/README.md`.
 """
+
 import os
 import sys
 
@@ -46,14 +47,15 @@ KNOWN = {
 SUFFIXES = (".py", ".sh", ".mjs")
 
 bad = 0
-roots = sorted(f for f in os.listdir("workers")
-                if os.path.isfile(os.path.join("workers", f)))
+roots = sorted(f for f in os.listdir("workers") if os.path.isfile(os.path.join("workers", f)))
 for f in roots:
     if f.endswith(SUFFIXES):
-        print(f"::error file=workers/{f}::a worker lies directly in `workers/`, "
-              f"not in a job folder. Move it to `workers/<job>/` – checks "
-              f"(file length, step env, publishing) look at `workers/<job>/*` "
-              f"and would quietly skip this one.")
+        print(
+            f"::error file=workers/{f}::a worker lies directly in `workers/`, "
+            f"not in a job folder. Move it to `workers/<job>/` – checks "
+            f"(file length, step env, publishing) look at `workers/<job>/*` "
+            f"and would quietly skip this one."
+        )
         bad += 1
 
 for name in sorted(os.listdir("workers")):
@@ -61,9 +63,11 @@ for name in sorted(os.listdir("workers")):
     if not os.path.isdir(path) or name == "__pycache__":
         continue
     if name not in KNOWN:
-        print(f"::error file={path}::unknown folder `{name}`. A folder is a job – "
-              f"add it to KNOWN in this script and to workers/README.md, or move "
-              f"the files to the job they belong to.")
+        print(
+            f"::error file={path}::unknown folder `{name}`. A folder is a job – "
+            f"add it to KNOWN in this script and to workers/README.md, or move "
+            f"the files to the job they belong to."
+        )
         bad += 1
         continue
     for root, _, files in os.walk(path):
@@ -74,16 +78,19 @@ for name in sorted(os.listdir("workers")):
             if not s.endswith(SUFFIXES):
                 continue
             if depth > 1:  # workers/<job> = 1
-                print(f"::error file={os.path.join(root, s)}::a worker is deeper "
-                      f"than `workers/<job>/`. Modules find shared things "
-                      f"through `os.path.dirname(_HERE)`, which is `workers/` "
-                      f"only at depth one – from level two `_DATA` misses.")
+                print(
+                    f"::error file={os.path.join(root, s)}::a worker is deeper "
+                    f"than `workers/<job>/`. Modules find shared things "
+                    f"through `os.path.dirname(_HERE)`, which is `workers/` "
+                    f"only at depth one – from level two `_DATA` misses."
+                )
                 bad += 1
 
-counts = {m: len([s for s in os.listdir(os.path.join("workers", m))
-                 if s.endswith(SUFFIXES)])
-         for m in KNOWN if os.path.isdir(os.path.join("workers", m))}
-print("workers per job: "
-      + ", ".join(f"{m} {n}" for m, n in sorted(counts.items()) if n))
+counts = {
+    m: len([s for s in os.listdir(os.path.join("workers", m)) if s.endswith(SUFFIXES)])
+    for m in KNOWN
+    if os.path.isdir(os.path.join("workers", m))
+}
+print("workers per job: " + ", ".join(f"{m} {n}" for m, n in sorted(counts.items()) if n))
 print(f"workers/ layout: {bad} errors")
 sys.exit(1 if bad else 0)
