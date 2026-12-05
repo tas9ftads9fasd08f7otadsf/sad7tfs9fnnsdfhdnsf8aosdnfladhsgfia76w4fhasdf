@@ -150,6 +150,15 @@ Dáta · tieňované skaly       POKUS: hillshade JPG z freemap.sk ─► tmavé
                              ▲ Build map si ich vypýta výberom
                                rock_source: tienovanie
 
+Dáta · lavínový bulletin     každý deň okolo 17:15 (aj ručne): bulletiny
+(sám, denne)                 zo zdrojov v `config/avalanche-bulletins.json`
+                             (avalanche.report v 6 jazykoch, laviny.sk sk + en;
+                             CAAML v5 XML, v6 XML aj v6 JSON) ─► jedna zbierka
+                             CAAML v6 so všetkými jazykmi ─► `bulletin.json`
+                             v koreni repozitára, commit na `master`
+                             ▲ zlyhaný zdroj nechá svoje ešte platné bulletiny
+                               z minulého behu, označené `stale`
+
 Mapa · úpravy štýlu          style-overrides.json z developer módu
 (po doladení mapy)           ─► kontrola + prečistenie
                              ─► poc/web/style-overrides.json v repozitári
@@ -2927,6 +2936,25 @@ A po **neúspešnom nahratí sa nezapíše vôbec**
 [`workers/lint/catalog.py`](lint/catalog.py) – vrátane prežitia cudzieho
 balíka, časových pečiatok a rozdelenia oboch katalógov, ktoré sa staticky
 prečítať nedajú, a tak ich skúša naostro.
+
+### Lavínový bulletin (`Dáta · lavínový bulletin`)
+
+`avalanche-bulletin.yml` beží každý deň o 16:15 UTC (17:15 v zime, keď laviny.sk
+a avalanche.report vydávajú bulletin na ďalší deň) a dá sa spustiť ručne.
+[`workers/avalanche/collect.py`](avalanche/collect.py) prečíta
+[`config/avalanche-bulletins.json`](../config/avalanche-bulletins.json): zdroje,
+pri každom jazyku jeho URL a formát (`caaml6-json`, `caaml6-xml`, `caaml5-xml`)
+a hlavný jazyk zdroja. [`caaml.py`](avalanche/caaml.py) prevedie každý dokument
+do tvaru CAAML v6 JSON, bulletiny sa spoja podľa `bulletinID`: hlavný jazyk celý,
+ostatné len slová v `translations` (texty, mená regiónov, komentáre problémov).
+CAAML v5 mená regiónov nenesie, tie prídu z EAWS (`regionNames`).
+
+`bulletin.json` je platná zbierka CAAML v6 (každý čitateľ v6 ju zoberie), navyše
+s `generatedAt`, `languages` a `sources` (čo každé stiahnutie urobilo). Schéma:
+`skifahrer/schemas`, `avalanche-bulletin.schema.json`. Obrysy regiónov v ňom nie
+sú – aplikácia si berie EAWS obrysy sama. Commit sa urobí, len keď sa zmenilo viac
+než `generatedAt`. Beh vypíše každé stiahnutie (veľkosť, čas, pokusy) a súhrn
+s tabuľkou zdrojov a bulletinov.
 
 ### Základná mapa sveta (`Mapa · Build svet`)
 

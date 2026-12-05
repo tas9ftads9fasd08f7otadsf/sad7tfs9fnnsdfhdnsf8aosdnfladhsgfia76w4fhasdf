@@ -41,6 +41,7 @@ KNOWN = {
     "lint": "checks run by lint-workflows.yml",
     "tests": "unit tests run by tests.yml",
     "tools": "outside the build (cleanup)",
+    "avalanche": "workflow “Data · avalanche bulletin” (avalanche-bulletin.yml)",
 }
 SUFFIXES = (".py", ".sh", ".mjs")
 
