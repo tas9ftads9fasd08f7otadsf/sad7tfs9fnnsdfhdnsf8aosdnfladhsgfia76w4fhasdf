@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
+  "output": "bulletin.json",
+  "settings": {
+    "timeoutSeconds": 30,
+    "retries": 3,
+    "retryDelaySeconds": 5,
+    "userAgent": "riki-maps-avalanche-bulletin/1"
+  },
+  "sources": [
+    {
+      "id": "avalanche-report",
+      "name": "Avalanche.report",
+      "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+      "website": "https://avalanche.report",
+      "licence": "CC BY 4.0",
+      "countries": ["AT", "IT"],
+      "primaryLanguage": "en",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json"},
+        {"language": "es", "format": "caaml6-json", "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json"},
+        {"language": "ca", "format": "caaml6-json", "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "laviny-sk",
+      "name": "Lavíny.sk",
+      "provider": "Stredisko lavínovej prevencie HZS",
+      "website": "https://www.laviny.sk",
+      "countries": ["SK"],
+      "primaryLanguage": "sk",
+      "bulletins": [
+        {"language": "sk", "format": "caaml5-xml", "url": "https://static.laviny.sk/bulletins/latest/sk.xml"},
+        {"language": "en", "format": "caaml5-xml", "url": "https://static.laviny.sk/bulletins/latest/en.xml"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    }
+  ]
+}
