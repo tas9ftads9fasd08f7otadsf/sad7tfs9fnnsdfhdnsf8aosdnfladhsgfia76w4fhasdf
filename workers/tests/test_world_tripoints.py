@@ -294,12 +294,12 @@ class Batches(unittest.TestCase):
         found = tripoints.meeting(answer((1, (0.01, 0), ("AAA", "BBB", "CCC")), (2, (0.02, 0), ("AAA", "BBB", "CCC"))))
         self.assertEqual(tripoints.pick((0, 0), ["AAA", "BBB", "CCC"], found, within=4000)[0], 1)
 
-    def test_a_quadripoint_needs_all_four_states(self):
-        # 652 ADkB: Natural Earth has two points where four states meet
-        found = tripoints.meeting(answer((1, (0.001, 0), ("AAA", "BBB", "CCC", "DDD"))))
-        self.assertEqual(tripoints.pick((0, 0), ["AAA", "BBB", "CCC", "DDD"], found)[0], 1)
-        found = tripoints.meeting(answer((1, (0.001, 0), ("AAA", "BBB", "CCC"))))
-        self.assertIsNone(tripoints.pick((0, 0), ["AAA", "BBB", "CCC", "DDD"], found))
+    def test_a_quadripoint_takes_a_node_of_all_four_states_first(self):
+        # 652, 654 ADkB: Natural Earth has two points where four states meet
+        found = tripoints.meeting(
+            answer((1, (0.001, 0), ("AAA", "BBB", "CCC")), (2, (0.002, 0), ("AAA", "BBB", "CCC", "DDD")))
+        )
+        self.assertEqual(tripoints.pick((0, 0), ["AAA", "BBB", "CCC", "DDD"], found)[0], 2)
 
     def test_points_found_before_overpass_fails_are_kept(self):
         # 652 ADkB: a 502 on the wider look must not lose what the first one found
@@ -341,6 +341,83 @@ class Batches(unittest.TestCase):
 
         self.table([f for x in range(5) for f in tripoint(x)], count, batch=2)
         self.assertEqual(asked, [2, 2, 2, 2, 1, 1])
+
+
+class Remaining(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.cache = os.path.join(self.tmp.name, "tripoints.json")
+
+    def table(self, features, ask):
+        with redirect_stdout(io.StringIO()) as out:
+            return tripoints.table(features, self.cache, ask=ask, pause=0), out.getvalue()
+
+    def fetch(self, *answers):
+        """`fetch` against one mirror answering each of `answers` in turn."""
+        answers = iter(answers)
+
+        def urlopen(request, timeout):
+            return io.BytesIO(json.dumps(next(answers)).encode())
+
+        with unittest.mock.patch.object(tripoints, "_mirror", [0]), unittest.mock.patch("sys.stderr", io.StringIO()):
+            return tripoints.fetch("q", ("https://one.test/api",), urlopen, sleep=lambda s: None)
+
+    def test_an_answer_cut_short_by_overpass_is_no_answer(self):
+        # 654 ADkB: out of memory, Overpass answers 200 with part of the elements and a remark
+        cut = {"elements": overpass()[:2], "remark": 'runtime error: Query ran out of memory in "query"'}
+        self.assertEqual(self.fetch(cut, {"elements": overpass()}), overpass())
+
+    def test_cut_short_every_time_is_not_answered(self):
+        # 654 ADkB: the points are retried by the next build, not reported missing from OSM
+        cut = {"elements": [], "remark": "runtime error: Query timed out"}
+        self.assertIsNone(self.fetch(*[cut] * (len(tripoints.BACKOFF) + 1)))
+
+    def test_a_remark_without_an_error_is_an_answer(self):
+        # 654 ADkB: only an error makes the elements partial
+        self.assertEqual(self.fetch({"elements": overpass(), "remark": "note"}), overpass())
+
+    def test_four_states_meeting_as_two_tri_points_take_the_nearer(self):
+        # 654 ADkB: run 47674230116 found no node of BWA-NAM-ZMB-ZWE; OSM has two 150 m apart
+        found = tripoints.meeting(
+            answer((1, (0.001, 0), ("BWA", "ZMB", "ZWE")), (2, (0.0025, 0), ("BWA", "NAM", "ZMB")))
+        )
+        self.assertEqual(tripoints.pick((0, 0), ["BWA", "NAM", "ZMB", "ZWE"], found, within=4000)[0], 1)
+
+    def test_a_tri_point_never_takes_a_node_of_two_of_its_states(self):
+        # 654 ADkB: the fallback is for four states; a tri-point of others would join wrong borders
+        found = tripoints.meeting(answer((1, (0.001, 0), ("AAA", "BBB", "DDD"))))
+        self.assertIsNone(tripoints.pick((0, 0), ["AAA", "BBB", "CCC"], found, within=4000))
+
+    def test_a_quadripoint_takes_no_node_of_two_of_its_states(self):
+        # 654 ADkB: two of four states meet all along their border
+        found = tripoints.meeting(answer((1, (0.001, 0), ("AAA", "BBB", "XXX"))))
+        self.assertIsNone(tripoints.pick((0, 0), ["AAA", "BBB", "CCC", "DDD"], found, within=4000))
+
+    def test_meeting_counts_from_least(self):
+        # 654 ADkB: the log looks at nodes of one and two states too
+        elements = answer((1, (0.001, 0), ("AAA", "BBB")))
+        self.assertEqual(tripoints.meeting(elements), {})
+        self.assertEqual(set(tripoints.meeting(elements, least=2)), {1})
+        self.assertEqual(len(tripoints.meeting(elements, least=1)), 3)
+
+    def test_a_point_not_found_says_what_osm_has_there(self):
+        # 654 ADkB: run 47674230116 found none of Russia's ten tri-points, and the log said not why
+        def russia_by_another_code(text):
+            return answer((1, (0.001, 0), ("AAA", "BBB", "RU")))
+
+        _, out = self.table(tripoint(0), russia_by_another_code)
+        self.assertIn("OSM names AAA, BBB, RU within 15 km; AAA-BBB meet 111 m off", out)
+
+    def test_a_point_with_nothing_near_says_so(self):
+        # 654 ADkB: no border of those states at all, as Western Sahara's in OSM
+        _, out = self.table(tripoint(0), lambda text: [])
+        self.assertIn("(OSM names no state within 15 km)", out)
+
+    def test_what_lies_beyond_the_radius_is_not_named(self):
+        # 654 ADkB: a batch's answer holds the borders around its other points too
+        _, out = self.table(tripoint(0), lambda text: answer((1, (1, 0), ("DDD", "EEE", "FFF"))))
+        self.assertIn("(OSM names no state within 15 km)", out)
 
 
 class BorderSides(unittest.TestCase):
