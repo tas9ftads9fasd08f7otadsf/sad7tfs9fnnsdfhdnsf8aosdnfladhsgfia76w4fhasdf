@@ -25,8 +25,10 @@ OVERPASS = os.environ.get("OVERPASS", "https://overpass-api.de/api/interpreter")
 RADII = (4000, 15000)
 PLACES = 6
 PAUSE = 2  # s between queries, as Overpass asks of scripts
-ATTEMPTS = 3
-GIVE_UP = 3  # failed points in a row: Overpass is down, the rest keep NE's
+# a busy Overpass answers 502 for minutes (649); its waits double from 15 s
+BACKOFF = (15, 30, 60, 120)
+GIVE_UP = 8  # failed points in a row: Overpass is down, the rest keep NE's
+BUDGET = 45 * 60  # s the lookup may take in all before the build goes on
 
 
 def key(point):
@@ -103,13 +105,15 @@ def fetch(text):
     """Overpass's elements, or None when it didn't answer."""
     data = urllib.parse.urlencode({"data": text}).encode()
     request = urllib.request.Request(OVERPASS, data=data, headers={"User-Agent": "maptiles-world-build"})
-    for attempt in range(ATTEMPTS):
+    for wait in (*BACKOFF, None):
         try:
             with urllib.request.urlopen(request, timeout=180) as response:
                 return json.load(response)["elements"]
         except (OSError, ValueError, KeyError) as exc:
             print(f"  overpass: {exc}", file=sys.stderr)
-            time.sleep(10 * (attempt + 1))
+            if wait is None:
+                return None
+            time.sleep(wait)
     return None
 
 
@@ -126,7 +130,7 @@ def locate(point, states, ask=fetch):
     return None
 
 
-def table(features, cache, iso3=None, ask=fetch, pause=PAUSE):
+def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clock=time.monotonic):
     """Natural Earth's vertex → OSM's, asking Overpass only for points the cache lacks."""
     rows = {}
     if os.path.isfile(cache):
@@ -137,7 +141,12 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE):
     if missing:
         print(f"Tri-points: {len(wanted)}, {len(missing)} to look up in Overpass")
     failed = 0
+    start = clock()
     for i, (point, states) in enumerate(missing, 1):
+        if clock() - start > budget:
+            print(f"::warning::The tri-point lookup took its {budget // 60} minutes; "
+                  f"{len(missing) - i + 1} tri-points keep Natural Earth's place.")
+            break
         if failed >= GIVE_UP:
             print(
                 f"::warning::Overpass didn't answer {GIVE_UP} times in a row; "

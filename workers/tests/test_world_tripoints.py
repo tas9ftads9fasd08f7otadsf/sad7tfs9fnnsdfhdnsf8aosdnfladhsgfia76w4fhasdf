@@ -109,9 +109,9 @@ class TriPoints(unittest.TestCase):
         self.assertEqual(features[0]["geometry"]["coordinates"][-1], list(NE))
 
     def test_overpass_down_for_good_stops_asking(self):
-        # 642 ADkB: three silent points in a row and the build goes on without it
+        # 642, 649 ADkB: GIVE_UP silent points in a row and the build goes on without it
         many = []
-        for i in range(5):
+        for i in range(tripoints.GIVE_UP + 2):
             many += [
                 line("AAA", "BBB", (i, 0), (i, 1)),
                 line("BBB", "CCC", (i, 0), (i, -1)),
@@ -127,6 +127,41 @@ class TriPoints(unittest.TestCase):
         self.assertLessEqual(len(asked), tripoints.GIVE_UP)
         self.assertIn("::warning::", out)
 
+
+    def test_a_busy_overpass_is_waited_out(self):
+        # 649 ADkB: run 47657787167 gave up after three 502s and placed 30 of 177
+        answers = iter([None] * (tripoints.GIVE_UP - 1) + [overpass()])
+        many = []
+        for i in range(tripoints.GIVE_UP):
+            many += [line("AAA", "BBB", (i, 0), (i, 1)), line("BBB", "CCC", (i, 0), (i, -1)),
+                     line("CCC", "AAA", (i, 0), (i + 0.5, 0))]
+        many += borders()
+        asked = []
+
+        def busy(query):
+            asked.append(query)
+            return next(answers, overpass())
+
+        places, _ = self.quietly(tripoints.table, many, self.cache, ask=busy, pause=0)
+        self.assertEqual(places.get(NE), OSM)
+
+    def test_the_lookup_stops_at_its_budget(self):
+        # 649 ADkB: a dead Overpass must not hold the world build for hours
+        ticks = iter(range(0, 10_000, 100))
+        asked = []
+
+        def slow(query):
+            asked.append(query)
+            return overpass()
+
+        many = []
+        for i in range(5):
+            many += [line("AAA", "BBB", (i, 0), (i, 1)), line("BBB", "CCC", (i, 0), (i, -1)),
+                     line("CCC", "AAA", (i, 0), (i + 0.5, 0))]
+        _, out = self.quietly(tripoints.table, many, self.cache, ask=slow, pause=0,
+                              budget=250, clock=lambda: next(ticks))
+        self.assertLess(len(asked), 5 * len(tripoints.RADII))
+        self.assertIn("took its", out)
 
 class BorderSides(unittest.TestCase):
     def setUp(self):
