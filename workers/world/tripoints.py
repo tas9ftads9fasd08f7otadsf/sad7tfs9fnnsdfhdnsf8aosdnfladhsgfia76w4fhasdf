@@ -144,8 +144,10 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clo
     start = clock()
     for i, (point, states) in enumerate(missing, 1):
         if clock() - start > budget:
-            print(f"::warning::The tri-point lookup took its {budget // 60} minutes; "
-                  f"{len(missing) - i + 1} tri-points keep Natural Earth's place.")
+            print(
+                f"::warning::The tri-point lookup took its {budget // 60} minutes; "
+                f"{len(missing) - i + 1} tri-points keep Natural Earth's place."
+            )
             break
         if failed >= GIVE_UP:
             print(

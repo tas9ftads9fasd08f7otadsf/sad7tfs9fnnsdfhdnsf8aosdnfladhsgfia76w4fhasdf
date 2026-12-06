@@ -127,14 +127,16 @@ class TriPoints(unittest.TestCase):
         self.assertLessEqual(len(asked), tripoints.GIVE_UP)
         self.assertIn("::warning::", out)
 
-
     def test_a_busy_overpass_is_waited_out(self):
         # 649 ADkB: run 47657787167 gave up after three 502s and placed 30 of 177
         answers = iter([None] * (tripoints.GIVE_UP - 1) + [overpass()])
         many = []
         for i in range(tripoints.GIVE_UP):
-            many += [line("AAA", "BBB", (i, 0), (i, 1)), line("BBB", "CCC", (i, 0), (i, -1)),
-                     line("CCC", "AAA", (i, 0), (i + 0.5, 0))]
+            many += [
+                line("AAA", "BBB", (i, 0), (i, 1)),
+                line("BBB", "CCC", (i, 0), (i, -1)),
+                line("CCC", "AAA", (i, 0), (i + 0.5, 0)),
+            ]
         many += borders()
         asked = []
 
@@ -156,12 +158,17 @@ class TriPoints(unittest.TestCase):
 
         many = []
         for i in range(5):
-            many += [line("AAA", "BBB", (i, 0), (i, 1)), line("BBB", "CCC", (i, 0), (i, -1)),
-                     line("CCC", "AAA", (i, 0), (i + 0.5, 0))]
-        _, out = self.quietly(tripoints.table, many, self.cache, ask=slow, pause=0,
-                              budget=250, clock=lambda: next(ticks))
+            many += [
+                line("AAA", "BBB", (i, 0), (i, 1)),
+                line("BBB", "CCC", (i, 0), (i, -1)),
+                line("CCC", "AAA", (i, 0), (i + 0.5, 0)),
+            ]
+        _, out = self.quietly(
+            tripoints.table, many, self.cache, ask=slow, pause=0, budget=250, clock=lambda: next(ticks)
+        )
         self.assertLess(len(asked), 5 * len(tripoints.RADII))
         self.assertIn("took its", out)
+
 
 class BorderSides(unittest.TestCase):
     def setUp(self):
