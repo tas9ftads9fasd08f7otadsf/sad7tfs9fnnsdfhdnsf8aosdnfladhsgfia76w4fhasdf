@@ -169,6 +169,11 @@ class TriPoints(unittest.TestCase):
         self.assertLess(len(asked), 5 * len(tripoints.RADII))
         self.assertIn("took its", out)
 
+    def test_the_mirror_that_answered_last_week_is_asked_first(self):
+        # 653 ADkB: run 47669732191 placed 34 of 177; only mail.ru's Overpass answered
+        self.assertIn("maps.mail.ru", tripoints.MIRRORS[0])
+        self.assertGreaterEqual(tripoints.BUDGET, 177 * 15)
+
     def test_a_mirror_answers_when_overpass_api_de_does_not(self):
         # 651 ADkB: run 47662948999 met 502s at overpass-api.de and placed 36 of 156
         asked = []
