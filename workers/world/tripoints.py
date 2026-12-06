@@ -9,6 +9,7 @@ A point Overpass can't place keeps Natural Earth's position, with a warning.
     python3 workers/world/tripoints.py <ne_10m_admin_0_boundary_lines_land.geojson> \\
         --cache=data/world/sources/tripoints.json
 """
+
 import argparse
 import collections
 import json
@@ -23,9 +24,9 @@ OVERPASS = os.environ.get("OVERPASS", "https://overpass-api.de/api/interpreter")
 # Natural Earth is off by up to about 2 km; the wider look is for the few that are worse
 RADII = (4000, 15000)
 PLACES = 6
-PAUSE = 2           # s between queries, as Overpass asks of scripts
+PAUSE = 2  # s between queries, as Overpass asks of scripts
 ATTEMPTS = 3
-GIVE_UP = 3         # failed points in a row: Overpass is down, the rest keep NE's
+GIVE_UP = 3  # failed points in a row: Overpass is down, the rest keep NE's
 
 
 def key(point):
@@ -60,10 +61,12 @@ def metres(a, b):
 
 def query(point, radius):
     lon, lat = point
-    return (f'[out:json][timeout:120];'
-            f'way(around:{radius},{lat},{lon})["boundary"="administrative"]["admin_level"="2"];'
-            f'foreach->.w(.w out body geom;'
-            f'rel(bw.w)["boundary"="administrative"]["admin_level"="2"];out tags;);')
+    return (
+        f"[out:json][timeout:120];"
+        f'way(around:{radius},{lat},{lon})["boundary"="administrative"]["admin_level"="2"];'
+        f"foreach->.w(.w out body geom;"
+        f'rel(bw.w)["boundary"="administrative"]["admin_level"="2"];out tags;);'
+    )
 
 
 def meeting(elements):
@@ -99,8 +102,7 @@ def pick(point, states, found):
 def fetch(text):
     """Overpass's elements, or None when it didn't answer."""
     data = urllib.parse.urlencode({"data": text}).encode()
-    request = urllib.request.Request(OVERPASS, data=data,
-                                     headers={"User-Agent": "maptiles-world-build"})
+    request = urllib.request.Request(OVERPASS, data=data, headers={"User-Agent": "maptiles-world-build"})
     for attempt in range(ATTEMPTS):
         try:
             with urllib.request.urlopen(request, timeout=180) as response:
@@ -137,8 +139,10 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE):
     failed = 0
     for i, (point, states) in enumerate(missing, 1):
         if failed >= GIVE_UP:
-            print(f"::warning::Overpass didn't answer {GIVE_UP} times in a row; "
-                  f"{len(missing) - i + 1} tri-points keep Natural Earth's place.")
+            print(
+                f"::warning::Overpass didn't answer {GIVE_UP} times in a row; "
+                f"{len(missing) - i + 1} tri-points keep Natural Earth's place."
+            )
             break
         found = locate(point, states, ask)
         time.sleep(pause)
@@ -147,8 +151,9 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE):
             continue
         failed = 0
         if found is None:
-            print(f"::warning::{'-'.join(states)} at {point}: no OSM node joins those "
-                  f"states, Natural Earth's place kept.")
+            print(
+                f"::warning::{'-'.join(states)} at {point}: no OSM node joins those states, Natural Earth's place kept."
+            )
             continue
         node, lon, lat = found
         rows[point] = {"states": states, "ne": list(point), "osm": [lon, lat], "node": node}
@@ -174,8 +179,7 @@ def snap(features, places):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lines", help="Natural Earth's ne_10m_admin_0_boundary_lines_land.geojson")
     ap.add_argument("--cache", required=True, help="where the found tri-points are kept")
     args = ap.parse_args(argv)
