@@ -552,7 +552,7 @@ def main():
                 src,
                 os.path.join(args.out, "boundaries.geojson"),
                 codes=a2,
-                cache=os.path.join(raw, "tripoints.json"),
+                cache=os.path.join(args.out, "tripoints", "tripoints.json"),
                 iso3=a3,
             )
         elif k == "regions":

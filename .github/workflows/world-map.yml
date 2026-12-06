@@ -103,6 +103,14 @@ jobs:
           path: data/world/sources
           key: ${{ steps.key.outputs.key }}
 
+      # 651: tri-points found so far; each run adds its finds under a key of its own
+      - name: Tri-points cache (restore)
+        uses: ./.github/actions/cache-restore
+        with:
+          path: data/world/tripoints
+          key: world-tripoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: world-tripoints-v1-
+
       - name: Build the world map
         id: build
         env:
@@ -119,6 +127,14 @@ jobs:
         with:
           path: data/world/sources
           key: ${{ steps.key.outputs.key }}
+
+      - name: Tri-points cache (save)
+        if: ${{ always() && hashFiles('data/world/tripoints/tripoints.json') != '' }}
+        continue-on-error: true
+        uses: ./.github/actions/cache-save
+        with:
+          path: data/world/tripoints
+          key: world-tripoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Publish the world map to Drive and write maps.json
         id: publish
