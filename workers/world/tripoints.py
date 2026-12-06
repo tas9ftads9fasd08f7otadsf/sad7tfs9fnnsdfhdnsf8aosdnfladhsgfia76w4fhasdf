@@ -2,9 +2,9 @@
 """Where three or more states meet, OSM's node in place of Natural Earth's guess (ADkB).
 
 Natural Earth's borders end up to 2 km off the tri-points, so a downloaded region's
-OSM borders met them nowhere. Each such vertex is looked up in Overpass once and kept
-in `tripoints.json`, a cache of its own that each build adds to (651); `snap` then moves
-the vertex onto OSM's node.
+OSM borders met them nowhere. The vertices are looked up in Overpass a batch per query
+and kept in `tripoints.json`, a cache of its own that each build adds to (651); `snap`
+then moves each vertex onto OSM's node.
 A point Overpass can't place keeps Natural Earth's position, with a warning.
 
     python3 workers/world/tripoints.py <ne_10m_admin_0_boundary_lines_land.geojson> \\
@@ -34,9 +34,11 @@ MIRRORS = tuple(
 RADII = (4000, 15000)
 PLACES = 6
 PAUSE = 2  # s between queries, as Overpass asks of scripts
+# one query a point took run 47662948999's 45 minutes for 36 of 177 points
+BATCH = 20
 # a busy Overpass answers 502 for minutes (649); its waits double from 15 s
 BACKOFF = (15, 30, 60, 120)
-GIVE_UP = 8  # failed points in a row: Overpass is down, the rest keep NE's
+GIVE_UP = 3  # failed queries in a row: Overpass is down, the rest keep NE's
 BUDGET = 45 * 60  # s the lookup may take in all before the build goes on
 
 
@@ -70,12 +72,14 @@ def metres(a, b):
     return math.hypot((a[0] - b[0]) * math.cos(lat), a[1] - b[1]) * 111_320
 
 
-def query(point, radius):
-    lon, lat = point
+def query(points, radius):
+    """State borders near any of `points`, each way followed by the states it bounds."""
+    near = "".join(
+        f'way(around:{radius},{lat},{lon})["boundary"="administrative"]["admin_level"="2"];' for lon, lat in points
+    )
     return (
-        f"[out:json][timeout:120];"
-        f'way(around:{radius},{lat},{lon})["boundary"="administrative"]["admin_level"="2"];'
-        f"foreach->.w(.w out body geom;"
+        f"[out:json][timeout:300];({near});"
+        f"foreach->.w(.w out skel geom;"
         f'rel(bw.w)["boundary"="administrative"]["admin_level"="2"];out tags;);'
     )
 
@@ -101,9 +105,9 @@ def meeting(elements):
     return {node: (lon, lat, states) for node, (lon, lat, states) in nodes.items() if len(states) >= 3}
 
 
-def pick(point, states, found):
+def pick(point, states, found, within=math.inf):
     """The nearest node naming the same states; another one would join the wrong borders."""
-    same = {n: v for n, v in found.items() if set(states) <= v[2]}
+    same = {n: v for n, v in found.items() if set(states) <= v[2] and metres(point, v[:2]) <= within}
     if not same:
         return None
     node = min(same, key=lambda n: metres(point, same[n][:2]))
@@ -121,7 +125,7 @@ def fetch(text, mirrors=MIRRORS, urlopen=urllib.request.urlopen, sleep=time.slee
             at = (_mirror[0] + step) % len(mirrors)
             request = urllib.request.Request(mirrors[at], data=data, headers={"User-Agent": "maptiles-world-build"})
             try:
-                with urlopen(request, timeout=180) as response:
+                with urlopen(request, timeout=360) as response:
                     elements = json.load(response)["elements"]
             except (OSError, ValueError, KeyError) as exc:
                 print(f"  overpass {urllib.parse.urlsplit(mirrors[at]).netloc}: {exc}", file=sys.stderr)
@@ -142,20 +146,28 @@ def keep(rows, cache):
         f.write("\n")
 
 
-def locate(point, states, ask=fetch):
-    """OSM's node for one junction: (node, lon, lat), None when not found, False when down."""
+def locate(batch, ask=fetch, pause=PAUSE):
+    """The OSM nodes found for `batch` (point → (node, lon, lat)), and whether Overpass answered all."""
+    found = {}
+    left = list(batch)
     for radius in RADII:
-        elements = ask(query(point, radius))
+        if not left:
+            break
+        elements = ask(query([point for point, _ in left], radius))
+        time.sleep(pause)
         if elements is None:
-            return False
-        hit = pick(point, states, meeting(elements))
-        if hit:
-            node, (lon, lat, _) = hit
-            return node, lon, lat
-    return None
+            return found, False
+        nodes = meeting(elements)
+        for point, states in left:
+            hit = pick(point, states, nodes, within=radius)
+            if hit:
+                node, (lon, lat, _) = hit
+                found[point] = (node, lon, lat)
+        left = [(point, states) for point, states in left if point not in found]
+    return found, True
 
 
-def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clock=time.monotonic):
+def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clock=time.monotonic, batch=BATCH):
     """Natural Earth's vertex → OSM's, asking Overpass only for points the cache lacks."""
     rows = {}
     if os.path.isfile(cache):
@@ -163,37 +175,42 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clo
             rows = {tuple(row["ne"]): row for row in json.load(f)}
     wanted = junctions(features, iso3)
     missing = [(p, s) for p, s in wanted if p not in rows]
+    # west to east, so a batch's points are neighbours that share their borders' ways
+    batches = [missing[i : i + batch] for i in range(0, len(missing), batch)]
     if missing:
-        print(f"Tri-points: {len(wanted)}, {len(missing)} to look up in Overpass")
+        print(f"Tri-points: {len(wanted)}, {len(missing)} to look up in Overpass in {len(batches)} batches")
     failed = 0
+    done = 0
     start = clock()
-    for i, (point, states) in enumerate(missing, 1):
+    for group in batches:
         if clock() - start > budget:
             print(
                 f"::warning::The tri-point lookup took its {budget // 60} minutes; "
-                f"{len(missing) - i + 1} tri-points keep Natural Earth's place."
+                f"{len(missing) - done} tri-points keep Natural Earth's place."
             )
             break
         if failed >= GIVE_UP:
             print(
                 f"::warning::Overpass didn't answer {GIVE_UP} times in a row; "
-                f"{len(missing) - i + 1} tri-points keep Natural Earth's place."
+                f"{len(missing) - done} tri-points keep Natural Earth's place."
             )
             break
-        found = locate(point, states, ask)
-        time.sleep(pause)
-        if found is False:
-            failed += 1
-            continue
-        failed = 0
-        if found is None:
-            print(
-                f"::warning::{'-'.join(states)} at {point}: no OSM node joins those states, Natural Earth's place kept."
-            )
-            continue
-        node, lon, lat = found
-        rows[point] = {"states": states, "ne": list(point), "osm": [lon, lat], "node": node}
-        print(f"  [{i}/{len(missing)}] {'-'.join(states)}: {metres(point, (lon, lat)):.0f} m off")
+        found, asked = locate(group, ask, pause)
+        done += len(group)
+        failed = 0 if found or asked else failed + 1
+        for point, states in group:
+            if point not in found and not asked:
+                print(f"  {'-'.join(states)} at {point}: Overpass didn't answer, Natural Earth's place kept")
+                continue
+            if point not in found:
+                print(
+                    f"::warning::{'-'.join(states)} at {point}: "
+                    "no OSM node joins those states, Natural Earth's place kept."
+                )
+                continue
+            node, lon, lat = found[point]
+            rows[point] = {"states": states, "ne": list(point), "osm": [lon, lat], "node": node}
+            print(f"  [{done}/{len(missing)}] {'-'.join(states)}: {metres(point, (lon, lat)):.0f} m off")
         keep(rows, cache)
     keep(rows, cache)
     return {point: tuple(row["osm"]) for point, row in rows.items()}
