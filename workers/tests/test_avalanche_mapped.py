@@ -288,6 +288,12 @@ class Watching(unittest.TestCase):
         self.assertNotIn(" en (", text)
         self.assertNotIn(" de (", text)
 
+    def test_off_season_empty_answer_is_no_change(self):
+        # 648 bug: AEMET's end-of-season notice, no bulletin, was reported as a changed format
+        doc = {"language": "es", "format": "aemet-xml", "status": "failed", "error": "no bulletins in the document"}
+        bulletins = {"sources": [{"id": "es-aemet", "documents": [doc]}]}
+        self.assertNotIn("es-aemet", watch.report(CONFIG, OUTLINE, bulletins))
+
     def test_main_writes_the_report(self):
         # 644 the report goes to --report, empty when nothing changed
         with tempfile.TemporaryDirectory() as tmp:

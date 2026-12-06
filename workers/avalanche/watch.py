@@ -19,7 +19,8 @@ from outline import api_of, owners, replaced, services
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # an answer that did not come is the network's or the season's; one that came and does not read is a change
-UNREACHABLE = ("HTTP Error", "urlopen error", "timed out", "Connection", "Remote end", "404")
+# an empty answer is a season over, not a changed format
+UNREACHABLE = ("HTTP Error", "urlopen error", "timed out", "Connection", "Remote end", "404", "no bulletins in the")
 
 
 def recorded(service, config):
