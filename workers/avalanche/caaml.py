@@ -6,8 +6,10 @@ import re
 import xml.etree.ElementTree as ET
 
 import mapped
+import pages
 
-FORMATS = ("caaml6-json", "caaml6-xml", "caaml5-xml", *mapped.FORMATS)
+MAPPED = {**mapped.FORMATS, **pages.FORMATS}
+FORMATS = ("caaml6-json", "caaml6-xml", "caaml5-xml", *MAPPED)
 
 DANGER_LEVELS = ("low", "moderate", "considerable", "high", "very_high")
 EXTRA_DANGER = ("no_snow", "no_rating")
@@ -64,9 +66,9 @@ def parse(data, fmt=None, language=None):
         bulletins = _from_v6_xml(_xml(data))
     elif fmt == "caaml5-xml":
         bulletins = _from_v5_xml(_xml(data))
-    elif fmt in mapped.FORMATS:
+    elif fmt in MAPPED:
         try:
-            bulletins = [_normalise(b) for b in mapped.FORMATS[fmt](data, language)]
+            bulletins = [_normalise(b) for b in MAPPED[fmt](data, language)]
         except mapped.MappingError as exc:
             raise CaamlError(f"{fmt}: {exc}") from exc
     else:
