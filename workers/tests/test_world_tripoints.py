@@ -109,7 +109,7 @@ class TriPoints(unittest.TestCase):
         self.assertEqual(features[0]["geometry"]["coordinates"][-1], list(NE))
 
     def test_overpass_down_for_good_stops_asking(self):
-        # 642, 649 ADkB: GIVE_UP silent points in a row and the build goes on without it
+        # 642, 649, 652 ADkB: GIVE_UP silent queries in a row and the build goes on without it
         many = []
         for i in range(tripoints.GIVE_UP + 2):
             many += [
@@ -123,12 +123,12 @@ class TriPoints(unittest.TestCase):
             asked.append(query)
             return None
 
-        _, out = self.quietly(tripoints.table, many, self.cache, ask=down, pause=0)
+        _, out = self.quietly(tripoints.table, many, self.cache, ask=down, pause=0, batch=1)
         self.assertLessEqual(len(asked), tripoints.GIVE_UP)
         self.assertIn("::warning::", out)
 
     def test_a_busy_overpass_is_waited_out(self):
-        # 649 ADkB: run 47657787167 gave up after three 502s and placed 30 of 177
+        # 649, 652 ADkB: run 47657787167 gave up after three 502s and placed 30 of 177
         answers = iter([None] * (tripoints.GIVE_UP - 1) + [overpass()])
         many = []
         for i in range(tripoints.GIVE_UP):
@@ -144,11 +144,11 @@ class TriPoints(unittest.TestCase):
             asked.append(query)
             return next(answers, overpass())
 
-        places, _ = self.quietly(tripoints.table, many, self.cache, ask=busy, pause=0)
+        places, _ = self.quietly(tripoints.table, many, self.cache, ask=busy, pause=0, batch=1)
         self.assertEqual(places.get(NE), OSM)
 
     def test_the_lookup_stops_at_its_budget(self):
-        # 649 ADkB: a dead Overpass must not hold the world build for hours
+        # 649, 652 ADkB: a dead Overpass must not hold the world build for hours
         ticks = iter(range(0, 10_000, 100))
         asked = []
 
@@ -164,7 +164,7 @@ class TriPoints(unittest.TestCase):
                 line("CCC", "AAA", (i, 0), (i + 0.5, 0)),
             ]
         _, out = self.quietly(
-            tripoints.table, many, self.cache, ask=slow, pause=0, budget=250, clock=lambda: next(ticks)
+            tripoints.table, many, self.cache, ask=slow, pause=0, budget=250, clock=lambda: next(ticks), batch=1
         )
         self.assertLess(len(asked), 5 * len(tripoints.RADII))
         self.assertIn("took its", out)
@@ -190,7 +190,7 @@ class TriPoints(unittest.TestCase):
         self.assertEqual(asked, [mirrors[0], mirrors[1], mirrors[1]])
 
     def test_finds_are_kept_before_the_lookup_ends(self):
-        # 651 ADkB: a build stopped mid-lookup still hands what it found to the next one
+        # 651, 652 ADkB: a build stopped mid-lookup still hands what it found to the next one
         # points are asked west to east, so this one comes after Šumava
         many = borders() + [
             line("AAA", "BBB", (50, 0), (50, 1)),
@@ -205,10 +205,137 @@ class TriPoints(unittest.TestCase):
             raise cut
 
         with self.assertRaises(RuntimeError):
-            self.quietly(tripoints.table, many, self.cache, ask=then_stop, pause=0)
+            self.quietly(tripoints.table, many, self.cache, ask=then_stop, pause=0, batch=1)
         with open(self.cache, encoding="utf-8") as f:
             kept = json.load(f)
         self.assertEqual([tuple(row["osm"]) for row in kept], [OSM])
+
+
+def tripoint(x):
+    """Three made-up states meeting at (x, 0), as Natural Earth draws them."""
+    return [
+        line("AAA", "BBB", (x, 0), (x, 1)),
+        line("BBB", "CCC", (x, 0), (x, -1)),
+        line("CCC", "AAA", (x, 0), (x + 0.5, 0)),
+    ]
+
+
+def answer(*places):
+    """Overpass's answer for several tri-points: (node, (lon, lat), states) each."""
+    elements = []
+    for node, at, states in places:
+        for element in overpass(node, at, states):
+            # each place's ways and relations are its own, as Overpass's ids are
+            element["id"] += node * 1000
+            if element["type"] == "way":
+                element["nodes"] = [node * 1000 + n if n != node else n for n in element["nodes"]]
+            elements.append(element)
+    return elements
+
+
+class Batches(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.cache = os.path.join(self.tmp.name, "tripoints.json")
+
+    def table(self, features, ask, **kwargs):
+        with redirect_stdout(io.StringIO()) as out:
+            return tripoints.table(features, self.cache, ask=ask, pause=0, **kwargs), out.getvalue()
+
+    def test_a_query_asks_for_every_point_of_its_batch(self):
+        # 652 ADkB: one query for many points, each looked for around its own place
+        text = tripoints.query([(13.8, 48.7), (16.9, 48.6)], 4000)
+        self.assertIn("way(around:4000,48.7,13.8)", text)
+        self.assertIn("way(around:4000,48.6,16.9)", text)
+        self.assertEqual(text.count("foreach"), 1)
+
+    def test_one_answer_places_every_point_of_the_batch(self):
+        # 652 ADkB: run 47662948999 placed 36 of 177 points, one query each, in 45 minutes
+        asked = []
+
+        def both(text):
+            asked.append(text)
+            return answer((1, (0.001, 0.001), ("AAA", "BBB", "CCC")), (2, (3.001, 0.001), ("AAA", "BBB", "CCC")))
+
+        places, _ = self.table(tripoint(0) + tripoint(3), both)
+        self.assertEqual(len(asked), 1)
+        self.assertEqual(places, {(0, 0): (0.001, 0.001), (3, 0): (3.001, 0.001)})
+
+    def test_the_wider_look_asks_only_for_the_points_not_found(self):
+        # 652 ADkB: the 15 km query would else fetch the borders of the whole batch again
+        asked = []
+
+        def nearer_first(text):
+            asked.append(text)
+            if len(asked) == 1:
+                return answer((1, (0.001, 0.001), ("AAA", "BBB", "CCC")))
+            return answer((2, (3.05, 0), ("AAA", "BBB", "CCC")))
+
+        places, _ = self.table(tripoint(0) + tripoint(3), nearer_first)
+        self.assertEqual(len(asked), 2)
+        self.assertNotIn(",0,0)", asked[1])
+        self.assertIn(",0,3)", asked[1])
+        self.assertEqual(places, {(0, 0): (0.001, 0.001), (3, 0): (3.05, 0)})
+
+    def test_a_node_beyond_the_radius_belongs_to_another_point(self):
+        # 652 ADkB: the same states may meet twice; a batch's answer holds both places
+        found = tripoints.meeting(answer((7, (0.2, 0), ("AAA", "BBB", "CCC"))))
+        self.assertIsNone(tripoints.pick((0, 0), ["AAA", "BBB", "CCC"], found, within=4000))
+        self.assertIsNotNone(tripoints.pick((0, 0), ["AAA", "BBB", "CCC"], found, within=30000))
+
+    def test_the_nearer_of_two_same_meetings_is_taken(self):
+        # 652 ADkB: neighbours in a batch can be meetings of the very same states
+        found = tripoints.meeting(answer((1, (0.01, 0), ("AAA", "BBB", "CCC")), (2, (0.02, 0), ("AAA", "BBB", "CCC"))))
+        self.assertEqual(tripoints.pick((0, 0), ["AAA", "BBB", "CCC"], found, within=4000)[0], 1)
+
+    def test_a_quadripoint_needs_all_four_states(self):
+        # 652 ADkB: Natural Earth has two points where four states meet
+        found = tripoints.meeting(answer((1, (0.001, 0), ("AAA", "BBB", "CCC", "DDD"))))
+        self.assertEqual(tripoints.pick((0, 0), ["AAA", "BBB", "CCC", "DDD"], found)[0], 1)
+        found = tripoints.meeting(answer((1, (0.001, 0), ("AAA", "BBB", "CCC"))))
+        self.assertIsNone(tripoints.pick((0, 0), ["AAA", "BBB", "CCC", "DDD"], found))
+
+    def test_points_found_before_overpass_fails_are_kept(self):
+        # 652 ADkB: a 502 on the wider look must not lose what the first one found
+        answers = iter([answer((1, (0.001, 0.001), ("AAA", "BBB", "CCC"))), None])
+        places, out = self.table(tripoint(0) + tripoint(3), lambda text: next(answers))
+        self.assertEqual(places, {(0, 0): (0.001, 0.001)})
+        # not found is not the same as not asked: the next build asks again
+        self.assertNotIn("::warning::AAA-BBB-CCC at (3, 0)", out)
+        self.assertIn("(3, 0): Overpass didn't answer", out)
+
+    def test_a_point_nowhere_in_osm_is_named(self):
+        # 652 ADkB: Western Sahara has no state in OSM, so its tri-points find no node
+        places, out = self.table(tripoint(0), lambda text: [])
+        self.assertEqual(places, {})
+        self.assertIn("::warning::AAA-BBB-CCC at (0, 0): no OSM node joins those states", out)
+
+    def test_the_whole_world_takes_a_few_queries(self):
+        # 652 ADkB: 177 points in batches of BATCH, at most one wider look for each
+        many = [f for x in range(177) for f in tripoint(x)]
+        asked = []
+
+        def none_found(text):
+            asked.append(text)
+            return []
+
+        self.table(many, none_found)
+        batches = -(-177 // tripoints.BATCH)
+        self.assertEqual(len(asked), batches * len(tripoints.RADII))
+
+    def test_empty_and_partial_batches(self):
+        # 652 ADkB: no junction asks nothing; a last, smaller batch is asked too
+        places, _ = self.table([], lambda text: self.fail("asked"))
+        self.assertEqual(places, {})
+        asked = []
+
+        def count(text):
+            asked.append(text.count("around"))
+            return []
+
+        self.table([f for x in range(5) for f in tripoint(x)], count, batch=2)
+        self.assertEqual(asked, [2, 2, 2, 2, 1, 1])
 
 
 class BorderSides(unittest.TestCase):
