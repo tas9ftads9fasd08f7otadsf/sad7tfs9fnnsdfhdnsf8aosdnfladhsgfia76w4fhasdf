@@ -86,8 +86,8 @@ def query(points, radius):
     )
 
 
-def meeting(elements):
-    """OSM nodes three or more states' borders share: id → (lon, lat, A3 codes)."""
+def meeting(elements, least=3):
+    """OSM nodes `least` or more states' borders share: id → (lon, lat, A3 codes)."""
     nodes = {}
     way = None
     for element in elements:
@@ -104,12 +104,16 @@ def meeting(elements):
         for node, at in zip(way.get("nodes") or [], way.get("geometry") or []):
             entry = nodes.setdefault(node, [at["lon"], at["lat"], set()])
             entry[2].add(state)
-    return {node: (lon, lat, states) for node, (lon, lat, states) in nodes.items() if len(states) >= 3}
+    return {node: (lon, lat, states) for node, (lon, lat, states) in nodes.items() if len(states) >= least}
 
 
 def pick(point, states, found, within=math.inf):
     """The nearest node naming the same states; another one would join the wrong borders."""
-    same = {n: v for n, v in found.items() if set(states) <= v[2] and metres(point, v[:2]) <= within}
+    near = {n: v for n, v in found.items() if metres(point, v[:2]) <= within}
+    same = {n: v for n, v in near.items() if set(states) <= v[2]}
+    if not same and len(states) >= 4:
+        # four states meet as two tri-points (Kazungula's are 150 m apart): the nearer stands in
+        same = {n: v for n, v in near.items() if len(set(states) & v[2]) >= 3}
     if not same:
         return None
     node = min(same, key=lambda n: metres(point, same[n][:2]))
@@ -128,7 +132,11 @@ def fetch(text, mirrors=MIRRORS, urlopen=urllib.request.urlopen, sleep=time.slee
             request = urllib.request.Request(mirrors[at], data=data, headers={"User-Agent": "maptiles-world-build"})
             try:
                 with urlopen(request, timeout=360) as response:
-                    elements = json.load(response)["elements"]
+                    answer = json.load(response)
+                elements = answer["elements"]
+                # out of memory or time, Overpass still answers 200, with what it had by then
+                if "error" in answer.get("remark", ""):
+                    raise ValueError(answer["remark"])
             except (OSError, ValueError, KeyError) as exc:
                 print(f"  overpass {urllib.parse.urlsplit(mirrors[at]).netloc}: {exc}", file=sys.stderr)
                 continue
@@ -148,7 +156,19 @@ def keep(rows, cache):
         f.write("\n")
 
 
-def locate(batch, ask=fetch, pause=PAUSE):
+def why(point, states, elements, radius):
+    """What OSM has around a point no node of its states joins, for the build's log."""
+    near = {n: v for n, v in meeting(elements, least=1).items() if metres(point, v[:2]) <= radius}
+    seen = sorted(set().union(*(v[2] for v in near.values())))
+    pairs = [v for v in near.values() if len(set(states) & v[2]) >= 2]
+    text = f"OSM names {', '.join(seen) or 'no state'} within {radius // 1000} km"
+    if pairs:
+        best = min(pairs, key=lambda v: metres(point, v[:2]))
+        text += f"; {'-'.join(sorted(set(states) & best[2]))} meet {metres(point, best[:2]):.0f} m off"
+    return text
+
+
+def locate(batch, ask=fetch, pause=PAUSE, notes=None):
     """The OSM nodes found for `batch` (point → (node, lon, lat)), and whether Overpass answered all."""
     found = {}
     left = list(batch)
@@ -166,6 +186,9 @@ def locate(batch, ask=fetch, pause=PAUSE):
                 node, (lon, lat, _) = hit
                 found[point] = (node, lon, lat)
         left = [(point, states) for point, states in left if point not in found]
+    if notes is not None:
+        for point, states in left:
+            notes[point] = why(point, states, elements, radius)
     return found, True
 
 
@@ -197,7 +220,8 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clo
                 f"{len(missing) - done} tri-points keep Natural Earth's place."
             )
             break
-        found, asked = locate(group, ask, pause)
+        notes = {}
+        found, asked = locate(group, ask, pause, notes)
         done += len(group)
         failed = 0 if found or asked else failed + 1
         for point, states in group:
@@ -206,8 +230,8 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clo
                 continue
             if point not in found:
                 print(
-                    f"::warning::{'-'.join(states)} at {point}: "
-                    "no OSM node joins those states, Natural Earth's place kept."
+                    f"::warning::{'-'.join(states)} at {point}: no OSM node joins those states "
+                    f"({notes.get(point, 'nothing asked')}), Natural Earth's place kept."
                 )
                 continue
             node, lon, lat = found[point]
