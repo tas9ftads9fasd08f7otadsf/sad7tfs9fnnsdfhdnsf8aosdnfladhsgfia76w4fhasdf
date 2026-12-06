@@ -19,8 +19,15 @@ def quiet(fn, *args, **kwargs):
         return fn(*args, **kwargs)
 
 
-def bulletin(bid, regions, lang="de", published="2026-12-05T16:00:00Z", start="2026-12-05T16:00:00Z",
-             end="2026-12-06T16:00:00Z", **extra):
+def bulletin(
+    bid,
+    regions,
+    lang="de",
+    published="2026-12-05T16:00:00Z",
+    start="2026-12-05T16:00:00Z",
+    end="2026-12-06T16:00:00Z",
+    **extra,
+):
     return {
         "bulletinID": bid,
         "lang": lang,
@@ -67,9 +74,16 @@ OUTLINE = {
         feature("IT-21", CARABINIERI),
         feature("IT-25", CARABINIERI),
         feature("RO", ANM),
-        feature("SK", {"name": "SLP", "url": {"sk": "https://sk.test", "api": "https://sk.test/{lang}.json",
-                                               "api:lang": ["sk", "en"]}}),
-        feature("FR", {"name": "MF", "url": {"fr": "https://mf.test", "api": "https://mf.test/BRA_{micro_region}.xml"}}),
+        feature(
+            "SK",
+            {
+                "name": "SLP",
+                "url": {"sk": "https://sk.test", "api": "https://sk.test/{lang}.json", "api:lang": ["sk", "en"]},
+            },
+        ),
+        feature(
+            "FR", {"name": "MF", "url": {"fr": "https://mf.test", "api": "https://mf.test/BRA_{micro_region}.xml"}}
+        ),
         feature("ES", {"name": "AEMET", "url": {"es": "https://ae.test", "api": "http://ae.test/x.xml"}}),
         feature("LI", {"name": "SLF", "url": {"de": "https://slf.test"}}),
     ],
@@ -77,10 +91,19 @@ OUTLINE = {
 CONFIG = {
     "outline": {"url": "https://outline.test/outline.geojson"},
     "sources": [
-        {"id": "laviny-sk", "regions": ["SK"], "primaryLanguage": "sk",
-         "bulletins": [{"language": "sk", "url": "https://laviny.test/sk.xml"}]},
-        {"id": "old-outline", "from": "outline", "regions": ["AT-05"], "primaryLanguage": "de",
-         "bulletins": [{"language": "de", "url": "https://old.test"}]},
+        {
+            "id": "laviny-sk",
+            "regions": ["SK"],
+            "primaryLanguage": "sk",
+            "bulletins": [{"language": "sk", "url": "https://laviny.test/sk.xml"}],
+        },
+        {
+            "id": "old-outline",
+            "from": "outline",
+            "regions": ["AT-05"],
+            "primaryLanguage": "de",
+            "bulletins": [{"language": "de", "url": "https://old.test"}],
+        },
     ],
 }
 PAGES = {
@@ -96,13 +119,22 @@ class Outline(unittest.TestCase):
     def test_language_template_gives_one_address_each(self):
         # 643 `{region}` and `{lang}` fill in for every language the API lists
         docs = outline.addresses(SALZBURG["url"], "AT-05")
-        self.assertEqual(docs, {"en": "https://at05.test/latest/AT-05_en_CAAMLv6.json",
-                                "de": "https://at05.test/latest/AT-05_de_CAAMLv6.json"})
+        self.assertEqual(
+            docs,
+            {
+                "en": "https://at05.test/latest/AT-05_en_CAAMLv6.json",
+                "de": "https://at05.test/latest/AT-05_de_CAAMLv6.json",
+            },
+        )
 
     def test_own_language_addresses_win(self):
         # 643 `api:xx` names one language's address; the bare one goes to the language left
-        url = {"en": "https://i.test", "is": "https://i.test/is", "api": "https://i.test/a?en",
-               "api:is": "https://i.test/a?is"}
+        url = {
+            "en": "https://i.test",
+            "is": "https://i.test/is",
+            "api": "https://i.test/a?en",
+            "api:is": "https://i.test/a?is",
+        }
         self.assertEqual(outline.addresses(url, "IS"), {"is": "https://i.test/a?is", "en": "https://i.test/a?en"})
 
     def test_api_is_not_a_language(self):
@@ -138,8 +170,9 @@ class Outline(unittest.TestCase):
         # 643 Romania's site is Romanian, its API English: the document decides
         ro = self.imported()["sources"][2]
         self.assertEqual(ro["primaryLanguage"], "en")
-        self.assertEqual(ro["bulletins"], [{"language": "en", "format": "caaml6-json",
-                                            "url": "https://anm.test/report.json"}])
+        self.assertEqual(
+            ro["bulletins"], [{"language": "en", "format": "caaml6-json", "url": "https://anm.test/report.json"}]
+        )
 
     def test_unreadable_services_wait_for_a_mapping(self):
         # 643 each unreadable service is listed with its regions, API and why
@@ -220,8 +253,7 @@ class Duplicates(unittest.TestCase):
         kept, dups = self.dedupe(tirol, carinthia)
         regions = {b["bulletinID"]: [r["regionID"] for r in b["regions"]] for b in kept}
         self.assertEqual(regions, {"t1": ["AT-07-01"], "c1": ["AT-02-01", "AT-02-02"]})
-        self.assertEqual(dups, [{"bulletinID": "t1", "regionID": "AT-02-01", "kept": "carinthia",
-                                 "dropped": "tirol"}])
+        self.assertEqual(dups, [{"bulletinID": "t1", "regionID": "AT-02-01", "kept": "carinthia", "dropped": "tirol"}])
 
     def test_bulletin_with_every_region_elsewhere_goes(self):
         # 643 a bulletin left with no region is left out whole
@@ -248,20 +280,35 @@ class Duplicates(unittest.TestCase):
 
     def test_sorted_by_micro_region(self):
         # 643 bulletins go by their first micro-region, their regions in the same order
-        out = collect.by_region([held("z", "slf", ["CH-2", "CH-1"]), held("y", "tirol", ["AT-07-09"]),
-                                 held("x", "carinthia", ["AT-02-05", "AT-02-01"])])
+        out = collect.by_region(
+            [
+                held("z", "slf", ["CH-2", "CH-1"]),
+                held("y", "tirol", ["AT-07-09"]),
+                held("x", "carinthia", ["AT-02-05", "AT-02-01"]),
+            ]
+        )
         self.assertEqual([b["bulletinID"] for b in out], ["x", "y", "z"])
         self.assertEqual([r["regionID"] for r in out[2]["regions"]], ["CH-1", "CH-2"])
 
     def test_build_leaves_duplicates_out_and_lists_them(self):
         # 643 the whole run: two sources telling one bulletin give it once, listed in `duplicates`
         b = bulletin("b1", ["AT-02-01"])
-        config = {"sources": [
-            {"id": "tirol", "regions": ["AT-07"], "primaryLanguage": "de",
-             "bulletins": [{"language": "de", "format": "caaml6-json", "url": "https://t.test/{date}.json"}]},
-            {"id": "carinthia", "regions": ["AT-02"], "primaryLanguage": "de",
-             "bulletins": [{"language": "de", "format": "caaml6-json", "url": "https://c.test/de.json"}]},
-        ]}
+        config = {
+            "sources": [
+                {
+                    "id": "tirol",
+                    "regions": ["AT-07"],
+                    "primaryLanguage": "de",
+                    "bulletins": [{"language": "de", "format": "caaml6-json", "url": "https://t.test/{date}.json"}],
+                },
+                {
+                    "id": "carinthia",
+                    "regions": ["AT-02"],
+                    "primaryLanguage": "de",
+                    "bulletins": [{"language": "de", "format": "caaml6-json", "url": "https://c.test/de.json"}],
+                },
+            ]
+        }
         today = collect.now_iso()[:10]
         pages = {f"https://t.test/{today}.json": document(b), "https://c.test/de.json": document(b)}
         doc, ok = quiet(collect.build, config, fake(pages))

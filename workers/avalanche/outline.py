@@ -126,7 +126,10 @@ def source_of(service, primary):
         "name": service["name"],
         "provider": service["name"],
     }
-    website = next((url[k] for k in (primary, "en", *site_languages(url)) if k and str(url.get(k, "")).startswith("https://")), None)
+    website = next(
+        (url[k] for k in (primary, "en", *site_languages(url)) if k and str(url.get(k, "")).startswith("https://")),
+        None,
+    )
     if website:
         entry["website"] = website
     entry |= {
@@ -146,8 +149,11 @@ def unsupported_of(service, reason):
         "id": slug(f"{regions[0]} {service['name']}"),
         "name": service["name"],
         "regions": regions,
-        "api": [service["url"][k] for k in sorted(service["url"]) if k == "api" or k.startswith("api:")
-                and isinstance(service["url"][k], str)],
+        "api": [
+            service["url"][k]
+            for k in sorted(service["url"])
+            if k == "api" or k.startswith("api:") and isinstance(service["url"][k], str)
+        ],
         "reason": reason,
     }
 
@@ -221,6 +227,7 @@ def dumps(config, indent=""):
     else:
         text = json.dumps(config, ensure_ascii=False)
     return text if indent else text + "\n"
+
 
 if __name__ == "__main__":
     sys.exit(main())

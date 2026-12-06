@@ -248,9 +248,11 @@ def overlaps(a, b):
 
 def better(a, b, owners, region=None):
     """Whether `a` should stay over `b`: the region's own service, then the newer, then more languages."""
+
     def rank(x):
         own = covers(region, owners.get(source_of(x), [])) if region else owns(x, owners)
         return (own, x.get("publicationTime", ""), len(x.get("translations", {})))
+
     return rank(a) >= rank(b)
 
 
@@ -276,17 +278,25 @@ def deduplicated(bulletins, owners):
             holders.setdefault(r["regionID"], []).append(b)
     for region, held in sorted(holders.items()):
         for i, a in enumerate(held):
-            for other in held[i + 1:]:
+            for other in held[i + 1 :]:
                 if not overlaps(a, other) or not any(r["regionID"] == region for r in a["regions"]):
                     continue
                 if not any(r["regionID"] == region for r in other["regions"]):
                     continue
                 stay, go = (a, other) if better(a, other, owners, region) else (other, a)
                 go["regions"] = [r for r in go["regions"] if r["regionID"] != region]
-                duplicates.append({"bulletinID": go["bulletinID"], "regionID": region,
-                                   "kept": source_of(stay), "dropped": source_of(go)})
-                log(f"  ⧉ region {region}: {source_of(stay)}'s {stay['bulletinID'][:8]} kept, "
-                    f"left out of {source_of(go)}'s {go['bulletinID'][:8]}")
+                duplicates.append(
+                    {
+                        "bulletinID": go["bulletinID"],
+                        "regionID": region,
+                        "kept": source_of(stay),
+                        "dropped": source_of(go),
+                    }
+                )
+                log(
+                    f"  ⧉ region {region}: {source_of(stay)}'s {stay['bulletinID'][:8]} kept, "
+                    f"left out of {source_of(go)}'s {go['bulletinID'][:8]}"
+                )
     emptied = [b for b in unique if not b["regions"]]
     for b in emptied:
         log(f"  ⧉ bulletin {b['bulletinID']} of {source_of(b)}: every region told elsewhere, left out")
@@ -323,8 +333,13 @@ def summary(doc):
                 f"| {s['id']} | {s['status']} | {d['language']} | {d['format']} | {d.get('bulletins', 0)} | {note} |"
             )
     if doc.get("duplicates"):
-        lines += ["", f"{len(doc['duplicates'])} duplicates left out:", "",
-                  "| Bulletin | Region | Kept | Left out |", "|---|---|---|---|"]
+        lines += [
+            "",
+            f"{len(doc['duplicates'])} duplicates left out:",
+            "",
+            "| Bulletin | Region | Kept | Left out |",
+            "|---|---|---|---|",
+        ]
         for d in doc["duplicates"]:
             lines.append(f"| `{d['bulletinID'][:8]}` | {d.get('regionID', 'whole')} | {d['kept']} | {d['dropped']} |")
     lines += [
@@ -357,8 +372,10 @@ def main(argv=None):
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     with open(out, "w", encoding="utf-8") as f:
         f.write(text)
-    log(f"Wrote {out}: {len(text.encode()):,} B, {len(doc['bulletins'])} bulletins, "
-        f"{len(doc['duplicates'])} duplicates left out")
+    log(
+        f"Wrote {out}: {len(text.encode()):,} B, {len(doc['bulletins'])} bulletins, "
+        f"{len(doc['duplicates'])} duplicates left out"
+    )
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(summary(doc))
