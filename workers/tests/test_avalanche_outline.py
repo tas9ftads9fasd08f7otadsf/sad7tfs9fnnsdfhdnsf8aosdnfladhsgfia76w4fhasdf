@@ -309,9 +309,8 @@ class Duplicates(unittest.TestCase):
                 },
             ]
         }
-        today = collect.now_iso()[:10]
-        pages = {f"https://t.test/{today}.json": document(b), "https://c.test/de.json": document(b)}
-        doc, ok = quiet(collect.build, config, fake(pages))
+        pages = {"https://t.test/2026-12-05.json": document(b), "https://c.test/de.json": document(b)}
+        doc, ok = quiet(collect.build, config, fake(pages), now="2026-12-05T17:15:00Z")
         self.assertTrue(ok)
         self.assertEqual([collect.source_of(x) for x in doc["bulletins"]], ["carinthia"])
         self.assertEqual(doc["duplicates"][0]["dropped"], "tirol")

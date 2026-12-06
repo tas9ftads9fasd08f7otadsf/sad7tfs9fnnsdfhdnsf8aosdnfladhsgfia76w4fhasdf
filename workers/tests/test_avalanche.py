@@ -283,7 +283,7 @@ class Failing(unittest.TestCase):
         self.assertEqual([s["status"] for s in doc["sources"]], ["failed", "ok"])
 
     def test_nothing_at_all_leaves_the_file(self):
-        # 640 every source down and no file before: exit 1, nothing written
+        # 640 644 every source down and no file before: exit 1, nothing written, at a pinned time
         with tempfile.TemporaryDirectory() as tmp:
             config = os.path.join(tmp, "c.json")
             out = os.path.join(tmp, "bulletin.json")
@@ -295,14 +295,14 @@ class Failing(unittest.TestCase):
                     },
                     f,
                 )
-            code = quiet(collect.main, [f"--config={config}", f"--out={out}"])
+            code = quiet(collect.main, [f"--config={config}", f"--out={out}", "--now=2026-12-05T17:15:00Z"])
             self.assertEqual(code, 1)
             self.assertFalse(os.path.exists(out))
 
 
 class Writing(unittest.TestCase):
     def test_main_writes_file_and_summary(self):
-        # 640 the file at --out and the run's summary table
+        # 640 644 the file at --out and the run's summary table, at a pinned time
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, "bulletin.json")
             summary = os.path.join(tmp, "summary.md")
@@ -323,7 +323,7 @@ class Writing(unittest.TestCase):
                 cfg = os.path.join(tmp, "c.json")
                 with open(cfg, "w", encoding="utf-8") as f:
                     json.dump(only, f)
-                code = quiet(collect.main, [f"--config={cfg}", f"--out={out}"])
+                code = quiet(collect.main, [f"--config={cfg}", f"--out={out}", "--now=2026-12-05T17:15:00Z"])
             finally:
                 collect.Fetcher.__call__ = original
                 del os.environ["GITHUB_STEP_SUMMARY"]

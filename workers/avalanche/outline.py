@@ -139,8 +139,15 @@ def source_of(service, primary):
         "primaryLanguage": primary,
         "bulletins": [{"language": lang, "format": "caaml6-json", "url": docs[lang]} for lang in sorted(docs)],
         "regionNames": NAMES,
+        "api": api_of(service),
     }
     return entry
+
+
+def api_of(service):
+    """The outline's API addresses of a service, as it writes them: what a change is told by."""
+    url = service["url"]
+    return [url[k] for k in sorted(url) if (k == "api" or k.startswith("api:")) and isinstance(url[k], str)]
 
 
 def unsupported_of(service, reason):
@@ -149,24 +156,36 @@ def unsupported_of(service, reason):
         "id": slug(f"{regions[0]} {service['name']}"),
         "name": service["name"],
         "regions": regions,
-        "api": [
-            service["url"][k]
-            for k in sorted(service["url"])
-            if k == "api" or k.startswith("api:") and isinstance(service["url"][k], str)
-        ],
+        "api": api_of(service),
         "reason": reason,
     }
 
 
+def owners(service, own):
+    """The config's own sources that read the service: by its name, or by its regions."""
+    regions = set(service["regions"])
+    named = [s for s in own if s.get("name") == service["name"] and regions & set(s.get("regions", []))]
+    return named or [s for s in own if regions & set(s.get("regions", []))]
+
+
+def replaced(service, own):
+    """Whether a source of the config's own reads the service: by its name, or every region of it."""
+    regions = set(service["regions"])
+    owned = {r for s in own for r in s.get("regions", [])}
+    named = any(s.get("name") == service["name"] and regions & set(s.get("regions", [])) for s in own)
+    return named or regions <= owned
+
+
 def imported(config, outline, fetch):
     """The config with the outline's services as sources, or as unsupported where unreadable."""
-    own = [s for s in config["sources"] if s.get("from") != "outline"]
-    owned = [r for s in own for r in s.get("regions", [])]
+    own = [{k: v for k, v in s.items() if k != "api"} for s in config["sources"] if s.get("from") != "outline"]
     sources, unsupported = [], []
     for service in sorted(services(outline), key=lambda s: (sorted(s["regions"])[0], s["name"])):
         label = f"{', '.join(sorted(service['regions']))} – {service['name']}"
-        if all(covers(r, owned) for r in service["regions"]) and service["docs"]:
-            log(f"  = {label}: a source of the config's own covers it")
+        if replaced(service, own):
+            log(f"  = {label}: a source of the config's own reads it")
+            for s in owners(service, own):
+                s["api"] = sorted({*s.get("api", []), *api_of(service)})
             continue
         docs = service["docs"]
         languages = [lang for lang in docs if lang]

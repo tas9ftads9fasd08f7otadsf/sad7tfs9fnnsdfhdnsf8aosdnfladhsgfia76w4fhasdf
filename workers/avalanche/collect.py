@@ -64,26 +64,45 @@ class Fetcher:
         raise OSError(f"{url}: {last}")
 
 
-def fetch_documents(source, fetch):
+def fetch_documents(source, fetch, today=None):
     """Each language's bulletins of a source, and what each fetch did."""
     documents, parsed = [], {}
-    today = now_iso()[:10]
+    today = today or now_iso()[:10]
     for doc in source.get("bulletins", []):
         lang, fmt, url = doc["language"], doc.get("format"), doc["url"].replace("{date}", today)
         entry = {"language": lang, "format": fmt or "auto", "url": url}
         try:
-            data = fetch(url)
-            bulletins = caaml.parse(data, fmt, lang)
+            bulletins = []
+            for each in addresses(url, source.get("microRegions")):
+                bulletins += caaml.parse(fetch(each), fmt, lang)
             if not bulletins:
                 raise caaml.CaamlError("no bulletins in the document")
             parsed[lang] = bulletins
             entry.update(status="ok", bulletins=len(bulletins))
-            log(f"    ✔ {lang}: {len(bulletins)} bulletins ({fmt or caaml.sniff(data)})")
+            log(f"    ✔ {lang}: {len(bulletins)} bulletins ({fmt or 'told from the document'})")
         except (OSError, caaml.CaamlError) as exc:
             entry.update(status="failed", error=str(exc)[:300])
             log(f"::warning::{source['id']} {lang}: {exc}")
         documents.append(entry)
     return parsed, documents
+
+
+def addresses(url, micro_regions):
+    """The addresses of one document, one per micro-region where the API takes them singly."""
+    if "{micro_region}" not in url:
+        return [url]
+    return [url.replace("{micro_region}", m) for m in micro_regions or []]
+
+
+def current(bulletins, now):
+    """The bulletins still worth showing: none whose validity ended two days before `now`."""
+    cutoff = (datetime.datetime.strptime(now, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(days=2)).strftime(
+        "%Y-%m-%dT%H:%M:%SZ"
+    )
+    kept = [b for b in bulletins if ((b.get("validTime") or {}).get("endTime") or "9") > cutoff]
+    if len(kept) < len(bulletins):
+        log(f"  {len(bulletins) - len(kept)} bulletins ended before {cutoff}, left out")
+    return kept
 
 
 def merge(source, parsed, names=None):
@@ -190,13 +209,13 @@ def build(config, fetch, previous=None, now=None):
     for source in config["sources"]:
         started = time.monotonic()
         log(f"::group::{source['id']} – {source.get('name', '')}")
-        parsed, documents = fetch_documents(source, fetch)
+        parsed, documents = fetch_documents(source, fetch, now[:10])
         ok = [d["language"] for d in documents if d["status"] == "ok"]
         keys = ("id", "name", "provider", "website", "licence", "countries", "regions")
         entry = {k: source[k] for k in keys if k in source}
         if ok:
             names = region_names(source, ok, fetch) if needs_names(parsed) else {}
-            found = merge(source, parsed, names)
+            found = current(merge(source, parsed, names), now)
             entry["status"] = "ok" if len(ok) == len(documents) else "partial"
             bulletins += found
             regions = {r["regionID"] for b in found for r in b["regions"]}
@@ -360,12 +379,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--config", default=os.path.join(_ROOT, "config", "avalanche-bulletins.json"))
     p.add_argument("--out", default=None, help="defaults to the config's `output`, in the repo's root")
+    p.add_argument("--now", default=None, help="the run's time, UTC ISO 8601; defaults to now")
     args = p.parse_args(argv)
     with open(args.config, encoding="utf-8") as f:
         config = json.load(f)
     out = args.out or os.path.join(_ROOT, config.get("output", "bulletin.json"))
     log(f"Config {args.config}: {len(config['sources'])} sources → {out}")
-    doc, any_ok = build(config, Fetcher(config.get("settings", {})), previous_of(out))
+    doc, any_ok = build(config, Fetcher(config.get("settings", {})), previous_of(out), args.now)
     if not any_ok:
         log("::error::No source gave a bulletin; bulletin.json is left as it was.")
         return 1
