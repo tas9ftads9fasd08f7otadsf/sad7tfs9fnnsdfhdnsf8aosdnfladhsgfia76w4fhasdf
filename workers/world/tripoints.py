@@ -119,9 +119,7 @@ def fetch(text, mirrors=MIRRORS, urlopen=urllib.request.urlopen, sleep=time.slee
     for wait in (*BACKOFF, None):
         for step in range(len(mirrors)):
             at = (_mirror[0] + step) % len(mirrors)
-            request = urllib.request.Request(
-                mirrors[at], data=data, headers={"User-Agent": "maptiles-world-build"}
-            )
+            request = urllib.request.Request(mirrors[at], data=data, headers={"User-Agent": "maptiles-world-build"})
             try:
                 with urlopen(request, timeout=180) as response:
                     elements = json.load(response)["elements"]
