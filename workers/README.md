@@ -2992,8 +2992,11 @@ FI-01…06 dostane bulletin bez stupňa s grafom oblasti a mapou Laponska v
 Zdroj zo stránok nahradí službu outline len podľa mena, nie podľa regiónov, aby
 CAAML AINEVA pre Livigno zostal.
 
-V `unsupported` ostáva: Météo-France (bez API kľúča 401), METEOMONT Esercito a SLF
-pre Lichtenštajnsko (outline nemá API). Kľúč pre Météo-France: účet na portail-api.meteofrance.fr, tam odber API
+V `unsupported` ostáva: Météo-France (bez API kľúča 401) a METEOMONT Esercito
+(outline nemá API; armádne PDF po sektoroch so stupňami ako obrázky, pre regióny,
+ktoré už majú AINEVA, Euregio a METEOMONT Carabinieri). Lichtenštajnsko je v CAAML
+SLF ako mikroregión CH-3311; služba bez API v outline sa preto pridá k službe s tým
+istým menom, ktorú čítame. Kľúč pre Météo-France: účet na portail-api.meteofrance.fr, tam odber API
 „DonneesPubliquesBRA" a vygenerovaný kľúč; BRA sa potom pýta po masíve
 (`{micro_region}`) s kľúčom v hlavičke. Kľúč patrí do tajomstiev repozitára, nie
 do configu.
