@@ -2973,7 +2973,11 @@ prvý), GOPR (`gopr-json`, skoro CAAML: vlastné kľúče, mená regiónov na PL
 v jednom dokumente poľsky aj anglicky), Naturvårdsverket (`naturvardsverket-json`,
 WFS), NVE (`nve-json`, API po jednom mikroregióne: `{micro_region}` sa vyplní
 každým z `microRegions`), METEOMONT Carabinieri (`meteomont-json`, najvyšší stupeň
-podsektorov len v regiónoch, kde nevaruje AINEVA) a Ukrajina (`ukrhmc-json`).
+podsektorov len v regiónoch, kde nevaruje AINEVA), Ukrajina (`ukrhmc-json`) a AEMET
+(`aemet-xml`, voľný text pre navarrské a aragónske Pyreneje cez HTTPS: stupeň zo
+španielskych slov európskej stupnice len vedľa „peligro" alebo čísla, najvyšší
+povedaný; oznam o konci sezóny nedá nič a text bez známeho stupňa skončí chybou,
+ktorú ohlási `watch.py`, nie odhadom).
 Tieto zdroje sú vlastné (bez `"from"`), `outline.py` ich služby preskočí podľa
 mena alebo regiónov. Bulletin, ktorého platnosť skončila pred viac ako dvoma
 dňami, vypadne (IMO a Ukrajina mimo sezóny vracajú staré).
@@ -2988,9 +2992,8 @@ FI-01…06 dostane bulletin bez stupňa s grafom oblasti a mapou Laponska v
 Zdroj zo stránok nahradí službu outline len podľa mena, nie podľa regiónov, aby
 CAAML AINEVA pre Livigno zostal.
 
-V `unsupported` ostáva: Météo-France (bez API kľúča 401), AEMET (voľný text bez
-stupňa a regiónu, cez HTTP), METEOMONT Esercito a SLF pre Lichtenštajnsko (outline
-nemá API). Kľúč pre Météo-France: účet na portail-api.meteofrance.fr, tam odber API
+V `unsupported` ostáva: Météo-France (bez API kľúča 401), METEOMONT Esercito a SLF
+pre Lichtenštajnsko (outline nemá API). Kľúč pre Météo-France: účet na portail-api.meteofrance.fr, tam odber API
 „DonneesPubliquesBRA" a vygenerovaný kľúč; BRA sa potom pýta po masíve
 (`{micro_region}`) s kľúčom v hlavičke. Kľúč patrí do tajomstiev repozitára, nie
 do configu.
