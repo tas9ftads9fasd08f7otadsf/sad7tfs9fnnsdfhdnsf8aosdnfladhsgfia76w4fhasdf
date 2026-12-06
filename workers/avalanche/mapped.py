@@ -408,6 +408,71 @@ def ukrhmc(data, language):
     return out
 
 
+AEMET_LEVELS = {"débil": 1, "limitado": 2, "notable": 3, "fuerte": 4, "muy fuerte": 5}
+_WORD = r"(muy fuerte|fuerte|notable|limitado|débil)"
+# a level word only beside "peligro" or its number: "débil" and "fuerte" also tell layers and wind
+AEMET_SAID = (
+    re.compile(rf"peligro[^.\n]{{0,40}}?\b{_WORD}\b"),
+    re.compile(rf"\b{_WORD}\s*\(\s*[1-5]\s*\)"),
+    re.compile(rf"\b[1-5]\s*[-–—]\s*{_WORD}\b"),
+)
+AEMET_ZONES = (
+    ("navarro y aragon", ("ES-NA", "ES-JA", "ES-GA", "ES-SO", "ES-RI")),
+    ("navarr", ("ES-NA",)),
+    ("aragon", ("ES-JA", "ES-GA", "ES-SO", "ES-RI")),
+)
+SPANISH_MONTHS = (
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre",
+)
+
+
+def aemet(data, language):
+    """AEMET: free text whose level is said in the European scale's Spanish words."""
+    root = _xml(data)
+    words = root.findtext("TXT_PREDICCION")
+    if root.tag != "ROOT" or words is None:
+        raise MappingError(f"root <{root.tag}> is no AEMET mountain forecast")
+    lower = words.lower()
+    if "finalizada la campa" in lower:
+        return []
+    made = re.search(r"elaborado el d[ií]a (\d{1,2}) de (\w+) de (\d{4})", lower)
+    if not made or made.group(2) not in SPANISH_MONTHS:
+        raise MappingError("no date it was made")
+    named = f"{root.get('nombre', '')} {lower[:300]}".lower()
+    zones = next((rs for word, rs in AEMET_ZONES if word in named), None)
+    if not zones:
+        raise MappingError(f"no known zone in {root.get('nombre')!r}")
+    said = [AEMET_LEVELS[m.group(1)] for pattern in AEMET_SAID for m in pattern.finditer(lower)]
+    if not said:
+        raise MappingError("no danger level said")
+    day = f"{made.group(3)}-{SPANISH_MONTHS.index(made.group(2)) + 1:02d}-{int(made.group(1)):02d}"
+    start = local(f"{day} 00:00", "Europe/Madrid")
+    # made one day for the next, so it holds two
+    end = day_after(day_after(start))
+    body = re.sub(r"(?s)^.*?elaborado el d[ií]a[^\n]*\n", "", words, count=1, flags=re.I)
+    return [
+        {
+            "bulletinID": f"aemet-{root.get('id', 'x')}-{day}",
+            "publicationTime": start,
+            "validTime": valid(start, end),
+            "regions": [region(r) for r in zones],
+            "dangerRatings": [{"mainValue": LEVELS[max(said) - 1]}],
+            "avalancheActivity": comment(body),
+        }
+    ]
+
+
 FORMATS = {
     "hscr-json": hscr,
     "sais-json": sais,
@@ -419,4 +484,5 @@ FORMATS = {
     "nve-json": nve,
     "meteomont-json": meteomont,
     "ukrhmc-json": ukrhmc,
+    "aemet-xml": aemet,
 }

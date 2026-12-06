@@ -162,10 +162,15 @@ def unsupported_of(service, reason):
     }
 
 
+def shares(regions, others):
+    """Whether a region of either list is, or lies inside, one of the other's."""
+    return any(covers(r, others) for r in regions) or any(covers(r, regions) for r in others)
+
+
 def owners(service, own):
     """The config's own sources that read the service: by its name, or by its regions."""
     regions = set(service["regions"])
-    named = [s for s in own if s.get("name") == service["name"] and regions & set(s.get("regions", []))]
+    named = [s for s in own if s.get("name") == service["name"] and shares(regions, s.get("regions", []))]
     return named or [s for s in own if regions & set(s.get("regions", []))]
 
 
@@ -180,7 +185,7 @@ def replaced(service, own):
     regions = set(service["regions"])
     # a page or a picture stands in for no service whose data it lacks
     owned = {r for s in own if not from_pages(s) for r in s.get("regions", [])}
-    named = any(s.get("name") == service["name"] and regions & set(s.get("regions", [])) for s in own)
+    named = any(s.get("name") == service["name"] and shares(regions, s.get("regions", [])) for s in own)
     return named or regions <= owned
 
 

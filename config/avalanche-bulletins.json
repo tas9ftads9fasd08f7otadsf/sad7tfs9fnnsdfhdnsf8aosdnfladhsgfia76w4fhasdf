@@ -68,6 +68,20 @@
       "api": ["https://www.horskasluzba.cz/cz/avalanche-json"]
     },
     {
+      "id": "es-aemet",
+      "name": "AEMET",
+      "provider": "Agencia Estatal de Meteorología",
+      "website": "https://www.aemet.es/es/eltiempo/prediccion/montana/boletin_peligro_aludes",
+      "countries": ["ES"],
+      "regions": ["ES-NA", "ES-JA", "ES-GA", "ES-SO", "ES-RI"],
+      "primaryLanguage": "es",
+      "bulletins": [
+        {"language": "es", "format": "aemet-xml", "url": "https://www.aemet.es/xml/montana/p18tarn1.xml"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
+      "api": ["http://www.aemet.es/xml/montana/p18tarn1.xml"]
+    },
+    {
       "id": "es-ct-icgc",
       "name": "ICGC",
       "provider": "Institut Cartogràfic i Geològic de Catalunya",
@@ -574,13 +588,6 @@
     }
   ],
   "unsupported": [
-    {
-      "id": "es-aemet",
-      "name": "AEMET",
-      "regions": ["ES"],
-      "api": ["http://www.aemet.es/xml/montana/p18tarn1.xml"],
-      "reason": "its API is not HTTPS"
-    },
     {
       "id": "fr-meteo-france",
       "name": "Meteo France",
