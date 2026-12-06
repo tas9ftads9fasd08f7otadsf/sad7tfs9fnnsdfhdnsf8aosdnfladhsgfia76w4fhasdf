@@ -68,7 +68,7 @@ DATED = ("pbf-v6-", "pbf-mountain-v3-", "planetiler-latest-")
 # a run started yesterday may still restore yesterday's key
 DATED_GRACE_DAYS = 1
 # saved as prefix + run id, restored by prefix: only the newest is ever read
-TOPPED_UP = ("slope-v1-", "shading-tiles-", "shading-vector-", "wiki-v3-")
+TOPPED_UP = ("slope-v1-", "shading-tiles-", "shading-vector-", "wiki-v3-", "world-tripoints-v1-")
 # key versions no workflow asks for any more; height tiles were a copy of the model stores
 RETIRED = (
     "demtiles-",

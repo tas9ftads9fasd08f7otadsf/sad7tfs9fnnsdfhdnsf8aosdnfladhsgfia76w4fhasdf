@@ -169,6 +169,47 @@ class TriPoints(unittest.TestCase):
         self.assertLess(len(asked), 5 * len(tripoints.RADII))
         self.assertIn("took its", out)
 
+    def test_a_mirror_answers_when_overpass_api_de_does_not(self):
+        # 651 ADkB: run 47662948999 met 502s at overpass-api.de and placed 36 of 156
+        asked = []
+
+        def urlopen(request, timeout):
+            asked.append(request.full_url)
+            if "first" in request.full_url:
+                raise OSError("HTTP Error 502: Bad Gateway")
+            return io.BytesIO(json.dumps({"elements": overpass()}).encode())
+
+        mirrors = ("https://first.test/api", "https://second.test/api")
+        with unittest.mock.patch.object(tripoints, "_mirror", [0]), redirect_stdout(io.StringIO()):
+            with unittest.mock.patch("sys.stderr", io.StringIO()):
+                first = tripoints.fetch("q", mirrors, urlopen, sleep=lambda s: self.fail("waited"))
+                again = tripoints.fetch("q", mirrors, urlopen, sleep=lambda s: self.fail("waited"))
+        self.assertEqual(first, overpass())
+        self.assertEqual(again, overpass())
+        # the mirror that answered is asked first the next time
+        self.assertEqual(asked, [mirrors[0], mirrors[1], mirrors[1]])
+
+    def test_finds_are_kept_before_the_lookup_ends(self):
+        # 651 ADkB: a build stopped mid-lookup still hands what it found to the next one
+        # points are asked west to east, so this one comes after Šumava
+        many = borders() + [
+            line("AAA", "BBB", (50, 0), (50, 1)),
+            line("BBB", "CCC", (50, 0), (50, -1)),
+            line("CCC", "AAA", (50, 0), (50.5, 0)),
+        ]
+        cut = RuntimeError("the step's time ran out")
+
+        def then_stop(query):
+            if "48.7" in query:
+                return overpass()
+            raise cut
+
+        with self.assertRaises(RuntimeError):
+            self.quietly(tripoints.table, many, self.cache, ask=then_stop, pause=0)
+        with open(self.cache, encoding="utf-8") as f:
+            kept = json.load(f)
+        self.assertEqual([tuple(row["osm"]) for row in kept], [OSM])
+
 
 class BorderSides(unittest.TestCase):
     def setUp(self):

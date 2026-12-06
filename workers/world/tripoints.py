@@ -3,11 +3,12 @@
 
 Natural Earth's borders end up to 2 km off the tri-points, so a downloaded region's
 OSM borders met them nowhere. Each such vertex is looked up in Overpass once and kept
-in the sources cache (`tripoints.json`); `snap` then moves the vertex onto OSM's node.
+in `tripoints.json`, a cache of its own that each build adds to (651); `snap` then moves
+the vertex onto OSM's node.
 A point Overpass can't place keeps Natural Earth's position, with a warning.
 
     python3 workers/world/tripoints.py <ne_10m_admin_0_boundary_lines_land.geojson> \\
-        --cache=data/world/sources/tripoints.json
+        --cache=data/world/tripoints/tripoints.json
 """
 
 import argparse
@@ -20,7 +21,15 @@ import time
 import urllib.parse
 import urllib.request
 
-OVERPASS = os.environ.get("OVERPASS", "https://overpass-api.de/api/interpreter")
+# 651: overpass-api.de answered 502 for most of run 47662948999; the others stand in
+MIRRORS = tuple(
+    os.environ.get(
+        "OVERPASS",
+        "https://overpass-api.de/api/interpreter "
+        "https://overpass.kumi.systems/api/interpreter "
+        "https://overpass.private.coffee/api/interpreter",
+    ).split()
+)
 # Natural Earth is off by up to about 2 km; the wider look is for the few that are worse
 RADII = (4000, 15000)
 PLACES = 6
@@ -101,20 +110,36 @@ def pick(point, states, found):
     return node, same[node]
 
 
-def fetch(text):
-    """Overpass's elements, or None when it didn't answer."""
+_mirror = [0]  # the mirror that answered last is asked first
+
+
+def fetch(text, mirrors=MIRRORS, urlopen=urllib.request.urlopen, sleep=time.sleep):
+    """Overpass's elements from the first mirror that answers, or None when none did."""
     data = urllib.parse.urlencode({"data": text}).encode()
-    request = urllib.request.Request(OVERPASS, data=data, headers={"User-Agent": "maptiles-world-build"})
     for wait in (*BACKOFF, None):
-        try:
-            with urllib.request.urlopen(request, timeout=180) as response:
-                return json.load(response)["elements"]
-        except (OSError, ValueError, KeyError) as exc:
-            print(f"  overpass: {exc}", file=sys.stderr)
-            if wait is None:
-                return None
-            time.sleep(wait)
+        for step in range(len(mirrors)):
+            at = (_mirror[0] + step) % len(mirrors)
+            request = urllib.request.Request(mirrors[at], data=data, headers={"User-Agent": "maptiles-world-build"})
+            try:
+                with urlopen(request, timeout=180) as response:
+                    elements = json.load(response)["elements"]
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"  overpass {urllib.parse.urlsplit(mirrors[at]).netloc}: {exc}", file=sys.stderr)
+                continue
+            _mirror[0] = at
+            return elements
+        if wait is None:
+            return None
+        sleep(wait)
     return None
+
+
+def keep(rows, cache):
+    """Writes the table now, so a build cut short still hands its finds to the next."""
+    os.makedirs(os.path.dirname(cache) or ".", exist_ok=True)
+    with open(cache, "w", encoding="utf-8") as f:
+        json.dump(sorted(rows.values(), key=lambda row: row["ne"]), f, indent=1)
+        f.write("\n")
 
 
 def locate(point, states, ask=fetch):
@@ -169,10 +194,8 @@ def table(features, cache, iso3=None, ask=fetch, pause=PAUSE, budget=BUDGET, clo
         node, lon, lat = found
         rows[point] = {"states": states, "ne": list(point), "osm": [lon, lat], "node": node}
         print(f"  [{i}/{len(missing)}] {'-'.join(states)}: {metres(point, (lon, lat)):.0f} m off")
-    os.makedirs(os.path.dirname(cache) or ".", exist_ok=True)
-    with open(cache, "w", encoding="utf-8") as f:
-        json.dump(sorted(rows.values(), key=lambda row: row["ne"]), f, indent=1)
-        f.write("\n")
+        keep(rows, cache)
+    keep(rows, cache)
     return {point: tuple(row["osm"]) for point, row in rows.items()}
 
 
