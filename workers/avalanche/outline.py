@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Every EAWS service's bulletin API, from regions.avalanches.org's outline, into the sources config.
+
+outline.geojson (one feature per region, its services in `aws`)
+  → each service's API, one address per language, `{region}` and `{lang}` filled
+  → one document fetched and read as CAAML    readable: a source; else `unsupported`, with why
+  → config/avalanche-bulletins.json           its own sources kept, the outline's replaced
+
+python3 workers/avalanche/outline.py [--config=config/avalanche-bulletins.json] [--dry-run]
+"""
+
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+import unicodedata
+
+import caaml
+from collect import Fetcher, log
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LANGUAGE = re.compile(r"^[a-z]{2}$")
+NAMES = "https://regions.avalanches.org/micro-regions_names/{language}.json"
+
+
+def slug(text):
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
+
+
+def covers(region, regions):
+    """Whether `region` is one of `regions` or lies inside one."""
+    return any(region == r or region.startswith(r + "-") for r in regions)
+
+
+def site_languages(url):
+    return [k for k, v in url.items() if LANGUAGE.match(k) and isinstance(v, str)]
+
+
+def primary_language(site, languages):
+    """The service's own language: its site's first that is not English, where the API has it."""
+    for lang in site:
+        if lang != "en" and lang in languages:
+            return lang
+    return "en" if "en" in languages else (languages[0] if languages else None)
+
+
+def addresses(url, region):
+    """Each language's address of a service's API; None as the key where the outline names none."""
+    api = url.get("api")
+    if not isinstance(api, str):
+        return {}
+    api = api.replace("{region}", region)
+    own = {k[4:]: v for k, v in url.items() if k.startswith("api:") and LANGUAGE.match(k[4:])}
+    if "{lang}" in api:
+        languages = url.get("api:lang") or site_languages(url)
+        return {lang: api.replace("{lang}", lang) for lang in languages}
+    out = {lang: v.replace("{region}", region) for lang, v in own.items()}
+    # the bare address serves whichever language the site lists that no `api:xx` claims
+    rest = [lang for lang in site_languages(url) if lang not in out]
+    out[rest[0] if len(rest) == 1 else None] = api
+    return out
+
+
+def services(outline):
+    """The outline's services, one per set of addresses, each with every region it covers."""
+    found = {}
+    for feature in outline.get("features", []):
+        props = feature.get("properties") or {}
+        region = props.get("id")
+        for aws in props.get("aws") or []:
+            url = aws.get("url") or {}
+            docs = addresses(url, region)
+            key = (aws.get("name"), tuple(sorted((k or "", v) for k, v in docs.items())))
+            entry = found.setdefault(key, {"name": aws.get("name", region), "url": url, "docs": docs, "regions": []})
+            entry["regions"].append(region)
+    return list(found.values())
+
+
+def why_not(docs):
+    """Why the run cannot read these addresses as they stand, or None."""
+    if not docs:
+        return "the outline names no API"
+    for address in docs.values():
+        if not address.startswith("https://"):
+            return "its API is not HTTPS"
+        if "{micro_region}" in address:
+            return "its API takes one micro-region at a time"
+    return None
+
+
+def probe(docs, primary, regions, fetch):
+    """Why one of the service's documents does not read as CAAML for its regions, and its bulletins."""
+    address = docs.get(primary) or next(iter(docs.values()))
+    address = address.replace("{date}", datetime.date.today().isoformat())
+    try:
+        bulletins = caaml.parse(fetch(address), None, primary)
+    except OSError as exc:
+        if "caaml" in address.lower():
+            log(f"    … unreachable now, kept for its CAAML address: {str(exc)[:120]}")
+            return None, []
+        return f"unreachable: {str(exc)[:120]}", []
+    except caaml.CaamlError as exc:
+        return f"not CAAML: {str(exc)[:120]}", []
+    if not bulletins:
+        return "not CAAML: no bulletin with a bulletinID", []
+    ids = sorted({r["regionID"] for b in bulletins for r in b.get("regions", [])})
+    if not any(covers(i, regions) for i in ids):
+        return f"its regions are not EAWS micro-regions ({', '.join(ids[:3]) or 'none'})", bulletins
+    return None, bulletins
+
+
+def own_language(bulletins):
+    """The one language a document's bulletins are written in, or None."""
+    found = {str(b.get("lang", "")).lower()[:2] for b in bulletins}
+    return found.pop() if len(found) == 1 and LANGUAGE.match(next(iter(found))) else None
+
+
+def source_of(service, primary):
+    url, regions = service["url"], sorted(service["regions"])
+    docs = {lang: a for lang, a in service["docs"].items() if lang}
+    entry = {
+        "id": slug(f"{regions[0]} {service['name']}"),
+        "name": service["name"],
+        "provider": service["name"],
+    }
+    website = next((url[k] for k in (primary, "en", *site_languages(url)) if k and str(url.get(k, "")).startswith("https://")), None)
+    if website:
+        entry["website"] = website
+    entry |= {
+        "countries": sorted({r[:2] for r in regions}),
+        "regions": regions,
+        "from": "outline",
+        "primaryLanguage": primary,
+        "bulletins": [{"language": lang, "format": "caaml6-json", "url": docs[lang]} for lang in sorted(docs)],
+        "regionNames": NAMES,
+    }
+    return entry
+
+
+def unsupported_of(service, reason):
+    regions = sorted(service["regions"])
+    return {
+        "id": slug(f"{regions[0]} {service['name']}"),
+        "name": service["name"],
+        "regions": regions,
+        "api": [service["url"][k] for k in sorted(service["url"]) if k == "api" or k.startswith("api:")
+                and isinstance(service["url"][k], str)],
+        "reason": reason,
+    }
+
+
+def imported(config, outline, fetch):
+    """The config with the outline's services as sources, or as unsupported where unreadable."""
+    own = [s for s in config["sources"] if s.get("from") != "outline"]
+    owned = [r for s in own for r in s.get("regions", [])]
+    sources, unsupported = [], []
+    for service in sorted(services(outline), key=lambda s: (sorted(s["regions"])[0], s["name"])):
+        label = f"{', '.join(sorted(service['regions']))} – {service['name']}"
+        if all(covers(r, owned) for r in service["regions"]) and service["docs"]:
+            log(f"  = {label}: a source of the config's own covers it")
+            continue
+        docs = service["docs"]
+        languages = [lang for lang in docs if lang]
+        primary = primary_language(site_languages(service["url"]), languages)
+        reason = why_not(docs)
+        if not reason:
+            reason, bulletins = probe(docs, primary, service["regions"], fetch)
+            if not reason and len(docs) == 1:
+                # one address: the document says its language better than the site does
+                lang = own_language(bulletins) or primary
+                service["docs"] = docs = {lang: next(iter(docs.values()))} if lang else docs
+                primary, languages = lang, [lang] if lang else []
+            reason = reason or (None if primary else "its API names no language")
+        if reason:
+            unsupported.append(unsupported_of(service, reason))
+            log(f"  ✘ {label}: {reason}")
+            continue
+        sources.append(source_of(service, primary))
+        log(f"  ✔ {label}: {', '.join(sorted(languages))}, {primary} kept whole")
+    out = dict(config)
+    out["sources"] = own + sources
+    out["unsupported"] = unsupported
+    return out
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--config", default=os.path.join(_ROOT, "config", "avalanche-bulletins.json"))
+    p.add_argument("--dry-run", action="store_true", help="print what would change, write nothing")
+    args = p.parse_args(argv)
+    with open(args.config, encoding="utf-8") as f:
+        config = json.load(f)
+    fetch = Fetcher(config.get("settings", {}))
+    url = config["outline"]["url"]
+    log(f"Outline {url}")
+    out = imported(config, json.loads(fetch(url)), fetch)
+    log(f"{len(out['sources'])} sources, {len(out['unsupported'])} services waiting for a mapping")
+    if args.dry_run:
+        return 0
+    with open(args.config, "w", encoding="utf-8") as f:
+        f.write(dumps(out))
+    log(f"Wrote {args.config}")
+    return 0
+
+
+def dumps(config, indent=""):
+    """The config as the repo keeps it: a list of plain values or a flat object on one line."""
+    inner = indent + "  "
+    if isinstance(config, dict) and config:
+        if all(not isinstance(v, (dict, list)) for v in config.values()) and indent:
+            return json.dumps(config, ensure_ascii=False)
+        items = [f"{inner}{json.dumps(k, ensure_ascii=False)}: {dumps(v, inner)}" for k, v in config.items()]
+        text = "{\n" + ",\n".join(items) + "\n" + indent + "}"
+    elif isinstance(config, list) and config:
+        if all(not isinstance(v, (dict, list)) for v in config):
+            return json.dumps(config, ensure_ascii=False)
+        text = "[\n" + ",\n".join(inner + dumps(v, inner) for v in config) + "\n" + indent + "]"
+    else:
+        text = json.dumps(config, ensure_ascii=False)
+    return text if indent else text + "\n"
+
+if __name__ == "__main__":
+    sys.exit(main())

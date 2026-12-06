@@ -11,7 +11,7 @@ Everything the pipeline is told by hand, in one place. Scripts find this folder 
 | [`road-signs.json`](road-signs.json) | which traffic sign image each OSM sign value draws, by country | `workers/transport/signs.py` |
 | [`wiki-languages.json`](wiki-languages.json) | the Wikipedia languages of each region | `workers/wiki/collect.py` |
 | [`world-variants.json`](world-variants.json) | the variants of the world map | `workers/world/` |
-| [`avalanche-bulletins.json`](avalanche-bulletins.json) | the avalanche bulletin sources: each language's URL and format, the run's settings | `workers/avalanche/collect.py` |
+| [`avalanche-bulletins.json`](avalanche-bulletins.json) | the avalanche bulletin sources: each language's URL and format, the run's settings; the outline's services, read or waiting for a mapping | `workers/avalanche/collect.py`, `workers/avalanche/outline.py` |
 
 Not here, because no one writes them by hand: `workers/data/layer-places.json` (the style
 build records each layer's place in it) and `workers/data/outlines/` (the ranges' outlines).

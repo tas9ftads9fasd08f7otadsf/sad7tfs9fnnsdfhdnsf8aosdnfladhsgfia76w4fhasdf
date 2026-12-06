@@ -152,10 +152,10 @@ Dáta · tieňované skaly       POKUS: hillshade JPG z freemap.sk ─► tmavé
 
 Dáta · lavínový bulletin     každý deň okolo 17:15 (aj ručne): bulletiny
 (sám, denne)                 zo zdrojov v `config/avalanche-bulletins.json`
-                             (avalanche.report v 6 jazykoch, laviny.sk sk + en;
-                             CAAML v5 XML, v6 XML aj v6 JSON) ─► jedna zbierka
-                             CAAML v6 so všetkými jazykmi ─► `bulletin.json`
-                             v koreni repozitára, commit na `master`
+                             (každá EAWS služba z outline.geojson, ktorá dáva
+                             CAAML; v5 XML, v6 XML aj v6 JSON) ─► jedna zbierka
+                             CAAML v6 so všetkými jazykmi, bez duplicít, podľa
+                             mikroregiónov ─► `bulletin.json` v koreni, commit
                              ▲ zlyhaný zdroj nechá svoje ešte platné bulletiny
                                z minulého behu, označené `stale`
 
@@ -2949,8 +2949,30 @@ do tvaru CAAML v6 JSON, bulletiny sa spoja podľa `bulletinID`: hlavný jazyk ce
 ostatné len slová v `translations` (texty, mená regiónov, komentáre problémov).
 CAAML v5 mená regiónov nenesie, tie prídu z EAWS (`regionNames`).
 
+Zdroje mimo dvoch vlastných (avalanche.report EUREGIO, laviny.sk) píše
+[`outline.py`](avalanche/outline.py) z `outline.geojson` EAWS (`outline.url`): pri
+každej službe vyplní `{region}` a `{lang}` za každý jazyk API, jeden dokument
+stiahne a skúsi ho prečítať ako CAAML. Čitateľná služba je zdroj (`"from":
+"outline"`, jej `regions`, hlavný jazyk = prvý nie-anglický jazyk jej stránky),
+nečitateľná ide do `unsupported` s dôvodom. Vlastný zdroj, ktorý región pokrýva,
+má prednosť. Spúšťa sa ručne (`python3 workers/avalanche/outline.py`, `--dry-run`
+len vypíše), keď EAWS pridá službu; prepíše len zdroje s `"from": "outline"`.
+
+Duplicity: ten istý `bulletinID` z dvoch zdrojov (súbor AT-07 nesie aj bulletiny
+Korutánska) zostane raz, preklady sa zlúčia; mikroregión v dvoch bulletinoch
+naraz (prekrývajúca sa platnosť) zostane v bulletine služby, ktorej `regions`
+ho pokrývajú, inak v novšom. Čo vypadlo, je v `duplicates` aj v súhrne behu.
+Bulletiny sú zoradené podľa prvého mikroregiónu, regióny v nich tiež.
+
+Služby, ktoré zatiaľ CAAML nedávajú, čakajú na mapovanie do CAAML (`unsupported`
+v configu, každá s adresami API a dôvodom): METEOMONT Carabinieri (vlastný JSON,
+`{date}`), ICGC (`{date}`), Météo-France a NVE (API po mikroregióne), GOPR (skoro
+CAAML, ale vlastné ID regiónov a texty ako reťazce), TOPR, SAIS, IMO (XML), FMI,
+Naturvårdsverket (WFS), HS ČR, Ukrajina a AEMET (HTTP). Mapovanie pre každú
+pribudne ako `format` v `caaml.py` a ich zdroj sa presunie zo `unsupported`.
+
 `bulletin.json` je platná zbierka CAAML v6 (každý čitateľ v6 ju zoberie), navyše
-s `generatedAt`, `languages` a `sources` (čo každé stiahnutie urobilo). Schéma:
+s `generatedAt`, `languages`, `sources` (čo každé stiahnutie urobilo) a `duplicates`. Schéma:
 `skifahrer/schemas`, `avalanche-bulletin.schema.json`. Obrysy regiónov v ňom nie
 sú – aplikácia si berie EAWS obrysy sama. Commit sa urobí, len keď sa zmenilo viac
 než `generatedAt`. Beh vypíše každé stiahnutie (veľkosť, čas, pokusy) a súhrn
