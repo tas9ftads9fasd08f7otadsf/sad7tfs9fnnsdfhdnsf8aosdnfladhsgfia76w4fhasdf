@@ -1,0 +1,422 @@
+"""Avalanche services that publish no CAAML, each mapped to CAAML v6 JSON's bulletins."""
+
+import datetime
+import html
+import json
+import re
+import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
+
+LEVELS = ("low", "moderate", "considerable", "high", "very_high")
+ASPECTS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+
+
+class MappingError(ValueError):
+    """A document that is not what its service's mapping expects."""
+
+
+def level(value, none="no_rating"):
+    """CAAML's danger word for a 1–5, `none` for anything else."""
+    try:
+        number = int(str(value).strip())
+    except ValueError:
+        return none
+    return LEVELS[number - 1] if 1 <= number <= 5 else none
+
+
+def rating(value, none="no_rating"):
+    return [{"mainValue": level(value, none)}]
+
+
+def text(value):
+    """A comment from a service's text, its HTML and entities turned plain; None when empty."""
+    if not isinstance(value, str):
+        return None
+    plain = re.sub(r"<br\s*/?>|</p>|</div>", "\n", value, flags=re.I)
+    plain = html.unescape(html.unescape(re.sub(r"<[^>]+>", "", plain)))
+    plain = re.sub(r"[ \t\r\xa0]+", " ", plain)
+    plain = re.sub(r"\n\s*\n+", "\n\n", plain).strip()
+    return plain or None
+
+
+def comment(value):
+    plain = text(value)
+    return {"comment": plain} if plain else None
+
+
+def local(value, zone, fmt="%Y-%m-%d %H:%M"):
+    """A service's local time as UTC ISO 8601, or None."""
+    try:
+        moment = datetime.datetime.strptime(value.strip(), fmt).replace(tzinfo=ZoneInfo(zone))
+    except (AttributeError, ValueError):
+        return None
+    return moment.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def day_after(start):
+    """The end of a bulletin valid a day from `start`, for services that give no end."""
+    moment = datetime.datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ") + datetime.timedelta(days=1)
+    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def valid(start, end=None):
+    return {"startTime": start, "endTime": end or day_after(start)} if start else {}
+
+
+def region(rid, name=None):
+    return {"regionID": rid, "name": name} if name else {"regionID": rid}
+
+
+def _json(data):
+    try:
+        return json.loads(data)
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise MappingError(f"JSON can't be read: {exc}") from exc
+
+
+def _xml(data):
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError as exc:
+        raise MappingError(f"XML can't be read: {exc}") from exc
+
+
+def hscr(data, language):
+    """Horská služba ČR: one record per region, levels 1–5 and 6 for not assessed."""
+    records, out = _json(data), []
+    for r in records if isinstance(records, list) else []:
+        start = local(r.get("date_time"), "Europe/Prague", "%Y-%m-%d %H:%M:%S")
+        out.append(
+            {
+                "bulletinID": f"hscr-{r.get('id')}",
+                "publicationTime": start,
+                "validTime": valid(start),
+                "regions": [region(f"CZ-{r.get('region_id')}", r.get("region_name"))],
+                "dangerRatings": rating(r.get("warning_level")),
+                "avalancheActivity": comment(r.get("description")),
+            }
+        )
+    return out
+
+
+SAIS_HAZARD = re.compile(r"hazard (?:will be|is|remains)\s+(low|moderate|considerable|high|very high)", re.I)
+
+
+def sais(data, language):
+    """Scottish Avalanche Information Service: the hazard is said in its stability text."""
+    records, out = _json(data), []
+    for r in records if isinstance(records, list) else []:
+        said = SAIS_HAZARD.search(" ".join(str(r.get(k) or "") for k in ("SnowStability", "Comment", "Summary")))
+        start = local(f"{r.get('DatePublished')} 18:00", "Europe/London")
+        out.append(
+            {
+                "bulletinID": f"sais-{r.get('ID')}",
+                "publicationTime": start,
+                "validTime": valid(start),
+                "regions": [region(f"GB-SCT-{r.get('Region')}")],
+                "dangerRatings": [{"mainValue": said.group(1).lower().replace(" ", "_") if said else "no_rating"}],
+                "highlights": text(r.get("Summary")),
+                "avalancheActivity": comment(r.get("SnowStability")),
+                "snowpackStructure": comment(r.get("SnowDistribution")),
+                "travelAdvisory": comment(r.get("Comment")),
+                "weatherForecast": comment(r.get("WeatherInfluences")),
+                "weatherReview": comment(r.get("ObservedWeatherInfluences")),
+            }
+        )
+    return out
+
+
+def imo(data, language):
+    """Veðurstofa Íslands: one forecast per area, the country's conditions beside each."""
+    root = _xml(data)
+    if root.tag != "avalanche":
+        raise MappingError(f"root <{root.tag}> is no IMO avalanche status")
+    snowpack = root.findtext("conditions/full_description")
+    updated = local(root.findtext("conditions/update_time"), "Atlantic/Reykjavik", "%Y-%m-%dT%H:%M:%S")
+    out = []
+    for area in root.iter("area_forecast"):
+        code = (area.findtext("region_code") or "").strip().upper()
+        start = local(area.findtext("valid_from") or "", "Atlantic/Reykjavik", "%Y-%m-%dT%H:%M:%S") or updated
+        end = local(area.findtext("valid_until") or "", "Atlantic/Reykjavik", "%Y-%m-%dT%H:%M:%S")
+        if not code or not start:
+            continue
+        out.append(
+            {
+                "bulletinID": f"imo-{code}-{start[:10]}",
+                "publicationTime": updated,
+                "validTime": valid(start, end),
+                "regions": [region(f"IS-{code}", text(area.findtext("region")))],
+                "dangerRatings": rating(area.findtext("danger_level_day1_code")),
+                "highlights": text(root.findtext("conditions/short_description")),
+                "avalancheActivity": comment(area.findtext("forecast") or area.findtext("recent_avalances")),
+                "snowpackStructure": comment(area.findtext("snow_condition") or snowpack),
+                "weatherForecast": comment(area.findtext("weather")),
+            }
+        )
+    return out
+
+
+# the zone ICGC numbers; zone 1 lies in Aran, which Lauegi warns for and EAWS splits otherwise
+ICGC_ZONES = {"2": "ES-CT-RF", "3": "ES-CT-PA", "4": "ES-CT-PP", "5": "ES-CT-VN", "6": "ES-CT-PR", "7": "ES-CT-TF"}
+
+
+def icgc(data, language):
+    """Institut Cartogràfic i Geològic de Catalunya: one record per zone, the same in each language."""
+    records, out = _json(data), []
+    for z in records if isinstance(records, list) else []:
+        rid = ICGC_ZONES.get(str(z.get("id_zona")))
+        start = local(f"{z.get('databutlleti')} 14:00", "Europe/Madrid")
+        if not rid or not start:
+            continue
+        end = local(f"{z.get('datavalidesabutlleti')} 14:00", "Europe/Madrid")
+        out.append(
+            {
+                "bulletinID": f"icgc-{z.get('id_zona')}-{z.get('databutlleti')}",
+                "publicationTime": start,
+                "validTime": valid(start, end if end and end > start else None),
+                "regions": [region(rid, z.get("nom_zona"))],
+                "dangerRatings": rating(z.get("grau_perill_primari")),
+                "highlights": text(z.get("nota_text")),
+                "avalancheActivity": comment(z.get("perill_text") or z.get("text_distribucio")),
+                "snowpackStructure": comment(z.get("text_estat_mantell")),
+                "tendency": [{"comment": text(z.get("text_tendencia"))}] if text(z.get("text_tendencia")) else [],
+            }
+        )
+    return out
+
+
+SMA_ZONES = {"nord": "AD-01", "centre": "AD-02", "sud": "AD-03"}
+
+
+def smad(data, language):
+    """Servei Meteorològic d'Andorra: a level on the European scale for each of three zones."""
+    root = _xml(data)
+    if root.tag != "weather":
+        raise MappingError(f"root <{root.tag}> is no SMA snow status")
+    # the date is month first: 12/06/2026 is the sixth of December
+    start = local(f"{root.findtext('date')} 16:00", "Europe/Andorra", "%m/%d/%Y %H:%M")
+    out = []
+    for gp in root.iter("gp"):
+        rid = SMA_ZONES.get(gp.get("id", ""))
+        europe = next((n.get("idstate") for n in gp.iter("neige") if n.get("data") == "europeu"), None)
+        if rid and start:
+            out.append(
+                {
+                    "bulletinID": f"sma-{gp.get('id')}-{start[:10]}",
+                    "publicationTime": start,
+                    "validTime": valid(start),
+                    "regions": [region(rid)],
+                    "dangerRatings": rating(europe),
+                }
+            )
+    return out
+
+
+GOPR_REGIONS = {"Karkonosze": "PL-01", "Babia Góra": "PL-02", "Bieszczady": "PL-03"}
+
+
+def gopr(data, language):
+    """Górskie Ochotnicze Pogotowie Ratunkowe: CAAML's shape with its own keys, ids and languages."""
+    doc = _json(data)
+    items = doc.get("bulletins") if isinstance(doc, dict) else None
+    if not isinstance(items, list):
+        raise MappingError("no `bulletins` list")
+    out = []
+    for b in items:
+        lang = str(b.get("lang", "")).lower()
+        if language and lang != language:
+            continue
+        regions = [
+            region(GOPR_REGIONS[r["name"]], r["name"]) for r in b.get("regions") or [] if r.get("name") in GOPR_REGIONS
+        ]
+        start = _offset_time((b.get("validTime") or {}).get("startTime"))
+        if not regions or not start:
+            continue
+        out.append(
+            {
+                "bulletinID": b.get("bulletinId") or b.get("bulletin_id"),
+                "lang": lang,
+                "publicationTime": _offset_time(b.get("publicationTime")),
+                "validTime": valid(start, _offset_time((b.get("validTime") or {}).get("endTime"))),
+                "regions": regions,
+                "dangerRatings": b.get("dangerRatings") or [{"mainValue": "no_rating"}],
+                "highlights": text(b.get("highlights")),
+                "snowpackStructure": comment(b.get("snowpackStructure")),
+                "travelAdvisory": comment(b.get("travelAdvisory")),
+                "weatherForecast": comment(b.get("weatherForecast")),
+            }
+        )
+    return out
+
+
+def _offset_time(value):
+    """`2026-12-05 17:15:00+01:00` as UTC ISO 8601, or None."""
+    try:
+        moment = datetime.datetime.fromisoformat(str(value).strip().replace(" ", "T"))
+    except ValueError:
+        return None
+    return moment.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def naturvardsverket(data, language):
+    """Naturvårdsverket's WFS: a feature per area, its forecast in the properties."""
+    doc = _json(data)
+    if not isinstance(doc, dict) or not isinstance(doc.get("features"), list):
+        raise MappingError("no `features` list")
+    out = []
+    for f in doc["features"]:
+        p = f.get("properties") or {}
+        start = local(p.get("valid_from"), "Europe/Stockholm")
+        if p.get("area_id") is None or not start:
+            continue
+        trend = text(p.get("trend_content"))
+        out.append(
+            {
+                "bulletinID": f"naturvardsverket-{p.get('id')}",
+                "publicationTime": local(p.get("change_date"), "Europe/Stockholm"),
+                "validTime": valid(start, local(p.get("valid_to"), "Europe/Stockholm")),
+                "regions": [region(f"SE-{int(p['area_id']):02d}", p.get("location"))],
+                "dangerRatings": rating(p.get("risk")),
+                "highlights": text(p.get("assessment_title")),
+                "avalancheActivity": comment(p.get("assessment_content")),
+                "snowpackStructure": comment(p.get("snow_content")),
+                "weatherForecast": comment(p.get("weather_content")),
+                "travelAdvisory": comment(p.get("recommendation")),
+                "tendency": [{"comment": trend}] if trend else [],
+            }
+        )
+    return out
+
+
+NVE_PROBLEMS = (
+    ("new snow", "new_snow"),
+    ("wind", "wind_slab"),
+    ("persistent", "persistent_weak_layers"),
+    ("wet", "wet_snow"),
+    ("glid", "gliding_snow"),
+)
+
+
+def nve(data, language):
+    """NVE's varsom: one region's warnings for three days; RegId 0 is a day not yet warned."""
+    items = _json(data)
+    if not isinstance(items, list):
+        raise MappingError("no list of warnings")
+    out = []
+    for w in items:
+        start = local(w.get("ValidFrom"), "Europe/Oslo", "%Y-%m-%dT%H:%M:%S")
+        if not w.get("RegId") or not start:
+            continue
+        out.append(
+            {
+                "bulletinID": f"nve-{w['RegId']}",
+                "publicationTime": local(str(w.get("PublishTime", ""))[:19], "Europe/Oslo", "%Y-%m-%dT%H:%M:%S"),
+                "validTime": valid(start, local(w.get("ValidTo"), "Europe/Oslo", "%Y-%m-%dT%H:%M:%S")),
+                "regions": [region(f"NO-{w.get('RegionId')}", w.get("RegionName"))],
+                "dangerRatings": rating(w.get("DangerLevel")),
+                "highlights": text(w.get("MainText")),
+                "avalancheActivity": comment(w.get("AvalancheDanger")),
+                "snowpackStructure": comment(
+                    "\n\n".join(t for t in (w.get("SnowSurface"), w.get("CurrentWeaklayers")) if isinstance(t, str))
+                ),
+                "weatherReview": comment(w.get("LatestAvalancheActivity")),
+                "avalancheProblems": [p for p in map(_nve_problem, w.get("AvalancheProblems") or []) if p],
+            }
+        )
+    return out
+
+
+def _nve_problem(p):
+    name = str(p.get("AvalancheProblemTypeName", "")).lower()
+    kind = next((k for word, k in NVE_PROBLEMS if word in name), None)
+    if not kind:
+        return None
+    bits = str(p.get("ValidExpositions") or "")
+    height, fill = p.get("ExposedHeight1") or 0, p.get("ExposedHeightFill")
+    elevation = {1: {"lowerBound": str(height)}, 2: {"upperBound": str(height)}}.get(fill) if height else None
+    size = re.match(r"\s*(\d)", str(p.get("DestructiveSizeExtName") or ""))
+    return {
+        "problemType": kind,
+        "aspects": [a for a, bit in zip(ASPECTS, bits) if bit == "1"],
+        "elevation": elevation,
+        "avalancheSize": int(size.group(1)) if size else None,
+        "comment": text(p.get("TriggerSenitivityPropagationDestuctiveSizeText")),
+    }
+
+
+# regions METEOMONT alone warns for, which EAWS does not split
+METEOMONT_REGIONS = {
+    "LIGURIA": "IT-42",
+    "EMILIA ROMAGNA": "IT-45",
+    "TOSCANA": "IT-52",
+    "ABRUZZO": "IT-65",
+    "BASILICATA": "IT-77",
+    "SICILIA": "IT-82",
+}
+RANK = ("no_snow", "no_rating", *LEVELS)
+
+
+def meteomont(data, language):
+    """METEOMONT Carabinieri: today's level per sub-sector, the highest kept for its region."""
+    doc = _json(data)
+    rows = ((doc.get("giorno0") or {}).get("previsioneValanga") if isinstance(doc, dict) else None) or []
+    if not isinstance(rows, list):
+        raise MappingError("no `giorno0.previsioneValanga` list")
+    worst, day = {}, {}
+    for r in rows:
+        rid = METEOMONT_REGIONS.get(str(r.get("regione", "")).upper())
+        if not rid:
+            continue
+        none = "no_snow" if "snow" in str(r.get("quotaN", "")).lower() else "no_rating"
+        found = level(r.get("colorePericolo1"), none)
+        worst[rid] = max(worst.get(rid, "no_snow"), found, key=RANK.index)
+        day[rid] = str(r.get("dataRif", ""))[:10]
+    out = []
+    for rid in sorted(worst):
+        start = local(f"{day[rid]} 00:00", "Europe/Rome")
+        if start:
+            out.append(
+                {
+                    "bulletinID": f"meteomont-{rid}-{day[rid]}",
+                    "publicationTime": start,
+                    "validTime": valid(start),
+                    "regions": [region(rid)],
+                    "dangerRatings": [{"mainValue": worst[rid]}],
+                }
+            )
+    return out
+
+
+def ukrhmc(data, language):
+    """Ukrainian Hydrometeorological Center's map: a level per numbered area, one update time."""
+    doc = _json(data)
+    if not isinstance(doc, dict) or not isinstance(doc.get("OBJ"), list):
+        raise MappingError("no `OBJ` list")
+    start = local(str(doc.get("UPD", "")), "Europe/Kyiv", "%d.%m.%Y, %H:%M")
+    out = []
+    for area in (doc["OBJ"] or [[]])[0]:
+        if start and isinstance(area, dict) and area.get("R"):
+            out.append(
+                {
+                    "bulletinID": f"ukrhmc-{area['R']}-{start[:10]}",
+                    "publicationTime": start,
+                    "validTime": valid(start),
+                    "regions": [region(f"UA-{int(area['R']):02d}")],
+                    "dangerRatings": rating(area.get("L")),
+                }
+            )
+    return out
+
+
+FORMATS = {
+    "hscr-json": hscr,
+    "sais-json": sais,
+    "imo-xml": imo,
+    "icgc-json": icgc,
+    "sma-xml": smad,
+    "gopr-json": gopr,
+    "naturvardsverket-json": naturvardsverket,
+    "nve-json": nve,
+    "meteomont-json": meteomont,
+    "ukrhmc-json": ukrhmc,
+}

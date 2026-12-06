@@ -2964,12 +2964,34 @@ naraz (prekrývajúca sa platnosť) zostane v bulletine služby, ktorej `regions
 ho pokrývajú, inak v novšom. Čo vypadlo, je v `duplicates` aj v súhrne behu.
 Bulletiny sú zoradené podľa prvého mikroregiónu, regióny v nich tiež.
 
-Služby, ktoré zatiaľ CAAML nedávajú, čakajú na mapovanie do CAAML (`unsupported`
-v configu, každá s adresami API a dôvodom): METEOMONT Carabinieri (vlastný JSON,
-`{date}`), ICGC (`{date}`), Météo-France a NVE (API po mikroregióne), GOPR (skoro
-CAAML, ale vlastné ID regiónov a texty ako reťazce), TOPR, SAIS, IMO (XML), FMI,
-Naturvårdsverket (WFS), HS ČR, Ukrajina a AEMET (HTTP). Mapovanie pre každú
-pribudne ako `format` v `caaml.py` a ich zdroj sa presunie zo `unsupported`.
+Služby bez CAAML číta [`mapped.py`](avalanche/mapped.py): každej jej vlastný
+`format` v configu, ktorý ich odpoveď prevedie do tvaru CAAML v6 a ich regióny na
+EAWS mikroregióny. HS ČR (`hscr-json`, číslo regiónu), SAIS (`sais-json`, stupeň
+z textu o stabilite), IMO (`imo-xml`), ICGC (`icgc-json`, zóny 2–7; zóna 1 je
+Aran, ten má Lauegi), SMA Andorra (`sma-xml`, európska stupnica, dátum mesiac
+prvý), GOPR (`gopr-json`, skoro CAAML: vlastné kľúče, mená regiónov na PL-01…03,
+v jednom dokumente poľsky aj anglicky), Naturvårdsverket (`naturvardsverket-json`,
+WFS), NVE (`nve-json`, API po jednom mikroregióne: `{micro_region}` sa vyplní
+každým z `microRegions`), METEOMONT Carabinieri (`meteomont-json`, najvyšší stupeň
+podsektorov len v regiónoch, kde nevaruje AINEVA) a Ukrajina (`ukrhmc-json`).
+Tieto zdroje sú vlastné (bez `"from"`), `outline.py` ich služby preskočí podľa
+mena alebo regiónov. Bulletin, ktorého platnosť skončila pred viac ako dvoma
+dňami, vypadne (IMO a Ukrajina mimo sezóny vracajú staré).
+
+V `unsupported` ostáva: FMI (API je obrázok PNG), Météo-France (bez API kľúča
+401), TOPR a ALPSOLUT (len HTML stránka), AEMET (voľný text bez stupňa a
+regiónu, cez HTTP), METEOMONT Esercito a SLF pre Lichtenštajnsko (outline nemá
+API). Kľúč pre Météo-France: účet na portail-api.meteofrance.fr, tam odber API
+„DonneesPubliquesBRA" a vygenerovaný kľúč; BRA sa potom pýta po masíve
+(`{micro_region}`) s kľúčom v hlavičke. Kľúč patrí do tajomstiev repozitára, nie
+do configu.
+
+Zmeny služieb stráži [`watch.py`](avalanche/watch.py): porovná dnešný
+`outline.geojson` s `api`, ktoré si config pri každej službe zapísal (vlastné
+zdroje aj `unsupported`), a `bulletin.json` s dokumentmi, ktoré odpovedali, ale
+už sa nedajú prečítať (zmenený formát; 404 a výpadky nie). Vypíše zmenené, nové
+a zmiznuté služby a nečitateľné odpovede do `--report`, prázdneho, keď sa nič
+nezmenilo. Po zmene `outline.py` zapíše nové `api` a tým zmenu potvrdí.
 
 `bulletin.json` je platná zbierka CAAML v6 (každý čitateľ v6 ju zoberie), navyše
 s `generatedAt`, `languages`, `sources` (čo každé stiahnutie urobilo) a `duplicates`. Schéma:
