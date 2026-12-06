@@ -1,13 +1,14 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-06T09:10:13Z",
+ "generatedAt": "2026-12-06T09:45:47Z",
  "languages": [
   "ca",
   "cs",
   "de",
   "en",
   "es",
+  "fi",
   "fr",
   "it",
   "no",
@@ -212,6 +213,47 @@
    ]
   },
   {
+   "id": "fi-fmi",
+   "name": "FMI",
+   "provider": "Ilmatieteen laitos",
+   "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet",
+   "countries": [
+    "FI"
+   ],
+   "regions": [
+    "FI"
+   ],
+   "status": "ok",
+   "languages": [
+    "fi",
+    "sv",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "fi",
+     "format": "fmi-png",
+     "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "sv",
+     "format": "fmi-png",
+     "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=sv",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "en",
+     "format": "fmi-png",
+     "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=en",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  },
+  {
    "id": "gb-sais",
    "name": "SAIS",
    "provider": "Scottish Avalanche Information Service",
@@ -266,6 +308,39 @@
      "url": "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en",
      "status": "ok",
      "bulletins": 4
+    }
+   ]
+  },
+  {
+   "id": "it-25-so-li-alpsolut",
+   "name": "ALPSOLUT",
+   "provider": "ALPSOLUT for APT Livigno",
+   "website": "https://webview.livigno.eu/en/avalanche-bulletin",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-25-SO-LI"
+   ],
+   "status": "ok",
+   "languages": [
+    "it",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "it",
+     "format": "livigno-html",
+     "url": "https://webview.livigno.eu/bollettino-valanghe",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "en",
+     "format": "livigno-html",
+     "url": "https://webview.livigno.eu/en/avalanche-bulletin",
+     "status": "ok",
+     "bulletins": 1
     }
    ]
   },
@@ -329,6 +404,39 @@
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
      "bulletins": 48
+    }
+   ]
+  },
+  {
+   "id": "pl-12-tatrzanskie-opr",
+   "name": "Tatrzańskie OPR",
+   "provider": "TOPR – Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+   "website": "https://lawiny.topr.pl/",
+   "countries": [
+    "PL"
+   ],
+   "regions": [
+    "PL-12"
+   ],
+   "status": "ok",
+   "languages": [
+    "pl",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "pl",
+     "format": "topr-html",
+     "url": "https://lawiny.topr.pl/",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "en",
+     "format": "topr-html",
+     "url": "https://lawiny.topr.pl/en/home-english/",
+     "status": "ok",
+     "bulletins": 1
     }
    ]
   },
@@ -35100,6 +35208,354 @@
    }
   },
   {
+   "bulletinID": "fmi-FI-01-2026-12-06",
+   "validTime": {
+    "startTime": "2026-12-05T22:00:00Z",
+    "endTime": "2026-12-06T22:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "FI-01",
+     "name": "Kilpisjärvi"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-graph.php?location=Kilpisj%C3%A4rvi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Kilpisjärvi",
+       "microRegionId": "FI-01"
+      },
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Lappi"
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "fi-fmi"
+    }
+   },
+   "lang": "fi",
+   "source": {
+    "provider": {
+     "name": "Ilmatieteen laitos",
+     "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "FI-01": "Kilpisjärvi"
+     }
+    },
+    "sv": {
+     "regions": {
+      "FI-01": "Kilpisjärvi"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "fmi-FI-02-2026-12-06",
+   "validTime": {
+    "startTime": "2026-12-05T22:00:00Z",
+    "endTime": "2026-12-06T22:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "FI-02",
+     "name": "Saariselkä"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-graph.php?location=Saariselk%C3%A4",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Saariselkä",
+       "microRegionId": "FI-02"
+      },
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Lappi"
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "fi-fmi"
+    }
+   },
+   "lang": "fi",
+   "source": {
+    "provider": {
+     "name": "Ilmatieteen laitos",
+     "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "FI-02": "Saariselkä"
+     }
+    },
+    "sv": {
+     "regions": {
+      "FI-02": "Saariselkä"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "fmi-FI-03-2026-12-06",
+   "validTime": {
+    "startTime": "2026-12-05T22:00:00Z",
+    "endTime": "2026-12-06T22:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "FI-03",
+     "name": "Ounas-Pallas"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-graph.php?location=Ounas-Pallas",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Ounas-Pallas",
+       "microRegionId": "FI-03"
+      },
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Lappi"
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "fi-fmi"
+    }
+   },
+   "lang": "fi",
+   "source": {
+    "provider": {
+     "name": "Ilmatieteen laitos",
+     "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "FI-03": "Ounas-Pallas"
+     }
+    },
+    "sv": {
+     "regions": {
+      "FI-03": "Ounas-Pallas"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "fmi-FI-04-2026-12-06",
+   "validTime": {
+    "startTime": "2026-12-05T22:00:00Z",
+    "endTime": "2026-12-06T22:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "FI-04",
+     "name": "Ylläs-Levi"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-graph.php?location=Yll%C3%A4s-Levi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Ylläs-Levi",
+       "microRegionId": "FI-04"
+      },
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Lappi"
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "fi-fmi"
+    }
+   },
+   "lang": "fi",
+   "source": {
+    "provider": {
+     "name": "Ilmatieteen laitos",
+     "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "FI-04": "Ylläs-Levi"
+     }
+    },
+    "sv": {
+     "regions": {
+      "FI-04": "Ylläs-Levi"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "fmi-FI-05-2026-12-06",
+   "validTime": {
+    "startTime": "2026-12-05T22:00:00Z",
+    "endTime": "2026-12-06T22:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "FI-05",
+     "name": "Luosto-Pyhä"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-graph.php?location=Luosto-Pyh%C3%A4",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Luosto-Pyhä",
+       "microRegionId": "FI-05"
+      },
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Lappi"
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "fi-fmi"
+    }
+   },
+   "lang": "fi",
+   "source": {
+    "provider": {
+     "name": "Ilmatieteen laitos",
+     "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "FI-05": "Luosto-Pyhä"
+     }
+    },
+    "sv": {
+     "regions": {
+      "FI-05": "Luosto-Pyhä"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "fmi-FI-06-2026-12-06",
+   "validTime": {
+    "startTime": "2026-12-05T22:00:00Z",
+    "endTime": "2026-12-06T22:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "FI-06",
+     "name": "Ruka"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-graph.php?location=Ruka",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Ruka",
+       "microRegionId": "FI-06"
+      },
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Lappi"
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "fi-fmi"
+    }
+   },
+   "lang": "fi",
+   "source": {
+    "provider": {
+     "name": "Ilmatieteen laitos",
+     "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "FI-06": "Ruka"
+     }
+    },
+    "sv": {
+     "regions": {
+      "FI-06": "Ruka"
+     }
+    }
+   }
+  },
+  {
    "bulletinID": "sais-13539",
    "publicationTime": "2026-12-05T18:00:00Z",
    "validTime": {
@@ -36412,6 +36868,90 @@
       "IT-25-VA-01": "PREALPI OCCIDENTALI",
       "IT-25-LC-01": "OROBIE OCCIDENTALI",
       "IT-25-BG-02": "PREALPI BERGAMASCHE"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "livigno-2026-12-06",
+   "publicationTime": "2026-12-06T07:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-06T07:00:00Z",
+    "endTime": "2026-12-07T07:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-25-SO-LI",
+     "name": "Livigno"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ]
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "In pochi casi, lungo i pendii ombreggiati, i lastroni coprono strati deboli persistenti che possono portare a valanghe di medie e piccole dimensioni. La possibilità di colpire sassi e di infortunarsi a causa del terreno gelato e parzialmente ricoperto da neve è molto alta."
+   },
+   "snowpackStructure": {
+    "comment": "Il manto nevoso è rimaneggiato dal vento, presenta spessori ridotti soprattutto nelle zone sopravento erose e copre solo parzialmente il suolo. A tutte le quote è presente in superficie uno strato di neve fresca e lungo i pendii ombreggiati la base del manto è formata da cristalli sfaccettati. In terreno alpino sono presenti accumuli di neve ventata nelle zone sottovento, nelle conche e dietro i cambi di pendenza. Alle basse quote il manto è sottile e lungo i pendii ripidi a Sud è presente una sottile crosta da fusione e rigelo."
+   },
+   "travelAdvisory": {
+    "comment": "Le attività fuoripista sono sconsigliate a causa dello scarso spessore di neve al suolo. Il terreno è gelato e parzialmente ricoperto dalla neve: prestare attenzione ai sassi affioranti."
+   },
+   "weatherForecast": {
+    "comment": "Cielo sereno con temperature sopra la media del periodo Vento debole da nord."
+   },
+   "lang": "it",
+   "source": {
+    "provider": {
+     "name": "ALPSOLUT for APT Livigno",
+     "website": "https://webview.livigno.eu/en/avalanche-bulletin"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "it-25-so-li-alpsolut"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "comment": "In a few cases, along shaded slopes, the slabs cover persistent weak layers that can lead to medium-sized and small avalanches. The chance of hitting rocks and getting injured due to frozen ground partially covered by snow is very high."
+     },
+     "snowpackStructure": {
+      "comment": "The snowpack is wind-affected, shallow particularly in eroded windward areas, and only partially covers the ground. At all elevations, a layer of new snow is present at the surface, and on shaded slopes the base of the snowpack is made up of faceted crystals. In alpine terrain, wind-drifted snow accumulations are present in leeward areas, in hollows and behind slope changes. At lower elevations, the snowpack is thin, and on steep south-facing slopes a thin melt-freeze crust is present."
+     },
+     "travelAdvisory": {
+      "comment": "Off-piste activities are not recommended due to the shallow snow cover. The ground is frozen and only partly covered by snow: pay attention to exposed rocks."
+     },
+     "weatherForecast": {
+      "comment": "Clear sky with temperatures above the average. Light wind from the North."
+     },
+     "regions": {
+      "IT-25-SO-LI": "Livigno"
      }
     }
    }
@@ -40932,6 +41472,67 @@
     "en": {
      "regions": {
       "PL-03": "Bieszczady"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "topr-2026-12-05-0",
+   "publicationTime": "2026-12-05T17:03:00Z",
+   "validTime": {
+    "startTime": "2026-12-05T17:03:00Z",
+    "endTime": "2026-12-06T19:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "PL-12",
+     "name": "Polskie Tatry"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "no_distinct_avalanche_problem"
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Niedawne opady marznącej mżawki wytworzyły warstwę skorupy lodowej na powierzchni śniegu (skał również). Twardy, lodowaty śnieg można spotkać na wszystkich wystawach i wysokościach. Pod tą warstwą występuje luźny, niezwiązany z podłożem śnieg."
+   },
+   "travelAdvisory": {
+    "comment": "Stabilność pokrywy śnieżnej: Pokrywa śnieżna jest na ogół dobrze związana i stabilna.\nPrawdopodobieństwo wyzwolenia lawiny: Wyzwolenie lawiny jest na ogół możliwe jedynie przy dużym obciążeniu dodatkowym w nielicznych miejscach na bardzo stromych lub ekstremalnych stokach. Możliwe jest samoistne schodzenie małych i średnich lawin.\nZalecenia dla ruchu osób: Na ogół dogodne warunki. Należy zachować szczególną ostrożność na stokach bardzo stromych lub ekstremalnych."
+   },
+   "lang": "pl",
+   "source": {
+    "provider": {
+     "name": "TOPR – Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+     "website": "https://lawiny.topr.pl/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "pl-12-tatrzanskie-opr"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "comment": "Recent freezing drizzle has formed a layer of ice crust on the surface of the snow (and on the rocks as well). Hard, icy snow can be found on all slopes and at all elevations. Beneath this layer lies loose snow that is not bonded to the ground. [ATTENTION: The translation is automatic]"
+     },
+     "travelAdvisory": {
+      "comment": "Snowpack stability: The snowpack is well bonded and stable in general.\nAvalanche triggering: Triggering is generally possible only from high additional loads in isolated areas of very steep, extreme terrain. Only small and medium natural avalanches are possible.\nTravel recommendations: Mostly favourable conditions. Particular caution must be maintained on very steep and extremely steep slopes."
+     },
+     "regions": {
+      "PL-12": "Polskie Tatry"
      }
     }
    }
