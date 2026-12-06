@@ -2978,10 +2978,19 @@ Tieto zdroje sú vlastné (bez `"from"`), `outline.py` ich služby preskočí po
 mena alebo regiónov. Bulletin, ktorého platnosť skončila pred viac ako dvoma
 dňami, vypadne (IMO a Ukrajina mimo sezóny vracajú staré).
 
-V `unsupported` ostáva: FMI (API je obrázok PNG), Météo-France (bez API kľúča
-401), TOPR a ALPSOLUT (len HTML stránka), AEMET (voľný text bez stupňa a
-regiónu, cez HTTP), METEOMONT Esercito a SLF pre Lichtenštajnsko (outline nemá
-API). Kľúč pre Météo-France: účet na portail-api.meteofrance.fr, tam odber API
+Služby len so stránkou alebo obrázkom číta [`pages.py`](avalanche/pages.py). TOPR
+(`topr-html`, poľské Tatry PL-12: stupeň, tendencia, problémy a ich expozície z
+ružice, komentár) a ALPSOLUT pre Livigno (`livigno-html`, stupeň nad a pod hranicou
+lesa, problémy, štyri texty) sa vyčítajú z HTML; zmenená stránka skončí chybou, nie
+prázdnym bulletinom. FMI (`fmi-png`) má len obrázky: každá zo šiestich oblastí
+FI-01…06 dostane bulletin bez stupňa s grafom oblasti a mapou Laponska v
+`customData.ALBINA.bulletinPhotos`, ktoré appka už ukazuje ako fotky bulletinu.
+Zdroj zo stránok nahradí službu outline len podľa mena, nie podľa regiónov, aby
+CAAML AINEVA pre Livigno zostal.
+
+V `unsupported` ostáva: Météo-France (bez API kľúča 401), AEMET (voľný text bez
+stupňa a regiónu, cez HTTP), METEOMONT Esercito a SLF pre Lichtenštajnsko (outline
+nemá API). Kľúč pre Météo-France: účet na portail-api.meteofrance.fr, tam odber API
 „DonneesPubliquesBRA" a vygenerovaný kľúč; BRA sa potom pýta po masíve
 (`{micro_region}`) s kľúčom v hlavičke. Kľúč patrí do tajomstiev repozitára, nie
 do configu.

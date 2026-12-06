@@ -18,6 +18,7 @@ import sys
 import unicodedata
 
 import caaml
+import pages
 from collect import Fetcher, log
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -168,10 +169,17 @@ def owners(service, own):
     return named or [s for s in own if regions & set(s.get("regions", []))]
 
 
+def from_pages(source):
+    """Whether the source is read from web pages or pictures alone."""
+    formats = {b.get("format") for b in source.get("bulletins", [])}
+    return bool(formats) and formats <= set(pages.FORMATS)
+
+
 def replaced(service, own):
     """Whether a source of the config's own reads the service: by its name, or every region of it."""
     regions = set(service["regions"])
-    owned = {r for s in own for r in s.get("regions", [])}
+    # a page or a picture stands in for no service whose data it lacks
+    owned = {r for s in own if not from_pages(s) for r in s.get("regions", [])}
     named = any(s.get("name") == service["name"] and regions & set(s.get("regions", [])) for s in own)
     return named or regions <= owned
 

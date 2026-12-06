@@ -84,6 +84,22 @@
       "api": ["https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};1", "https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};2", "https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};3"]
     },
     {
+      "id": "fi-fmi",
+      "name": "FMI",
+      "provider": "Ilmatieteen laitos",
+      "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet",
+      "countries": ["FI"],
+      "regions": ["FI"],
+      "primaryLanguage": "fi",
+      "bulletins": [
+        {"language": "fi", "format": "fmi-png", "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi"},
+        {"language": "sv", "format": "fmi-png", "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=sv"},
+        {"language": "en", "format": "fmi-png", "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=en"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
+      "api": ["https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=en"]
+    },
+    {
       "id": "gb-sais",
       "name": "SAIS",
       "provider": "Scottish Avalanche Information Service",
@@ -111,6 +127,21 @@
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
       "api": ["https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en", "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is"]
+    },
+    {
+      "id": "it-25-so-li-alpsolut",
+      "name": "ALPSOLUT",
+      "provider": "ALPSOLUT for APT Livigno",
+      "website": "https://webview.livigno.eu/en/avalanche-bulletin",
+      "countries": ["IT"],
+      "regions": ["IT-25-SO-LI"],
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "it", "format": "livigno-html", "url": "https://webview.livigno.eu/bollettino-valanghe"},
+        {"language": "en", "format": "livigno-html", "url": "https://webview.livigno.eu/en/avalanche-bulletin"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
+      "api": ["https://webview.livigno.eu/en/avalanche-bulletin"]
     },
     {
       "id": "it-meteomont-carabinieri",
@@ -141,6 +172,21 @@
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
       "api": ["https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/", "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/"]
+    },
+    {
+      "id": "pl-12-tatrzanskie-opr",
+      "name": "Tatrzańskie OPR",
+      "provider": "TOPR – Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+      "website": "https://lawiny.topr.pl/",
+      "countries": ["PL"],
+      "regions": ["PL-12"],
+      "primaryLanguage": "pl",
+      "bulletins": [
+        {"language": "pl", "format": "topr-html", "url": "https://lawiny.topr.pl/"},
+        {"language": "en", "format": "topr-html", "url": "https://lawiny.topr.pl/en/home-english/"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
+      "api": ["https://lawiny.topr.pl/"]
     },
     {
       "id": "pl-gopr",
@@ -536,13 +582,6 @@
       "reason": "its API is not HTTPS"
     },
     {
-      "id": "fi-fmi",
-      "name": "FMI",
-      "regions": ["FI"],
-      "api": ["https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=en"],
-      "reason": "not CAAML: neither JSON nor XML"
-    },
-    {
       "id": "fr-meteo-france",
       "name": "Meteo France",
       "regions": ["FR"],
@@ -557,25 +596,11 @@
       "reason": "the outline names no API"
     },
     {
-      "id": "it-25-so-li-alpsolut",
-      "name": "ALPSOLUT",
-      "regions": ["IT-25-SO-LI"],
-      "api": ["https://webview.livigno.eu/en/avalanche-bulletin"],
-      "reason": "not CAAML: XML can't be read: not well-formed (invalid token): line 2, column 16221"
-    },
-    {
       "id": "li-slf",
       "name": "SLF",
       "regions": ["LI"],
       "api": [],
       "reason": "the outline names no API"
-    },
-    {
-      "id": "pl-12-tatrzanskie-opr",
-      "name": "Tatrzańskie OPR",
-      "regions": ["PL-12"],
-      "api": ["https://lawiny.topr.pl/"],
-      "reason": "not CAAML: XML can't be read: undefined entity: line 13, column 0"
     }
   ]
 }
