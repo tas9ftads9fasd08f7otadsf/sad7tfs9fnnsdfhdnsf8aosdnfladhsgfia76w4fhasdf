@@ -21,10 +21,12 @@ import time
 import urllib.parse
 import urllib.request
 
-# 651: overpass-api.de answered 502 for most of run 47662948999; the others stand in
+# 651: overpass-api.de answered 502 for most of run 47662948999; the others stand in.
+# 653: in run 47669732191 kumi and private.coffee had lost their database; mail.ru answered
 MIRRORS = tuple(
     os.environ.get(
         "OVERPASS",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter "
         "https://overpass-api.de/api/interpreter "
         "https://overpass.kumi.systems/api/interpreter "
         "https://overpass.private.coffee/api/interpreter",
@@ -39,7 +41,7 @@ BATCH = 20
 # a busy Overpass answers 502 for minutes (649); its waits double from 15 s
 BACKOFF = (15, 30, 60, 120)
 GIVE_UP = 3  # failed queries in a row: Overpass is down, the rest keep NE's
-BUDGET = 45 * 60  # s the lookup may take in all before the build goes on
+BUDGET = 90 * 60  # s the lookup may take in all before the build goes on; 653 177 at ~15 s
 
 
 def key(point):
