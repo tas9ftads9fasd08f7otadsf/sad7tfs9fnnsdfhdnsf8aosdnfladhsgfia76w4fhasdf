@@ -1,0 +1,69 @@
+name: Data · avalanche API watch
+
+# After each avalanche bulletin run, compares every service's API in the EAWS outline with
+# config/avalanche-bulletins.json and the bulletin's sources; anything new, changed, gone or no
+# longer parsed goes into one open issue naming @skifahrer, closed once all is clean again.
+
+on:
+  workflow_run:
+    workflows: ["Data · avalanche bulletin"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: avalanche-api-watch
+  cancel-in-progress: false
+
+env:
+  TITLE: "Avalanche services: an API changed"
+
+jobs:
+  watch:
+    name: Compare the services' APIs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Compare
+        run: python3 -u workers/avalanche/watch.py --report report.md
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          open=$(gh api "repos/$REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "[.[] | select(.pull_request == null and .title == env.TITLE)][0].number // empty")
+          if [ ! -s report.md ]; then
+            echo "Nothing changed."
+            if [ -n "$open" ]; then
+              gh api -X POST "repos/$REPO/issues/$open/comments" -f body="All clean again ($RUN)." >/dev/null
+              gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed -f state_reason=completed >/dev/null
+              echo "Closed #$open"
+            fi
+            exit 0
+          fi
+          cat report.md
+          { cat report.md; printf '\n\nRun: %s\n\n@skifahrer\n' "$RUN"; } > body.md
+          if [ -z "$open" ]; then
+            number=$(gh api -X POST "repos/$REPO/issues" -f title="$TITLE" -F body=@body.md --jq .number)
+            echo "Opened #$number"
+          elif gh api "repos/$REPO/issues/$open" --jq .body | sed '/^Run: /d' \
+              | diff -qBw - <(sed '/^Run: /d' body.md) >/dev/null; then
+            # the same report each day would mention @skifahrer again for nothing
+            echo "#$open already says this"
+          else
+            gh api -X PATCH "repos/$REPO/issues/$open" -F body=@body.md >/dev/null
+            gh api -X POST "repos/$REPO/issues/$open/comments" -f body="The report changed ($RUN). @skifahrer" >/dev/null
+            echo "Updated #$open"
+          fi
