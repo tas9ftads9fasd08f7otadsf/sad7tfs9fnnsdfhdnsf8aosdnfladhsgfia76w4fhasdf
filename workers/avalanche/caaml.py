@@ -295,13 +295,18 @@ def _strip(d):
     return {k: v for k, v in d.items() if v not in (None, [], {}, "")}
 
 
+# repeated in every bulletin and drawn by no reader: Euregio's week, SLF's hourly weather
+DROPPED = {"ALBINA": {"tendencyProgression"}, "CH": {"weather"}}
+
+
 def _custom(value):
-    """A service's own data, less the week of levels Euregio repeats in every bulletin."""
+    """A service's own data, less what it repeats in every bulletin for no reader."""
     if not isinstance(value, dict):
         return None
     out = {k: v for k, v in value.items() if isinstance(v, dict)}
-    if "ALBINA" in out:
-        out["ALBINA"] = {k: v for k, v in out["ALBINA"].items() if k != "tendencyProgression"}
+    for owner, keys in DROPPED.items():
+        if owner in out:
+            out[owner] = {k: v for k, v in out[owner].items() if k not in keys}
     return _strip({k: v for k, v in out.items() if v}) or None
 
 

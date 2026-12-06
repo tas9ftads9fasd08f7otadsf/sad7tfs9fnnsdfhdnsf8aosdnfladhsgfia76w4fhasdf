@@ -6,6 +6,7 @@ config/avalanche-bulletins.json
   → caaml.py                 one shape, CAAML v6 JSON's
   → merged by bulletin       the primary language's bulletin, the others' words in `translations`
   → EAWS region names        for documents that name no region (CAAML v5)
+  → duplicates left out      a bulletin or a region told twice; the region's own service wins
   → bulletin.json            a CAAML v6 collection any v6 reader takes, with the run's sources
 
 python3 workers/avalanche/collect.py [--config=config/avalanche-bulletins.json] [--out=bulletin.json]
@@ -66,8 +67,9 @@ class Fetcher:
 def fetch_documents(source, fetch):
     """Each language's bulletins of a source, and what each fetch did."""
     documents, parsed = [], {}
+    today = now_iso()[:10]
     for doc in source.get("bulletins", []):
-        lang, fmt, url = doc["language"], doc.get("format"), doc["url"]
+        lang, fmt, url = doc["language"], doc.get("format"), doc["url"].replace("{date}", today)
         entry = {"language": lang, "format": fmt or "auto", "url": url}
         try:
             data = fetch(url)
@@ -190,7 +192,8 @@ def build(config, fetch, previous=None, now=None):
         log(f"::group::{source['id']} – {source.get('name', '')}")
         parsed, documents = fetch_documents(source, fetch)
         ok = [d["language"] for d in documents if d["status"] == "ok"]
-        entry = {k: source[k] for k in ("id", "name", "provider", "website", "licence", "countries") if k in source}
+        keys = ("id", "name", "provider", "website", "licence", "countries", "regions")
+        entry = {k: source[k] for k in keys if k in source}
         if ok:
             names = region_names(source, ok, fetch) if needs_names(parsed) else {}
             found = merge(source, parsed, names)
@@ -205,11 +208,13 @@ def build(config, fetch, previous=None, now=None):
             kept = carry_over(previous, source["id"], now)
             entry["status"] = "stale" if kept else "failed"
             bulletins += kept
-            log(f"::error::{source['id']}: every document failed; kept {len(kept)} still valid from before")
+            log(f"::warning::{source['id']}: every document failed; kept {len(kept)} still valid from before")
         entry.update(languages=ok, documents=documents)
         sources.append(entry)
         log(f"  done in {time.monotonic() - started:.1f} s")
         log("::endgroup::")
+    owners = {s["id"]: s.get("regions", []) for s in config["sources"]}
+    bulletins, duplicates = deduplicated(bulletins, owners)
     languages = sorted({lang for b in bulletins for lang in [b.get("lang"), *b.get("translations", {})] if lang})
     doc = {
         "$schema": SCHEMA,
@@ -217,9 +222,92 @@ def build(config, fetch, previous=None, now=None):
         "generatedAt": now,
         "languages": languages,
         "sources": sources,
-        "bulletins": sorted(bulletins, key=lambda b: (source_of(b) or "", b["bulletinID"])),
+        "duplicates": duplicates,
+        "bulletins": by_region(bulletins),
     }
     return doc, any(s["status"] != "failed" for s in sources)
+
+
+def covers(region, regions):
+    """Whether `region` is one of `regions` or lies inside one."""
+    return any(region == r or region.startswith(r + "-") for r in regions)
+
+
+def owns(b, owners):
+    """Whether the bulletin's source warns for every region it names."""
+    regions = owners.get(source_of(b), [])
+    return bool(regions) and all(covers(r["regionID"], regions) for r in b["regions"])
+
+
+def overlaps(a, b):
+    va, vb = a.get("validTime") or {}, b.get("validTime") or {}
+    starts = max(va.get("startTime", ""), vb.get("startTime", ""))
+    ends = min(va.get("endTime") or "9", vb.get("endTime") or "9")
+    return starts < ends
+
+
+def better(a, b, owners, region=None):
+    """Whether `a` should stay over `b`: the region's own service, then the newer, then more languages."""
+
+    def rank(x):
+        own = covers(region, owners.get(source_of(x), [])) if region else owns(x, owners)
+        return (own, x.get("publicationTime", ""), len(x.get("translations", {})))
+
+    return rank(a) >= rank(b)
+
+
+def deduplicated(bulletins, owners):
+    """The bulletins with each told only once, and a line for every copy left out."""
+    duplicates, by_id = [], {}
+    for b in bulletins:
+        kept = by_id.get(b["bulletinID"])
+        if kept is None:
+            by_id[b["bulletinID"]] = b
+            continue
+        stay, go = (kept, b) if better(kept, b, owners) else (b, kept)
+        for lang, words in go.get("translations", {}).items():
+            if lang != stay.get("lang"):
+                stay.setdefault("translations", {}).setdefault(lang, words)
+        by_id[b["bulletinID"]] = stay
+        duplicates.append({"bulletinID": b["bulletinID"], "kept": source_of(stay), "dropped": source_of(go)})
+        log(f"  ⧉ bulletin {b['bulletinID']}: {source_of(stay)} kept, {source_of(go)}'s copy left out")
+    unique = list(by_id.values())
+    holders = {}
+    for b in unique:
+        for r in b["regions"]:
+            holders.setdefault(r["regionID"], []).append(b)
+    for region, held in sorted(holders.items()):
+        for i, a in enumerate(held):
+            for other in held[i + 1 :]:
+                if not overlaps(a, other) or not any(r["regionID"] == region for r in a["regions"]):
+                    continue
+                if not any(r["regionID"] == region for r in other["regions"]):
+                    continue
+                stay, go = (a, other) if better(a, other, owners, region) else (other, a)
+                go["regions"] = [r for r in go["regions"] if r["regionID"] != region]
+                duplicates.append(
+                    {
+                        "bulletinID": go["bulletinID"],
+                        "regionID": region,
+                        "kept": source_of(stay),
+                        "dropped": source_of(go),
+                    }
+                )
+                log(
+                    f"  ⧉ region {region}: {source_of(stay)}'s {stay['bulletinID'][:8]} kept, "
+                    f"left out of {source_of(go)}'s {go['bulletinID'][:8]}"
+                )
+    emptied = [b for b in unique if not b["regions"]]
+    for b in emptied:
+        log(f"  ⧉ bulletin {b['bulletinID']} of {source_of(b)}: every region told elsewhere, left out")
+    return [b for b in unique if b["regions"]], duplicates
+
+
+def by_region(bulletins):
+    """The bulletins by their first micro-region's id, each one's regions in that order too."""
+    for b in bulletins:
+        b["regions"] = sorted(b["regions"], key=lambda r: r["regionID"])
+    return sorted(bulletins, key=lambda b: (b["regions"][0]["regionID"], b["bulletinID"]))
 
 
 def max_danger(b):
@@ -244,6 +332,16 @@ def summary(doc):
             lines.append(
                 f"| {s['id']} | {s['status']} | {d['language']} | {d['format']} | {d.get('bulletins', 0)} | {note} |"
             )
+    if doc.get("duplicates"):
+        lines += [
+            "",
+            f"{len(doc['duplicates'])} duplicates left out:",
+            "",
+            "| Bulletin | Region | Kept | Left out |",
+            "|---|---|---|---|",
+        ]
+        for d in doc["duplicates"]:
+            lines.append(f"| `{d['bulletinID'][:8]}` | {d.get('regionID', 'whole')} | {d['kept']} | {d['dropped']} |")
     lines += [
         "",
         "| Bulletin | Source | Highest danger | Regions | Languages | Valid until |",
@@ -274,7 +372,10 @@ def main(argv=None):
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     with open(out, "w", encoding="utf-8") as f:
         f.write(text)
-    log(f"Wrote {out}: {len(text.encode()):,} B, {len(doc['bulletins'])} bulletins")
+    log(
+        f"Wrote {out}: {len(text.encode()):,} B, {len(doc['bulletins'])} bulletins, "
+        f"{len(doc['duplicates'])} duplicates left out"
+    )
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(summary(doc))
