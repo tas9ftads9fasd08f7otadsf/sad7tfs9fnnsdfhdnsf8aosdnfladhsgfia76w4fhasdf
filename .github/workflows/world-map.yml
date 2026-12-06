@@ -108,7 +108,7 @@ jobs:
         uses: ./.github/actions/cache-restore
         with:
           path: data/world/tripoints
-          key: world-tripoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: world-tripoints-v1-${{ github.run_id }}
           restore-keys: world-tripoints-v1-
 
       - name: Build the world map
@@ -134,7 +134,7 @@ jobs:
         uses: ./.github/actions/cache-save
         with:
           path: data/world/tripoints
-          key: world-tripoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: world-tripoints-v1-${{ github.run_id }}
 
       - name: Publish the world map to Drive and write maps.json
         id: publish
