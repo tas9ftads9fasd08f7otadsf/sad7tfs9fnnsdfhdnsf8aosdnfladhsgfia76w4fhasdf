@@ -71,6 +71,9 @@ layers:
           kind: country
         attributes:
           - key: kind
+          # the states on either side, so an app can give way to a region's own (ADkB)
+          - key: left
+          - key: right
       # disputed borders come two zooms later and are drawn dashed
       - source: boundaries
         geometry: line

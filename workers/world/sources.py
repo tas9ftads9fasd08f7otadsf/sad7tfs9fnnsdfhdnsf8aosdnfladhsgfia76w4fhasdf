@@ -23,6 +23,8 @@ import urllib.error
 import urllib.request
 import zipfile
 
+import tripoints
+
 # sizes feed the plan's time estimate; a big mismatch is logged after download
 NE = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master"
       "/geojson")
@@ -263,19 +265,44 @@ def prepare_countries(src, out):
     write_geojson(out, result, "countries", "states (labels)")
 
 
-def prepare_boundaries(src, out):
-    """State borders → lines, certain or disputed (drawn dashed)."""
+def state_codes(countries_src):
+    """Natural Earth's A3 code → ISO's A2, as the `country` shapes' `iso`, and ISO's A3."""
+    a2, a3 = {}, {}
+    for feature in read_geojson(countries_src, "states"):
+        p = feature.get("properties") or {}
+        own = prop(p, "ADM0_A3")
+        if own and prop(p, "ISO_A2_EH", "ISO_A2"):
+            a2[own] = prop(p, "ISO_A2_EH", "ISO_A2")
+        if own and prop(p, "ISO_A3_EH", "ISO_A3"):
+            a3[own] = prop(p, "ISO_A3_EH", "ISO_A3")
+    return a2, a3
+
+
+def prepare_boundaries(src, out, codes=None, cache=None, iso3=None):
+    """State borders → lines, certain or disputed, naming the states on either side."""
+    features = read_geojson(src, "state borders")
+    if cache:
+        moved = tripoints.snap(features, tripoints.table(features, cache, iso3))
+        log(f"  tri-points: {moved} vertices on OSM's nodes")
+    codes = codes or {}
     result = []
-    for feature in read_geojson(src, "state borders"):
+    for feature in features:
         p = feature.get("properties") or {}
         if not feature.get("geometry"):
             continue
         cla = str(prop(p, "FEATURECLA")).lower()
+        sides = {}
+        # an app hides the lines of a state whose own borders it draws (ADkB)
+        for side, field in (("left", "ADM0_A3_L"), ("right", "ADM0_A3_R")):
+            code = codes.get(prop(p, field))
+            if code:
+                sides[side] = code
         result.append({
             "type": "Feature",
             "geometry": feature["geometry"],
             "properties": {
                 "kind": "country" if "international" in cla else "disputed",
+                **sides,
             },
         })
     write_geojson(out, result, "boundaries", "state borders")
@@ -492,7 +519,9 @@ def main():
         else:
             src = download(k, raw)
         if k == "boundaries":
-            prepare_boundaries(src, os.path.join(args.out, "boundaries.geojson"))
+            a2, a3 = state_codes(download("countries", raw))
+            prepare_boundaries(src, os.path.join(args.out, "boundaries.geojson"),
+                               codes=a2, cache=os.path.join(raw, "tripoints.json"), iso3=a3)
         elif k == "regions":
             prepare_regions(src, os.path.join(args.out, "regions.geojson"))
         elif k == "countries":

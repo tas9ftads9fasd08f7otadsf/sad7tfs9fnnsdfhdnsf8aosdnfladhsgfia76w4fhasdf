@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Where three or more states meet, OSM's node in place of Natural Earth's guess (ADkB).
+
+Natural Earth's borders end up to 2 km off the tri-points, so a downloaded region's
+OSM borders met them nowhere. Each such vertex is looked up in Overpass once and kept
+in the sources cache (`tripoints.json`); `snap` then moves the vertex onto OSM's node.
+A point Overpass can't place keeps Natural Earth's position, with a warning.
+
+    python3 workers/world/tripoints.py <ne_10m_admin_0_boundary_lines_land.geojson> \\
+        --cache=data/world/sources/tripoints.json
+"""
+import argparse
+import collections
+import json
+import math
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+OVERPASS = os.environ.get("OVERPASS", "https://overpass-api.de/api/interpreter")
+# Natural Earth is off by up to about 2 km; the wider look is for the few that are worse
+RADII = (4000, 15000)
+PLACES = 6
+PAUSE = 2           # s between queries, as Overpass asks of scripts
+ATTEMPTS = 3
+GIVE_UP = 3         # failed points in a row: Overpass is down, the rest keep NE's
+
+
+def key(point):
+    return (round(point[0], PLACES), round(point[1], PLACES))
+
+
+def parts(geometry):
+    if geometry.get("type") == "LineString":
+        return [geometry["coordinates"]]
+    if geometry.get("type") == "MultiLineString":
+        return geometry["coordinates"]
+    return []
+
+
+def junctions(features, iso3=None):
+    """Each vertex three or more states share, with their ISO codes (Natural Earth's own: SDS)."""
+    iso3 = iso3 or {}
+    states = collections.defaultdict(set)
+    for feature in features:
+        p = feature.get("properties") or {}
+        sides = {iso3.get(code, code) for code in (p.get("ADM0_A3_L"), p.get("ADM0_A3_R")) if code}
+        for part in parts(feature.get("geometry") or {}):
+            for point in part:
+                states[key(point)] |= sides
+    return sorted((point, sorted(found)) for point, found in states.items() if len(found) >= 3)
+
+
+def metres(a, b):
+    lat = math.radians((a[1] + b[1]) / 2)
+    return math.hypot((a[0] - b[0]) * math.cos(lat), a[1] - b[1]) * 111_320
+
+
+def query(point, radius):
+    lon, lat = point
+    return (f'[out:json][timeout:120];'
+            f'way(around:{radius},{lat},{lon})["boundary"="administrative"]["admin_level"="2"];'
+            f'foreach->.w(.w out body geom;'
+            f'rel(bw.w)["boundary"="administrative"]["admin_level"="2"];out tags;);')
+
+
+def meeting(elements):
+    """OSM nodes three or more states' borders share: id → (lon, lat, A3 codes)."""
+    nodes = {}
+    way = None
+    for element in elements:
+        if element["type"] == "way":
+            way = element
+            continue
+        if element["type"] != "relation" or way is None:
+            continue
+        tags = element.get("tags") or {}
+        # unions and old states share the ways too, but carry no code
+        state = tags.get("ISO3166-1:alpha3") or tags.get("ISO3166-1")
+        if not state:
+            continue
+        for node, at in zip(way.get("nodes") or [], way.get("geometry") or []):
+            entry = nodes.setdefault(node, [at["lon"], at["lat"], set()])
+            entry[2].add(state)
+    return {node: (lon, lat, states) for node, (lon, lat, states) in nodes.items() if len(states) >= 3}
+
+
+def pick(point, states, found):
+    """The nearest node naming the same states; another one would join the wrong borders."""
+    same = {n: v for n, v in found.items() if set(states) <= v[2]}
+    if not same:
+        return None
+    node = min(same, key=lambda n: metres(point, same[n][:2]))
+    return node, same[node]
+
+
+def fetch(text):
+    """Overpass's elements, or None when it didn't answer."""
+    data = urllib.parse.urlencode({"data": text}).encode()
+    request = urllib.request.Request(OVERPASS, data=data,
+                                     headers={"User-Agent": "maptiles-world-build"})
+    for attempt in range(ATTEMPTS):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                return json.load(response)["elements"]
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"  overpass: {exc}", file=sys.stderr)
+            time.sleep(10 * (attempt + 1))
+    return None
+
+
+def locate(point, states, ask=fetch):
+    """OSM's node for one junction: (node, lon, lat), None when not found, False when down."""
+    for radius in RADII:
+        elements = ask(query(point, radius))
+        if elements is None:
+            return False
+        hit = pick(point, states, meeting(elements))
+        if hit:
+            node, (lon, lat, _) = hit
+            return node, lon, lat
+    return None
+
+
+def table(features, cache, iso3=None, ask=fetch, pause=PAUSE):
+    """Natural Earth's vertex → OSM's, asking Overpass only for points the cache lacks."""
+    rows = {}
+    if os.path.isfile(cache):
+        with open(cache, encoding="utf-8") as f:
+            rows = {tuple(row["ne"]): row for row in json.load(f)}
+    wanted = junctions(features, iso3)
+    missing = [(p, s) for p, s in wanted if p not in rows]
+    if missing:
+        print(f"Tri-points: {len(wanted)}, {len(missing)} to look up in Overpass")
+    failed = 0
+    for i, (point, states) in enumerate(missing, 1):
+        if failed >= GIVE_UP:
+            print(f"::warning::Overpass didn't answer {GIVE_UP} times in a row; "
+                  f"{len(missing) - i + 1} tri-points keep Natural Earth's place.")
+            break
+        found = locate(point, states, ask)
+        time.sleep(pause)
+        if found is False:
+            failed += 1
+            continue
+        failed = 0
+        if found is None:
+            print(f"::warning::{'-'.join(states)} at {point}: no OSM node joins those "
+                  f"states, Natural Earth's place kept.")
+            continue
+        node, lon, lat = found
+        rows[point] = {"states": states, "ne": list(point), "osm": [lon, lat], "node": node}
+        print(f"  [{i}/{len(missing)}] {'-'.join(states)}: {metres(point, (lon, lat)):.0f} m off")
+    os.makedirs(os.path.dirname(cache) or ".", exist_ok=True)
+    with open(cache, "w", encoding="utf-8") as f:
+        json.dump(sorted(rows.values(), key=lambda row: row["ne"]), f, indent=1)
+        f.write("\n")
+    return {point: tuple(row["osm"]) for point, row in rows.items()}
+
+
+def snap(features, places):
+    """Every vertex `places` names moves onto OSM's node; returns how many moved."""
+    moved = 0
+    for feature in features:
+        for part in parts(feature.get("geometry") or {}):
+            for i, point in enumerate(part):
+                target = places.get(key(point))
+                if target:
+                    part[i] = [target[0], target[1]]
+                    moved += 1
+    return moved
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("lines", help="Natural Earth's ne_10m_admin_0_boundary_lines_land.geojson")
+    ap.add_argument("--cache", required=True, help="where the found tri-points are kept")
+    args = ap.parse_args(argv)
+    with open(args.lines, encoding="utf-8") as f:
+        features = json.load(f)["features"]
+    places = table(features, args.cache)
+    print(f"{len(places)} of {len(junctions(features))} tri-points placed on OSM's nodes")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
