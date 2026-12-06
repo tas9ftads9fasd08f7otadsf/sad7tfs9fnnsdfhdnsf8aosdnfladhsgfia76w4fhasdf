@@ -77,6 +77,12 @@ def services(outline):
             key = (aws.get("name"), tuple(sorted((k or "", v) for k, v in docs.items())))
             entry = found.setdefault(key, {"name": aws.get("name", region), "url": url, "docs": docs, "regions": []})
             entry["regions"].append(region)
+    # a region the outline gives a service's name but no API is told in that service's data
+    read = {name: e for (name, _), e in found.items() if e["docs"]}
+    for (name, _), e in list(found.items()):
+        if not e["docs"] and name in read:
+            read[name]["regions"] += e["regions"]
+            del found[(name, _)]
     return list(found.values())
 
 
