@@ -1,12 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
   "output": "bulletin.json",
-  "settings": {
-    "timeoutSeconds": 30,
-    "retries": 3,
-    "retryDelaySeconds": 5,
-    "userAgent": "riki-maps-avalanche-bulletin/1"
-  },
+  "settings": {"timeoutSeconds": 30, "retries": 3, "retryDelaySeconds": 5, "userAgent": "riki-maps-avalanche-bulletin/1"},
+  "outline": {"url": "https://regions.avalanches.org/outline.geojson"},
   "sources": [
     {
       "id": "avalanche-report",
@@ -15,6 +11,7 @@
       "website": "https://avalanche.report",
       "licence": "CC BY 4.0",
       "countries": ["AT", "IT"],
+      "regions": ["AT-07", "IT-32-BZ", "IT-32-TN"],
       "primaryLanguage": "en",
       "bulletins": [
         {"language": "de", "format": "caaml6-json", "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json"},
@@ -32,12 +29,455 @@
       "provider": "Stredisko lavínovej prevencie HZS",
       "website": "https://www.laviny.sk",
       "countries": ["SK"],
+      "regions": ["SK"],
       "primaryLanguage": "sk",
       "bulletins": [
         {"language": "sk", "format": "caaml5-xml", "url": "https://static.laviny.sk/bulletins/latest/sk.xml"},
         {"language": "en", "format": "caaml5-xml", "url": "https://static.laviny.sk/bulletins/latest/en.xml"}
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "at-02-lwd-karnten",
+      "name": "LWD Kärnten",
+      "provider": "LWD Kärnten",
+      "website": "https://lawinenwarndienst.ktn.gv.at",
+      "countries": ["AT"],
+      "regions": ["AT-02"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "ca", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json"},
+        {"language": "de", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json"},
+        {"language": "es", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json"},
+        {"language": "oc", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "at-03-lwd-niederosterreich",
+      "name": "LWD Niederösterreich",
+      "provider": "LWD Niederösterreich",
+      "website": "https://www.lawinenwarndienst-niederoesterreich.at",
+      "countries": ["AT"],
+      "regions": ["AT-03"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_en_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "at-04-lwd-oberosterreich",
+      "name": "LWD Oberösterreich",
+      "provider": "LWD Oberösterreich",
+      "website": "https://oberoesterreich.avalanche-warnings.eu",
+      "countries": ["AT"],
+      "regions": ["AT-04"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.at-04.lawinen-warnung.eu/bulletins/latest/AT-04_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.at-04.lawinen-warnung.eu/bulletins/latest/AT-04_en_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "at-05-lwd-salzburg",
+      "name": "LWD Salzburg",
+      "provider": "LWD Salzburg",
+      "website": "https://lawine.salzburg.at",
+      "countries": ["AT"],
+      "regions": ["AT-05"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "at-06-lwd-steiermark",
+      "name": "LWD Steiermark",
+      "provider": "LWD Steiermark",
+      "website": "https://www.lawine-steiermark.at",
+      "countries": ["AT"],
+      "regions": ["AT-06"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "at-08-lwd-vorarlberg",
+      "name": "LWD Vorarlberg",
+      "provider": "LWD Vorarlberg",
+      "website": "https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_de.html",
+      "countries": ["AT"],
+      "regions": ["AT-08"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_en_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "ch-slf",
+      "name": "SLF",
+      "provider": "SLF",
+      "website": "https://whiterisk.ch/de/conditions",
+      "countries": ["CH"],
+      "regions": ["CH"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://aws.slf.ch/api/bulletin/caaml/de/json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://aws.slf.ch/api/bulletin/caaml/en/json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://aws.slf.ch/api/bulletin/caaml/fr/json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://aws.slf.ch/api/bulletin/caaml/it/json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "de-by-lwd-bayern",
+      "name": "LWD Bayern",
+      "provider": "LWD Bayern",
+      "website": "https://lawinenwarndienst.bayern.de/",
+      "countries": ["DE"],
+      "regions": ["DE-BY"],
+      "from": "outline",
+      "primaryLanguage": "de",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_en_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "es-ar-centro-de-aludes-de-aragon",
+      "name": "Centro de Aludes de Aragón",
+      "provider": "Centro de Aludes de Aragón",
+      "website": "https://aludes.aragon.es/",
+      "countries": ["ES"],
+      "regions": ["ES-AR"],
+      "from": "outline",
+      "primaryLanguage": "es",
+      "bulletins": [
+        {"language": "ca", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_ca_CAAMLv6.json"},
+        {"language": "de", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_en_CAAMLv6.json"},
+        {"language": "es", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_es_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_it_CAAMLv6.json"},
+        {"language": "oc", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_oc_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "es-ct-l-centre-de-lauegi-d-aran",
+      "name": "Centre de Lauegi d'Aran",
+      "provider": "Centre de Lauegi d'Aran",
+      "website": "https://lauegi.report/oc",
+      "countries": ["ES"],
+      "regions": ["ES-CT-L"],
+      "from": "outline",
+      "primaryLanguage": "oc",
+      "bulletins": [
+        {"language": "ca", "format": "caaml6-json", "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_ca_CAAMLv6.json"},
+        {"language": "de", "format": "caaml6-json", "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_en_CAAMLv6.json"},
+        {"language": "es", "format": "caaml6-json", "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_es_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_it_CAAMLv6.json"},
+        {"language": "oc", "format": "caaml6-json", "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_oc_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "it-21-aineva-piemonte",
+      "name": "AINEVA Piemonte",
+      "provider": "AINEVA Piemonte",
+      "website": "https://bollettini.aineva.it",
+      "countries": ["IT"],
+      "regions": ["IT-21"],
+      "from": "outline",
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_en_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_it_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "it-23-aineva-valle-d-aosta",
+      "name": "AINEVA Valle d'Aosta",
+      "provider": "AINEVA Valle d'Aosta",
+      "website": "https://bollettini.aineva.it",
+      "countries": ["IT"],
+      "regions": ["IT-23"],
+      "from": "outline",
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_en_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_it_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "it-25-aineva-lombardia",
+      "name": "AINEVA Lombardia",
+      "provider": "AINEVA Lombardia",
+      "website": "https://bollettini.aineva.it",
+      "countries": ["IT"],
+      "regions": ["IT-25"],
+      "from": "outline",
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_en_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_it_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "it-25-so-li-aineva",
+      "name": "AINEVA",
+      "provider": "AINEVA",
+      "website": "https://bollettini.aineva.it",
+      "countries": ["IT"],
+      "regions": ["IT-25-SO-LI"],
+      "from": "outline",
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "ca", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_ca_CAAMLv6.json"},
+        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_en_CAAMLv6.json"},
+        {"language": "es", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_es_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_it_CAAMLv6.json"},
+        {"language": "oc", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_oc_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "it-34-aineva-veneto",
+      "name": "AINEVA Veneto",
+      "provider": "AINEVA Veneto",
+      "website": "https://bollettini.aineva.it",
+      "countries": ["IT"],
+      "regions": ["IT-34"],
+      "from": "outline",
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_en_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_it_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "it-36-aineva-friuli-venezia-giulia",
+      "name": "AINEVA Friuli Venezia Giulia",
+      "provider": "AINEVA Friuli Venezia Giulia",
+      "website": "https://bollettini.aineva.it",
+      "countries": ["IT"],
+      "regions": ["IT-36"],
+      "from": "outline",
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_en_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_it_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "it-57-aineva-marche",
+      "name": "AINEVA Marche",
+      "provider": "AINEVA Marche",
+      "website": "https://bollettini.aineva.it",
+      "countries": ["IT"],
+      "regions": ["IT-57"],
+      "from": "outline",
+      "primaryLanguage": "it",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_en_CAAMLv6.json"},
+        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_fr_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_it_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "ro-anm",
+      "name": "ANM",
+      "provider": "ANM",
+      "website": "https://www.meteoromania.ro/Upload-Produse/nivologie/nivologie.pdf",
+      "countries": ["RO"],
+      "regions": ["RO"],
+      "from": "outline",
+      "primaryLanguage": "en",
+      "bulletins": [
+        {"language": "en", "format": "caaml6-json", "url": "https://www.meteoromania.ro/Upload-Produse/nivologie/avalanche_report.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    },
+    {
+      "id": "si-arso-meteo",
+      "name": "ARSO METEO",
+      "provider": "ARSO METEO",
+      "website": "https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/avalanche/bulletin/",
+      "countries": ["SI"],
+      "regions": ["SI"],
+      "from": "outline",
+      "primaryLanguage": "sl",
+      "bulletins": [
+        {"language": "de", "format": "caaml6-json", "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_de_CAAMLv6.json"},
+        {"language": "en", "format": "caaml6-json", "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_en_CAAMLv6.json"},
+        {"language": "it", "format": "caaml6-json", "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_it_CAAMLv6.json"},
+        {"language": "sl", "format": "caaml6-json", "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_sl_CAAMLv6.json"}
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "ad-sma",
+      "name": "SMA",
+      "regions": ["AD"],
+      "api": ["https://www.meteo.ad/xml/neige.xml"],
+      "reason": "not CAAML: neither JSON nor XML"
+    },
+    {
+      "id": "cz-hs-cr",
+      "name": "HS CR",
+      "regions": ["CZ"],
+      "api": ["https://www.horskasluzba.cz/cz/avalanche-json"],
+      "reason": "not CAAML: no bulletin with a bulletinID"
+    },
+    {
+      "id": "es-aemet",
+      "name": "AEMET",
+      "regions": ["ES"],
+      "api": ["http://www.aemet.es/xml/montana/p18tarn1.xml"],
+      "reason": "its API is not HTTPS"
+    },
+    {
+      "id": "es-ct-icgc",
+      "name": "ICGC",
+      "regions": ["ES-CT"],
+      "api": ["https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};3", "https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};1", "https://bpa.icgc.cat/api/apiext/butlletiglobal?values={date};2"],
+      "reason": "not CAAML: no bulletin with a bulletinID"
+    },
+    {
+      "id": "fi-fmi",
+      "name": "FMI",
+      "regions": ["FI"],
+      "api": ["https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=en"],
+      "reason": "not CAAML: neither JSON nor XML"
+    },
+    {
+      "id": "fr-meteo-france",
+      "name": "Meteo France",
+      "regions": ["FR"],
+      "api": ["https://rwg.meteofrance.com/gdss/v1/metronome_bra/blob?sort-results-by=-blob_creation_time&blob_filename=BRA_{micro_region}.xml"],
+      "reason": "its API takes one micro-region at a time"
+    },
+    {
+      "id": "gb-sais",
+      "name": "SAIS",
+      "regions": ["GB"],
+      "api": ["https://www.sais.gov.uk/api?action=getForecast"],
+      "reason": "not CAAML: no bulletin with a bulletinID"
+    },
+    {
+      "id": "is-imo",
+      "name": "IMO",
+      "regions": ["IS"],
+      "api": ["https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en", "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is"],
+      "reason": "not CAAML: root <avalanche> is no CAAML v6 bulletin list"
+    },
+    {
+      "id": "it-21-meteomont-carabinieri",
+      "name": "METEOMONT Carabinieri",
+      "regions": ["IT-21", "IT-25", "IT-25-SO-LI", "IT-34", "IT-36", "IT-42", "IT-45", "IT-52", "IT-57", "IT-65", "IT-77", "IT-82"],
+      "api": ["https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}"],
+      "reason": "not CAAML: no `bulletins` list"
+    },
+    {
+      "id": "it-21-meteomont-esercito",
+      "name": "METEOMONT Esercito",
+      "regions": ["IT-21", "IT-23", "IT-32-BZ", "IT-32-TN", "IT-34", "IT-36", "IT-65"],
+      "api": [],
+      "reason": "the outline names no API"
+    },
+    {
+      "id": "it-25-so-li-alpsolut",
+      "name": "ALPSOLUT",
+      "regions": ["IT-25-SO-LI"],
+      "api": ["https://webview.livigno.eu/en/avalanche-bulletin"],
+      "reason": "not CAAML: XML can't be read: not well-formed (invalid token): line 2, column 16221"
+    },
+    {
+      "id": "li-slf",
+      "name": "SLF",
+      "regions": ["LI"],
+      "api": [],
+      "reason": "the outline names no API"
+    },
+    {
+      "id": "no-nve",
+      "name": "NVE",
+      "regions": ["NO"],
+      "api": ["https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/", "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/"],
+      "reason": "its API takes one micro-region at a time"
+    },
+    {
+      "id": "pl-gorskie-opr",
+      "name": "Górskie OPR",
+      "regions": ["PL"],
+      "api": ["https://lawiny.gopr.pl/api/bulletins"],
+      "reason": "not CAAML: no bulletin with a bulletinID"
+    },
+    {
+      "id": "pl-12-tatrzanskie-opr",
+      "name": "Tatrzańskie OPR",
+      "regions": ["PL-12"],
+      "api": ["https://lawiny.topr.pl/"],
+      "reason": "not CAAML: XML can't be read: undefined entity: line 13, column 0"
+    },
+    {
+      "id": "se-naturvardsverket",
+      "name": "Naturvårdsverket",
+      "regions": ["SE"],
+      "api": ["https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;", "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;valid_date:{date}"],
+      "reason": "not CAAML: no `bulletins` list"
+    },
+    {
+      "id": "ua-ukrainian-hydrometeorological-center",
+      "name": "Ukrainian Hydrometeorological Center",
+      "regions": ["UA"],
+      "api": ["https://www.meteo.gov.ua/en/_attns-snigo.json"],
+      "reason": "not CAAML: no `bulletins` list"
     }
   ]
 }
