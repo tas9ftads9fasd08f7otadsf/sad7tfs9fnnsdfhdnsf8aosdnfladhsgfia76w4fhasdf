@@ -130,7 +130,7 @@ export const MAP_TYPES = [
       // z okrajov obcí bola šeď.
       { match: { id: ["feature-wall", "feature-hedge"] }, minzoomFloor: 16 },
       // Mapy draws fences from its z16, thin and dark enough to read on a town's ground
-      { match: { id: "feature-fence" }, minzoomFloor: FENCE_MIN_Z },
+      { match: { id: ["feature-fence", "feature-fence-ticks"] }, minzoomFloor: FENCE_MIN_Z },
       // a power line across open country isn't Mapy's overview
       { match: { id: INFRA }, minzoomFloor: 13 },
       // Chodníky sa objavia skôr než na základnej mape. Skaly tu pravidlo
@@ -261,7 +261,7 @@ export const MAP_TYPES = [
       // preto sú vidieť skôr než na ostatných mapách.
       { match: { id: "feature-wall" }, minzoom: 13 },
       { match: { id: "feature-landfill" }, minzoom: 10 },
-      { match: { id: ["feature-fence", "feature-hedge"] }, visible: false },
+      { match: { id: ["feature-fence", "feature-fence-ticks", "feature-hedge"] }, visible: false },
       { match: { id: INFRA }, visible: false },
       // Lom a halda sú tu pamiatka, nie priemysel – nech sú vidieť zavčasu.
       { match: { id: "landuse-quarry" }, minzoom: 8 },

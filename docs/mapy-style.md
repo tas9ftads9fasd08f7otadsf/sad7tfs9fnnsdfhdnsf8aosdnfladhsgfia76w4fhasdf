@@ -34,7 +34,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | E-road numbers | green `E 575` between the national numbers along the same road, never on top of them | `road-shield-euro`, placed after the national ones, `EURO_SHIELD_SPACING` | follows; on a short stretch only the national number fits | 605 |
 | Vineyards | pale green with small vine icons about 20 px apart from z13 | `landcover-vineyard-icons` from z12, pattern tile 20 px | follows | 577 |
 | Town points of interest | restaurants, shops, offices, companies, toilets only from z18; huts, water, churches, museums earlier | `TOWN_CLASSES` gated to style z17 | follows; drinking water kept for hikers | 592 |
-| Fences | from z16 a thin grey `#929292` line, ~1 px | `feature-fence` from z15 | follows; we draw every garden fence OSM has | 591 |
+| Fences | from z16 a grey `#858585` line, ~1.4 px, with a 3.4 px tick on its left every 17 px, leaning forward | `feature-fence`, `feature-fence-ticks` from z15 | follows; our ticks stand square, and we draw every garden fence OSM has | 591, 657 |
 | Intermittent streams | dashed blue, dashes twice their gaps | `waterway-minor-intermittent` | follows | 594 |
 | Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
 | State border | opaque light grey `#d1d4c3` band ~11 px at z14 with a dark `#64655b` dash-dot line ~1.5 px | `boundary-country`, `boundary-country-line` | follows | 596 |
