@@ -186,7 +186,8 @@ class Plan(unittest.TestCase):
     def test_an_outline_has_a_key_of_its_own(self):
         got = plan.plan("vysoke_tatry")
         self.assertTrue(got["shapekey"].startswith(got["bboxkey"] + "_o"))
-        self.assertEqual(plan.plan("nizke_tatry")["shapekey"], plan.plan("nizke_tatry")["bboxkey"])
+        # 655 nízke tatry has its outline now; veľká fatra keeps its box
+        self.assertEqual(plan.plan("velka_fatra")["shapekey"], plan.plan("velka_fatra")["bboxkey"])
         self.assertEqual(
             plan.plan("vysoke_tatry", test_km2=4)["shapekey"],
             plan.plan("vysoke_tatry", test_km2=4)["bboxkey"],
@@ -209,7 +210,18 @@ class Plan(unittest.TestCase):
     def test_every_range_crossing_the_border_has_an_outline(self):
         for key in ("vysoke_tatry", "zapadne_tatry", "pieniny"):
             self.assertIsNotNone(plan.outline_file(key), key)
-        self.assertIsNone(plan.outline_file("nizke_tatry"), "wholly in Slovakia, its box")
+        # 655 nízke tatry has its outline now; veľká fatra keeps its box
+        self.assertIsNone(plan.outline_file("velka_fatra"), "wholly in Slovakia, its box")
+
+    def test_the_tatras_ranges_are_cut_to_their_outlines(self):
+        # 655 testflight abvy: boxes of belianske, západné and nízke tatry lay as rectangles over vysoké
+        boxes = {"belianske_tatry": [20.18, 49.19, 20.38, 49.3], "zapadne_tatry": [19.55, 49.1, 20.0, 49.32],
+                 "nizke_tatry": [19.05, 48.83, 20.2, 49.08]}
+        for key, bbox in boxes.items():
+            self.assertIsNotNone(plan.outline_file(key), key)
+            self.assertNotEqual(plan.plan(key)["shapekey"], plan.plan(key)["bboxkey"], key)
+            lons = [x for ring in plan.rings(plan.shape(key, bbox)) for x, _ in ring[0]]
+            self.assertTrue(bbox[0] <= min(lons) and max(lons) <= bbox[2], f"{key} inside its box")
 
     def test_a_range_without_extracts_takes_its_countrys(self):
         mountains = {"x": {"country": "slovensko", "area": "pieniny"}}
@@ -277,8 +289,9 @@ class Manifest(unittest.TestCase):
             reg = manifest.manifest(site)["regions"]["vysoke_tatry"]
         self.assertEqual(len(reg["outline"]), 1, "one polygon")
         self.assertGreater(len(reg["outline"][0][0]), 100)
-        with env(REGION_KEY="nizke_tatry", AREA_BBOX="19.05,48.83,20.2,49.08"):
-            self.assertNotIn("outline", manifest.manifest(site)["regions"]["nizke_tatry"])
+        # 655 nízke tatry has its outline now; veľká fatra keeps its box
+        with env(REGION_KEY="velka_fatra", AREA_BBOX="18.9,48.75,19.32,49.12"):
+            self.assertNotIn("outline", manifest.manifest(site)["regions"]["velka_fatra"])
 
     def test_roads_paths_and_photos(self):
         site = self.site("transport", "paths")
