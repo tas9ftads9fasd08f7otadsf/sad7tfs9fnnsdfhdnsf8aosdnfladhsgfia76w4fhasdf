@@ -2939,8 +2939,10 @@ prečítať nedajú, a tak ich skúša naostro.
 
 ### Lavínový bulletin (`Dáta · lavínový bulletin`)
 
-`avalanche-bulletin.yml` beží každý deň o 16:15 UTC (17:15 v zime, keď laviny.sk
-a avalanche.report vydávajú bulletin na ďalší deň) a dá sa spustiť ručne.
+`avalanche-bulletin.yml` beží v zime každý deň každú hodinu od 15:15 do 19:15
+slovenského času (laviny.sk a avalanche.report vydávajú bulletin na ďalší deň o 17:00
+a večer ho aktualizujú), v lete raz denne o 18:15, a dá sa spustiť ručne. Cron je v UTC
+(13–18), job `when` podľa letného či zimného času preskočí hodiny, ktoré sezóna vynecháva.
 [`workers/avalanche/collect.py`](avalanche/collect.py) prečíta
 [`config/avalanche-bulletins.json`](../config/avalanche-bulletins.json): zdroje,
 pri každom jazyku jeho URL a formát (`caaml6-json`, `caaml6-xml`, `caaml5-xml`)

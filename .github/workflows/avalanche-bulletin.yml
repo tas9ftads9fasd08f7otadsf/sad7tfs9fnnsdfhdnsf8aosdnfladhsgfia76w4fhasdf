@@ -2,11 +2,13 @@ name: Data · avalanche bulletin
 
 # Every source in config/avalanche-bulletins.json, each language, into bulletin.json at the
 # repo's root, which the app's Avalanche bulletin layer reads. Bulletins for the next day
-# come out at 17:00 CET; GitHub's cron is UTC and often late, hence 16:15.
+# come out at 17:00 and get updated in the evening, so in winter it runs hourly from 15:15
+# to 19:15 Slovak time; in summer once, at 18:15. GitHub's cron is UTC and often late, hence
+# :15; the hours cover CET and CEST, and the job "when" skips those the season leaves out.
 
 on:
   schedule:
-    - cron: "15 16 * * *"
+    - cron: "15 13-18 * * *"
   workflow_dispatch:
     inputs:
       commit:
@@ -23,8 +25,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  when:
+    name: Within the season's hours in Bratislava
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.hour.outputs.run }}
+    steps:
+      - name: Local hour
+        id: hour
+        run: |
+          set -euo pipefail
+          # winter skips 13 UTC (14:15); summer keeps only 16 UTC (18:15)
+          utc=$(date -u +%-H)
+          offset=$(TZ=Europe/Bratislava date +%z)
+          echo "UTC ${utc}h, Bratislava ${offset}"
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if { [ "$offset" = "+0100" ] && [ "$utc" -eq 13 ]; } || { [ "$offset" = "+0200" ] && [ "$utc" -ne 16 ]; }; then
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   bulletin:
     name: Gather the bulletins
+    needs: when
+    if: needs.when.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
