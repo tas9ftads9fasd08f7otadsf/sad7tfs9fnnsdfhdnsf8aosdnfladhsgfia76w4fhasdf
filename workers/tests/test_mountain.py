@@ -215,8 +215,11 @@ class Plan(unittest.TestCase):
 
     def test_the_tatras_ranges_are_cut_to_their_outlines(self):
         # 655 testflight abvy: boxes of belianske, západné and nízke tatry lay as rectangles over vysoké
-        boxes = {"belianske_tatry": [20.18, 49.19, 20.38, 49.3], "zapadne_tatry": [19.55, 49.1, 20.0, 49.32],
-                 "nizke_tatry": [19.05, 48.83, 20.2, 49.08]}
+        boxes = {
+            "belianske_tatry": [20.18, 49.19, 20.38, 49.3],
+            "zapadne_tatry": [19.55, 49.1, 20.0, 49.32],
+            "nizke_tatry": [19.05, 48.83, 20.2, 49.08],
+        }
         for key, bbox in boxes.items():
             self.assertIsNotNone(plan.outline_file(key), key)
             self.assertNotEqual(plan.plan(key)["shapekey"], plan.plan(key)["bboxkey"], key)
