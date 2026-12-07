@@ -275,7 +275,7 @@ export const THEMES = {
     dam: "#b0a898",
     embankment: "#a89078",
     wall: "#8a7a66",
-    fence: "#929292",
+    fence: "#858585",
     alpinePath: "#8a8566",
     alpinePathText: "#6b6b6b",
     closedPath: "#d0605a",
@@ -1133,6 +1133,8 @@ const zw = (stops) => [
 export const RAMP_SCALE = 0.5;
 /** A pylon's tick on a power line: its length and thickness along the line, and the gap, in px (Mapy's). */
 export const POWER_TICK = { length: 5, dash: 0.2, every: 60 };
+/** A fence's tick: how far it stands out on the left, its thickness and its spacing, in px (Mapy's). */
+export const FENCE_TICK = { length: 3.4, dash: 1.2, every: 17 };
 /** A house's shadow, south-east as on Mapy: shift in px, opacity, from which zoom (not at night). */
 export const BUILDING_SHADOW = { translate: [1, 1.5], opacity: 0.22, minzoom: 15 };
 /** A cliff's opacity by zoom: Mapy draws it at its z14–z15, faint at z16, not at z17. */
@@ -5360,7 +5362,7 @@ export function buildStyle({
       ["hedge", "Živé ploty", ["hedge"], "hedge",
         [[15, 0.9], [17, 1.8], [20, 4]], null, 15],
       ["fence", "Ploty a zábradlia", ["fence"], "fence",
-        [[15, 0.8], [17, 1.2], [20, 2.4]], null, 15],
+        [[15, 1.1], [17, 1.4], [20, 2.4]], null, 15],
       ["tree-row", "Stromoradia", ["tree_row"], "treeRow",
         [[14, 0.9], [16, 1.8], [20, 4]], [1, 1.5], 14],
       ["gully", "Výmole a zrázy", ["gully", "earth_bank"], "embankment",
@@ -5409,6 +5411,28 @@ export function buildStyle({
       ["prvky", "Elektrické vedenie – stĺpy", "line", { "line-color": "powerLine" }, null, null, "feature-power"]
     );
     L[L.length - 1].metadata["frico:derived"] = "feature-power";
+
+    // 657 Mapy ticks a fence on its left, a short stroke every 17 px whatever the zoom
+    add(
+      {
+        id: "feature-fence-ticks",
+        type: "line",
+        source: "features",
+        "source-layer": "feature_line",
+        minzoom: 15,
+        filter: ["all", ["==", str("class"), "fence"], ["==", str("subclass"), "fence"]],
+        layout: { "line-cap": "butt", "line-join": "miter" },
+        paint: {
+          "line-color": c.fence,
+          "line-width": FENCE_TICK.length,
+          "line-offset": -FENCE_TICK.length / 2,
+          "line-dasharray": [FENCE_TICK.dash / FENCE_TICK.length,
+            (FENCE_TICK.every - FENCE_TICK.dash) / FENCE_TICK.length]
+        }
+      },
+      ["prvky", "Ploty – zúbky", "line", { "line-color": "fence" }, null, null, "feature-fence"]
+    );
+    L[L.length - 1].metadata["frico:derived"] = "feature-fence";
   }
 
   // 548 napätie nad vedením, ako na Mapy.com: „110 kV"
