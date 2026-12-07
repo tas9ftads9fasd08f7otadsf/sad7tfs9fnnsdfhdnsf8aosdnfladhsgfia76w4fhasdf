@@ -7,7 +7,7 @@ EACH_LINT = (
     'status=0; for f in workers/lint/*.py workers/lint/*.mjs; do case "$f" in *.py) run=python3;; *) run=node;; esac;'
     ' "$run" "$f" > /dev/null 2>&1 || { echo "✘ $f"; status=1; }; done; exit $status'
 )
-WORKERS = ("workers/*", "config/*", "poc/*")
+WORKERS = ("workers/*", "config/*", "poc/*", "assets/*")
 
 CHECKS = [
     Check("ruff", ["ruff", "check", "."], covers=("*.py", "ruff.toml"), tool=RUFF),
