@@ -2989,7 +2989,8 @@ dáva CAAML v6 JSON po anglicky, región `GE-MM-01` (Gudauri Backcountry) aj s m
 obrys appka berie z `avalanche.ge/api/v1/regions` (maps-core `AvalancheRegions.elsewhere`), lebo
 v repozitári regiónov EAWS nie je. Arménsko a Azerbajdžan lavínový bulletin nevydávajú (hľadané
 v decembri 2026): ich hydrometeorologické služby dávajú len všeobecné výstrahy pred počasím,
-v ktorých lavíny spomenú slovom, bez stupňa a regiónov.
+v ktorých lavíny spomenú slovom, bez stupňa a regiónov. Služby vo svete a plán ich
+pridania: [`docs/avalanche-worldwide.md`](../docs/avalanche-worldwide.md).
 
 Služby len so stránkou alebo obrázkom číta [`pages.py`](avalanche/pages.py). TOPR
 (`topr-html`, poľské Tatry PL-12: stupeň, tendencia, problémy a ich expozície z
