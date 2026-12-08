@@ -2984,6 +2984,13 @@ Tieto zdroje sú vlastné (bez `"from"`), `outline.py` ich služby preskočí po
 mena alebo regiónov. Bulletin, ktorého platnosť skončila pred viac ako dvoma
 dňami, vypadne (IMO a Ukrajina mimo sezóny vracajú staré).
 
+Mimo EAWS je aj Avalanche Georgia (`ge-avalanche-georgia`): `avalanche.ge/api/v1/bulletins/latest`
+dáva CAAML v6 JSON po anglicky, región `GE-MM-01` (Gudauri Backcountry) aj s menom; jeho
+obrys appka berie z `avalanche.ge/api/v1/regions` (maps-core `AvalancheRegions.elsewhere`), lebo
+v repozitári regiónov EAWS nie je. Arménsko a Azerbajdžan lavínový bulletin nevydávajú (hľadané
+v decembri 2026): ich hydrometeorologické služby dávajú len všeobecné výstrahy pred počasím,
+v ktorých lavíny spomenú slovom, bez stupňa a regiónov.
+
 Služby len so stránkou alebo obrázkom číta [`pages.py`](avalanche/pages.py). TOPR
 (`topr-html`, poľské Tatry PL-12: stupeň, tendencia, problémy a ich expozície z
 ružice, komentár) a ALPSOLUT pre Livigno (`livigno-html`, stupeň nad a pod hranicou
