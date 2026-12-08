@@ -52,11 +52,28 @@ Météo-France. Mimo EAWS:
 
 | krajina | služba | regióny | formát, prístup | stupeň | verdikt |
 |---|---|---|---|---|---|
-| US | National Avalanche Center, avalanche.org (29 centier v 13 štátoch) | 91 zón | `api.avalanche.org/v2/public/products/map-layer`: GeoJSON 319 kB, zóny ako MultiPolygon so stupňom (`danger_level` −1…5), platnosťou a odkazom; `…/product/{id}`: pásma `upper`/`middle`/`lower`, problémy s expozíciou, pravdepodobnosťou a veľkosťou, texty v HTML | áno | **pridať** (AWW-004C) |
-| CA | Avalanche Canada (aj Parks Canada, Kananaskis, Avalanche Québec) | 24 oblastí | `api.avalanche.ca/forecasts/{en,fr}/products` JSON 182 kB: `alp`/`tln`/`btl`, problémy, texty; `…/areas` GeoJSON 169 kB | áno | **pridať** (AWW-005C) |
+| US | National Avalanche Center, avalanche.org (29 centier v 13 štátoch) | 91 zón | verejné a opísané je len `api.avalanche.org/v2/public/products/map-layer`: GeoJSON 319 kB, zóny ako MultiPolygon s najvyšším stupňom dňa (`danger_level` −1…5), platnosťou a odkazom na predpoveď centra; `…/product/{id}` (pásma, problémy, texty) odpovedá bez kľúča, ale opísaný nie je | áno | **pridať stupeň a zóny** (AWW-004C) |
+| CA | Avalanche Canada (aj Parks Canada, Kananaskis, Avalanche Québec) | 24 oblastí | verejné API, opísané na `avalanche.ca/api-docs`, bez kľúča: `avcan-services-api.prod.avalanche.ca/forecasts/{en,fr}/products` JSON 182 kB (`alp`/`tln`/`btl`, problémy, texty), `…/areas` GeoJSON 169 kB, `…/metadata`; odpovedá aj `api.avalanche.ca` | áno | **pridať** po súhlase (AWW-005C) |
 
 Severoamerická stupnica má tých istých päť stupňov a slov ako európska. Pásma sú
 slovom (alpínske, hranica lesa, pod ňou), nie metrami: CAAML v6 na to má `treeline`.
+
+Čo smieme (prečítané 2026-12-08):
+
+- **US**: [príručka API](https://github.com/NationalAvalancheCenter/Avalanche.org-Public-API-Docs)
+  licenciu nemá a súhlas nežiada, ale určuje podmienky. Dáva len stupeň 1 – 5 po
+  zónach; celá predpoveď je na webe centra. Zobrazenie nesmie zmeniť zámer ani
+  presnosť, stupeň platí od `start_date` do `end_date` a potom zmizne, zóna je čierny
+  obrys vo farbe stupňa (pri `extreme` hrubý červený, šedá s modrým obrysom „bez
+  stupňa“), pri nej meno zóny a centra, vydanie a platnosť, rada na cestu a odkaz na
+  predpoveď centra. Mapa na 1:25 000 (z14). Podmienky používania avalanche.org sme
+  neprečítali: web automatom vracia 403. Že NAC chce písomný súhlas, píše len cudzí
+  projekt, nie NAC.
+- **CA**: [zásady zdieľania dát](https://avalanche.ca/data-sharing-policy) posielajú
+  verejnosť na verejné API, no Avalanche Canada si môže pýtať opis použitia a dohodu;
+  [podmienky používania](https://avalanche.ca/terms-of-use) zakazujú text a grafiku
+  šíriť bez predchádzajúceho písomného súhlasu. Predpovede v appke teda až po súhlase
+  (`research@avalanche.ca`).
 
 ### 2.3 Ázia
 
@@ -141,9 +158,9 @@ okolo 19 UTC, Bariloche ráno (11 – 13 UTC): letný beh o 16 UTC dá NZ bullet
 
 ### 3.5 Veľkosť `bulletin.json`
 
-Dnes 1,9 MB, z toho SLF 133 a NVE 72 bulletinov. US pridá 91 bulletinov s textami
-(produkt má 10 kB, bez `weather_data` a `media` okolo 4 kB), CA 24 po ~7 kB, NZ 13:
-spolu asi +0,6 MB, súbor ~2,5 MB. Appka ho sťahuje celý každých 30 min; ak prerastie
+Dnes 1,9 MB, z toho SLF 133 a NVE 72 bulletinov. US pridá 91 bulletinov len so
+stupňom a radou z `map-layer` (~1 kB; s pásmami a textami z `product/{id}` by to bolo
+~4 kB), CA 24 po ~7 kB, NZ 13: spolu asi +0,3 MB, súbor ~2,2 MB. Appka ho sťahuje celý každých 30 min; ak prerastie
 3 MB, rozdeliť ho podľa kontinentov (otázka v §6).
 
 ### 3.6 Zdroj stojí
@@ -171,8 +188,8 @@ s fixture odpovede služby z dňa, keď vznikol.
 
 | krok | čo | ako | PR |
 |---|---|---|---|
-| **AWW-004C** | US: 91 zón avalanche.org | `nac-json`: `map-layer` dá zóny, stupeň a platnosť, `product/{id}` pásma, problémy a texty; po jednej požiadavke na zónu len pri zmene `start_date`; obrysy `US` z `map-layer`. Najprv písomný súhlas NAC (§6) | |
-| **AWW-005C** | Kanada: 24 oblastí, en a fr | `avcan-json` z `products` oboch jazykov, `owner` ako poskytovateľ (Parks Canada, Kananaskis, Québec); obrysy `CA` z `areas` | |
+| **AWW-004C** | US: 91 zón avalanche.org | `nac-json` len z opísaného `map-layer`: bulletin bez pásiem a problémov s najvyšším stupňom dňa, platnosťou zo `start_date` a `end_date`, `travel_advice` ako text a odkazom na predpoveď centra; obrysy `US` z `map-layer`. Appka podľa príručky (§2.2): po `end_date` zónu nekreslí, `extreme` hrubým červeným obrysom. Pásma a problémy z neopísaného `product/{id}` až so súhlasom NAC (§6) | |
+| **AWW-005C** | Kanada: 24 oblastí, en a fr | po písomnom súhlase (§6): `avcan-json` z `products` oboch jazykov na `avcan-services-api.prod.avalanche.ca`, `owner` ako poskytovateľ (Parks Canada, Kananaskis, Québec); obrysy `CA` z `areas` | |
 | **AWW-006C** | Francúzsko: 35 masívov | kľúč `DPBRA` ako tajomstvo `METEOFRANCE_API_KEY` v repe, `bra-xml` (BRA XML: `RISQUE` po pásmach, `PENTE` expozície, texty), obrysy z EAWS `FR`; zdroj z `unsupported` von | |
 | **AWW-007C** | Nový Zéland: 13 regiónov | `nzaa-json` z `/api/forecast/1` (všetky regióny naraz), pásma v metroch, `-3` vynechá; obrysy `NZ` z `/api/region` | |
 
@@ -202,19 +219,21 @@ bulletinom, pridá sa ako ostatné.
 
 ## 6. Otázky
 
-- **Povolenia**: NAC chce pri cudzej aplikácii písomný súhlas; Avalanche Canada,
-  NZ Mountain Safety Council a Avalanche Georgia licenciu nepíšu. Pred AWW-004C až
-  AWW-007C ich spýtať (skifahrer).
+- **Povolenia** (skifahrer): Avalanche Canada chce písomný súhlas
+  (`research@avalanche.ca`), bez neho AWW-005C nezačne. NAC (avalanche.org) dovolí
+  `map-layer` podľa príručky; pásma a problémy z neopísaného `product/{id}` spýtať.
+  NZ Mountain Safety Council a Avalanche Georgia licenciu nepíšu: spýtať pred
+  AWW-007C a hneď pri Gruzínsku.
 - **Kľúč Météo-France**: účet na `portail-api.meteofrance.fr` a predplatné „Données
   Publiques BRA“ (zadarmo) založí skifahrer, kľúč pôjde do tajomstiev repa.
-- **Jeden súbor alebo viac**: pri ~2,5 MB ešte jeden; potom `bulletin-<kontinent>.json`
+- **Jeden súbor alebo viac**: pri ~2,2 MB ešte jeden; potom `bulletin-<kontinent>.json`
   a appka si vezme len ten, ktorý vidí.
 - **IMO a Ukrajina**: kam sa presunuli ich dáta (§1).
 
 ## 7. Zdroje
 
 - US: [Avalanche.org Public API Docs](https://github.com/NationalAvalancheCenter/Avalanche.org-Public-API-Docs)
-- CA: [AvCan Public Services](https://docs.avalanche.ca/), [API docs](https://avalanche.ca/api-docs)
+- CA: [API docs](https://avalanche.ca/api-docs), [Data Sharing Policy](https://avalanche.ca/data-sharing-policy), [Terms of Use](https://avalanche.ca/terms-of-use)
 - NZ: [NZ Avalanche Advisory](https://www.avalanche.net.nz/about-us/what-is-the-avalanche-advisory)
 - JP: [JAN Avalanche Information](https://data.nadare.jp/avalanche_informations?locale=en), [Niseko Avalanche Info](https://niseko.nadare.info/)
 - FR: [API Bulletin Avalanche, data.gouv.fr](https://www.data.gouv.fr/dataservices/api-bulletin-avalanche), [portail API Météo-France](https://portail-api.meteofrance.fr/web/fr/)
