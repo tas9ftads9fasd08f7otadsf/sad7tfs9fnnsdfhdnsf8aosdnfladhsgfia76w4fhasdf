@@ -59,9 +59,17 @@ class Fetcher:
             except (urllib.error.URLError, OSError) as exc:
                 last = exc
                 log(f"    ✘ {url} – try {attempt}/{self.retries}: {exc}")
+                if missing(exc):
+                    break
                 if attempt < self.retries:
                     time.sleep(self.delay)
-        raise OSError(f"{url}: {last}")
+        raise OSError(f"{url}: {last}") from last
+
+
+def missing(exc):
+    """Whether a fetch failed because the server has no such document, not for the network."""
+    cause = exc if isinstance(exc, urllib.error.HTTPError) else exc.__cause__
+    return isinstance(cause, urllib.error.HTTPError) and cause.code in (404, 410)
 
 
 def fetch_documents(source, fetch, today=None):

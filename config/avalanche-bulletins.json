@@ -405,13 +405,9 @@
       "from": "outline",
       "primaryLanguage": "es",
       "bulletins": [
-        {"language": "ca", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_ca_CAAMLv6.json"},
-        {"language": "de", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_de_CAAMLv6.json"},
         {"language": "en", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_en_CAAMLv6.json"},
         {"language": "es", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_es_CAAMLv6.json"},
-        {"language": "fr", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_fr_CAAMLv6.json"},
-        {"language": "it", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_it_CAAMLv6.json"},
-        {"language": "oc", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_oc_CAAMLv6.json"}
+        {"language": "fr", "format": "caaml6-json", "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_fr_CAAMLv6.json"}
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
       "api": ["https://static-aludes.aragon.es/bulletins/latest/{region}_{lang}_CAAMLv6.json", "https://static-aludes.aragon.es/bulletins/{date}/{date}_{region}_{lang}_CAAMLv6.json"]
@@ -490,27 +486,6 @@
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
       "api": ["https://bollettini.aineva.it/albina_files/latest/IT-25_{lang}_CAAMLv6.json", "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-25_{lang}_CAAMLv6.json"]
-    },
-    {
-      "id": "it-25-so-li-aineva",
-      "name": "AINEVA",
-      "provider": "AINEVA",
-      "website": "https://bollettini.aineva.it",
-      "countries": ["IT"],
-      "regions": ["IT-25-SO-LI"],
-      "from": "outline",
-      "primaryLanguage": "it",
-      "bulletins": [
-        {"language": "ca", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_ca_CAAMLv6.json"},
-        {"language": "de", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_de_CAAMLv6.json"},
-        {"language": "en", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_en_CAAMLv6.json"},
-        {"language": "es", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_es_CAAMLv6.json"},
-        {"language": "fr", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_fr_CAAMLv6.json"},
-        {"language": "it", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_it_CAAMLv6.json"},
-        {"language": "oc", "format": "caaml6-json", "url": "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_oc_CAAMLv6.json"}
-      ],
-      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
-      "api": ["https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_{lang}_CAAMLv6.json", "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-25-SO-LI_{lang}_CAAMLv6.json"]
     },
     {
       "id": "it-34-aineva-veneto",
@@ -614,6 +589,13 @@
       "regions": ["IT-21", "IT-23", "IT-32-BZ", "IT-32-TN", "IT-34", "IT-36", "IT-65"],
       "api": [],
       "reason": "the outline names no API"
+    },
+    {
+      "id": "it-25-so-li-aineva",
+      "name": "AINEVA",
+      "regions": ["IT-25-SO-LI"],
+      "api": ["https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_{lang}_CAAMLv6.json", "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-25-SO-LI_{lang}_CAAMLv6.json"],
+      "reason": "no language answers, at latest or on any day of the past year"
     }
   ]
 }

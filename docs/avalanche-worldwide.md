@@ -18,8 +18,8 @@ napísané); odkazy na zdroje sú v §7.
 | zdroj | v behu | príčina | čo s tým |
 |---|---|---|---|
 | `at-03-lwd-niederosterreich`, `at-04-lwd-oberosterreich` | `failed`, 404 | sezóna nezačala: `latest` neexistuje, archív z marca 2026 áno | nie chyba; súhrn má hovoriť „mimo sezóny“ (AWW-003C) |
-| `es-ar-centro-de-aludes-de-aragon` | `partial` | outline sľubuje 7 jazykov, Aragón dáva len `en`, `es`, `fr` | `outline.py` nechá len jazyky, ktoré odpovedajú (AWW-001C) |
-| `it-25-so-li-aineva` | `failed`, 404 | AINEVA pre Livigno CAAML nedáva; Livigno má ALPSOLUT | do `unsupported` s dôvodom (AWW-001C) |
+| `es-ar-centro-de-aludes-de-aragon` | `partial` | outline sľubuje 7 jazykov, Aragón dáva len `en`, `es`, `fr` | **hotové**: `outline.py` nechá len jazyky, ktoré odpovedajú (AWW-001C, #664) |
+| `it-25-so-li-aineva` | `failed`, 404 | AINEVA pre Livigno CAAML nedáva; Livigno má ALPSOLUT | **hotové**: do `unsupported` s dôvodom (AWW-001C, #664) |
 | `es-aemet` | `failed` | mimo sezóny vracia oznam bez stupňa (742 B) | nie chyba; ako AT-03 |
 | `ua-ukrhmc` | `ok`, 0 bulletinov | `_attns-snigo.json` má `"UPD":"23.12.2024"`: feed stojí dva roky | zistiť nový zdroj (`meteo.gov.ua/…/Sniholavinni-poperedzhennya`), do tej doby hlásiť (AWW-003C) |
 | `is-imo` | `ok`, 0 bulletinov | XML má `update_time` 2025-12-15: stojí rok, IMO na webe varuje ďalej | nájsť nové API IMO, do tej doby hlásiť (AWW-003C) |
@@ -180,7 +180,7 @@ s fixture odpovede služby z dňa, keď vznikol.
 
 | krok | čo | ako | PR |
 |---|---|---|---|
-| **AWW-001C** | outline dáva len živé jazyky a služby | `outline.py`: jazyk, ktorý na `api:date` ani `latest` za celú poslednú sezónu neodpovie, vynechá (Aragón `de`, `it`, `ca`, `oc`); AINEVA pre IT-25-SO-LI do `unsupported` | |
+| **AWW-001C** | outline dáva len živé jazyky a služby | `outline.py`: jazyk, ktorý na `latest` dá 404, kým iný odpovedá, vynechá (Aragón `de`, `it`, `ca`, `oc`: v sezóne 2025/26 ešte boli, teraz nie); mimo sezóny rozhodne najnovší deň roka cez `api:date`; služba bez odpovede za celý rok (AINEVA pre IT-25-SO-LI) do `unsupported` | #664 |
 | **AWW-002C** | obrysy mimo EAWS z maptiles | `regions.py` píše `avalanche-regions/` (§3.2), najprv GE z avalanche.ge; maps-core `elsewhere` dostane `GE` aj šablónu pre maptiles; rikimaps posunie pin (build na Macu) | |
 | **AWW-003C** | stojaci a mimosezónny zdroj vidno | `season` v configu a schéme (schemas), `out-of-season` a „stojí od“ v `collect.py` a súhrne (§3.6); UA a IS nahlásené, ich nové API dohľadať | |
 
