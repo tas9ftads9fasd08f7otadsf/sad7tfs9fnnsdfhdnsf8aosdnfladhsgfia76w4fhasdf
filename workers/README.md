@@ -2959,6 +2959,11 @@ stiahne a skúsi ho prečítať ako CAAML. Čitateľná služba je zdroj (`"from
 nečitateľná ide do `unsupported` s dôvodom. Vlastný zdroj, ktorý región pokrýva,
 má prednosť. Spúšťa sa ručne (`python3 workers/avalanche/outline.py`, `--dry-run`
 len vypíše), keď EAWS pridá službu; prepíše len zdroje s `"from": "outline"`.
+Jazyk, ktorý outline sľubuje, ale na `latest` dáva 404, kým iný jazyk odpovedá, vypadne
+(Aragón dáva len `en`, `es`, `fr`). Keď `latest` nedá žiadny (mimo sezóny), rozhodne
+najnovší deň za posledný rok (po týždňoch cez `api:date`), keď hlavný jazyk odpovedal;
+služba, ktorá nikde neodpovie, ide do `unsupported`. Len 404 a 410 servera sa rátajú,
+výpadok siete nevyhodí nič; `Fetcher` 404 a 410 neopakuje.
 
 Duplicity: ten istý `bulletinID` z dvoch zdrojov (súbor AT-07 nesie aj bulletiny
 Korutánska) zostane raz, preklady sa zlúčia; mikroregión v dvoch bulletinoch
@@ -3000,9 +3005,10 @@ prázdnym bulletinom. FMI (`fmi-png`) má len obrázky: každá zo šiestich obl
 FI-01…06 dostane bulletin bez stupňa s grafom oblasti a mapou Laponska v
 `customData.ALBINA.bulletinPhotos`, ktoré appka už ukazuje ako fotky bulletinu.
 Zdroj zo stránok nahradí službu outline len podľa mena, nie podľa regiónov, aby
-CAAML AINEVA pre Livigno zostal.
+CAAML služby pre ten istý región zostal; AINEVA ho pre Livigno nedáva, tak je v `unsupported`.
 
-V `unsupported` ostáva: Météo-France (bez API kľúča 401) a METEOMONT Esercito
+V `unsupported` ostáva: Météo-France (bez API kľúča 401), AINEVA pre Livigno (404
+na `latest` aj za celý rok; Livigno číta ALPSOLUT) a METEOMONT Esercito
 (outline nemá API; armádne PDF po sektoroch so stupňami ako obrázky, pre regióny,
 ktoré už majú AINEVA, Euregio a METEOMONT Carabinieri). Lichtenštajnsko je v CAAML
 SLF ako mikroregión CH-3311; služba bez API v outline sa preto pridá k službe s tým

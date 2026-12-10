@@ -6,9 +6,11 @@ import json
 import os
 import sys
 import unittest
+import urllib.error
 from contextlib import redirect_stdout
+from unittest import mock
 
-from load import worker
+from load import FIXTURES, worker
 
 collect = worker("avalanche/collect.py")
 outline = worker("avalanche/outline.py")
@@ -215,6 +217,158 @@ class Outline(unittest.TestCase):
         text = outline.dumps(self.imported())
         self.assertIn('{"language": "de", "format": "caaml6-json", "url": ', text)
         self.assertEqual(json.loads(text)["outline"], CONFIG["outline"])
+
+
+def gone(pages):
+    """Like `fake`, but a page it lacks is a 404 from the server, not a network failure."""
+
+    def fetch(url):
+        if url not in pages:
+            raise OSError(f"{url}: 404") from urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        return pages[url]
+
+    return fetch
+
+
+with open(os.path.join(FIXTURES, "avalanche", "aragon-es.caaml6.json"), "rb") as f:
+    ARAGON_ES = f.read()
+ARAGON = {
+    "name": "Centro de Aludes de Aragón",
+    "url": {
+        "es": "https://aludes.test/",
+        "api": "https://ar.test/latest/{region}_{lang}_CAAMLv6.json",
+        "api:date": "https://ar.test/{date}/{date}_{region}_{lang}_CAAMLv6.json",
+        "api:lang": ["en", "de", "it", "fr", "es", "ca", "oc"],
+    },
+}
+LIVIGNO = {
+    "name": "AINEVA",
+    "url": {
+        "it": "https://aineva.test",
+        "en": "https://aineva-en.test",
+        "api": "https://aineva.test/latest/{region}_{lang}_CAAMLv6.json",
+        "api:date": "https://aineva.test/{date}/{date}_{region}_{lang}_CAAMLv6.json",
+    },
+}
+TODAY = outline.datetime.date(2026, 12, 10)
+
+
+def latest(*langs):
+    return {f"https://ar.test/latest/ES-AR_{lang}_CAAMLv6.json": ARAGON_ES for lang in langs}
+
+
+def ago(days):
+    return (TODAY - outline.datetime.timedelta(days=days)).isoformat()
+
+
+def on(day, *langs):
+    return {f"https://ar.test/{day}/{day}_ES-AR_{lang}_CAAMLv6.json": ARAGON_ES for lang in langs}
+
+
+class Live(unittest.TestCase):
+    def imported(self, fetch, *services):
+        out = {"type": "FeatureCollection", "features": [feature("ES-AR", *services)]}
+        config = {"outline": CONFIG["outline"], "sources": []}
+        return quiet(outline.imported, config, out, fetch, TODAY)
+
+    def languages(self, fetch):
+        config = self.imported(fetch, ARAGON)
+        self.assertEqual(config["unsupported"], [])
+        return [d["language"] for d in config["sources"][0]["bulletins"]]
+
+    def test_aragon_keeps_only_the_languages_it_publishes(self):
+        # 664 the bug: Aragón promised seven languages, served three, and the run was partial
+        self.assertEqual(self.languages(gone(latest("es", "en", "fr"))), ["en", "es", "fr"])
+
+    def test_out_of_season_the_newest_dated_day_decides(self):
+        # 664 no `latest` off season: the last day the primary answered tells the languages
+        pages = {**on(ago(280), "es", "de", "en"), **on(ago(287), "it"), **on(ago(270), "fr")}
+        self.assertEqual(self.languages(gone(pages)), ["de", "en", "es"])
+
+    def test_dated_walk_reaches_back_a_year_not_more(self):
+        # 664 a day 364 days back still counts; one beyond the year does not
+        self.assertEqual(self.languages(gone(on(ago(364), "es", "fr"))), ["es", "fr"])
+        why = self.imported(gone(on(ago(371), "es")), ARAGON)["unsupported"][0]["reason"]
+        self.assertEqual(why, "no language answers, at latest or on any day of the past year")
+
+    def test_a_service_that_never_answers_is_unsupported(self):
+        # 664 AINEVA has no CAAML for Livigno: 404 at latest and every day, so it waits, with why
+        out = {"type": "FeatureCollection", "features": [feature("IT-25-SO-LI", LIVIGNO)]}
+        config = quiet(outline.imported, {"outline": CONFIG["outline"], "sources": []}, out, gone({}), TODAY)
+        self.assertEqual(config["sources"], [])
+        [u] = config["unsupported"]
+        self.assertEqual(u["id"], "it-25-so-li-aineva")
+        self.assertEqual(u["reason"], "no language answers, at latest or on any day of the past year")
+
+    def test_network_failure_drops_no_language(self):
+        # 664 only the server's own 404 counts: a language unreachable now is kept
+        def fetch(url):
+            if "_es_" in url:
+                raise OSError("connection reset")
+            return gone({})(url)
+
+        self.assertEqual(self.languages(fetch), ["ca", "de", "en", "es", "fr", "it", "oc"])
+
+    def test_network_failure_while_walking_back_drops_nothing(self):
+        # 664 a day that cannot be fetched ends the walk with every language kept
+        def fetch(url):
+            if "/2026-11-" in url:
+                raise OSError("timed out")
+            return gone({})(url)
+
+        self.assertEqual(len(self.languages(fetch)), 7)
+
+    def test_dead_primary_hands_over_to_a_live_language(self):
+        # 664 Spanish gone, English left: the language kept whole is the one that answers
+        config = self.imported(gone(latest("en")), ARAGON)
+        self.assertEqual(config["sources"][0]["primaryLanguage"], "en")
+        self.assertEqual([d["language"] for d in config["sources"][0]["bulletins"]], ["en"])
+
+    def test_without_dated_api_a_silent_latest_is_kept(self):
+        # 664 no `api:date` to look back with: off season cannot be told from gone
+        url = {k: v for k, v in ARAGON["url"].items() if k != "api:date"}
+        config = self.imported(gone({}), {**ARAGON, "url": url})
+        self.assertEqual(len(config["sources"][0]["bulletins"]), 7)
+
+    def test_dated_addresses(self):
+        # 664 `api:date` per language, for a lone language without `{lang}`, else none
+        self.assertEqual(
+            outline.dated(ARAGON["url"], "ES-AR", ["de"]),
+            {"de": "https://ar.test/{date}/{date}_ES-AR_de_CAAMLv6.json"},
+        )
+        self.assertEqual(outline.dated({"api:date": "https://a.test/{date}"}, "X", ["sk"]), {"sk": "https://a.test/{date}"})
+        self.assertEqual(outline.dated({"api:date": "https://a.test/{date}"}, "X", ["sk", "en"]), {})
+        self.assertEqual(outline.dated({}, "X", ["sk"]), {})
+
+
+class Fetching(unittest.TestCase):
+    def fetch(self, *errors):
+        calls = []
+
+        def urlopen(req, timeout):
+            calls.append(req.full_url)
+            raise errors[len(calls) - 1]
+
+        fetcher = outline.Fetcher({"retries": 3, "retryDelaySeconds": 0})
+        with mock.patch("urllib.request.urlopen", urlopen), self.assertRaises(OSError) as raised:
+            quiet(fetcher, "https://a.test/x")
+        return calls, raised.exception
+
+    def test_missing_document_is_not_retried(self):
+        # 664 a 404 will not heal in seconds; it is told apart from the network by its cause
+        for code in (404, 410):
+            with self.subTest(code):
+                calls, exc = self.fetch(urllib.error.HTTPError("u", code, "gone", {}, None))
+                self.assertEqual(len(calls), 1)
+                self.assertTrue(outline.missing(exc))
+
+    def test_server_and_network_errors_are_retried(self):
+        # 664 a 500 or a reset may pass: retried, and never taken for a missing document
+        for error in (urllib.error.HTTPError("u", 500, "boom", {}, None), urllib.error.URLError("reset")):
+            with self.subTest(str(error)):
+                calls, exc = self.fetch(error, error, error)
+                self.assertEqual(len(calls), 3)
+                self.assertFalse(outline.missing(exc))
 
 
 OWNERS = {"tirol": ["AT-07"], "carinthia": ["AT-02"], "slf": ["CH"]}

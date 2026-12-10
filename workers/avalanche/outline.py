@@ -3,6 +3,7 @@
 
 outline.geojson (one feature per region, its services in `aws`)
   → each service's API, one address per language, `{region}` and `{lang}` filled
+  → languages that answer neither at `latest` nor dated over the past year left out
   → one document fetched and read as CAAML    readable: a source; else `unsupported`, with why
   → config/avalanche-bulletins.json           its own sources kept, the outline's replaced
 
@@ -19,11 +20,13 @@ import unicodedata
 
 import caaml
 import pages
-from collect import Fetcher, log
+from collect import Fetcher, log, missing
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LANGUAGE = re.compile(r"^[a-z]{2}$")
 NAMES = "https://regions.avalanches.org/micro-regions_names/{language}.json"
+# weekly over the past year: the last whole season, whichever hemisphere
+PAST_DAYS = range(0, 366, 7)
 
 
 def slug(text):
@@ -63,6 +66,49 @@ def addresses(url, region):
     rest = [lang for lang in site_languages(url) if lang not in out]
     out[rest[0] if len(rest) == 1 else None] = api
     return out
+
+
+def dated(url, region, languages):
+    """Each language's address on `{date}` from the outline's `api:date`, where it names one."""
+    api = url.get("api:date")
+    if not isinstance(api, str):
+        return {}
+    api = api.replace("{region}", region)
+    if "{lang}" in api:
+        return {lang: api.replace("{lang}", lang) for lang in languages}
+    return {languages[0]: api} if len(languages) == 1 else {}
+
+
+def answers(address, fetch):
+    """True when the address serves a document, False when the server has none, None if unknown."""
+    try:
+        fetch(address)
+        return True
+    except OSError as exc:
+        return False if missing(exc) else None
+
+
+def live(service, primary, fetch, today):
+    """Its languages answering at `latest`, else on the past year's newest day; None if unknown."""
+    docs = {lang: a for lang, a in service["docs"].items() if lang and "{date}" not in a}
+    if not docs:
+        return None
+    now = {lang: answers(a, fetch) for lang, a in docs.items()}
+    if any(now.values()):
+        return sorted(lang for lang, ok in now.items() if ok is not False)
+    if None in now.values():
+        return None
+    days = dated(service["url"], sorted(service["regions"])[0], sorted(docs))
+    first = primary if primary in days else next(iter(sorted(days)), None)
+    for back in PAST_DAYS if first else ():
+        day = (today - datetime.timedelta(days=back)).isoformat()
+        ok = answers(days[first].replace("{date}", day), fetch)
+        if ok is None:
+            return None
+        if ok:
+            then = {lang: answers(a.replace("{date}", day), fetch) for lang, a in days.items()}
+            return sorted(lang for lang, got in then.items() if got is not False)
+    return [] if days else None
 
 
 def services(outline):
@@ -195,9 +241,10 @@ def replaced(service, own):
     return named or regions <= owned
 
 
-def imported(config, outline, fetch):
+def imported(config, outline, fetch, today=None):
     """The config with the outline's services as sources, or as unsupported where unreadable."""
     own = [{k: v for k, v in s.items() if k != "api"} for s in config["sources"] if s.get("from") != "outline"]
+    today = today or datetime.date.today()
     sources, unsupported = [], []
     for service in sorted(services(outline), key=lambda s: (sorted(s["regions"])[0], s["name"])):
         label = f"{', '.join(sorted(service['regions']))} – {service['name']}"
@@ -210,9 +257,18 @@ def imported(config, outline, fetch):
         languages = [lang for lang in docs if lang]
         primary = primary_language(site_languages(service["url"]), languages)
         reason = why_not(docs)
+        one = len(docs) == 1
+        alive = None if reason else live(service, primary, fetch, today)
+        if alive == []:
+            reason = "no language answers, at latest or on any day of the past year"
+        elif alive and set(alive) < set(languages):
+            log(f"  - {label}: {', '.join(sorted(set(languages) - set(alive)))} never answer, left out")
+            service["docs"] = docs = {lang: a for lang, a in docs.items() if lang in alive or not lang}
+            languages = [lang for lang in docs if lang]
+            primary = primary_language(site_languages(service["url"]), languages)
         if not reason:
             reason, bulletins = probe(docs, primary, service["regions"], fetch)
-            if not reason and len(docs) == 1:
+            if not reason and one:
                 # one address: the document says its language better than the site does
                 lang = own_language(bulletins) or primary
                 service["docs"] = docs = {lang: next(iter(docs.values()))} if lang else docs
