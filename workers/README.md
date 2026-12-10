@@ -1153,11 +1153,21 @@ bbox (`--edge=1`, `-e1`), aby ho aplikácia mohla odrezať presne na čiare bbox
 `ugkk-vysoke_tatry.tif` bol z menšieho bboxu – nový urobí „Data · DMR 5.0“
 s `area: vysoke_tatry`, dovtedy pás pri hranici dopĺňa Sonny.
 
-**Okraj pohoria.** Pohorie s `outline` v `maps.mountains.ranges` nastavení nekončí na obdĺžniku
-bboxu, ale na hranici území z OSM: Vysoké Tatry na hranici TANAP-u (relácia
-6757027), orezanej na bbox a na pokrytie DMR 5.0. `workers/mountain/outline.py
---all` urobí okraj každého pohoria: územia z OSM (alebo bbox), v bboxe a v pokrytí
-modelu; stiahne ich z Nominatimu, zahodí ostrovčeky pod 1 km², zjednoduší na
+**Okraj pohoria.** Pohorie nekončí na obdĺžniku bboxu, ale na tvare svojich
+**lavínových mikroregiónov** (`microregions`): Vysoké Tatry sú SK-01 a SK-02 Lavíny.sk,
+Západné SK-03, Nízke SK-04 a SK-05, Veľká Fatra SK-06, Malá Fatra Krivánska SK-07
+a Lúčanská SK-08 – dva kusy. Tvary berie z repozitára EAWS
+(`eaws-regions/public/micro-regions/<ISO>_micro-regions.geojson.json`, ten istý,
+z ktorého je regions.avalanches.org). Pohorie bez mikroregiónu má `outline`, hranicu
+územia z OSM (Belianske Tatry reláciu 18404814), a bez oboch bbox (Pieniny ho
+majú orezaný na pokrytie modelu).
+`without` vyreže okraj iného pohoria: SK-01 drží aj Belianske Tatry, tak ich Vysoké
+Tatry vynechajú, aj s pásom pri hranici, ktorý za nimi ostane (z kusu ostane len
+najväčšia časť) – dve pohoria sa neprekryjú. Bbox pohoria musí mikroregióny
+obsiahnuť (Malej Fatre preto narástol o Lúčanskú), inak ich oreže a `outline.py`
+varuje. `workers/mountain/outline.py --all` urobí okraj každého pohoria: mikroregióny,
+územia z OSM alebo bbox, v bboxe a v pokrytí modelu (relácia Slovenska z Nominatimu),
+zahodí ostrovčeky pod 1 km², zjednoduší na
 ~11 m a zapíše do `workers/data/outlines/<pohorie>.geojson` (v repozitári, aby bol
 build opakovateľný). Pohorie celé v pokrytí a bez území súbor nemá – je to bbox. Plán z nej spraví `data/region.geojson`
 a `.poly`, takže výškový model, vrstevnice, skaly aj OSM vrstvy sa orežú na ňu;

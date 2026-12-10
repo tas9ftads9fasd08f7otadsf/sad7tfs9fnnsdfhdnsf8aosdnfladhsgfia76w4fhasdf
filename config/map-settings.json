@@ -420,7 +420,10 @@
         "  area       the cut-out in `areas` – its name, bbox and DMR 5.0 at 1 m",
         "  countries  ISO codes of every country it lies in",
         "  osm        osm.fr extracts below `/extracts/`, cut to the bbox and merged",
-        "  outline    OSM relations (TANAP) whose areas inside the bbox are its edge;",
+        "  microregions  EAWS avalanche micro-regions (lavíny.sk SK-01 …) whose union is",
+        "             its edge, over `outline`; its `area` box must hold them",
+        "  outline    OSM relations (TANAP) whose areas inside the bbox are its edge",
+        "  without    ranges whose edges it leaves out, so two never overlap;",
         "             `workers/mountain/outline.py --all` writes every range's edge, its",
         "             areas and box within DMR 5.0, to `outlines/<range>.geojson`",
         "  settings   what it is built with, over `maps.mountains.settings` and `defaults`"
@@ -444,8 +447,12 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "outline": [
-            6757027
+          "microregions": [
+            "SK-01",
+            "SK-02"
+          ],
+          "without": [
+            "belianske_tatry"
           ],
           "settings": {
             "aerial_maxzoom": 18
@@ -474,8 +481,8 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "outline": [
-            1757833
+          "microregions": [
+            "SK-03"
           ],
           "settings": {}
         },
@@ -488,8 +495,9 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "outline": [
-            1934502
+          "microregions": [
+            "SK-04",
+            "SK-05"
           ],
           "settings": {}
         },
@@ -502,6 +510,10 @@
           "osm": [
             "europe/slovakia-latest"
           ],
+          "microregions": [
+            "SK-07",
+            "SK-08"
+          ],
           "settings": {}
         },
         "velka_fatra": {
@@ -512,6 +524,9 @@
           ],
           "osm": [
             "europe/slovakia-latest"
+          ],
+          "microregions": [
+            "SK-06"
           ],
           "settings": {}
         },
@@ -1435,7 +1450,7 @@
       "bbox": [
         19.55,
         49.1,
-        20.0,
+        20.02,
         49.32
       ]
     },
@@ -1443,8 +1458,8 @@
       "name": "Nízke Tatry",
       "bbox": [
         19.05,
-        48.83,
-        20.2,
+        48.79,
+        20.25,
         49.08
       ]
     },
@@ -1469,8 +1484,8 @@
     "mala_fatra": {
       "name": "Malá Fatra",
       "bbox": [
-        18.75,
-        49.08,
+        18.58,
+        48.92,
         19.25,
         49.35
       ]
@@ -1478,10 +1493,10 @@
     "velka_fatra": {
       "name": "Veľká Fatra",
       "bbox": [
-        18.9,
+        18.89,
         48.75,
         19.32,
-        49.12
+        49.16
       ]
     },
     "sulovske_skaly": {
