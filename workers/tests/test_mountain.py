@@ -20,7 +20,16 @@ catalog = worker("deploy/catalog.py")
 
 CLEAR = {
     k: ""
-    for k in ("REGION_KEY", "AREA_KEY", "CUSTOM_PBF_URL", "CUSTOM_NAME", "TEST_KM2", "MAP_LAYERS", "MOUNTAIN_COUNTRY")
+    for k in (
+        "REGION_KEY",
+        "AREA_KEY",
+        "CUSTOM_PBF_URL",
+        "CUSTOM_NAME",
+        "TEST_KM2",
+        "MAP_LAYERS",
+        "MOUNTAIN_COUNTRY",
+        "MICROREGIONS",
+    )
 }
 
 
@@ -144,6 +153,8 @@ class Plan(unittest.TestCase):
             ("vysoke_tatry_zapad", "slovensko", "vysoke_tatry_zapad", "vysoke_tatry_zapad"),
         )
         self.assertEqual(got["name"], "Vysoké Tatry – západ")
+        # 666 and names it
+        self.assertEqual(got["microregions"], "SK-02")
         self.assertEqual(got["bbox"], "19.95,49.12,20.18,49.23")
         self.assertEqual(got["bboxkey"], "19_95_49_12_20_18_49_23")
 
@@ -230,6 +241,16 @@ class Plan(unittest.TestCase):
             lons = [x for ring in plan.rings(plan.shape(key, bbox)) for x, _ in ring[0]]
             self.assertTrue(bbox[0] <= min(lons) and max(lons) <= bbox[2], f"{key} inside its box")
 
+    def test_the_plan_names_the_microregions(self):
+        # 666 the build carries the avalanche micro-region on to the app; none when the range has none
+        for key, want in (("lucanska_mala_fatra", "SK-08"), ("zapadne_tatry", "SK-03")):
+            self.assertEqual(plan.plan(key)["microregions"], want, key)
+        self.assertEqual(plan.plan(key, test_km2=4)["microregions"], "SK-03", "a test square still lies in it")
+        two = {"x": {"country": "slovensko", "area": "pieniny", "microregions": ["SK-01", "SK-02"]}}
+        self.assertEqual(plan.plan("x", mountains=two)["microregions"], "SK-01,SK-02")
+        none = {"x": {"country": "slovensko", "area": "pieniny"}}
+        self.assertEqual(plan.plan("x", mountains=none)["microregions"], "")
+
     def test_a_range_without_extracts_takes_its_countrys(self):
         mountains = {"x": {"country": "slovensko", "area": "pieniny"}}
         self.assertEqual(
@@ -314,6 +335,7 @@ class Manifest(unittest.TestCase):
             AREA_BBOX="1,2,3,4",
             TRANSPORT_MAXZOOM="14",
             COUNTRIES="SK,PL",
+            MICROREGIONS="SK-01,SK-02",
             WATER_MAXZOOM="14",
             AERIAL_SUMMER_SOURCE="ofmozaika_sk",
             AERIAL_WINTER_SOURCE="nobody",
@@ -324,6 +346,8 @@ class Manifest(unittest.TestCase):
         self.assertEqual((reg["water"], reg["water_maxzoom"]), ("tiles/vysoke_tatry-water.pmtiles", 14))
         self.assertEqual((reg["points"], reg["points_maxzoom"]), ("tiles/vysoke_tatry-points.pmtiles", 15))
         self.assertEqual(reg["countries"], ["SK", "PL"])
+        # 666 the avalanche micro-regions it is
+        self.assertEqual(reg["microregions"], ["SK-01", "SK-02"])
         self.assertEqual((reg["transport"], reg["paths_maxzoom"]), ("tiles/vysoke_tatry-transport.pmtiles", 14))
         self.assertEqual(reg["road_sign_sprite"], ["tiles/vysoke_tatry-roadsigns.png"])
         self.assertEqual(reg["regulations"], "tiles/vysoke_tatry-regulations.json")
@@ -351,6 +375,8 @@ class Manifest(unittest.TestCase):
         with env(REGION_KEY="vysoke_tatry", AREA_BBOX="1,2,3,4", CONTOUR_INTERVAL="5"):
             got = manifest.manifest(site)
         self.assertNotIn("rocks", got["regions"]["vysoke_tatry"])
+        # 666 a range without micro-regions says none
+        self.assertNotIn("microregions", got["regions"]["vysoke_tatry"])
         self.assertNotIn("dem", got)
         self.assertEqual(got["regions"]["vysoke_tatry"]["contour_interval"], 5)
 
@@ -409,6 +435,7 @@ class Catalog(unittest.TestCase):
                     "contours": "tiles/vysoke_tatry-contours.pmtiles",
                     "contours_maxzoom": 16,
                     "contour_interval": 2.5,
+                    "microregions": ["SK-02"],
                 }
             },
         }
@@ -427,6 +454,8 @@ class Catalog(unittest.TestCase):
         self.assertEqual((node["country"], node["drive"]), ("slovensko", "mountains/vysoke_tatry"))
         self.assertNotIn("mountains", data["slovensko"])
         self.assertEqual(node["contour_interval"], 2.5)
+        # 666 the range's entry names its avalanche micro-region
+        self.assertEqual(node["microregions"], ["SK-02"])
         self.assertEqual(node["terrain_maxzoom"], 16)
         self.assertEqual(sorted(node["maps"]), ["contours", "terrain"])
         self.assertNotIn("area_bbox", node)
