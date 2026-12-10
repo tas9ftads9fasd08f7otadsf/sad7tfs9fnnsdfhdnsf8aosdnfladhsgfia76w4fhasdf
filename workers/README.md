@@ -1130,7 +1130,10 @@ modelu by nebolo jemnejšie než jeho kraj.
 (`bbox`, zoomy, `tiles`, `maps`) a `country` – krajinu, z ktorej dát je. Základnú
 mapu nemá: kreslí sa sám, alebo cez kraje, ktoré pretína. Na Drive leží
 v `mountains/<pohorie>/`. Pohorie, ktoré ešte visí pod krajinou
-(`slovensko.mountains`), presunie do kategórie každý zápis katalógu (`migrate`).
+(`slovensko.mountains`), presunie do kategórie každý zápis katalógu (`migrate`). Zápis pohoria
+z katalógu zahodí pohoria, ktoré `maps.mountains.ranges` už nemá, aj ich testy
+(`retire_ranges`) – staré tak zmiznú, keď prichádzajú nové, a appka nezostane bez
+nich; build kraja ich nechá tak. Súbory na Drive ostanú.
 
 **Pohorie končí tam, kde výškový model.** DMR 5.0 je len Slovensko, a tak
 pohorie, ktoré cez hranicu siaha, končí na nej: jeho okraj je orezaný na pokrytie

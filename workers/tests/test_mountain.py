@@ -475,15 +475,55 @@ class Catalog(unittest.TestCase):
                     "slovensko": {
                         "name": "Slovakia",
                         "regions": {},
-                        "mountains": {"pieniny": {"name": "Pieniny", "maps": {}}},
+                        "mountains": {"zapadne_tatry": {"name": "Západné Tatry", "maps": {}}},
                     }
                 },
                 f,
             )
         data = self.mountain()
-        self.assertEqual(sorted(data["mountains"]["ranges"]), ["pieniny", "vysoke_tatry"])
-        self.assertEqual(data["mountains"]["ranges"]["pieniny"]["country"], "slovensko")
+        # 667 a range the settings still build, as pieniny is retired
+        self.assertEqual(sorted(data["mountains"]["ranges"]), ["vysoke_tatry", "zapadne_tatry"])
+        self.assertEqual(data["mountains"]["ranges"]["zapadne_tatry"]["country"], "slovensko")
         self.assertNotIn("mountains", data["slovensko"])
+
+    def old_and_new(self):
+        ranges = {
+            k: {"name": k, "maps": {}}
+            for k in ("pieniny", "pieniny_test4km2", "zapadne_tatry", "zapadne_tatry_test4km2", "velka_fatra")
+        }
+        with open(self.path, "w") as f:
+            json.dump({"mountains": {"name": "Mountains", "ranges": ranges}}, f)
+
+    def test_a_range_build_drops_the_retired_ranges(self):
+        # 667 belianske tatry, pieniny… left the settings; the catalog kept offering them
+        self.old_and_new()
+        data = self.mountain()
+        self.assertEqual(
+            sorted(data["mountains"]["ranges"]),
+            ["velka_fatra", "vysoke_tatry", "zapadne_tatry", "zapadne_tatry_test4km2"],
+            "the retired one and its test go; the one being written stays though no longer a range",
+        )
+
+    def test_a_region_build_leaves_the_ranges_alone(self):
+        # 667 only a range build knows the ranges are being rebuilt
+        self.old_and_new()
+        man = {"default_region": "slovensko", "regions": {"slovensko": {"bbox": [16, 47, 23, 50]}}}
+        data = self.write(["slovensko"], man, [("", "slovensko.zip", 5, "id3", "zip", "c" * 64)])
+        self.assertIn("pieniny", data["mountains"]["ranges"])
+
+    def test_retiring_ranges_at_its_edges(self):
+        # 667 nothing to drop, nothing known, the test node of the one being written
+        cases = [
+            ("empty", {}, {"a"}, "a", [], []),
+            ("all known", {"a": {}, "b": {}}, {"a", "b"}, "a", [], ["a", "b"]),
+            ("none known", {"a": {}, "b": {}}, set(), "a", ["b"], ["a"]),
+            ("its test", {"x_test4km2": {}}, set(), "x_test4km2", [], ["x_test4km2"]),
+            ("odd suffix", {"a_testkm2": {}}, {"a"}, "b", ["a_testkm2"], []),
+        ]
+        for name, ranges, known, building, gone, left in cases:
+            with self.subTest(name), redirect_stdout(io.StringIO()):
+                self.assertEqual(catalog.retire_ranges(ranges, known, building), gone)
+                self.assertEqual(sorted(ranges), left)
 
 
 class Publish(unittest.TestCase):
