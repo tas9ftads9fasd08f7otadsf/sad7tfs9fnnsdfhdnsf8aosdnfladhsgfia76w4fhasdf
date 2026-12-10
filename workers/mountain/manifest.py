@@ -3,6 +3,7 @@
 
 The values come through the environment, from what the DEM layers really made.
 """
+
 import glob
 import json
 import os
@@ -14,8 +15,7 @@ from plane import plane  # noqa: E402
 
 # the style's own number (`poc/web/themes.js`), so the client never invents another
 TERRAIN_EXAGGERATION = 1.3
-OUTLINES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "data", "outlines")
+OUTLINES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "outlines")
 
 
 def env(name, default=""):
@@ -41,30 +41,46 @@ def outline(key):
         return None
     with open(path, encoding="utf-8") as f:
         geoms = [feat["geometry"] for feat in json.load(f)["features"]]
-    return [poly for g in geoms
-            for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"])]
+    return [poly for g in geoms for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"])]
 
 
 def manifest(site):
     key = env("REGION_KEY")
     tiles = os.path.join(site, "tiles")
-    has = {kind: os.path.isfile(os.path.join(tiles, f"{key}-{kind}.pmtiles"))
-           for kind in ("contours", "rocks", "terrain", "transport", "paths", "trails", "water",
-                        "points", "ski", "buildings", "range-boundaries", "aerial_summer",
-                        "aerial_winter")}
-    region = {"name": env("MOUNTAIN_NAME", key),
-              "bbox": [float(v) for v in env("AREA_BBOX").split(",")],
-              "mountain": True}
+    has = {
+        kind: os.path.isfile(os.path.join(tiles, f"{key}-{kind}.pmtiles"))
+        for kind in (
+            "contours",
+            "rocks",
+            "terrain",
+            "transport",
+            "paths",
+            "trails",
+            "water",
+            "points",
+            "ski",
+            "buildings",
+            "range-boundaries",
+            "aerial_summer",
+            "aerial_winter",
+        )
+    }
+    region = {
+        "name": env("MOUNTAIN_NAME", key),
+        "bbox": [float(v) for v in env("AREA_BBOX").split(",")],
+        "mountain": True,
+    }
     # the app stands the range in for its regions inside this line, not the box
     if outline(key):
         region["outline"] = outline(key)
     if has["contours"]:
-        region.update(contours=f"tiles/{key}-contours.pmtiles",
-                      contours_maxzoom=int(env("CONTOURS_MAXZOOM", "16")),
-                      contour_interval=number(env("CONTOUR_INTERVAL", "2.5")))
+        region.update(
+            contours=f"tiles/{key}-contours.pmtiles",
+            contours_maxzoom=int(env("CONTOURS_MAXZOOM", "16")),
+            contour_interval=number(env("CONTOUR_INTERVAL", "2.5")),
+        )
     if has["rocks"]:
-        region.update(rocks=f"tiles/{key}-rocks.pmtiles",
-                      rocks_maxzoom=int(env("ROCKS_MAXZOOM", "16")))
+        region.update(rocks=f"tiles/{key}-rocks.pmtiles", rocks_maxzoom=int(env("ROCKS_MAXZOOM", "16")))
         if env("ROCK_SLOPE").isdigit():
             region["rock_slope"] = int(env("ROCK_SLOPE"))
         if env("ROCKS_SOURCE"):
@@ -79,8 +95,7 @@ def manifest(site):
         if has[kind]:
             region[kind] = f"tiles/{key}-{kind}.pmtiles"
             region[f"{kind}_maxzoom"] = int(env("TRANSPORT_MAXZOOM", "14"))
-    for kind, default in (("trails", "14"), ("water", "14"), ("points", "15"), ("ski", "15"),
-                          ("buildings", "14")):
+    for kind, default in (("trails", "14"), ("water", "14"), ("points", "15"), ("ski", "15"), ("buildings", "14")):
         if has[kind]:
             region[kind] = f"tiles/{key}-{kind}.pmtiles"
             region[f"{kind}_maxzoom"] = int(env(f"{kind.upper()}_MAXZOOM", default))
@@ -88,8 +103,9 @@ def manifest(site):
     if has["range-boundaries"]:
         region["boundaries"] = f"tiles/{key}-range-boundaries.pmtiles"
         region["boundaries_maxzoom"] = int(env("BOUNDARIES_MAXZOOM", "14"))
-    sprite = sorted(os.path.join("tiles", os.path.basename(p))
-                    for p in glob.glob(os.path.join(tiles, f"{key}-roadsigns*")))
+    sprite = sorted(
+        os.path.join("tiles", os.path.basename(p)) for p in glob.glob(os.path.join(tiles, f"{key}-roadsigns*"))
+    )
     if has["transport"] and sprite:
         region["road_sign_sprite"] = sprite
     if has["transport"] and os.path.exists(os.path.join(tiles, f"{key}-regulations.json")):
@@ -102,28 +118,44 @@ def manifest(site):
             # the catalog credits the authors of this source
             if env(f"{kind.upper()}_SOURCE"):
                 region[f"{kind}_source"] = env(f"{kind.upper()}_SOURCE")
-    out = {"default_region": key,
-           "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "regions": {key: region}}
+    out = {
+        "default_region": key,
+        "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "regions": {key: region},
+    }
     if has["terrain"]:
-        out.update(dem=f"tiles/{key}-terrain.pmtiles",
-                   dem_maxzoom=int(env("TERRAIN_MAXZOOM", "16")),
-                   dem_plane=plane(os.path.join(tiles, f"{key}-terrain.pmtiles")),
-                   dem_source=env("TERRAIN_SOURCE", "dmr5"),
-                   terrain_3d=True,
-                   terrain_exaggeration=TERRAIN_EXAGGERATION)
+        out.update(
+            dem=f"tiles/{key}-terrain.pmtiles",
+            dem_maxzoom=int(env("TERRAIN_MAXZOOM", "16")),
+            dem_plane=plane(os.path.join(tiles, f"{key}-terrain.pmtiles")),
+            dem_source=env("TERRAIN_SOURCE", "dmr5"),
+            terrain_3d=True,
+            terrain_exaggeration=TERRAIN_EXAGGERATION,
+        )
     return out
 
 
 def main(args):
     site = args[0] if args else "_site"
     data = manifest(site)
-    held = ("contours", "rocks", "transport", "paths", "trails", "water", "points", "ski",
-            "buildings", "boundaries", "aerial_summer", "aerial_winter")
-    if not any(k in data["regions"][data["default_region"]] for k in held) \
-            and "dem" not in data:
-        raise SystemExit(f"::error::{site}/tiles holds none of the mountain's layers – "
-                         f"nothing to package. (Did the DEM layers run?)")
+    held = (
+        "contours",
+        "rocks",
+        "transport",
+        "paths",
+        "trails",
+        "water",
+        "points",
+        "ski",
+        "buildings",
+        "boundaries",
+        "aerial_summer",
+        "aerial_winter",
+    )
+    if not any(k in data["regions"][data["default_region"]] for k in held) and "dem" not in data:
+        raise SystemExit(
+            f"::error::{site}/tiles holds none of the mountain's layers – nothing to package. (Did the DEM layers run?)"
+        )
     os.makedirs(os.path.join(site, "tiles"), exist_ok=True)
     with open(os.path.join(site, "tiles", "manifest.json"), "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
