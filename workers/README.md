@@ -1170,6 +1170,11 @@ jeden balík na jeden, aby sa dali sťahovať zvlášť:
 Belianske Tatry, Slovenský raj, Pieniny ani celé Vysoké, Nízke a Malá Fatra sa ako
 pohoria nestavajú; ich `areas` ostali na skúšobné výrezy „Build map“.
 
+Ktorý mikroregión pohorie je, nesú jeho dáta ďalej: plán ho vypíše (`microregions=SK-02`),
+manifest balíka ho dá do `regions.<pohorie>.microregions` a katalóg do
+`mountains.ranges.<pohorie>.microregions` (`["SK-02"]`) – appka tak k pohoriu nájde
+lavínovú predpoveď toho istého id, aké má bulletin Lavíny.sk.
+
 **Okraj pohoria** je tvar jeho mikroregiónu (`microregions`). Tvary berie z repozitára
 EAWS (`eaws-regions/public/micro-regions/<ISO>_micro-regions.geojson.json`, ten istý,
 z ktorého je regions.avalanches.org) a nezjednodušuje ich – susedné mikroregióny tak
