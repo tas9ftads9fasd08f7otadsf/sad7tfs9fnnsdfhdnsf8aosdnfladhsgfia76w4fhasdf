@@ -1,7 +1,8 @@
 name: Data · avalanche bulletin
 
 # Every source in config/avalanche-bulletins.json, each language, into bulletin.json at the
-# repo's root, which the app's Avalanche bulletin layer reads. Bulletins for the next day
+# repo's root, which the app's Avalanche bulletin layer reads, with the outlines of regions
+# outside EAWS in avalanche-regions/ (regions.py). Bulletins for the next day
 # come out at 17:00 and get updated in the evening, so in winter it runs hourly from 15:15
 # to 19:15 Slovak time; in summer once, at 18:15. GitHub's cron is UTC and often late, hence
 # :15; the hours cover CET and CEST, and the job "when" skips those the season leaves out.
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       commit:
-        description: "Commit bulletin.json (off: only build it and show the summary)"
+        description: "Commit bulletin.json and the outlines (off: only build them and show the summary)"
         required: false
         default: true
         type: boolean
@@ -63,6 +64,10 @@ jobs:
       - name: Download and merge
         run: python3 -u workers/avalanche/collect.py
 
+      - name: Outlines outside EAWS
+        # a service that fails leaves its file and warns; the bulletins go out regardless
+        run: python3 -u workers/avalanche/regions.py
+
       - name: What changed
         id: diff
         run: |
@@ -74,6 +79,10 @@ jobs:
           echo "bulletin.json: $(wc -c < bulletin.json) bytes"
           jq -r '.sources[] | "  \(.id): \(.status), languages \(.languages | join(", "))"' bulletin.json
           jq -r '.bulletins[] | "  \(.bulletinID[0:8]) \(.customData.RIKI.sourceID) \(.regions | length) regions, until \(.validTime.endTime)"' bulletin.json
+          if [ -n "$(git status --porcelain -- avalanche-regions)" ]; then
+            echo "regions=true" >> "$GITHUB_OUTPUT"
+            git status --short -- avalanche-regions
+          fi
           if ! git cat-file -e HEAD:bulletin.json 2>/dev/null; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "bulletin.json is new"
@@ -86,13 +95,19 @@ jobs:
           fi
 
       - name: Commit
-        if: steps.diff.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.commit)
+        if: (steps.diff.outputs.changed == 'true' || steps.diff.outputs.regions == 'true') && (github.event_name == 'schedule' || inputs.commit)
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bulletin.json
-          git commit -m "Avalanche bulletin of $(jq -r .generatedAt bulletin.json)"
+          message="Avalanche bulletin of $(jq -r .generatedAt bulletin.json)"
+          if [ "${{ steps.diff.outputs.changed }}" != "true" ]; then
+            # outlines alone: a bulletin.json that only changed its time stays out
+            git checkout -- bulletin.json 2>/dev/null || true
+            message="Avalanche region outlines of $(date -u +%Y-%m-%d)"
+          fi
+          git add bulletin.json avalanche-regions
+          git commit -m "$message"
           # master may move while the run downloads; take it and try again
           for attempt in 1 2 3 4; do
             if git push origin HEAD:master; then
