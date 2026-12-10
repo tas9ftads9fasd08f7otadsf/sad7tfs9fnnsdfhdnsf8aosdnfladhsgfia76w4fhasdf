@@ -336,7 +336,9 @@ class Live(unittest.TestCase):
             outline.dated(ARAGON["url"], "ES-AR", ["de"]),
             {"de": "https://ar.test/{date}/{date}_ES-AR_de_CAAMLv6.json"},
         )
-        self.assertEqual(outline.dated({"api:date": "https://a.test/{date}"}, "X", ["sk"]), {"sk": "https://a.test/{date}"})
+        self.assertEqual(
+            outline.dated({"api:date": "https://a.test/{date}"}, "X", ["sk"]), {"sk": "https://a.test/{date}"}
+        )
         self.assertEqual(outline.dated({"api:date": "https://a.test/{date}"}, "X", ["sk", "en"]), {})
         self.assertEqual(outline.dated({}, "X", ["sk"]), {})
 
