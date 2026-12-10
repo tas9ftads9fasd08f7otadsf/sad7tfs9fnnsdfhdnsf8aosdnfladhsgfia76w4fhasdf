@@ -25,17 +25,17 @@ on:
       mountain:
         description: "Which range (maps.mountains.ranges of config/map-settings.json); `all` builds every range"
         required: true
-        default: vysoke_tatry
+        default: vysoke_tatry_zapad
         type: choice
         options:
-          - vysoke_tatry
-          - belianske_tatry
+          - vysoke_tatry_vychod
+          - vysoke_tatry_zapad
           - zapadne_tatry
-          - nizke_tatry
-          - mala_fatra
+          - nizke_tatry_vychod
+          - nizke_tatry_zapad
           - velka_fatra
-          - slovensky_raj
-          - pieniny
+          - krivanska_mala_fatra
+          - lucanska_mala_fatra
           - all
       rebuild:
         description: "Compute a layer anew even when it is cached"

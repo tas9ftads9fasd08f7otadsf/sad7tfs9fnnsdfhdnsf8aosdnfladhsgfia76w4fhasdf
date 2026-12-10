@@ -186,8 +186,9 @@ class Settings(unittest.TestCase):
         self.assertIn("| `contour_source` | `dmr5` | defaults |", summary)
 
     def test_a_range_says_where_its_values_came_from(self):
-        r, summary = self.settings(OPT_REGION="", OPT_MOUNTAIN="vysoke_tatry",
-                                   INPUTS_JSON='{"mountain": "vysoke_tatry"}',
+        # 665 the ranges are micro-regions now
+        r, summary = self.settings(OPT_REGION="", OPT_MOUNTAIN="vysoke_tatry_zapad",
+                                   INPUTS_JSON='{"mountain": "vysoke_tatry_zapad"}',
                                    WORKFLOW=".github/workflows/mountain.yml")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("| `contour_interval` | `5` | **mountains** |", summary)

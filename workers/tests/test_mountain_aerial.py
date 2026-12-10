@@ -51,22 +51,23 @@ class Aerial(unittest.TestCase):
 
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
-        bbox = [19.9, 49.09, 20.32, 49.32]
-        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke_tatry.geojson"))
+        # 665 the western high tatras, popradské pleso in, the box's north-east corner out
+        bbox = [19.95, 49.12, 20.18, 49.23]
+        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke_tatry_zapad.geojson"))
         jpeg = os.path.join(tmp, "t.jpg")
         Image.new("RGB", (256, 256), (40, 90, 40)).save(jpeg, "JPEG")
-        gerlach = (int(v) for v in aerial.lonlat_to_tile(20.134, 49.164, 14))
-        self.assertEqual(aerial.cut(jpeg, bbox, 14, *gerlach, rings), jpeg)
-        zdiar = (int(v) for v in aerial.lonlat_to_tile(20.27, 49.275, 15))
-        self.assertIsNone(aerial.cut(jpeg, bbox, 15, *zdiar, rings), "in the box, beyond the parks")
+        pleso = (int(v) for v in aerial.lonlat_to_tile(20.0763, 49.1534, 14))
+        self.assertEqual(aerial.cut(jpeg, bbox, 14, *pleso, rings), jpeg)
+        corner = (int(v) for v in aerial.lonlat_to_tile(20.17, 49.225, 15))
+        self.assertIsNone(aerial.cut(jpeg, bbox, 15, *corner, rings), "in the box, beyond the micro-region")
         with Image.open(aerial.cut(jpeg, bbox, 8, 142, 87, rings)) as got:
             alpha = got.getchannel("A")
 
             def px(lon, lat):
                 return tuple(int((v - o) * 256) for v, o in zip(aerial.lonlat_to_tile(lon, lat, 8), (142, 87)))
 
-            self.assertEqual(alpha.getpixel(px(20.134, 49.164)), 255)
-            self.assertEqual(alpha.getpixel(px(20.27, 49.275)), 0)
+            self.assertEqual(alpha.getpixel(px(20.0763, 49.1534)), 255)
+            self.assertEqual(alpha.getpixel(px(20.17, 49.225)), 0)
 
     class _Cache:
         def __init__(self, root):
@@ -84,18 +85,19 @@ class Aerial(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         cache = self._Cache(tmp)
-        bbox = [19.9, 49.09, 20.32, 49.32]
-        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke_tatry.geojson"))
-        gerlach = tuple(int(v) for v in aerial.lonlat_to_tile(20.134, 49.164, 15))
-        zdiar = tuple(int(v) for v in aerial.lonlat_to_tile(20.27, 49.275, 15))
-        for x, y in (gerlach, zdiar):
+        # 665 the western high tatras, popradské pleso in, the box's north-east corner out
+        bbox = [19.95, 49.12, 20.18, 49.23]
+        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke_tatry_zapad.geojson"))
+        pleso = tuple(int(v) for v in aerial.lonlat_to_tile(20.0763, 49.1534, 15))
+        corner = tuple(int(v) for v in aerial.lonlat_to_tile(20.17, 49.225, 15))
+        for x, y in (pleso, corner):
             self.marker(cache, 15, x, y)
-        x0, y0 = min(gerlach[0], zdiar[0]), min(gerlach[1], zdiar[1])
-        x1, y1 = max(gerlach[0], zdiar[0]) + 1, max(gerlach[1], zdiar[1]) + 1
+        x0, y0 = min(pleso[0], corner[0]), min(pleso[1], corner[1])
+        x1, y1 = max(pleso[0], corner[0]) + 1, max(pleso[1], corner[1]) + 1
         asked = aerial.ask_again(cache, 15, x0, y0, x1, y1, lambda z, x, y: aerial.needed(bbox, z, x, y, rings))
         self.assertEqual(asked, 1)
-        self.assertFalse(os.path.exists(cache.path(15, *gerlach)), "AGgE: a hole stays a hole")
-        self.assertTrue(os.path.exists(cache.path(15, *zdiar)), "beyond the parks is asked every run")
+        self.assertFalse(os.path.exists(cache.path(15, *pleso)), "AGgE: a hole stays a hole")
+        self.assertTrue(os.path.exists(cache.path(15, *corner)), "beyond the micro-region is asked every run")
 
     @needs("PIL")
     def test_a_tile_the_server_lacks_is_its_parent_enlarged(self):

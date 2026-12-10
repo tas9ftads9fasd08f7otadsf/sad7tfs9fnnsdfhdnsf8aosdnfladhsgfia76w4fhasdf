@@ -97,14 +97,8 @@ def pieces(geom):
     return [p for p in getattr(geom, "geoms", [geom]) if p.geom_type == "Polygon"]
 
 
-def leftover(piece, other):
-    """The largest part of `piece` outside `other`: the strips a cut leaves beside it are not the range."""
-    rest = pieces(piece.difference(other))
-    return max(rest, key=lambda p: p.area) if rest else piece.difference(other)
-
-
-def outline(areas, bbox, relations, coverage=None, model=MODEL, without=(), regions=()):
-    """The areas' union (or the box) in `bbox` and `coverage`, less `without`; None when it is the box.
+def outline(areas, bbox, relations, coverage=None, model=MODEL, regions=()):
+    """The areas' union (or the box) in `bbox` and `coverage`; None when that is the box.
 
     `relations` or `regions` (micro-region ids) name where the areas came from.
     """
@@ -115,17 +109,16 @@ def outline(areas, bbox, relations, coverage=None, model=MODEL, without=(), regi
     cut = unary_union([shape(a) for a in areas]).intersection(frame) if areas else frame
     if coverage is not None:
         cut = cut.intersection(shape(coverage))
-    if without:
-        cut = unary_union([leftover(p, unary_union([shape(w) for w in without])) for p in pieces(cut)])
     parts = [p for p in pieces(cut) if km2(p) >= MIN_KM2]
     if not parts:
         raise SystemExit(
             f"::error::Nothing of {regions or relations or 'the box'} {bbox} lies inside {model}'s coverage."
         )
     whole = unary_union(parts)
-    if not areas and not without and whole.area >= WHOLE * frame.area:
+    if not areas and whole.area >= WHOLE * frame.area:
         return None
-    shaped = whole.simplify(TOLERANCE, preserve_topology=True)
+    # neighbouring micro-regions share their border only while neither is simplified
+    shaped = whole if regions else whole.simplify(TOLERANCE, preserve_topology=True)
     geom = json.loads(json.dumps(mapping(shaped)), parse_float=lambda v: round(float(v), 6))
     return {
         "type": "FeatureCollection",
@@ -169,13 +162,24 @@ def main():
         raise SystemExit(f"::error::Name a range of `maps.mountains.ranges`, or --all: {', '.join(sorted(mountains))}.")
     covered = map_settings.dem_sources()[MODEL].get("coverage_osm")
     coverage = fetch(covered) if covered else None
-    for key in sorted(keys, key=lambda k: bool(mountains[k].get("without"))):
+    for key in keys:
         write(key, shaped(key, mountains, areas, coverage))
+    if args.all:
+        retire(mountains)
     return 0
 
 
+def retire(mountains):
+    """Delete the outlines of ranges the settings no longer have."""
+    for name in sorted(os.listdir(OUTLINES)) if os.path.isdir(OUTLINES) else []:
+        key, ext = os.path.splitext(name)
+        if ext == ".geojson" and key not in mountains:
+            os.remove(os.path.join(OUTLINES, name))
+            print(f"{key}: no longer a range, its outline deleted")
+
+
 def shaped(key, mountains, areas, coverage):
-    """A range's outline from its settings: micro-regions over OSM relations, less the ranges it leaves out."""
+    """A range's outline from its settings: its micro-regions over OSM relations."""
     entry = mountains[key]
     bbox = [float(v) for v in areas[entry["area"]]["bbox"]]
     relations = [int(r) for r in entry.get("outline") or []]
@@ -186,20 +190,7 @@ def shaped(key, mountains, areas, coverage):
             print(f"::warning::{key}: micro-region {i} reaches past its box {bbox}; the box cuts it.")
     else:
         found = [fetch(r) for r in relations]
-    without = [drawn(w, mountains, areas) for w in entry.get("without") or []]
-    return outline(found, bbox, relations, coverage, without=without, regions=ids)
-
-
-def drawn(key, mountains, areas):
-    """Another range's drawn outline: its file, written before this one, else its box."""
-    if key not in mountains:
-        raise SystemExit(f"::error::`without` names {key}, which isn't a range.")
-    path = path_for(key)
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)["features"][0]["geometry"]
-    w, s, e, n = (float(v) for v in areas[mountains[key]["area"]]["bbox"])
-    return {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
+    return outline(found, bbox, relations, coverage, regions=ids)
 
 
 if __name__ == "__main__":

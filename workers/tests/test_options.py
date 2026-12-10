@@ -50,7 +50,8 @@ class Options(unittest.TestCase):
         self.assertEqual((v["terrain_advanced"], v["terrain_advanced_maxzoom"]), ("true", "16"))
         v, _ = self.ok("--region=praha", **FROM_SETTINGS)
         self.assertEqual(v["terrain_advanced"], "false")
-        v, _ = self.ok("--mountain=mala_fatra", **FROM_SETTINGS)
+        # 665 the ranges are micro-regions now
+        v, _ = self.ok("--mountain=lucanska_mala_fatra", **FROM_SETTINGS)
         self.assertEqual(v["terrain_advanced"], "false")
         v, _ = self.ok("--region=bratislavsky", "--options=terrain_advanced=false", **FROM_SETTINGS)
         self.assertEqual(v["terrain_advanced"], "false")
@@ -89,7 +90,8 @@ class Options(unittest.TestCase):
         self.assertEqual((v["contour_source"], v["terrain"], v["rock_slope"]), ("dmr5", "true", "50"))
 
     def test_a_range_takes_the_mountain_category(self):
-        v, _ = self.ok("--mountain=vysoke_tatry", **FROM_SETTINGS)
+        # 665 the ranges are micro-regions now
+        v, _ = self.ok("--mountain=vysoke_tatry_zapad", **FROM_SETTINGS)
         self.assertEqual((v["contour_interval"], v["terrain_maxzoom"], v["size_limit_mb"]), ("5", "17", "2000"))
         self.assertEqual((v["aerial_summer"], v["aerial_winter"]), ("ofmozaika_sk", ""))
         self.assertTrue(v["aerial_summer_url"].endswith("{z}/{x}/{y}.jpg"))
@@ -118,14 +120,15 @@ class Options(unittest.TestCase):
         self.assertEqual((v["rocks_rebuild"], v["terrain_rebuild"]), ("true", "false"))
 
     def test_a_mountain_downloads_its_photos_anew(self):
+        # 665 the ranges are micro-regions now
         for rebuild, aerial, rocks in (
             ("aerial", "true", "false"),
             ("everything", "true", "true"),
             ("rocks", "false", "true"),
         ):
-            v, _ = self.ok("--mountain=vysoke_tatry", f"--rebuild={rebuild}", **FROM_SETTINGS)
+            v, _ = self.ok("--mountain=vysoke_tatry_zapad", f"--rebuild={rebuild}", **FROM_SETTINGS)
             self.assertEqual((v["aerial_rebuild"], v["rocks_rebuild"]), (aerial, rocks), rebuild)
-        _, said = self.ok("--mountain=vysoke_tatry", "--rebuild=aerial", **FROM_SETTINGS)
+        _, said = self.ok("--mountain=vysoke_tatry_zapad", "--rebuild=aerial", **FROM_SETTINGS)
         self.assertIn("recomputed: aerial\n", said)
 
     def test_a_region_has_no_photos_to_rebuild(self):
