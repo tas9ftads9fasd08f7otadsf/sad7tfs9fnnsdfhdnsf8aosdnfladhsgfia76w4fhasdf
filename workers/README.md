@@ -1124,18 +1124,21 @@ väčšie pohorie, ktoré sa doňho nezmestí, skončí o zoom nižšie s varova
 Výrez nesmie spadnúť na Sonnyho (`ugkk_fallback: false`): pohorie z 20 m
 modelu by nebolo jemnejšie než jeho kraj.
 
-**V katalógu je to kategória sama pre seba, nie krajina** – `mountains.ranges.vysoke_tatry`
-(id `mountains-vysoke_tatry`), lebo pohorie môže krížiť hranicu krajov aj štátov
+**V katalógu je to kategória sama pre seba, nie krajina** – `mountains.ranges.vysoke_tatry_zapad`
+(id `mountains-vysoke_tatry_zapad`), lebo pohorie môže krížiť hranicu krajov aj štátov
 (Tatry ležia v Prešovskom aj Žilinskom kraji a v Poľsku). Uzol má tvar kraja
 (`bbox`, zoomy, `tiles`, `maps`) a `country` – krajinu, z ktorej dát je. Základnú
 mapu nemá: kreslí sa sám, alebo cez kraje, ktoré pretína. Na Drive leží
 v `mountains/<pohorie>/`. Pohorie, ktoré ešte visí pod krajinou
-(`slovensko.mountains`), presunie do kategórie každý zápis katalógu (`migrate`).
+(`slovensko.mountains`), presunie do kategórie každý zápis katalógu (`migrate`). Zápis pohoria
+z katalógu zahodí pohoria, ktoré `maps.mountains.ranges` už nemá, aj ich testy
+(`retire_ranges`) – staré tak zmiznú, keď prichádzajú nové, a appka nezostane bez
+nich; build kraja ich nechá tak. Súbory na Drive ostanú.
 
 **Pohorie končí tam, kde výškový model.** DMR 5.0 je len Slovensko, a tak
 pohorie, ktoré cez hranicu siaha, končí na nej: jeho okraj je orezaný na pokrytie
 modelu (`coverage_osm` v `sources.dem` nastavení, relácia Slovenska 14296). Vysoké
-a Západné Tatry aj Pieniny tak nemajú poľskú stranu z 20 m modelu, ktorá by
+a Západné Tatry tak nemajú poľskú stranu z 20 m modelu, ktorá by
 vedľa lidaru vyzerala ako iná mapa. V `maps.mountains.ranges` nastavení majú `countries` (ISO)
 a `osm` – výrezy osm.fr, z ktorých sa robia OSM vrstvy; `workers/mountain/pbf.sh`
 každý oreže na bbox a zlúči ich (`osmium merge` nechá cestu na hranici raz), keď
@@ -1153,12 +1156,39 @@ bbox (`--edge=1`, `-e1`), aby ho aplikácia mohla odrezať presne na čiare bbox
 `ugkk-vysoke_tatry.tif` bol z menšieho bboxu – nový urobí „Data · DMR 5.0“
 s `area: vysoke_tatry`, dovtedy pás pri hranici dopĺňa Sonny.
 
-**Okraj pohoria.** Pohorie s `outline` v `maps.mountains.ranges` nastavení nekončí na obdĺžniku
-bboxu, ale na hranici území z OSM: Vysoké Tatry na hranici TANAP-u (relácia
-6757027), orezanej na bbox a na pokrytie DMR 5.0. `workers/mountain/outline.py
---all` urobí okraj každého pohoria: územia z OSM (alebo bbox), v bboxe a v pokrytí
-modelu; stiahne ich z Nominatimu, zahodí ostrovčeky pod 1 km², zjednoduší na
-~11 m a zapíše do `workers/data/outlines/<pohorie>.geojson` (v repozitári, aby bol
+**Pohorie je lavínový mikroregión.** Balíky sú presne mikroregióny Lavíny.sk z EAWS,
+jeden balík na jeden, aby sa dali sťahovať zvlášť:
+
+| pohorie | mikroregión |
+|---|---|
+| `vysoke_tatry_vychod` | SK-01 Vysoké Tatry – východ (aj Belianske Tatry) |
+| `vysoke_tatry_zapad` | SK-02 Vysoké Tatry – západ |
+| `zapadne_tatry` | SK-03 Západné Tatry |
+| `nizke_tatry_vychod` | SK-04 Nízke Tatry – východ |
+| `nizke_tatry_zapad` | SK-05 Nízke Tatry – západ |
+| `velka_fatra` | SK-06 Veľká Fatra |
+| `krivanska_mala_fatra` | SK-07 Krivánska Malá Fatra |
+| `lucanska_mala_fatra` | SK-08 Lúčanská Malá Fatra |
+
+Belianske Tatry, Slovenský raj, Pieniny ani celé Vysoké, Nízke a Malá Fatra sa ako
+pohoria nestavajú; ich `areas` ostali na skúšobné výrezy „Build map“.
+
+Ktorý mikroregión pohorie je, nesú jeho dáta ďalej: plán ho vypíše (`microregions=SK-02`),
+manifest balíka ho dá do `regions.<pohorie>.microregions` a katalóg do
+`mountains.ranges.<pohorie>.microregions` (`["SK-02"]`) – appka tak k pohoriu nájde
+lavínovú predpoveď toho istého id, aké má bulletin Lavíny.sk.
+
+**Okraj pohoria** je tvar jeho mikroregiónu (`microregions`). Tvary berie z repozitára
+EAWS (`eaws-regions/public/micro-regions/<ISO>_micro-regions.geojson.json`, ten istý,
+z ktorého je regions.avalanches.org) a nezjednodušuje ich – susedné mikroregióny tak
+zdieľajú hranicu bod po bode a neprekryjú sa (zjednodušené každý zvlášť sa prekrývali
+o 1 700 m²). Pohorie bez mikroregiónu môže mať `outline`, hranicu územia z OSM, a bez
+oboch je bbox. Výrez (`area`) má každé pohorie vlastný, na mieru mikroregiónu; keby
+ho mikroregión presahoval, výrez ho oreže a `outline.py` varuje.
+`workers/mountain/outline.py --all` urobí okraj každého pohoria: mikroregión, územia
+z OSM alebo bbox, v bboxe a v pokrytí modelu (relácia Slovenska z Nominatimu),
+zahodí ostrovčeky pod 1 km², územia z OSM zjednoduší na ~11 m, zapíše do
+`workers/data/outlines/<pohorie>.geojson` (v repozitári, aby bol
 build opakovateľný). Pohorie celé v pokrytí a bez území súbor nemá – je to bbox. Plán z nej spraví `data/region.geojson`
 a `.poly`, takže výškový model, vrstevnice, skaly aj OSM vrstvy sa orežú na ňu;
 letecké snímky orezáva `aerial.py --poly`. Kľúč výškových vrstiev (`shapekey`)

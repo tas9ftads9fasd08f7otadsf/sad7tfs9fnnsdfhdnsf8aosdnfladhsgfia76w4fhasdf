@@ -420,9 +420,11 @@
         "  area       the cut-out in `areas` – its name, bbox and DMR 5.0 at 1 m",
         "  countries  ISO codes of every country it lies in",
         "  osm        osm.fr extracts below `/extracts/`, cut to the bbox and merged",
-        "  outline    OSM relations (TANAP) whose areas inside the bbox are its edge;",
+        "  microregions  the EAWS avalanche micro-region it is (lavíny.sk SK-01 …), its edge;",
+        "             its `area` box must hold it",
+        "  outline    else OSM relations (TANAP) whose areas inside the bbox are its edge;",
         "             `workers/mountain/outline.py --all` writes every range's edge, its",
-        "             areas and box within DMR 5.0, to `outlines/<range>.geojson`",
+        "             region, areas or box within DMR 5.0, to `outlines/<range>.geojson`",
         "  settings   what it is built with, over `maps.mountains.settings` and `defaults`"
       ],
       "settings": {
@@ -435,35 +437,37 @@
         "aerial_summer": "ofmozaika_sk"
       },
       "ranges": {
-        "vysoke_tatry": {
+        "vysoke_tatry_vychod": {
           "country": "slovensko",
-          "area": "vysoke_tatry",
+          "area": "vysoke_tatry_vychod",
           "countries": [
             "SK"
           ],
           "osm": [
             "europe/slovakia-latest"
           ],
-          "outline": [
-            6757027
+          "microregions": [
+            "SK-01"
           ],
           "settings": {
             "aerial_maxzoom": 18
           }
         },
-        "belianske_tatry": {
+        "vysoke_tatry_zapad": {
           "country": "slovensko",
-          "area": "belianske_tatry",
+          "area": "vysoke_tatry_zapad",
           "countries": [
             "SK"
           ],
           "osm": [
             "europe/slovakia-latest"
           ],
-          "outline": [
-            18404814
+          "microregions": [
+            "SK-02"
           ],
-          "settings": {}
+          "settings": {
+            "aerial_maxzoom": 18
+          }
         },
         "zapadne_tatry": {
           "country": "slovensko",
@@ -474,33 +478,36 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "outline": [
-            1757833
+          "microregions": [
+            "SK-03"
           ],
           "settings": {}
         },
-        "nizke_tatry": {
+        "nizke_tatry_vychod": {
           "country": "slovensko",
-          "area": "nizke_tatry",
+          "area": "nizke_tatry_vychod",
           "countries": [
             "SK"
           ],
           "osm": [
             "europe/slovakia-latest"
           ],
-          "outline": [
-            1934502
+          "microregions": [
+            "SK-04"
           ],
           "settings": {}
         },
-        "mala_fatra": {
+        "nizke_tatry_zapad": {
           "country": "slovensko",
-          "area": "mala_fatra",
+          "area": "nizke_tatry_zapad",
           "countries": [
             "SK"
           ],
           "osm": [
             "europe/slovakia-latest"
+          ],
+          "microregions": [
+            "SK-05"
           ],
           "settings": {}
         },
@@ -513,27 +520,36 @@
           "osm": [
             "europe/slovakia-latest"
           ],
+          "microregions": [
+            "SK-06"
+          ],
           "settings": {}
         },
-        "slovensky_raj": {
+        "krivanska_mala_fatra": {
           "country": "slovensko",
-          "area": "slovensky_raj",
+          "area": "krivanska_mala_fatra",
           "countries": [
             "SK"
           ],
           "osm": [
             "europe/slovakia-latest"
           ],
+          "microregions": [
+            "SK-07"
+          ],
           "settings": {}
         },
-        "pieniny": {
+        "lucanska_mala_fatra": {
           "country": "slovensko",
-          "area": "pieniny",
+          "area": "lucanska_mala_fatra",
           "countries": [
             "SK"
           ],
           "osm": [
             "europe/slovakia-latest"
+          ],
+          "microregions": [
+            "SK-08"
           ],
           "settings": {}
         }
@@ -1421,6 +1437,24 @@
         49.32
       ]
     },
+    "vysoke_tatry_vychod": {
+      "name": "Vysoké Tatry – východ",
+      "bbox": [
+        20.09,
+        49.12,
+        20.33,
+        49.28
+      ]
+    },
+    "vysoke_tatry_zapad": {
+      "name": "Vysoké Tatry – západ",
+      "bbox": [
+        19.95,
+        49.12,
+        20.18,
+        49.23
+      ]
+    },
     "belianske_tatry": {
       "name": "Belianske Tatry",
       "bbox": [
@@ -1435,7 +1469,7 @@
       "bbox": [
         19.55,
         49.1,
-        20.0,
+        20.02,
         49.32
       ]
     },
@@ -1446,6 +1480,24 @@
         48.83,
         20.2,
         49.08
+      ]
+    },
+    "nizke_tatry_vychod": {
+      "name": "Nízke Tatry – východ",
+      "bbox": [
+        19.65,
+        48.84,
+        20.25,
+        49.02
+      ]
+    },
+    "nizke_tatry_zapad": {
+      "name": "Nízke Tatry – západ",
+      "bbox": [
+        19.26,
+        48.79,
+        19.78,
+        49.05
       ]
     },
     "slovensky_raj": {
@@ -1475,13 +1527,31 @@
         49.35
       ]
     },
+    "krivanska_mala_fatra": {
+      "name": "Krivánska Malá Fatra",
+      "bbox": [
+        18.87,
+        49.12,
+        19.22,
+        49.27
+      ]
+    },
+    "lucanska_mala_fatra": {
+      "name": "Lúčanská Malá Fatra",
+      "bbox": [
+        18.58,
+        48.92,
+        18.9,
+        49.18
+      ]
+    },
     "velka_fatra": {
       "name": "Veľká Fatra",
       "bbox": [
-        18.9,
-        48.75,
-        19.32,
-        49.12
+        18.89,
+        48.78,
+        19.31,
+        49.16
       ]
     },
     "sulovske_skaly": {

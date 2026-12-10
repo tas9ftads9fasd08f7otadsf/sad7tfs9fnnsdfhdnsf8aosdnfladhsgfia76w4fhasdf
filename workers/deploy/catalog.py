@@ -247,6 +247,15 @@ def move_mountains(data):
             category.setdefault(names.RANGES, {}).setdefault(slug, mountain)
 
 
+def retire_ranges(ranges, known, building):
+    """Drop the ranges, and their tests, that the settings no longer build; the one being written stays."""
+    gone = [k for k in ranges if k != building and split_test(k)[0] not in known]
+    for key in gone:
+        del ranges[key]
+        log(f"Range {key} is no longer in `maps.mountains.ranges` – dropped from the catalog.")
+    return gone
+
+
 def migrate(data):
     """Every node of the catalog on today's keys; a run on older code may still write old ones."""
     move_mountains(data)
@@ -532,7 +541,10 @@ def write_catalog(
     if mountain:
         category = data.setdefault(names.MOUNTAINS, {})
         category["name"] = MOUNTAINS_NAME
-        node = category.setdefault(names.RANGES, {}).setdefault(cat[1], {})
+        ranges = category.setdefault(names.RANGES, {})
+        # the old ones go as the new ones come, so the app is never left without a range
+        retire_ranges(ranges, set(map_settings.mountains()), cat[1])
+        node = ranges.setdefault(cat[1], {})
         name_node(node, regions, cat[1], "mountain")
     else:
         country = data.setdefault(cat[0], {})
@@ -605,6 +617,7 @@ def write_catalog(
         "orthophoto_maxzoom",
         "orthophoto_source",
         "countries",
+        "microregions",
     ):
         if reg.get(k) is not None:
             entry[k] = reg[k]
