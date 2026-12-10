@@ -1,7 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
   "output": "bulletin.json",
-  "settings": {"timeoutSeconds": 30, "retries": 3, "retryDelaySeconds": 5, "userAgent": "riki-maps-avalanche-bulletin/1"},
+  "settings": {
+    "timeoutSeconds": 30,
+    "retries": 3,
+    "retryDelaySeconds": 5,
+    "userAgent": "riki-maps-avalanche-bulletin/1",
+    "season": ["11-01", "05-31"]
+  },
   "outline": {"url": "https://regions.avalanches.org/outline.geojson"},
   "sources": [
     {

@@ -2995,6 +2995,14 @@ najnovší deň za posledný rok (po týždňoch cez `api:date`), keď hlavný j
 služba, ktorá nikde neodpovie, ide do `unsupported`. Len 404 a 410 servera sa rátajú,
 výpadok siete nevyhodí nič; `Fetcher` 404 a 410 neopakuje.
 
+Sezóna zdroja je v configu (`season: ["11-01", "05-31"]`, `MM-DD`, cez Nový rok, keď je prvý
+deň po poslednom): v `settings` pre všetky, pri zdroji jeho vlastná. Zdroj, ktorý nedá nič, je
+`out-of-season`, nie `failed`, keď je mimo sezóny alebo keď každý jeho dokument povedal, že nič
+nemá (404, 410 alebo odpoveď bez bulletinu, napr. oznam AEMET), a vtedy nevaruje. Zdroj, ktorý
+odpovedá, no jeho najnovší bulletin je v sezóne starší než 7 dní, dostane `staleSince` (kedy
+vyšiel), `::warning::` a riadok v súhrne behu: tak sa ukáže feed, ktorý stojí (Ukrajina od
+2024-12-23, IMO od 2025-12-15).
+
 Duplicity: ten istý `bulletinID` z dvoch zdrojov (súbor AT-07 nesie aj bulletiny
 Korutánska) zostane raz, preklady sa zlúčia; mikroregión v dvoch bulletinoch
 naraz (prekrývajúca sa platnosť) zostane v bulletine služby, ktorej `regions`

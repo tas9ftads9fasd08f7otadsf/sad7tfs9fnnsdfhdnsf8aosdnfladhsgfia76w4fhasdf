@@ -17,12 +17,12 @@ napísané); odkazy na zdroje sú v §7.
 
 | zdroj | v behu | príčina | čo s tým |
 |---|---|---|---|
-| `at-03-lwd-niederosterreich`, `at-04-lwd-oberosterreich` | `failed`, 404 | sezóna nezačala: `latest` neexistuje, archív z marca 2026 áno | nie chyba; súhrn má hovoriť „mimo sezóny“ (AWW-003C) |
+| `at-03-lwd-niederosterreich`, `at-04-lwd-oberosterreich` | `failed`, 404 | sezóna nezačala: `latest` neexistuje, archív z marca 2026 áno | **hotové**: `out-of-season`, nie `failed` (AWW-003C, #669) |
 | `es-ar-centro-de-aludes-de-aragon` | `partial` | outline sľubuje 7 jazykov, Aragón dáva len `en`, `es`, `fr` | **hotové**: `outline.py` nechá len jazyky, ktoré odpovedajú (AWW-001C, #664) |
 | `it-25-so-li-aineva` | `failed`, 404 | AINEVA pre Livigno CAAML nedáva; Livigno má ALPSOLUT | **hotové**: do `unsupported` s dôvodom (AWW-001C, #664) |
-| `es-aemet` | `failed` | mimo sezóny vracia oznam bez stupňa (742 B) | nie chyba; ako AT-03 |
-| `ua-ukrhmc` | `ok`, 0 bulletinov | `_attns-snigo.json` má `"UPD":"23.12.2024"`: feed stojí dva roky | zistiť nový zdroj (`meteo.gov.ua/…/Sniholavinni-poperedzhennya`), do tej doby hlásiť (AWW-003C) |
-| `is-imo` | `ok`, 0 bulletinov | XML má `update_time` 2025-12-15: stojí rok, IMO na webe varuje ďalej | nájsť nové API IMO, do tej doby hlásiť (AWW-003C) |
+| `es-aemet` | `failed` | mimo sezóny vracia oznam bez stupňa (742 B) | **hotové**: ako AT-03 (#669) |
+| `ua-ukrhmc` | `ok`, 0 bulletinov | `_attns-snigo.json` má `"UPD":"23.12.2024"`: feed stojí dva roky | **nahlásené**: `staleSince` 2024-12-23 a `::warning::` (#669). Stránka `meteo.gov.ua/ua/Sniholavinni-poperedzhennya` už číta `_attns-snigolav.json` (`UPD` 2026-09-01, 2026-12-10 prázdny `OBJ`): prepnúť naň, keď v ňom budú dáta |
+| `is-imo` | `ok`, 0 bulletinov | XML má `update_time` 2025-12-15: stojí rok, IMO na webe varuje ďalej | **nahlásené**: `staleSince` 2025-12-15 (#669). Nové API: `gottvedur.is/api/avalanche/forecast/timeline` (JSON za webom, neopísané): 3 dni, 5 regiónov (SV, VN, TN, EY, AF), stupeň slovom (`Stable`…), nie číslom EAWS; nový `format` po overení stupnice |
 | Météo-France | `unsupported` | `rwg.meteofrance.com` bez kľúča 401 | oficiálne API `DPBRA` s kľúčom zadarmo (AWW-006C) |
 
 Chyba v behu dnes zmizne v súhrne; ticho stojaci feed (UA, IS) nevidno vôbec, lebo
@@ -182,7 +182,7 @@ s fixture odpovede služby z dňa, keď vznikol.
 |---|---|---|---|
 | **AWW-001C** | outline dáva len živé jazyky a služby | `outline.py`: jazyk, ktorý na `latest` dá 404, kým iný odpovedá, vynechá (Aragón `de`, `it`, `ca`, `oc`: v sezóne 2025/26 ešte boli, teraz nie); mimo sezóny rozhodne najnovší deň roka cez `api:date`; služba bez odpovede za celý rok (AINEVA pre IT-25-SO-LI) do `unsupported` | #664 |
 | **AWW-002C** | obrysy mimo EAWS z maptiles | `regions.py` píše `avalanche-regions/` (§3.2), najprv GE z avalanche.ge; maps-core `elsewhere` dostane `GE` aj šablónu pre maptiles; rikimaps posunie pin (build na Macu) | |
-| **AWW-003C** | stojaci a mimosezónny zdroj vidno | `season` v configu a schéme (schemas), `out-of-season` a „stojí od“ v `collect.py` a súhrne (§3.6); UA a IS nahlásené, ich nové API dohľadať | |
+| **AWW-003C** | stojaci a mimosezónny zdroj vidno | `season` v configu a schéme (schemas), `out-of-season` a „stojí od“ v `collect.py` a súhrne (§3.6); UA a IS nahlásené, ich nové API dohľadať | #669; schemas #89 |
 
 **Skupina 2** – API služieb (po AWW-002C)
 
@@ -228,7 +228,7 @@ bulletinom, pridá sa ako ostatné.
   Publiques BRA“ (zadarmo) založí skifahrer, kľúč pôjde do tajomstiev repa.
 - **Jeden súbor alebo viac**: pri ~2,2 MB ešte jeden; potom `bulletin-<kontinent>.json`
   a appka si vezme len ten, ktorý vidí.
-- **IMO a Ukrajina**: kam sa presunuli ich dáta (§1).
+- **IMO a Ukrajina**: IMO je na `gottvedur.is` (§1), jeho stupne slovom treba priradiť k EAWS; Ukrajina má nový feed `_attns-snigolav.json`, zatiaľ prázdny (§1).
 
 ## 7. Zdroje
 
