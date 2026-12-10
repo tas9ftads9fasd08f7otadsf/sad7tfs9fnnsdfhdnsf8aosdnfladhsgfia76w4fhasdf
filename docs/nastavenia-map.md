@@ -78,7 +78,7 @@ A voľné pole `options` dovolilo beh, ktorého nastavenia neboli nikde zapísan
         "contour_lowland_m": 0, "terrain_maxzoom": 17, "size_limit_mb": 2000,
         "aerial_summer": "ofmozaika_sk"
       },
-      "ranges": { "vysoke_tatry": { "settings": {} }, "…": {} }
+      "ranges": { "vysoke_tatry_zapad": { "settings": {} }, "…": {} }
     }
   }
 }
@@ -132,7 +132,7 @@ maps.<krajina>.regions.<kraj>.settings     maps.mountains.ranges.<pohorie>.setti
 - Neznámy kľúč na ktorejkoľvek úrovni je chyba – preklep `rock_slop` by sa
   inak potichu zdedil z `defaults`.
 - Každá hodnota si pamätá, odkiaľ prišla (`defaults`, `cesko`,
-  `slovensko › zilinsky`, `mountains`, `mountains › vysoke_tatry`).
+  `slovensko › zilinsky`, `mountains`, `mountains › vysoke_tatry_zapad`).
 
 ## 4. Formuláre
 
