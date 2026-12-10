@@ -7,6 +7,7 @@ config/avalanche-bulletins.json
   → merged by bulletin       the primary language's bulletin, the others' words in `translations`
   → EAWS region names        for documents that name no region (CAAML v5)
   → duplicates left out      a bulletin or a region told twice; the region's own service wins
+  → each source's state      out of season, or stale since its newest bulletin in season
   → bulletin.json            a CAAML v6 collection any v6 reader takes, with the run's sources
 
 python3 workers/avalanche/collect.py [--config=config/avalanche-bulletins.json] [--out=bulletin.json]
@@ -27,6 +28,8 @@ VERSION = 1
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TEXT_KEYS = ("highlights", *caaml.TEXT_GROUPS)
 SCHEMA = "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json"
+STALE_DAYS = 7
+NOTHING = "no bulletins in the document"
 
 
 def log(message):
@@ -84,13 +87,13 @@ def fetch_documents(source, fetch, today=None):
             for each in addresses(url, source.get("microRegions")):
                 bulletins += caaml.parse(fetch(each), fmt, lang)
             if not bulletins:
-                raise caaml.CaamlError("no bulletins in the document")
+                raise caaml.CaamlError(NOTHING)
             parsed[lang] = bulletins
             entry.update(status="ok", bulletins=len(bulletins))
             log(f"    ✔ {lang}: {len(bulletins)} bulletins ({fmt or 'told from the document'})")
         except (OSError, caaml.CaamlError) as exc:
-            entry.update(status="failed", error=str(exc)[:300])
-            log(f"::warning::{source['id']} {lang}: {exc}")
+            entry.update(status="failed", error=str(exc)[:300], nothing=missing(exc) or str(exc) == NOTHING)
+            log(f"    ✘ {lang}: {exc}")
         documents.append(entry)
     return parsed, documents
 
@@ -100,6 +103,30 @@ def addresses(url, micro_regions):
     if "{micro_region}" not in url:
         return [url]
     return [url.replace("{micro_region}", m) for m in micro_regions or []]
+
+
+def in_season(season, day):
+    """Whether `day` (YYYY-MM-DD) lies in `[first, last]` (MM-DD), over New Year where first > last."""
+    if not season:
+        return True
+    first, last, md = season[0], season[1], day[5:10]
+    return first <= md <= last if first <= last else md >= first or md <= last
+
+
+def newest(parsed):
+    """When the newest bulletin of every language read was published, or None."""
+    times = [
+        b.get("publicationTime") or (b.get("validTime") or {}).get("startTime") for bs in parsed.values() for b in bs
+    ]
+    return max((t for t in times if t), default=None)
+
+
+def stale_since(published, now):
+    """`published` if it is over STALE_DAYS before `now`: the feed answers but stands still."""
+    if not published:
+        return None
+    cutoff = datetime.datetime.strptime(now, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(days=STALE_DAYS)
+    return published if published < cutoff.strftime("%Y-%m-%dT%H:%M:%SZ") else None
 
 
 def current(bulletins, now):
@@ -218,6 +245,8 @@ def build(config, fetch, previous=None, now=None):
         started = time.monotonic()
         log(f"::group::{source['id']} – {source.get('name', '')}")
         parsed, documents = fetch_documents(source, fetch, now[:10])
+        nothing = [d.pop("nothing", False) for d in documents]
+        season = in_season(source.get("season") or config.get("settings", {}).get("season"), now[:10])
         ok = [d["language"] for d in documents if d["status"] == "ok"]
         keys = ("id", "name", "provider", "website", "licence", "countries", "regions")
         entry = {k: source[k] for k in keys if k in source}
@@ -225,6 +254,10 @@ def build(config, fetch, previous=None, now=None):
             names = region_names(source, ok, fetch) if needs_names(parsed) else {}
             found = current(merge(source, parsed, names), now)
             entry["status"] = "ok" if len(ok) == len(documents) else "partial"
+            since = stale_since(newest(parsed), now) if season else None
+            if since:
+                entry["staleSince"] = since
+                log(f"::warning::{source['id']}: stale since {since[:10]}, its newest bulletin")
             bulletins += found
             regions = {r["regionID"] for b in found for r in b["regions"]}
             unnamed = sorted({r["regionID"] for b in found for r in b["regions"] if not r.get("name")})
@@ -233,9 +266,17 @@ def build(config, fetch, previous=None, now=None):
             log(f"  {len(found)} bulletins over {len(regions)} regions, languages {', '.join(ok)}")
         else:
             kept = carry_over(previous, source["id"], now)
-            entry["status"] = "stale" if kept else "failed"
             bulletins += kept
-            log(f"::warning::{source['id']}: every document failed; kept {len(kept)} still valid from before")
+            if not season or all(nothing):
+                entry["status"] = "out-of-season"
+                log(f"  out of season: {'nothing published' if season else 'outside its season'}; kept {len(kept)}")
+            else:
+                entry["status"] = "stale" if kept else "failed"
+                log(f"::warning::{source['id']}: every document failed; kept {len(kept)} still valid from before")
+        if entry["status"] != "out-of-season":
+            for d in documents:
+                if d["status"] == "failed":
+                    log(f"::warning::{source['id']} {d['language']}: {d['error']}")
         entry.update(languages=ok, documents=documents)
         sources.append(entry)
         log(f"  done in {time.monotonic() - started:.1f} s")
@@ -350,12 +391,21 @@ def summary(doc):
         f"Generated {doc['generatedAt']}: {len(doc['bulletins'])} bulletins, "
         f"languages {', '.join(doc['languages']) or 'none'}.",
         "",
+    ]
+    stale = [f"{s['id']} since {s['staleSince'][:10]}" for s in doc["sources"] if s.get("staleSince")]
+    resting = [s["id"] for s in doc["sources"] if s["status"] == "out-of-season"]
+    if stale:
+        lines += [f"Stale (answering, nothing new for over {STALE_DAYS} days in season): {', '.join(stale)}.", ""]
+    if resting:
+        lines += [f"Out of season: {', '.join(resting)}.", ""]
+    lines += [
         "| Source | Status | Language | Format | Bulletins | Note |",
         "|---|---|---|---|---|---|",
     ]
     for s in doc["sources"]:
         for d in s["documents"]:
-            note = d.get("error", "").replace("|", "\\|")
+            note = d.get("error", "") or (f"stale since {s['staleSince'][:10]}" if s.get("staleSince") else "")
+            note = note.replace("|", "\\|")
             lines.append(
                 f"| {s['id']} | {s['status']} | {d['language']} | {d['format']} | {d.get('bulletins', 0)} | {note} |"
             )
