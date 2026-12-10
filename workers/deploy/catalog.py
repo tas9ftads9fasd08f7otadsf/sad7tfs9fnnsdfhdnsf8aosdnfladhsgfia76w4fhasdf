@@ -605,6 +605,7 @@ def write_catalog(
         "orthophoto_maxzoom",
         "orthophoto_source",
         "countries",
+        "microregions",
     ):
         if reg.get(k) is not None:
             entry[k] = reg[k]
