@@ -3020,9 +3020,16 @@ mena alebo regiónov. Bulletin, ktorého platnosť skončila pred viac ako dvoma
 dňami, vypadne (IMO a Ukrajina mimo sezóny vracajú staré).
 
 Mimo EAWS je aj Avalanche Georgia (`ge-avalanche-georgia`): `avalanche.ge/api/v1/bulletins/latest`
-dáva CAAML v6 JSON po anglicky, región `GE-MM-01` (Gudauri Backcountry) aj s menom; jeho
-obrys appka berie z `avalanche.ge/api/v1/regions` (maps-core `AvalancheRegions.elsewhere`), lebo
-v repozitári regiónov EAWS nie je. Arménsko a Azerbajdžan lavínový bulletin nevydávajú (hľadané
+dáva CAAML v6 JSON po anglicky, región `GE-MM-01` (Gudauri Backcountry) aj s menom. Jeho
+obrys v repozitári regiónov EAWS nie je, preto ho [`regions.py`](avalanche/regions.py) prevezme
+z `avalanche.ge/api/v1/regions` a zapíše v tvare EAWS do
+`avalanche-regions/GE_micro-regions.geojson.json` (`id`, `start_date`, `end_date`, MultiPolygon,
+súradnice na 6 desatinných miest); appka ho odtiaľ berie cez maps-core
+`AvalancheRegions.elsewhere`. Súbor sa zmení len pri zmene obrysu: prekreslený alebo zmiznutý
+región dostane `end_date` dňa, nový obrys začne v ten deň a región videný prvý raz má
+`start_date` `2000-01-01`, lebo jeho skutočný začiatok nepoznáme. Služba, ktorá neodpovie
+alebo nedá žiadny polygón, súbor nechá, ako bol. Ďalšia služba mimo EAWS je riadok v
+`OUTLINES` s vlastnou funkciou na čítanie. Arménsko a Azerbajdžan lavínový bulletin nevydávajú (hľadané
 v decembri 2026): ich hydrometeorologické služby dávajú len všeobecné výstrahy pred počasím,
 v ktorých lavíny spomenú slovom, bez stupňa a regiónov. Služby vo svete a plán ich
 pridania: [`docs/avalanche-worldwide.md`](../docs/avalanche-worldwide.md).
