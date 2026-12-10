@@ -181,7 +181,7 @@ s fixture odpovede služby z dňa, keď vznikol.
 | krok | čo | ako | PR |
 |---|---|---|---|
 | **AWW-001C** | outline dáva len živé jazyky a služby | `outline.py`: jazyk, ktorý na `latest` dá 404, kým iný odpovedá, vynechá (Aragón `de`, `it`, `ca`, `oc`: v sezóne 2025/26 ešte boli, teraz nie); mimo sezóny rozhodne najnovší deň roka cez `api:date`; služba bez odpovede za celý rok (AINEVA pre IT-25-SO-LI) do `unsupported` | #664 |
-| **AWW-002C** | obrysy mimo EAWS z maptiles | `regions.py` píše `avalanche-regions/` (§3.2), najprv GE z avalanche.ge; maps-core `elsewhere` dostane `GE` aj šablónu pre maptiles; rikimaps posunie pin (build na Macu) | |
+| **AWW-002C** | obrysy mimo EAWS z maptiles | `regions.py` píše `avalanche-regions/` (§3.2), najprv GE z avalanche.ge; maps-core `elsewhere` dostane `GE` aj šablónu pre maptiles; rikimaps posunie pin (build na Macu) | #668, #670 (workflow); maps-core #223; rikimaps #4434 |
 | **AWW-003C** | stojaci a mimosezónny zdroj vidno | `season` v configu a schéme (schemas), `out-of-season` a „stojí od“ v `collect.py` a súhrne (§3.6); UA a IS nahlásené, ich nové API dohľadať | |
 
 **Skupina 2** – API služieb (po AWW-002C)
