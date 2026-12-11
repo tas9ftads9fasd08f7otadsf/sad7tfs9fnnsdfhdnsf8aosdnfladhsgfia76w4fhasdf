@@ -473,6 +473,65 @@ def aemet(data, language):
     ]
 
 
+def nac_region(feature):
+    """avalanche.org's zone as a region id, its center first: `US-NWAC-3030`; None without both."""
+    if not isinstance(feature, dict):
+        return None
+    props = feature.get("properties") if isinstance(feature.get("properties"), dict) else {}
+    center = re.sub(r"[^A-Z0-9]", "", str(props.get("center_id") or "").upper())
+    number = feature.get("id")
+    if not center or isinstance(number, bool) or not isinstance(number, int):
+        return None
+    return f"US-{center}-{number}"
+
+
+def _nac_time(value):
+    """A map-layer time as UTC ISO 8601: it names no zone, and is UTC (COAA issues 19 h PST, 03 UTC)."""
+    try:
+        moment = datetime.datetime.fromisoformat(str(value).strip())
+    except ValueError:
+        return None
+    if moment.tzinfo:
+        moment = moment.astimezone(datetime.timezone.utc)
+    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def nac(data, language):
+    """avalanche.org's map layer: a zone's highest level of the day, its advice and center's link."""
+    doc = _json(data)
+    if not isinstance(doc, dict) or not isinstance(doc.get("features"), list):
+        raise MappingError("no `features` list")
+    out = []
+    for f in doc["features"]:
+        rid = nac_region(f)
+        props = f.get("properties") or {} if rid else {}
+        start = _nac_time(props.get("start_date")) if props.get("start_date") else None
+        # a zone without a forecast or out of season tells nothing for a day
+        if not rid or not start or props.get("off_season") is True:
+            continue
+        end = _nac_time(props.get("end_date")) if props.get("end_date") else None
+        warning = props.get("warning") if isinstance(props.get("warning"), dict) else {}
+        nac_data = {
+            "center": props.get("center"),
+            "centerID": props.get("center_id"),
+            "centerLink": props.get("center_link"),
+            "forecast": props.get("link"),
+            "warning": bool(warning.get("product")) or None,
+        }
+        out.append(
+            {
+                "bulletinID": f"nac-{f['id']}-{start}",
+                "publicationTime": start,
+                "validTime": valid(start, end if end and end > start else None),
+                "regions": [region(rid, text(props.get("name")))],
+                "dangerRatings": rating(props.get("danger_level")),
+                "travelAdvisory": comment(props.get("travel_advice")),
+                "customData": {"NAC": {k: v for k, v in nac_data.items() if v}},
+            }
+        )
+    return out
+
+
 FORMATS = {
     "hscr-json": hscr,
     "sais-json": sais,
@@ -485,4 +544,5 @@ FORMATS = {
     "meteomont-json": meteomont,
     "ukrhmc-json": ukrhmc,
     "aemet-xml": aemet,
+    "nac-json": nac,
 }
