@@ -226,8 +226,8 @@ bulletinom, pridá sa ako ostatné.
   AWW-007C a hneď pri Gruzínsku.
 - **Kľúč Météo-France**: účet na `portail-api.meteofrance.fr` a predplatné „Données
   Publiques BRA“ (zadarmo) založí skifahrer, kľúč pôjde do tajomstiev repa.
-- **Jeden súbor alebo viac**: pri ~2,2 MB ešte jeden; potom `bulletin-<kontinent>.json`
-  a appka si vezme len ten, ktorý vidí.
+- **Jeden súbor alebo viac**: rozhodnuté, po kontinentoch aj s obrysmi a týždennou
+  pipeline obrysov: plán [`avalanche-continents.md`](avalanche-continents.md) (`AVK`).
 - **IMO a Ukrajina**: IMO je na `gottvedur.is` (§1), jeho stupne slovom treba priradiť k EAWS; Ukrajina má nový feed `_attns-snigolav.json`, zatiaľ prázdny (§1).
 
 ## 7. Zdroje
