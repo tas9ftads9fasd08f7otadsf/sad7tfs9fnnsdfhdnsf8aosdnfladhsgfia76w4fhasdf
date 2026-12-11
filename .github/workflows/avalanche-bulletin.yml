@@ -4,12 +4,14 @@ name: Data · avalanche bulletin
 # repo's root, which the app's Avalanche bulletin layer reads, with the outlines of regions
 # outside EAWS in avalanche-regions/ (regions.py). Bulletins for the next day
 # come out at 17:00 and get updated in the evening, so in winter it runs hourly from 15:15
-# to 19:15 Slovak time; in summer once, at 18:15. GitHub's cron is UTC and often late, hence
-# :15; the hours cover CET and CEST, and the job "when" skips those the season leaves out.
+# to 19:15 Slovak time; in summer at 18:15, and at 12:15 and 20:15 UTC for the south's
+# winter (Bariloche issues by 13 UTC, New Zealand near 19 UTC). GitHub's cron is UTC and
+# often late, hence :15; the hours cover CET and CEST, and the job "when" skips those the
+# season leaves out.
 
 on:
   schedule:
-    - cron: "15 13-18 * * *"
+    - cron: "15 12-18,20 * * *"
   workflow_dispatch:
     inputs:
       commit:
@@ -37,15 +39,17 @@ jobs:
         id: hour
         run: |
           set -euo pipefail
-          # winter skips 13 UTC (14:15); summer keeps only 16 UTC (18:15)
+          # winter runs 14-18 UTC (15:15-19:15); summer 12, 16 and 20 UTC
           utc=$(date -u +%-H)
           offset=$(TZ=Europe/Bratislava date +%z)
           echo "UTC ${utc}h, Bratislava ${offset}"
           run=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if { [ "$offset" = "+0100" ] && [ "$utc" -eq 13 ]; } || { [ "$offset" = "+0200" ] && [ "$utc" -ne 16 ]; }; then
-              run=false
-            fi
+            case "$offset $utc" in
+              "+0100 14" | "+0100 15" | "+0100 16" | "+0100 17" | "+0100 18") ;;
+              "+0200 12" | "+0200 16" | "+0200 20") ;;
+              *) run=false ;;
+            esac
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
 
