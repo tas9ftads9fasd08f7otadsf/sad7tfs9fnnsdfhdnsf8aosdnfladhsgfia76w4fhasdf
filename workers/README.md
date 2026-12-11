@@ -3042,6 +3042,17 @@ v decembri 2026): ich hydrometeorologické služby dávajú len všeobecné výs
 v ktorých lavíny spomenú slovom, bez stupňa a regiónov. Služby vo svete a plán ich
 pridania: [`docs/avalanche-worldwide.md`](../docs/avalanche-worldwide.md).
 
+USA číta zdroj `us-avalanche-org` (`nac-json`) z jediného opísaného API avalanche.org,
+`api.avalanche.org/v2/public/products/map-layer`: GeoJSON so zónami 29 centier, pri
+každej najvyšší stupeň dňa (`danger_level` 1–5, −1 „no rating“ je `no_rating`), vydanie
+a koniec platnosti (`start_date`, `end_date`, bez zóny, v UTC), rada na cestu
+(`travelAdvisory`) a v `customData.NAC` centrum, jeho web a odkaz na predpoveď zóny.
+Pásma a problémy v ňom nie sú: tie dáva neopísaný `product/{id}`, ten čaká na súhlas NAC.
+Zóna bez `start_date` (centrum nič nevydalo) alebo s `off_season` bulletin nedá. Región je
+`US-<centrum>-<číslo prvku>` (`US-NWAC-3030`); ten istý `map-layer` číta `regions.py`
+pre `avalanche-regions/US_micro-regions.geojson.json`, ktorý appka berie cez `elsewhere`.
+Príručka API žiada stupeň po `end_date` nekresliť a pri `extreme` hrubý červený obrys.
+
 Služby len so stránkou alebo obrázkom číta [`pages.py`](avalanche/pages.py). TOPR
 (`topr-html`, poľské Tatry PL-12: stupeň, tendencia, problémy a ich expozície z
 ružice, komentár) a ALPSOLUT pre Livigno (`livigno-html`, stupeň nad a pod hranicou

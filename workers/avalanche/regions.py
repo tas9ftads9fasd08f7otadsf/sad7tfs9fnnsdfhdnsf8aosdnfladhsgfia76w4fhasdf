@@ -17,6 +17,7 @@ import os
 import sys
 
 from collect import Fetcher, log
+from mapped import nac_region
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # a region seen for the first time was drawn on a day we cannot know
@@ -45,8 +46,25 @@ def avalanche_ge(data):
     return found
 
 
+def avalanche_org(data):
+    """avalanche.org's zones from its map layer, named as `nac-json` names their bulletins."""
+    root = json.loads(data)
+    if not isinstance(root, dict) or not isinstance(root.get("features"), list):
+        raise RegionsError("not a FeatureCollection")
+    found = {}
+    for feature in root["features"]:
+        rid = nac_region(feature)
+        geometry = multipolygon(feature.get("geometry")) if rid else None
+        if rid and geometry:
+            found[rid] = geometry
+    if not found:
+        raise RegionsError("no zone with a center, an id and a polygon")
+    return found
+
+
 OUTLINES = {
     "GE": {"url": "https://avalanche.ge/api/v1/regions", "read": avalanche_ge},
+    "US": {"url": "https://api.avalanche.org/v2/public/products/map-layer", "read": avalanche_org},
 }
 
 
