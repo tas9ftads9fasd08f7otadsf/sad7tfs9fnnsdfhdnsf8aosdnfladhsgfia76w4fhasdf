@@ -160,6 +160,20 @@
       "api": ["https://api.avalanche.org/v2/public/products/map-layer"]
     },
     {
+      "id": "nz-avalanche-advisory",
+      "name": "NZ Avalanche Advisory",
+      "provider": "Mountain Safety Council",
+      "website": "https://www.avalanche.net.nz",
+      "countries": ["NZ"],
+      "regions": ["NZ"],
+      "primaryLanguage": "en",
+      "season": ["01-01", "12-31"],
+      "bulletins": [
+        {"language": "en", "format": "nzaa-json", "url": "https://www.avalanche.net.nz/api/forecast/1"}
+      ],
+      "api": ["https://www.avalanche.net.nz/api/forecast/1", "https://www.avalanche.net.nz/api/region"]
+    },
+    {
       "id": "is-imo",
       "name": "IMO",
       "provider": "Veðurstofa Íslands",

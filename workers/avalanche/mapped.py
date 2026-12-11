@@ -532,6 +532,139 @@ def nac(data, language):
     return out
 
 
+# /api/region's titles of 2026-12-11; 14, "Outside Forecast Region", has no outline or forecast
+NZAA_REGIONS = {
+    1: "Tongariro",
+    2: "Taranaki",
+    4: "Arthur's Pass",
+    5: "Craigieburn Range",
+    6: "Mt Hutt",
+    7: "Aoraki/Mt Cook",
+    8: "Ohau",
+    9: "Two Thumbs",
+    10: "Queenstown",
+    11: "Wanaka",
+    12: "Fiordland",
+    13: "Nelson Lakes",
+    15: "Aspiring",
+}
+NZAA_PROBLEMS = (
+    ("storm slab", "new_snow"),
+    ("dry", "new_snow"),
+    ("wind", "wind_slab"),
+    ("persistent", "persistent_weak_layers"),
+    ("wet", "wet_snow"),
+    ("glide", "gliding_snow"),
+    ("cornice", "cornices"),
+)
+NZAA_TEXTS = {
+    "recent avalanche activity": "avalancheActivity",
+    "current snowpack conditions": "snowpackStructure",
+    "mountain weather": "weatherForecast",
+    "sliding danger": "travelAdvisory",
+}
+
+
+def nzaa_region(number):
+    """The Advisory's region number as a region id: `NZ-MSC-07`."""
+    return f"NZ-MSC-{number:02d}"
+
+
+def nzaa(data, language):
+    """NZ Avalanche Advisory: each region's newest forecast, in bands of metres; closed bands left out."""
+    doc = _json(data)
+    items = doc.get("forecasts") if isinstance(doc, dict) else None
+    if not isinstance(items, list):
+        raise MappingError("no `forecasts` list")
+    newest = {}
+    for f in items:
+        number = f.get("regionId") if isinstance(f, dict) else None
+        if number in NZAA_REGIONS and str(f.get("created") or "") > str(
+            (newest.get(number) or {}).get("created") or ""
+        ):
+            newest[number] = f
+    out = []
+    for number, f in sorted(newest.items()):
+        start = local(str(f.get("created") or ""), "Pacific/Auckland", "%Y-%m-%d %H:%M:%S")
+        ratings = _nzaa_ratings(f.get("altitudeDanger"))
+        # a closed centre (−3) tells nothing, so a forecast closed in every band gives no bulletin
+        if not start or not ratings:
+            continue
+        hours = re.match(r"\s*(\d+)\s*hrs", str(f.get("validPeriod") or ""))
+        end = None
+        if hours:
+            moment = datetime.datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ") + datetime.timedelta(hours=int(hours[1]))
+            end = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+        bulletin = {
+            "bulletinID": f"nzaa-{f.get('id')}",
+            "publicationTime": local(str(f.get("lastEdited") or ""), "Pacific/Auckland", "%Y-%m-%d %H:%M:%S") or start,
+            "validTime": valid(start, end),
+            "regions": [region(nzaa_region(number), NZAA_REGIONS[number])],
+            "dangerRatings": ratings,
+            "highlights": text(f.get("importantInformation")),
+            "avalancheProblems": [p for p in map(_nzaa_problem, f.get("avalancheDangers") or []) if p],
+        }
+        for info in f.get("additionalInformation") or []:
+            key = NZAA_TEXTS.get(str((info or {}).get("title", "")).strip().lower())
+            if key and comment(info.get("content")):
+                bulletin[key] = comment(info.get("content"))
+        own = {"confidence": f.get("confidenceLevel"), "confidenceReasons": f.get("confidenceReasons") or None}
+        bulletin["customData"] = {"NZAA": {k: v for k, v in own.items() if v}}
+        out.append(bulletin)
+    return out
+
+
+def _nzaa_ratings(bands):
+    """The bands top down: above the first's `altitudeFrom`, between, and below the second's."""
+    if not isinstance(bands, list) or not all(isinstance(b, dict) for b in bands):
+        return []
+    out = []
+    for i, band in enumerate(bands):
+        try:
+            rating = int(band.get("rating"))
+        except (TypeError, ValueError):
+            continue
+        if rating == -3:
+            continue
+        word = "no_snow" if rating == -2 else level(rating)
+        # the lowest band repeats the middle's lower bound as its own `altitudeFrom`
+        if i == len(bands) - 1 and i > 0:
+            bound = {"upperBound": _metres(bands[i - 1].get("altitudeFrom"))}
+        else:
+            bound = {"lowerBound": _metres(band.get("altitudeFrom")), "upperBound": _metres(band.get("altitudeTo"))}
+        bound = {k: v for k, v in bound.items() if v}
+        out.append({"mainValue": word, "elevation": bound} if bound else {"mainValue": word})
+    return out
+
+
+def _metres(value):
+    try:
+        return str(int(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def _nzaa_problem(p):
+    if not isinstance(p, dict):
+        return None
+    name = str((p.get("character") or {}).get("title") or "") if isinstance(p.get("character"), dict) else ""
+    kind = next((k for word, k in NZAA_PROBLEMS if word in name.lower()), None)
+    if not kind:
+        return None
+    # the aspects named under either band are the ones the problem lies on; their values say nothing
+    bands = p.get("aspects") if isinstance(p.get("aspects"), dict) else {}
+    named = {a.upper() for b in bands.values() if isinstance(b, dict) for a in b}
+    size = p.get("size")
+    own = {"name": name, "likelihood": p.get("likelihood"), "size": size, "trend": p.get("trend")}
+    return {
+        "problemType": kind,
+        "aspects": [a for a in ASPECTS if a in named],
+        "avalancheSize": size if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 5 else None,
+        "comment": text(p.get("description")),
+        "customData": {"NZAA": {k: v for k, v in own.items() if v is not None}},
+    }
+
+
 FORMATS = {
     "hscr-json": hscr,
     "sais-json": sais,
@@ -545,4 +678,5 @@ FORMATS = {
     "ukrhmc-json": ukrhmc,
     "aemet-xml": aemet,
     "nac-json": nac,
+    "nzaa-json": nzaa,
 }
