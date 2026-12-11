@@ -41,7 +41,12 @@ def zone(fid=7, center="NWAC", **props):
         "warning": {"product": None},
     }
     square = [[[-121, 45], [-120, 45], [-120, 46], [-121, 46], [-121, 45]]]
-    return {"type": "Feature", "id": fid, "properties": base | props, "geometry": {"type": "Polygon", "coordinates": square}}
+    return {
+        "type": "Feature",
+        "id": fid,
+        "properties": base | props,
+        "geometry": {"type": "Polygon", "coordinates": square},
+    }
 
 
 def layer(*features):
