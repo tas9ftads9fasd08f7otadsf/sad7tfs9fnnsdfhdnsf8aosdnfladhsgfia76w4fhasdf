@@ -202,7 +202,7 @@ s fixture odpovede služby z dňa, keď vznikol.
 | **AWW-009C** | Argentína: CIAv Bariloche | v júni overiť `www.avalanchas.com.ar/reporte/`, potom `ciav-html` ako TOPR | |
 | **AWW-010C** | Austrália: MSC | v júni overiť, či správa nesie stupeň; ak áno `msc-html`, inak nie | |
 | **AWW-011C** | India: DGRE | PDF stiahnuť v CI (z cloudu server spojenie zhodí), stupne po okresoch z farby tabuľky; obrysy okresov z OSM (`admin_level=5`) | |
-| **AWW-013C** | letné behy pre juh | `avalanche-bulletin.yml`: v lete aj 12 a 20 UTC (§3.4); PR `workflow/` | |
+| **AWW-013C** | letné behy pre juh | `avalanche-bulletin.yml`: v lete aj 12 a 20 UTC (§3.4); PR `workflow/` | #672 |
 
 **Skupina 4** – appka
 
