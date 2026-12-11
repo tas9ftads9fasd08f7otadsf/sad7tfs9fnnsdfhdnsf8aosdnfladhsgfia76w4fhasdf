@@ -191,7 +191,7 @@ s fixture odpovede služby z dňa, keď vznikol.
 | **AWW-004C** | US: 91 zón avalanche.org | `nac-json` len z opísaného `map-layer`: bulletin bez pásiem a problémov s najvyšším stupňom dňa, platnosťou zo `start_date` a `end_date`, `travel_advice` ako text a odkazom na predpoveď centra; obrysy `US` z `map-layer`. Appka podľa príručky (§2.2): po `end_date` zónu nekreslí, `extreme` hrubým červeným obrysom. Pásma a problémy z neopísaného `product/{id}` až so súhlasom NAC (§6) | #671; schemas #90; maps-core #230 |
 | **AWW-005C** | Kanada: 24 oblastí, en a fr | po písomnom súhlase (§6): `avcan-json` z `products` oboch jazykov na `avcan-services-api.prod.avalanche.ca`, `owner` ako poskytovateľ (Parks Canada, Kananaskis, Québec); obrysy `CA` z `areas` | |
 | **AWW-006C** | Francúzsko: 35 masívov | kľúč `DPBRA` ako tajomstvo `METEOFRANCE_API_KEY` v repe, `bra-xml` (BRA XML: `RISQUE` po pásmach, `PENTE` expozície, texty), obrysy z EAWS `FR`; zdroj z `unsupported` von | |
-| **AWW-007C** | Nový Zéland: 13 regiónov | `nzaa-json` z `/api/forecast/1` (všetky regióny naraz), pásma v metroch, `-3` vynechá; obrysy `NZ` z `/api/region` | |
+| **AWW-007C** | Nový Zéland: 13 regiónov | `nzaa-json` z `/api/forecast/1` (všetky regióny naraz), pásma v metroch, `-3` vynechá; obrysy `NZ` z `/api/region` | #673 |
 
 **Skupina 3** – stránky a sezóna juhu (po AWW-002C)
 
@@ -202,7 +202,7 @@ s fixture odpovede služby z dňa, keď vznikol.
 | **AWW-009C** | Argentína: CIAv Bariloche | v júni overiť `www.avalanchas.com.ar/reporte/`, potom `ciav-html` ako TOPR | |
 | **AWW-010C** | Austrália: MSC | v júni overiť, či správa nesie stupeň; ak áno `msc-html`, inak nie | |
 | **AWW-011C** | India: DGRE | PDF stiahnuť v CI (z cloudu server spojenie zhodí), stupne po okresoch z farby tabuľky; obrysy okresov z OSM (`admin_level=5`) | |
-| **AWW-013C** | letné behy pre juh | `avalanche-bulletin.yml`: v lete aj 12 a 20 UTC (§3.4); PR `workflow/` | |
+| **AWW-013C** | letné behy pre juh | `avalanche-bulletin.yml`: v lete aj 12 a 20 UTC (§3.4); PR `workflow/` | #672 |
 
 **Skupina 4** – appka
 

@@ -3053,6 +3053,19 @@ Zóna bez `start_date` (centrum nič nevydalo) alebo s `off_season` bulletin ned
 pre `avalanche-regions/US_micro-regions.geojson.json`, ktorý appka berie cez `elsewhere`.
 Príručka API žiada stupeň po `end_date` nekresliť a pri `extreme` hrubý červený obrys.
 
+Nový Zéland číta zdroj `nz-avalanche-advisory` (`nzaa-json`) z JSON za webom NZ Avalanche
+Advisory, `avalanche.net.nz/api/forecast/1`: posledné predpovede všetkých regiónov, z každého
+regiónu najnovšia (`created`, čas Aucklandu). Tri pásma v metroch zhora (`altitudeFrom`,
+`altitudeTo`; najnižšie opakuje hranicu stredného ako svoje `altitudeFrom`), stupeň 1–5,
+−2 `no_snow`, −3 (centrum zavreté) pásmo vynechá a predpoveď zavretá vo všetkých pásmach
+bulletin nedá. Platnosť z `validPeriod` (`24hrs`…`72hrs`, inak deň), problémy podľa
+`character.title` (tabuľka v teste), expozície sú kľúče pod `a` a `ha`, pravdepodobnosť,
+veľkosť a trend v `customData.NZAA`, texty z `additionalInformation`. Mená regiónov sú v
+`NZAA_REGIONS`. Sezóna je celý rok: Aoraki/Mt Cook vydáva aj v decembri, mimo zimy zostanú
+všetky regióny zavreté a zdroj je `out-of-season`. Obrysy číta `regions.py` z `/api/region`
+(`geometry` je text GeoJSON s `layers`) do `avalanche-regions/NZ_micro-regions.geojson.json`,
+región `NZ-MSC-<číslo>` (`NZ-MSC-07`).
+
 Služby len so stránkou alebo obrázkom číta [`pages.py`](avalanche/pages.py). TOPR
 (`topr-html`, poľské Tatry PL-12: stupeň, tendencia, problémy a ich expozície z
 ružice, komentár) a ALPSOLUT pre Livigno (`livigno-html`, stupeň nad a pod hranicou

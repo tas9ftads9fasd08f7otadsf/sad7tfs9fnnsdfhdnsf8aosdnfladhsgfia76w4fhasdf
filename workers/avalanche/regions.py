@@ -17,7 +17,7 @@ import os
 import sys
 
 from collect import Fetcher, log
-from mapped import nac_region
+from mapped import NZAA_REGIONS, nac_region, nzaa_region
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # a region seen for the first time was drawn on a day we cannot know
@@ -62,9 +62,36 @@ def avalanche_org(data):
     return found
 
 
+def avalanche_net_nz(data):
+    """The NZ Avalanche Advisory's regions: each one's `geometry` is a GeoJSON text of layers."""
+    root = json.loads(data)
+    items = root.get("regions") if isinstance(root, dict) else None
+    if not isinstance(items, list):
+        raise RegionsError("no `regions` list")
+    found = {}
+    for item in items:
+        number = item.get("id") if isinstance(item, dict) else None
+        if number not in NZAA_REGIONS or not isinstance(item.get("geometry"), str):
+            continue
+        try:
+            layers = json.loads(item["geometry"]).get("layers")
+        except (ValueError, AttributeError):
+            continue
+        polygons = []
+        for layer in layers if isinstance(layers, list) else []:
+            drawn = multipolygon(layer.get("geometry")) if isinstance(layer, dict) else None
+            polygons += drawn["coordinates"] if drawn else []
+        if polygons:
+            found[nzaa_region(number)] = {"type": "MultiPolygon", "coordinates": polygons}
+    if not found:
+        raise RegionsError("no region with a known number and a polygon")
+    return found
+
+
 OUTLINES = {
     "GE": {"url": "https://avalanche.ge/api/v1/regions", "read": avalanche_ge},
     "US": {"url": "https://api.avalanche.org/v2/public/products/map-layer", "read": avalanche_org},
+    "NZ": {"url": "https://www.avalanche.net.nz/api/region", "read": avalanche_net_nz},
 }
 
 
