@@ -47,8 +47,8 @@ if [ -n "${DEM_FILL:-}" ]; then
   R_OPT="-f${DEM_FILL}"
 fi
 # v11: contours no longer carry rock settings; smoothing is in the key too,
-# the three values live in dem-layers.yml `env:`, not in hashed files
-C_SETTINGS="contours-v11-c$CS-$B-i${CONTOUR_INTERVAL}-z${OPT_CONTOUR_MAXZOOM}-s${OPT_CONTOUR_SMOOTHING}h${CONTOUR_DEM_LOWPASS}t${CONTOUR_SIMPLIFY}x${CONTOUR_SMOOTH}${C_OPT}-a$RA"
+# the values live in dem-layers.yml `env:`, not in hashed files; v12: smoothing along the line
+C_SETTINGS="contours-v12-c$CS-$B-i${CONTOUR_INTERVAL}-z${OPT_CONTOUR_MAXZOOM}-s${OPT_CONTOUR_SMOOTHING}h${CONTOUR_DEM_LOWPASS}t${CONTOUR_SIMPLIFY}x${CONTOUR_SMOOTH}l${CONTOUR_LINE_SMOOTH:-1}${C_OPT}-a$RA"
 # `v3`: rocks clipped to the region polygon; `v2` reached to the whole bbox
 R_SETTINGS="rocks-v3-r$RS-$B-z${OPT_ROCK_MAXZOOM}p${OPT_ROCK_SOLID}d${OPT_ROCK_FILL_HOLES}-s${ROCK_SLOPE}g${OPT_ROCK_RES}-${ROCK_ALGO}v${ROCK_VEC_RES}t${ROCK_SIMPLIFY}x${ROCK_SMOOTH}-a$RA-${OPT_ROCK_IMG_ASSET}${R_OPT}"
 # `v9`: Copernicus GLO-30 beyond the state border; the asset name carries the same number (`workers/lint/terrain.py`)
@@ -67,6 +67,8 @@ T_SETTINGS="terrain-v9-t$TS${T_OPT}-$B-z${OPT_TERRAIN_MAXZOOM}"
   # ---------- keys from before the split ----------
   # entries from before the split are hours of work; an exact key, not a prefix
   LEGACY="contours-v10-c$CS$DC-r$RS$DR-$B-i${CONTOUR_INTERVAL}-z${OPT_CONTOUR_MAXZOOM}-rz${OPT_ROCK_MAXZOOM}p${OPT_ROCK_SOLID}d${OPT_ROCK_FILL_HOLES}-s${OPT_CONTOUR_SMOOTHING}h${CONTOUR_DEM_LOWPASS}t${CONTOUR_SIMPLIFY}x${CONTOUR_SMOOTH}-${ROCK_SLOPE}g${OPT_ROCK_RES}a$RA-${OPT_ROCK_IMG_ASSET}-${SCHEMA_HASH}"
+  # contours from before the split were never smoothed along the line
+  if [ "${CONTOUR_LINE_SMOOTH:-1}" != 0 ]; then LEGACY="$LEGACY-l${CONTOUR_LINE_SMOOTH:-1}"; fi
   echo "contours_legacy=$LEGACY"
   # the slope store: cut-out, model and grid change its parts; a prefix, saved
   # under prefix + run number and restored through `restore-keys`
