@@ -11,7 +11,7 @@ name: Map · region routing network
 # at the region border. `workers/routing/graph.sh` and the national `navigation.yml`
 # stay as the reference build the new engine is cross-checked against.
 #
-# A file of its own because `build-map-region.yml` is near the 128 KiB cap.
+# A file of its own, so `build-map-region.yml` stays readable.
 
 on:
   workflow_call:

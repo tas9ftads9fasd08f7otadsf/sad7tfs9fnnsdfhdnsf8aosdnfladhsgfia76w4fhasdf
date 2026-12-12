@@ -6,8 +6,8 @@ name: Map · water
 # the `workers/water/water.yml` header). It's the `water` package.
 #
 # The same pattern as trails and the transport network: the same PBF read a
-# second time with its own schema. A file of its own because
-# `build-map-region.yml` is near the 128 KiB cap.
+# second time with its own schema. A file of its own, so
+# `build-map-region.yml` stays readable.
 on:
   workflow_call:
     inputs:

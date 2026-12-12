@@ -66,15 +66,15 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
-      # GitHub silently refuses a workflow over 128 KiB: a run without jobs.
-      # A warning from 120 KiB – a big `run:` block belongs in `workers/`.
+      # GitHub starts no run of a workflow over 500 KB (docs: actions/reference/limits).
+      # A warning from 400 KB – a big `run:` block belongs in `workers/`.
       - name: Size of workflow files
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import glob, os, sys
-          LIMIT = 128 * 1024
-          WARN = 120 * 1024
+          LIMIT = 500 * 1000
+          WARN = 400 * 1000
           bad = 0
           for path in sorted(glob.glob(".github/workflows/*.yml")):
               n = os.path.getsize(path)
@@ -619,7 +619,7 @@ jobs:
                   else:
                       print(f"::warning file={path}::{n} lines (for workflows the "
                             f"cap is advice – a job graph can't split without "
-                            f"writing input lists twice). The hard cap is 128 KiB, "
+                            f"writing input lists twice). The hard cap is 500 KB, "
                             f"guarded by “Size of workflow files”.")
           sys.exit(1 if bad else 0)
           PY
