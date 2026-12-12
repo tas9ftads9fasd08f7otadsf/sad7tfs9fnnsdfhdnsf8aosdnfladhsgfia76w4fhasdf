@@ -5,9 +5,9 @@ name: Map · transport network
 # `paths`). See the `workers/transport/transport.yml` and `paths.yml` headers.
 # One prefiltered PBF, read once per schema.
 #
-# A file of its own because `build-map-region.yml` is near the 128 KiB cap, above
-# which GitHub quietly rejects a workflow. The cost: inputs are written twice
-# and `workflow_call` inherits neither the caller's `env` nor its `secrets`.
+# A file of its own, so `build-map-region.yml` stays readable. The cost: inputs
+# are written twice and `workflow_call` inherits neither the caller's `env` nor
+# its `secrets`.
 
 on:
   workflow_call:

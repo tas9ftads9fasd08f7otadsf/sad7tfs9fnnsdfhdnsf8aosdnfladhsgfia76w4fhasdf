@@ -10,7 +10,7 @@ name: Map · boundaries
 # too, since a municipality border is a relation whose members lack
 # `boundary=administrative`.
 #
-# A file of its own because `build-map-region.yml` is near the 128 KiB cap.
+# A file of its own, so `build-map-region.yml` stays readable.
 on:
   workflow_call:
     inputs:
