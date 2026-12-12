@@ -238,24 +238,29 @@ PY
   C_SIMPLIFY="${CONTOUR_SIMPLIFY:--1}"
   # two numbers: the tolerance in degrees (for ogr2ogr) and in metres (for the log)
   set +e
-  SIMPL_OUT=$(python3 - "$C_SIMPLIFY" "$CONTOUR_RASTER" <<'PY'
+  # σ of the smoothing along the line, in model cells; `0` turns it off
+  C_LINE="${CONTOUR_LINE_SMOOTH:-1}"
+  case "$C_LINE" in ''|*[!0-9]*) C_LINE=1 ;; esac
+  SIMPL_OUT=$(python3 - "$C_SIMPLIFY" "$CONTOUR_RASTER" "$C_LINE" <<'PY'
 import json, subprocess, sys
-want, raster = float(sys.argv[1]), sys.argv[2]
+want, raster, line_cells = float(sys.argv[1]), sys.argv[2], float(sys.argv[3])
 # the longer degree, of latitude: the worst case both ways
 m_per_deg = 110540
+# the raster really traced – `clip.tif` is gone once smoothed
+info = json.loads(subprocess.run(
+    ["gdalinfo", "-json", raster],
+    capture_output=True, text=True, check=True).stdout)
+gt = info["geoTransform"]
+cell_deg = min(abs(gt[1]), abs(gt[5]))
 if want == 0:
     deg = 0.0
 elif want > 0:
     deg = want / m_per_deg          # given in metres
 else:
-    # the raster really traced – `clip.tif` is gone once smoothed
-    info = json.loads(subprocess.run(
-        ["gdalinfo", "-json", raster],
-        capture_output=True, text=True, check=True).stdout)
-    gt = info["geoTransform"]
     # -1 = a quarter cell, -2 = half, -4 = whole; over half the line leaves the terrain
-    deg = min(abs(gt[1]), abs(gt[5])) * (-want) / 4
-print(f"{deg:.10f} {deg * m_per_deg:.2f}")
+    deg = cell_deg * (-want) / 4
+cell_m = cell_deg * m_per_deg
+print(f"{deg:.10f} {deg * m_per_deg:.2f} {cell_m * line_cells:.2f} {cell_m:.2f}")
 PY
 )
   SIMPL_RC=$?
@@ -265,7 +270,7 @@ PY
     # cosmetics don't fail the run, but it must say why the stairs stayed
     echo "::warning::The contour simplification tolerance can't be computed – going without (stairs along cell edges stay)."
   else
-    read -r SIMPL_DEG SIMPL_M <<< "$SIMPL_OUT"
+    read -r SIMPL_DEG SIMPL_M C_SIGMA_M C_CELL_M <<< "$SIMPL_OUT"
     # bash has no decimals, so zero is compared as the `%.10f` string
     if [ "$SIMPL_DEG" = "0.0000000000" ]; then
       echo "Contour simplification: off (CONTOUR_SIMPLIFY=0)."
@@ -301,17 +306,21 @@ PY
   # in quarters of the tile grid step, `0` turns it off
   C_SMOOTH="${CONTOUR_SMOOTH:-2}"
   case "$C_SMOOTH" in ''|*[!0-9]*) C_SMOOTH=2 ;; esac
-  if [ "$C_SMOOTH" -gt 0 ]; then
-    echo "Contour rounding: limit curve, sag ${C_SMOOTH}/4 of the z${OPT_CONTOUR_MAXZOOM} grid step"
+  # the jitter under the model's cell (noise, vegetation, interpolation), which a DEM
+  # lowpass in metres leaves on any model of 2 m cells or coarser; σ is in cells instead
+  [ -n "${C_SIGMA_M:-}" ] || C_SIGMA_M=0
+  if [ "$C_SMOOTH" -gt 0 ] || [ "$C_LINE" -gt 0 ]; then
+    echo "Contour smoothing: along the line σ ${C_SIGMA_M} m (${C_LINE} × the ${C_CELL_M:-?} m cell), rounding sag ${C_SMOOTH}/4 of the z${OPT_CONTOUR_MAXZOOM} grid step"
     if ! python3 workers/contours-rocks/smooth-shapes.py --in=work/level.gpkg \
            --out=data/contours.gpkg --layer=contours \
-           --maxzoom="$OPT_CONTOUR_MAXZOOM" --sag="$C_SMOOTH"; then
+           --maxzoom="$OPT_CONTOUR_MAXZOOM" --sag="$C_SMOOTH" \
+           --sigma-m="$C_SIGMA_M"; then
       # cosmetics over finished contours mustn't lose them, but it must be heard
       echo "::warning::Contour rounding failed – they go jagged, as before."
       cp work/level.gpkg data/contours.gpkg
     fi
   else
-    echo "Contour rounding: off (contour_smooth=0)."
+    echo "Contour smoothing: off (contour_smooth=0, contour_line_smooth=0)."
     cp work/level.gpkg data/contours.gpkg
   fi
   ls -lh data/contours.gpkg

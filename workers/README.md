@@ -551,6 +551,14 @@ build-map-region.yml: okno v metroch (`0` = nehladiť DEM), záporné číslo = 
 tolerancia v metroch; `CONTOUR_SMOOTH: 0` zaoblenie vypne. Všetky tri sú aj
 v kľúči cache, takže po ich zmene sa vrstevnice naozaj prepočítajú.
 
+**Vlnenie pod bunkou modelu hladí Gauss po dĺžke čiary.** Okno
+`CONTOUR_DEM_LOWPASS` je v metroch, takže na 5 m DMR 5.0 aj na 20 m modeli vyjde
+na jednu bunku a nehladí nič. `smooth-shapes.py --sigma-m` preto hladí vrstevnicu
+po jej dĺžke so σ v bunkách modelu (`CONTOUR_LINE_SMOOTH`, default 1, `0` vypne;
+je aj v kľúči cache). Namerané cez `gdal_contour` (5 m bunka): σ jednej bunky
+zníži vlnenie 1–3 bunky zo 13,5 na 7,1 cm za 1 % tvaru a o 5 % menej bodov; dve
+bunky vezmú pätinu tvaru. Vzorkuje sa po σ/3, inak sa vlnenie len aliasuje.
+
 **Pri max zoome nerozhoduje čiara, ale mriežka dlaždice.** Vektorová dlaždica
 má súradnice v celých číslach na mriežke `extent` (4096) a Planetiler ju meniť
 nevie, takže krok mriežky určuje maxzoom vrstevníc – pri z14 je to 0,391 m,
@@ -2288,7 +2296,7 @@ kraj zmenilo kľúč všetkým ostatným a ich vrstvy sa počítali odznova. Rá
 Každý kľúč má pritom tvar **nastavenia + otlačky**, v tomto poradí:
 
 ```
-contours-v11-cdmr5-<bbox>-i5-z14-s0h0t-1x2-acely_region-  d<sklad>-<otlačok skriptov>
+contours-v12-cdmr5-<bbox>-i5-z14-s0h0t-1x2l1-acely_region-  d<sklad>-<otlačok skriptov>
 └────────────── nastavenia (predpona) ─────────────────┘  └──── čo sa mení samo ────┘
 ```
 
