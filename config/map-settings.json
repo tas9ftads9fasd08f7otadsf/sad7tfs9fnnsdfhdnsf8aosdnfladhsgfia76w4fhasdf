@@ -416,15 +416,19 @@
         "category of its own, built by “Map · Build mountain package”. A range ends where",
         "its height model does: its outline is cut to DMR 5.0's coverage (Slovakia), so",
         "no part of it is drawn from Sonny's 20 m model.",
+        "The key is the range's own id, dashed (`^[a-z0-9]+(-[a-z0-9]+)*$`) and used by no",
+        "region, subregion or range twice; it names its folder and packages.",
         "  country    key in `regions` whose data it is mostly made of",
         "  area       the cut-out in `areas` – its name, bbox and DMR 5.0 at 1 m",
         "  countries  ISO codes of every country it lies in",
         "  osm        osm.fr extracts below `/extracts/`, cut to the bbox and merged",
-        "  microregions  the EAWS avalanche micro-region it is (lavíny.sk SK-01 …), its edge;",
-        "             its `area` box must hold it",
-        "  outline    else OSM relations (TANAP) whose areas inside the bbox are its edge;",
-        "             `workers/mountain/outline.py --all` writes every range's edge, its",
-        "             region, areas or box within DMR 5.0, to `outlines/<range>.geojson`",
+        "  eaws       the EAWS micro-region it is (lavíny.sk SK-01 …) and its edge, from",
+        "             `config/eaws/`; its `area` box must hold it. Data beside the key,",
+        "             absent where the EAWS draws no region",
+        "  outline    else OSM relations whose areas inside the bbox are its edge; without",
+        "             either the edge is the box within DMR 5.0's coverage",
+        "             `workers/mountain/outline.py --all` writes every range's edge to",
+        "             `workers/data/outlines/<range>.geojson`",
         "  settings   what it is built with, over `maps.mountains.settings` and `defaults`"
       ],
       "settings": {
@@ -437,7 +441,7 @@
         "aerial_summer": "ofmozaika_sk"
       },
       "ranges": {
-        "vysoke_tatry_vychod": {
+        "vysoke-tatry-vychod": {
           "country": "slovensko",
           "area": "vysoke_tatry_vychod",
           "countries": [
@@ -446,14 +450,12 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-01"
-          ],
+          "eaws": "SK-01",
           "settings": {
             "aerial_maxzoom": 18
           }
         },
-        "vysoke_tatry_zapad": {
+        "vysoke-tatry-zapad": {
           "country": "slovensko",
           "area": "vysoke_tatry_zapad",
           "countries": [
@@ -462,14 +464,12 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-02"
-          ],
+          "eaws": "SK-02",
           "settings": {
             "aerial_maxzoom": 18
           }
         },
-        "zapadne_tatry": {
+        "zapadne-tatry": {
           "country": "slovensko",
           "area": "zapadne_tatry",
           "countries": [
@@ -478,12 +478,10 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-03"
-          ],
+          "eaws": "SK-03",
           "settings": {}
         },
-        "nizke_tatry_vychod": {
+        "nizke-tatry-vychod": {
           "country": "slovensko",
           "area": "nizke_tatry_vychod",
           "countries": [
@@ -492,12 +490,10 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-04"
-          ],
+          "eaws": "SK-04",
           "settings": {}
         },
-        "nizke_tatry_zapad": {
+        "nizke-tatry-zapad": {
           "country": "slovensko",
           "area": "nizke_tatry_zapad",
           "countries": [
@@ -506,12 +502,10 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-05"
-          ],
+          "eaws": "SK-05",
           "settings": {}
         },
-        "velka_fatra": {
+        "velka-fatra": {
           "country": "slovensko",
           "area": "velka_fatra",
           "countries": [
@@ -520,12 +514,10 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-06"
-          ],
+          "eaws": "SK-06",
           "settings": {}
         },
-        "krivanska_mala_fatra": {
+        "krivanska-mala-fatra": {
           "country": "slovensko",
           "area": "krivanska_mala_fatra",
           "countries": [
@@ -534,12 +526,10 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-07"
-          ],
+          "eaws": "SK-07",
           "settings": {}
         },
-        "lucanska_mala_fatra": {
+        "lucanska-mala-fatra": {
           "country": "slovensko",
           "area": "lucanska_mala_fatra",
           "countries": [
@@ -548,8 +538,28 @@
           "osm": [
             "europe/slovakia-latest"
           ],
-          "microregions": [
-            "SK-08"
+          "eaws": "SK-08",
+          "settings": {}
+        },
+        "slovensky-raj": {
+          "country": "slovensko",
+          "area": "slovensky_raj",
+          "countries": [
+            "SK"
+          ],
+          "osm": [
+            "europe/slovakia-latest"
+          ],
+          "settings": {}
+        },
+        "pieniny": {
+          "country": "slovensko",
+          "area": "pieniny",
+          "countries": [
+            "SK"
+          ],
+          "osm": [
+            "europe/slovakia-latest"
           ],
           "settings": {}
         }
@@ -625,6 +635,14 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://sonny.4lima.de/"
+    },
+    "eaws": {
+      "holder": "EAWS – European Avalanche Warning Services",
+      "work": "EAWS micro-regions of Slovakia (eaws-regions, state of 2026-12-13), the outline of each range",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://regions.avalanches.org/",
+      "copyright": false
     }
   },
   "regions": {
@@ -1465,7 +1483,7 @@
       ]
     },
     "zapadne_tatry": {
-      "name": "Západné Tatry (Roháče)",
+      "name": "Západné Tatry",
       "bbox": [
         19.55,
         49.1,

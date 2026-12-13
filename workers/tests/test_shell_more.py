@@ -271,11 +271,11 @@ class Settings(unittest.TestCase):
         self.assertIn("| `contour_source` | `dmr5` | defaults |", summary)
 
     def test_a_range_says_where_its_values_came_from(self):
-        # 665 the ranges are micro-regions now
+        # 665 the ranges are micro-regions now; 679 a range key is dashed
         r, summary = self.settings(
             OPT_REGION="",
-            OPT_MOUNTAIN="vysoke_tatry_zapad",
-            INPUTS_JSON='{"mountain": "vysoke_tatry_zapad"}',
+            OPT_MOUNTAIN="vysoke-tatry-zapad",
+            INPUTS_JSON='{"mountain": "vysoke-tatry-zapad"}',
             WORKFLOW=".github/workflows/mountain.yml",
         )
         self.assertEqual(r.returncode, 0, r.stderr)

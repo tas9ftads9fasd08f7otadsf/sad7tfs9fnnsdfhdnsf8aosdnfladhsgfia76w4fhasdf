@@ -3,7 +3,7 @@
 
 The outline is `data/outlines/<range>.geojson` where the range has one, else its box.
 
-    python3 workers/mountain/plan.py --mountain=vysoke_tatry --out=$GITHUB_OUTPUT
+    python3 workers/mountain/plan.py --mountain=vysoke-tatry-zapad --out=$GITHUB_OUTPUT
 """
 
 import argparse
@@ -127,8 +127,8 @@ def plan(key, test_km2=0.0, test_at="", mountains=None, areas=None, regions=None
         "km2": f"{area.bbox_km2(*bbox):.0f}",
         "osm": " ".join(osm_urls(entry, regions[country])),
         "countries": ",".join(entry.get("countries") or []),
-        # the avalanche micro-regions it is, so the app can show their bulletin
-        "microregions": ",".join(entry.get("microregions") or []),
+        # the EAWS micro-region it is, so the app can show its bulletin
+        "eaws": entry.get("eaws") or "",
     }
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A range's outline: its avalanche micro-regions or OSM areas, in its box and its model's coverage.
+"""A range's outline: its EAWS micro-region or OSM areas, in its box and its model's coverage.
 
-    python3 workers/mountain/outline.py --mountain=vysoke_tatry
+    python3 workers/mountain/outline.py --mountain=vysoke-tatry-zapad
     python3 workers/mountain/outline.py --all
 
 A range wholly inside its model and naming no areas keeps its box: no file is written.
@@ -22,10 +22,9 @@ import map_settings  # noqa: E402
 
 OUTLINES = os.path.join(os.path.dirname(_HERE), "data", "outlines")
 LOOKUP = "https://nominatim.openstreetmap.org/lookup"
-# the EAWS regions repo, which regions.avalanches.org publishes
-MICROREGIONS = (
-    "https://gitlab.com/eaws/eaws-regions/-/raw/master/public/micro-regions/{country}_micro-regions.geojson.json"
-)
+# the EAWS regions as regions.avalanches.org publishes them, vendored with their licence (CC0 1.0)
+EAWS = os.path.join(os.path.dirname(os.path.dirname(_HERE)), "config", "eaws")
+MICROREGIONS = os.path.join(EAWS, "{country}_micro-regions.geojson.json")
 # a range is built from DMR 5.0, as `mountain.yml` asks for it
 MODEL = "dmr5"
 # a park's scattered plots are no part of the range
@@ -67,9 +66,16 @@ def fetch(relation):
     return found[0]["geojson"]
 
 
+def read(path):
+    if not os.path.isfile(path):
+        raise SystemExit(f"::error::{path} isn't vendored: there are no EAWS outlines for it.")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def microregions(ids, load=None):
-    """The micro-regions' shapes by id, one EAWS file per country they are in."""
-    load = load or get
+    """The micro-regions' shapes by id, one vendored EAWS file per country they are in."""
+    load = load or read
     found = {}
     for country in sorted({i.split("-")[0] for i in ids}):
         for feature in load(MICROREGIONS.format(country=country)).get("features") or []:
@@ -97,10 +103,10 @@ def pieces(geom):
     return [p for p in getattr(geom, "geoms", [geom]) if p.geom_type == "Polygon"]
 
 
-def outline(areas, bbox, relations, coverage=None, model=MODEL, regions=()):
+def outline(areas, bbox, relations, coverage=None, model=MODEL, eaws=""):
     """The areas' union (or the box) in `bbox` and `coverage`; None when that is the box.
 
-    `relations` or `regions` (micro-region ids) name where the areas came from.
+    `relations` or `eaws` (a micro-region id) name where the areas came from.
     """
     from shapely.geometry import box, mapping, shape  # noqa: PLC0415
     from shapely.ops import unary_union  # noqa: PLC0415
@@ -111,23 +117,19 @@ def outline(areas, bbox, relations, coverage=None, model=MODEL, regions=()):
         cut = cut.intersection(shape(coverage))
     parts = [p for p in pieces(cut) if km2(p) >= MIN_KM2]
     if not parts:
-        raise SystemExit(
-            f"::error::Nothing of {regions or relations or 'the box'} {bbox} lies inside {model}'s coverage."
-        )
+        raise SystemExit(f"::error::Nothing of {eaws or relations or 'the box'} {bbox} lies inside {model}'s coverage.")
     whole = unary_union(parts)
     if not areas and whole.area >= WHOLE * frame.area:
         return None
     # neighbouring micro-regions share their border only while neither is simplified
-    shaped = whole if regions else whole.simplify(TOLERANCE, preserve_topology=True)
+    shaped = whole if eaws else whole.simplify(TOLERANCE, preserve_topology=True)
     geom = json.loads(json.dumps(mapping(shaped)), parse_float=lambda v: round(float(v), 6))
     return {
         "type": "FeatureCollection",
         "features": [
             {
                 "type": "Feature",
-                "properties": dict(
-                    {"microregions": list(regions)} if regions else {"osm_relations": relations}, bbox=bbox, model=model
-                ),
+                "properties": dict({"eaws": eaws} if eaws else {"osm_relations": relations}, bbox=bbox, model=model),
                 "geometry": geom,
             }
         ],
@@ -179,18 +181,18 @@ def retire(mountains):
 
 
 def shaped(key, mountains, areas, coverage):
-    """A range's outline from its settings: its micro-regions over OSM relations."""
+    """A range's outline from its settings: its EAWS micro-region over OSM relations."""
     entry = mountains[key]
     bbox = [float(v) for v in areas[entry["area"]]["bbox"]]
     relations = [int(r) for r in entry.get("outline") or []]
-    ids = list(entry.get("microregions") or [])
-    if ids:
-        found = microregions(ids)
-        for i in spilled(found, ids, bbox):
+    eaws = entry.get("eaws") or ""
+    if eaws:
+        found = microregions([eaws])
+        for i in spilled(found, [eaws], bbox):
             print(f"::warning::{key}: micro-region {i} reaches past its box {bbox}; the box cuts it.")
     else:
         found = [fetch(r) for r in relations]
-    return outline(found, bbox, relations, coverage, regions=ids)
+    return outline(found, bbox, relations, coverage, eaws=eaws)
 
 
 if __name__ == "__main__":

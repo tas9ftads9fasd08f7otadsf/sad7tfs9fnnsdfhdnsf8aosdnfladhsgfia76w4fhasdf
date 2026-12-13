@@ -135,8 +135,8 @@ class Registry(unittest.TestCase):
             if key.startswith("_"):
                 continue
             got, _ = opts.resolve(settings, regions, mountain=key)
-            # 665 both halves of the high tatras
-            self.assertEqual(got["aerial_maxzoom"], "18" if key.startswith("vysoke_tatry_") else "", key)
+            # 665 both halves of the high tatras; 679 under their dashed keys
+            self.assertEqual(got["aerial_maxzoom"], "18" if key.startswith("vysoke-tatry-") else "", key)
 
     def test_exaggeration_is_the_styles(self):
         with open(os.path.join(ROOT, "poc", "web", "themes.js"), encoding="utf-8") as f:
@@ -146,23 +146,23 @@ class Registry(unittest.TestCase):
 
 class Plan(unittest.TestCase):
     def test_a_range_resolves_to_its_country_and_cut_out(self):
-        # 665 a range is a micro-region with a cut-out of its own
-        got = plan.plan("vysoke_tatry_zapad")
+        # 665 a range is a micro-region with a cut-out of its own; 679 its key dashed, its cut-out not
+        got = plan.plan("vysoke-tatry-zapad")
         self.assertEqual(
             (got["key"], got["country"], got["area"], got["area_key"]),
-            ("vysoke_tatry_zapad", "slovensko", "vysoke_tatry_zapad", "vysoke_tatry_zapad"),
+            ("vysoke-tatry-zapad", "slovensko", "vysoke_tatry_zapad", "vysoke_tatry_zapad"),
         )
         self.assertEqual(got["name"], "Vysoké Tatry – západ")
         # 666 and names it
-        self.assertEqual(got["microregions"], "SK-02")
+        self.assertEqual(got["eaws"], "SK-02")
         self.assertEqual(got["bbox"], "19.95,49.12,20.18,49.23")
         self.assertEqual(got["bboxkey"], "19_95_49_12_20_18_49_23")
 
     def test_a_test_never_shares_keys_with_the_real_one(self):
-        # 665 on a micro-region's range
-        got = plan.plan("vysoke_tatry_zapad", test_km2=4)
-        self.assertEqual((got["key"], got["area_key"]), ("vysoke_tatry_zapad_test4", "vysoke_tatry_zapad_test4"))
-        self.assertEqual(names.strip_test(got["key"]), "vysoke_tatry_zapad")
+        # 665 on a micro-region's range; 679 a dashed key keeps its test suffix apart
+        got = plan.plan("vysoke-tatry-zapad", test_km2=4)
+        self.assertEqual((got["key"], got["area_key"]), ("vysoke-tatry-zapad_test4", "vysoke_tatry_zapad_test4"))
+        self.assertEqual(names.strip_test(got["key"]), "vysoke-tatry-zapad")
         self.assertLess(float(got["km2"]), 5)
 
     def test_unknown_range(self):
@@ -188,7 +188,7 @@ class Plan(unittest.TestCase):
 
     def test_the_high_tatras_follow_their_microregions(self):
         # 665 the avalanche micro-region, no longer TANAP
-        drawn = plan.shape("vysoke_tatry_zapad", [19.95, 49.12, 20.18, 49.23])
+        drawn = plan.shape("vysoke-tatry-zapad", [19.95, 49.12, 20.18, 49.23])
         rings = plan.rings(drawn)
         self.assertEqual([hole for _, hole in rings], [False])
         self.assertGreater(len(rings[0][0]), 100, "the micro-region's edge, not the box's four corners")
@@ -199,25 +199,25 @@ class Plan(unittest.TestCase):
         )
 
     def test_an_outline_has_a_key_of_its_own(self):
-        got = plan.plan("vysoke_tatry_zapad")
+        got = plan.plan("vysoke-tatry-zapad")
         self.assertTrue(got["shapekey"].startswith(got["bboxkey"] + "_o"))
         # 665 every range has its micro-region now; one without keeps its box
         boxed = plan.plan("x", mountains={"x": {"country": "slovensko", "area": "pieniny"}})
         self.assertEqual(boxed["shapekey"], boxed["bboxkey"])
         self.assertEqual(
-            plan.plan("vysoke_tatry_zapad", test_km2=4)["shapekey"],
-            plan.plan("vysoke_tatry_zapad", test_km2=4)["bboxkey"],
+            plan.plan("vysoke-tatry-zapad", test_km2=4)["shapekey"],
+            plan.plan("vysoke-tatry-zapad", test_km2=4)["bboxkey"],
             "a test square is a box",
         )
 
     def test_the_high_tatras_end_where_the_lidar_does(self):
         # 665 the western half holds the border at Morskie Oko
-        got = plan.plan("vysoke_tatry_zapad")
+        got = plan.plan("vysoke-tatry-zapad")
         self.assertEqual(got["countries"], "SK")
         self.assertEqual(
             got["osm"].split(), ["https://download.openstreetmap.fr/extracts/europe/slovakia-latest.osm.pbf"]
         )
-        rings = plan.rings(plan.shape("vysoke_tatry_zapad", [19.95, 49.12, 20.18, 49.23]))
+        rings = plan.rings(plan.shape("vysoke-tatry-zapad", [19.95, 49.12, 20.18, 49.23]))
         lats_at_morskie_oko = [y for x, y in rings[0][0] if abs(x - 20.071) < 0.01]
         self.assertTrue(
             lats_at_morskie_oko and max(lats_at_morskie_oko) < 49.195,
@@ -225,31 +225,44 @@ class Plan(unittest.TestCase):
         )
 
     def test_every_range_has_an_outline(self):
-        # 665 every range is a micro-region, so none is its box
-        for key in registry("mountains"):
-            self.assertIsNotNone(plan.outline_file(key), key)
-        self.assertIsNone(plan.outline_file("pieniny"), "no longer a range, its outline deleted")
+        # 665 every micro-region's range has an edge, not its box
+        # 679 slovenský raj lies wholly in the model's coverage, so it keeps its box
+        for key, entry in registry("mountains").items():
+            if key == "slovensky-raj":
+                self.assertIsNone(plan.outline_file(key), key)
+            else:
+                self.assertIsNotNone(plan.outline_file(key), key)
+            self.assertEqual(bool(entry.get("eaws")), key not in ("slovensky-raj", "pieniny"), key)
 
     def test_the_ranges_are_cut_to_their_outlines(self):
         # 655 testflight abvy: boxes of belianske, západné and nízke tatry lay as rectangles over vysoké
-        # 665 each range in its micro-region's box
+        # 665 each range in its micro-region's box; 679 a range without an outline file is its box
         areas = registry("areas")
         for key, entry in registry("mountains").items():
             bbox = areas[entry["area"]]["bbox"]
-            self.assertIsNotNone(plan.outline_file(key), key)
+            if not plan.outline_file(key):
+                self.assertEqual(plan.plan(key)["shapekey"], plan.plan(key)["bboxkey"], key)
+                continue
             self.assertNotEqual(plan.plan(key)["shapekey"], plan.plan(key)["bboxkey"], key)
             lons = [x for ring in plan.rings(plan.shape(key, bbox)) for x, _ in ring[0]]
             self.assertTrue(bbox[0] <= min(lons) and max(lons) <= bbox[2], f"{key} inside its box")
 
-    def test_the_plan_names_the_microregions(self):
+    def test_the_plan_names_the_eaws_id(self):
         # 666 the build carries the avalanche micro-region on to the app; none when the range has none
-        for key, want in (("lucanska_mala_fatra", "SK-08"), ("zapadne_tatry", "SK-03")):
-            self.assertEqual(plan.plan(key)["microregions"], want, key)
-        self.assertEqual(plan.plan(key, test_km2=4)["microregions"], "SK-03", "a test square still lies in it")
-        two = {"x": {"country": "slovensko", "area": "pieniny", "microregions": ["SK-01", "SK-02"]}}
-        self.assertEqual(plan.plan("x", mountains=two)["microregions"], "SK-01,SK-02")
+        # 679 as one id beside the key
+        for key, want in (
+            ("lucanska-mala-fatra", "SK-08"),
+            ("zapadne-tatry", "SK-03"),
+            ("slovensky-raj", ""),
+            ("pieniny", ""),
+        ):
+            self.assertEqual(plan.plan(key)["eaws"], want, key)
+        self.assertEqual(plan.plan(key, test_km2=4)["eaws"], "", "pieniny has none, a test square neither")
+        self.assertEqual(plan.plan("zapadne-tatry", test_km2=4)["eaws"], "SK-03", "a test square still lies in it")
+        one = {"x": {"country": "slovensko", "area": "pieniny", "eaws": "SK-01"}}
+        self.assertEqual(plan.plan("x", mountains=one)["eaws"], "SK-01")
         none = {"x": {"country": "slovensko", "area": "pieniny"}}
-        self.assertEqual(plan.plan("x", mountains=none)["microregions"], "")
+        self.assertEqual(plan.plan("x", mountains=none)["eaws"], "")
 
     def test_a_range_without_extracts_takes_its_countrys(self):
         mountains = {"x": {"country": "slovensko", "area": "pieniny"}}
@@ -313,14 +326,15 @@ class Manifest(unittest.TestCase):
         self.assertEqual(catalog.tiles_paths(got, reg)["boundaries"], "tiles/vysoke_tatry-range-boundaries.pmtiles")
 
     def test_the_app_gets_the_outline(self):
-        site = self.site("terrain", keys=("vysoke_tatry_zapad", "pieniny"))
+        site = self.site("terrain", keys=("vysoke-tatry-zapad", "slovensky-raj"))
         # 665 a micro-region's range; a key without an outline file keeps its box
-        with env(REGION_KEY="vysoke_tatry_zapad", AREA_BBOX="19.95,49.12,20.18,49.23"):
-            reg = manifest.manifest(site)["regions"]["vysoke_tatry_zapad"]
+        # 679 under its dashed key
+        with env(REGION_KEY="vysoke-tatry-zapad", AREA_BBOX="19.95,49.12,20.18,49.23"):
+            reg = manifest.manifest(site)["regions"]["vysoke-tatry-zapad"]
         self.assertEqual(len(reg["outline"]), 1, "one polygon")
         self.assertGreater(len(reg["outline"][0][0]), 100)
-        with env(REGION_KEY="pieniny", AREA_BBOX="20.3,49.35,20.62,49.47"):
-            self.assertNotIn("outline", manifest.manifest(site)["regions"]["pieniny"])
+        with env(REGION_KEY="slovensky-raj", AREA_BBOX="20.2,48.85,20.55,49.0"):
+            self.assertNotIn("outline", manifest.manifest(site)["regions"]["slovensky-raj"])
 
     def test_roads_paths_and_photos(self):
         site = self.site("transport", "paths")
@@ -335,7 +349,7 @@ class Manifest(unittest.TestCase):
             AREA_BBOX="1,2,3,4",
             TRANSPORT_MAXZOOM="14",
             COUNTRIES="SK,PL",
-            MICROREGIONS="SK-01,SK-02",
+            EAWS="SK-01",
             WATER_MAXZOOM="14",
             AERIAL_SUMMER_SOURCE="ofmozaika_sk",
             AERIAL_WINTER_SOURCE="nobody",
@@ -346,8 +360,8 @@ class Manifest(unittest.TestCase):
         self.assertEqual((reg["water"], reg["water_maxzoom"]), ("tiles/vysoke_tatry-water.pmtiles", 14))
         self.assertEqual((reg["points"], reg["points_maxzoom"]), ("tiles/vysoke_tatry-points.pmtiles", 15))
         self.assertEqual(reg["countries"], ["SK", "PL"])
-        # 666 the avalanche micro-regions it is
-        self.assertEqual(reg["microregions"], ["SK-01", "SK-02"])
+        # 666 the avalanche micro-region it is; 679 one id, not a list
+        self.assertEqual(reg["eaws"], "SK-01")
         self.assertEqual((reg["transport"], reg["paths_maxzoom"]), ("tiles/vysoke_tatry-transport.pmtiles", 14))
         self.assertEqual(reg["road_sign_sprite"], ["tiles/vysoke_tatry-roadsigns.png"])
         self.assertEqual(reg["regulations"], "tiles/vysoke_tatry-regulations.json")
@@ -375,7 +389,8 @@ class Manifest(unittest.TestCase):
         with env(REGION_KEY="vysoke_tatry", AREA_BBOX="1,2,3,4", CONTOUR_INTERVAL="5"):
             got = manifest.manifest(site)
         self.assertNotIn("rocks", got["regions"]["vysoke_tatry"])
-        # 666 a range without micro-regions says none
+        # 666 a range without a micro-region says none; 679 under its new name
+        self.assertNotIn("eaws", got["regions"]["vysoke_tatry"])
         self.assertNotIn("microregions", got["regions"]["vysoke_tatry"])
         self.assertNotIn("dem", got)
         self.assertEqual(got["regions"]["vysoke_tatry"]["contour_interval"], 5)
@@ -435,7 +450,7 @@ class Catalog(unittest.TestCase):
                     "contours": "tiles/vysoke_tatry-contours.pmtiles",
                     "contours_maxzoom": 16,
                     "contour_interval": 2.5,
-                    "microregions": ["SK-02"],
+                    "eaws": "SK-02",
                 }
             },
         }
@@ -454,8 +469,9 @@ class Catalog(unittest.TestCase):
         self.assertEqual((node["country"], node["drive"]), ("slovensko", "mountains/vysoke_tatry"))
         self.assertNotIn("mountains", data["slovensko"])
         self.assertEqual(node["contour_interval"], 2.5)
-        # 666 the range's entry names its avalanche micro-region
-        self.assertEqual(node["microregions"], ["SK-02"])
+        # 666 the range's entry names its avalanche micro-region; 679 as `eaws`, as the schema has it
+        self.assertEqual(node["eaws"], "SK-02")
+        self.assertNotIn("microregions", node)
         self.assertEqual(node["terrain_maxzoom"], 16)
         self.assertEqual(sorted(node["maps"]), ["contours", "terrain"])
         self.assertNotIn("area_bbox", node)
@@ -475,32 +491,38 @@ class Catalog(unittest.TestCase):
                     "slovensko": {
                         "name": "Slovakia",
                         "regions": {},
-                        "mountains": {"zapadne_tatry": {"name": "Západné Tatry", "maps": {}}},
+                        "mountains": {"zapadne-tatry": {"name": "Západné Tatry", "maps": {}}},
                     }
                 },
                 f,
             )
         data = self.mountain()
-        # 667 a range the settings still build, as pieniny is retired
-        self.assertEqual(sorted(data["mountains"]["ranges"]), ["vysoke_tatry", "zapadne_tatry"])
-        self.assertEqual(data["mountains"]["ranges"]["zapadne_tatry"]["country"], "slovensko")
+        # 667 a range the settings still build, as belianske tatry is retired
+        self.assertEqual(sorted(data["mountains"]["ranges"]), ["vysoke_tatry", "zapadne-tatry"])
+        self.assertEqual(data["mountains"]["ranges"]["zapadne-tatry"]["country"], "slovensko")
         self.assertNotIn("mountains", data["slovensko"])
 
     def old_and_new(self):
         ranges = {
             k: {"name": k, "maps": {}}
-            for k in ("pieniny", "pieniny_test4km2", "zapadne_tatry", "zapadne_tatry_test4km2", "velka_fatra")
+            for k in (
+                "belianske_tatry",
+                "belianske_tatry_test4km2",
+                "zapadne-tatry",
+                "zapadne-tatry_test4km2",
+                "velka-fatra",
+            )
         }
         with open(self.path, "w") as f:
             json.dump({"mountains": {"name": "Mountains", "ranges": ranges}}, f)
 
     def test_a_range_build_drops_the_retired_ranges(self):
-        # 667 belianske tatry, pieniny… left the settings; the catalog kept offering them
+        # 667 belianske tatry… left the settings; the catalog kept offering them
         self.old_and_new()
         data = self.mountain()
         self.assertEqual(
             sorted(data["mountains"]["ranges"]),
-            ["velka_fatra", "vysoke_tatry", "zapadne_tatry", "zapadne_tatry_test4km2"],
+            ["velka-fatra", "vysoke_tatry", "zapadne-tatry", "zapadne-tatry_test4km2"],
             "the retired one and its test go; the one being written stays though no longer a range",
         )
 
@@ -509,7 +531,25 @@ class Catalog(unittest.TestCase):
         self.old_and_new()
         man = {"default_region": "slovensko", "regions": {"slovensko": {"bbox": [16, 47, 23, 50]}}}
         data = self.write(["slovensko"], man, [("", "slovensko.zip", 5, "id3", "zip", "c" * 64)])
-        self.assertIn("pieniny", data["mountains"]["ranges"])
+        self.assertIn("belianske_tatry", data["mountains"]["ranges"])
+
+    def test_the_underscored_ranges_leave_with_a_range_build(self):
+        # 679 a range's key is dashed now, so the old underscored node is retired, the dashed one stays
+        with open(self.path, "w") as f:
+            json.dump(
+                {
+                    "mountains": {
+                        "name": "Mountains",
+                        "ranges": {
+                            "vysoke_tatry_zapad": {"name": "old", "maps": {}},
+                            "vysoke-tatry-zapad": {"name": "new", "maps": {}},
+                        },
+                    }
+                },
+                f,
+            )
+        data = self.mountain()
+        self.assertEqual(sorted(data["mountains"]["ranges"]), ["vysoke-tatry-zapad", "vysoke_tatry"])
 
     def test_retiring_ranges_at_its_edges(self):
         # 667 nothing to drop, nothing known, the test node of the one being written
@@ -792,22 +832,21 @@ class Outline(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(outline.spilled([region], ["X-1"], bbox), want)
 
-    def test_microregions_are_written_as_such(self):
-        # 665 the file names its micro-regions, not OSM relations
-        got = outline.outline(
-            [self.square(19.95, 49.1, 20.3, 49.3)], [19.9, 49.09, 20.32, 49.32], [], regions=["SK-01"]
-        )
+    def test_the_eaws_id_is_written_as_such(self):
+        # 665 the file names its micro-region, not OSM relations; 679 as one `eaws` id
+        got = outline.outline([self.square(19.95, 49.1, 20.3, 49.3)], [19.9, 49.09, 20.32, 49.32], [], eaws="SK-01")
         props = got["features"][0]["properties"]
-        self.assertEqual(props["microregions"], ["SK-01"])
+        self.assertEqual(props["eaws"], "SK-01")
         self.assertNotIn("osm_relations", props)
+        self.assertNotIn("microregions", props)
 
     def test_a_range_is_shaped_from_its_settings(self):
-        # 665 micro-regions win over `outline`
-        mountains = {"a": {"area": "a", "microregions": ["SK-01"], "outline": [1]}}
+        # 665 micro-regions win over `outline`; 679 read from the vendored file
+        mountains = {"a": {"area": "a", "eaws": "SK-01", "outline": [1]}}
         areas = {"a": {"bbox": [19.9, 49.09, 20.32, 49.32]}}
         doc = self.eaws(("SK-01", self.square(19.95, 49.1, 20.3, 49.3)))
         with (
-            mock.patch.object(outline, "get", return_value=doc),
+            mock.patch.object(outline, "read", return_value=doc),
             mock.patch.object(outline, "fetch", side_effect=AssertionError("no OSM")),
         ):
             got = outline.shaped("a", mountains, areas, None)
@@ -822,10 +861,27 @@ class Outline(unittest.TestCase):
         with open(os.path.join(FIXTURES, "mountain", "eaws-sk-01-02.geojson"), encoding="utf-8") as f:
             doc = json.load(f)
         halves = [
-            shape(outline.outline([g], [19.9, 49.09, 20.33, 49.32], [], regions=[i])["features"][0]["geometry"])
+            shape(outline.outline([g], [19.9, 49.09, 20.33, 49.32], [], eaws=i)["features"][0]["geometry"])
             for i, g in zip(["SK-01", "SK-02"], outline.microregions(["SK-01", "SK-02"], lambda _url: doc))
         ]
         self.assertLess(halves[0].intersection(halves[1]).area, 1e-9)
+
+    def test_the_vendored_regions_are_read_without_the_network(self):
+        # 679 the outlines come from config/eaws, so a build needs no EAWS server
+        with mock.patch.object(outline, "get", side_effect=AssertionError("no network")):
+            found = outline.microregions(["SK-03", "SK-01"])
+        self.assertEqual([g["type"] for g in found], ["MultiPolygon", "MultiPolygon"])
+
+    def test_an_eaws_country_not_vendored_stops(self):
+        # 679 a range in a country whose file is not vendored is an error, never an empty edge
+        with self.assertRaises(SystemExit) as stop:
+            outline.microregions(["XX-01"])
+        self.assertIn("isn't vendored", str(stop.exception))
+
+    def test_a_vendored_file_the_micro_region_lacks_stops(self):
+        # 679 SK-99 does not exist in EAWS's file
+        with self.assertRaises(SystemExit):
+            outline.microregions(["SK-01", "SK-99"])
 
     def test_old_ranges_lose_their_outlines(self):
         # 665 belianske tatry, pieniny and the whole ranges are no longer built
@@ -853,35 +909,84 @@ class Microregions(unittest.TestCase):
 
     def test_every_range_is_one_microregion_with_its_outline(self):
         # 665 one package a micro-region: the user downloads high, west tatras… apart
-        ids = {k: v.get("microregions") for k, v in self.ranges.items()}
+        # 679 ten ranges under dashed ids, the eight micro-regions with their EAWS id
+        ids = {k: v.get("eaws") for k, v in self.ranges.items()}
         self.assertEqual(
             ids,
             {
-                "vysoke_tatry_vychod": ["SK-01"],
-                "vysoke_tatry_zapad": ["SK-02"],
-                "zapadne_tatry": ["SK-03"],
-                "nizke_tatry_vychod": ["SK-04"],
-                "nizke_tatry_zapad": ["SK-05"],
-                "velka_fatra": ["SK-06"],
-                "krivanska_mala_fatra": ["SK-07"],
-                "lucanska_mala_fatra": ["SK-08"],
+                "vysoke-tatry-vychod": "SK-01",
+                "vysoke-tatry-zapad": "SK-02",
+                "zapadne-tatry": "SK-03",
+                "nizke-tatry-vychod": "SK-04",
+                "nizke-tatry-zapad": "SK-05",
+                "velka-fatra": "SK-06",
+                "krivanska-mala-fatra": "SK-07",
+                "lucanska-mala-fatra": "SK-08",
+                "slovensky-raj": None,
+                "pieniny": None,
             },
         )
         for key, named in ids.items():
             with self.subTest(key):
-                self.assertEqual(self.outline(key)["properties"]["microregions"], named)
-                self.assertEqual(self.ranges[key]["area"], key, "a cut-out of its own")
+                self.assertEqual(self.ranges[key]["area"], key.replace("-", "_"), "a cut-out of its own")
+                if named:
+                    self.assertEqual(self.outline(key)["properties"]["eaws"], named)
+                    self.assertNotIn("microregions", self.ranges[key])
 
-    def test_microregions_are_real_and_used_once(self):
-        # 665 an id is EAWS's `<ISO>-<NN>` in a country the range lies in, in one range only
-        seen = []
-        for key, entry in self.ranges.items():
+    def test_a_range_key_is_dashed_and_used_once(self):
+        # 679 an underscored key could meet a region's, which is the ABVy shared record
+        regions = outline.registry("regions")
+        for key in self.ranges:
             with self.subTest(key):
-                for i in entry.get("microregions") or []:
-                    self.assertRegex(i, r"^[A-Z]{2}(-\d{2})+$")
-                    self.assertIn(i.split("-")[0], entry["countries"])
-                    self.assertNotIn(i, seen)
-                    seen.append(i)
+                self.assertRegex(key, r"^[a-z0-9]+(-[a-z0-9]+)*$")
+                self.assertNotIn(key, regions)
+        self.assertEqual(len(self.ranges), len(set(self.ranges)))
+
+    def test_belianske_tatry_is_no_range(self):
+        # 679 it lies inside SK-01, so vysoke-tatry-vychod holds it
+        self.assertNotIn("belianske-tatry", self.ranges)
+        self.assertNotIn("belianske_tatry", self.ranges)
+        self.assertFalse(os.path.exists(outline.path_for("belianske_tatry")))
+
+    def test_the_outlines_are_the_vendored_regions(self):
+        # 679 each EAWS range's edge is its vendored micro-region, cut to its box and the model
+        from shapely.geometry import shape  # noqa: PLC0415
+
+        shapes = {
+            f["properties"]["id"]: shape(f["geometry"])
+            for f in outline.read(outline.MICROREGIONS.format(country="SK"))["features"]
+        }
+        for key, entry in self.ranges.items():
+            if not entry.get("eaws"):
+                continue
+            with self.subTest(key):
+                edge, eaws = shape(self.outline(key)["geometry"]), shapes[entry["eaws"]]
+                self.assertLess(edge.difference(eaws).area, 1e-6, "nothing outside the micro-region")
+                self.assertLess(eaws.difference(edge).area, 1e-4 * eaws.area, "all but the model's coverage")
+
+    def test_the_names_are_the_eaws_names(self):
+        # 679 a range is named as the EAWS names its micro-region (its dash typeset as ours)
+        with open(os.path.join(outline.EAWS, "sk-names.json"), encoding="utf-8") as f:
+            names = json.load(f)
+        for key, entry in self.ranges.items():
+            if entry.get("eaws"):
+                with self.subTest(key):
+                    self.assertEqual(self.areas[entry["area"]]["name"], names[entry["eaws"]].replace(" - ", " – "))
+
+    def test_the_licence_is_recorded_and_credited(self):
+        # 679 the EAWS regions are CC0 1.0 (gitlab.com/eaws/eaws-regions LICENSE), vendored with their source
+        with open(os.path.join(outline.EAWS, "source.json"), encoding="utf-8") as f:
+            source = json.load(f)
+        self.assertEqual(source["license"], "CC0 1.0")
+        self.assertEqual(source["license_url"], "https://creativecommons.org/publicdomain/zero/1.0/")
+        path = os.path.join(outline.EAWS, "SK_micro-regions.geojson.json")
+        import hashlib  # noqa: PLC0415
+
+        with open(path, "rb") as f:
+            self.assertEqual(hashlib.sha256(f.read()).hexdigest(), source["sha256"]["SK_micro-regions.geojson.json"])
+        credit = worker("lib/map_settings.py").credits()["eaws"]
+        self.assertEqual((credit["license"], credit["license_url"]), (source["license"], source["license_url"]))
+        self.assertIn(source["fetched"], credit["work"])
 
     def test_every_outline_lies_in_its_box(self):
         # 665 the boxes grew to hold the micro-regions, so the download covers what is drawn
