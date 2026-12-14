@@ -16,6 +16,7 @@ baked into a token at sign-in and can't be added later.
     python3 workers/drive/auth.py --login --client-id=… --client-secret=…
     python3 workers/drive/auth.py --check [--file=<id>]
 """
+
 import argparse
 import importlib.util
 import json
@@ -79,6 +80,7 @@ TRIOS = (
 
 class Credentials:
     """The owner's refresh token + an access token renewing itself."""
+
     # renewal is here: reading runs in tens of threads for hours
 
     def __init__(self, client_id, client_secret, refresh_token, source="?"):
@@ -86,7 +88,7 @@ class Credentials:
         self.client_secret = client_secret
         self.refresh_token = refresh_token
         self.source = source
-        self.email = None            # filled by `whoami()`
+        self.email = None  # filled by `whoami()`
         self._token = None
         self._until = 0.0
         self._lock = threading.Lock()
@@ -110,12 +112,14 @@ class Credentials:
             return self._token
 
     def _fetch(self):
-        body = urllib.parse.urlencode({
-            "grant_type": "refresh_token",
-            "refresh_token": self.refresh_token,
-            "client_id": self.client_id,
-            "client_secret": self.client_secret,
-        })
+        body = urllib.parse.urlencode(
+            {
+                "grant_type": "refresh_token",
+                "refresh_token": self.refresh_token,
+                "client_id": self.client_id,
+                "client_secret": self.client_secret,
+            }
+        )
         status, data = request_json("POST", TOKEN_HOST, TOKEN_PATH, body)
         if status != 200 or not data.get("access_token"):
             raise AuthError(token_error(status, data, self.source))
@@ -128,26 +132,34 @@ def token_error(status, data, source):
     reason = str(data.get("error") or f"HTTP {status}")
     detail = data.get("error_description") or ""
     if reason == "invalid_grant":
-        return (f"Drive refused the refresh token from {source} ({detail}). "
-                "Most often the OAuth consent screen's publishing status is "
-                "\"Testing\", where a token lasts only 7 days. Switch it to "
-                "\"In production\", make a new token with "
-                "`python3 workers/drive/auth.py --login` and overwrite the "
-                "GDRIVE_CREDENTIALS secret. It looks the same after a password "
-                "change or revoked access.")
+        return (
+            f"Drive refused the refresh token from {source} ({detail}). "
+            "Most often the OAuth consent screen's publishing status is "
+            '"Testing", where a token lasts only 7 days. Switch it to '
+            '"In production", make a new token with '
+            "`python3 workers/drive/auth.py --login` and overwrite the "
+            "GDRIVE_CREDENTIALS secret. It looks the same after a password "
+            "change or revoked access."
+        )
     if reason == "invalid_client":
-        return (f"Drive doesn't know the OAuth client from {source} ({detail}). "
-                "`client_id` and `client_secret` must be from THE SAME client "
-                "the refresh token was made with – a token is valid only for "
-                "the pair that issued it. Made in the OAuth Playground, it "
-                "needs that web client's details, not the desktop one's.")
+        return (
+            f"Drive doesn't know the OAuth client from {source} ({detail}). "
+            "`client_id` and `client_secret` must be from THE SAME client "
+            "the refresh token was made with – a token is valid only for "
+            "the pair that issued it. Made in the OAuth Playground, it "
+            "needs that web client's details, not the desktop one's."
+        )
     if reason == "invalid_scope":
-        return (f"The {SCOPE} scope isn't allowed for this OAuth project – "
-                "check that the Google Drive API is enabled in the project and "
-                "the scope is among \"Scopes\" on the OAuth consent screen.")
-    return (f"Renewing the access token from {source} failed: {reason} {detail} "
-            "(HTTP {status}). A new token: "
-            "`python3 workers/drive/auth.py --login`.").replace("{status}", str(status))
+        return (
+            f"The {SCOPE} scope isn't allowed for this OAuth project – "
+            "check that the Google Drive API is enabled in the project and "
+            'the scope is among "Scopes" on the OAuth consent screen.'
+        )
+    return (
+        f"Renewing the access token from {source} failed: {reason} {detail} "
+        "(HTTP {status}). A new token: "
+        "`python3 workers/drive/auth.py --login`."
+    ).replace("{status}", str(status))
 
 
 def _flatten(data, source):
@@ -172,7 +184,8 @@ def parse_creds(raw, source):
             raise AuthError(
                 f"{source} looks like JSON but isn't valid ({exc}). Try three "
                 "lines `client_id=…`, `client_secret=…`, `refresh_token=…` "
-                "instead – no brackets needed.") from None
+                "instead – no brackets needed."
+            ) from None
     out = {}
     for line in raw.splitlines():
         line = line.strip()
@@ -182,10 +195,10 @@ def parse_creds(raw, source):
         cut = min((line.find(c) for c in "=:" if c in line), default=-1)
         if cut <= 0:
             raise AuthError(
-                f"{source}: line {line[:24]!r}… isn't `key=value`. "
-                f"Expecting {', '.join(KEYS)} – each on its own line.")
+                f"{source}: line {line[:24]!r}… isn't `key=value`. Expecting {', '.join(KEYS)} – each on its own line."
+            )
         key = line[:cut].strip().lower().replace("-", "_")
-        out[key] = line[cut + 1:].strip().strip('"').strip("'").rstrip(",")
+        out[key] = line[cut + 1 :].strip().strip('"').strip("'").rstrip(",")
     return out
 
 
@@ -229,17 +242,19 @@ def from_env(env=None):
         extra = ""
         if missing == ["DRIVE_REFRESH"] or missing == ["refresh_token"]:
             # the commonest: client_id/secret identify the app; only the owner's sign-in makes a token
-            extra = (" The refresh token is what makes a client a sign-in: "
-                     "client_id and client_secret only identify the app. It "
-                     "is made by `python3 workers/drive/auth.py --login`, or "
-                     "from a phone with the Google OAuth Playground (steps "
-                     "in the header of workers/drive/auth.py).")
+            extra = (
+                " The refresh token is what makes a client a sign-in: "
+                "client_id and client_secret only identify the app. It "
+                "is made by `python3 workers/drive/auth.py --login`, or "
+                "from a phone with the Google OAuth Playground (steps "
+                "in the header of workers/drive/auth.py)."
+            )
         raise AuthError(
             f"{source} lacks {', '.join(missing)}. Signing in with half the "
             "details doesn't work and I can't use the public link – that "
-            f"would be a silent return to the daily limit.{extra}")
-    return Credentials(data["client_id"], data["client_secret"],
-                       data["refresh_token"], source)
+            f"would be a silent return to the daily limit.{extra}"
+        )
+    return Credentials(data["client_id"], data["client_secret"], data["refresh_token"], source)
 
 
 def client_from_env(env=None):
@@ -253,8 +268,7 @@ def client_from_env(env=None):
         source = "secret GDRIVE_CREDENTIALS"
     else:
         for names in TRIOS:
-            got = ((env.get(names[0]) or "").strip(),
-                   (env.get(names[1]) or "").strip())
+            got = ((env.get(names[0]) or "").strip(), (env.get(names[1]) or "").strip())
             if any(got):
                 pair, source = got, f"secrets {names[0]} / {names[1]}"
             if all(got):
@@ -264,7 +278,8 @@ def client_from_env(env=None):
             f"client_id or client_secret is missing ({source}). Put client_id "
             f"into the repository variable {TRIOS[1][0]} (not a secret – it "
             f"isn't secret) and client_secret into the secret {TRIOS[1][1]} – "
-            "made in Google Cloud Console → Credentials → OAuth client ID.")
+            "made in Google Cloud Console → Credentials → OAuth client ID."
+        )
     return pair[0], pair[1], source
 
 
@@ -272,21 +287,21 @@ def code_from(text):
     """The code from what can be copied from a browser, a whole address too."""
     text = (text or "").strip().strip("<>\"'")
     if "code=" in text:
-        q = urllib.parse.parse_qs(urllib.parse.urlsplit(text).query
-                                  or text.split("?", 1)[-1])
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(text).query or text.split("?", 1)[-1])
         got = (q.get("code") or [""])[0]
         if got:
             return got
-        raise AuthError("What you pasted has `code=`, but empty. Copy the whole "
-                        "address the browser ended on.")
+        raise AuthError("What you pasted has `code=`, but empty. Copy the whole address the browser ended on.")
     if text.startswith("http"):
         raise AuthError(
             "That address has no `code=`. With `error=access_denied` you "
             "declined the sign-in; with `error=admin_policy_enforced` the "
-            "account isn't in the same organisation as the OAuth app.")
+            "account isn't in the same organisation as the OAuth app."
+        )
     if not text or " " in text:
-        raise AuthError("I got no code. Paste the whole address the browser "
-                        "ended on after confirming (it has `?code=…`).")
+        raise AuthError(
+            "I got no code. Paste the whole address the browser ended on after confirming (it has `?code=…`)."
+        )
     return text
 
 
@@ -303,36 +318,31 @@ def exchange_to_file(code, redirect_uri, out, env=None):
         return creds, whoami(creds)
     except AuthError as exc:
         # the token is saved and valid, only "who am I" fails – let the check fail later
-        print(f"::warning::The token is made and saved, but the account check "
-              f"didn't pass: {exc}")
+        print(f"::warning::The token is made and saved, but the account check didn't pass: {exc}")
         return creds, {}
 
 
 def whoami(creds):
     """The account we are signed in with. Fills `creds.email` too."""
-    data = api_get(creds, "/drive/v3/about?fields=user(displayName,emailAddress),"
-                          "storageQuota(limit,usage)")
+    data = api_get(creds, "/drive/v3/about?fields=user(displayName,emailAddress),storageQuota(limit,usage)")
     user = data.get("user") or {}
     creds.email = user.get("emailAddress")
     return user
 
 
-FILE_FIELDS = ("id,name,size,mimeType,ownedByMe,owners(emailAddress),"
-               "capabilities(canDownload)")
+FILE_FIELDS = "id,name,size,mimeType,ownedByMe,owners(emailAddress),capabilities(canDownload)"
 
 
 def file_info(creds, file_id):
     """One file's metadata – mainly whether the signed-in account owns it."""
     # someone else's shared file has the public daily limit, signing in wouldn't help
-    return api_get(creds, f"/drive/v3/files/{file_id}"
-                          f"?fields={FILE_FIELDS}&supportsAllDrives=true")
+    return api_get(creds, f"/drive/v3/files/{file_id}?fields={FILE_FIELDS}&supportsAllDrives=true")
 
 
 def describe(creds):
     """A short description of the mode for the log – one sentence, token or not."""
     if creds is None:
-        return ("public link (not signed in) – a daily per-file download "
-                "limit applies, shared with all clients")
+        return "public link (not signed in) – a daily per-file download limit applies, shared with all clients"
     return f"signed in as {creds.email or 'the owner (account unknown)'}"
 
 
@@ -342,37 +352,45 @@ def scope_of(name):
         return SCOPE_READ
     if name in ("", "write", "zapis", SCOPE_WRITE):
         return SCOPE_WRITE
-    raise AuthError(f"Unknown scope \"{name}\" – expecting `write` (reads and "
-                    f"saves the cache) or `read` (reads only).")
+    raise AuthError(f'Unknown scope "{name}" – expecting `write` (reads and saves the cache) or `read` (reads only).')
 
 
 def auth_url(client_id, redirect_uri, scope=SCOPE):
-    return AUTH_URL + "?" + urllib.parse.urlencode({
-        "client_id": client_id,
-        "redirect_uri": redirect_uri,
-        "response_type": "code",
-        "scope": scope,
-        # `offline` + `consent` make a refresh token; without `consent` a second sign-in gets none
-        "access_type": "offline",
-        "prompt": "consent",
-    })
+    return (
+        AUTH_URL
+        + "?"
+        + urllib.parse.urlencode(
+            {
+                "client_id": client_id,
+                "redirect_uri": redirect_uri,
+                "response_type": "code",
+                "scope": scope,
+                # `offline` + `consent` make a refresh token; without `consent` a second sign-in gets none
+                "access_type": "offline",
+                "prompt": "consent",
+            }
+        )
+    )
 
 
 def exchange(client_id, client_secret, code, redirect_uri):
-    body = urllib.parse.urlencode({
-        "code": code,
-        "client_id": client_id,
-        "client_secret": client_secret,
-        "redirect_uri": redirect_uri,
-        "grant_type": "authorization_code",
-    })
+    body = urllib.parse.urlencode(
+        {
+            "code": code,
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "redirect_uri": redirect_uri,
+            "grant_type": "authorization_code",
+        }
+    )
     status, data = request_json("POST", TOKEN_HOST, TOKEN_PATH, body)
     if status != 200 or not data.get("refresh_token"):
         if status == 200:
             raise AuthError(
                 "Google sent an access token but no refresh token. Revoke the "
                 "app's access at https://myaccount.google.com/permissions "
-                "and run `--login` again.")
+                "and run `--login` again."
+            )
         raise AuthError(token_error(status, data, "sign-in"))
     return data
 
@@ -392,11 +410,11 @@ def wait_for_code(port):
         def do_GET(self):
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             got.update({k: v[0] for k, v in q.items()})
-            body = ("<h2>Done</h2><p>Signed in. Go back to the terminal – the "
-                    "JSON with the token is there.</p>"
-                    if got.get("code") else
-                    f"<h2>It didn't work</h2><p>{got.get('error', 'no code')}"
-                    "</p>").encode("utf-8")
+            body = (
+                "<h2>Done</h2><p>Signed in. Go back to the terminal – the JSON with the token is there.</p>"
+                if got.get("code")
+                else f"<h2>It didn't work</h2><p>{got.get('error', 'no code')}</p>"
+            ).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -418,23 +436,31 @@ def do_login(args):
     if not client_id or not client_secret:
         raise AuthError(
             "--client-id / --client-secret is missing. They are made in Google "
-            "Cloud Console → Credentials → OAuth client ID, type \"Desktop app\" "
-            "(steps in this file's header).")
+            'Cloud Console → Credentials → OAuth client ID, type "Desktop app" '
+            "(steps in this file's header)."
+        )
 
     port = args.port or 8731
     redirect_uri = f"http://127.0.0.1:{port}"
     scope = scope_of(args.scope)
     url = auth_url(client_id, redirect_uri, scope)
-    print(f"Scope: {scope}"
-          + ("  (reads DMR 5.0 and saves the cache)" if scope == SCOPE_WRITE
-             else "  (READ ONLY – the Drive cache won't save under it)"))
+    print(
+        f"Scope: {scope}"
+        + (
+            "  (reads DMR 5.0 and saves the cache)"
+            if scope == SCOPE_WRITE
+            else "  (READ ONLY – the Drive cache won't save under it)"
+        )
+    )
     print("Open in a browser (sign in with the account owning DMR 5.0):\n")
     print("  " + url + "\n")
-    print("Click through an unverified app with \"Advanced → Go to … (unsafe)\".\n")
+    print('Click through an unverified app with "Advanced → Go to … (unsafe)".\n')
     if args.manual:
-        print("After confirming you end on an address that won't open "
-              f"({redirect_uri}/?code=…).\nCopy the whole address or just the "
-              "code and paste it here:")
+        print(
+            "After confirming you end on an address that won't open "
+            f"({redirect_uri}/?code=…).\nCopy the whole address or just the "
+            "code and paste it here:"
+        )
         raw = input("code: ").strip()
         code = raw
         if "code=" in raw:
@@ -445,35 +471,42 @@ def do_login(args):
     else:
         try:
             import webbrowser
+
             webbrowser.open(url)
-        except Exception:                           # noqa: BLE001
+        except Exception:  # noqa: BLE001
             pass
-        print(f"Waiting for the redirect to {redirect_uri} … (Ctrl-C cancels; "
-              "without a browser on this machine use --manual)")
+        print(
+            f"Waiting for the redirect to {redirect_uri} … (Ctrl-C cancels; "
+            "without a browser on this machine use --manual)"
+        )
         code = wait_for_code(port)
 
     data = exchange(client_id, client_secret, code, redirect_uri)
-    creds = Credentials(client_id, client_secret, data["refresh_token"],
-                        "sign-in")
+    creds = Credentials(client_id, client_secret, data["refresh_token"], "sign-in")
     user = whoami(creds)
-    print(f"\nSigned in as {user.get('emailAddress')} "
-          f"({user.get('displayName')}).")
-    print("\nPut THIS into the secret GDRIVE_CREDENTIALS "
-          "(Settings → Secrets and variables → Actions):\n")
-    print(json.dumps({"client_id": client_id, "client_secret": client_secret,
-                      "refresh_token": data["refresh_token"]}, indent=1))
-    print("\nThen check it with a `Data · DMR 5.0` run in \"probe only\" mode – "
-          "the step \"Drive sign-in\" prints which account the run reads with.")
+    print(f"\nSigned in as {user.get('emailAddress')} ({user.get('displayName')}).")
+    print("\nPut THIS into the secret GDRIVE_CREDENTIALS (Settings → Secrets and variables → Actions):\n")
+    print(
+        json.dumps(
+            {"client_id": client_id, "client_secret": client_secret, "refresh_token": data["refresh_token"]}, indent=1
+        )
+    )
+    print(
+        '\nThen check it with a `Data · DMR 5.0` run in "probe only" mode – '
+        'the step "Drive sign-in" prints which account the run reads with.'
+    )
     return 0
 
 
 def do_check(args):
     creds = from_env()
     if creds is None:
-        print("::warning::Not signed in – DMR 5.0 is read through the public "
-              "link, with a daily download limit shared by all clients. Set "
-              "the GDRIVE_CREDENTIALS secret (steps: "
-              "workers/drive/auth.py --login).")
+        print(
+            "::warning::Not signed in – DMR 5.0 is read through the public "
+            "link, with a daily download limit shared by all clients. Set "
+            "the GDRIVE_CREDENTIALS secret (steps: "
+            "workers/drive/auth.py --login)."
+        )
         print(f"Drive read mode: {describe(None)}")
         return 0
     user = whoami(creds)
@@ -482,9 +515,14 @@ def do_check(args):
     print(f"  details from {creds.source}")
     # the scope belongs to every "who am I": readonly looks the same until something saves
     write = can_write(creds)
-    print("  scope   " + {True: "reads and writes (the Drive cache works)",
-                          False: "READ ONLY – the Drive cache won't save",
-                          None: "can't be told (tokeninfo didn't answer)"}[write])
+    print(
+        "  scope   "
+        + {
+            True: "reads and writes (the Drive cache works)",
+            False: "READ ONLY – the Drive cache won't save",
+            None: "can't be told (tokeninfo didn't answer)",
+        }[write]
+    )
     if write is False:
         print(f"::warning::{scope_hint()}")
     bad = 0
@@ -497,56 +535,50 @@ def do_check(args):
             continue
         size = int(info.get("size") or 0)
         owned = bool(info.get("ownedByMe"))
-        owner = ", ".join(o.get("emailAddress", "?")
-                          for o in info.get("owners") or []) or "unknown"
-        print(f"  {info.get('name', file_id)}: {size / 2**30:.2f} GiB, "
-              f"owner {owner}"
-              + (" – this account ✓" if owned else " – NOT this account"))
+        owner = ", ".join(o.get("emailAddress", "?") for o in info.get("owners") or []) or "unknown"
+        print(
+            f"  {info.get('name', file_id)}: {size / 2**30:.2f} GiB, "
+            f"owner {owner}" + (" – this account ✓" if owned else " – NOT this account")
+        )
         if not info.get("capabilities", {}).get("canDownload", True):
-            print(f"::error::This account may not download "
-                  f"{info.get('name', file_id)}.")
+            print(f"::error::This account may not download {info.get('name', file_id)}.")
             bad += 1
         elif not owned:
             # someone else's shared file has the public link's daily limit
-            print("::warning::This account doesn't own the file, only sees it. "
-                  "The daily download limit doesn't move – sign in as the "
-                  "owner, or upload your own copy into the folder of "
-                  "`FOLDER_ID` in workers/drive/dmr5.py.")
+            print(
+                "::warning::This account doesn't own the file, only sees it. "
+                "The daily download limit doesn't move – sign in as the "
+                "owner, or upload your own copy into the "
+                "Slovakia folder `model_folder` finds in workers/drive/dmr5.py."
+            )
     return 1 if bad else 0
 
 
 def main():
-    ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--login", action="store_true",
-                    help="a one-off sign-in; prints the JSON for the secret")
-    ap.add_argument("--manual", action="store_true",
-                    help="with --login: paste the code by hand (a machine without a browser)")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--login", action="store_true", help="a one-off sign-in; prints the JSON for the secret")
+    ap.add_argument(
+        "--manual", action="store_true", help="with --login: paste the code by hand (a machine without a browser)"
+    )
     ap.add_argument("--client-id", default="")
     ap.add_argument("--client-secret", default="")
-    ap.add_argument("--scope", default="write",
-                    choices=("write", "read", "zapis", "citanie"),
-                    help="`write` (default) reads DMR 5.0 and saves the Drive "
-                         "cache; `read` is the old readonly scope")
-    ap.add_argument("--port", type=int, default=0,
-                    help="the loopback port with --login (default 8731)")
-    ap.add_argument("--auth-url", action="store_true",
-                    help="print the sign-in link (client_id from the environment)")
-    ap.add_argument("--exchange", action="store_true",
-                    help="a code from the browser → refresh token into --out")
-    ap.add_argument("--code", default="",
-                    help="with --exchange: the code, or the whole address with `?code=…`")
-    ap.add_argument("--redirect-uri", default="",
-                    help="must equal the one with --auth-url "
-                         "(default http://127.0.0.1:8731)")
-    ap.add_argument("--out", default="",
-                    help="with --exchange: the file for the refresh token")
-    ap.add_argument("--check", action="store_true",
-                    help="say which account reads (and whether it sees the files)")
-    ap.add_argument("--file", action="append", metavar="ID",
-                    help="a Drive file id to check; repeatable")
-    ap.add_argument("--print-token", action="store_true",
-                    help="print the access token (local only, for curl)")
+    ap.add_argument(
+        "--scope",
+        default="write",
+        choices=("write", "read", "zapis", "citanie"),
+        help="`write` (default) reads DMR 5.0 and saves the Drive cache; `read` is the old readonly scope",
+    )
+    ap.add_argument("--port", type=int, default=0, help="the loopback port with --login (default 8731)")
+    ap.add_argument("--auth-url", action="store_true", help="print the sign-in link (client_id from the environment)")
+    ap.add_argument("--exchange", action="store_true", help="a code from the browser → refresh token into --out")
+    ap.add_argument("--code", default="", help="with --exchange: the code, or the whole address with `?code=…`")
+    ap.add_argument(
+        "--redirect-uri", default="", help="must equal the one with --auth-url (default http://127.0.0.1:8731)"
+    )
+    ap.add_argument("--out", default="", help="with --exchange: the file for the refresh token")
+    ap.add_argument("--check", action="store_true", help="say which account reads (and whether it sees the files)")
+    ap.add_argument("--file", action="append", metavar="ID", help="a Drive file id to check; repeatable")
+    ap.add_argument("--print-token", action="store_true", help="print the access token (local only, for curl)")
     args = ap.parse_args()
 
     redirect_uri = args.redirect_uri or f"http://127.0.0.1:{args.port or 8731}"
@@ -558,12 +590,10 @@ def main():
             return 0
         if args.exchange:
             if not args.out:
-                print("::error::--exchange needs --out: the token isn't printed, "
-                      "so it doesn't end in the run's log.")
+                print("::error::--exchange needs --out: the token isn't printed, so it doesn't end in the run's log.")
                 return 2
             creds, user = exchange_to_file(args.code, redirect_uri, args.out)
-            print(f"Signed in as {user.get('emailAddress')} "
-                  f"({user.get('displayName')}).")
+            print(f"Signed in as {user.get('emailAddress')} ({user.get('displayName')}).")
             print(f"The refresh token is in {args.out} – nowhere else, never printed.")
             return 0
         if args.login:
@@ -571,8 +601,7 @@ def main():
         if args.print_token:
             # in Actions the token would end in a log anyone sees
             if os.environ.get("GITHUB_ACTIONS") == "true":
-                print("::error::--print-token is for local debugging only; "
-                      "in Actions the token would stay in the log.")
+                print("::error::--print-token is for local debugging only; in Actions the token would stay in the log.")
                 return 2
             creds = from_env()
             if creds is None:

@@ -306,6 +306,8 @@ env:
   DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
   DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
   DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+  # empty: DMR 5.0 is in the Slovakia folder under the LiDAR root (workers/drive/dmr5.py)
+  DMR5_FOLDER: ${{ vars.DMR5_FOLDER }}
   # stores on Drive (`workers/drive/store.py`). Sonny's LiDAR DTM tiles.
   DEM_STORE: dem-sonny
   # Sonny's second model (1″ .hgt): a 1 m vertical step, rocks from it are more broken
