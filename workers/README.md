@@ -1705,26 +1705,35 @@ z druhého ([beh 31307163093](https://github.com/skifahrer/fricomaps/actions/run
 > ich strane. Keď nie je 200 ani pypi, je rozbitá sieť runnera. Bez tohto sa
 > „nefunguje to" nedá odlíšiť od „nefunguje to takto".
 
-#### LiDAR z Rakúska a Česka na Drive
+#### LiDAR terén krajín na Drive
 
-Workflow *Data · LiDAR terrain to Drive* skopíruje na Drive model, ktorý sa
-vyberie v `source`; iný zdroj sám nespustí. Z Česka len DMR 5G: DMR 4G je
-iba 5 m mriežka vypočítaná z tých istých bodov.
+Workflow *Data · LiDAR terrain to Drive* skopíruje na Drive model krajiny
+vybranej v `source` (ďalšie voľby: `chain`, a `attempt`, ktoré nechať na 1).
+Koreňový priečinok je pevný (`1ijMMNA52eyZlNzbYgDyntKF3f2ReQama`, prepíše ho
+premenná `DEM_DRIVE_ROOT`) a súbory idú do `<koreň>/<krajina>/<produkt>/`.
 
-| `source` | čo | kam (`folder`, prázdne = predvolený) | za beh |
+| `source` | čo | kam | za beh |
 |---|---|---|---|
-| Austria · BEV ALS DTM 1 m | 55 dlaždíc, EPSG:3035, CC BY 4.0, 264 GB (`20250915`) | `<priečinok>/<vydanie>/` | 1 dlaždica |
-| Czechia · ČÚZK DMR 5G | 20 308 ZIP s LAZ, ETRS89/TM33N, voľne, ~37 GB | `<koreň>/Czech/DMR5G/` | `batch` listov (500) |
+| Austria · BEV ALS DTM 1 m | 55 dlaždíc, EPSG:3035, CC BY 4.0, 264 GB | vlastný priečinok, `…/20250915/` (už v ňom sú) | ≤ 12 GB, aspoň 1 súbor |
+| Czechia · ČÚZK DMR 5G | 20 308 ZIP s LAZ, ETRS89/TM33N, voľne, ~37 GB | `<koreň>/Czech/DMR5G/` | ≤ 500 súborov, ≤ 12 GB |
 
-Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto, takže
-zlý secret či priečinok zlyhá za pár sekúnd. Beh vezme, čo Drive ešte nemá
-(rakúska dlaždica s inou veľkosťou sa berie ako chýbajúca), stiahne to
-s nadväzovaním, nahrá a overí, že na Drive je práve jeden súbor toho mena s
-veľkosťou zo zdroja a s md5 stiahnutého súboru. Až potom spustí ďalší beh toho
-istého zdroja. Zrušený alebo spadnutý beh ďalší nespustí, takže **reťaz zastaví
-zrušenie bežiaceho behu**; premenná `DEM_DRIVE_STOP=true` zastaví každú reťaz
-pri ďalšom behu. Nové spustenie pokračuje tam, kde Drive končí. Kód:
-[`workers/drive/austria.py`](drive/austria.py), [`workers/drive/czech.py`](drive/czech.py).
+Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov.
+
+Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto. Beh
+vezme súbory, ktoré Drive nemá práve raz, stiahne ich s nadväzovaním, nahrá a
+každý overí veľkosťou zo zdroja a md5 stiahnutého súboru; kópiu, ktorá
+neprejde, zmaže, aby ju ďalší beh skopíroval znova. Až potom spustí ďalší beh
+toho istého zdroja. **Nové spustenie pokračuje tam, kde Drive končí** (44 z 55
+hotových → 45.). Spadnutý beh sa po minúte **dvakrát zopakuje**; tretie
+zlyhanie otvorí issue *LiDAR terrain to Drive fails: <zdroj>*, alebo do už
+otvoreného pridá odkaz na beh. Zrušený beh nič nespustí, takže **reťaz zastaví
+zrušenie bežiaceho behu**; `DEM_DRIVE_STOP=true` zastaví každú reťaz pri
+ďalšom behu.
+
+Nová krajina je adaptér v `workers/drive/`, ktorý vráti zoznam `(meno, URL)`
+(ako [`austria.py`](drive/austria.py) či [`czech.py`](drive/czech.py)), záznam
+v `SOURCES` v [`lidar.py`](drive/lidar.py) a jej popis v ponuke `source`
+workflowu.
 
 #### Ako to dopadlo: z GitHub runnera sa k ÚGKK dostať nedá
 

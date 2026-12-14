@@ -1,14 +1,12 @@
 name: Data · LiDAR terrain to Drive
 
-# One LiDAR terrain model copied to Drive, the one picked in `source`:
-#   Austria · BEV ALS DTM 1 m  55 tiles, 264 GB   → <folder>/<release>/, a tile a run
-#   Czechia · ČÚZK DMR 5G      20 308 sheets, 37 GB → <folder>/Czech/DMR5G/, a batch a run
-# (not DMR 4G: only a 5 m grid made from DMR 5G's points)
-# A run copies what Drive lacks, checks it there by size and md5, then starts
-# the next run of the same source; nothing starts another source. A cancelled
-# or failed run starts none, so cancelling the running one stops the chain;
-# DEM_DRIVE_STOP=true stops every chain at its next run. Running it again
-# carries on where Drive ends.
+# One country's LiDAR terrain copied to Drive, the source picked in `source`,
+# into <root>/<country>/… (sources and folders: workers/drive/lidar.py). A run
+# copies a batch Drive lacks, checks every file there by size and md5, then
+# starts the next run of the same source. A failed run is retried twice, then
+# reported in an issue. A cancelled run starts nothing, so cancelling the
+# running one stops the chain; DEM_DRIVE_STOP=true stops every chain at its
+# next run. Running it again carries on where Drive ends.
 
 on:
   workflow_dispatch:
@@ -21,63 +19,52 @@ on:
         options:
           - "Austria · BEV ALS DTM 1 m"
           - "Czechia · ČÚZK DMR 5G"
-      folder:
-        description: "Drive folder, a link or an id (empty: Austria's folder, or the root holding Czech/)"
-        required: false
-        default: ""
-        type: string
-      release:
-        description: "Austria: BEV's mosaic date (YYYYMMDD)"
-        required: false
-        default: "20250915"
-        type: string
-      batch:
-        description: "Czechia: sheets a run"
-        required: false
-        default: "500"
-        type: string
       chain:
-        description: "Start the next run when this one is on Drive"
+        description: "Go on with the next batch until everything is on Drive"
         required: false
         default: true
         type: boolean
+      attempt:
+        description: "Leave at 1; a retry of a failed run raises it"
+        required: false
+        default: "1"
+        type: string
 
 permissions:
   contents: read
   # to start the next run
   actions: write
+  # to report a source that keeps failing
+  issues: write
 
 concurrency:
   # one run per source; a second start of it waits instead of copying the same files
   group: dem-drive-${{ inputs.source }}
   cancel-in-progress: false
 
-env:
-  GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
-  DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
-  DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
-  DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
-  SOURCE: ${{ inputs.source }}
-  RELEASE: ${{ inputs.release }}
-  BATCH: ${{ inputs.batch }}
-
 jobs:
-  austria:
-    name: Austria · one tile to Drive
-    if: ${{ vars.DEM_DRIVE_STOP != 'true' && startsWith(inputs.source, 'Austria') }}
+  copy:
+    name: A batch to Drive
+    if: ${{ vars.DEM_DRIVE_STOP != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
-      FOLDER: ${{ inputs.folder || '1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H' }}
+      GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
+      DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
+      DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
+      DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+      ROOT: ${{ vars.DEM_DRIVE_ROOT || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
+      SOURCE: ${{ inputs.source }}
+      ATTEMPT: ${{ inputs.attempt }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       # first: a wrong secret, folder or full Drive fails in seconds, before any download
       - name: Drive sign-in, folder access and space
-        run: python3 workers/drive/austria.py --check --folder="$FOLDER"
+        run: python3 workers/drive/lidar.py --check --source="$SOURCE" --root="$ROOT"
 
-      # the largest tile is 8.2 GB, and the runner starts with less free
+      # a batch is downloaded whole, up to 12 GB, and the runner starts with less free
       - name: Free disk space
         run: |
           set -uo pipefail
@@ -86,121 +73,73 @@ jobs:
                       /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
           df -h / | tail -1
 
-      - name: Next tile
-        id: next
-        run: |
-          set -euo pipefail
-          python3 workers/drive/austria.py --next \
-            --release="$RELEASE" --folder="$FOLDER" --output="$GITHUB_OUTPUT"
-
-      - name: Download from BEV
-        if: ${{ steps.next.outputs.tile != '' }}
-        env:
-          TILE: ${{ steps.next.outputs.tile }}
-        run: |
-          set -euo pipefail
-          python3 workers/drive/austria.py --fetch \
-            --release="$RELEASE" --tile="$TILE" --out=dl
-
-      - name: Upload to Drive and check it there
-        if: ${{ steps.next.outputs.tile != '' }}
-        env:
-          TILE: ${{ steps.next.outputs.tile }}
-        run: |
-          set -euo pipefail
-          python3 workers/drive/austria.py --put \
-            --release="$RELEASE" --folder="$FOLDER" --tile="$TILE" --file="dl/$TILE"
-
-      # success() is false for a cancelled run, which is what stops the chain
-      - name: Start the next tile
-        if: ${{ success() && inputs.chain && steps.next.outputs.tile != '' && steps.next.outputs.left != '1' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dem-drive.yml/dispatches" \
-            -f ref="$GITHUB_REF_NAME" \
-            -f "inputs[source]=$SOURCE" \
-            -f "inputs[folder]=${{ inputs.folder }}" \
-            -f "inputs[release]=$RELEASE" \
-            -f "inputs[batch]=$BATCH" \
-            -f "inputs[chain]=true"
-          echo "Started the next run; $(( ${{ steps.next.outputs.left }} - 1 )) tiles left."
-
-      - name: Summary
-        if: ${{ always() }}
-        env:
-          TILE: ${{ steps.next.outputs.tile }}
-          LEFT: ${{ steps.next.outputs.left }}
-          TOTAL: ${{ steps.next.outputs.total_gb }}
-          OUTCOME: ${{ job.status }}
-        run: |
-          set -uo pipefail
-          {
-            echo "## $SOURCE to Drive"
-            echo
-            echo "| | |"
-            echo "|---|---|"
-            echo "| release | \`$RELEASE\` (${TOTAL:-?} GB in all) |"
-            echo "| tile | \`${TILE:-none left}\` |"
-            echo "| left before this run | ${LEFT:-?} of 55 |"
-            echo "| outcome | $OUTCOME |"
-            echo
-            echo "Cancel the running run to stop the chain; run the workflow again to carry on."
-          } >> "$GITHUB_STEP_SUMMARY"
-
-  czechia:
-    name: Czechia · a batch of sheets to Drive
-    if: ${{ vars.DEM_DRIVE_STOP != 'true' && startsWith(inputs.source, 'Czechia') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    env:
-      ROOT: ${{ inputs.folder || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
-      PRODUCT: DMR5G
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      # first: a wrong secret, folder or full Drive fails in seconds, before any download
-      - name: Drive sign-in, folder access and space
-        run: python3 workers/drive/czech.py --check --root="$ROOT"
-
       - name: Next batch
         id: next
         run: |
           set -euo pipefail
-          python3 workers/drive/czech.py --next --root="$ROOT" --product="$PRODUCT" \
-            --batch="$BATCH" --batch-file=batch.txt --output="$GITHUB_OUTPUT"
+          python3 workers/drive/lidar.py --next --source="$SOURCE" --root="$ROOT" \
+            --batch-file=batch.tsv --output="$GITHUB_OUTPUT"
 
       - name: Copy the batch to Drive and check it there
         if: ${{ steps.next.outputs.count != '0' }}
         run: |
           set -euo pipefail
-          python3 workers/drive/czech.py --copy --root="$ROOT" --product="$PRODUCT" \
-            --batch-file=batch.txt --out=dl
+          python3 workers/drive/lidar.py --copy --source="$SOURCE" --root="$ROOT" \
+            --batch-file=batch.tsv --out=dl
 
-      # success() is false for a cancelled run, which is what stops the chain
       - name: Start the next batch
-        if: ${{ success() && inputs.chain && steps.next.outputs.then != '' }}
+        if: ${{ success() && inputs.chain && steps.next.outputs.more == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dem-drive.yml/dispatches" \
-            -f ref="$GITHUB_REF_NAME" \
-            -f "inputs[source]=$SOURCE" \
-            -f "inputs[folder]=${{ inputs.folder }}" \
-            -f "inputs[release]=$RELEASE" \
-            -f "inputs[batch]=$BATCH" \
-            -f "inputs[chain]=true"
-          echo "Started the next run of $PRODUCT."
+            -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
+            -f "inputs[chain]=true" -f "inputs[attempt]=1"
+          echo "Started the next batch."
+
+      # failure() is false for a cancelled run, so a cancel is never retried
+      - name: Retry, or report after the third failure
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain }}
+        run: |
+          set -euo pipefail
+          N=$(( ${ATTEMPT:-1} ))
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$N" -lt 3 ]; then
+            # a passing outage at the source or Drive gets a minute to pass
+            sleep 60
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dem-drive.yml/dispatches" \
+              -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
+              -f "inputs[chain]=$CHAIN" -f "inputs[attempt]=$(( N + 1 ))"
+            echo "Attempt $N failed; started attempt $(( N + 1 )) of 3."
+            exit 0
+          fi
+          export TITLE="LiDAR terrain to Drive fails: $SOURCE"
+          OPEN=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq '[.[] | select(.pull_request == null and .title == env.TITLE)][0].number // empty')
+          if [ -n "$OPEN" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$OPEN/comments" \
+              -f body="It failed three times in a row again: $RUN" >/dev/null
+            echo "Failed three times; added the run to issue #$OPEN."
+          else
+            BODY="*Data · LiDAR terrain to Drive* failed three times in a row copying **$SOURCE**, so its chain stopped.
+
+          Last run: $RUN
+
+          Fix the cause, close this issue, and start the workflow again with the same source: it carries on where Drive ends."
+            NEW=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -f body="$BODY" --jq .number)
+            echo "Failed three times; opened issue #$NEW."
+          fi
 
       - name: Summary
         if: ${{ always() }}
         env:
           COUNT: ${{ steps.next.outputs.count }}
           LEFT: ${{ steps.next.outputs.left }}
-          THEN: ${{ steps.next.outputs.then }}
+          MORE: ${{ steps.next.outputs.more }}
           OUTCOME: ${{ job.status }}
         run: |
           set -uo pipefail
@@ -209,10 +148,9 @@ jobs:
             echo
             echo "| | |"
             echo "|---|---|"
-            echo "| into | \`Czech/$PRODUCT\` |"
-            echo "| this run | ${COUNT:-?} sheets |"
-            echo "| left before this run | ${LEFT:-?} of 20 308 |"
-            echo "| next | $([ -n "${THEN:-}" ] && echo "another batch" || echo "nothing, the chain ends") |"
+            echo "| this run | ${COUNT:-?} files, attempt ${ATTEMPT:-1} of 3 |"
+            echo "| not on Drive before this run | ${LEFT:-?} |"
+            echo "| next | $([ "${MORE:-}" = true ] && echo "another batch" || echo "nothing") |"
             echo "| outcome | $OUTCOME |"
             echo
             echo "Cancel the running run to stop the chain; run the workflow again to carry on."
