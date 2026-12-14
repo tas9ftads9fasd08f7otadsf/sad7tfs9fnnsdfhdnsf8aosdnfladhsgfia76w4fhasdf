@@ -3,7 +3,7 @@ name: Data · LiDAR terrain to Drive
 # One LiDAR terrain model copied to Drive, the one picked in `source`:
 #   Austria · BEV ALS DTM 1 m  55 tiles, 264 GB   → <folder>/<release>/, a tile a run
 #   Czechia · ČÚZK DMR 5G      20 308 sheets, 37 GB → <folder>/Czech/DMR5G/, a batch a run
-#   Czechia · ČÚZK DMR 4G      20 308 sheets, 3 GB  → <folder>/Czech/DMR4G/
+# (not DMR 4G: only a 5 m grid made from DMR 5G's points)
 # A run copies what Drive lacks, checks it there by size and md5, then starts
 # the next run of the same source; nothing starts another source. A cancelled
 # or failed run starts none, so cancelling the running one stops the chain;
@@ -21,7 +21,6 @@ on:
         options:
           - "Austria · BEV ALS DTM 1 m"
           - "Czechia · ČÚZK DMR 5G"
-          - "Czechia · ČÚZK DMR 4G"
       folder:
         description: "Drive folder, a link or an id (empty: Austria's folder, or the root holding Czech/)"
         required: false
@@ -157,7 +156,7 @@ jobs:
     timeout-minutes: 150
     env:
       ROOT: ${{ inputs.folder || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
-      PRODUCT: ${{ contains(inputs.source, 'DMR 4G') && 'DMR4G' || 'DMR5G' }}
+      PRODUCT: DMR5G
     steps:
       - name: Checkout
         uses: actions/checkout@v7

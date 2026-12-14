@@ -34,6 +34,12 @@ class Names(unittest.TestCase):
         with self.assertRaises(SystemExit):
             czech.product_or_die("DMR6G")
 
+    def test_dmr4g_not_copied(self):
+        # 686 DMR 4G is a 5 m grid made from DMR 5G's points, so only DMR 5G is offered
+        self.assertEqual(czech.PRODUCTS, ("DMR5G",))
+        with self.assertRaises(SystemExit):
+            czech.product_or_die("DMR4G")
+
 
 class Feed(unittest.TestCase):
     def test_sheets_sorted_and_once(self):
@@ -102,7 +108,6 @@ class Batch(unittest.TestCase):
         self.assertEqual(czech.then_after("DMR5G", 500, 501), "DMR5G")
         self.assertEqual(czech.then_after("DMR5G", 500, 500), "")
         self.assertEqual(czech.then_after("DMR5G", 0, 0), "")
-        self.assertEqual(czech.then_after("DMR4G", 3, 4), "DMR4G")
         self.assertEqual(czech.then_after("DMR4G", 3, 3), "")
         self.assertEqual(czech.then_after("DMR4G", 0, 0), "")
 
@@ -207,7 +212,7 @@ class Runs(unittest.TestCase):
                 [
                     "--copy",
                     f"--root={ROOT}",
-                    "--product=DMR4G",
+                    "--product=DMR5G",
                     f"--batch-file={self.batch}",
                     f"--out={self.dir.name}/dl",
                 ]

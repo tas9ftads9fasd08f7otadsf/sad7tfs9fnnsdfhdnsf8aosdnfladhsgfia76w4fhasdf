@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ČÚZK's LiDAR terrain of Czechia (DMR 5G or DMR 4G) copied to a Drive folder a batch of sheets at a time.
+"""ČÚZK's LiDAR terrain of Czechia (DMR 5G) copied to a Drive folder a batch of sheets at a time.
 
 python3 workers/drive/czech.py --check --root=<id>
 python3 workers/drive/czech.py --next --root=<id> --product=DMR5G --batch=500 --batch-file=b.txt
@@ -33,12 +33,13 @@ auth = load("drive_auth", "auth.py")
 folder = load("drive_folder", "folder.py")
 austria = load("drive_austria", "austria.py")
 
-PRODUCTS = ("DMR5G", "DMR4G")
+# DMR 4G is only a 5 m grid made from these same points
+PRODUCTS = ("DMR5G",)
 COUNTRY_FOLDER = "Czech"
 
-# measured on 120 random sheets in December 2026: DMR 5G 1.8 MB a sheet, DMR 4G 0.1 MB
+# measured on 120 random sheets in December 2026: 1.8 MB a sheet, 37 GB in all
 LARGEST_SHEET = 100_000_000
-ALL_SHEETS = 45_000_000_000
+ALL_SHEETS = 40_000_000_000
 
 # a feed with fewer sheets is broken, not a smaller country (20 308 sheets in 2026)
 MIN_SHEETS = 15_000

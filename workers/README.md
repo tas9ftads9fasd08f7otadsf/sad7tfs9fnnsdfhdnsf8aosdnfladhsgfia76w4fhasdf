@@ -1708,13 +1708,13 @@ z druhého ([beh 31307163093](https://github.com/skifahrer/fricomaps/actions/run
 #### LiDAR z Rakúska a Česka na Drive
 
 Workflow *Data · LiDAR terrain to Drive* skopíruje na Drive model, ktorý sa
-vyberie v `source`; iný zdroj sám nespustí.
+vyberie v `source`; iný zdroj sám nespustí. Z Česka len DMR 5G: DMR 4G je
+iba 5 m mriežka vypočítaná z tých istých bodov.
 
 | `source` | čo | kam (`folder`, prázdne = predvolený) | za beh |
 |---|---|---|---|
 | Austria · BEV ALS DTM 1 m | 55 dlaždíc, EPSG:3035, CC BY 4.0, 264 GB (`20250915`) | `<priečinok>/<vydanie>/` | 1 dlaždica |
 | Czechia · ČÚZK DMR 5G | 20 308 ZIP s LAZ, ETRS89/TM33N, voľne, ~37 GB | `<koreň>/Czech/DMR5G/` | `batch` listov (500) |
-| Czechia · ČÚZK DMR 4G | 20 308 ZIP s LAZ, ~3 GB | `<koreň>/Czech/DMR4G/` | `batch` listov (500) |
 
 Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto, takže
 zlý secret či priečinok zlyhá za pár sekúnd. Beh vezme, čo Drive ešte nemá
