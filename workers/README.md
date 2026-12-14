@@ -1705,20 +1705,26 @@ z druhého ([beh 31307163093](https://github.com/skifahrer/fricomaps/actions/run
 > ich strane. Keď nie je 200 ani pypi, je rozbitá sieť runnera. Bez tohto sa
 > „nefunguje to" nedá odlíšiť od „nefunguje to takto".
 
-#### Rakúsko: BEV ALS DTM 1 m na Drive
+#### LiDAR z Rakúska a Česka na Drive
 
-Workflow *Data · Austria DTM to Drive* kopíruje 55 dlaždíc (50 × 50 km,
-EPSG:3035, CC BY 4.0, 264 GB vo vydaní `20250915`) z `data.bev.gv.at` do
-priečinka na Drive, pod `<priečinok>/<vydanie>/`, **jednu dlaždicu za beh**
-([`workers/drive/austria.py`](drive/austria.py)). Prvý krok (`--check`)
-overí prihlásenie, právo zapisovať do priečinka a voľné miesto na Drive, takže
-zlý secret či priečinok zlyhá za pár sekúnd. Beh potom vezme prvú dlaždicu,
-ktorú Drive nemá (alebo má s inou veľkosťou), stiahne ju s nadväzovaním,
-nahrá a overí, že na Drive je práve jeden súbor toho mena s veľkosťou od BEV
-a s md5 stiahnutého súboru. Až potom spustí ďalší beh. Zrušený alebo spadnutý
-beh ďalší nespustí, takže **reťaz zastaví zrušenie bežiaceho behu**; premenná
-`AUSTRIA_DEM_STOP=true` ju zastaví pri ďalšom behu. Nové spustenie pokračuje
-tam, kde Drive končí.
+Workflow *Data · LiDAR terrain to Drive* skopíruje na Drive model, ktorý sa
+vyberie v `source`; iný zdroj sám nespustí. Z Česka len DMR 5G: DMR 4G je
+iba 5 m mriežka vypočítaná z tých istých bodov.
+
+| `source` | čo | kam (`folder`, prázdne = predvolený) | za beh |
+|---|---|---|---|
+| Austria · BEV ALS DTM 1 m | 55 dlaždíc, EPSG:3035, CC BY 4.0, 264 GB (`20250915`) | `<priečinok>/<vydanie>/` | 1 dlaždica |
+| Czechia · ČÚZK DMR 5G | 20 308 ZIP s LAZ, ETRS89/TM33N, voľne, ~37 GB | `<koreň>/Czech/DMR5G/` | `batch` listov (500) |
+
+Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto, takže
+zlý secret či priečinok zlyhá za pár sekúnd. Beh vezme, čo Drive ešte nemá
+(rakúska dlaždica s inou veľkosťou sa berie ako chýbajúca), stiahne to
+s nadväzovaním, nahrá a overí, že na Drive je práve jeden súbor toho mena s
+veľkosťou zo zdroja a s md5 stiahnutého súboru. Až potom spustí ďalší beh toho
+istého zdroja. Zrušený alebo spadnutý beh ďalší nespustí, takže **reťaz zastaví
+zrušenie bežiaceho behu**; premenná `DEM_DRIVE_STOP=true` zastaví každú reťaz
+pri ďalšom behu. Nové spustenie pokračuje tam, kde Drive končí. Kód:
+[`workers/drive/austria.py`](drive/austria.py), [`workers/drive/czech.py`](drive/czech.py).
 
 #### Ako to dopadlo: z GitHub runnera sa k ÚGKK dostať nedá
 

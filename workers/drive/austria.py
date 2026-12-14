@@ -196,22 +196,23 @@ def free_bytes(quota):
     return int(quota["limit"]) - int(quota.get("usage") or 0)
 
 
-def space_problem(free):
-    """`(level, message)` for the free space, `("", "")` when every tile fits."""
-    if free is None or free >= ALL_TILES:
+def space_problem(free, largest=LARGEST_TILE, total=ALL_TILES):
+    """`(level, message)` for the free space, `("", "")` when every file fits."""
+    if free is None or free >= total:
         return "", ""
     gb = f"{free / 1e9:.1f} GB free"
-    if free < LARGEST_TILE:
-        return "error", f"{gb} on Drive, the largest tile needs {LARGEST_TILE / 1e9:.1f} GB"
-    return "warning", f"{gb} on Drive, all tiles need {ALL_TILES / 1e9:.0f} GB; the chain will stop on a full Drive"
+    if free < largest:
+        return "error", f"{gb} on Drive, the largest file needs {largest / 1e9:.1f} GB"
+    return "warning", f"{gb} on Drive, all files need {total / 1e9:.0f} GB; the chain will stop on a full Drive"
 
 
-def do_check(args):
+def drive_check(folder_ref, largest=LARGEST_TILE, total=ALL_TILES):
+    """Exit code of the sign-in, folder and space check, its findings logged."""
     creds = creds_or_die()
     about = auth.api_get(creds, "/drive/v3/about?fields=user(emailAddress),storageQuota(limit,usage)")
     who = (about.get("user") or {}).get("emailAddress") or "?"
     log(f"signed in as {who}")
-    fid = folder.folder_id(args.folder)
+    fid = folder.folder_id(folder_ref)
     try:
         info = auth.api_get(
             creds,
@@ -227,12 +228,16 @@ def do_check(args):
         return 1
     log(f'folder "{info.get("name")}" ({fid}) is writable')
     free = free_bytes(about.get("storageQuota") or {})
-    level, msg = space_problem(free)
+    level, msg = space_problem(free, largest, total)
     if level:
         log(f"::{level}::{msg}.")
     else:
         log("free space: " + ("no limit" if free is None else f"{free / 1e9:.0f} GB"))
     return 1 if level == "error" else 0
+
+
+def do_check(args):
+    return drive_check(args.folder)
 
 
 def do_next(args):
