@@ -48,6 +48,10 @@ CELLS = (
 )
 TILES = tuple(f"ALS_DTM_CRS3035RES50000mN{n}E{e}.tif" for n, e in CELLS)
 
+# release 20250915; a later release only shifts these a little
+LARGEST_TILE = 8_200_000_000
+ALL_TILES = 264_000_000_000
+
 CHUNK = 8 * 1024 * 1024
 TRIES = 6
 
@@ -174,6 +178,63 @@ def release_folder(creds, parent, release):
     return folder.ensure_folder(creds, folder.folder_id(parent), release)
 
 
+def access_problem(info):
+    """Why the signed-in account can't put tiles into the folder, or "" when it can."""
+    if info.get("mimeType") != folder.FOLDER_MIME:
+        return f'"{info.get("name", "?")}" is not a folder'
+    if info.get("trashed"):
+        return f'folder "{info.get("name", "?")}" is in the trash'
+    if not (info.get("capabilities") or {}).get("canAddChildren"):
+        return f'this account may not add files to folder "{info.get("name", "?")}"; share it as editor'
+    return ""
+
+
+def free_bytes(quota):
+    """Free bytes on Drive, or None when the account has no limit."""
+    if not quota.get("limit"):
+        return None
+    return int(quota["limit"]) - int(quota.get("usage") or 0)
+
+
+def space_problem(free):
+    """`(level, message)` for the free space, `("", "")` when every tile fits."""
+    if free is None or free >= ALL_TILES:
+        return "", ""
+    gb = f"{free / 1e9:.1f} GB free"
+    if free < LARGEST_TILE:
+        return "error", f"{gb} on Drive, the largest tile needs {LARGEST_TILE / 1e9:.1f} GB"
+    return "warning", f"{gb} on Drive, all tiles need {ALL_TILES / 1e9:.0f} GB; the chain will stop on a full Drive"
+
+
+def do_check(args):
+    creds = creds_or_die()
+    about = auth.api_get(creds, "/drive/v3/about?fields=user(emailAddress),storageQuota(limit,usage)")
+    who = (about.get("user") or {}).get("emailAddress") or "?"
+    log(f"signed in as {who}")
+    fid = folder.folder_id(args.folder)
+    try:
+        info = auth.api_get(
+            creds,
+            f"/drive/v3/files/{fid}?supportsAllDrives=true"
+            f"&fields=id,name,mimeType,trashed,capabilities(canAddChildren)",
+        )
+    except auth.AuthError as exc:
+        log(f"::error::{who} can't open Drive folder {fid}: {exc}. Share the folder with {who} as editor.")
+        return 1
+    why = access_problem(info)
+    if why:
+        log(f"::error::Drive folder {fid}: {why}.")
+        return 1
+    log(f'folder "{info.get("name")}" ({fid}) is writable')
+    free = free_bytes(about.get("storageQuota") or {})
+    level, msg = space_problem(free)
+    if level:
+        log(f"::{level}::{msg}.")
+    else:
+        log("free space: " + ("no limit" if free is None else f"{free / 1e9:.0f} GB"))
+    return 1 if level == "error" else 0
+
+
 def do_next(args):
     creds = creds_or_die()
     fid = release_folder(creds, args.folder, args.release)
@@ -218,6 +279,7 @@ def do_put(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     what = ap.add_mutually_exclusive_group(required=True)
+    what.add_argument("--check", action="store_true", help="check sign-in, folder access and space")
     what.add_argument("--next", action="store_true", help="print the next tile to copy")
     what.add_argument("--fetch", action="store_true", help="download one tile from BEV")
     what.add_argument("--put", action="store_true", help="upload one tile and check it")
@@ -227,6 +289,8 @@ def main(argv=None):
     ap.add_argument("--file", default="")
     ap.add_argument("--out", default="dl")
     args = ap.parse_args(argv)
+    if args.check:
+        return do_check(args)
     if args.next:
         return do_next(args)
     if args.fetch:
