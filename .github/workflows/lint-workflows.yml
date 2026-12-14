@@ -417,6 +417,10 @@ jobs:
       - name: The map catalog keeps its shape and nobody goes around it
         run: python3 workers/lint/catalog.py
 
+      # an underscored range key could meet a region's, which shared one record in the app
+      - name: A range's key is dashed and shared with no node
+        run: python3 workers/lint/ranges.py
+
       # CC BY and ODbL want the author with every map; the catalog carries it per package
       - name: Every package has its data authors
         run: python3 workers/lint/credits.py
