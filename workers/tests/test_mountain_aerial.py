@@ -51,9 +51,9 @@ class Aerial(unittest.TestCase):
 
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
-        # 665 the western high tatras, popradské pleso in, the box's north-east corner out
+        # 665 the western high tatras, popradské pleso in, the box's north-east corner out; 679 dashed key
         bbox = [19.95, 49.12, 20.18, 49.23]
-        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke_tatry_zapad.geojson"))
+        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke-tatry-zapad.geojson"))
         jpeg = os.path.join(tmp, "t.jpg")
         Image.new("RGB", (256, 256), (40, 90, 40)).save(jpeg, "JPEG")
         pleso = (int(v) for v in aerial.lonlat_to_tile(20.0763, 49.1534, 14))
@@ -85,9 +85,9 @@ class Aerial(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         cache = self._Cache(tmp)
-        # 665 the western high tatras, popradské pleso in, the box's north-east corner out
+        # 665 the western high tatras, popradské pleso in, the box's north-east corner out; 679 dashed key
         bbox = [19.95, 49.12, 20.18, 49.23]
-        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke_tatry_zapad.geojson"))
+        rings = aerial._mask.rings_from_geojson(os.path.join(WORKERS, "data", "outlines", "vysoke-tatry-zapad.geojson"))
         pleso = tuple(int(v) for v in aerial.lonlat_to_tile(20.0763, 49.1534, 15))
         corner = tuple(int(v) for v in aerial.lonlat_to_tile(20.17, 49.225, 15))
         for x, y in (pleso, corner):

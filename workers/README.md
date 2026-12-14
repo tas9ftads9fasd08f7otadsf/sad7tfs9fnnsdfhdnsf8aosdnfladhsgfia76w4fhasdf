@@ -1165,32 +1165,44 @@ bbox (`--edge=1`, `-e1`), aby ho aplikácia mohla odrezať presne na čiare bbox
 s `area: vysoke_tatry`, dovtedy pás pri hranici dopĺňa Sonny.
 
 **Pohorie je lavínový mikroregión.** Balíky sú presne mikroregióny Lavíny.sk z EAWS,
-jeden balík na jeden, aby sa dali sťahovať zvlášť:
+jeden balík na jeden, aby sa dali sťahovať zvlášť. Kľúč pohoria je jeho vlastné id,
+pomlčkové (`^[a-z0-9]+(-[a-z0-9]+)*$`, ako ho chce schéma), a žiadny región, podregión
+ani pohorie ho nemá druhýkrát – podčiarkovníkový kľúč by sa mohol stretnúť s kľúčom
+kraja (`vysoke_tatry` bolo pohorie aj podregión Prešovského kraja a mali jeden záznam).
+EAWS id (`eaws`) je údaj vedľa kľúča, nikdy kľúč; pohorie, ktoré EAWS nekreslí, ho nemá:
 
-| pohorie | mikroregión |
+| pohorie | `eaws` |
 |---|---|
-| `vysoke_tatry_vychod` | SK-01 Vysoké Tatry – východ (aj Belianske Tatry) |
-| `vysoke_tatry_zapad` | SK-02 Vysoké Tatry – západ |
-| `zapadne_tatry` | SK-03 Západné Tatry |
-| `nizke_tatry_vychod` | SK-04 Nízke Tatry – východ |
-| `nizke_tatry_zapad` | SK-05 Nízke Tatry – západ |
-| `velka_fatra` | SK-06 Veľká Fatra |
-| `krivanska_mala_fatra` | SK-07 Krivánska Malá Fatra |
-| `lucanska_mala_fatra` | SK-08 Lúčanská Malá Fatra |
+| `vysoke-tatry-vychod` | SK-01 Vysoké Tatry – východ (aj Belianske Tatry) |
+| `vysoke-tatry-zapad` | SK-02 Vysoké Tatry – západ |
+| `zapadne-tatry` | SK-03 Západné Tatry |
+| `nizke-tatry-vychod` | SK-04 Nízke Tatry – východ |
+| `nizke-tatry-zapad` | SK-05 Nízke Tatry – západ |
+| `velka-fatra` | SK-06 Veľká Fatra |
+| `krivanska-mala-fatra` | SK-07 Krivánska Malá Fatra |
+| `lucanska-mala-fatra` | SK-08 Lúčanská Malá Fatra |
+| `slovensky-raj` | – (okraj je bbox v pokrytí modelu) |
+| `pieniny` | – (okraj je bbox v pokrytí modelu) |
 
-Belianske Tatry, Slovenský raj, Pieniny ani celé Vysoké, Nízke a Malá Fatra sa ako
-pohoria nestavajú; ich `areas` ostali na skúšobné výrezy „Build map“.
+Belianske Tatry ležia v SK-01, a tak nie sú pohorím. Výrezy (`areas`) ostávajú
+podčiarkovníkové (`vysoke_tatry_zapad`): sú to názvy výrezov, nie kľúče pohorí, a berú
+ich aj ostatné workflowy.
 
-Ktorý mikroregión pohorie je, nesú jeho dáta ďalej: plán ho vypíše (`microregions=SK-02`),
-manifest balíka ho dá do `regions.<pohorie>.microregions` a katalóg do
-`mountains.ranges.<pohorie>.microregions` (`["SK-02"]`) – appka tak k pohoriu nájde
+Ktoré EAWS id pohorie má, nesú jeho dáta ďalej: plán ho vypíše (`eaws=SK-02`),
+manifest balíka ho dá do `regions.<pohorie>.eaws` a katalóg do
+`mountains.ranges.<pohorie>.eaws` (`"SK-02"`) – appka tak k pohoriu nájde
 lavínovú predpoveď toho istého id, aké má bulletin Lavíny.sk.
 
-**Okraj pohoria** je tvar jeho mikroregiónu (`microregions`). Tvary berie z repozitára
-EAWS (`eaws-regions/public/micro-regions/<ISO>_micro-regions.geojson.json`, ten istý,
-z ktorého je regions.avalanches.org) a nezjednodušuje ich – susedné mikroregióny tak
+**Okraj pohoria** je tvar jeho mikroregiónu (`eaws`). Tvary sú v repozitári
+v [`config/eaws/`](../config/eaws/) (`SK_micro-regions.geojson.json` tak, ako ho
+publikuje regions.avalanches.org, názvy `sk-names.json`, odkiaľ a z ktorého dňa
+`source.json`), takže build nepotrebuje server EAWS. Repozitár
+[eaws/eaws-regions](https://gitlab.com/eaws/eaws-regions) je pod **CC0 1.0** (jeho
+`LICENSE`), a tak sa smie kopírovať a šíriť bez podmienok; kredit `eaws` v `credits`
+ho aj tak uvádza. Nový stav sa vezme z regions.avalanches.org a zapíše do `source.json`.
+Tvary sa nezjednodušujú – susedné mikroregióny tak
 zdieľajú hranicu bod po bode a neprekryjú sa (zjednodušené každý zvlášť sa prekrývali
-o 1 700 m²). Pohorie bez mikroregiónu môže mať `outline`, hranicu územia z OSM, a bez
+o 1 700 m²). Pohorie bez `eaws` môže mať `outline`, hranicu územia z OSM, a bez
 oboch je bbox. Výrez (`area`) má každé pohorie vlastný, na mieru mikroregiónu; keby
 ho mikroregión presahoval, výrez ho oreže a `outline.py` varuje.
 `workers/mountain/outline.py --all` urobí okraj každého pohoria: mikroregión, územia

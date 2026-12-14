@@ -25,17 +25,19 @@ on:
       mountain:
         description: "Which range (maps.mountains.ranges of config/map-settings.json); `all` builds every range"
         required: true
-        default: vysoke_tatry_zapad
+        default: vysoke-tatry-zapad
         type: choice
         options:
-          - vysoke_tatry_vychod
-          - vysoke_tatry_zapad
-          - zapadne_tatry
-          - nizke_tatry_vychod
-          - nizke_tatry_zapad
-          - velka_fatra
-          - krivanska_mala_fatra
-          - lucanska_mala_fatra
+          - vysoke-tatry-vychod
+          - vysoke-tatry-zapad
+          - zapadne-tatry
+          - nizke-tatry-vychod
+          - nizke-tatry-zapad
+          - velka-fatra
+          - krivanska-mala-fatra
+          - lucanska-mala-fatra
+          - slovensky-raj
+          - pieniny
           - all
       rebuild:
         description: "Compute a layer anew even when it is cached"
@@ -132,7 +134,7 @@ jobs:
       km2: ${{ steps.mountain.outputs.km2 }}
       osm: ${{ steps.mountain.outputs.osm }}
       countries: ${{ steps.mountain.outputs.countries }}
-      microregions: ${{ steps.mountain.outputs.microregions }}
+      eaws: ${{ steps.mountain.outputs.eaws }}
       day: ${{ steps.day.outputs.d }}
       budget_contours_pct: ${{ env.BUDGET_CONTOURS_PCT }}
       budget_rocks_pct: ${{ env.BUDGET_ROCKS_PCT }}
@@ -630,7 +632,7 @@ jobs:
       BOUNDARIES_ENABLED: ${{ needs.boundaries.outputs.enabled || 'false' }}
       BOUNDARIES_MAXZOOM: ${{ needs.boundaries.outputs.maxzoom }}
       COUNTRIES: ${{ needs.plan.outputs.countries }}
-      MICROREGIONS: ${{ needs.plan.outputs.microregions }}
+      EAWS: ${{ needs.plan.outputs.eaws }}
       AERIAL_SUMMER_SOURCE: ${{ fromJSON(needs.plan.outputs.opt_aerial_sources).summer }}
       AERIAL_WINTER_SOURCE: ${{ fromJSON(needs.plan.outputs.opt_aerial_sources).winter }}
     steps:

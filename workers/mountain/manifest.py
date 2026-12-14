@@ -89,8 +89,8 @@ def manifest(site):
         region["dem_source"] = env("CONTOURS_SOURCE", "dmr5")
     if env("COUNTRIES"):
         region["countries"] = env("COUNTRIES").split(",")
-    if env("MICROREGIONS"):
-        region["microregions"] = env("MICROREGIONS").split(",")
+    if env("EAWS"):
+        region["eaws"] = env("EAWS")
     for kind in ("transport", "paths"):
         if has[kind]:
             region[kind] = f"tiles/{key}-{kind}.pmtiles"
