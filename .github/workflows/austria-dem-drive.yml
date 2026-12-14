@@ -71,8 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 workers/drive/austria.py --next \
-            --release="$RELEASE" --folder="$FOLDER" | tee next.txt
-          cat next.txt >> "$GITHUB_OUTPUT"
+            --release="$RELEASE" --folder="$FOLDER" --output="$GITHUB_OUTPUT"
 
       - name: Download from BEV
         if: ${{ steps.next.outputs.tile != '' }}

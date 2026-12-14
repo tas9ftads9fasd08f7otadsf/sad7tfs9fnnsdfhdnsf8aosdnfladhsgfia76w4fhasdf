@@ -240,12 +240,19 @@ def do_next(args):
     fid = release_folder(creds, args.folder, args.release)
     sizes = {n: remote_size(tile_url(args.release, n)) for n in TILES}
     name, left = pick(sizes, copied_sizes(folder.listing(creds, fid)[0]))
-    total = sum(sizes.values())
-    log(f"tile={name}")
-    log(f"size={sizes[name] if name else 0}")
-    log(f"left={left}")
-    log(f"total_gb={total / 1e9:.1f}")
+    lines = next_outputs(name, sizes[name] if name else 0, left, sum(sizes.values()))
+    for line in lines:
+        log(line)
+    if args.output:
+        # helpers print their own news to stdout, which GitHub refuses among a step's outputs
+        with open(args.output, "a", encoding="utf-8") as f:
+            f.write("".join(line + "\n" for line in lines))
     return 0
+
+
+def next_outputs(name, size, left, total):
+    """The `key=value` lines `--next` hands the workflow."""
+    return [f"tile={name}", f"size={size}", f"left={left}", f"total_gb={total / 1e9:.1f}"]
 
 
 def do_fetch(args):
@@ -288,6 +295,7 @@ def main(argv=None):
     ap.add_argument("--tile", default="")
     ap.add_argument("--file", default="")
     ap.add_argument("--out", default="dl")
+    ap.add_argument("--output", default="", help="with --next, the file its key=value lines go to")
     args = ap.parse_args(argv)
     if args.check:
         return do_check(args)

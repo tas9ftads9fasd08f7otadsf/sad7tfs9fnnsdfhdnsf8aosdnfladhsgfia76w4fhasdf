@@ -348,5 +348,43 @@ class Check(unittest.TestCase):
             copy.main(["--check", "--folder=1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H"])
 
 
+class NextOutputs(unittest.TestCase):
+    def run_next(self, copied):
+        def ensure_folder(creds, parent, name):
+            print(f'    folder "{name}" made')
+            return "R1"
+
+        listing = [{"name": n, "path": n, "size": 7} for n in copied]
+        out = tempfile.NamedTemporaryFile("w+", delete=False)
+        out.close()
+        self.addCleanup(os.remove, out.name)
+        with (
+            mock.patch.object(copy.auth, "from_env", return_value=object()),
+            mock.patch.object(copy.folder, "ensure_folder", ensure_folder),
+            mock.patch.object(copy.folder, "listing", return_value=(listing, [])),
+            mock.patch.object(copy, "remote_size", return_value=7),
+            mock.patch("sys.stdout", io.StringIO()),
+        ):
+            code = copy.main(["--next", "--folder=1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H", f"--output={out.name}"])
+        with open(out.name, encoding="utf-8") as f:
+            return code, f.read().splitlines()
+
+    def test_folder_message_stays_out_of_the_outputs(self):
+        # 684 run 49289694451 failed: `folder "20250915" made` reached GITHUB_OUTPUT
+        code, lines = self.run_next([])
+        self.assertEqual(code, 0)
+        self.assertEqual(lines, [f"tile={copy.TILES[0]}", "size=7", "left=55", "total_gb=0.0"])
+
+    def test_all_copied(self):
+        # 684 with every tile on Drive the outputs name no tile and none left
+        code, lines = self.run_next(copy.TILES)
+        self.assertEqual(lines[:3], ["tile=", "size=0", "left=0"])
+
+    def test_outputs_are_key_value(self):
+        # 684 every line GitHub reads is one key=value
+        for line in copy.next_outputs("t.tif", 5, 3, 2e9):
+            self.assertRegex(line, r"^[a-z_]+=[^\n]*$")
+
+
 if __name__ == "__main__":
     unittest.main()
