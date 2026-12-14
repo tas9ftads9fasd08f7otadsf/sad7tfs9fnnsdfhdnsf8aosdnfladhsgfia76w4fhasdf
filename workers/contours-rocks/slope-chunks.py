@@ -294,7 +294,8 @@ def main():
     ap.add_argument("--out", default="slope-chunks", help="directory of the chunk store (cached)")
     ap.add_argument("--work", default="", help="work directory (default: --out/tmp)")
     ap.add_argument("--dem", default="", help="a local DEM (.vrt/.tif)")
-    ap.add_argument("--drive", action="store_true", help="read straight from DMR 5.0 on Drive over HTTP Range")
+    ap.add_argument("--drive", action="store_true", help="read straight from a LiDAR model on Drive over HTTP Range")
+    ap.add_argument("--model", default="dmr5", help="with --drive, which model (`dmr5`, `bev`; workers/drive/dmr5.py)")
     ap.add_argument(
         "--jobs",
         type=int,
@@ -390,10 +391,11 @@ def main():
     if args.drive:
         # the Drive shim, file ids and sign-in are in `drive/dmr5.py`
         dd = load("dmr5_drive", os.path.join(os.pardir, "drive", "dmr5.py"))
+        model = dd.use_model(args.model)
         base, sizes, stats_drive, creds = dd.serve_drive(0)
-        dem = f"/vsicurl/{base}/{dd.TIF_NAME}"
         env = dd.drive.gdal_env()
-        print("  source: DMR 5.0 on Drive, " + ", ".join(f"{n} {s / 2**30:.1f} GiB" for n, s in sizes.items()))
+        dem = dd.source_path(base, sizes, work, env)
+        print(f"  source: {model.label} on Drive, {len(sizes)} files, {sum(sizes.values()) / 2**30:.1f} GiB")
         print(f"  access: {dd.auth.describe(creds)}")
     elif args.dem:
         dem = args.dem

@@ -83,9 +83,14 @@ if [ "$OPT_ROCKS" = 'true' ]; then
   if [ -z "$ROCK_READY" ]; then
     echo "::group::Rocks from model $ROCK_DEM_USED – $AREA_NAME, slope ≥ ${ROCK_SLOPE}° (cliffs from ${ROCK_CLIFF}°), grid ${RR}, rounding ${ROCK_SMOOTH}×"
     # rocks are a bonus, a failure mustn't fail the build – except exit 2, "can't be computed"
-    # 1. where heights are read from: `dmr5` straight from Drive, others local tiles
+    # 1. where heights are read from: LiDAR straight from Drive, others local tiles
     SRC_ARGS=(--dem "$ROCK_VRT")
-    [ "$ROCK_DEM_USED" = 'dmr5' ] && SRC_ARGS=(--drive --dem-cell-m 1)
+    case "$ROCK_DEM_USED" in
+      dmr5|bev) SRC_ARGS=(--drive --model "$ROCK_DEM_USED" --dem-cell-m 1) ;;
+    esac
+    # a chunk is named by its place, so Austria's must not meet Slovakia's at the border
+    SLOPE_STORE_DEFAULT=dem-slope
+    [ "$ROCK_DEM_USED" = 'bev' ] && SLOPE_STORE_DEFAULT=dem-slope-bev
 
     # a test run and a rebuild must not touch the store
     STORE_ARGS=()
@@ -109,7 +114,7 @@ if [ "$OPT_ROCKS" = 'true' ]; then
     python3 workers/contours-rocks/slope-chunks.py --bbox="$AREA_BBOX" --res="$RES" \
       "${SRC_ARGS[@]}" "${STORE_ARGS[@]}" \
       --out="$SLOPE_DIR" --jobs="${SLOPE_JOBS:-6}" \
-      --store="${SLOPE_STORE:-dem-slope}" \
+      --store="${SLOPE_STORE:-$SLOPE_STORE_DEFAULT}" \
       --stats=contours-out/slope-stats.txt
     RC=$?
     set -e

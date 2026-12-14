@@ -1706,6 +1706,25 @@ z druhého ([beh 31307163093](https://github.com/skifahrer/fricomaps/actions/run
 > ich strane. Keď nie je 200 ani pypi, je rozbitá sieť runnera. Bez tohto sa
 > „nefunguje to" nedá odlíšiť od „nefunguje to takto".
 
+#### Výšky podľa krajiny regiónu
+
+Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
+(`maps.<krajina>.settings` v `config/map-settings.json`):
+
+| krajina | `*_source` | model | odkiaľ |
+|---|---|---|---|
+| slovensko | `dmr5` | ÚGKK DMR 5.0, `dmr5_etrs89.tif` + `.ovr` | priečinok `Slovakia` pod koreňom LiDARu |
+| rakusko | `bev` | BEV ALS DTM 1 m, 55 dlaždíc COG v EPSG:3035 | Rakúsky priečinok LiDARu, podpriečinok vydania |
+| cesko | `none` | – (listy LAZ treba najprv previesť na mriežku) | – |
+
+`bev` ide tou istou cestou ako `dmr5` (`workers/drive/dmr5.py --model=bev`,
+workflow *Data · DMR 5.0* so vstupom `model`): číta sa cez HTTP Range ako jedna
+mozaika (VRT) nad dlaždicami, pre región do 5 m 1° dlaždíc v sklade `dem-bev`,
+pre pohorie do 1 m výrezu `bev-<pohorie>.tif` v `dem-bev-area`. Výšky BEV sú
+ortometrické, geoid sa neodčítava. Skaly čítajú sklon priamo z Drive a ukladajú
+ho do `dem-slope-bev`, nech sa kúsok na hranici nestretne so slovenským.
+Premenné `DMR5_FOLDER` a `BEV_FOLDER` presmerujú model do iného priečinka.
+
 #### LiDAR terén krajín na Drive
 
 Workflow *Data · LiDAR terrain to Drive* skopíruje na Drive model krajiny

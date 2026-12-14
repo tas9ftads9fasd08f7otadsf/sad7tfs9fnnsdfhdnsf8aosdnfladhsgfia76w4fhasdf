@@ -13,24 +13,30 @@ form, store, assets, mirror, degrees, label.
     python3 workers/dem/target.py --source=dmr5 --bbox=19.9,49.0,20.4,49.3
     python3 workers/dem/target.py --source=dmr5 --area-key=vysoke_tatry
 """
+
 import argparse
 import math
 import os
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_WORKERS = os.path.dirname(_HERE)          # workers/
-_DATA = os.path.join(os.path.dirname(_WORKERS), "config")     # registries (areas, regions, sources)
+_WORKERS = os.path.dirname(_HERE)  # workers/
+_DATA = os.path.join(os.path.dirname(_WORKERS), "config")  # registries (areas, regions, sources)
 sys.path.insert(0, os.path.join(_WORKERS, "lib"))
 import map_settings  # noqa: E402
 
 # a store name can be overridden from the environment, to redirect a build to a test store
-ENV_TILES = {"sonny": "DEM_STORE", "sonny1": "SONNY1_STORE",
-             "dmr35": "DMR35_STORE", "dmr5": "DMR5_STORE"}
-ENV_AREA = {"dmr5": "UGKK_STORE"}
+ENV_TILES = {
+    "sonny": "DEM_STORE",
+    "sonny1": "SONNY1_STORE",
+    "dmr35": "DMR35_STORE",
+    "dmr5": "DMR5_STORE",
+    "bev": "BEV_STORE",
+}
+ENV_AREA = {"dmr5": "UGKK_STORE", "bev": "BEV_AREA_STORE"}
 
-# sources with a cut-out shape too (one full-resolution COG per range)
-HAS_AREA_FORM = ("dmr5",)
+# sources with a cut-out shape too (one full-resolution COG per range), by asset prefix
+HAS_AREA_FORM = {"dmr5": "ugkk", "bev": "bev"}
 
 
 def tiles_for(bbox):
@@ -53,7 +59,7 @@ def degrees_box(bbox):
 def store_area(key):
     """The cut-out key as stored names spell it (`workers/lib/store-area.sh`)."""
     if key.startswith("cutout_"):
-        return "vyrez_" + key[len("cutout_"):]
+        return "vyrez_" + key[len("cutout_") :]
     return "cely" if key == "whole" else key
 
 
@@ -64,9 +70,8 @@ def target(source, area_key, bbox, sources_path=None):
     label = meta.get("label", src)
 
     if src in HAS_AREA_FORM and key and key not in ("whole", "cely"):
-        rel = os.environ.get(ENV_AREA.get(src, ""), "") or \
-            meta.get("store_area", "dem-ugkk")
-        asset = f"ugkk-{store_area(key)}.tif"
+        rel = os.environ.get(ENV_AREA.get(src, ""), "") or meta.get("store_area", "dem-ugkk")
+        asset = f"{HAS_AREA_FORM[src]}-{store_area(key)}.tif"
         return {
             "form": "area",
             "store": rel,
@@ -76,13 +81,17 @@ def target(source, area_key, bbox, sources_path=None):
             "label": f"{label} – cut-out {key}, full resolution",
         }
 
-    rel = os.environ.get(ENV_TILES.get(src, ""), "") or \
-        meta.get("store", "dem-sonny")
+    rel = os.environ.get(ENV_TILES.get(src, ""), "") or meta.get("store", "dem-sonny")
     if not bbox:
         # an own region without a bbox: the caller copes with an empty list
-        return {"form": "tiles", "store": rel, "assets": "",
-                "mirror": f"{src}:tiles", "degrees": "",
-                "label": f"{label} – tiles"}
+        return {
+            "form": "tiles",
+            "store": rel,
+            "assets": "",
+            "mirror": f"{src}:tiles",
+            "degrees": "",
+            "label": f"{label} – tiles",
+        }
     deg = degrees_box(bbox)
     return {
         "form": "tiles",
@@ -107,8 +116,7 @@ def parse_bbox(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", required=True)
-    ap.add_argument("--area-key", default="whole",
-                    help="`whole` or empty = no cut-out (the tile shape)")
+    ap.add_argument("--area-key", default="whole", help="`whole` or empty = no cut-out (the tile shape)")
     ap.add_argument("--bbox", default="", help="W,S,E,N in WGS84")
     ap.add_argument("--sources", default=None)
     ap.add_argument("--out", default="", help="where to write (e.g. GITHUB_OUTPUT)")

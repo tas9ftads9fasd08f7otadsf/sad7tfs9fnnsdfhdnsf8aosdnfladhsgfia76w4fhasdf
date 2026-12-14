@@ -1,0 +1,188 @@
+import io
+import os
+import tempfile
+import unittest
+from unittest import mock
+
+from load import worker
+
+dmr5 = worker("drive/dmr5.py")
+target = worker("dem/target.py")
+
+AT = "1AustriaReleaseFolderXXXXXXXXXX"
+
+
+def tile(n, path=None):
+    name = f"ALS_DTM_CRS3035RES50000mN{n}E4600000.tif"
+    return {"id": f"id{n}", "name": name, "path": path or name, "size": 9, "owned": True}
+
+
+class Models(unittest.TestCase):
+    def tearDown(self):
+        dmr5.use_model("dmr5")
+
+    def test_use_model_sets_the_crs(self):
+        # 690 the cut reads BEV's tiles in EPSG:3035 and DMR 5.0 in EPSG:3046
+        dmr5.use_model("bev")
+        self.assertEqual((dmr5.SRC_EPSG, dmr5.cut.SRC_EPSG, dmr5.MODEL.key), (3035, 3035, "bev"))
+        dmr5.use_model("dmr5")
+        self.assertEqual((dmr5.SRC_EPSG, dmr5.cut.SRC_EPSG), (3046, 3046))
+
+    def test_unknown_model(self):
+        # 690 a typo is an error naming the models
+        with self.assertRaises(SystemExit) as caught:
+            dmr5.use_model("dmr6")
+        self.assertIn("bev", str(caught.exception))
+
+    def test_heights(self):
+        # 690 BEV's orthometric heights pass through; DMR 5.0's ellipsoidal ones lose the geoid
+        self.assertEqual(dmr5.MODELS["bev"].heights, "orthometric")
+        self.assertEqual(dmr5.MODELS["dmr5"].heights, "ellipsoidal")
+        self.assertIn("orthometric", dmr5.heights_label("none"))
+        self.assertIn("EGM2008", dmr5.heights_label("egm2008"))
+        self.assertIn("ellipsoidal", dmr5.heights_label("ellipsoid"))
+
+    def test_asset_prefixes_differ(self):
+        # 690 a range's Austrian cut-out must not take the Slovak one's name
+        self.assertNotEqual(dmr5.MODELS["bev"].asset_prefix, dmr5.MODELS["dmr5"].asset_prefix)
+
+
+class AustriaFiles(unittest.TestCase):
+    def setUp(self):
+        dmr5.use_model("bev")
+        self.addCleanup(dmr5.use_model, "dmr5")
+
+    def test_release_folder(self):
+        # 690 the tiles are in the release's subfolder of Austria's LiDAR folder
+        with (
+            mock.patch.dict(os.environ, {"BEV_FOLDER": ""}),
+            mock.patch.object(dmr5.folder, "find_folder", return_value=AT) as find,
+        ):
+            self.assertEqual(dmr5.austria_folder(object()), AT)
+        self.assertEqual(find.call_args.args[1:], (dmr5.AUSTRIA_FOLDER, dmr5.AUSTRIA_RELEASE))
+
+    def test_override(self):
+        # 690 BEV_FOLDER points elsewhere without a lookup
+        with (
+            mock.patch.dict(os.environ, {"BEV_FOLDER": AT}),
+            mock.patch.object(dmr5.folder, "find_folder") as find,
+        ):
+            self.assertEqual(dmr5.austria_folder(object()), AT)
+        find.assert_not_called()
+
+    def test_no_release_folder(self):
+        # 690 a release not copied yet stops the run with what to do
+        with (
+            mock.patch.dict(os.environ, {"BEV_FOLDER": ""}),
+            mock.patch.object(dmr5.folder, "find_folder", return_value=None),
+            self.assertRaises(SystemExit) as caught,
+        ):
+            dmr5.austria_folder(object())
+        self.assertIn("LiDAR terrain to Drive", str(caught.exception))
+
+    def ids(self, files):
+        with (
+            mock.patch.object(dmr5, "austria_folder", return_value=AT),
+            mock.patch.object(dmr5.folder, "listing", return_value=(files, [])),
+            mock.patch("sys.stdout", io.StringIO()) as out,
+        ):
+            return dmr5.austria_ids(object()), out.getvalue()
+
+    def test_only_tiles_directly_in(self):
+        # 690 BEV's tiles count; notes and a subfolder's copies don't
+        other = {"id": "x", "name": "notes.txt", "path": "notes.txt", "size": 1, "owned": True}
+        got, _ = self.ids([tile(1), tile(2), other, tile(3, path="old/" + tile(3)["name"])])
+        self.assertEqual(sorted(got.values()), ["id1", "id2"])
+
+    def test_fewer_than_all_warns(self):
+        # 690 a half-copied Austria still builds, with a warning that places read as no data
+        _, said = self.ids([tile(1)])
+        self.assertIn("::warning::", said)
+
+    def test_none_fails(self):
+        # 690 a folder without one tile stops the run
+        with self.assertRaises(SystemExit):
+            self.ids([])
+
+    def test_signed_out(self):
+        # 690 Austria's tiles can't be listed anonymously
+        with self.assertRaises(SystemExit):
+            dmr5.austria_ids(None)
+
+    def test_model_ids_follow_the_model(self):
+        # 690 the shim serves BEV's tiles for bev and DMR 5.0's two files for dmr5
+        with mock.patch.object(dmr5, "austria_ids", return_value={"a.tif": "A"}):
+            self.assertEqual(dmr5.model_ids(object()), {"a.tif": "A"})
+        dmr5.use_model("dmr5")
+        with mock.patch.object(dmr5, "resolve_ids", return_value=("T", "O")):
+            self.assertEqual(dmr5.model_ids(object()), {dmr5.TIF_NAME: "T", dmr5.OVR_NAME: "O"})
+        with mock.patch.object(dmr5, "resolve_ids", return_value=("T", None)):
+            self.assertEqual(dmr5.model_ids(object()), {dmr5.TIF_NAME: "T"})
+
+
+class SourcePath(unittest.TestCase):
+    def tearDown(self):
+        dmr5.use_model("dmr5")
+
+    def test_dmr5_one_file(self):
+        # 690 DMR 5.0 is opened as its one file through the shim
+        dmr5.use_model("dmr5")
+        self.assertEqual(
+            dmr5.source_path("http://127.0.0.1:1", {}, "w", {}), f"/vsicurl/http://127.0.0.1:1/{dmr5.TIF_NAME}"
+        )
+
+    def test_bev_mosaic(self):
+        # 690 BEV's tiles are opened as one mosaic over every served tile
+        dmr5.use_model("bev")
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(dmr5, "run") as run:
+            path = dmr5.source_path("http://127.0.0.1:1", {"b.tif": 2, "a.tif": 1}, work, {})
+        self.assertEqual(path, os.path.join(work, "bev.vrt"))
+        cmd = run.call_args.args[0]
+        self.assertEqual(cmd[:3], ["gdalbuildvrt", "-q", path])
+        self.assertEqual(cmd[3:], ["/vsicurl/http://127.0.0.1:1/a.tif", "/vsicurl/http://127.0.0.1:1/b.tif"])
+
+
+class Heights(unittest.TestCase):
+    def test_none_keeps_heights(self):
+        # 690 an orthometric model is warped without a vertical shift and without the ellipsoid warning
+        dmr5.use_model("bev")
+        self.addCleanup(dmr5.use_model, "dmr5")
+        with (
+            tempfile.TemporaryDirectory() as work,
+            mock.patch.object(
+                dmr5.cut, "run", side_effect=lambda cmd, *a, **k: cmd[0] == "gdalwarp" and open(cmd[-1], "wb").close()
+            ) as run,
+            mock.patch.object(dmr5.cut, "log") as log,
+        ):
+            dmr5.cut.to_wgs84(["a.tif"], os.path.join(work, "x.tif"), (16.0, 47.0, 16.1, 47.1), 1.0, work, {}, "none")
+        warp = next(c.args[0] for c in run.call_args_list if c.args[0][0] == "gdalwarp")
+        self.assertIn("EPSG:3035", warp)
+        self.assertNotIn("ERROR_ON_MISSING_VERT_SHIFT=YES", warp)
+        self.assertFalse(any("ellipsoidal" in str(c) for c in log.call_args_list))
+
+
+class Target(unittest.TestCase):
+    def test_bev_tiles(self):
+        # 690 a region in Austria reads 5 m 1° tiles from dem-bev
+        got = target.target("bev", "whole", (16.2, 48.1, 16.5, 48.3))
+        self.assertEqual((got["form"], got["store"], got["assets"]), ("tiles", "dem-bev", "N48E016.tif"))
+
+    def test_bev_cutout(self):
+        # 690 a range in Austria is one 1 m cut-out bev-<range> in dem-bev-area
+        got = target.target("bev", "vysoke_tatry", (20.0, 49.1, 20.3, 49.25))
+        self.assertEqual((got["form"], got["store"], got["assets"]), ("area", "dem-bev-area", "bev-vysoke_tatry.tif"))
+
+    def test_dmr5_unchanged(self):
+        # 690 DMR 5.0's cut-outs keep their ugkk- names in dem-ugkk
+        got = target.target("dmr5", "vysoke_tatry", (20.0, 49.1, 20.3, 49.25))
+        self.assertEqual((got["store"], got["assets"]), ("dem-ugkk", "ugkk-vysoke_tatry.tif"))
+
+    def test_env_overrides(self):
+        # 690 BEV_STORE and BEV_AREA_STORE redirect a build to test stores
+        with mock.patch.dict(os.environ, {"BEV_STORE": "t-bev", "BEV_AREA_STORE": "t-bev-area"}):
+            self.assertEqual(target.target("bev", "whole", (16.2, 48.1, 16.5, 48.3))["store"], "t-bev")
+            self.assertEqual(target.target("bev", "x", (16.2, 48.1, 16.5, 48.3))["store"], "t-bev-area")
+
+
+if __name__ == "__main__":
+    unittest.main()

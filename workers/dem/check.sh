@@ -13,7 +13,7 @@
 #   GDRIVE_CREDENTIALS=… workers/dem/check.sh
 #
 # Into $GITHUB_OUTPUT: `demkey_<layer>`, `mirror_<layer>`, `mirror_fill`, `mirror_dmr5_area`,
-# `mirror_dmr5_asset`, `mirror_dmr5_tiles`.
+# `mirror_dmr5_asset`, `mirror_dmr5_tiles`, `mirror_dmr5_model` (which LiDAR on Drive refills them).
 set -euo pipefail
 
 # neighbour paths are built from the own folder, not hard-coded
@@ -39,6 +39,12 @@ MIRROR_LIST=""  # for the log
 DMR5_AREA=""    # a bbox to read as a full-resolution cut-out
 DMR5_ASSET=""   # and the name the build looks for it by
 DMR5_TILES=""   # which degrees to refill as 1° tiles
+DMR5_MODEL=""   # the LiDAR on Drive that refills them (`dmr5`, `bev`)
+
+# LiDAR read from Drive over HTTP Range (workers/drive/dmr5.py): refilled by degree or cut-out
+drive_lidar() {
+  case "$1" in dmr5|bev) return 0 ;; *) return 1 ;; esac
+}
 
 # one source: is anything for our area in its store, and its content fingerprint
 check_source() { # $1 = layer (for the log), $2 = source
@@ -83,7 +89,7 @@ check_source() { # $1 = layer (for the log), $2 = source
     # `dmr5` stores every degree it read (empty too), so a missing name means
     # “never read”; `sonny`/`dmr35` drop empty tiles, so it may mean “no data”.
     # A name isn't a model yet: `trust.py` opens suspiciously small files.
-    if [ "$src" = 'dmr5' ] && [ "$have" -gt 0 ]; then
+    if drive_lidar "$src" && [ "$have" -gt 0 ]; then
       local small untrusted
       small=$(printf '%s\n' "$assets" | python3 "$HERE/trust.py" \
         --store="$rel" --names="$want" --only-suspect)
@@ -104,7 +110,7 @@ check_source() { # $1 = layer (for the log), $2 = source
         done
       fi
     fi
-    if [ "$src" = 'dmr5' ]; then
+    if drive_lidar "$src"; then
       [ -n "$missing" ] && need=true || true
     else
       [ "$have" -eq 0 ] && need=true || true
@@ -113,7 +119,7 @@ check_source() { # $1 = layer (for the log), $2 = source
     [ -n "$missing" ] && echo "  missing:$missing" || true
     # refill only the missing degrees (half an hour of Drive reading each);
     # a tile name is its south-west corner, so the envelope comes from names
-    if [ "$need" = true ] && [ "$src" = 'dmr5' ] && [ -n "$missing" ]; then
+    if [ "$need" = true ] && drive_lidar "$src" && [ -n "$missing" ]; then
       degrees=$(python3 - $missing <<'PY'
 import sys
 lons, lats = [], []
@@ -135,8 +141,9 @@ PY
       *)
         MIRROR="$MIRROR $mirror"
         MIRROR_LIST="$MIRROR_LIST $mirror"
-        if [ "$src" = 'dmr5' ]; then
-          # DMR 5.0 is refilled by `Data · DMR 5.0` over HTTP Range (145 GB won't download)
+        if drive_lidar "$src"; then
+          # LiDAR on Drive is refilled by `Data · DMR 5.0` over HTTP Range (145 GB won't download)
+          DMR5_MODEL="$src"
           if [ "$form" = 'area' ]; then
             # a bbox, not a key; the asset name is the `$want` searched above
             DMR5_AREA="$AREA_BBOX"
@@ -178,7 +185,7 @@ for pair in \
   DEMKEY=""
   NEED_SRC=""
   # DMR 5.0 rocks read slope from Drive in parts (`slope-chunks.py`), no DEM refill
-  if [ "$layer" = 'rocks' ] && [ "$src" = 'dmr5' ]; then
+  if [ "$layer" = 'rocks' ] && drive_lidar "$src"; then
     echo "rocks ($src): no DEM refill – slope is read from Drive in parts"
   # an empty source = the layer is off (or rocks come from hillshading)
   elif [ -n "$src" ] && [ "$src" != 'none' ] && [ "$src" != 'ziadne' ]; then
@@ -226,6 +233,7 @@ fi
   echo "mirror_dmr5_area=$DMR5_AREA"
   echo "mirror_dmr5_asset=$DMR5_ASSET"
   echo "mirror_dmr5_tiles=$DMR5_TILES"
+  echo "mirror_dmr5_model=$DMR5_MODEL"
 } >> "$OUT"
 
 echo "To refill:${MIRROR_LIST:- nothing}"

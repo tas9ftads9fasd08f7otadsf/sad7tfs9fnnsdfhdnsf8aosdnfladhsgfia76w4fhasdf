@@ -23,6 +23,7 @@ import os
 import sys
 import time
 import urllib.parse
+from dataclasses import dataclass
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _WORKERS = os.path.dirname(_HERE)
@@ -32,6 +33,30 @@ _DATA = os.path.join(os.path.dirname(_WORKERS), "config")
 # DMR5_FOLDER (an id or a link) points elsewhere
 ROOT_ID = "1ijMMNA52eyZlNzbYgDyntKF3f2ReQama"
 COUNTRY_NAMES = ("Slovakia", "Slovensko", "SK")
+
+# Austria's tiles, where Data · LiDAR terrain to Drive puts them; BEV_FOLDER points elsewhere
+AUSTRIA_FOLDER = "1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H"
+AUSTRIA_RELEASE = "20250915"
+AUSTRIA_TILES = 55
+
+
+@dataclass(frozen=True)
+class Model:
+    """A LiDAR model read from Drive: its CRS, its heights and its cut-outs' name."""
+
+    key: str
+    label: str
+    epsg: int
+    # `ellipsoidal` takes the EGM2008 geoid off; `orthometric` heights stay as they are
+    heights: str
+    asset_prefix: str
+
+
+MODELS = {
+    "dmr5": Model("dmr5", "ÚGKK DMR 5.0 (ETRS89)", 3046, "ellipsoidal", "ugkk"),
+    "bev": Model("bev", "BEV ALS DTM 1 m (Austria)", 3035, "orthometric", "bev"),
+}
+MODEL = MODELS["dmr5"]
 TIF_NAME = "dmr5_etrs89.tif"
 OVR_NAME = TIF_NAME + ".ovr"
 
@@ -68,6 +93,20 @@ src_window, blocks, read_blocks = cut.src_window, cut.blocks, cut.read_blocks
 pyramid_level = cut.pyramid_level
 to_wgs84, country_tiles = cut.to_wgs84, cut.country_tiles
 SRC_EPSG = cut.SRC_EPSG
+
+
+def use_model(key):
+    """Make `key` the model every stage reads; the cut follows its CRS."""
+    global MODEL, SRC_EPSG
+    if key not in MODELS:
+        raise SystemExit(f'::error::"{key}" is no model; they are {", ".join(MODELS)}.')
+    MODEL = MODELS[key]
+    SRC_EPSG = cut.SRC_EPSG = MODEL.epsg
+    return MODEL
+
+
+def heights_label(geoid):
+    return {"egm2008": "EGM2008 (≈ Bpv)", "none": "as in the source (orthometric)"}.get(geoid, "ellipsoidal ETRS89")
 
 
 def state_path(work):
@@ -201,24 +240,75 @@ def resolve_ids(creds):
     return _IDS
 
 
-def serve_drive(port=0):
-    """A shim over both DMR 5.0 files under canonical names (GDAL finds the sidecar)."""
-    creds = credentials()
+def austria_folder(creds):
+    """Austria's release folder: BEV_FOLDER, else the release's subfolder of Austria's folder."""
+    own = os.environ.get("BEV_FOLDER", "").strip()
+    if own:
+        return folder.folder_id(own)
+    fid = folder.find_folder(creds, AUSTRIA_FOLDER, AUSTRIA_RELEASE)
+    if fid is None:
+        raise SystemExit(
+            f"::error::Austria's folder {AUSTRIA_FOLDER} has no subfolder {AUSTRIA_RELEASE}. "
+            f"Copy the tiles with Data · LiDAR terrain to Drive, or point BEV_FOLDER at them."
+        )
+    return fid
+
+
+def austria_ids(creds):
+    """`{name: id}` of BEV's tiles on Drive; fewer than all is a warning, none an error."""
+    if creds is None:
+        raise SystemExit("::error::Austria's tiles are read signed in only; add the Drive secrets.")
+    fid = austria_folder(creds)
+    files, _skipped = folder.listing(creds, fid)
+    tiles = {
+        f["name"]: f["id"]
+        for f in files
+        if f["path"] == f["name"] and f["name"].startswith("ALS_DTM_") and f["name"].endswith(".tif")
+    }
+    if not tiles:
+        raise SystemExit(f"::error::Drive folder {fid} holds no BEV tile (ALS_DTM_*.tif).")
+    log(f"  folder {fid}: {len(tiles)} of {AUSTRIA_TILES} BEV tiles")
+    if len(tiles) < AUSTRIA_TILES:
+        log(
+            f"::warning::Only {len(tiles)} of {AUSTRIA_TILES} BEV tiles are on Drive; places without one read as no data."
+        )
+    return tiles
+
+
+def model_ids(creds):
+    """`{name the shim serves: Drive id}` of the active model's files."""
+    if MODEL.key == "bev":
+        return austria_ids(creds)
     tif_id, ovr_id = resolve_ids(creds)
     ids = {TIF_NAME: tif_id}
     if ovr_id:
         ids[OVR_NAME] = ovr_id
-    base, sizes, stats = drive.serve(ids, port, creds=creds)
+    return ids
+
+
+def serve_drive(port=0):
+    """A shim over the model's files under their names (GDAL finds a sidecar by name)."""
+    creds = credentials()
+    base, sizes, stats = drive.serve(model_ids(creds), port, creds=creds)
     return base, sizes, stats, creds
 
 
+def source_path(base, sizes, work, env):
+    """What GDAL opens: DMR 5.0's one file, or a mosaic over the model's tiles."""
+    if MODEL.key == "dmr5":
+        return f"/vsicurl/{base}/{TIF_NAME}"
+    os.makedirs(work, exist_ok=True)
+    vrt = os.path.join(work, f"{MODEL.key}.vrt")
+    run(["gdalbuildvrt", "-q", vrt, *(f"/vsicurl/{base}/{n}" for n in sorted(sizes))], env)
+    return vrt
+
+
 def auth_check():
-    """Say which account reads, and whether it sees both files."""
-    print("Access to DMR 5.0 on Google Drive:")
+    """Say which account reads, and whether it sees the model's files."""
+    print(f"Access to {MODEL.label} on Google Drive:")
     try:
         creds = auth.from_env()
-        ids = [i for i in resolve_ids(creds) if i]
-        return auth.do_check(argparse.Namespace(file=ids))
+        return auth.do_check(argparse.Namespace(file=list(model_ids(creds).values())))
     except auth.AuthError as exc:
         print(f"::error::{exc}")
         return 2
@@ -226,16 +316,18 @@ def auth_check():
 
 def open_source(args):
     """The Drive shim + the opened raster: (src, env, info, native_m, stats, creds)."""
-    log("Opening DMR 5.0 (ETRS89) on Drive through a local shim…")
+    log(f"Opening {MODEL.label} on Drive through a local shim…")
     base, sizes, stats, creds = serve_drive(args.port)
     log(f"  access: {auth.describe(creds)}")
-    for name, size in sizes.items():
+    for name, size in list(sizes.items())[:4]:
         log(f"  {name}: {size / 2**30:.2f} GiB")
-    src = f"/vsicurl/{base}/{TIF_NAME}"
+    if len(sizes) > 4:
+        log(f"  … {len(sizes)} files, {sum(sizes.values()) / 2**30:.1f} GiB in all")
     env = drive.gdal_env()
     if args.geoid == "egm2008":
         # PROJ downloads the geoid grid from its CDN when it hasn't one locally
         env["PROJ_NETWORK"] = "ON"
+    src = source_path(base, sizes, args.work, env)
 
     t0 = time.time()
     info = json.loads(run(["gdalinfo", "-json", "-nomd", src], env).stdout)
@@ -247,8 +339,7 @@ def open_source(args):
     )
     if not ov:
         log(
-            "::warning::No overviews found – coarser grids will be computed "
-            "from the full 1 m raster, several times longer."
+            "::warning::No overviews found – coarser grids will be computed from the full 1 m raster, several times longer."
         )
     return src, env, info, abs(info["geoTransform"][1]), stats, creds
 
@@ -308,7 +399,7 @@ def stage_plan(args):
     rate = PX_PER_MIN * min(args.jobs, 16) / 12.0
     est_min = src_px / max(rate, 1.0)
     est_gb = src_px * BYTES_PER_PX / 1e9
-    asset = args.asset or f"ugkk-{args.area}.tif"
+    asset = args.asset or f"{MODEL.asset_prefix}-{args.area}.tif"
 
     print("── Reading plan from Drive ──────────────────────────")
     print(f"  area            {area_name}")
@@ -324,7 +415,7 @@ def stage_plan(args):
     print(f"  blocks          {len(parts)} ({nx}×{ny}), {args.jobs} at once")
     print(f"  estimate        ~{est_min:.0f} min, ~{est_gb:.2f} GB from Drive")
     print("  output          " + (f"1° tiles into {args.out}/" if tiles_out else f"{args.out}/{asset}"))
-    print("  heights         " + ("EGM2008 (≈ Bpv)" if args.geoid == "egm2008" else "ellipsoidal ETRS89"))
+    print("  heights         " + heights_label(args.geoid))
     print("─────────────────────────────────────────────────────", flush=True)
     if est_min > 120:
         print(
@@ -452,7 +543,7 @@ def write_summary(path, state):
     req = state.get("drive_requests", 0)
     made = state.get("made", [])
     with open(path, "w") as f:
-        f.write("## DMR 5.0 (ETRS89) from Drive\n\n")
+        f.write(f"## {MODEL.label} from Drive\n\n")
         f.write("| item | value |\n|---|---|\n")
         f.write(f"| area | {state['area_name']} |\n")
         f.write(f"| grid | {state['grid_m']:g} m |\n")
@@ -465,7 +556,7 @@ def write_summary(path, state):
             f"| source | {state['src_px'][0]:,}×{state['src_px'][1]:,} px "
             f"@ {state['native_m']:g} m, EPSG:{SRC_EPSG} |\n"
         )
-        f.write(f"| heights | {'EGM2008 (≈ Bpv)' if state['geoid'] == 'egm2008' else 'ellipsoidal ETRS89'} |\n")
+        f.write(f"| heights | {heights_label(state['geoid'])} |\n")
         f.write(f"| from Drive | {got / 1e9:.2f} GB / {req:,} requests |\n")
         f.write(f"| access | {state.get('drive_auth', '?')} |\n")
         f.write(
@@ -502,7 +593,13 @@ def main():
         default=12,
         help="how many blocks are read at once; over ~16 Drive answers 403 and waiting costs more than it gains",
     )
-    ap.add_argument("--geoid", choices=("egm2008", "ellipsoid", "elipsoid"), default="egm2008")
+    ap.add_argument("--model", choices=tuple(MODELS), default="dmr5", help="which LiDAR on Drive to read")
+    ap.add_argument(
+        "--geoid",
+        choices=("egm2008", "ellipsoid", "elipsoid", "none"),
+        default="egm2008",
+        help="ellipsoidal heights: take the geoid off or not; an orthometric model always gets none",
+    )
     ap.add_argument(
         "--tiles",
         action="store_true",
@@ -525,6 +622,9 @@ def main():
     )
     ap.add_argument("--summary", default=None)
     args = ap.parse_args()
+    use_model(args.model)
+    if MODEL.heights == "orthometric":
+        args.geoid = "none"
 
     if args.auth_check:
         return auth_check()

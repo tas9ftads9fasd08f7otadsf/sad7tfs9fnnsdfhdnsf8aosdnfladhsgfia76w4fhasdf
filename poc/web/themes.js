@@ -126,6 +126,12 @@ export const DEM_SOURCES = {
     note: "slovenský LiDAR prevzorkovaný na 5 m, celé Slovensko",
     attribution: '<a href="https://www.geoportal.sk/">ÚGKK SR</a> – DMR 5.0'
   },
+  bev: {
+    label: "BEV ALS DTM (1 m LiDAR, Rakúsko)",
+    note: "rakúsky LiDAR, 5 m pre región, 1 m pre pohorie",
+    // licencia CC BY 4.0 vyžaduje uvedenie zdroja
+    attribution: '<a href="https://data.bev.gv.at/">BEV</a> – ALS DTM Österreich'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",

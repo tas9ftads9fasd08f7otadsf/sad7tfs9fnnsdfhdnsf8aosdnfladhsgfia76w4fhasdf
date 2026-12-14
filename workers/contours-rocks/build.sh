@@ -56,6 +56,10 @@ echo "This half: $ONLY"
 
 # contours and rocks have their own source choice, so two models may be here;
 # tiled models are fetched for the whole region, ÚGKK by cut-out
+# LiDAR read from Drive over HTTP Range (workers/drive/dmr5.py)
+drive_lidar() {
+  case "$1" in dmr5|bev) return 0 ;; *) return 1 ;; esac
+}
 fetch_dem() { # $1 = source → DEM_VRT, DEM_GOT (what was REALLY used)
   local src="$1" fbbox rc
   if [ -s "dem/$src/all.vrt" ]; then
@@ -63,8 +67,8 @@ fetch_dem() { # $1 = source → DEM_VRT, DEM_GOT (what was REALLY used)
     echo "DEM $src: the mosaic is here ✓"
     return 0
   fi
-  # DMR 5.0 for a cut-out is one COG for exactly that cut-out
-  if [ "$src" = 'dmr5' ] && [ "$AREA_KEY_IN" != 'whole' ]; then
+  # LiDAR from Drive for a cut-out is one COG for exactly that cut-out
+  if drive_lidar "$src" && [ "$AREA_KEY_IN" != 'whole' ]; then
     fbbox="$AREA_BBOX"
   else
     fbbox="$BBOX"
@@ -77,10 +81,10 @@ fetch_dem() { # $1 = source → DEM_VRT, DEM_GOT (what was REALLY used)
   if [ "$rc" -eq 3 ]; then
     # no such model for this area; never silent – `dem-source.txt` says what was used
     local how
-    if [ "$src" = 'dmr5' ] && [ "$AREA_KEY_IN" != 'whole' ]; then
-      how="workflow 'Data · DMR 5.0' with area: $AREA_KEY_IN"
-    elif [ "$src" = 'dmr5' ]; then
-      how="workflow 'Data · DMR 5.0' with area: whole_country"
+    if drive_lidar "$src" && [ "$AREA_KEY_IN" != 'whole' ]; then
+      how="workflow 'Data · DMR 5.0' with model: $src, area: $AREA_KEY_IN"
+    elif drive_lidar "$src"; then
+      how="workflow 'Data · DMR 5.0' with model: $src, area: whole_country"
     else
       how="workflow 'Data · elevation models' with source $src"
     fi
@@ -137,10 +141,10 @@ if [ "$OPT_CONTOUR_LINES" = 'true' ]; then
   dem_info "contours ($CONTOUR_DEM)" "$CONTOUR_VRT"
 fi
 if [ -n "$ROCK_DEM" ]; then
-  # DMR 5.0 isn't downloaded whole for rocks: the slope reads it from Drive in chunks
-  if [ "$ROCK_DEM" = 'dmr5' ]; then
-    ROCK_VRT=""; ROCK_DEM_USED=dmr5
-    echo "Rock DEM (dmr5): read from Drive in chunks, not downloaded whole"
+  # LiDAR on Drive isn't downloaded whole for rocks: the slope reads it in chunks
+  if drive_lidar "$ROCK_DEM"; then
+    ROCK_VRT=""; ROCK_DEM_USED="$ROCK_DEM"
+    echo "Rock DEM ($ROCK_DEM): read from Drive in chunks, not downloaded whole"
   else
     fetch_dem "$ROCK_DEM"
     ROCK_VRT="$DEM_VRT"; ROCK_DEM_USED="$DEM_GOT"

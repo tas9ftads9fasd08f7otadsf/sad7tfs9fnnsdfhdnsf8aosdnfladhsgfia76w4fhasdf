@@ -308,6 +308,8 @@ env:
   DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
   # empty: DMR 5.0 is in the Slovakia folder under the LiDAR root (workers/drive/dmr5.py)
   DMR5_FOLDER: ${{ vars.DMR5_FOLDER }}
+  # empty: Austria's tiles are in its LiDAR folder's release subfolder
+  BEV_FOLDER: ${{ vars.BEV_FOLDER }}
   # stores on Drive (`workers/drive/store.py`). Sonny's LiDAR DTM tiles.
   DEM_STORE: dem-sonny
   # Sonny's second model (1″ .hgt): a 1 m vertical step, rocks from it are more broken
@@ -378,6 +380,7 @@ jobs:
       mirror_dmr5_area: ${{ steps.check.outputs.mirror_dmr5_area }}
       mirror_dmr5_asset: ${{ steps.check.outputs.mirror_dmr5_asset }}
       mirror_dmr5_tiles: ${{ steps.check.outputs.mirror_dmr5_tiles }}
+      mirror_dmr5_model: ${{ steps.check.outputs.mirror_dmr5_model }}
       # a store fingerprint per layer, so a DMR 5.0 refill keeps Sonny's contours
       demkey_contours: ${{ steps.check.outputs.demkey_contours }}
       demkey_rocks: ${{ steps.check.outputs.demkey_rocks }}
@@ -471,6 +474,7 @@ jobs:
     # for GDRIVE_CREDENTIALS: without a token the daily download limit applies
     secrets: inherit
     with:
+      model: ${{ needs.check-dem.outputs.mirror_dmr5_model }}
       # the bbox the run asked for and the name `check-dem` didn't find
       area: ${{ needs.check-dem.outputs.mirror_dmr5_area }}
       asset: ${{ needs.check-dem.outputs.mirror_dmr5_asset }}
@@ -485,6 +489,7 @@ jobs:
     uses: ./.github/workflows/dmr5-drive.yml
     secrets: inherit                      # GDRIVE_CREDENTIALS, as above
     with:
+      model: ${{ needs.check-dem.outputs.mirror_dmr5_model }}
       # the bbox widened to whole degrees – `N49E020.tif` promises a whole degree
       area: ${{ needs.check-dem.outputs.mirror_dmr5_tiles }}
       tiles: true
