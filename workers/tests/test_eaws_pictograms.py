@@ -134,6 +134,28 @@ class EAWSPictogramsTests(unittest.TestCase):
         self.assertIn('x="12" y="8"', svg)
         self.assertIn('fill-rule="evenodd"', svg)
 
+    # 681 TestFlight AIBB: the white sheet starting off the view goes; white inside it stays
+    def test_the_white_sheet_behind_a_danger_level_goes(self):
+        svg = eaws.optimised(
+            b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+            b'<path fill="#FFFFFF" d="M-50 150h200v-200h-200z M10 10h5v5z"/>'
+            b'<path fill="#FFFFFF" d="M40 20h10v10z"/><path d="M60 60h10v10z"/>'
+            b'<path fill="#FFF" d="m130-10h5v5z"/><path fill="#fff" d="m100.2 60h-5v5z"/></svg>'
+        )
+        self.assertIn('d="m100.2 60', svg)
+        self.assertNotIn("M-50", svg)
+        self.assertNotIn("m130", svg)
+        self.assertIn('fill="#FFFFFF" d="m40 20', svg)
+        self.assertIn('d="m60 60', svg)
+
+    # 681 every published danger level is see-through round its diamond
+    def test_no_published_danger_level_keeps_its_sheet(self):
+        for path in sorted((eaws.SET / "assets").glob("eaws-danger-*.svg")):
+            root = eaws.ET.fromstring(path.read_text())  # noqa: S314
+            view = [float(value) for value in root.get("viewBox").split()]
+            with self.subTest(path.name):
+                self.assertFalse(any(eaws.backdrop(child, view) for child in root))
+
     # 4156 the Cornices files have no viewBox, only their size in pixels
     def test_a_file_without_a_view_box_takes_its_size(self):
         svg = eaws.optimised(

@@ -1705,6 +1705,21 @@ z druhého ([beh 31307163093](https://github.com/skifahrer/fricomaps/actions/run
 > ich strane. Keď nie je 200 ani pypi, je rozbitá sieť runnera. Bez tohto sa
 > „nefunguje to" nedá odlíšiť od „nefunguje to takto".
 
+#### Rakúsko: BEV ALS DTM 1 m na Drive
+
+Workflow *Data · Austria DTM to Drive* kopíruje 55 dlaždíc (50 × 50 km,
+EPSG:3035, CC BY 4.0, 264 GB vo vydaní `20250915`) z `data.bev.gv.at` do
+priečinka na Drive, pod `<priečinok>/<vydanie>/`, **jednu dlaždicu za beh**
+([`workers/drive/austria.py`](drive/austria.py)). Prvý krok (`--check`)
+overí prihlásenie, právo zapisovať do priečinka a voľné miesto na Drive, takže
+zlý secret či priečinok zlyhá za pár sekúnd. Beh potom vezme prvú dlaždicu,
+ktorú Drive nemá (alebo má s inou veľkosťou), stiahne ju s nadväzovaním,
+nahrá a overí, že na Drive je práve jeden súbor toho mena s veľkosťou od BEV
+a s md5 stiahnutého súboru. Až potom spustí ďalší beh. Zrušený alebo spadnutý
+beh ďalší nespustí, takže **reťaz zastaví zrušenie bežiaceho behu**; premenná
+`AUSTRIA_DEM_STOP=true` ju zastaví pri ďalšom behu. Nové spustenie pokračuje
+tam, kde Drive končí.
+
 #### Ako to dopadlo: z GitHub runnera sa k ÚGKK dostať nedá
 
 Zmerané, nie odhadnuté. Diagnostický workflow prehľadal širokú sadu vstupných

@@ -82,6 +82,7 @@ NAMES = [
 
 DROPPED_ATTRIBUTES = {"enable-background", "id", "version", "{http://www.w3.org/XML/1998/namespace}space"}
 ROOT_ONLY = {"x", "y"}
+WHITE = {"#fff", "#ffffff", "white"}
 # a matrix's scale and a gradient's stops are fractions, which one decimal would bend
 FRACTIONS = {"transform", "offset"}
 NUMBERED = {
@@ -275,6 +276,19 @@ def inside_clip(element):
     return local(element.tag) == "clipPath"
 
 
+def backdrop(element, view):
+    """Whether a path is the white sheet the danger levels are cut from, starting off the view."""
+    if local(element.tag) != "path" or element.get("fill", "").lower() not in WHITE:
+        return False
+    start = NUMBER.findall(element.get("d", ""))[:2]
+    if len(start) < 2:
+        return False
+    x, y = (float(value) for value in start)
+    # a shape of the drawing may start on the edge, so only far off it counts
+    left, top, width, height = view[0] - view[2] / 10, view[1] - view[3] / 10, view[2] * 1.2, view[3] * 1.2
+    return not (left <= x <= left + width and top <= y <= top + height)
+
+
 def optimised(svg):
     """The icon as the app and the browser draw it: its drawing only, `HEIGHT` high, rounded."""
     # the zips are pinned by sha256, so their SVGs are no stranger's
@@ -286,7 +300,8 @@ def optimised(svg):
         view = [0, 0, float(size(root, "width")), float(size(root, "height"))]
     if len(view) != 4 or view[3] <= 0:
         raise RefusalError("an SVG without a viewBox")
-    root[:] = flattened(root)
+    # the app draws the icon over the map, where a white sheet hides it (TestFlight AIBB)
+    root[:] = [child for child in flattened(root) if not backdrop(child, view)]
     for key in ROOT_ONLY:
         root.attrib.pop(key, None)
     tidy(root, decimals_for(view[3]))
