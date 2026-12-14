@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ČÚZK's LiDAR terrain of Czechia (DMR 5G, then DMR 4G) copied to a Drive folder a batch of sheets at a time.
+"""ČÚZK's LiDAR terrain of Czechia (DMR 5G or DMR 4G) copied to a Drive folder a batch of sheets at a time.
 
 python3 workers/drive/czech.py --check --root=<id>
 python3 workers/drive/czech.py --next --root=<id> --product=DMR5G --batch=500 --batch-file=b.txt
@@ -33,7 +33,6 @@ auth = load("drive_auth", "auth.py")
 folder = load("drive_folder", "folder.py")
 austria = load("drive_austria", "austria.py")
 
-# copied in this order; the chain ends after the last
 PRODUCTS = ("DMR5G", "DMR4G")
 COUNTRY_FOLDER = "Czech"
 
@@ -62,12 +61,6 @@ def product_or_die(product):
     if product in PRODUCTS:
         return product
     raise SystemExit(f'::error::"{product}" is none of {", ".join(PRODUCTS)}.')
-
-
-def next_product(product):
-    """The product the chain copies after `product`, or "" after the last."""
-    i = PRODUCTS.index(product)
-    return PRODUCTS[i + 1] if i + 1 < len(PRODUCTS) else ""
 
 
 def sheets_in(feed, product):
@@ -104,8 +97,8 @@ def pick_batch(sheets, present, size):
 
 
 def then_after(product, count, left):
-    """The product the next run copies: this one while sheets remain after the batch."""
-    return product if left > count else next_product(product)
+    """The product the next run copies: this one while sheets remain after the batch, else none."""
+    return product if left > count else ""
 
 
 def batch_outputs(product, count, left, then):

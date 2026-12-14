@@ -29,11 +29,6 @@ class Names(unittest.TestCase):
             czech.sheet_url("DMR4G", "302_5550"), "https://openzu.cuzk.gov.cz/opendata/DMR4G/epsg-3045/302_5550.zip"
         )
 
-    def test_products_in_order(self):
-        # 686 DMR 4G follows DMR 5G and the chain ends after it
-        self.assertEqual(czech.next_product("DMR5G"), "DMR4G")
-        self.assertEqual(czech.next_product("DMR4G"), "")
-
     def test_unknown_product(self):
         # 686 a typo is an error, not an empty product
         with self.assertRaises(SystemExit):
@@ -103,10 +98,11 @@ class Batch(unittest.TestCase):
         self.assertEqual(czech.pick_batch(self.SHEETS, done, 2), ([], 0))
 
     def test_then_after(self):
-        # 686 the chain stays on a product while sheets remain, then moves on, then ends
+        # 686 the chain stays on the chosen product while sheets remain, then ends without starting another
         self.assertEqual(czech.then_after("DMR5G", 500, 501), "DMR5G")
-        self.assertEqual(czech.then_after("DMR5G", 500, 500), "DMR4G")
-        self.assertEqual(czech.then_after("DMR5G", 0, 0), "DMR4G")
+        self.assertEqual(czech.then_after("DMR5G", 500, 500), "")
+        self.assertEqual(czech.then_after("DMR5G", 0, 0), "")
+        self.assertEqual(czech.then_after("DMR4G", 3, 4), "DMR4G")
         self.assertEqual(czech.then_after("DMR4G", 3, 3), "")
         self.assertEqual(czech.then_after("DMR4G", 0, 0), "")
 
