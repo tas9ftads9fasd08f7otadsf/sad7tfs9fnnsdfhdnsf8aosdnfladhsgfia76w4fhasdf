@@ -6,7 +6,7 @@ import urllib.error
 
 from load import worker
 
-copy = worker("austria/drive-copy.py")
+copy = worker("drive/austria.py", name="drive_austria")
 
 DATA = b"0123456789" * 3
 URL = "https://bev.test/t.tif"
@@ -39,7 +39,7 @@ class Server:
         start = int(rng.split("=")[1].rstrip("-")) if rng and self.ranges else 0
         body = DATA[start:]
         if step == "half":
-            body = body[:len(body) // 2]
+            body = body[: len(body) // 2]
         return Resp(body, 206 if rng and self.ranges else 200)
 
 
@@ -51,9 +51,10 @@ class Tiles(unittest.TestCase):
 
     def test_tile_url(self):
         # 682 BEV's download path carries the release date before the tile's name
-        self.assertEqual(copy.tile_url("20250915", copy.TILES[0]),
-                         "https://data.bev.gv.at/download/ALS/DTM/20250915/"
-                         "ALS_DTM_CRS3035RES50000mN2550000E4650000.tif")
+        self.assertEqual(
+            copy.tile_url("20250915", copy.TILES[0]),
+            "https://data.bev.gv.at/download/ALS/DTM/20250915/ALS_DTM_CRS3035RES50000mN2550000E4650000.tif",
+        )
 
     def test_unknown_tile_is_an_error(self):
         # 682 a typo must not read as a missing tile
@@ -216,12 +217,14 @@ class RemoteSize(unittest.TestCase):
         def opener(req, timeout=None):
             self.assertEqual(req.get_method(), "HEAD")
             return Resp(b"", headers={"Content-Length": "123"})
+
         self.assertEqual(copy.remote_size(URL, opener), 123)
 
     def test_missing_release_is_an_error(self):
         # 682 a wrong release date answers 404, which must stop the run
         def opener(req, timeout=None):
             raise urllib.error.HTTPError(URL, 404, "Not Found", {}, None)
+
         with self.assertRaises(SystemExit):
             copy.remote_size(URL, opener)
 

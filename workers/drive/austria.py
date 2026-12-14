@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """BEV's 1 m LiDAR terrain of Austria (ALS DTM), copied to a Drive folder one tile at a time.
 
-    python3 workers/austria/drive-copy.py --next --folder=<id> [--release=20250915]
-    python3 workers/austria/drive-copy.py --fetch --tile=<name> --out=dl
-    python3 workers/austria/drive-copy.py --put --tile=<name> --file=dl/<name> --folder=<id>
+python3 workers/drive/austria.py --next --folder=<id> [--release=20250915]
+python3 workers/drive/austria.py --fetch --tile=<name> --out=dl
+python3 workers/drive/austria.py --put --tile=<name> --file=dl/<name> --folder=<id>
 """
+
 import argparse
 import hashlib
 import importlib.util
@@ -29,8 +30,8 @@ def load(name, path):
     return mod
 
 
-auth = load("drive_auth", "../drive/auth.py")
-folder = load("drive_folder", "../drive/folder.py")
+auth = load("drive_auth", "auth.py")
+folder = load("drive_folder", "folder.py")
 
 BASE = "https://data.bev.gv.at/download/ALS/DTM"
 RELEASE = "20250915"
@@ -63,7 +64,7 @@ def known_or_die(name):
     """A typo in a tile name is an error, not a missing tile."""
     if name in TILES:
         return name
-    raise SystemExit(f"::error::\"{name}\" is not one of BEV's {len(TILES)} tiles.")
+    raise SystemExit(f'::error::"{name}" is not one of BEV\'s {len(TILES)} tiles.')
 
 
 def remote_size(url, opener=urllib.request.urlopen):
@@ -73,8 +74,7 @@ def remote_size(url, opener=urllib.request.urlopen):
         with opener(req, timeout=60) as resp:
             return int(resp.headers["Content-Length"])
     except urllib.error.HTTPError as exc:
-        raise SystemExit(f"::error::BEV answers {exc.code} for {url}. Is the "
-                         f"release date right?") from exc
+        raise SystemExit(f"::error::BEV answers {exc.code} for {url}. Is the release date right?") from exc
 
 
 def pick(sizes, copied):
@@ -86,11 +86,16 @@ def pick(sizes, copied):
 def on_drive(creds, parent, name):
     """Files of `name` in `parent` with size and md5; Drive allows several of one name."""
     q = urllib.parse.quote(f"'{parent}' in parents and trashed = false and name = '{name}'")
-    data = auth.api_get(creds, f"/drive/v3/files?q={q}&pageSize=100"
-                               f"&supportsAllDrives=true&includeItemsFromAllDrives=true"
-                               f"&fields=files(id,size,md5Checksum)")
-    return [{"id": f["id"], "size": int(f.get("size") or 0),
-             "md5": f.get("md5Checksum") or ""} for f in data.get("files") or []]
+    data = auth.api_get(
+        creds,
+        f"/drive/v3/files?q={q}&pageSize=100"
+        f"&supportsAllDrives=true&includeItemsFromAllDrives=true"
+        f"&fields=files(id,size,md5Checksum)",
+    )
+    return [
+        {"id": f["id"], "size": int(f.get("size") or 0), "md5": f.get("md5Checksum") or ""}
+        for f in data.get("files") or []
+    ]
 
 
 def copied_sizes(files):
@@ -136,11 +141,10 @@ def fetch(url, dest, size, opener=urllib.request.urlopen, sleep=time.sleep):
                             log(f"  {got / 2**30:.1f} of {size / 2**30:.1f} GiB")
         except (OSError, urllib.error.URLError) as exc:
             log(f"  attempt {attempt} broke off: {exc}")
-            sleep(min(2 ** attempt, 60))
+            sleep(min(2**attempt, 60))
     got = os.path.getsize(part) if os.path.exists(part) else 0
     if got != size:
-        raise SystemExit(f"::error::{os.path.basename(dest)}: {got} bytes downloaded, "
-                         f"BEV says {size}.")
+        raise SystemExit(f"::error::{os.path.basename(dest)}: {got} bytes downloaded, BEV says {size}.")
     os.replace(part, dest)
     return size
 
@@ -159,8 +163,10 @@ def verify(found, size, md5):
 def creds_or_die():
     creds = auth.from_env()
     if creds is None:
-        raise SystemExit("::error::No Drive sign-in: set GDRIVE_CREDENTIALS, or DRIVE_CLIENT "
-                         "with DRIVE_SECRET and DRIVE_REFRESH (Maintenance · Drive sign-in).")
+        raise SystemExit(
+            "::error::No Drive sign-in: set GDRIVE_CREDENTIALS, or DRIVE_CLIENT "
+            "with DRIVE_SECRET and DRIVE_REFRESH (Maintenance · Drive sign-in)."
+        )
     return creds
 
 
@@ -198,8 +204,7 @@ def do_put(args):
     fid = release_folder(creds, args.folder, args.release)
     size, md5 = os.path.getsize(args.file), md5_of(args.file)
     t0 = time.time()
-    folder.upload_clobber(creds, args.file, name, fid,
-                          f"BEV ALS DTM 1 m, release {args.release}, CC BY 4.0")
+    folder.upload_clobber(creds, args.file, name, fid, f"BEV ALS DTM 1 m, release {args.release}, CC BY 4.0")
     el = max(time.time() - t0, 1e-6)
     log(f"uploaded {name}: {size / 2**30:.2f} GiB in {el:.0f} s ({size / el / 1e6:.1f} MB/s)")
     why = verify(on_drive(creds, fid, name), size, md5)
@@ -211,8 +216,7 @@ def do_put(args):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     what = ap.add_mutually_exclusive_group(required=True)
     what.add_argument("--next", action="store_true", help="print the next tile to copy")
     what.add_argument("--fetch", action="store_true", help="download one tile from BEV")

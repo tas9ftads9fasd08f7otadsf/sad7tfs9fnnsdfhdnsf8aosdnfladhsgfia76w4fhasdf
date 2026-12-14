@@ -70,7 +70,7 @@ jobs:
         id: next
         run: |
           set -euo pipefail
-          python3 workers/austria/drive-copy.py --next \
+          python3 workers/drive/austria.py --next \
             --release="$RELEASE" --folder="$FOLDER" | tee next.txt
           cat next.txt >> "$GITHUB_OUTPUT"
 
@@ -80,7 +80,7 @@ jobs:
           TILE: ${{ steps.next.outputs.tile }}
         run: |
           set -euo pipefail
-          python3 workers/austria/drive-copy.py --fetch \
+          python3 workers/drive/austria.py --fetch \
             --release="$RELEASE" --tile="$TILE" --out=dl
 
       - name: Upload to Drive and check it there
@@ -89,7 +89,7 @@ jobs:
           TILE: ${{ steps.next.outputs.tile }}
         run: |
           set -euo pipefail
-          python3 workers/austria/drive-copy.py --put \
+          python3 workers/drive/austria.py --put \
             --release="$RELEASE" --folder="$FOLDER" --tile="$TILE" --file="dl/$TILE"
 
       # success() is false for a cancelled run, which is what stops the chain
