@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""A country's LiDAR terrain copied to Drive a batch of files a run, each checked there by size and md5.
+
+python3 workers/drive/lidar.py --check --source=austria --root=<id>
+python3 workers/drive/lidar.py --next --source=austria --root=<id> --batch-file=b.txt --output=o.txt
+python3 workers/drive/lidar.py --copy --source=austria --root=<id> --batch-file=b.txt
+"""
+
+import argparse
+import hashlib
+import importlib.util
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load(name, path):
+    """workers/*.py can't be imported normally because of the dash in the name."""
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, os.path.join(_HERE, path))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+auth = load("drive_auth", "auth.py")
+folder = load("drive_folder", "folder.py")
+austria = load("drive_austria", "austria.py")
+czech = load("drive_czech", "czech.py")
+
+
+@dataclass(frozen=True)
+class Source:
+    """One country's model: where its files come from and where on Drive they go."""
+
+    key: str
+    label: str
+    country: str
+    path: tuple
+    files: object
+    largest: int
+    total: int
+    note: str
+    # a folder of its own instead of `<root>/<country>`
+    base: str = ""
+
+
+# a new country is an adapter listing `(name, url)` and an entry here
+SOURCES = (
+    Source(
+        "austria",
+        "Austria · BEV ALS DTM 1 m",
+        "Austria",
+        (austria.RELEASE,),
+        lambda: austria.files(austria.RELEASE),
+        8_200_000_000,
+        264_000_000_000,
+        "BEV ALS DTM 1 m, CC BY 4.0",
+        # the folder that already holds its tiles, not <root>/Austria
+        base="1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H",
+    ),
+    Source(
+        "czechia",
+        "Czechia · ČÚZK DMR 5G",
+        "Czech",
+        ("DMR5G",),
+        lambda: czech.files("DMR5G"),
+        100_000_000,
+        40_000_000_000,
+        "ČÚZK DMR 5G, free to use",
+    ),
+)
+
+MAX_FILES = 500
+# a batch is downloaded whole before the last upload, so it must fit the runner's disk
+MAX_BYTES = 12_000_000_000
+CHUNK = 8 * 1024 * 1024
+TRIES = 6
+JOBS = 8
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def source_or_die(text):
+    """A source by key or by its label in the workflow's dropdown."""
+    for s in SOURCES:
+        if text in (s.key, s.label):
+            return s
+    names = ", ".join(f'"{s.label}"' for s in SOURCES)
+    raise SystemExit(f'::error::"{text}" is no source; they are {names}.')
+
+
+def remote_size(url, opener=urllib.request.urlopen):
+    """The source's Content-Length of a file; a missing file is an error, not zero bytes."""
+    req = urllib.request.Request(url, method="HEAD")
+    try:
+        with opener(req, timeout=60) as resp:
+            return int(resp.headers["Content-Length"])
+    except urllib.error.HTTPError as exc:
+        raise SystemExit(f"::error::The source answers {exc.code} for {url}.") from exc
+
+
+def md5_of(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(CHUNK), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def fetch(url, dest, size, opener=urllib.request.urlopen, sleep=time.sleep):
+    """Download to `dest` through `.part`, resuming after a drop; the size must match the source's."""
+    part = dest + ".part"
+    os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
+    if os.path.exists(part) and os.path.getsize(part) > size:
+        os.remove(part)
+    last = 0
+    for attempt in range(1, TRIES + 1):
+        have = os.path.getsize(part) if os.path.exists(part) else 0
+        if have == size:
+            break
+        req = urllib.request.Request(url, headers={"Range": f"bytes={have}-"} if have else {})
+        try:
+            with opener(req, timeout=120) as resp:
+                # a server ignoring Range sends the whole file again
+                mode = "ab" if have and resp.status == 206 else "wb"
+                got = have if mode == "ab" else 0
+                with open(part, mode) as out:
+                    for block in iter(lambda: resp.read(CHUNK), b""):
+                        out.write(block)
+                        got += len(block)
+                        if got - last >= 1 << 30:
+                            last = got
+                            log(f"  {os.path.basename(dest)}: {got / 2**30:.1f} of {size / 2**30:.1f} GiB")
+        except (OSError, urllib.error.URLError) as exc:
+            log(f"  {os.path.basename(dest)}: attempt {attempt} broke off: {exc}")
+            sleep(min(2**attempt, 60))
+    got = os.path.getsize(part) if os.path.exists(part) else 0
+    if got != size:
+        raise SystemExit(f"::error::{os.path.basename(dest)}: {got} bytes downloaded, the source says {size}.")
+    os.replace(part, dest)
+    return size
+
+
+def copies_in(files):
+    """`{name: [{id, size, md5}]}` of the files directly in the folder; Drive allows twins."""
+    out = {}
+    for f in files:
+        if f["path"] == f["name"]:
+            raw = f.get("raw") or {}
+            out.setdefault(f["name"], []).append(
+                {"id": f["id"], "size": f["size"], "md5": raw.get("md5Checksum") or ""}
+            )
+    return out
+
+
+def plan(names, copies, max_files):
+    """The next names Drive lacks (or holds twice), and how many it lacks in all."""
+    missing = [n for n in names if len(copies.get(n, [])) != 1]
+    return missing[:max_files], len(missing)
+
+
+def cut(sized, max_bytes):
+    """The longest head of `[(name, url, size)]` within `max_bytes`, at least one file."""
+    out, total = [], 0
+    for item in sized:
+        if out and total + item[2] > max_bytes:
+            break
+        out.append(item)
+        total += item[2]
+    return out
+
+
+def verify(found, size, md5):
+    """Why the copy on Drive is not the file, or "" when it is."""
+    if len(found) != 1:
+        return f"Drive holds {len(found)} files of the name, not one"
+    if found[0]["size"] != size:
+        return f"Drive holds {found[0]['size']} bytes, the file has {size}"
+    if found[0]["md5"] != md5:
+        return f"Drive's md5 {found[0]['md5'] or '(none)'} is not the file's {md5}"
+    return ""
+
+
+def access_problem(info):
+    """Why the signed-in account can't put files into the folder, or "" when it can."""
+    if info.get("mimeType") != folder.FOLDER_MIME:
+        return f'"{info.get("name", "?")}" is not a folder'
+    if info.get("trashed"):
+        return f'folder "{info.get("name", "?")}" is in the trash'
+    if not (info.get("capabilities") or {}).get("canAddChildren"):
+        return f'this account may not add files to folder "{info.get("name", "?")}"; share it as editor'
+    return ""
+
+
+def free_bytes(quota):
+    """Free bytes on Drive, or None when the account has no limit."""
+    if not quota.get("limit"):
+        return None
+    return int(quota["limit"]) - int(quota.get("usage") or 0)
+
+
+def space_problem(free, largest, total):
+    """`(level, message)` for the free space, `("", "")` when every file fits."""
+    if free is None or free >= total:
+        return "", ""
+    gb = f"{free / 1e9:.1f} GB free"
+    if free < largest:
+        return "error", f"{gb} on Drive, the largest file needs {largest / 1e9:.1f} GB"
+    return "warning", f"{gb} on Drive, all files need {total / 1e9:.0f} GB; the chain will stop on a full Drive"
+
+
+def creds_or_die():
+    creds = auth.from_env()
+    if creds is None:
+        raise SystemExit(
+            "::error::No Drive sign-in: set GDRIVE_CREDENTIALS, or DRIVE_CLIENT "
+            "with DRIVE_SECRET and DRIVE_REFRESH (Maintenance · Drive sign-in)."
+        )
+    return creds
+
+
+def base_of(src, root):
+    return src.base or root
+
+
+def target(creds, src, root):
+    """The folder the source's files go into, made when missing."""
+    parts = list(src.path) if src.base else [src.country, *src.path]
+    return folder.ensure_path(creds, folder.folder_id(base_of(src, root)), parts)
+
+
+def outputs(count, left):
+    """The `key=value` lines `--next` hands the workflow."""
+    return [f"count={count}", f"left={left}", f"more={'true' if left > count else 'false'}"]
+
+
+def write_lines(path, lines):
+    # helpers print their own news to stdout, which GitHub refuses among a step's outputs
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("".join(line + "\n" for line in lines))
+
+
+def do_check(args):
+    src = source_or_die(args.source)
+    creds = creds_or_die()
+    about = auth.api_get(creds, "/drive/v3/about?fields=user(emailAddress),storageQuota(limit,usage)")
+    who = (about.get("user") or {}).get("emailAddress") or "?"
+    log(f"signed in as {who}")
+    fid = folder.folder_id(base_of(src, args.root))
+    try:
+        info = auth.api_get(
+            creds,
+            f"/drive/v3/files/{fid}?supportsAllDrives=true&fields=id,name,mimeType,trashed,capabilities(canAddChildren)",
+        )
+    except auth.AuthError as exc:
+        log(f"::error::{who} can't open Drive folder {fid}: {exc}. Share the folder with {who} as editor.")
+        return 1
+    why = access_problem(info)
+    if why:
+        log(f"::error::Drive folder {fid}: {why}.")
+        return 1
+    log(f'folder "{info.get("name")}" ({fid}) is writable')
+    free = free_bytes(about.get("storageQuota") or {})
+    level, msg = space_problem(free, src.largest, src.total)
+    if level:
+        log(f"::{level}::{msg}.")
+    else:
+        log("free space: " + ("no limit" if free is None else f"{free / 1e9:.0f} GB"))
+    return 1 if level == "error" else 0
+
+
+def do_next(args):
+    src = source_or_die(args.source)
+    creds = creds_or_die()
+    fid = target(creds, src, args.root)
+    files = src.files()
+    urls = dict(files)
+    todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files)
+    with ThreadPoolExecutor(JOBS) as pool:
+        sizes = list(pool.map(lambda n: remote_size(urls[n]), todo))
+    batch = cut([(n, urls[n], s) for n, s in zip(todo, sizes)], args.max_bytes)
+    log(
+        f"{src.label}: {len(files)} files, {left} not on Drive, this run copies {len(batch)} "
+        f"({sum(b[2] for b in batch) / 1e9:.2f} GB)"
+    )
+    with open(args.batch_file, "w", encoding="utf-8") as f:
+        f.write("".join(f"{n}\t{u}\t{s}\n" for n, u, s in batch))
+    lines = outputs(len(batch), left)
+    for line in lines:
+        log(line)
+    if args.output:
+        write_lines(args.output, lines)
+    return 0
+
+
+def do_copy(args):
+    src = source_or_die(args.source)
+    creds = creds_or_die()
+    fid = target(creds, src, args.root)
+    with open(args.batch_file, encoding="utf-8") as f:
+        batch = [line.rstrip("\n").split("\t") for line in f if line.strip()]
+    before = copies_in(folder.listing(creds, fid)[0])
+
+    def download(item):
+        name, url, size = item
+        path = os.path.join(args.out, name)
+        fetch(url, path, int(size))
+        return path
+
+    t0, sent = time.time(), []
+    # downloads run ahead in threads; uploads stay in this one, sharing the token
+    with ThreadPoolExecutor(JOBS) as pool:
+        for i, path in enumerate(pool.map(download, batch), 1):
+            name = os.path.basename(path)
+            size, md5 = os.path.getsize(path), md5_of(path)
+            if name in before:
+                folder.upload_clobber(creds, path, name, fid, src.note)
+            else:
+                folder.upload(creds, path, name, fid, src.note)
+            os.remove(path)
+            sent.append((name, size, md5))
+            if i % 50 == 0 or i == len(batch) or size > 1e9:
+                log(f"  {i}/{len(batch)} on Drive, {time.time() - t0:.0f} s")
+    after = copies_in(folder.listing(creds, fid, extra="md5Checksum")[0])
+    bad = 0
+    for name, size, md5 in sent:
+        why = verify(after.get(name, []), size, md5)
+        if why:
+            bad += 1
+            log(f"::error::{name}: {why}; deleted, so the next run copies it again.")
+            for copy in after.get(name, []):
+                auth.api_delete(creds, copy["id"])
+    if bad:
+        return 1
+    log(f"{len(sent)} files of {src.label} on Drive, each checked by size and md5 ✓")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    what = ap.add_mutually_exclusive_group(required=True)
+    what.add_argument("--check", action="store_true", help="check sign-in, folder access and space")
+    what.add_argument("--next", action="store_true", help="pick the next batch")
+    what.add_argument("--copy", action="store_true", help="copy the batch to Drive and check it there")
+    ap.add_argument("--source", required=True, help="a key or the workflow's label")
+    ap.add_argument("--root", default="", help="the Drive root folder, a link or an id")
+    ap.add_argument("--max-files", type=int, default=MAX_FILES)
+    ap.add_argument("--max-bytes", type=int, default=MAX_BYTES)
+    ap.add_argument("--batch-file", default="batch.tsv")
+    ap.add_argument("--output", default="", help="with --next, the file its key=value lines go to")
+    ap.add_argument("--out", default="dl")
+    args = ap.parse_args(argv)
+    if args.max_files < 1 or args.max_bytes < 1:
+        raise SystemExit("::error::--max-files and --max-bytes must be at least 1.")
+    if args.check:
+        return do_check(args)
+    if args.next:
+        return do_next(args)
+    return do_copy(args)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (auth.AuthError, RuntimeError) as exc:
+        print(f"::error::{exc}")
+        sys.exit(1)
