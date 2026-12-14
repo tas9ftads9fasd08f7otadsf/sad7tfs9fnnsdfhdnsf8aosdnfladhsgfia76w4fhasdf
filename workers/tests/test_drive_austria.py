@@ -3,6 +3,7 @@ import os
 import tempfile
 import unittest
 import urllib.error
+from unittest import mock
 
 from load import worker
 
@@ -236,6 +237,115 @@ class Md5(unittest.TestCase):
             f.write(b"abc")
         self.addCleanup(os.remove, f.name)
         self.assertEqual(copy.md5_of(f.name), "900150983cd24fb0d6963f7d28e17f72")
+
+
+FOLDER = {
+    "name": "Austria",
+    "mimeType": "application/vnd.google-apps.folder",
+    "trashed": False,
+    "capabilities": {"canAddChildren": True},
+}
+
+
+class Access(unittest.TestCase):
+    def test_writable_folder(self):
+        # 683 a folder the account may add files to passes
+        self.assertEqual(copy.access_problem(FOLDER), "")
+
+    def test_a_file_is_not_a_folder(self):
+        # 683 a link to a file instead of the folder fails before any download
+        self.assertIn("not a folder", copy.access_problem({**FOLDER, "mimeType": "image/tiff"}))
+
+    def test_trashed_folder(self):
+        # 683 a trashed folder would swallow the tiles unseen
+        self.assertIn("trash", copy.access_problem({**FOLDER, "trashed": True}))
+
+    def test_read_only_share(self):
+        # 683 a folder shared as viewer fails with the fix in the message
+        self.assertIn("editor", copy.access_problem({**FOLDER, "capabilities": {"canAddChildren": False}}))
+
+    def test_no_capabilities(self):
+        # 683 an answer without capabilities is not taken as writable
+        self.assertIn("editor", copy.access_problem({k: v for k, v in FOLDER.items() if k != "capabilities"}))
+
+
+class Space(unittest.TestCase):
+    def test_no_limit(self):
+        # 683 an account without a limit has no free-space problem
+        self.assertIsNone(copy.free_bytes({"usage": "5"}))
+        self.assertEqual(copy.space_problem(None), ("", ""))
+
+    def test_free_bytes(self):
+        # 683 free space is the limit less the usage
+        self.assertEqual(copy.free_bytes({"limit": "100", "usage": "30"}), 70)
+        self.assertEqual(copy.free_bytes({"limit": "100"}), 100)
+
+    def test_room_for_all(self):
+        # 683 room for every tile passes quietly
+        self.assertEqual(copy.space_problem(copy.ALL_TILES), ("", ""))
+
+    def test_room_for_some(self):
+        # 683 room for the largest tile but not all warns, the chain may still run
+        self.assertEqual(copy.space_problem(copy.ALL_TILES - 1)[0], "warning")
+        self.assertEqual(copy.space_problem(copy.LARGEST_TILE)[0], "warning")
+
+    def test_no_room_for_a_tile(self):
+        # 683 less than the largest tile fails before the download
+        self.assertEqual(copy.space_problem(copy.LARGEST_TILE - 1)[0], "error")
+        self.assertEqual(copy.space_problem(0)[0], "error")
+        self.assertEqual(copy.space_problem(-5)[0], "error")
+
+
+class Check(unittest.TestCase):
+    ABOUT = {"user": {"emailAddress": "owner@example.com"}, "storageQuota": {}}
+
+    def run_check(self, answers):
+        def api_get(creds, path):
+            answer = answers["about" if path.startswith("/drive/v3/about") else "file"]
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        out = io.StringIO()
+        with (
+            mock.patch.object(copy.auth, "from_env", return_value=object()),
+            mock.patch.object(copy.auth, "api_get", api_get),
+            mock.patch("sys.stdout", out),
+        ):
+            code = copy.main(
+                ["--check", "--folder=https://drive.google.com/drive/folders/1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H"]
+            )
+        return code, out.getvalue()
+
+    def test_good_folder(self):
+        # 683 a signed-in account with a writable folder passes
+        code, out = self.run_check({"about": self.ABOUT, "file": FOLDER})
+        self.assertEqual(code, 0)
+        self.assertIn("is writable", out)
+
+    def test_folder_unseen(self):
+        # 683 a folder the account can't open fails naming the account to share it with
+        code, out = self.run_check({"about": self.ABOUT, "file": copy.auth.AuthError("HTTP 404")})
+        self.assertEqual(code, 1)
+        self.assertIn("owner@example.com as editor", out)
+
+    def test_read_only(self):
+        # 683 a viewer share fails the check
+        ro = {**FOLDER, "capabilities": {"canAddChildren": False}}
+        code, out = self.run_check({"about": self.ABOUT, "file": ro})
+        self.assertEqual(code, 1)
+
+    def test_full_drive(self):
+        # 683 a Drive without room for a tile fails the check
+        about = {**self.ABOUT, "storageQuota": {"limit": "100", "usage": "100"}}
+        code, out = self.run_check({"about": about, "file": FOLDER})
+        self.assertEqual(code, 1)
+        self.assertIn("::error::", out)
+
+    def test_no_sign_in(self):
+        # 683 no secret fails at once instead of after the disk cleanup
+        with mock.patch.object(copy.auth, "from_env", return_value=None), self.assertRaises(SystemExit):
+            copy.main(["--check", "--folder=1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H"])
 
 
 if __name__ == "__main__":
