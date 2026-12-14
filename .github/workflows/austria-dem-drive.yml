@@ -4,8 +4,9 @@ name: Data · Austria DTM to Drive
 # to a Drive folder, one tile a run, into `<folder>/<release>/`. A run copies
 # the first tile Drive lacks, checks its size and md5 there, then starts the
 # next run. A cancelled or failed run starts none, so cancelling the running
-# one stops the chain; the variable AUSTRIA_DEM_STOP=true stops it at the next
-# run. Running it again carries on from the first tile Drive lacks.
+# one stops the chain; DEM_DRIVE_STOP=true or AUSTRIA_DEM_STOP=true stops it
+# at the next run. Running it again carries on from the first tile Drive
+# lacks. After the last tile it starts Data · Czechia DTM to Drive.
 
 on:
   workflow_dispatch:
@@ -25,6 +26,11 @@ on:
         required: false
         default: true
         type: boolean
+      then_czech:
+        description: "After the last tile, start Data · Czechia DTM to Drive"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -39,7 +45,7 @@ concurrency:
 jobs:
   tile:
     name: One tile to Drive
-    if: ${{ vars.AUSTRIA_DEM_STOP != 'true' }}
+    if: ${{ vars.DEM_DRIVE_STOP != 'true' && vars.AUSTRIA_DEM_STOP != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -102,8 +108,20 @@ jobs:
             -f ref="$GITHUB_REF_NAME" \
             -f "inputs[release]=$RELEASE" \
             -f "inputs[folder]=$FOLDER" \
-            -f "inputs[chain]=true"
+            -f "inputs[chain]=true" \
+            -f "inputs[then_czech]=${{ inputs.then_czech }}"
           echo "Started the next run; $(( ${{ steps.next.outputs.left }} - 1 )) tiles left."
+
+      # Austria done: the last tile copied now, or none left
+      - name: Start Czechia
+        if: ${{ success() && inputs.chain && inputs.then_czech && (steps.next.outputs.tile == '' || steps.next.outputs.left == '1') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/czech-dem-drive.yml/dispatches" \
+            -f ref="$GITHUB_REF_NAME"
+          echo "Austria is on Drive; started Data · Czechia DTM to Drive."
 
       - name: Summary
         if: ${{ always() }}

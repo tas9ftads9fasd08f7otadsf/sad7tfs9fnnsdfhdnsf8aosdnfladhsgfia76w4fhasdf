@@ -1717,8 +1717,20 @@ ktorú Drive nemá (alebo má s inou veľkosťou), stiahne ju s nadväzovaním,
 nahrá a overí, že na Drive je práve jeden súbor toho mena s veľkosťou od BEV
 a s md5 stiahnutého súboru. Až potom spustí ďalší beh. Zrušený alebo spadnutý
 beh ďalší nespustí, takže **reťaz zastaví zrušenie bežiaceho behu**; premenná
-`AUSTRIA_DEM_STOP=true` ju zastaví pri ďalšom behu. Nové spustenie pokračuje
+`AUSTRIA_DEM_STOP=true` (alebo `DEM_DRIVE_STOP=true`) ju zastaví pri ďalšom behu. Nové spustenie pokračuje
 tam, kde Drive končí.
+
+#### Česko: ČÚZK DMR 5G a DMR 4G na Drive
+
+Po poslednej rakúskej dlaždici spustí reťaz workflow *Data · Czechia DTM to
+Drive* ([`workers/drive/czech.py`](drive/czech.py)). Ten kopíruje mapové
+listy (20 308 ZIP s LAZ, ETRS89/TM33N, voľne použiteľné) z
+`openzu.cuzk.gov.cz` do `<koreň>/Czech/DMR5G/` (~37 GB) a potom do
+`…/DMR4G/` (~3 GB), **dávku listov za beh** (`batch`, default 500). Zoznam
+listov dáva ATOM feed produktu; beh vezme listy, ktoré Drive ešte nemá, každý
+po nahratí overí veľkosťou a md5 a až potom spustí ďalší beh. Zastaví ho
+zrušenie bežiaceho behu, alebo premenná `DEM_DRIVE_STOP=true` (obe krajiny)
+či `CZECH_DEM_STOP=true` pri ďalšom behu.
 
 #### Ako to dopadlo: z GitHub runnera sa k ÚGKK dostať nedá
 

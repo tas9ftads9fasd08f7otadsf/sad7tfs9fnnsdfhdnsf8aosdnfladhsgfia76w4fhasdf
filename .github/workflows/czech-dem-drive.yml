@@ -1,0 +1,128 @@
+name: Data · Czechia DTM to Drive
+
+# ČÚZK's LiDAR terrain of Czechia copied to Drive, into
+# `<root>/<country folder>/DMR5G/` and then `…/DMR4G/` (20 308 map sheets
+# each, ~37 GB and ~3 GB). A run copies a batch of the sheets Drive lacks,
+# checks each by size and md5 there, then starts the next run; Austria's
+# chain starts the first. A cancelled or failed run starts none, so
+# cancelling the running one stops the chain; DEM_DRIVE_STOP=true or
+# CZECH_DEM_STOP=true stops it at the next run. Running it again carries on.
+
+on:
+  workflow_dispatch:
+    inputs:
+      root:
+        description: "Drive root folder, a link or an id"
+        required: false
+        default: "1ijMMNA52eyZlNzbYgDyntKF3f2ReQama"
+        type: string
+      country_folder:
+        description: "Subfolder of the root for Czechia (made when missing)"
+        required: false
+        default: "Czech"
+        type: string
+      product:
+        description: "What to copy; DMR 4G follows DMR 5G"
+        required: false
+        default: DMR5G
+        type: choice
+        options:
+          - DMR5G
+          - DMR4G
+      batch:
+        description: "Sheets a run"
+        required: false
+        default: "500"
+        type: string
+      chain:
+        description: "Start the next batch when this one is on Drive"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  # to start the next run
+  actions: write
+
+concurrency:
+  # one batch at a time; a second start waits instead of copying the same sheets
+  group: czech-dem-drive
+  cancel-in-progress: false
+
+jobs:
+  batch:
+    name: A batch of sheets to Drive
+    if: ${{ vars.DEM_DRIVE_STOP != 'true' && vars.CZECH_DEM_STOP != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
+      DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
+      DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
+      DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+      ROOT: ${{ inputs.root }}
+      COUNTRY: ${{ inputs.country_folder }}
+      PRODUCT: ${{ inputs.product }}
+      BATCH: ${{ inputs.batch }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # first: a wrong secret, folder or full Drive fails in seconds, before any download
+      - name: Drive sign-in, folder access and space
+        run: python3 workers/drive/czech.py --check --root="$ROOT"
+
+      - name: Next batch
+        id: next
+        run: |
+          set -euo pipefail
+          python3 workers/drive/czech.py --next --root="$ROOT" --country-folder="$COUNTRY" \
+            --product="$PRODUCT" --batch="$BATCH" --batch-file=batch.txt --output="$GITHUB_OUTPUT"
+
+      - name: Copy the batch to Drive and check it there
+        if: ${{ steps.next.outputs.count != '0' }}
+        run: |
+          set -euo pipefail
+          python3 workers/drive/czech.py --copy --root="$ROOT" --country-folder="$COUNTRY" \
+            --product="$PRODUCT" --batch-file=batch.txt --out=dl
+
+      # success() is false for a cancelled run, which is what stops the chain
+      - name: Start the next batch
+        if: ${{ success() && inputs.chain && steps.next.outputs.then != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THEN: ${{ steps.next.outputs.then }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/czech-dem-drive.yml/dispatches" \
+            -f ref="$GITHUB_REF_NAME" \
+            -f "inputs[root]=$ROOT" \
+            -f "inputs[country_folder]=$COUNTRY" \
+            -f "inputs[product]=$THEN" \
+            -f "inputs[batch]=$BATCH" \
+            -f "inputs[chain]=true"
+          echo "Started the next run: $THEN."
+
+      - name: Summary
+        if: ${{ always() }}
+        env:
+          COUNT: ${{ steps.next.outputs.count }}
+          LEFT: ${{ steps.next.outputs.left }}
+          THEN: ${{ steps.next.outputs.then }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          set -uo pipefail
+          {
+            echo "## Czechia DTM to Drive"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| product | \`$PRODUCT\` into \`$COUNTRY/$PRODUCT\` |"
+            echo "| this run | ${COUNT:-?} sheets |"
+            echo "| left before this run | ${LEFT:-?} of 20 308 |"
+            echo "| next | ${THEN:-nothing, the chain ends} |"
+            echo "| outcome | $OUTCOME |"
+            echo
+            echo "Cancel the running run to stop the chain; run the workflow again to carry on."
+          } >> "$GITHUB_STEP_SUMMARY"
