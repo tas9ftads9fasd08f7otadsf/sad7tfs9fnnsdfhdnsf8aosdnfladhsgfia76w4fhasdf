@@ -35,6 +35,7 @@ auth = load("drive_auth", "auth.py")
 folder = load("drive_folder", "folder.py")
 austria = load("drive_austria", "austria.py")
 czech = load("drive_czech", "czech.py")
+poland = load("drive_poland", "poland.py")
 
 
 @dataclass(frozen=True)
@@ -76,6 +77,16 @@ SOURCES = (
         100_000_000,
         40_000_000_000,
         "ČÚZK DMR 5G, free to use",
+    ),
+    Source(
+        "poland",
+        "Poland · GUGiK NMT 1 m LiDAR",
+        "Poland",
+        ("NMT 1 m LiDAR",),
+        poland.files,
+        200_000_000,
+        1_900_000_000_000,
+        "GUGiK NMT 1 m from laser scanning, free to use",
     ),
 )
 
