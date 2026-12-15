@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from watch import dir_mb, hms, run_watched  # noqa: E402
@@ -171,18 +172,75 @@ def check_metric(seq, minimum=1000.0, samples=200):
     return True
 
 
-def by_blocks(vrt, out_dir, levels, attributes, block_px, geo, *, budget_s=0):
-    """Outlines in blocks into `out_dir/b*.geojsonl`. Returns (folder, count)."""
+def _trace(vrt, out_dir, i, block, levels, attributes, geo):
+    """One block's outlines into `out_dir/b<i>.geojsonl`. Returns GDAL's stderr."""
+    (bx, by, bw, bh), (ox, oy, res) = block, geo
+    path = os.path.join(out_dir, f"b{i:05d}.geojsonl")
+    window = os.path.join(out_dir, f"window-{i:05d}.vrt")
+    # `-of VRT` is XML over the same raster – the cut-out costs no byte
+    subprocess.run(
+        ["gdal_translate", "-q", "-of", "VRT", "-srcwin", str(bx), str(by), str(bw), str(bh), vrt, window],
+        check=True,
+    )
+    # drop <SRS>: the GeoJSON driver converts to WGS84 whenever it knows the source's
+    with open(window) as f:
+        xml = f.read()
+    with open(window, "w") as f:
+        f.write(re.sub(r"\s*<SRS[^>]*>.*?</SRS>", "", xml, flags=re.S))
+    part = path + ".part"
+    if os.path.exists(part):
+        os.remove(part)
+    result = subprocess.run(
+        [
+            "gdal_contour",
+            "-p",
+            "-q",
+            "-fl",
+            *levels,
+            *attributes,
+            "-f",
+            "GeoJSONSeq",
+            "-nln",
+            "band",
+            # metric coordinates, two decimals = a centimetre
+            "-lco",
+            "COORDINATE_PRECISION=2",
+            window,
+            part,
+        ],
+        capture_output=True,
+        text=True,
+    )
+    os.remove(window)
+    if result.returncode:
+        raise subprocess.CalledProcessError(result.returncode, "gdal_contour", result.stdout, result.stderr)
+    # every block checks its coordinates: blocks finish in any order
+    check_metric(part)
+    x0, y0 = ox + bx * res, oy - by * res
+    x1, y1 = x0 + bw * res, y0 - bh * res
+    mark_seams(part, path, lambda g: _touches(g, x0, y1, x1, y0, res))
+    os.remove(part)
+    return result.stderr, result.stdout
+
+
+def by_blocks(vrt, out_dir, levels, attributes, block_px, geo, *, budget_s=0, jobs=0):
+    """Outlines in blocks into `out_dir/b*.geojsonl`, `jobs` at a time. Returns (folder, count)."""
     # geo = (ox, oy, res) in metres; finished blocks stay, so `TimeoutError` loses nothing
     w_px, h_px = raster_size(vrt)
     if not w_px:
         raise RuntimeError(f"the raster size can't be read from {vrt}")
-    ox, oy, res = geo
     blocks = plan(w_px, h_px, block_px)
     os.makedirs(out_dir, exist_ok=True)
-    finished = sum(1 for i in range(len(blocks)) if os.path.exists(os.path.join(out_dir, f"b{i:05d}.geojsonl")))
+    todo = [
+        (i, (bx, by, min(block_px, w_px - bx), min(block_px, h_px - by)))
+        for i, (bx, by) in enumerate(blocks)
+        if not os.path.exists(os.path.join(out_dir, f"b{i:05d}.geojsonl"))
+    ]
+    finished = len(blocks) - len(todo)
+    # gdal_contour uses one core, so a block per core
+    jobs = max(1, jobs or os.cpu_count() or 1)
     print(
-        f"  block {block_px}×{block_px} px, {len(blocks)} blocks"
+        f"  block {block_px}×{block_px} px, {len(blocks)} blocks, {jobs} at a time"
         + (f", {finished} already done by an earlier run" if finished else ""),
         flush=True,
     )
@@ -190,73 +248,36 @@ def by_blocks(vrt, out_dir, levels, attributes, block_px, geo, *, budget_s=0):
     t0 = time.time()
     done = 0
     no_srs = 0
-    for i, (bx, by) in enumerate(blocks):
-        path = os.path.join(out_dir, f"b{i:05d}.geojsonl")
-        if os.path.exists(path):
-            continue
-        bw, bh = min(block_px, w_px - bx), min(block_px, h_px - by)
-        window = os.path.join(out_dir, "window.vrt")
-        # `-of VRT` is XML over the same raster – the cut-out costs no byte
-        subprocess.run(
-            ["gdal_translate", "-q", "-of", "VRT", "-srcwin", str(bx), str(by), str(bw), str(bh), vrt, window],
-            check=True,
-        )
-        # drop <SRS>: the GeoJSON driver converts to WGS84 whenever it knows the source's
-        with open(window) as f:
-            xml = f.read()
-        with open(window, "w") as f:
-            f.write(re.sub(r"\s*<SRS[^>]*>.*?</SRS>", "", xml, flags=re.S))
-        part = path + ".part"
-        if os.path.exists(part):
-            os.remove(part)
-        # stderr is caught, not muted; on failure all of it is printed first
-        result = subprocess.run(
-            [
-                "gdal_contour",
-                "-p",
-                "-q",
-                "-fl",
-                *levels,
-                *attributes,
-                "-f",
-                "GeoJSONSeq",
-                "-nln",
-                "band",
-                # metric coordinates, two decimals = a centimetre
-                "-lco",
-                "COORDINATE_PRECISION=2",
-                window,
-                part,
-            ],
-            capture_output=True,
-            text=True,
-        )
-        # `first` binds to the first occurrence, not the first block
-        no_srs += _pass_stderr(result.stderr, first=(no_srs == 0), where="gdal_contour")
-        if result.stdout.strip():
-            print(f"    gdal_contour: {result.stdout.strip()}", flush=True)
-        result.check_returncode()
-        # a guard: the first block checks the coordinates really are metric
-        if done == 0:
-            check_metric(part)
-        # coordinates are in the cut-out's metres; the block's edge is its border
-        x0, y0 = ox + bx * res, oy - by * res
-        x1, y1 = x0 + bw * res, y0 - bh * res
-        mark_seams(part, path, lambda g: _touches(g, x0, y1, x1, y0, res))
-        os.remove(part)
-        done += 1
-        el = time.time() - t0
-        # progress by block is all that tells anything about this long phase
-        if done and (i % max(1, len(blocks) // 50) == 0 or i == len(blocks) - 1):
-            rest = el / done * (len(blocks) - i - 1)
-            print(
-                f"  … outlines: block {i + 1}/{len(blocks)}, running {hms(el)}, "
-                f"~{hms(rest)} left, {dir_mb(out_dir):.0f} MB on disk",
-                flush=True,
-            )
-        # the budget only after a written block – the next run picks up here
-        if budget_s and el > budget_s:
-            raise TimeoutError(f"outlines: {i + 1}/{len(blocks)} blocks")
+    every = max(1, len(todo) // 50)
+    pool = ThreadPoolExecutor(max_workers=jobs)
+    try:
+        pending = {pool.submit(_trace, vrt, out_dir, i, b, levels, attributes, geo): i for i, b in todo}
+        for fut in as_completed(pending):
+            try:
+                stderr, stdout = fut.result()
+            except subprocess.CalledProcessError as exc:
+                # stderr is caught, not muted; on failure all of it is printed first
+                _pass_stderr(exc.stderr, first=True, where="gdal_contour")
+                raise
+            no_srs += _pass_stderr(stderr, first=(no_srs == 0), where="gdal_contour")
+            if stdout.strip():
+                print(f"    gdal_contour: {stdout.strip()}", flush=True)
+            done += 1
+            el = time.time() - t0
+            # progress by block is all that tells anything about this long phase
+            if done % every == 0 or done == len(todo):
+                rest = el / done * (len(todo) - done)
+                print(
+                    f"  … outlines: block {finished + done}/{len(blocks)}, running {hms(el)}, "
+                    f"~{hms(rest)} left, {dir_mb(out_dir):.0f} MB on disk",
+                    flush=True,
+                )
+            # the budget only after a written block – the next run picks up here
+            if budget_s and el > budget_s and done < len(todo):
+                raise TimeoutError(f"outlines: {finished + done}/{len(blocks)} blocks")
+    finally:
+        # blocks already running finish and stay; the rest wait for the next run
+        pool.shutdown(wait=True, cancel_futures=True)
     # the count is shown: one block of 364 without it is worth seeing
     if no_srs:
         print(f'  (GDAL reported "{EXPECTED_WARNING}" for {no_srs} of {done} computed blocks – expected)', flush=True)
@@ -265,8 +286,8 @@ def by_blocks(vrt, out_dir, levels, attributes, block_px, geo, *, budget_s=0):
 
 def stitch_seams(seq, tmp, *, key_attribute="smin", heartbeat=30, max_s=0, label="seams"):
     """Join areas cut by a block edge, per class. Returns the result's path."""
-    # ST_Union may fail silently on invalid geometry, so ST_MakeValid, and the
-    # area is checked after; no SRS on output: `-a_srs` over GeoJSONSeq makes degrees
+    # GEOS repairs: RTTOPO's ST_MakeValid gives up on some gdal_contour rings; the area is
+    # checked after; no SRS on output: `-a_srs` over GeoJSONSeq makes degrees
     seams = os.path.join(tmp, "seams.geojsonl")
     rest = os.path.join(tmp, "no-seams.geojsonl")
     n_seam = n_ok = 0
@@ -303,7 +324,8 @@ def stitch_seams(seq, tmp, *, key_attribute="smin", heartbeat=30, max_s=0, label
                 "-explodecollections",
                 "-sql",
                 f"SELECT {key_attribute}, "
-                f"ST_Union(ST_MakeValid(geometry)) AS geometry "
+                # a ring too short to enclose anything repairs to a line, not an area
+                f"ST_Union(CollectionExtract(GEOSMakeValid(geometry), 3)) AS geometry "
                 f"FROM seams GROUP BY {key_attribute}",
             ],
             label,
