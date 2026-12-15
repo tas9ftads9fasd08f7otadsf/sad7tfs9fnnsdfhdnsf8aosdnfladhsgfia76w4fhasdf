@@ -2280,14 +2280,23 @@ na tom istom účte, ktorý drží DMR 5.0, cache buildu aj hotové mapy.
          sklad     meno — to isté, aké mal asset releasu
 ```
 
-Koreň skladov je odteraz `cache/stores`. Celý Drive má jeden koreň ([`workers/drive/layout.py`](drive/layout.py)):
+Koreň skladov je odteraz `cache/stores`. Cache má svoj koreň (`ROOT_ID`), balíky
+iný, [priečinok publikovaných máp](https://drive.google.com/drive/folders/1c7SIfEggXU3IOGntirtEbMf97uzCT9ww)
+(`PUBLISHED_ID`, oba vo [`workers/drive/layout.py`](drive/layout.py)):
 
 ```
-cache/build/…                       cache buildu (`cache.py`)        súkromné
-cache/stores/<sklad>/…              sklady hotových dát (`store.py`) súkromné
-countries/<id krajiny>/<kraj>/      balíky, ktoré sťahuje appka      zdieľané odkazom
-mountains/<pohorie>/                balíky pohorí                    zdieľané odkazom
+<koreň>/cache/build/…                     cache buildu (`cache.py`)        súkromné
+<koreň>/cache/stores/<sklad>/…            sklady hotových dát (`store.py`) súkromné
+<publikované>/countries/<id krajiny>/<kraj>/  balíky, ktoré sťahuje appka  zdieľané odkazom
+<publikované>/mountains/<pohorie>/        balíky pohorí                    zdieľané odkazom
 ```
+
+Balíky do nového priečinka raz prenesie workflow *Maintenance · move published maps*
+([`drive-move.yml`](../.github/workflows/drive-move.yml), [`move.py`](drive/move.py)):
+skopíruje ich na strane Drive (nové id), prepíše odkazy v `maps.json` a `maps-test.json`,
+commitne ich a pošle do CloudKitu. Druhý beh nič nekopíruje. Staré súbory zmaže až beh
+s `delete_old`, a len keď na ne katalóg vetvy už neodkazuje – spusti ho, až appky majú
+nový katalóg.
 
 Krajina sa v priečinku volá svojím `id` z katalógu (`slovakia`, `czech_republic`,
 `austria`), kľúče v `maps.json` (`slovensko`, …) ostávajú – podľa nich appka

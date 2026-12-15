@@ -18,9 +18,11 @@ class FakeDrive:
     """Folders, parents and link permissions – what the layout touches."""
 
     def __init__(self, shared_root=True):
-        self.items = {"mine": {"name": "My Drive", "parents": []},
-                      ROOT: {"name": "Maps", "parents": ["mine"]},
-                      BUILD: {"name": "Cache", "parents": ["mine"]}}
+        self.items = {
+            "mine": {"name": "My Drive", "parents": []},
+            ROOT: {"name": "Maps", "parents": ["mine"]},
+            BUILD: {"name": "Cache", "parents": ["mine"]},
+        }
         self.links = {ROOT} if shared_root else set()
         self.writes = []
         self.n = 0
@@ -32,8 +34,7 @@ class FakeDrive:
         return fid
 
     def find(self, creds, parent, name):
-        return next((i for i, v in self.items.items()
-                     if v["name"] == name and parent in v["parents"]), None)
+        return next((i for i, v in self.items.items() if v["name"] == name and parent in v["parents"]), None)
 
     def ensure(self, creds, parent, name):
         hit = self.find(creds, parent, name)
@@ -52,8 +53,9 @@ class FakeDrive:
 
     def path(self, fid):
         v = self.items[fid]
-        return v["name"] if not v["parents"] or v["parents"][0] == "mine" \
-            else f"{self.path(v['parents'][0])}/{v['name']}"
+        return (
+            v["name"] if not v["parents"] or v["parents"][0] == "mine" else f"{self.path(v['parents'][0])}/{v['name']}"
+        )
 
     def api_get(self, creds, path):
         url = urllib.parse.urlparse(path)
@@ -62,11 +64,14 @@ class FakeDrive:
             return {"id": "mine"}
         if parts[-1] == "permissions":
             fid = parts[-2]
-            return {"permissions": [{"id": "anyoneWithLink", "type": "anyone"}]
-                    if fid in self.links else []}
+            return {"permissions": [{"id": "anyoneWithLink", "type": "anyone"}] if fid in self.links else []}
         fid = parts[-1]
-        return {"id": fid, "name": self.items[fid]["name"], "parents": self.items[fid]["parents"],
-                "owners": [{"emailAddress": "owner@example.com"}]}
+        return {
+            "id": fid,
+            "name": self.items[fid]["name"],
+            "parents": self.items[fid]["parents"],
+            "owners": [{"emailAddress": "owner@example.com"}],
+        }
 
     def api_call(self, creds, method, path, body=None, **kw):
         url = urllib.parse.urlparse(path)
@@ -85,12 +90,14 @@ class FakeDrive:
         return {}
 
     def patches(self):
-        return [mock.patch.object(layout.folder, "find_folder", self.find),
-                mock.patch.object(layout.folder, "ensure_folder", self.ensure),
-                mock.patch.object(layout.folder, "ensure_path", self.ensure_path),
-                mock.patch.object(layout.folder, "ids_in", self.ids_in),
-                mock.patch.object(layout.auth, "api_get", self.api_get),
-                mock.patch.object(layout.auth, "api_call", self.api_call)]
+        return [
+            mock.patch.object(layout.folder, "find_folder", self.find),
+            mock.patch.object(layout.folder, "ensure_folder", self.ensure),
+            mock.patch.object(layout.folder, "ensure_path", self.ensure_path),
+            mock.patch.object(layout.folder, "ids_in", self.ids_in),
+            mock.patch.object(layout.auth, "api_get", self.api_get),
+            mock.patch.object(layout.auth, "api_call", self.api_call),
+        ]
 
     def __enter__(self):
         self._p = self.patches()
@@ -115,12 +122,14 @@ def old_drive(**kw):
 class Paths(unittest.TestCase):
     def test_countries_by_id_catalog_keys_stay(self):
         # 488 the app walks `maps.json` by key; only the folder takes the id
-        self.assertEqual(layout.package_parts(["slovensko", "bratislavsky"], "slovakia"),
-                         ["countries", "slovakia", "bratislavsky"])
-        self.assertEqual(layout.package_parts(["slovensko", "presovsky", "vysoke_tatry"], "slovakia"),
-                         ["countries", "slovakia", "presovsky", "vysoke_tatry"])
-        self.assertEqual(layout.package_parts(["mountains", "pieniny"], "mountains"),
-                         ["mountains", "pieniny"])
+        self.assertEqual(
+            layout.package_parts(["slovensko", "bratislavsky"], "slovakia"), ["countries", "slovakia", "bratislavsky"]
+        )
+        self.assertEqual(
+            layout.package_parts(["slovensko", "presovsky", "vysoke_tatry"], "slovakia"),
+            ["countries", "slovakia", "presovsky", "vysoke_tatry"],
+        )
+        self.assertEqual(layout.package_parts(["mountains", "pieniny"], "mountains"), ["mountains", "pieniny"])
 
     def test_the_catalog_names_every_country(self):
         # 488
@@ -181,15 +190,24 @@ class Migrate(unittest.TestCase):
 
 class Places(unittest.TestCase):
     def test_publishing_takes_over_the_old_country_folder(self):
-        # 488 a build before the migration moves its country itself, without a twin
+        # 488 697 a build before the migration moves its country itself, without a twin
         d = old_drive()
         sk = d.find(None, ROOT, "slovensko")
         with d, redirect_stdout(io.StringIO()):
-            fid = layout.package_folder("creds", ["slovensko", "bratislavsky"], "slovakia")
-            again = layout.package_folder("creds", ["slovensko", "bratislavsky"], "slovakia")
+            fid = layout.package_folder("creds", ["slovensko", "bratislavsky"], "slovakia", ROOT)
+            again = layout.package_folder("creds", ["slovensko", "bratislavsky"], "slovakia", ROOT)
         self.assertEqual(fid, again)
         self.assertEqual(d.path(fid), "Maps/countries/slovakia/bratislavsky")
         self.assertEqual(d.path(sk), "Maps/countries/slovakia")
+
+    def test_builds_publish_under_the_new_folder(self):
+        # 697 packages left the root, which keeps the cache alone
+        d = old_drive()
+        d.items[layout.PUBLISHED_ID] = {"name": "Published", "parents": ["mine"]}
+        with d, redirect_stdout(io.StringIO()):
+            fid = layout.package_folder("creds", ["slovensko", "bratislavsky"], "slovakia")
+        self.assertEqual(d.path(fid), "Published/countries/slovakia/bratislavsky")
+        self.assertEqual(d.path(d.find(None, ROOT, "slovensko")), "Maps/slovensko")
 
     def test_stores_new_place_first_old_until_moved(self):
         # 488
@@ -213,9 +231,15 @@ class CatalogDrive(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             path = os.path.join(tmp, "maps.json")
             uploaded = [("terrain", "bratislavsky-terrain.zip", 5, "Z2", "zip", "c" * 64)]
-            catalog.write_catalog(path, ["slovensko", "bratislavsky"], catalog.map_settings.regions(),
-                                  uploaded, {"regions": {}}, owns=["terrain"],
-                                  drive="countries/slovakia/bratislavsky")
+            catalog.write_catalog(
+                path,
+                ["slovensko", "bratislavsky"],
+                catalog.map_settings.regions(),
+                uploaded,
+                {"regions": {}},
+                owns=["terrain"],
+                drive="countries/slovakia/bratislavsky",
+            )
             with open(path) as f:
                 node = json.load(f)["slovensko"]["regions"]["bratislavsky"]
         self.assertEqual(node["drive"], "countries/slovakia/bratislavsky")

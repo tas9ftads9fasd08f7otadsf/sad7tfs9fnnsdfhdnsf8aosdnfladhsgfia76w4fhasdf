@@ -60,8 +60,8 @@ auth = load("drive_auth", os.path.join(_DRIVE, "auth.py"))
 folder = load("drive_folder", os.path.join(_DRIVE, "folder.py"))
 layout = load("drive_layout", os.path.join(_DRIVE, "layout.py"))
 
-# the layout's root: `countries/` and `mountains/` under it
-FOLDER_ID = layout.ROOT_ID
+# `countries/` and `mountains/` under it
+FOLDER_ID = layout.PUBLISHED_ID
 
 # retired packages are deleted on Drive, or the catalog keeps a dead link
 RETIRED = registry.retired()
