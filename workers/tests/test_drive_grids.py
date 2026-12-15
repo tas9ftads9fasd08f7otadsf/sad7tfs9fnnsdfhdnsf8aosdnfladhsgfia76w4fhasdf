@@ -93,7 +93,7 @@ class CzechGrid(unittest.TestCase):
         self.assertEqual((face["origin_x"], face["origin_y"], face["width"], face["height"]), (1000, 2000, 50, 50))
         self.assertEqual((stages[6]["filename"], stages[6]["nodata"]), ("out.tif", -9999))
 
-    def build(self, sheets, fail_blocks=()):
+    def build(self, sheets, fail_blocks=(), silent_blocks=()):
         calls = {"fetched": [], "pdal": [], "warp": None, "log": []}
 
         class Net:
@@ -112,6 +112,8 @@ class CzechGrid(unittest.TestCase):
                 calls["pdal"].append(cmd[2])
                 if any(f"block-{i}.json" in cmd[2] for i in fail_blocks):
                     raise RuntimeError("pdal failed: Not enough points to triangulate")
+                if any(f"block-{i}.json" in cmd[2] for i in silent_blocks):
+                    return
                 with open(cmd[2].replace(".json", ".tif"), "wb"):
                     pass
 
@@ -151,6 +153,12 @@ class CzechGrid(unittest.TestCase):
         calls, _ = self.build(["0_0", "12_4"], fail_blocks=(0,))
         self.assertEqual(calls["warp"][0], 1)
         self.assertTrue(any("::warning::" in m for m in calls["log"]))
+
+    def test_block_without_points_is_left_out(self):
+        # 695 run 49481794071 failed: PDAL wrote no raster for a pointless block and gdalwarp missed block-23.tif
+        calls, _ = self.build(["0_0", "12_4"], silent_blocks=(1,))
+        self.assertEqual(calls["warp"][0], 1)
+        self.assertTrue(any("no point" in m for m in calls["log"]))
 
     def test_every_block_failing(self):
         # 691 a cell with no block gridded stops the run

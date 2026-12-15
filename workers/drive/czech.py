@@ -182,6 +182,10 @@ def build_cell(name, work, net):
             # a block at the border may crop to too few points to triangulate
             net.log(f"::warning::{name}: block {i} left empty ({str(exc).strip().splitlines()[-1][:160]})")
             continue
+        # PDAL finishes without a raster when the block's overlap holds no point
+        if not os.path.exists(out):
+            net.log(f"::warning::{name}: block {i} has no point, left empty")
+            continue
         parts.append(out)
     if not parts:
         raise SystemExit(f"::error::{name}: not one block could be gridded.")
