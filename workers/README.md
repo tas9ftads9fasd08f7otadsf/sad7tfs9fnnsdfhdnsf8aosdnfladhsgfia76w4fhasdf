@@ -1715,7 +1715,14 @@ Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
 |---|---|---|---|
 | slovensko | `dmr5` | ÚGKK DMR 5.0, `dmr5_etrs89.tif` + `.ovr` | priečinok `Slovakia` pod koreňom LiDARu |
 | rakusko | `bev` | BEV ALS DTM 1 m, 55 dlaždíc COG v EPSG:3035 | Rakúsky priečinok LiDARu, podpriečinok vydania |
-| cesko | `none` | – (listy LAZ treba najprv previesť na mriežku) | – |
+| cesko | `none`, zatiaľ | `dmr5g`: ČÚZK DMR 5G, 49 buniek 2 m v EPSG:3035 | `Czech/DMR5G 2 m grid` pod koreňom |
+| (Poľsko, bez regiónu) | – | `nmtpl`: GUGiK NMT 1 m, 161 buniek v EPSG:3035 | `Poland/NMT 1 m grid` pod koreňom |
+
+`dmr5g` a `nmtpl` sú mriežky, ktoré postaví *Data · LiDAR terrain to Drive*
+(zdroje `… grid`); česko sa na `dmr5g` prepne, až keď budú bunky na Drive.
+Všetky tri dlaždicové modely (`bev`, `dmr5g`, `nmtpl`) sa čítajú rovnako, majú
+vlastné sklady (`dem-<model>`, `dem-<model>-area`, `dem-slope-<model>`) a
+premenné na iný priečinok (`BEV_FOLDER`, `DMR5G_FOLDER`, `NMTPL_FOLDER`).
 
 `bev` ide tou istou cestou ako `dmr5` (`workers/drive/dmr5.py --model=bev`,
 workflow *Data · DMR 5.0* so vstupom `model`): číta sa cez HTTP Range ako jedna

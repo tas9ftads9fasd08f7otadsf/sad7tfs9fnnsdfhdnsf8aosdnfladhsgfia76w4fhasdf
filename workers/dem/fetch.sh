@@ -93,7 +93,7 @@ if [ "$have" -eq 0 ]; then
   # code 3 = "no such model"; with Sonny there is nowhere to go back, a hard error
   echo "::warning::Store $SRC_STORE has not a single tile for this area (code $SRC)."
   echo "The Copernicus fallback is left out on purpose (a surface model with trees, not terrain)."
-  if [ "$SOURCE" = "dmr5" ] || [ "$SOURCE" = "bev" ]; then
+  if case "$SOURCE" in dmr5|bev|dmr5g|nmtpl) true ;; *) false ;; esac; then
     echo "The job 'Refill DMR 5.0 (tiles)' should have filled them – see its log."
     echo "By hand: workflow 'Data · DMR 5.0', model: $SOURCE, area: $(python3 "$HERE/target.py" --source="$SOURCE" --bbox="$BBOX" | sed -n 's/^degrees=//p'), tiles: true, grid 5 m."
   else

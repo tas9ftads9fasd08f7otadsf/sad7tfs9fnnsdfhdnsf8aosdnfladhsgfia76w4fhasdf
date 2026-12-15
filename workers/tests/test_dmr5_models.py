@@ -58,7 +58,8 @@ class AustriaFiles(unittest.TestCase):
             mock.patch.dict(os.environ, {"BEV_FOLDER": ""}),
             mock.patch.object(dmr5.folder, "find_folder", return_value=AT) as find,
         ):
-            self.assertEqual(dmr5.austria_folder(object()), AT)
+            self.assertEqual(dmr5.tiles_folder(object()), AT)
+        # 693 the folder path comes from the model's place, Austria's release under its folder
         self.assertEqual(find.call_args.args[1:], (dmr5.AUSTRIA_FOLDER, dmr5.AUSTRIA_RELEASE))
 
     def test_override(self):
@@ -67,7 +68,7 @@ class AustriaFiles(unittest.TestCase):
             mock.patch.dict(os.environ, {"BEV_FOLDER": AT}),
             mock.patch.object(dmr5.folder, "find_folder") as find,
         ):
-            self.assertEqual(dmr5.austria_folder(object()), AT)
+            self.assertEqual(dmr5.tiles_folder(object()), AT)
         find.assert_not_called()
 
     def test_no_release_folder(self):
@@ -77,16 +78,16 @@ class AustriaFiles(unittest.TestCase):
             mock.patch.object(dmr5.folder, "find_folder", return_value=None),
             self.assertRaises(SystemExit) as caught,
         ):
-            dmr5.austria_folder(object())
+            dmr5.tiles_folder(object())
         self.assertIn("LiDAR terrain to Drive", str(caught.exception))
 
     def ids(self, files):
         with (
-            mock.patch.object(dmr5, "austria_folder", return_value=AT),
+            mock.patch.object(dmr5, "tiles_folder", return_value=AT),
             mock.patch.object(dmr5.folder, "listing", return_value=(files, [])),
             mock.patch("sys.stdout", io.StringIO()) as out,
         ):
-            return dmr5.austria_ids(object()), out.getvalue()
+            return dmr5.tile_ids(object()), out.getvalue()
 
     def test_only_tiles_directly_in(self):
         # 690 BEV's tiles count; notes and a subfolder's copies don't
@@ -107,11 +108,11 @@ class AustriaFiles(unittest.TestCase):
     def test_signed_out(self):
         # 690 Austria's tiles can't be listed anonymously
         with self.assertRaises(SystemExit):
-            dmr5.austria_ids(None)
+            dmr5.tile_ids(None)
 
     def test_model_ids_follow_the_model(self):
         # 690 the shim serves BEV's tiles for bev and DMR 5.0's two files for dmr5
-        with mock.patch.object(dmr5, "austria_ids", return_value={"a.tif": "A"}):
+        with mock.patch.object(dmr5, "tile_ids", return_value={"a.tif": "A"}):
             self.assertEqual(dmr5.model_ids(object()), {"a.tif": "A"})
         dmr5.use_model("dmr5")
         with mock.patch.object(dmr5, "resolve_ids", return_value=("T", "O")):
@@ -182,6 +183,74 @@ class Target(unittest.TestCase):
         with mock.patch.dict(os.environ, {"BEV_STORE": "t-bev", "BEV_AREA_STORE": "t-bev-area"}):
             self.assertEqual(target.target("bev", "whole", (16.2, 48.1, 16.5, 48.3))["store"], "t-bev")
             self.assertEqual(target.target("bev", "x", (16.2, 48.1, 16.5, 48.3))["store"], "t-bev-area")
+
+
+class GridModels(unittest.TestCase):
+    def tearDown(self):
+        dmr5.use_model("dmr5")
+
+    def test_czech_and_polish_grids(self):
+        # 693 Czechia's and Poland's grids are tiled models in EPSG:3035 under the root, heights kept
+        for key, prefix, parts, tiles in (
+            ("dmr5g", "CZ_DMR5G_", ("Czech", "DMR5G 2 m grid"), 49),
+            ("nmtpl", "PL_NMT_", ("Poland", "NMT 1 m grid"), 161),
+        ):
+            m = dmr5.MODELS[key]
+            self.assertEqual((m.epsg, m.heights, m.tile_prefix, m.tiles), (3035, "orthometric", prefix, tiles))
+            self.assertEqual(m.place, (dmr5.ROOT_ID, parts))
+
+    def test_grid_names_match_the_converter(self):
+        # 693 a model's prefix is the one Data · LiDAR terrain to Drive names its cells with
+        czech = worker("drive/czech.py", name="drive_czech")
+        poland = worker("drive/poland.py", name="drive_poland")
+        self.assertTrue(czech.cell_names()[0].startswith(dmr5.MODELS["dmr5g"].tile_prefix))
+        self.assertTrue(poland.cell_names()[0].startswith(dmr5.MODELS["nmtpl"].tile_prefix))
+        self.assertEqual(len(czech.cell_names()), dmr5.MODELS["dmr5g"].tiles)
+        self.assertEqual(len(poland.cell_names()), dmr5.MODELS["nmtpl"].tiles)
+
+    def test_folder_walks_the_path(self):
+        # 693 a grid's folder is found part by part below the root
+        dmr5.use_model("dmr5g")
+        with (
+            mock.patch.dict(os.environ, {"DMR5G_FOLDER": ""}),
+            mock.patch.object(dmr5.folder, "find_folder", side_effect=["CZ", "GRID"]) as find,
+        ):
+            self.assertEqual(dmr5.tiles_folder(object()), "GRID")
+        self.assertEqual([c.args[1:] for c in find.call_args_list], [(dmr5.ROOT_ID, "Czech"), ("CZ", "DMR5G 2 m grid")])
+
+    def test_grid_not_built_yet(self):
+        # 693 a grid not built yet stops the run naming the workflow that builds it
+        dmr5.use_model("nmtpl")
+        with (
+            mock.patch.dict(os.environ, {"NMTPL_FOLDER": ""}),
+            mock.patch.object(dmr5.folder, "find_folder", side_effect=["PL", None]),
+            self.assertRaises(SystemExit) as caught,
+        ):
+            dmr5.tiles_folder(object())
+        self.assertIn("LiDAR terrain to Drive", str(caught.exception))
+
+    def test_only_the_models_tiles(self):
+        # 693 a folder's other tiles don't join the model's mosaic
+        dmr5.use_model("dmr5g")
+        files = [
+            {"id": "c", "name": "CZ_DMR5G_CRS3035RES50000mN1E2.tif", "path": "CZ_DMR5G_CRS3035RES50000mN1E2.tif"},
+            {"id": "a", "name": "ALS_DTM_CRS3035RES50000mN1E2.tif", "path": "ALS_DTM_CRS3035RES50000mN1E2.tif"},
+        ]
+        with (
+            mock.patch.object(dmr5, "tiles_folder", return_value="F"),
+            mock.patch.object(dmr5.folder, "listing", return_value=(files, [])),
+            mock.patch("sys.stdout", io.StringIO()),
+        ):
+            self.assertEqual(list(dmr5.tile_ids(object()).values()), ["c"])
+
+    def test_targets(self):
+        # 693 each grid has its own tile store and cut-out store and name
+        for key in ("dmr5g", "nmtpl"):
+            tiles = target.target(key, "whole", (14.5, 50.0, 14.7, 50.1))
+            cut = target.target(key, "krkonose", (15.5, 50.6, 15.8, 50.8))
+            self.assertEqual(
+                (tiles["store"], cut["store"], cut["assets"]), (f"dem-{key}", f"dem-{key}-area", f"{key}-krkonose.tif")
+            )
 
 
 if __name__ == "__main__":

@@ -34,10 +34,9 @@ _DATA = os.path.join(os.path.dirname(_WORKERS), "config")
 ROOT_ID = "1ijMMNA52eyZlNzbYgDyntKF3f2ReQama"
 COUNTRY_NAMES = ("Slovakia", "Slovensko", "SK")
 
-# Austria's tiles, where Data · LiDAR terrain to Drive puts them; BEV_FOLDER points elsewhere
+# Austria's tiles, where Data · LiDAR terrain to Drive puts them, in its own folder
 AUSTRIA_FOLDER = "1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H"
 AUSTRIA_RELEASE = "20250915"
-AUSTRIA_TILES = 55
 
 
 @dataclass(frozen=True)
@@ -50,11 +49,49 @@ class Model:
     # `ellipsoidal` takes the EGM2008 geoid off; `orthometric` heights stay as they are
     heights: str
     asset_prefix: str
+    # a tiled model: its tiles' name prefix, how many there are, where and the override variable
+    tile_prefix: str = ""
+    tiles: int = 0
+    place: tuple = ()
+    env: str = ""
 
 
+# the tiled models share the 50 km EPSG:3035 grid of workers/drive/grid50.py
 MODELS = {
     "dmr5": Model("dmr5", "ÚGKK DMR 5.0 (ETRS89)", 3046, "ellipsoidal", "ugkk"),
-    "bev": Model("bev", "BEV ALS DTM 1 m (Austria)", 3035, "orthometric", "bev"),
+    "bev": Model(
+        "bev",
+        "BEV ALS DTM 1 m (Austria)",
+        3035,
+        "orthometric",
+        "bev",
+        "ALS_DTM_",
+        55,
+        (AUSTRIA_FOLDER, (AUSTRIA_RELEASE,)),
+        "BEV_FOLDER",
+    ),
+    "dmr5g": Model(
+        "dmr5g",
+        "ČÚZK DMR 5G, 2 m grid (Czechia)",
+        3035,
+        "orthometric",
+        "dmr5g",
+        "CZ_DMR5G_",
+        49,
+        (ROOT_ID, ("Czech", "DMR5G 2 m grid")),
+        "DMR5G_FOLDER",
+    ),
+    "nmtpl": Model(
+        "nmtpl",
+        "GUGiK NMT 1 m LiDAR grid (Poland)",
+        3035,
+        "orthometric",
+        "nmtpl",
+        "PL_NMT_",
+        161,
+        (ROOT_ID, ("Poland", "NMT 1 m grid")),
+        "NMTPL_FOLDER",
+    ),
 }
 MODEL = MODELS["dmr5"]
 TIF_NAME = "dmr5_etrs89.tif"
@@ -240,45 +277,46 @@ def resolve_ids(creds):
     return _IDS
 
 
-def austria_folder(creds):
-    """Austria's release folder: BEV_FOLDER, else the release's subfolder of Austria's folder."""
-    own = os.environ.get("BEV_FOLDER", "").strip()
+def tiles_folder(creds):
+    """The tiled model's folder: its override variable, else its path below its base folder."""
+    own = os.environ.get(MODEL.env, "").strip()
     if own:
         return folder.folder_id(own)
-    fid = folder.find_folder(creds, AUSTRIA_FOLDER, AUSTRIA_RELEASE)
-    if fid is None:
-        raise SystemExit(
-            f"::error::Austria's folder {AUSTRIA_FOLDER} has no subfolder {AUSTRIA_RELEASE}. "
-            f"Copy the tiles with Data · LiDAR terrain to Drive, or point BEV_FOLDER at them."
-        )
+    fid, parts = MODEL.place
+    for part in parts:
+        found = folder.find_folder(creds, fid, part)
+        if found is None:
+            raise SystemExit(
+                f'::error::{MODEL.label}: folder {fid} has no subfolder "{part}". Fill it with '
+                f"Data · LiDAR terrain to Drive, or point {MODEL.env} at the tiles."
+            )
+        fid = found
     return fid
 
 
-def austria_ids(creds):
-    """`{name: id}` of BEV's tiles on Drive; fewer than all is a warning, none an error."""
+def tile_ids(creds):
+    """`{name: id}` of the model's tiles on Drive; fewer than all is a warning, none an error."""
     if creds is None:
-        raise SystemExit("::error::Austria's tiles are read signed in only; add the Drive secrets.")
-    fid = austria_folder(creds)
+        raise SystemExit(f"::error::{MODEL.label} is read signed in only; add the Drive secrets.")
+    fid = tiles_folder(creds)
     files, _skipped = folder.listing(creds, fid)
     tiles = {
         f["name"]: f["id"]
         for f in files
-        if f["path"] == f["name"] and f["name"].startswith("ALS_DTM_") and f["name"].endswith(".tif")
+        if f["path"] == f["name"] and f["name"].startswith(MODEL.tile_prefix) and f["name"].endswith(".tif")
     }
     if not tiles:
-        raise SystemExit(f"::error::Drive folder {fid} holds no BEV tile (ALS_DTM_*.tif).")
-    log(f"  folder {fid}: {len(tiles)} of {AUSTRIA_TILES} BEV tiles")
-    if len(tiles) < AUSTRIA_TILES:
-        log(
-            f"::warning::Only {len(tiles)} of {AUSTRIA_TILES} BEV tiles are on Drive; places without one read as no data."
-        )
+        raise SystemExit(f"::error::Drive folder {fid} holds no tile of {MODEL.label} ({MODEL.tile_prefix}*.tif).")
+    log(f"  folder {fid}: {len(tiles)} of {MODEL.tiles} tiles")
+    if len(tiles) < MODEL.tiles:
+        log(f"::warning::Only {len(tiles)} of {MODEL.tiles} tiles are on Drive; places without one read as no data.")
     return tiles
 
 
 def model_ids(creds):
     """`{name the shim serves: Drive id}` of the active model's files."""
-    if MODEL.key == "bev":
-        return austria_ids(creds)
+    if MODEL.tile_prefix:
+        return tile_ids(creds)
     tif_id, ovr_id = resolve_ids(creds)
     ids = {TIF_NAME: tif_id}
     if ovr_id:

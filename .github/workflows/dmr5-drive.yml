@@ -17,14 +17,17 @@ name: Data · DMR 5.0
 on:
   workflow_dispatch:
     inputs:
+      # dmr5 = Slovakia, bev = Austria, dmr5g = Czechia (2 m grid), nmtpl = Poland (1 m grid)
       model:
-        description: "Which LiDAR on Drive: dmr5 = Slovakia (ÚGKK DMR 5.0), bev = Austria (BEV ALS DTM 1 m)"
+        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl)"
         required: false
         default: dmr5
         type: choice
         options:
           - dmr5
           - bev
+          - dmr5g
+          - nmtpl
       area:
         description: "Area. A range goes to dem-ugkk, the whole country to dem-dmr5-v2"
         required: true
@@ -176,8 +179,10 @@ jobs:
       DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
       # empty: DMR 5.0 is in the Slovakia folder under the LiDAR root (workers/drive/dmr5.py)
       DMR5_FOLDER: ${{ vars.DMR5_FOLDER }}
-      # empty: Austria's tiles are in its LiDAR folder's release subfolder
+      # empty: each tiled model's tiles are in its LiDAR folder (workers/drive/dmr5.py `MODELS`)
       BEV_FOLDER: ${{ vars.BEV_FOLDER }}
+      DMR5G_FOLDER: ${{ vars.DMR5G_FOLDER }}
+      NMTPL_FOLDER: ${{ vars.NMTPL_FOLDER }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -217,7 +222,17 @@ jobs:
           KEY=whole
           [ "$TILES" = true ] || KEY="$AREA"
           MODEL='${{ inputs.model || 'dmr5' }}'
-          case "$MODEL" in dmr5|bev) ;; *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev)."; exit 1 ;; esac
+          case "$MODEL" in
+            dmr5) SRC_LABEL='ÚGKK SR – DMR 5.0 (LLS), ETRS89'; SRC_CRS='EPSG:3046'
+                  NOTE='From DMR 5.0 in ETRS89, read over HTTP Range. Source: ÚGKK SR, free to use with attribution.' ;;
+            bev) SRC_LABEL='BEV – ALS DTM Österreich 1 m'; SRC_CRS='EPSG:3035'
+                 NOTE='From BEV ALS DTM 1 m (Austria), read over HTTP Range. Source: BEV, CC BY 4.0.' ;;
+            dmr5g) SRC_LABEL='ČÚZK – DMR 5G, 2 m grid'; SRC_CRS='EPSG:3035'
+                   NOTE='From ČÚZK DMR 5G triangulated to 2 m (Czechia), read over HTTP Range. Source: ČÚZK, free to use.' ;;
+            nmtpl) SRC_LABEL='GUGiK – NMT 1 m (LiDAR), grid'; SRC_CRS='EPSG:3035'
+                   NOTE='From GUGiK NMT 1 m laser-scanned sheets (Poland), read over HTTP Range. Source: GUGiK, free to use.' ;;
+            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl)."; exit 1 ;;
+          esac
           REL=$(python3 workers/dem/target.py --source="$MODEL" --area-key="$KEY" \
                 | sed -n 's/^store=//p')
           if [ -z "$REL" ]; then
@@ -225,7 +240,7 @@ jobs:
             exit 1
           fi
           SRC="$MODEL"
-          PREFIX=$([ "$MODEL" = bev ] && echo bev || echo ugkk)
+          PREFIX=$([ "$MODEL" = dmr5 ] && echo ugkk || echo "$MODEL")
 
           # a bbox can't name the asset (`ugkk-20,49,21,50.tif`), so `asset` comes separately
           ASSET='${{ inputs.asset }}'
@@ -254,8 +269,8 @@ jobs:
             elipsoid*|ellipsoid*) GEOID=ellipsoid ;;
             *) GEOID=egm2008 ;;
           esac
-          # BEV's heights are orthometric already: nothing to take off
-          [ "$MODEL" = bev ] && GEOID=none
+          # only DMR 5.0's heights are ellipsoidal; the tiled models' are orthometric already
+          [ "$MODEL" = dmr5 ] || GEOID=none
 
           {
             echo "grid=$GRID"
@@ -267,6 +282,9 @@ jobs:
             echo "whole_country=$([ "$AREA" = whole_country ] && echo true || echo false)"
             echo "geoid=$GEOID"
             echo "model=$MODEL"
+            echo "src_label=$SRC_LABEL"
+            echo "src_crs=$SRC_CRS"
+            echo "note=$NOTE"
           } >> "$GITHUB_OUTPUT"
           {
             echo "## What this run does"
@@ -363,8 +381,8 @@ jobs:
           shopt -s nullglob
           FILES=(out/*.tif)
           jq -n \
-            --arg src "$([ '${{ steps.cfg.outputs.model }}' = bev ] && echo 'BEV – ALS DTM Österreich 1 m' || echo 'ÚGKK SR – DMR 5.0 (LLS), ETRS89')" \
-            --arg crs "$([ '${{ steps.cfg.outputs.model }}' = bev ] && echo 'EPSG:3035' || echo 'EPSG:3046')" \
+            --arg src '${{ steps.cfg.outputs.src_label }}' \
+            --arg crs '${{ steps.cfg.outputs.src_crs }}' \
             --arg area '${{ steps.cfg.outputs.area }}' \
             --arg grid '${{ steps.cfg.outputs.grid }}' \
             --arg geoid '${{ steps.cfg.outputs.geoid }}' \
@@ -386,7 +404,7 @@ jobs:
           echo "Uploading ${#FILES[@]} files to store ${STORE}…"
           python3 workers/drive/store.py --put --store="$STORE" \
             --file="${FILES[*]}" --file="out/${{ steps.meta.outputs.meta }}" \
-            --note="$([ '${{ steps.cfg.outputs.model }}' = bev ] && echo 'From BEV ALS DTM 1 m (Austria), read over HTTP Range. Source: BEV, CC BY 4.0.' || echo 'From DMR 5.0 in ETRS89, read over HTTP Range. Source: ÚGKK SR, free to use with attribution.')"
+            --note='${{ steps.cfg.outputs.note }}'
           echo "In store $STORE: ${#FILES[@]} files ✓"
 
       # this workflow's output is Build map's input
