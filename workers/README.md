@@ -1478,9 +1478,10 @@ Georeferencia je priamo v GeoTIFF tagoch, nič sa nedopočítava:
    0,11 GB, 697 požiadaviek.**
 
 **Číta sa prihlásený ako vlastník dát, a inak sa nečíta vôbec.** Model leží
-v **priečinku** na Drive (`FOLDER_ID` vo [`workers/drive/dmr5.py`](drive/dmr5.py))
-a súbory sa v ňom hľadajú podľa mena — presun modelu inam je tak zmena jedného
-čísla. Čo v priečinku je, ale povie len Drive API prihlásenému účtu, takže
+v priečinku **`Slovakia` pod koreňom LiDARu krajín** na Drive (`ROOT_ID` vo
+[`workers/drive/dmr5.py`](drive/dmr5.py), rovnaký koreň ako *Data · LiDAR terrain
+to Drive*); priečinok aj súbory sa hľadajú podľa mena. Inam ho presmeruje
+premenná repozitára `DMR5_FOLDER` (id alebo odkaz priečinka). Čo v priečinku je, ale povie len Drive API prihlásenému účtu, takže
 verejný odkaz (s denným limitom sťahovania, ktorý zdieľajú všetci, kto naň
 siahnu) tu už nie je náhradná cesta. Token vlastníka v repository secrete
 **`GDRIVE_CREDENTIALS`** má navyše ten limit rádovo vyšší; číta sa cez Drive

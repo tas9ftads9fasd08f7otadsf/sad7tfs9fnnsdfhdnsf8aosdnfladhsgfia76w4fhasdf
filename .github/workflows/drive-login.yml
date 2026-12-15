@@ -133,6 +133,7 @@ jobs:
         if: ${{ inputs.code != '' }}
         env:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+          DMR5_FOLDER: ${{ vars.DMR5_FOLDER }}
         run: |
           set -euo pipefail
           DRIVE_REFRESH="$(cat refresh-token.txt)" \
