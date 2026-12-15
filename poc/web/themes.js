@@ -132,6 +132,16 @@ export const DEM_SOURCES = {
     // licencia CC BY 4.0 vyžaduje uvedenie zdroja
     attribution: '<a href="https://data.bev.gv.at/">BEV</a> – ALS DTM Österreich'
   },
+  dmr5g: {
+    label: "ČÚZK DMR 5G (LiDAR, Česko)",
+    note: "český LiDAR triangulovaný do 2 m mriežky",
+    attribution: '<a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a> – DMR 5G'
+  },
+  nmtpl: {
+    label: "GUGiK NMT (1 m LiDAR, Poľsko)",
+    note: "poľské listy z laserového skenovania, najnovšia verzia",
+    attribution: '<a href="https://www.geoportal.gov.pl/">GUGiK</a> – NMT'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",

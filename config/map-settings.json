@@ -379,6 +379,56 @@
         "credits": [
           "bev"
         ]
+      },
+      "dmr5g": {
+        "label": "ČÚZK DMR 5G (LiDAR, Czechia, 2 m grid)",
+        "kind": "sklad",
+        "store": "dem-dmr5g",
+        "store_area": "dem-dmr5g-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 2,
+        "_comment": [
+          "Czechia's LiDAR: ČÚZK's DMR 5G ground points, triangulated by Data · LiDAR terrain",
+          "to Drive (`Czechia · ČÚZK DMR 5G → 2 m grid`) into 49 cells of 50 km in EPSG:3035,",
+          "laid out like Austria's BEV tiles. `Data · DMR 5.0` reads them with `model: dmr5g`:",
+          "5 m 1° tiles for a region, a 2 m cut-out for a range. Heights are Bpv, kept as they are."
+        ],
+        "attribution": "ČÚZK – DMR 5G",
+        "verified": false,
+        "credits": [
+          "dmr5g"
+        ]
+      },
+      "nmtpl": {
+        "label": "GUGiK NMT 1 m (LiDAR, Poland)",
+        "kind": "sklad",
+        "store": "dem-nmtpl",
+        "store_area": "dem-nmtpl-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "Poland's LiDAR: GUGiK's NMT 1 m sheets measured by laser scanning, the newest of each,",
+          "warped by Data · LiDAR terrain to Drive (`Poland · GUGiK NMT 1 m → grid`) into 161 cells",
+          "of 50 km in EPSG:3035. `Data · DMR 5.0` reads them with `model: nmtpl`, like Austria's.",
+          "Heights are PL-EVRF2007-NH, kept as they are. No Polish region uses it yet."
+        ],
+        "attribution": "GUGiK – NMT",
+        "verified": false,
+        "credits": [
+          "nmtpl"
+        ]
       }
     },
     "aerial": {
@@ -676,6 +726,22 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://data.bev.gv.at",
+      "copyright": false
+    },
+    "dmr5g": {
+      "holder": "ČÚZK – Český úřad zeměměřický a katastrální",
+      "work": "DMR 5G (LiDAR)",
+      "license": "free to use",
+      "license_url": "https://geoportal.cuzk.gov.cz",
+      "source_url": "https://geoportal.cuzk.gov.cz",
+      "copyright": false
+    },
+    "nmtpl": {
+      "holder": "GUGiK – Główny Urząd Geodezji i Kartografii",
+      "work": "NMT 1 m (LiDAR)",
+      "license": "free to use",
+      "license_url": "https://www.geoportal.gov.pl",
+      "source_url": "https://www.geoportal.gov.pl",
       "copyright": false
     }
   },

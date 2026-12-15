@@ -58,7 +58,7 @@ echo "This half: $ONLY"
 # tiled models are fetched for the whole region, ÚGKK by cut-out
 # LiDAR read from Drive over HTTP Range (workers/drive/dmr5.py)
 drive_lidar() {
-  case "$1" in dmr5|bev) return 0 ;; *) return 1 ;; esac
+  case "$1" in dmr5|bev|dmr5g|nmtpl) return 0 ;; *) return 1 ;; esac
 }
 fetch_dem() { # $1 = source → DEM_VRT, DEM_GOT (what was REALLY used)
   local src="$1" fbbox rc

@@ -60,11 +60,17 @@ KNOWN = {
     "dem-ugkk": "Elevation model – ÚGKK DMR 5.0, a full 1 m cut-out",
     "dem-bev": "Elevation model – BEV ALS DTM 1 m (Austria), tiles (5 m)",
     "dem-bev-area": "Elevation model – BEV ALS DTM 1 m (Austria), a full 1 m cut-out",
+    "dem-dmr5g": "Elevation model – ČÚZK DMR 5G (Czechia), tiles (5 m)",
+    "dem-dmr5g-area": "Elevation model – ČÚZK DMR 5G (Czechia), a full 2 m cut-out",
+    "dem-nmtpl": "Elevation model – GUGiK NMT 1 m (Poland), tiles (5 m)",
+    "dem-nmtpl-area": "Elevation model – GUGiK NMT 1 m (Poland), a full 1 m cut-out",
     "dem-terrain": "Terrain (terrarium) tiles for hillshading and 3D terrain",
     "dem-rocks": "Rock areas computed from the elevation model's slope",
     "dem-rocks-img": "Rock areas from dark spots in hillshading tiles",
     "dem-slope": "The slope raster in chunks (a rock intermediate)",
     "dem-slope-bev": "The slope raster in chunks from Austria's BEV model",
+    "dem-slope-dmr5g": "The slope raster in chunks from Czechia's DMR 5G grid",
+    "dem-slope-nmtpl": "The slope raster in chunks from Poland's NMT grid",
     "results": "Intermediate build results to look at (contours, rocks, trails)",
 }
 
