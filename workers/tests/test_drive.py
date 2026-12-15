@@ -43,6 +43,7 @@ class RequestJson(unittest.TestCase):
         def connect(host, timeout=60):
             conns.append(host)
             return FakeConn(answers)
+
         return mock.patch.object(api.drive, "connect", connect), conns
 
     def test_retries_then_succeeds(self):
@@ -86,8 +87,7 @@ class Renewal(unittest.TestCase):
 
     def test_refusal_becomes_advice(self):
         creds = mock.Mock(token=lambda: "t", client_id="")
-        with mock.patch.object(api, "request_json", lambda *a, **kw: (403, {})), \
-                self.assertRaises(api.AuthError):
+        with mock.patch.object(api, "request_json", lambda *a, **kw: (403, {})), self.assertRaises(api.AuthError):
             api.api_get(creds, "/drive/v3/files/x")
 
 
@@ -101,8 +101,7 @@ class RateLimit(unittest.TestCase):
         self.creds = mock.Mock(token=lambda: "t", client_id="")
 
     def call(self, answers):
-        with mock.patch.object(api, "request_json", lambda *a, **kw: answers.pop(0)), \
-                mock.patch("sys.stderr"):
+        with mock.patch.object(api, "request_json", lambda *a, **kw: answers.pop(0)), mock.patch("sys.stderr"):
             return api.api_get(self.creds, "/drive/v3/files?q=x")
 
     def test_waits_out_the_limit(self):
@@ -133,8 +132,12 @@ class Hints(unittest.TestCase):
         self.assertIn("project=123456", hint)
 
     def test_scope(self):
-        data = {"error": {"errors": [{"reason": "insufficientPermissions"}],
-                          "message": "Request had insufficient authentication scopes."}}
+        data = {
+            "error": {
+                "errors": [{"reason": "insufficientPermissions"}],
+                "message": "Request had insufficient authentication scopes.",
+            }
+        }
         self.assertIn(api.SCOPE_WRITE, api.api_hint(403, data, mock.Mock(client_id=""), "/p"))
 
     def test_reason(self):
@@ -169,8 +172,9 @@ class ParseCreds(unittest.TestCase):
         self.assertIsNone(auth.from_env({}))
 
     def test_whole_trio(self):
-        creds = auth.from_env({"GDRIVE_CLIENT_ID": "a", "GDRIVE_CLIENT_SECRET": "b",
-                               "GDRIVE_REFRESH_TOKEN": "1//tok3n"})
+        creds = auth.from_env(
+            {"GDRIVE_CLIENT_ID": "a", "GDRIVE_CLIENT_SECRET": "b", "GDRIVE_REFRESH_TOKEN": "1//tok3n"}
+        )
         self.assertEqual((creds.client_id, creds.refresh_token), ("a", "1//tok3n"))
         self.assertNotIn("tok3n", repr(creds))
 
@@ -182,11 +186,15 @@ class Store(unittest.TestCase):
             store.known_or_die("dem-sony")
 
     def test_index_newest_wins(self):
-        files = [{"id": "old", "name": "a.tif", "size": 1, "raw": {"createdTime": "2026-01-01"}},
-                 {"id": "new", "name": "a.tif", "size": 2, "raw": {"createdTime": "2026-02-01"}},
-                 {"id": "b", "name": "b.tif", "size": 3, "raw": {"createdTime": "2026-01-15"}}]
-        with mock.patch.object(store, "store_id", lambda c, s: "fid"), \
-                mock.patch.object(store.folder, "listing", lambda *a, **kw: (files, 0)):
+        files = [
+            {"id": "old", "name": "a.tif", "size": 1, "raw": {"createdTime": "2026-01-01"}},
+            {"id": "new", "name": "a.tif", "size": 2, "raw": {"createdTime": "2026-02-01"}},
+            {"id": "b", "name": "b.tif", "size": 3, "raw": {"createdTime": "2026-01-15"}},
+        ]
+        with (
+            mock.patch.object(store, "store_id", lambda c, s: "fid"),
+            mock.patch.object(store.folder, "listing", lambda *a, **kw: (files, 0)),
+        ):
             idx = store.index(None, "dem-sonny")
         self.assertEqual(idx["a.tif"]["id"], "new")
         self.assertEqual(idx["a.tif"]["dupes"], ["old"])
@@ -200,17 +208,19 @@ class Store(unittest.TestCase):
 
 
 class Cache(unittest.TestCase):
-    ITEMS = [{"full_key": "contours-trnavsky-v4-b", "created": "3"},
-             {"full_key": "contours-trnavsky-v4-a", "created": "2"},
-             {"full_key": "rocks-trnavsky-v2", "created": "1"}]
+    ITEMS = [
+        {"full_key": "contours-trnavsky-v4-b", "created": "3"},
+        {"full_key": "contours-trnavsky-v4-a", "created": "2"},
+        {"full_key": "rocks-trnavsky-v2", "created": "1"},
+    ]
 
     def test_exact_first(self):
-        self.assertEqual(cache.find(self.ITEMS, "contours-trnavsky-v4-a", ["contours-"]),
-                         (self.ITEMS[1], True))
+        self.assertEqual(cache.find(self.ITEMS, "contours-trnavsky-v4-a", ["contours-"]), (self.ITEMS[1], True))
 
     def test_prefix_takes_the_newest(self):
-        self.assertEqual(cache.find(self.ITEMS, "contours-trnavsky-v4-c", ["contours-trnavsky-v4-"]),
-                         (self.ITEMS[0], False))
+        self.assertEqual(
+            cache.find(self.ITEMS, "contours-trnavsky-v4-c", ["contours-trnavsky-v4-"]), (self.ITEMS[0], False)
+        )
 
     def test_miss(self):
         self.assertEqual(cache.find(self.ITEMS, "terrain-x", ["terrain-"]), (None, False))
@@ -226,8 +236,15 @@ class Cache(unittest.TestCase):
 
 class Listing(unittest.TestCase):
     def entry(self, key, size, md5="", created="2026-11-07T10:00:00"):
-        return {"id": key, "name": key + ".tar.zst", "key": key, "full_key": key,
-                "size": size, "md5": md5, "created": created}
+        return {
+            "id": key,
+            "name": key + ".tar.zst",
+            "key": key,
+            "full_key": key,
+            "size": size,
+            "md5": md5,
+            "created": created,
+        }
 
     def test_kinds_name_the_pipelines(self):
         # 485
@@ -248,27 +265,35 @@ class Listing(unittest.TestCase):
 
     def test_copies_by_content_same_size_by_size(self):
         # 485 the jar is saved again each day: two copies of one file
-        rows = cache.kinds([self.entry("planetiler-latest-2026-11-07", 88, "a"),
-                            self.entry("planetiler-latest-2026-11-06", 88, "a"),
-                            self.entry("planetiler-latest-2026-11-05", 88, "a"),
-                            self.entry("pbf-v6-a-2026-11-07", 60, "b"),
-                            self.entry("pbf-v6-b-2026-11-07", 60, "c"),
-                            self.entry("pbf-v6-c-2026-11-07", 30, "d")])
+        rows = cache.kinds(
+            [
+                self.entry("planetiler-latest-2026-11-07", 88, "a"),
+                self.entry("planetiler-latest-2026-11-06", 88, "a"),
+                self.entry("planetiler-latest-2026-11-05", 88, "a"),
+                self.entry("pbf-v6-a-2026-11-07", 60, "b"),
+                self.entry("pbf-v6-b-2026-11-07", 60, "c"),
+                self.entry("pbf-v6-c-2026-11-07", 30, "d"),
+            ]
+        )
         jar, pbf = rows
         self.assertEqual((jar["count"], jar["total"], jar["copies"], jar["wasted"]), (3, 264, 2, 176))
         self.assertEqual((pbf["same_size"], pbf["copies"], pbf["median"]), (2, 0, 60))
 
     def test_list_writes_summary_and_csv(self):
         # 485
-        items = [self.entry("terrain-v8-x", 2_000_000_000, "t"),
-                 self.entry("wiki-v3-kosicky___text-41188747921", 3_000_000, "w")]
+        items = [
+            self.entry("terrain-v8-x", 2_000_000_000, "t"),
+            self.entry("wiki-v3-kosicky___text-41188747921", 3_000_000, "w"),
+        ]
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         summary, table = os.path.join(tmp, "summary.md"), os.path.join(tmp, "list.csv")
         args = mock.Mock(summary=summary, csv=table, keep_days=30, keep_days_layers=180)
-        with mock.patch.object(cache, "creds_or_die", lambda what: None), \
-                mock.patch.object(cache, "entries", lambda creds: items), \
-                mock.patch("sys.stdout", new_callable=io.StringIO):
+        with (
+            mock.patch.object(cache, "creds_or_die", lambda what: None),
+            mock.patch.object(cache, "entries", lambda creds: items),
+            mock.patch("sys.stdout", new_callable=io.StringIO),
+        ):
             self.assertEqual(cache.do_list(args), 0)
         with open(summary) as f:
             text = f.read()
@@ -278,6 +303,34 @@ class Listing(unittest.TestCase):
             rows = list(csv.DictReader(f))
         self.assertEqual([r["kind"] for r in rows], ["terrain-", "wiki-"])
         self.assertEqual(rows[0]["md5"], "t")
+
+
+class CacheFolder(unittest.TestCase):
+    NEW = "1GAfd2zr6g41sTAxtkIqgodD1Exs1ZvIz"
+
+    def test_builds_and_maintenance_use_the_new_folder(self):
+        # 692 restore, list and prune read the folder entries() lists, save uploads into it
+        self.assertEqual(cache.FOLDER_ID, self.NEW)
+        listing = mock.Mock(return_value=([], 0))
+        with mock.patch.object(cache.folder, "listing", listing):
+            self.assertEqual(cache.entries(object()), [])
+        self.assertEqual(listing.call_args.args[1], self.NEW)
+
+    def test_save_uploads_into_the_new_folder(self):
+        # 692 a save goes to the new folder, a key already there isn't uploaded twice
+        upload = mock.Mock()
+        args = mock.Mock(key="wiki-praha-1", path=tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, args.path)
+        with (
+            mock.patch.object(cache, "creds_or_die", return_value=object()),
+            mock.patch.object(cache.auth, "can_write", return_value=True),
+            mock.patch.object(cache, "entries", return_value=[]),
+            mock.patch.object(cache, "pack", lambda path, tmp: open(tmp, "wb").close()),
+            mock.patch.object(cache.folder, "upload", upload),
+            mock.patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            cache.do_save(args)
+        self.assertEqual(upload.call_args.args[3], self.NEW)
 
 
 if __name__ == "__main__":
