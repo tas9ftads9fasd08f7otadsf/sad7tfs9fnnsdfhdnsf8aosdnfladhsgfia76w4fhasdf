@@ -79,14 +79,28 @@ jobs:
                       /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
           df -h / | tail -1
 
-      # a grid is built here: PDAL triangulates Czech points, GDAL warps every country's sheets
-      - name: Install GDAL and PDAL
+      # a grid is built here: GDAL warps every country's sheets, PDAL triangulates Czech points
+      - name: Install GDAL
         if: ${{ endsWith(inputs.source, 'grid') }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq gdal-bin pdal
-          echo "GDAL $(gdalinfo --version), PDAL $(pdal --version | head -1)"
+          sudo apt-get install -y -qq gdal-bin
+          gdalinfo --version
+
+      # Ubuntu 26.04 packages no PDAL, so it comes from conda-forge into an environment of its own
+      - name: Install PDAL
+        if: ${{ endsWith(inputs.source, 'grid') && startsWith(inputs.source, 'Czechia') }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mamba"
+          curl -fsSL https://micro.mamba.pm/api/micromamba/linux-64/latest \
+            | tar -xj -C "$RUNNER_TEMP/mamba" bin/micromamba
+          "$RUNNER_TEMP/mamba/bin/micromamba" create -y -q -r "$RUNNER_TEMP/mamba" \
+            -p "$RUNNER_TEMP/pdal" -c conda-forge pdal
+          # only the pdal binary goes on PATH, so GDAL's tools stay the system's
+          sudo ln -sf "$RUNNER_TEMP/pdal/bin/pdal" /usr/local/bin/pdal
+          pdal --version | head -3
 
       - name: Next batch
         id: next
@@ -133,8 +147,9 @@ jobs:
             exit 0
           fi
           export TITLE="LiDAR terrain to Drive fails: $SOURCE"
+          # issues may be off in the repository (HTTP 410): then nothing is open
           OPEN=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
-            --jq '[.[] | select(.pull_request == null and .title == env.TITLE)][0].number // empty')
+            --jq '[.[] | select(.pull_request == null and .title == env.TITLE)][0].number // empty' 2>/dev/null || true)
           if [ -n "$OPEN" ]; then
             gh api "repos/$GITHUB_REPOSITORY/issues/$OPEN/comments" \
               -f body="It failed three times in a row again: $RUN" >/dev/null
@@ -145,8 +160,17 @@ jobs:
           Last run: $RUN
 
           Fix the cause, close this issue, and start the workflow again with the same source: it carries on where Drive ends."
-            NEW=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -f body="$BODY" --jq .number)
-            echo "Failed three times; opened issue #$NEW."
+            # with the repository's issues off, the run itself carries the report
+            if NEW=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -f body="$BODY" --jq .number 2>err.txt); then
+              echo "Failed three times; opened issue #$NEW."
+            else
+              echo "::error::$TITLE – three failures in a row, the chain stopped. Issues can't be opened here ($(tail -1 err.txt)); fix the cause and start the workflow again with the same source."
+              {
+                echo "## $TITLE"
+                echo
+                echo "$BODY"
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi
 
       - name: Summary
