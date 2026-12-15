@@ -1,5 +1,7 @@
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -75,6 +77,97 @@ class RockPlan(unittest.TestCase):
         # hundredths of a degree: a 300 m hill over ~5 km has a few degrees of slope
         self.assertGreater(band["maximum"], 100)
         self.assertLess(band["maximum"], 90 * self.slope.SCALE)
+
+
+@needs_cmd("gdaltransform", "gdal_translate", "gdalbuildvrt", "gdal_contour", "ogr2ogr", "ogrinfo")
+class RockAreas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = worker("contours-rocks/rock-plan.py")
+
+    def test_slope_levels_are_closed(self):
+        # 696 GDAL 3.12 traced nothing from one level, so the last level is above any slope
+        cases = [
+            ((50, 65, 1), ["5000.0", "9001.0"]),
+            ((50, 65, 0), ["5000.0", "6500.0", "9001.0"]),
+            ((0, 90, 0), ["0.0", "9000.0", "9001.0"]),
+            ((89.99, 90, 1), ["8999.0", "9001.0"]),
+        ]
+        for (slope, cliff, solid), want in cases:
+            with self.subTest(slope=slope, cliff=cliff, solid=solid):
+                levels = self.plan.slope_levels(slope, cliff, solid)
+                self.assertEqual([round(float(v), 6) for v in levels], [float(v) for v in want])
+                self.assertGreater(float(levels[-1]), 90 * self.plan.SCALE)
+
+    def slope_mosaic(self, tmp, steep):
+        """An Int16 slope mosaic in metres with a 60° square when `steep`, else 10° all over."""
+        x0, y0, x1, y1 = self.plan.to_metric(BBOX)
+        res, n = 10.0, 300
+        ox, oy = round((x0 + x1) / 2) - n * res / 2, round((y0 + y1) / 2) - n * res / 2
+        asc = os.path.join(tmp, "slope.asc")
+        with open(asc, "w") as f:
+            f.write(f"ncols {n}\nnrows {n}\nxllcorner {ox}\nyllcorner {oy}\ncellsize {res}\nNODATA_value -9999\n")
+            for r in range(n):
+                row = []
+                for c in range(n):
+                    v = 6000 if steep and 100 <= r < 200 and 100 <= c < 200 else 1000
+                    row.append(str(-9999 if c < 5 else v))
+                f.write(" ".join(row) + "\n")
+        tif = os.path.join(tmp, "slope.tif")
+        self.plan.run(["gdal_translate", "-q", "-ot", "Int16", "-a_srs", self.plan.METRIC, asc, tif])
+        vrt = os.path.join(tmp, "slope.vrt")
+        self.plan.run(["gdalbuildvrt", "-q", vrt, tif])
+        # the bbox of the raster itself, so the clip keeps all of it
+        out = self.plan.run(
+            ["gdaltransform", "-s_srs", self.plan.METRIC, "-t_srs", "EPSG:4326"],
+            input=f"{ox} {oy}\n{ox + n * res} {oy + n * res}\n",
+        ).stdout.split()
+        return vrt, f"{out[0]},{out[1]},{out[3]},{out[4]}"
+
+    def rock_areas(self, tmp, steep):
+        vrt, bbox = self.slope_mosaic(tmp, steep)
+        out = os.path.join(tmp, "rock.gpkg")
+        script = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "contours-rocks", "rock-areas.py"
+        )
+        r = subprocess.run(
+            [
+                sys.executable,
+                script,
+                "--slope-vrt",
+                vrt,
+                "--bbox",
+                bbox,
+                "--res",
+                "10",
+                "--out",
+                out,
+                "--block-px",
+                "128",
+                "--smooth",
+                "0",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        return r, out
+
+    def test_steep_square_becomes_a_rock(self):
+        # 696 Tirol got `432 blocks → 0 shapes` under GDAL 3.12 and no rocks
+        with tempfile.TemporaryDirectory() as tmp:
+            r, out = self.rock_areas(tmp, steep=True)
+            self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr[-3000:])
+            info = self.plan.run(["ogrinfo", "-so", "-al", out]).stdout
+        self.assertRegex(info, r"Feature Count: [1-9]")
+
+    def test_flat_region_ends_without_a_traceback(self):
+        # 696 no shape at all crashed ogr2ogr on an empty file instead of saying so
+        with tempfile.TemporaryDirectory() as tmp:
+            r, out = self.rock_areas(tmp, steep=False)
+            self.assertFalse(os.path.exists(out))
+        self.assertEqual(r.returncode, 1, r.stdout[-3000:] + r.stderr[-3000:])
+        self.assertIn("Not a single area over", r.stdout)
+        self.assertNotIn("Traceback", r.stderr)
 
 
 if __name__ == "__main__":
