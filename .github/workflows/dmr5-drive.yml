@@ -17,6 +17,14 @@ name: Data · DMR 5.0
 on:
   workflow_dispatch:
     inputs:
+      model:
+        description: "Which LiDAR on Drive: dmr5 = Slovakia (ÚGKK DMR 5.0), bev = Austria (BEV ALS DTM 1 m)"
+        required: false
+        default: dmr5
+        type: choice
+        options:
+          - dmr5
+          - bev
       area:
         description: "Area. A range goes to dem-ugkk, the whole country to dem-dmr5-v2"
         required: true
@@ -97,6 +105,11 @@ on:
   # range key: only it knows what to read, so the result name comes in `asset`.
   workflow_call:
     inputs:
+      # which LiDAR on Drive (workers/drive/dmr5.py `MODELS`)
+      model:
+        required: false
+        default: dmr5
+        type: string
       area:
         required: true
         type: string
@@ -145,7 +158,7 @@ permissions:
 concurrency:
   # two runs at once would download twice and overwrite the same asset; the
   # shape is in the key since Build map refills both concurrently
-  group: dmr5-drive-${{ inputs.tiles }}-${{ inputs.area }}
+  group: dmr5-drive-${{ inputs.model }}-${{ inputs.tiles }}-${{ inputs.area }}
   cancel-in-progress: false
 
 jobs:
@@ -163,6 +176,8 @@ jobs:
       DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
       # empty: DMR 5.0 is in the Slovakia folder under the LiDAR root (workers/drive/dmr5.py)
       DMR5_FOLDER: ${{ vars.DMR5_FOLDER }}
+      # empty: Austria's tiles are in its LiDAR folder's release subfolder
+      BEV_FOLDER: ${{ vars.BEV_FOLDER }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -201,13 +216,16 @@ jobs:
           # the store comes from `workers/dem/target.py`, like in `check-dem` and `fetch.sh`
           KEY=whole
           [ "$TILES" = true ] || KEY="$AREA"
-          REL=$(python3 workers/dem/target.py --source=dmr5 --area-key="$KEY" \
+          MODEL='${{ inputs.model || 'dmr5' }}'
+          case "$MODEL" in dmr5|bev) ;; *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev)."; exit 1 ;; esac
+          REL=$(python3 workers/dem/target.py --source="$MODEL" --area-key="$KEY" \
                 | sed -n 's/^store=//p')
           if [ -z "$REL" ]; then
             echo "::error::workers/dem/target.py did not say which store DMR 5.0 goes to. Without it the run would read Drive for an hour with nowhere to put it."
             exit 1
           fi
-          SRC=dmr5
+          SRC="$MODEL"
+          PREFIX=$([ "$MODEL" = bev ] && echo bev || echo ugkk)
 
           # a bbox can't name the asset (`ugkk-20,49,21,50.tif`), so `asset` comes separately
           ASSET='${{ inputs.asset }}'
@@ -218,7 +236,7 @@ jobs:
                  fi ;;
           esac
           if [ "$TILES" != true ] && [ -z "$ASSET" ]; then
-            ASSET="ugkk-${AREA}.tif"
+            ASSET="${PREFIX}-${AREA}.tif"
           fi
 
           GRID=$(printf '%s' '${{ inputs.grid_m }}' | grep -oE '^[0-9]+' || true)
@@ -236,6 +254,8 @@ jobs:
             elipsoid*|ellipsoid*) GEOID=ellipsoid ;;
             *) GEOID=egm2008 ;;
           esac
+          # BEV's heights are orthometric already: nothing to take off
+          [ "$MODEL" = bev ] && GEOID=none
 
           {
             echo "grid=$GRID"
@@ -246,12 +266,14 @@ jobs:
             echo "area=$AREA"
             echo "whole_country=$([ "$AREA" = whole_country ] && echo true || echo false)"
             echo "geoid=$GEOID"
+            echo "model=$MODEL"
           } >> "$GITHUB_OUTPUT"
           {
             echo "## What this run does"
             echo
             echo "| setting | value |"
             echo "|---|---|"
+            echo "| model | \`$MODEL\` |"
             echo "| area | \`$AREA\` |"
             echo "| grid | ${GRID} m |"
             echo "| shape | $([ "$TILES" = true ] && echo '1° tiles' || echo "cut-out \`$ASSET\`") |"
@@ -262,11 +284,11 @@ jobs:
 
       # its own step: failing here means the secret is wrong, not the data or network
       - name: Drive sign-in (data owner)
-        run: python3 workers/drive/dmr5.py --auth-check
+        run: python3 workers/drive/dmr5.py --model="${{ steps.cfg.outputs.model }}" --auth-check
 
       # opening the source costs 8 s and 0.3 MB, so it always runs
       - name: Probe – what is in the source on Drive
-        run: python3 workers/drive/dmr5.py --probe-only
+        run: python3 workers/drive/dmr5.py --model="${{ steps.cfg.outputs.model }}" --probe-only
 
       # a cheap step answering one question before an hour of reading: how much
       - name: Read plan (window, blocks, estimate)
@@ -281,7 +303,7 @@ jobs:
           else
             ARGS+=(--asset="${{ steps.cfg.outputs.asset }}")
           fi
-          python3 workers/drive/dmr5.py --stage=plan \
+          python3 workers/drive/dmr5.py --model="${{ steps.cfg.outputs.model }}" --stage=plan \
             --area='${{ steps.cfg.outputs.area }}' \
             --grid-m='${{ steps.cfg.outputs.grid }}' \
             --geoid='${{ steps.cfg.outputs.geoid }}' \
@@ -294,7 +316,7 @@ jobs:
         if: ${{ !startsWith(inputs.mode, 'probe only') && !startsWith(inputs.mode, 'len sonda') }}
         run: |
           set -euo pipefail
-          python3 workers/drive/dmr5.py --stage=read \
+          python3 workers/drive/dmr5.py --model="${{ steps.cfg.outputs.model }}" --stage=read \
             --geoid='${{ steps.cfg.outputs.geoid }}' \
             --jobs='${{ inputs.jobs }}' \
             --out=out --work=drive-work
@@ -304,7 +326,7 @@ jobs:
         if: ${{ !startsWith(inputs.mode, 'probe only') && !startsWith(inputs.mode, 'len sonda') }}
         run: |
           set -euo pipefail
-          python3 workers/drive/dmr5.py --stage=finish \
+          python3 workers/drive/dmr5.py --model="${{ steps.cfg.outputs.model }}" --stage=finish \
             --geoid='${{ steps.cfg.outputs.geoid }}' \
             --out=out --work=drive-work \
             --summary=model-summary.md
@@ -341,13 +363,14 @@ jobs:
           shopt -s nullglob
           FILES=(out/*.tif)
           jq -n \
-            --arg src "ÚGKK SR – DMR 5.0 (LLS), ETRS89" \
+            --arg src "$([ '${{ steps.cfg.outputs.model }}' = bev ] && echo 'BEV – ALS DTM Österreich 1 m' || echo 'ÚGKK SR – DMR 5.0 (LLS), ETRS89')" \
+            --arg crs "$([ '${{ steps.cfg.outputs.model }}' = bev ] && echo 'EPSG:3035' || echo 'EPSG:3046')" \
             --arg area '${{ steps.cfg.outputs.area }}' \
             --arg grid '${{ steps.cfg.outputs.grid }}' \
             --arg geoid '${{ steps.cfg.outputs.geoid }}' \
             --arg built "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --argjson files "$(printf '%s\n' "${FILES[@]}" | xargs -n1 basename | jq -R . | jq -s .)" \
-            '{source:$src, crs:"EPSG:3046", area:$area, cell_m:($grid|tonumber), heights:$geoid, built_at:$built, files:$files}' \
+            '{source:$src, crs:$crs, area:$area, cell_m:($grid|tonumber), heights:$geoid, built_at:$built, files:$files}' \
             > "out/$META"
           cat "out/$META"
           echo "meta=$META" >> "$GITHUB_OUTPUT"
@@ -363,7 +386,7 @@ jobs:
           echo "Uploading ${#FILES[@]} files to store ${STORE}…"
           python3 workers/drive/store.py --put --store="$STORE" \
             --file="${FILES[*]}" --file="out/${{ steps.meta.outputs.meta }}" \
-            --note="From DMR 5.0 in ETRS89, read over HTTP Range. Source: ÚGKK SR, free to use with attribution."
+            --note="$([ '${{ steps.cfg.outputs.model }}' = bev ] && echo 'From BEV ALS DTM 1 m (Austria), read over HTTP Range. Source: BEV, CC BY 4.0.' || echo 'From DMR 5.0 in ETRS89, read over HTTP Range. Source: ÚGKK SR, free to use with attribution.')"
           echo "In store $STORE: ${#FILES[@]} files ✓"
 
       # this workflow's output is Build map's input

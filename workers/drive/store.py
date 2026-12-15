@@ -18,6 +18,7 @@ sign-in it fails loudly – "nothing stored" and "no token" must differ.
     python3 workers/drive/store.py --put --store=dem-terrain --file=/tmp/x.tar.zst
     python3 workers/drive/store.py --retire [--dry-run]
 """
+
 import argparse
 import calendar
 import importlib.util
@@ -40,8 +41,8 @@ def load(name, path):
 
 
 # borrowed whole, like `cache.py`, so there is one truth about each
-drive = load("drive_serve", "serve.py")     # Pool: Range, redirects
-auth = load("drive_auth", "auth.py")        # who am I, token, deleting
+drive = load("drive_serve", "serve.py")  # Pool: Range, redirects
+auth = load("drive_auth", "auth.py")  # who am I, token, deleting
 folder = load("drive_folder", "folder.py")  # listing, folders, upload
 layout = load("drive_layout", "layout.py")  # where the store root lies
 
@@ -57,10 +58,13 @@ KNOWN = {
     # `-v2` carries the resampling fix, since `N49E020.tif` must not be renamed
     "dem-dmr5-v2": "Elevation model – ÚGKK DMR 5.0, tiles (5 m)",
     "dem-ugkk": "Elevation model – ÚGKK DMR 5.0, a full 1 m cut-out",
+    "dem-bev": "Elevation model – BEV ALS DTM 1 m (Austria), tiles (5 m)",
+    "dem-bev-area": "Elevation model – BEV ALS DTM 1 m (Austria), a full 1 m cut-out",
     "dem-terrain": "Terrain (terrarium) tiles for hillshading and 3D terrain",
     "dem-rocks": "Rock areas computed from the elevation model's slope",
     "dem-rocks-img": "Rock areas from dark spots in hillshading tiles",
     "dem-slope": "The slope raster in chunks (a rock intermediate)",
+    "dem-slope-bev": "The slope raster in chunks from Austria's BEV model",
     "results": "Intermediate build results to look at (contours, rocks, trails)",
 }
 
@@ -70,8 +74,8 @@ RETIRED = {
     "vysledky": "The former name of `results`",
 }
 
-_ROOT = {}      # the store root's id – found once a run
-_STORES = {}    # store name → folder id
+_ROOT = {}  # the store root's id – found once a run
+_STORES = {}  # store name → folder id
 
 
 def log(msg):
@@ -91,7 +95,8 @@ def creds_or_die(what):
             "environment has no owner token. Add the secret GDRIVE_CREDENTIALS "
             "(or the variable DRIVE_CLIENT and secrets DRIVE_SECRET / "
             "DRIVE_REFRESH) and pass it to the job through `env:` – the "
-            "workflow \"Maintenance · Drive sign-in\" makes them.")
+            'workflow "Maintenance · Drive sign-in" makes them.'
+        )
     return creds
 
 
@@ -117,8 +122,7 @@ def store_id(creds, store, create=False):
     root = root_id(creds, create=create)
     if not root:
         return None
-    fid = (folder.ensure_folder(creds, root, store) if create
-           else folder.find_folder(creds, root, store))
+    fid = folder.ensure_folder(creds, root, store) if create else folder.find_folder(creds, root, store)
     if fid:
         _STORES[store] = fid
     return fid
@@ -129,10 +133,11 @@ def known_or_die(store):
     if store in KNOWN:
         return store
     raise SystemExit(
-        f"::error::The pipeline doesn't know store \"{store}\". They are: "
+        f'::error::The pipeline doesn\'t know store "{store}". They are: '
         f"{', '.join(sorted(KNOWN))}. To add one, write it into KNOWN in "
         f"workers/drive/store.py – otherwise a typo couldn't be told from an "
-        f"empty store and the build would silently compute anew.")
+        f"empty store and the build would silently compute anew."
+    )
 
 
 def index(creds, store):
@@ -145,8 +150,7 @@ def index(creds, store):
     out = {}
     for f in files:
         raw = f.get("raw") or {}
-        item = {"id": f["id"], "size": f["size"],
-                "created": raw.get("createdTime") or ""}
+        item = {"id": f["id"], "size": f["size"], "created": raw.get("createdTime") or ""}
         old = out.get(f["name"])
         if old is None or item["created"] > old["created"]:
             if old is not None:
@@ -159,8 +163,7 @@ def index(creds, store):
 
 def latest(items, prefix="", suffix=""):
     """The newest name matching the prefix and suffix – by upload time, not name."""
-    hit = [(v["created"], k) for k, v in items.items()
-           if k.startswith(prefix) and k.endswith(suffix)]
+    hit = [(v["created"], k) for k, v in items.items() if k.startswith(prefix) and k.endswith(suffix)]
     return max(hit)[1] if hit else ""
 
 
@@ -169,11 +172,9 @@ def download(creds, item, dest):
     pool = drive.Pool(creds=creds)
     progress = folder.Progress(item["size"])
     t0 = time.time()
-    folder.fetch(pool, {"id": item["id"], "name": item["name"],
-                        "size": item["size"]}, dest, progress)
+    folder.fetch(pool, {"id": item["id"], "name": item["name"], "size": item["size"]}, dest, progress)
     el = max(time.time() - t0, 1e-6)
-    log(f"  downloaded {item['name']} ({human(item['size'])}) in {el:.0f} s "
-        f"({item['size'] / el / 1e6:.1f} MB/s)")
+    log(f"  downloaded {item['name']} ({human(item['size'])}) in {el:.0f} s ({item['size'] / el / 1e6:.1f} MB/s)")
 
 
 def upload(creds, store, path, name, note="", clobber=True):
@@ -186,8 +187,7 @@ def upload(creds, store, path, name, note="", clobber=True):
     t0 = time.time()
     folder.upload(creds, path, name, fid, note or f"{store}/{name}")
     el = max(time.time() - t0, 1e-6)
-    log(f"  uploaded {name} ({human(size)}) in {el:.0f} s "
-        f"({size / el / 1e6:.1f} MB/s)")
+    log(f"  uploaded {name} ({human(size)}) in {el:.0f} s ({size / el / 1e6:.1f} MB/s)")
     for old in old_ids:
         auth.api_delete(creds, old)
     if old_ids:
@@ -203,20 +203,22 @@ def do_check(args):
         log(f"Store on Google Drive, folder {root}")
         log(f"  {folder.folder_link(root)}")
     else:
-        log(f"Store on Google Drive: {layout.CACHE}/{layout.STORES} isn't there "
-            f"yet – made at the first save.")
+        log(f"Store on Google Drive: {layout.CACHE}/{layout.STORES} isn't there yet – made at the first save.")
     log(f"  account {who.get('emailAddress', '?')} (details from {creds.source})")
     write = auth.can_write(creds)
-    log("  scope   " + {True: "reads and writes ✓",
-                        False: "READ ONLY – nothing will save",
-                        None: "can't be told"}[write])
+    log(
+        "  scope   "
+        + {True: "reads and writes ✓", False: "READ ONLY – nothing will save", None: "can't be told"}[write]
+    )
     total = 0
     for store in sorted(KNOWN):
         items = index(creds, store)
         size = sum(v["size"] for v in items.values())
         total += size
-        log(f"  {store:<14} {len(items):>5} files  {human(size):>10}"
-            + ("" if store_id(creds, store) else "   (not yet)"))
+        log(
+            f"  {store:<14} {len(items):>5} files  {human(size):>10}"
+            + ("" if store_id(creds, store) else "   (not yet)")
+        )
     log(f"  {'total':<14} {'':>5}        {human(total):>10}")
     if write is False:
         log(f"::error::{auth.scope_hint()}")
@@ -228,8 +230,7 @@ def do_list(args):
     creds = creds_or_die("listing the store")
     items = index(creds, args.store)
     size = sum(v["size"] for v in items.values())
-    log(f"Store {args.store}: {len(items)} files, {human(size)} "
-        f"– {KNOWN[args.store]}")
+    log(f"Store {args.store}: {len(items)} files, {human(size)} – {KNOWN[args.store]}")
     for name in sorted(items):
         v = items[name]
         log(f"  {v['created'][:19]}  {human(v['size']):>10}  {name}")
@@ -269,9 +270,10 @@ def do_get(args):
     os.makedirs(args.dir, exist_ok=True)
     items = index(creds, args.store)
     if not items:
-        log(f"::warning::Store {args.store} has nothing "
-            + ("(the folder doesn't exist yet)." if not store_id(creds, args.store)
-               else "."))
+        log(
+            f"::warning::Store {args.store} has nothing "
+            + ("(the folder doesn't exist yet)." if not store_id(creds, args.store) else ".")
+        )
     got, missing = [], []
     for name in args.name:
         dest = os.path.join(args.dir, name)
@@ -286,8 +288,7 @@ def do_get(args):
         try:
             download(creds, item, dest)
         except (RuntimeError, OSError) as exc:
-            log(f"::warning::{name} couldn't be downloaded from store "
-                f"{args.store} ({exc}).")
+            log(f"::warning::{name} couldn't be downloaded from store {args.store} ({exc}).")
             missing.append(name)
             continue
         got.append(name)
@@ -303,8 +304,7 @@ def do_put(args):
     creds = creds_or_die("saving to the store")
     # THE SCOPE IS ASKED BEFORE UPLOADING, or a gigabyte is sent for nothing
     if auth.can_write(creds) is False:
-        raise SystemExit(f"::error::Nothing was saved to store {args.store}: "
-                         f"{auth.scope_hint()}")
+        raise SystemExit(f"::error::Nothing was saved to store {args.store}: {auth.scope_hint()}")
     log(f"Store {args.store}: saving {len(args.file)} files")
     for i, path in enumerate(args.file):
         if not os.path.exists(path):
@@ -341,12 +341,11 @@ def do_prune(args):
     size = sum(v["size"] for v in items.values())
     log(f"Store {args.store}: {len(items)} files, {human(size)}")
     limit = time.time() - args.keep_days * 86400
-    doomed = [(n, v) for n, v in sorted(items.items())
-              if args.keep_days > 0 and v["created"]
-              and _epoch(v["created"]) < limit]
+    doomed = [
+        (n, v) for n, v in sorted(items.items()) if args.keep_days > 0 and v["created"] and _epoch(v["created"]) < limit
+    ]
     freed = sum(v["size"] for _, v in doomed)
-    log(f"To delete: {len(doomed)} files older than {args.keep_days:g} "
-        f"days, {human(freed)}")
+    log(f"To delete: {len(doomed)} files older than {args.keep_days:g} days, {human(freed)}")
     for name, v in doomed:
         log(f"  {v['created'][:19]}  {human(v['size']):>10}  {name}")
     if args.dry_run:
@@ -362,10 +361,8 @@ def do_prune(args):
             f.write("| item | value |\n|---|--:|\n")
             f.write(f"| files before | {len(items)} |\n")
             f.write(f"| size before | {human(size)} |\n")
-            f.write(f"| {'to delete' if args.dry_run else 'deleted'} "
-                    f"| {len(doomed)} |\n")
-            f.write(f"| {'would be freed' if args.dry_run else 'freed'} "
-                    f"| {human(freed)} |\n")
+            f.write(f"| {'to delete' if args.dry_run else 'deleted'} | {len(doomed)} |\n")
+            f.write(f"| {'would be freed' if args.dry_run else 'freed'} | {human(freed)} |\n")
             f.write(f"| left | {human(size - freed)} |\n\n")
     return 0
 
@@ -394,8 +391,10 @@ def do_retire(args):
     log(("Would free " if args.dry_run else "Freed ") + human(freed))
     if args.summary:
         with open(args.summary, "a") as f:
-            f.write(f"### Retired stores\n\n{', '.join(sorted(RETIRED))}: "
-                    f"{'would free' if args.dry_run else 'freed'} {human(freed)}\n\n")
+            f.write(
+                f"### Retired stores\n\n{', '.join(sorted(RETIRED))}: "
+                f"{'would free' if args.dry_run else 'freed'} {human(freed)}\n\n"
+            )
     return 0
 
 
@@ -417,8 +416,7 @@ def lines(values):
 
 
 def main():
-    ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--names", action="store_true")
@@ -428,37 +426,35 @@ def main():
     ap.add_argument("--put", action="store_true")
     ap.add_argument("--rm", action="store_true")
     ap.add_argument("--prune", action="store_true")
-    ap.add_argument("--retire", action="store_true",
-                    help="delete the stores in RETIRED with their folders")
+    ap.add_argument("--retire", action="store_true", help="delete the stores in RETIRED with their folders")
     ap.add_argument("--store", default="", help="which store (see KNOWN)")
-    ap.add_argument("--name", action="append", default=[],
-                    help="a file name in the store; repeatable")
-    ap.add_argument("--file", action="append", default=[],
-                    help="what to upload; repeatable")
+    ap.add_argument("--name", action="append", default=[], help="a file name in the store; repeatable")
+    ap.add_argument("--file", action="append", default=[], help="what to upload; repeatable")
     ap.add_argument("--dir", default=".", help="where to download to")
     ap.add_argument("--prefix", default="", help="with --latest")
     ap.add_argument("--suffix", default="", help="with --latest")
     ap.add_argument("--note", default="", help="the file's description on Drive")
-    ap.add_argument("--missing-ok", action="store_true",
-                    help="with --get: a missing name is a warning, not an error")
-    ap.add_argument("--skip-local", action="store_true",
-                    help="with --get: don't download what is on disk already")
-    ap.add_argument("--keep-days", type=float, default=90,
-                    help="with --prune: older goes (0 = never)")
-    ap.add_argument("--dry-run", action="store_true",
-                    help="only print what would happen")
-    ap.add_argument("--summary", default="",
-                    help="with --prune or --retire: where to append the summary "
-                         "(GITHUB_STEP_SUMMARY)")
+    ap.add_argument("--missing-ok", action="store_true", help="with --get: a missing name is a warning, not an error")
+    ap.add_argument("--skip-local", action="store_true", help="with --get: don't download what is on disk already")
+    ap.add_argument("--keep-days", type=float, default=90, help="with --prune: older goes (0 = never)")
+    ap.add_argument("--dry-run", action="store_true", help="only print what would happen")
+    ap.add_argument(
+        "--summary", default="", help="with --prune or --retire: where to append the summary (GITHUB_STEP_SUMMARY)"
+    )
     args = ap.parse_args()
     args.name = lines(args.name)
     args.file = lines(args.file)
 
-    commands = [k for k in ("check", "list", "names", "index", "latest",
-                            "get", "put", "rm", "prune", "retire") if getattr(args, k)]
+    commands = [
+        k
+        for k in ("check", "list", "names", "index", "latest", "get", "put", "rm", "prune", "retire")
+        if getattr(args, k)
+    ]
     if len(commands) != 1:
-        ap.error("say exactly one thing: --check / --list / --names / "
-                 "--index / --latest / --get / --put / --rm / --prune / --retire")
+        ap.error(
+            "say exactly one thing: --check / --list / --names / "
+            "--index / --latest / --get / --put / --rm / --prune / --retire"
+        )
     if commands[0] not in ("check", "retire"):
         if not args.store:
             ap.error("--store is required")
@@ -471,10 +467,18 @@ def main():
         ap.error("--rm needs at least one --name")
 
     try:
-        return {"check": do_check, "list": do_list, "names": do_names,
-                "index": do_index, "latest": do_latest, "get": do_get,
-                "put": do_put, "rm": do_rm, "prune": do_prune,
-                "retire": do_retire}[commands[0]](args)
+        return {
+            "check": do_check,
+            "list": do_list,
+            "names": do_names,
+            "index": do_index,
+            "latest": do_latest,
+            "get": do_get,
+            "put": do_put,
+            "rm": do_rm,
+            "prune": do_prune,
+            "retire": do_retire,
+        }[commands[0]](args)
     except auth.AuthError as exc:
         # those messages already say what to do
         print(f"::error::{exc}")

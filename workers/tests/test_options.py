@@ -77,7 +77,8 @@ class Options(unittest.TestCase):
         self.assertEqual((v["contours"], v["terrain"]), ("false", "false"))
 
     def test_region_without_dem_gets_no_dem_layers(self):
-        for region in ("cesko", "praha", "rakusko", "wien"):
+        # 690 Czechia has no LiDAR source yet, so its regions draw none
+        for region in ("cesko", "praha"):
             v, _ = self.ok(f"--region={region}", **FROM_SETTINGS)
             self.assertEqual(
                 (v["contour_source"], v["rock_source"], v["shading_source"]), ("none", "none", "none"), region
@@ -88,6 +89,15 @@ class Options(unittest.TestCase):
             self.assertEqual((v["trails"], v["transport"], v["water"]), ("true", "true", "true"))
         v, _ = self.ok("--region=presovsky", **FROM_SETTINGS)
         self.assertEqual((v["contour_source"], v["terrain"], v["rock_slope"]), ("dmr5", "true", "50"))
+
+    def test_austria_takes_bev(self):
+        # 690 Austria's regions take terrain, rocks and contours from BEV's LiDAR
+        for region in ("rakusko", "wien"):
+            v, _ = self.ok(f"--region={region}", **FROM_SETTINGS)
+            self.assertEqual(
+                (v["contour_source"], v["rock_source"], v["shading_source"]), ("bev", "bev", "bev"), region
+            )
+            self.assertEqual((v["contours"], v["terrain"], v["rock_dem"]), ("true", "true", "bev"), region)
 
     def test_a_range_takes_the_mountain_category(self):
         # 665 the ranges are micro-regions now; 679 a range key is dashed

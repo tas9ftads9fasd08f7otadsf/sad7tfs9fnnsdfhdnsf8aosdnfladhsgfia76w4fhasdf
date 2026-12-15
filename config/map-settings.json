@@ -353,6 +353,32 @@
         "credits": [
           "dmr5"
         ]
+      },
+      "bev": {
+        "label": "BEV ALS DTM 1 m (LiDAR, Austria)",
+        "kind": "sklad",
+        "store": "dem-bev",
+        "store_area": "dem-bev-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "Austria's LiDAR: BEV's ALS DTM, 1 m, 55 COG tiles of 50 km in EPSG:3035,",
+          "copied to Drive by Data · LiDAR terrain to Drive. `Data · DMR 5.0` reads them",
+          "with `model: bev` as one mosaic over HTTP Range, like DMR 5.0: 5 m 1° tiles for",
+          "a region, a 1 m cut-out for a range. Heights are orthometric (Adria), so no",
+          "geoid is taken off. Licence CC BY 4.0, the source credited (BEV)."
+        ],
+        "attribution": "BEV – ALS DTM Österreich",
+        "verified": false,
+        "credits": [
+          "bev"
+        ]
       }
     },
     "aerial": {
@@ -403,9 +429,9 @@
     },
     "rakusko": {
       "settings": {
-        "contour_source": "none",
-        "rock_source": "none",
-        "shading_source": "none"
+        "contour_source": "bev",
+        "rock_source": "bev",
+        "shading_source": "bev"
       }
     },
     "mountains": {
@@ -642,6 +668,14 @@
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://regions.avalanches.org/",
+      "copyright": false
+    },
+    "bev": {
+      "holder": "BEV – Bundesamt für Eich- und Vermessungswesen",
+      "work": "ALS DTM Österreich 1 m (LiDAR)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://data.bev.gv.at",
       "copyright": false
     }
   },

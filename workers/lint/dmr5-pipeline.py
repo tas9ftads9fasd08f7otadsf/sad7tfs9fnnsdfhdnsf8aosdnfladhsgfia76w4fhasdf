@@ -116,7 +116,8 @@ if "coverage.py" not in open("workers/dem/fetch.sh").read():
         "a file count can't tell."
     )
     bad += 1
-if not re.search(r"\$src\" = 'dmr5'.{0,200}?missing.{0,80}?need=true", chk, re.S):
+# `drive_lidar "$src"` is the same test for every LiDAR read from Drive (dmr5, bev)
+if not re.search(r"(\$src\" = 'dmr5'|drive_lidar \"\$src\").{0,200}?missing.{0,80}?need=true", chk, re.S):
     print(
         "::error file=workers/dem/check.sh::with `dmr5` EVERY missing tile "
         'must be refilled (`[ -n "$missing" ] && need=true`). The refill '

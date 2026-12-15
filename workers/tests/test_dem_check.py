@@ -26,7 +26,15 @@ class DemCheck(unittest.TestCase):
         out = os.path.join(self.work, "out")
         open(out, "w").close()
         listing = {f"STORE_LISTING_{k.replace('-', '_').upper()}": " ".join(v) for k, v in (stores or {}).items()}
-        for k in ("DEM_STORE", "DMR5_STORE", "DMR35_STORE", "UGKK_STORE", "SONNY1_STORE"):
+        for k in (
+            "DEM_STORE",
+            "DMR5_STORE",
+            "DMR35_STORE",
+            "UGKK_STORE",
+            "SONNY1_STORE",
+            "BEV_STORE",
+            "BEV_AREA_STORE",
+        ):
             env.setdefault(k, "")
         r = subprocess.run(
             ["bash", "workers/dem/check.sh"],
@@ -133,6 +141,40 @@ class DemCheck(unittest.TestCase):
         got, said = self.check(contours="none", terrain="ziadne")
         self.assertEqual((got["demkey_contours"], got["mirror_terrain"]), ("", ""))
         self.assertIn("To refill: nothing", said)
+
+
+class BevCheck(unittest.TestCase):
+    setUp = DemCheck.setUp
+    check = DemCheck.check
+
+    def test_bev_missing_degree(self):
+        # 690 an Austrian degree missing from dem-bev is refilled from BEV's model, not DMR 5.0's
+        got, _ = self.check(terrain="bev", stores={"dem-bev": [f"N49E019.tif:{BIG}"]})
+        self.assertEqual((got["mirror_dmr5_tiles"], got["mirror_dmr5_model"]), ("20,49,21,50", "bev"))
+        self.assertEqual(got["mirror_terrain"], "")
+
+    def test_bev_cutout(self):
+        # 690 a range in Austria is one 1 m cut-out named bev-<range> in dem-bev-area
+        got, said = self.check(contours="bev", AREA_KEY="vysoke_tatry", AREA_BBOX="20.0,49.1,20.3,49.25")
+        self.assertEqual(got["mirror_dmr5_asset"], "bev-vysoke_tatry.tif")
+        self.assertEqual(got["mirror_dmr5_model"], "bev")
+        self.assertIn("dem-bev-area", said)
+
+    def test_bev_rocks_read_from_drive(self):
+        # 690 BEV rocks read slope from Drive in parts, like DMR 5.0's, with nothing to refill
+        got, said = self.check(rocks="bev")
+        self.assertEqual((got["mirror_rocks"], got["mirror_dmr5_model"]), ("", ""))
+        self.assertIn("slope is read from Drive", said)
+
+    def test_dmr5_names_its_model(self):
+        # 690 a DMR 5.0 refill says which model refills it, so the reader opens the right one
+        got, _ = self.check(terrain="dmr5", stores={"dem-dmr5-v2": [f"N49E019.tif:{BIG}"]})
+        self.assertEqual(got["mirror_dmr5_model"], "dmr5")
+
+    def test_all_there(self):
+        # 690 a model whose degrees are all stored queues no refill
+        got, _ = self.check(terrain="bev", stores={"dem-bev": [f"N49E019.tif:{BIG}", f"N49E020.tif:{BIG}"]})
+        self.assertEqual((got["mirror_dmr5_tiles"], got["mirror_dmr5_model"]), ("", ""))
 
 
 if __name__ == "__main__":
