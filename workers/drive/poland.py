@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """GUGiK's 1 m terrain sheets of Poland measured by laser scanning, as `(name, url)` for `lidar.py`."""
 
+import importlib.util
 import os
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 INDEX = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze"
@@ -41,7 +44,7 @@ def layers(capabilities):
     return sorted(set(re.findall(r"gugik:SkorowidzNMT\d{4}", capabilities)))
 
 
-def page_url(layer, start):
+def page_url(layer, start, where=FILTER):
     query = {
         "SERVICE": "WFS",
         "VERSION": "2.0.0",
@@ -50,7 +53,7 @@ def page_url(layer, start):
         "PROPERTYNAME": "godlo,akt_data,url_do_pobrania,uklad_xy",
         "COUNT": str(PAGE),
         "STARTINDEX": str(start),
-        "FILTER": FILTER,
+        "FILTER": where,
     }
     return f"{INDEX}?{urllib.parse.urlencode(query)}"
 
@@ -103,3 +106,115 @@ def files(fetch=read):
     if len(chosen) < MIN_SHEETS:
         raise SystemExit(f"::error::GUGiK's index gave {len(chosen)} LiDAR sheets, expecting over {MIN_SHEETS}.")
     return sorted((os.path.basename(urllib.parse.urlsplit(r["url"]).path), r["url"]) for r in chosen)
+
+
+def _load(name, path):
+    """workers/*.py can't be imported normally because of the dash in some names."""
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, os.path.join(os.path.dirname(os.path.abspath(__file__)), path))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+grid50 = _load("drive_grid50", "grid50.py")
+
+# the 50 km EPSG:3035 cells holding LiDAR 1 m sheets (each asked of the index, December 2026)
+CELL_ROWS = {
+    2900000: [(5000000, 5050000)],
+    2950000: [(4900000, 5250000)],
+    3000000: [(4750000, 5250000)],
+    3050000: [(4650000, 5250000)],
+    3100000: [(4650000, 5300000)],
+    3150000: [(4600000, 5300000)],
+    3200000: [(4600000, 5250000)],
+    3250000: [(4600000, 5250000)],
+    3300000: [(4550000, 5250000)],
+    3350000: [(4600000, 5250000)],
+    3400000: [(4550000, 5250000)],
+    3450000: [(4600000, 5200000)],
+    3500000: [(4700000, 5200000)],
+    3550000: [(4800000, 4850000)],
+}
+GRID_PREFIX = "PL_NMT"
+GRID_M = 1
+INDEX_EPSG = 2180
+# a sheet's own coordinate system; ASCII grids carry none
+SYSTEMS = {"PL-1992": 2180, "PL-2000:S5": 2176, "PL-2000:S6": 2177, "PL-2000:S7": 2178, "PL-2000:S8": 2179}
+JOBS = 8
+
+
+def cell_names():
+    return [grid50.cell_name(GRID_PREFIX, n, e) for n, e in grid50.expand(CELL_ROWS)]
+
+
+def cell_filter(box):
+    """The LiDAR 1 m filter narrowed to sheets touching an EPSG:2180 box (northing first, as 2180 is)."""
+    x0, y0, x1, y1 = box
+    where = (
+        "<fes:BBOX><fes:ValueReference>msGeometry</fes:ValueReference>"
+        '<gml:Envelope xmlns:gml="http://www.opengis.net/gml/3.2" srsName="urn:ogc:def:crs:EPSG::2180">'
+        f"<gml:lowerCorner>{y0} {x0}</gml:lowerCorner><gml:upperCorner>{y1} {x1}</gml:upperCorner>"
+        "</gml:Envelope></fes:BBOX>"
+    )
+    return FILTER.replace("</fes:And>", where + "</fes:And>")
+
+
+def cell_sheets(box, fetch=read):
+    """The newest LiDAR 1 m version of every sheet touching the box, across the yearly layers."""
+    names = layers(fetch(f"{INDEX}?SERVICE=WFS&REQUEST=GetCapabilities"))
+    rows = []
+    for layer in names:
+        start = 0
+        while True:
+            page = sheets_in(fetch(page_url(layer, start, cell_filter(box))))
+            rows += page
+            if len(page) < PAGE:
+                break
+            start += PAGE
+    return newest(rows)
+
+
+def epsg_of(system):
+    if system not in SYSTEMS:
+        raise SystemExit(f'::error::Sheet coordinate system "{system}" is unknown; known: {", ".join(SYSTEMS)}.')
+    return SYSTEMS[system]
+
+
+def inner(path):
+    """What GDAL opens: the file, or the grid inside a zip."""
+    if not path.lower().endswith(".zip"):
+        return path
+    with zipfile.ZipFile(path) as z:
+        member = next(m for m in z.namelist() if m.lower().endswith((".asc", ".xyz", ".txt")))
+    return f"/vsizip/{path}/{member}"
+
+
+def build_cell(name, work, net):
+    """One 50 km cell: its newest LiDAR sheets downloaded and warped into a 1 m COG, newer on top."""
+    _prefix, n, e = grid50.parse(name)
+    sheets = cell_sheets(grid50.envelope(n, e, INDEX_EPSG))
+    if not sheets:
+        raise SystemExit(f"::error::Cell {name} has no LiDAR sheet, though the cell list says it does.")
+    net.log(f"{name}: {len(sheets)} LiDAR sheets")
+    src = os.path.join(work, "sheets")
+    os.makedirs(src, exist_ok=True)
+
+    def get(row):
+        path = os.path.join(src, os.path.basename(urllib.parse.urlsplit(row["url"]).path))
+        net.fetch(row["url"], path, net.remote_size(row["url"]))
+        vrt = path + ".vrt"
+        net.run(["gdal_translate", "-q", "-of", "VRT", "-a_srs", f"EPSG:{epsg_of(row['system'])}", inner(path), vrt])
+        return vrt
+
+    # gdalwarp paints later inputs over earlier ones, so the newest sheet wins an overlap
+    ordered = sorted(sheets, key=lambda r: (r["date"], r["url"]))
+    with ThreadPoolExecutor(JOBS) as pool:
+        vrts = list(pool.map(get, ordered))
+    dest = os.path.join(work, name)
+    net.warp_cell(vrts, dest, n, e, GRID_M, None)
+    for f in os.listdir(src):
+        os.remove(os.path.join(src, f))
+    return dest

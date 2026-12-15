@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """ČÚZK's LiDAR terrain of Czechia (DMR 5G map sheets) as `(name, url)` for `lidar.py`."""
 
+import importlib.util
+import json
+import os
 import re
+import sys
 import time
 import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 # a feed with fewer sheets is broken, not a smaller country (20 308 sheets in 2026)
 MIN_SHEETS = 15_000
@@ -45,3 +51,146 @@ def files(product, feed=None):
     """Every sheet of a product with its download address, sorted."""
     text = read_feed(product) if feed is None else feed
     return [(f"{s}.zip", sheet_url(product, s)) for s in sheets_in(text, product)]
+
+
+def _load(name, path):
+    """workers/*.py can't be imported normally because of the dash in some names."""
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, os.path.join(os.path.dirname(os.path.abspath(__file__)), path))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+grid50 = _load("drive_grid50", "grid50.py")
+
+# the 50 km EPSG:3035 cells DMR 5G's sheets touch (computed from the 20 308 sheets, 2026)
+CELL_ROWS = {
+    2800000: [(4600000, 4650000)],
+    2850000: [(4550000, 4850000)],
+    2900000: [(4500000, 4900000)],
+    2950000: [(4450000, 4950000)],
+    3000000: [(4450000, 4900000)],
+    3050000: [(4500000, 4850000)],
+    3100000: [(4600000, 4650000)],
+}
+GRID_PREFIX = "CZ_DMR5G"
+# DMR 5G keeps one ground point per ~11 m², so 2 m already samples its triangles finely
+GRID_M = 2
+SRC_EPSG = 3045
+BLOCK_M = 10_000
+# each block is triangulated with its neighbours' points, so blocks meet without a seam
+OVERLAP_M = 200
+SHEET_M = 2_000
+JOBS = 8
+
+
+def cell_names():
+    return [grid50.cell_name(GRID_PREFIX, n, e) for n, e in grid50.expand(CELL_ROWS)]
+
+
+def sheet_box(sheet):
+    """A sheet's square in EPSG:3045 from its name: `566_5482` is 566–568 km E, 5482–5484 km N."""
+    x, y = (int(v) * 1000 for v in sheet.split("_"))
+    return (x, y, x + SHEET_M, y + SHEET_M)
+
+
+def blocks(box, side=BLOCK_M, step=GRID_M):
+    """The box cut into blocks on the grid's own lines, so neighbouring cells share cell edges."""
+    x0, y0 = (v // step * step for v in box[:2])
+    out = []
+    y = y0
+    while y < box[3]:
+        x = x0
+        while x < box[2]:
+            out.append((x, y, x + side, y + side))
+            x += side
+        y += side
+    return out
+
+
+def pipeline(lazs, block, out, res=GRID_M, overlap=OVERLAP_M):
+    """PDAL's stages: the sheets' points around the block, triangulated, rasterised over the block."""
+    x0, y0, x1, y1 = block
+    readers = [
+        {"type": "readers.las", "filename": p, "override_srs": f"EPSG:{SRC_EPSG}", "tag": f"r{i}"}
+        for i, p in enumerate(lazs)
+    ]
+    return readers + [
+        {"type": "filters.merge", "inputs": [r["tag"] for r in readers]},
+        {"type": "filters.crop", "bounds": f"([{x0 - overlap},{x1 + overlap}],[{y0 - overlap},{y1 + overlap}])"},
+        {"type": "filters.delaunay"},
+        {
+            "type": "filters.faceraster",
+            "resolution": res,
+            "origin_x": x0,
+            "origin_y": y0,
+            "width": int((x1 - x0) / res),
+            "height": int((y1 - y0) / res),
+        },
+        {
+            "type": "writers.raster",
+            "filename": out,
+            "gdaldriver": "GTiff",
+            "gdalopts": "COMPRESS=DEFLATE,TILED=YES",
+            "data_type": "float32",
+            "nodata": -9999,
+        },
+    ]
+
+
+def build_cell(name, work, net):
+    """One 50 km cell: its sheets downloaded, triangulated block by block, warped to a 2 m COG."""
+    _prefix, n, e = grid50.parse(name)
+    box = grid50.envelope(n, e, SRC_EPSG)
+    sheets = [s for s in sheets_in(read_feed("DMR5G"), "DMR5G") if grid50.intersects(sheet_box(s), box)]
+    if not sheets:
+        raise SystemExit(f"::error::Cell {name} has no DMR 5G sheet, though the cell list says it does.")
+    net.log(f"{name}: {len(sheets)} sheets of DMR 5G")
+    lazdir = os.path.join(work, "laz")
+    os.makedirs(lazdir, exist_ok=True)
+
+    def get(sheet):
+        url = sheet_url("DMR5G", sheet)
+        zpath = os.path.join(work, f"{sheet}.zip")
+        net.fetch(url, zpath, net.remote_size(url))
+        with zipfile.ZipFile(zpath) as z:
+            member = next(m for m in z.namelist() if m.lower().endswith(".laz"))
+            target = os.path.join(lazdir, f"{sheet}.laz")
+            with z.open(member) as src, open(target, "wb") as dst:
+                dst.write(src.read())
+        os.remove(zpath)
+        return sheet, target
+
+    with ThreadPoolExecutor(JOBS) as pool:
+        lazs = dict(pool.map(get, sheets))
+
+    parts = []
+    for i, block in enumerate(blocks(box)):
+        near = [lazs[s] for s in sheets if grid50.intersects(sheet_box(s), grow(block, OVERLAP_M))]
+        if not near:
+            continue
+        out = os.path.join(work, f"block-{i}.tif")
+        spec = os.path.join(work, f"block-{i}.json")
+        with open(spec, "w") as f:
+            json.dump(pipeline(near, block, out), f)
+        try:
+            net.run(["pdal", "pipeline", spec])
+        except Exception as exc:  # noqa: BLE001
+            # a block at the border may crop to too few points to triangulate
+            net.log(f"::warning::{name}: block {i} left empty ({str(exc).strip().splitlines()[-1][:160]})")
+            continue
+        parts.append(out)
+    if not parts:
+        raise SystemExit(f"::error::{name}: not one block could be gridded.")
+    dest = os.path.join(work, name)
+    net.warp_cell(parts, dest, n, e, GRID_M, SRC_EPSG)
+    for p in parts + list(lazs.values()):
+        os.remove(p)
+    return dest
+
+
+def grow(box, by):
+    return (box[0] - by, box[1] - by, box[2] + by, box[3] + by)

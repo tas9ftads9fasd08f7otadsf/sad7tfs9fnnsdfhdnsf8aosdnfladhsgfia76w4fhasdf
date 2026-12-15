@@ -1737,6 +1737,8 @@ premenná `DEM_DRIVE_ROOT`) a súbory idú do `<koreň>/<krajina>/<produkt>/`.
 | Austria · BEV ALS DTM 1 m | 55 dlaždíc, EPSG:3035, CC BY 4.0, 264 GB | vlastný priečinok, `…/20250915/` (už v ňom sú) | ≤ 12 GB, aspoň 1 súbor |
 | Czechia · ČÚZK DMR 5G | 20 308 ZIP s LAZ, ETRS89/TM33N, voľne, ~37 GB | `<koreň>/Czech/DMR5G/` | ≤ 500 súborov, ≤ 12 GB |
 | Poland · GUGiK NMT 1 m LiDAR | ~56 000 listov 1 m (ASCII grid), PL-1992/PL-2000, voľne, ~1,8 TB | `<koreň>/Poland/NMT 1 m LiDAR/` | ≤ 500 súborov, ≤ 12 GB |
+| Czechia · ČÚZK DMR 5G → 2 m grid | 49 buniek 50 km v EPSG:3035, `CZ_DMR5G_CRS3035RES50000mN…E….tif` | `<koreň>/Czech/DMR5G 2 m grid/` | 1 bunka |
+| Poland · GUGiK NMT 1 m → grid | 161 buniek 50 km v EPSG:3035, `PL_NMT_CRS3035RES50000mN…E….tif` | `<koreň>/Poland/NMT 1 m grid/` | 1 bunka |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1753,6 +1755,15 @@ zlyhanie otvorí issue *LiDAR terrain to Drive fails: <zdroj>*, alebo do už
 otvoreného pridá odkaz na beh. Zrušený beh nič nespustí, takže **reťaz zastaví
 zrušenie bežiaceho behu**; `DEM_DRIVE_STOP=true` zastaví každú reťaz pri
 ďalšom behu.
+
+Zdroje `… grid` nesťahujú hotové súbory, ale postavia jednu bunku 50 km za beh
+v mriežke, v ktorej BEV delí Rakúsko ([`grid50.py`](drive/grid50.py)), aby
+buildy čítali každú krajinu rovnako ako rakúske dlaždice. Česko: listy DMR 5G
+pod bunkou (bod na ~11 m²) triangulované PDAL-om po 10 km blokoch s 200 m
+presahom (bez švov) do 2 m mriežky. Poľsko: najnovšia verzia každého LiDAR listu
+pod bunkou (WFS dopyt s BBOX), každý vo svojom súradnicovom systéme, staršie
+dole, novšie navrch, do 1 m. Oboje sa prevedie do EPSG:3035 na presný štvorec
+bunky ako COG; výšky zostávajú (Bpv, PL-EVRF2007).
 
 Nová krajina je adaptér v `workers/drive/`, ktorý vráti zoznam `(meno, URL)`
 (ako [`austria.py`](drive/austria.py) či [`czech.py`](drive/czech.py)), záznam
