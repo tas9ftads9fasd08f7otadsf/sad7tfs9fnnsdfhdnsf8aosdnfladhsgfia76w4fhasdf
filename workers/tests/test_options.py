@@ -76,16 +76,14 @@ class Options(unittest.TestCase):
         v, _ = self.ok(**{"--contour-source": "none", "--rock-source": "none", "--shading-source": "none"})
         self.assertEqual((v["contours"], v["terrain"]), ("false", "false"))
 
-    def test_region_without_dem_gets_no_dem_layers(self):
-        # 690 Czechia has no LiDAR source yet, so its regions draw none
+    def test_czechia_takes_dmr5g(self):
+        # 700 Czechia's regions take terrain, rocks and contours from its DMR 5G grid
         for region in ("cesko", "praha"):
             v, _ = self.ok(f"--region={region}", **FROM_SETTINGS)
             self.assertEqual(
-                (v["contour_source"], v["rock_source"], v["shading_source"]), ("none", "none", "none"), region
+                (v["contour_source"], v["rock_source"], v["shading_source"]), ("dmr5g", "dmr5g", "dmr5g"), region
             )
-            self.assertEqual(
-                (v["contours"], v["rocks"], v["terrain"], v["rock_dem"]), ("false", "false", "false", ""), region
-            )
+            self.assertEqual((v["contours"], v["terrain"], v["rock_dem"]), ("true", "true", "dmr5g"), region)
             self.assertEqual((v["trails"], v["transport"], v["water"]), ("true", "true", "true"))
         v, _ = self.ok("--region=presovsky", **FROM_SETTINGS)
         self.assertEqual((v["contour_source"], v["terrain"], v["rock_slope"]), ("dmr5", "true", "50"))
