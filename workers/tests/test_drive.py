@@ -280,5 +280,31 @@ class Listing(unittest.TestCase):
         self.assertEqual(rows[0]["md5"], "t")
 
 
+class CacheFolder(unittest.TestCase):
+    NEW = "1GAfd2zr6g41sTAxtkIqgodD1Exs1ZvIz"
+
+    def test_builds_and_maintenance_use_the_new_folder(self):
+        # 692 restore, list and prune read the folder entries() lists, save uploads into it
+        self.assertEqual(cache.FOLDER_ID, self.NEW)
+        listing = mock.Mock(return_value=([], 0))
+        with mock.patch.object(cache.folder, "listing", listing):
+            self.assertEqual(cache.entries(object()), [])
+        self.assertEqual(listing.call_args.args[1], self.NEW)
+
+    def test_save_uploads_into_the_new_folder(self):
+        # 692 a save goes to the new folder, a key already there isn't uploaded twice
+        upload = mock.Mock()
+        args = mock.Mock(key="wiki-praha-1", path=tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, args.path)
+        with mock.patch.object(cache, "creds_or_die", return_value=object()), \
+                mock.patch.object(cache.auth, "can_write", return_value=True), \
+                mock.patch.object(cache, "entries", return_value=[]), \
+                mock.patch.object(cache, "pack", lambda path, tmp: open(tmp, "wb").close()), \
+                mock.patch.object(cache.folder, "upload", upload), \
+                mock.patch("sys.stdout", new_callable=io.StringIO):
+            cache.do_save(args)
+        self.assertEqual(upload.call_args.args[3], self.NEW)
+
+
 if __name__ == "__main__":
     unittest.main()

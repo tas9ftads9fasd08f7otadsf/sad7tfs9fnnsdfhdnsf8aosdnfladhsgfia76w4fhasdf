@@ -38,8 +38,8 @@ folder = load("drive_folder", "folder.py")
 
 # the former map folder is the root; ids are no secret, the owner's token is
 ROOT_ID = "1pvrw7CGUkQLwg8Ql8xbKA4HhQHvPl8_7"
-# the former "Cache" folder, moved to `cache/build` with its id
-BUILD_ID = "15-Z37buVADUk9_-RMWAQp6arqqjPdRaV"
+# the build cache that builds and the maintenance jobs read and write
+BUILD_ID = "1GAfd2zr6g41sTAxtkIqgodD1Exs1ZvIz"
 CACHE, BUILD, STORES = "cache", "build", "stores"
 COUNTRIES, MOUNTAINS = "countries", "mountains"
 # where stores lay before: a folder in the token owner's My Drive root
