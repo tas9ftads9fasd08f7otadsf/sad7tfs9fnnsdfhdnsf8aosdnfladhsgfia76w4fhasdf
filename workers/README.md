@@ -1736,8 +1736,12 @@ premenná `DEM_DRIVE_ROOT`) a súbory idú do `<koreň>/<krajina>/<produkt>/`.
 |---|---|---|---|
 | Austria · BEV ALS DTM 1 m | 55 dlaždíc, EPSG:3035, CC BY 4.0, 264 GB | vlastný priečinok, `…/20250915/` (už v ňom sú) | ≤ 12 GB, aspoň 1 súbor |
 | Czechia · ČÚZK DMR 5G | 20 308 ZIP s LAZ, ETRS89/TM33N, voľne, ~37 GB | `<koreň>/Czech/DMR5G/` | ≤ 500 súborov, ≤ 12 GB |
+| Poland · GUGiK NMT 1 m LiDAR | ~56 000 listov 1 m (ASCII grid), PL-1992/PL-2000, voľne, ~1,8 TB | `<koreň>/Poland/NMT 1 m LiDAR/` | ≤ 500 súborov, ≤ 12 GB |
 
-Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov.
+Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
+z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
+0,5 m), z každého najnovšia verzia; zoznam dáva WFS skorowidz GUGiK, každý
+rok vlastná vrstva.
 
 Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto. Beh
 vezme súbory, ktoré Drive nemá práve raz, stiahne ich s nadväzovaním, nahrá a
