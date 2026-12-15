@@ -1,0 +1,94 @@
+name: Maintenance · move published maps
+
+# Copies `countries/` and `mountains/` from the old root into the new published folder
+# (`PUBLISHED_ID` in `workers/drive/layout.py`), points `maps.json` and `maps-test.json`
+# at the copies and commits them; builds publish there already. Run once, after no build
+# runs; a second run copies nothing. `delete_old` then deletes the old files, but only
+# once the branch's catalogs link none of them – wait until the apps have the new catalog.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be copied (nothing is changed)"
+        required: false
+        default: true
+        type: boolean
+      delete_old:
+        description: "Delete the old files the catalogs no longer link to (after a move)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    name: Move published maps to the new folder
+    runs-on: ubuntu-latest
+    # publishing builds write the same catalog
+    concurrency:
+      group: drive-move
+    env:
+      GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
+      DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
+      DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
+      DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Copy and relink
+        if: ${{ !inputs.delete_old }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ "${DRY_RUN:-true}" = "true" ]; then ARGS+=(--dry-run); fi
+          python3 workers/drive/move.py --maps=maps.json,maps-test.json "${ARGS[@]}"
+
+      - name: Commit maps.json
+        if: ${{ !inputs.delete_old && !inputs.dry_run }}
+        env:
+          MAPS_JSON: maps.json
+          BRANCH: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CLOUDKIT_KEY_ID_DEVELOPMENT: ${{ secrets.CLOUDKIT_KEY_ID_DEVELOPMENT }}
+          CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
+          CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.CLOUDKIT_KEY_ID_PRODUCTION }}
+          CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
+          CLOUDKIT_ENV: ${{ vars.CLOUDKIT_ENV }}
+        run: workers/deploy/catalog.sh
+
+      - name: Commit maps-test.json
+        if: ${{ !inputs.delete_old && !inputs.dry_run }}
+        env:
+          MAPS_JSON: maps-test.json
+          BRANCH: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CLOUDKIT_KEY_ID_DEVELOPMENT: ${{ secrets.CLOUDKIT_KEY_ID_DEVELOPMENT }}
+          CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
+          CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.CLOUDKIT_KEY_ID_PRODUCTION }}
+          CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
+          CLOUDKIT_ENV: ${{ vars.CLOUDKIT_ENV }}
+        run: workers/deploy/catalog.sh
+
+      # judged by what the branch holds, since catalog.sh may give up pushing
+      - name: Delete the old files
+        if: ${{ inputs.delete_old }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet --depth=1 origin "$BRANCH"
+          mkdir -p "$RUNNER_TEMP/branch"
+          for f in maps.json maps-test.json; do
+            git show "FETCH_HEAD:$f" >"$RUNNER_TEMP/branch/$f"
+          done
+          ARGS=(--delete-old)
+          if [ "${DRY_RUN:-true}" = "true" ]; then ARGS+=(--dry-run); fi
+          python3 workers/drive/move.py \
+            --maps="$RUNNER_TEMP/branch/maps.json,$RUNNER_TEMP/branch/maps-test.json" "${ARGS[@]}"

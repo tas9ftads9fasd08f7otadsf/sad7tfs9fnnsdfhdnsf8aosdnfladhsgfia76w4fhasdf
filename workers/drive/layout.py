@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Where data lives on Drive: one root holding `cache/`, `countries/` and `mountains/`.
+"""Where data lives on Drive: the cache under one root, packages under another.
 
-    <root>/cache/build/…                     the build cache (`cache.py`)
-    <root>/cache/stores/<store>/…            stores of finished data (`store.py`)
-    <root>/countries/<country id>/<region>/  packages the app downloads
-    <root>/mountains/<range>/                mountain packages
+    <root>/cache/build/…                          the build cache (`cache.py`)
+    <root>/cache/stores/<store>/…                 stores of finished data (`store.py`)
+    <published>/countries/<country id>/<region>/  packages the app downloads
+    <published>/mountains/<range>/                mountain packages
 
-`countries/` and `mountains/` are shared by link, the root and `cache/` are not.
+`countries/` and `mountains/` are shared by link, the root and `cache/` are not;
+`move.py` took the packages from the root's own `countries/` and `mountains/`.
 `--migrate` moves the old folders there; it only moves and renames, so file ids –
 the links in `maps.json` – stay.
 
@@ -39,6 +40,8 @@ folder = load("drive_folder", "folder.py")
 
 # the former map folder is the root; ids are no secret, the owner's token is
 ROOT_ID = "1pvrw7CGUkQLwg8Ql8xbKA4HhQHvPl8_7"
+# where builds publish packages since the one-time `move.py`
+PUBLISHED_ID = "1c7SIfEggXU3IOGntirtEbMf97uzCT9ww"
 # the build cache that builds and the maintenance jobs read and write
 BUILD_ID = "1GAfd2zr6g41sTAxtkIqgodD1Exs1ZvIz"
 CACHE, BUILD, STORES = "cache", "build", "stores"
@@ -94,7 +97,7 @@ def unshare_link(creds, fid):
         auth.api_call(creds, "DELETE", files_api(fid, f"/permissions/{p['id']}?supportsAllDrives=true"))
 
 
-def country_folder(creds, key, country_id, root=ROOT_ID):
+def country_folder(creds, key, country_id, root=PUBLISHED_ID):
     """`countries/<id>`, taking over the root's old `<key>` folder the first time."""
     countries = folder.ensure_folder(creds, root, COUNTRIES)
     fid = folder.find_folder(creds, countries, country_id)
@@ -108,7 +111,7 @@ def country_folder(creds, key, country_id, root=ROOT_ID):
     return folder.ensure_folder(creds, countries, country_id)
 
 
-def package_folder(creds, parts, country_id, root=ROOT_ID):
+def package_folder(creds, parts, country_id, root=PUBLISHED_ID):
     """The folder a build's packages go to, made when missing."""
     if parts and parts[0] == MOUNTAINS:
         return folder.ensure_path(creds, root, parts)
@@ -189,7 +192,7 @@ def migrate(creds, countries, dry_run=False):
         return 0
 
     for key, cid in moves:
-        country_folder(creds, key, cid)
+        country_folder(creds, key, cid, ROOT_ID)
     for d in SHARED:
         share_by_link(creds, folder.ensure_folder(creds, ROOT_ID, d))
     unshare_link(creds, ROOT_ID)
