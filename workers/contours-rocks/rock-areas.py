@@ -280,8 +280,7 @@ def main():
                   f"done (2.5 % steps, heartbeat every {args.heartbeat:g} s)")
         print("─────────────────────────────────────────────────────", flush=True)
         # solid areas (default): one band; a second level only doubled the rings
-        levels = ([repr(args.slope * SCALE)] if args.solid else
-                  [repr(args.slope * SCALE), repr(args.cliff * SCALE)])
+        levels = plan.slope_levels(args.slope, args.cliff, args.solid)
         attributes = ["-amin", "smin", "-amax", "smax"]
         try:
             if args.block_px > 0:
@@ -294,6 +293,10 @@ def main():
                 seq = os.path.join(tmp, "blocks.geojsonl")
                 n_shapes = blocks_mod.join_blocks(d, seq)
                 print(f"  {n_blocks} blocks → {n_shapes} shapes", flush=True)
+                if n_shapes == 0:
+                    print(f"::warning::Not a single area over {args.slope:g}° in "
+                          f"{n_blocks} blocks – no rocks here, or GDAL traced none.")
+                    return 1
                 # seams: no `srs` – the GeoJSON driver would turn metres into degrees
                 seq = blocks_mod.stitch_seams(seq, tmp, key_attribute="smin",
                                               heartbeat=args.heartbeat)

@@ -18,6 +18,8 @@ dem_cell_metres = cell.dem_cell_metres
 METRIC = "EPSG:3035"  # LAEA Europe – barely distorts areas at our latitudes
 # slope as Int16 in hundredths of a degree: a 0.5° Byte step made terraces the isoline stairs over
 SCALE = 100
+# GDAL 3.12 traces no area past the last `-fl` level, so a level above any slope closes it
+SLOPE_CEILING = 90 * SCALE + 1
 
 # measured on a GitHub runner, only for estimating: 170 chunks / 23.1 G cells in 75 min
 SLOPE_CELLS_PER_S = 5.1e6  # gdalwarp + gdaldem slope + gdal_translate
@@ -43,6 +45,12 @@ def run(cmd, **kw):
         return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw)
     except subprocess.CalledProcessError as exc:
         raise CommandError(exc.returncode, exc.cmd, exc.output, exc.stderr) from None
+
+
+def slope_levels(slope, cliff, solid):
+    """`gdal_contour -fl` levels in slope units, closed by `SLOPE_CEILING`."""
+    inner = [slope * SCALE] if solid else [slope * SCALE, cliff * SCALE]
+    return [repr(float(v)) for v in inner + [SLOPE_CEILING]]
 
 
 def to_metric(bbox):
