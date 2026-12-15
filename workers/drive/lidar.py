@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import importlib.util
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -52,6 +53,10 @@ class Source:
     note: str
     # a folder of its own instead of `<root>/<country>`
     base: str = ""
+    # builds each file, `build(name, work, lidar)` → its path, instead of downloading it
+    build: object = None
+    # files a run builds; a built cell takes long, so few go in one run
+    per_run: int = 1
 
 
 # a new country is an adapter listing `(name, url)` and an entry here
@@ -87,6 +92,28 @@ SOURCES = (
         200_000_000,
         1_900_000_000_000,
         "GUGiK NMT 1 m from laser scanning, free to use",
+    ),
+    Source(
+        "czechia-grid",
+        "Czechia · ČÚZK DMR 5G → 2 m grid",
+        "Czech",
+        ("DMR5G 2 m grid",),
+        lambda: [(n, "") for n in czech.cell_names()],
+        2_000_000_000,
+        50_000_000_000,
+        "ČÚZK DMR 5G triangulated into a 2 m grid, EPSG:3035, free to use",
+        build=czech.build_cell,
+    ),
+    Source(
+        "poland-grid",
+        "Poland · GUGiK NMT 1 m → grid",
+        "Poland",
+        ("NMT 1 m grid",),
+        lambda: [(n, "") for n in poland.cell_names()],
+        6_000_000_000,
+        700_000_000_000,
+        "GUGiK NMT 1 m from laser scanning, the newest of each sheet, EPSG:3035, free to use",
+        build=poland.build_cell,
     ),
 )
 
@@ -161,6 +188,60 @@ def fetch(url, dest, size, opener=urllib.request.urlopen, sleep=time.sleep):
         raise SystemExit(f"::error::{os.path.basename(dest)}: {got} bytes downloaded, the source says {size}.")
     os.replace(part, dest)
     return size
+
+
+def run(cmd):
+    """A tool's run for a builder; its error's tail goes into the exception."""
+    done = subprocess.run(cmd, capture_output=True, text=True)
+    if done.returncode != 0:
+        tail = (done.stderr or done.stdout).strip().splitlines()[-3:]
+        raise RuntimeError(f"{cmd[0]} failed ({done.returncode}): " + " | ".join(tail))
+    return done.stdout
+
+
+def warp_cell(parts, dest, n, e, res, src_epsg):
+    """Rasters → one 50 km EPSG:3035 COG on the cell's exact grid; later parts paint over earlier."""
+    srs = ["-s_srs", f"EPSG:{src_epsg}"] if src_epsg else []
+    run(
+        [
+            "gdalwarp",
+            "-q",
+            "-overwrite",
+            *srs,
+            "-t_srs",
+            "EPSG:3035",
+            "-te",
+            str(e),
+            str(n),
+            str(e + 50_000),
+            str(n + 50_000),
+            "-tr",
+            str(res),
+            str(res),
+            "-r",
+            "bilinear",
+            "-dstnodata",
+            "-9999",
+            "-ot",
+            "Float32",
+            "-multi",
+            "-wo",
+            "NUM_THREADS=ALL_CPUS",
+            "-of",
+            "COG",
+            "-co",
+            "COMPRESS=DEFLATE",
+            "-co",
+            "PREDICTOR=3",
+            "-co",
+            "BIGTIFF=YES",
+            "-co",
+            "NUM_THREADS=ALL_CPUS",
+            *parts,
+            dest,
+        ]
+    )
+    return dest
 
 
 def copies_in(files):
@@ -298,9 +379,13 @@ def do_next(args):
     files = src.files()
     urls = dict(files)
     todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files)
-    with ThreadPoolExecutor(JOBS) as pool:
-        sizes = list(pool.map(lambda n: remote_size(urls[n]), todo))
-    batch = cut([(n, urls[n], s) for n, s in zip(todo, sizes)], args.max_bytes)
+    if src.build:
+        # a built file has no size until it is built
+        batch = [(n, "", 0) for n in todo[: src.per_run]]
+    else:
+        with ThreadPoolExecutor(JOBS) as pool:
+            sizes = list(pool.map(lambda n: remote_size(urls[n]), todo))
+        batch = cut([(n, urls[n], s) for n, s in zip(todo, sizes)], args.max_bytes)
     log(
         f"{src.label}: {len(files)} files, {left} not on Drive, this run copies {len(batch)} "
         f"({sum(b[2] for b in batch) / 1e9:.2f} GB)"
@@ -325,13 +410,17 @@ def do_copy(args):
 
     def download(item):
         name, url, size = item
+        if src.build:
+            work = os.path.join(args.out, "build")
+            os.makedirs(work, exist_ok=True)
+            return src.build(name, work, sys.modules[__name__])
         path = os.path.join(args.out, name)
         fetch(url, path, int(size))
         return path
 
     t0, sent = time.time(), []
-    # downloads run ahead in threads; uploads stay in this one, sharing the token
-    with ThreadPoolExecutor(JOBS) as pool:
+    # downloads run ahead in threads, a build alone; uploads stay in this one, sharing the token
+    with ThreadPoolExecutor(1 if src.build else JOBS) as pool:
         for i, path in enumerate(pool.map(download, batch), 1):
             name = os.path.basename(path)
             size, md5 = os.path.getsize(path), md5_of(path)
