@@ -112,8 +112,11 @@ def country_folder(creds, key, country_id, root=PUBLISHED_ID):
 
 
 def package_folder(creds, parts, country_id, root=PUBLISHED_ID):
-    """The folder a build's packages go to, made when missing."""
-    if parts and parts[0] == MOUNTAINS:
+    """The folder a build's packages go to, made when missing, its top shared by link."""
+    top = MOUNTAINS if parts and parts[0] == MOUNTAINS else COUNTRIES
+    # a top made by an upload is private, and the app's downloads then ask to sign in
+    share_by_link(creds, folder.ensure_folder(creds, root, top))
+    if top == MOUNTAINS:
         return folder.ensure_path(creds, root, parts)
     return folder.ensure_path(creds, country_folder(creds, parts[0], country_id, root), parts[1:])
 
