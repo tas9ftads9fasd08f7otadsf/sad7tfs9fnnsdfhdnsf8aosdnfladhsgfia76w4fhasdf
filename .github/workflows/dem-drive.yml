@@ -6,7 +6,9 @@ name: Data · LiDAR terrain to Drive
 # starts the next run of the same source. A failed run is retried twice, then
 # reported in an issue. A cancelled run starts nothing, so cancelling the
 # running one stops the chain; DEM_DRIVE_STOP=true stops every chain at its
-# next run. Running it again carries on where Drive ends.
+# next run. Running it again carries on where Drive ends. A `… grid` source
+# builds one 50 km EPSG:3035 cell a run from Czech points or Polish sheets,
+# laid out like Austria's tiles, so builds read every country the same way.
 
 on:
   workflow_dispatch:
@@ -20,6 +22,8 @@ on:
           - "Austria · BEV ALS DTM 1 m"
           - "Czechia · ČÚZK DMR 5G"
           - "Poland · GUGiK NMT 1 m LiDAR"
+          - "Czechia · ČÚZK DMR 5G → 2 m grid"
+          - "Poland · GUGiK NMT 1 m → grid"
       chain:
         description: "Go on with the next batch until everything is on Drive"
         required: false
@@ -48,7 +52,8 @@ jobs:
     name: A batch to Drive
     if: ${{ vars.DEM_DRIVE_STOP != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    # a grid cell is built in the run: a Polish one downloads ~14 GB and warps 2.5 G cells
+    timeout-minutes: 300
     env:
       GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
       DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
@@ -73,6 +78,15 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
                       /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
           df -h / | tail -1
+
+      # a grid is built here: PDAL triangulates Czech points, GDAL warps every country's sheets
+      - name: Install GDAL and PDAL
+        if: ${{ endsWith(inputs.source, 'grid') }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gdal-bin pdal
+          echo "GDAL $(gdalinfo --version), PDAL $(pdal --version | head -1)"
 
       - name: Next batch
         id: next
