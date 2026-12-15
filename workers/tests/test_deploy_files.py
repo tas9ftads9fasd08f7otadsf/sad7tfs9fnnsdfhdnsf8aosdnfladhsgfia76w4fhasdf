@@ -26,21 +26,39 @@ def touch(root, rel, data=b"x"):
 
 
 class Site(unittest.TestCase):
-    TREE = ["index.html", "app.js", "style-overrides.json", "fonts/Noto Sans Regular/0-255.pbf",
-            "tiles/manifest.json", "tiles/r.pmtiles", "tiles/r-trails.pmtiles", "tiles/r-routing.pmtiles",
-            "tiles/r-rail.pmtiles", "tiles/r-rail-routing.pmtiles", "tiles/r-signs.json",
-            "tiles/r-signs.png", "tiles/r-water.pmtiles", "tiles/r-terrain.pmtiles",
-            "tiles/r-transport.pmtiles", "tiles/r-roadsigns.json",
-            "tiles/r-roadsigns.png", "tiles/r-regulations.json",
-            "sprites/osm-liberty.json", "styles/r-svetla.json"]
+    TREE = [
+        "index.html",
+        "app.js",
+        "style-overrides.json",
+        "fonts/Noto Sans Regular/0-255.pbf",
+        "tiles/manifest.json",
+        "tiles/r.pmtiles",
+        "tiles/r-trails.pmtiles",
+        "tiles/r-routing.pmtiles",
+        "tiles/r-rail.pmtiles",
+        "tiles/r-rail-routing.pmtiles",
+        "tiles/r-signs.json",
+        "tiles/r-signs.png",
+        "tiles/r-water.pmtiles",
+        "tiles/r-terrain.pmtiles",
+        "tiles/r-transport.pmtiles",
+        "tiles/r-roadsigns.json",
+        "tiles/r-roadsigns.png",
+        "tiles/r-regulations.json",
+        "sprites/osm-liberty.json",
+        "styles/r-svetla.json",
+    ]
 
     def setUp(self):
         self.site = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.site)
         for rel in self.TREE:
             touch(self.site, rel)
-        self.man = {"default_region": "r", "glyphs": "https://x/fonts/{fontstack}/{range}.pbf",
-                    "regions": {"r": {"water": "tiles/r-water.pmtiles", "routing": "tiles/r-routing.pmtiles"}}}
+        self.man = {
+            "default_region": "r",
+            "glyphs": "https://x/fonts/{fontstack}/{range}.pbf",
+            "regions": {"r": {"water": "tiles/r-water.pmtiles", "routing": "tiles/r-routing.pmtiles"}},
+        }
 
     def rel(self, paths):
         return sorted(os.path.relpath(p, self.site) for p in paths)
@@ -54,17 +72,24 @@ class Site(unittest.TestCase):
         water = packages.package("water")
         self.assertEqual(self.rel(files.package_files(self.site, self.man, water)), ["tiles/r-water.pmtiles"])
         rail = packages.package("railways")
-        self.assertEqual(self.rel(files.package_files(self.site, {}, rail)),
-                         ["tiles/r-rail-routing.pmtiles", "tiles/r-rail.pmtiles",
-                          "tiles/r-signs.json", "tiles/r-signs.png"])
+        self.assertEqual(
+            self.rel(files.package_files(self.site, {}, rail)),
+            ["tiles/r-rail-routing.pmtiles", "tiles/r-rail.pmtiles", "tiles/r-signs.json", "tiles/r-signs.png"],
+        )
 
     def test_parts_of_the_base_map(self):
         parts = {k: self.rel(f) for k, _, f in files.base_parts(self.site, self.man)}
-        self.assertEqual(parts, {"trails": ["tiles/r-trails.pmtiles"], "features": [],
-                                 "routing": ["tiles/r-routing.pmtiles"],
-                                 "signs": ["tiles/r-signs.json", "tiles/r-signs.png"],
-                                 "roadsigns": ["tiles/r-roadsigns.json", "tiles/r-roadsigns.png"],
-                                 "regulations": ["tiles/r-regulations.json"]})
+        self.assertEqual(
+            parts,
+            {
+                "trails": ["tiles/r-trails.pmtiles"],
+                "features": [],
+                "routing": ["tiles/r-routing.pmtiles"],
+                "signs": ["tiles/r-signs.json", "tiles/r-signs.png"],
+                "roadsigns": ["tiles/r-roadsigns.json", "tiles/r-roadsigns.png"],
+                "regulations": ["tiles/r-regulations.json"],
+            },
+        )
         sizes = files.part_sizes(files.base_parts(self.site, self.man))
         self.assertEqual(sizes["signs"]["files"], 2)
         self.assertEqual(sizes["signs"]["raw_size"], 2)
@@ -97,17 +122,29 @@ class Site(unittest.TestCase):
 
     def test_a_region_without_signs_lacks_nothing(self):
         roads = packages.package("roads")
-        man = {"default_region": "r", "regions": {"r": {"transport": "tiles/r-transport.pmtiles",
-                                                        "routing": "tiles/r-routing.pmtiles",
-                                                        "omt_roads": "tiles/r-omt-roads.pmtiles"}}}
+        man = {
+            "default_region": "r",
+            "regions": {
+                "r": {
+                    "transport": "tiles/r-transport.pmtiles",
+                    "routing": "tiles/r-routing.pmtiles",
+                    "omt_roads": "tiles/r-omt-roads.pmtiles",
+                }
+            },
+        }
         self.assertEqual(files.missing(man, roads), [])
         del man["regions"]["r"]["routing"]
         self.assertEqual(files.missing(man, roads), ["routing"])
         self.assertEqual(files.missing({}, roads), [], "no manifest, nothing to tell")
 
     def test_paths_carry_the_rest_and_the_base_map_stays_whole(self):
-        for rel in ("tiles/r-omt-roads.pmtiles", "tiles/r-features.pmtiles", "region.geojson",
-                    "fragments/roads/r-svetla.json", "fragments/roads/sprites/roads-osm-liberty.png"):
+        for rel in (
+            "tiles/r-omt-roads.pmtiles",
+            "tiles/r-features.pmtiles",
+            "region.geojson",
+            "fragments/roads/r-svetla.json",
+            "fragments/roads/sprites/roads-osm-liberty.png",
+        ):
             touch(self.site, rel)
         man = {"default_region": "r", "regions": {"r": {"pmtiles": "tiles/r.pmtiles"}}}
         own = files.layer_packages(self.site, man)
@@ -161,30 +198,48 @@ class Site(unittest.TestCase):
         touch(self.site, "fragments/terrain/r-svetla.json")
         touch(self.site, "fragments/water/r-svetla.json")
         os.remove(os.path.join(self.site, "tiles/r-terrain.pmtiles"))
-        run = subprocess.run([sys.executable, os.path.join(WORKERS, "deploy/publish-map.py"),
-                              f"--site={self.site}", "--dry-run", "--format=zip"],
-                             capture_output=True, text=True,
-                             env={**os.environ, "REGION_KEY": "r"})
+        run = subprocess.run(
+            [
+                sys.executable,
+                os.path.join(WORKERS, "deploy/publish-map.py"),
+                f"--site={self.site}",
+                "--dry-run",
+                "--format=zip",
+            ],
+            capture_output=True,
+            text=True,
+            env={**os.environ, "REGION_KEY": "r"},
+        )
         self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
         line = next(x for x in run.stdout.splitlines() if "r-terrain.zip" in x)
         self.assertIn("NOT IN THIS BUILD", line)
-        self.assertNotIn("NOT IN THIS BUILD", next(
-            x for x in run.stdout.splitlines() if "r-water.zip" in x))
+        self.assertNotIn("NOT IN THIS BUILD", next(x for x in run.stdout.splitlines() if "r-water.zip" in x))
 
     def test_one_package_without_data_is_skipped_without_an_error(self):
         touch(self.site, "fragments/terrain/r-svetla.json")
         os.remove(os.path.join(self.site, "tiles/r-terrain.pmtiles"))
-        run = subprocess.run([sys.executable, os.path.join(WORKERS, "deploy/publish-map.py"),
-                              f"--site={self.site}", "--only=terrain", "--format=zip", "--maps="],
-                             capture_output=True, text=True, env={**os.environ, "REGION_KEY": "r"})
+        run = subprocess.run(
+            [
+                sys.executable,
+                os.path.join(WORKERS, "deploy/publish-map.py"),
+                f"--site={self.site}",
+                "--only=terrain",
+                "--format=zip",
+                "--maps=",
+            ],
+            capture_output=True,
+            text=True,
+            env={**os.environ, "REGION_KEY": "r"},
+        )
         self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
         self.assertIn("skipped", run.stdout)
 
     def test_viewer_and_glyphs_stay_out(self):
         with redirect_stdout(io.StringIO()):
             out, reasons = files.outside_packages(self.site, self.man)
-        self.assertEqual(self.rel(out), ["app.js", "fonts/Noto Sans Regular/0-255.pbf",
-                                         "index.html", "style-overrides.json"])
+        self.assertEqual(
+            self.rel(out), ["app.js", "fonts/Noto Sans Regular/0-255.pbf", "index.html", "style-overrides.json"]
+        )
         self.assertIn("https://x/fonts", reasons[1][0])
         self.assertFalse(files.is_viewer(self.site, os.path.join(self.site, "tiles", "manifest.json")))
 
@@ -215,9 +270,16 @@ class Site(unittest.TestCase):
 
 
 class PublishBaseRetired(unittest.TestCase):
-    SITE = ["tiles/manifest.json", "tiles/r.pmtiles", "tiles/r-trails.pmtiles",
-            "tiles/r-routing.pmtiles", "tiles/search-index.db", "styles/r-svetla.json",
-            "tiles/r-omt-paths.pmtiles", "tiles/r-omt-roads.pmtiles"]
+    SITE = [
+        "tiles/manifest.json",
+        "tiles/r.pmtiles",
+        "tiles/r-trails.pmtiles",
+        "tiles/r-routing.pmtiles",
+        "tiles/search-index.db",
+        "styles/r-svetla.json",
+        "tiles/r-omt-paths.pmtiles",
+        "tiles/r-omt-roads.pmtiles",
+    ]
 
     def packed(self, extra):
         tmp = tempfile.mkdtemp()
@@ -227,9 +289,19 @@ class PublishBaseRetired(unittest.TestCase):
         for rel in self.SITE + extra:
             touch(site, rel)
         env = dict(os.environ, REGION_KEY="r", AREA_KEY="whole", TEST_KM2="0", TILES_MAXZOOM="16")
-        run = subprocess.run([sys.executable, os.path.join(WORKERS, "deploy/publish-map.py"),
-                              f"--site={site}", f"--out={out}", "--zip-only", "--maps="],
-                             env=env, capture_output=True, text=True)
+        run = subprocess.run(
+            [
+                sys.executable,
+                os.path.join(WORKERS, "deploy/publish-map.py"),
+                f"--site={site}",
+                f"--out={out}",
+                "--zip-only",
+                "--maps=",
+            ],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         got = {}
         for name in os.listdir(out):
@@ -251,13 +323,21 @@ class PublishBaseRetired(unittest.TestCase):
 
 class PublishContents(unittest.TestCase):
     def test_contents_says_what_the_file_holds(self):
-        env = {"REGION_KEY": "trnavsky_test4", "AREA_KEY": "", "TEST_KM2": "0", "MAP_LAYERS": "",
-               "GITHUB_RUN_NUMBER": "5", "TRAILS_ENABLED": "true"}
+        env = {
+            "REGION_KEY": "trnavsky_test4",
+            "AREA_KEY": "",
+            "TEST_KM2": "0",
+            "MAP_LAYERS": "",
+            "GITHUB_RUN_NUMBER": "5",
+            "TRAILS_ENABLED": "true",
+        }
         with mock.patch.dict(os.environ, env):
             publish = worker("deploy/publish-map.py")
             got = publish.contents("water", {"glyphs": "https://g", "default_region": "r", "regions": {"r": {}}}, "aar")
             base = publish.contents("", {}, parts=[("trails", "t", [])])
-        self.assertEqual((got["package"], got["format"], got["region"], got["area"]), ("water", "aar", "trnavsky", "whole"))
+        self.assertEqual(
+            (got["package"], got["format"], got["region"], got["area"]), ("water", "aar", "trnavsky", "whole")
+        )
         self.assertTrue(got["file"].endswith("-water.aar"))
         self.assertTrue(got["no_glyphs"] and got["no_viewer"])
         self.assertNotIn("parts", got)
@@ -277,31 +357,51 @@ class PublishUnchanged(unittest.TestCase):
         terrain = touch(site, "tiles/vysoke_tatry-terrain.pmtiles", b"heights")
         touch(site, "tiles/vysoke_tatry-water.pmtiles", b"water")
         sha = files.contents_sha(site, [terrain])
-        rec = {"file": "vysoke_tatry-terrain.zip", "size": 7, "sha256": sha, "run": "9",
-               "link": "https://drive.google.com/file/d/T1/view",
-               "download": "https://drive.google.com/uc?export=download&id=T1"}
+        rec = {
+            "file": "vysoke_tatry-terrain.zip",
+            "size": 7,
+            "sha256": sha,
+            "run": "9",
+            "link": "https://drive.google.com/file/d/T1/view",
+            "download": "https://drive.google.com/uc?export=download&id=T1",
+        }
         maps = os.path.join(tmp, "maps.json")
         with open(maps, "w") as f:
-            json.dump({"mountains": {"ranges": {"vysoke_tatry": {"maps": {
-                "terrain": dict(rec, formats={"zip": rec})}}}}}, f)
-        env = {"REGION_KEY": "vysoke_tatry", "AREA_KEY": "whole", "TEST_KM2": "0", "MAP_LAYERS": "",
-               "MOUNTAIN_COUNTRY": "slovensko", "GITHUB_RUN_NUMBER": "10", "RUNNER_TEMP": tmp}
+            json.dump(
+                {"mountains": {"ranges": {"vysoke_tatry": {"maps": {"terrain": dict(rec, formats={"zip": rec})}}}}}, f
+            )
+        env = {
+            "REGION_KEY": "vysoke_tatry",
+            "AREA_KEY": "whole",
+            "TEST_KM2": "0",
+            "MAP_LAYERS": "",
+            "MOUNTAIN_COUNTRY": "slovensko",
+            "GITHUB_RUN_NUMBER": "10",
+            "RUNNER_TEMP": tmp,
+        }
         with mock.patch.dict(os.environ, env):
             publish = worker("deploy/publish-map.py")
             drive = publish.folder
             upload = mock.Mock(return_value=("W1", False))
-            with mock.patch.object(publish.auth, "from_env", return_value=object()), \
-                    mock.patch.object(publish.auth, "can_write", return_value=True), \
-                    mock.patch.object(drive, "folder_id", return_value="root"), \
-                    mock.patch.object(drive, "ensure_path", return_value="F"), \
-                    mock.patch.object(drive, "ids_in", return_value={"T1": "vysoke_tatry-terrain.zip"}), \
-                    mock.patch.object(drive, "delete_named", return_value=0), \
-                    mock.patch.object(drive, "upload_clobber", upload), \
-                    mock.patch.object(sys, "argv", ["publish-map.py", f"--site={site}", f"--maps={maps}"]), \
-                    redirect_stdout(io.StringIO()) as out:
+            share = mock.Mock()
+            with (
+                mock.patch.object(publish.auth, "from_env", return_value=object()),
+                mock.patch.object(publish.auth, "can_write", return_value=True),
+                mock.patch.object(drive, "folder_id", return_value="root"),
+                mock.patch.object(drive, "ensure_folder", side_effect=lambda c, p, n: f"{p}/{n}"),
+                mock.patch.object(publish.layout, "share_by_link", share),
+                mock.patch.object(drive, "ensure_path", return_value="F"),
+                mock.patch.object(drive, "ids_in", return_value={"T1": "vysoke_tatry-terrain.zip"}),
+                mock.patch.object(drive, "delete_named", return_value=0),
+                mock.patch.object(drive, "upload_clobber", upload),
+                mock.patch.object(sys, "argv", ["publish-map.py", f"--site={site}", f"--maps={maps}"]),
+                redirect_stdout(io.StringIO()) as out,
+            ):
                 self.assertEqual(publish.main(), 0)
         self.assertEqual([c.args[2] for c in upload.call_args_list], ["vysoke_tatry-water.zip"])
         self.assertIn("vysoke_tatry-terrain.zip: the same contents", out.getvalue())
+        # 698 the mountain's top is shared, or the app's download asks to sign in
+        self.assertEqual({c.args[1] for c in share.call_args_list}, {"root/mountains"})
         with open(maps) as f:
             got = json.load(f)["mountains"]["ranges"]["vysoke_tatry"]["maps"]
         self.assertEqual((got["terrain"]["run"], got["water"]["run"]), ("9", "10"))
@@ -309,24 +409,28 @@ class PublishUnchanged(unittest.TestCase):
 
 class PublishLiveIds(unittest.TestCase):
     def setUp(self):
-        env = {"REGION_KEY": "trnavsky_test4", "AREA_KEY": "", "TEST_KM2": "0", "MAP_LAYERS": "",
-               "GITHUB_RUN_NUMBER": "5", "TRAILS_ENABLED": "true"}
+        env = {
+            "REGION_KEY": "trnavsky_test4",
+            "AREA_KEY": "",
+            "TEST_KM2": "0",
+            "MAP_LAYERS": "",
+            "GITHUB_RUN_NUMBER": "5",
+            "TRAILS_ENABLED": "true",
+        }
         with mock.patch.dict(os.environ, env):
             self.publish = worker("deploy/publish-map.py")
 
     def test_a_failed_listing_is_tried_again(self):
         ids = mock.Mock(side_effect=[OSError("503"), {"a": 1}])
         waits = []
-        with mock.patch.object(self.publish.folder, "ids_in", ids), \
-                redirect_stdout(io.StringIO()):
+        with mock.patch.object(self.publish.folder, "ids_in", ids), redirect_stdout(io.StringIO()):
             got = self.publish.live_ids("creds", "fid", sleep=waits.append)
         self.assertEqual(got, {"a": 1})
         self.assertEqual(waits, [2])
 
     def test_a_listing_that_keeps_failing_is_unknown(self):
         ids = mock.Mock(side_effect=OSError("503"))
-        with mock.patch.object(self.publish.folder, "ids_in", ids), \
-                redirect_stdout(io.StringIO()) as out:
+        with mock.patch.object(self.publish.folder, "ids_in", ids), redirect_stdout(io.StringIO()) as out:
             got = self.publish.live_ids("creds", "fid", sleep=lambda _s: None)
         self.assertIsNone(got)
         self.assertEqual(ids.call_count, 4)

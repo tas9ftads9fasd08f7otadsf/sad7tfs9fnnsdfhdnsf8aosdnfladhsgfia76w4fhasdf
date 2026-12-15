@@ -209,6 +209,28 @@ class Places(unittest.TestCase):
         self.assertEqual(d.path(fid), "Published/countries/slovakia/bratislavsky")
         self.assertEqual(d.path(d.find(None, ROOT, "slovensko")), "Maps/slovensko")
 
+    def test_publishing_shares_the_new_folder_it_makes(self):
+        # 698 the first build into the new folder left `countries/` private, downloads asked to sign in
+        d = FakeDrive(shared_root=False)
+        d.items[layout.PUBLISHED_ID] = {"name": "Published", "parents": ["mine"]}
+        with d, redirect_stdout(io.StringIO()):
+            layout.package_folder("creds", ["rakusko", "burgenland"], "austria")
+            layout.package_folder("creds", ["mountains", "dachstein"], "austria")
+        shared = {d.path(i) for i in d.links}
+        self.assertEqual(shared, {"Published/countries", "Published/mountains"})
+
+    def test_a_shared_folder_takes_no_second_link(self):
+        # 698
+        d = FakeDrive(shared_root=False)
+        d.items[layout.PUBLISHED_ID] = {"name": "Published", "parents": ["mine"]}
+        countries = d.add("countries", layout.PUBLISHED_ID)
+        d.links.add(countries)
+        with d, redirect_stdout(io.StringIO()):
+            layout.package_folder("creds", ["rakusko", "tirol"], "austria")
+            layout.package_folder("creds", ["rakusko", "wien"], "austria")
+        self.assertNotIn(("POST", f"/drive/v3/files/{countries}/permissions"), d.writes)
+        self.assertEqual(d.links, {countries})
+
     def test_stores_new_place_first_old_until_moved(self):
         # 488
         d = old_drive()
