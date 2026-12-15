@@ -118,18 +118,38 @@ class RockAreas(unittest.TestCase):
         vrt = os.path.join(tmp, "slope.vrt")
         self.plan.run(["gdalbuildvrt", "-q", vrt, tif])
         # the bbox of the raster itself, so the clip keeps all of it
-        out = self.plan.run(["gdaltransform", "-s_srs", self.plan.METRIC, "-t_srs", "EPSG:4326"],
-                            input=f"{ox} {oy}\n{ox + n * res} {oy + n * res}\n").stdout.split()
+        out = self.plan.run(
+            ["gdaltransform", "-s_srs", self.plan.METRIC, "-t_srs", "EPSG:4326"],
+            input=f"{ox} {oy}\n{ox + n * res} {oy + n * res}\n",
+        ).stdout.split()
         return vrt, f"{out[0]},{out[1]},{out[3]},{out[4]}"
 
     def rock_areas(self, tmp, steep):
         vrt, bbox = self.slope_mosaic(tmp, steep)
         out = os.path.join(tmp, "rock.gpkg")
-        script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                              "contours-rocks", "rock-areas.py")
-        r = subprocess.run([sys.executable, script, "--slope-vrt", vrt, "--bbox", bbox, "--res", "10",
-                            "--out", out, "--block-px", "128", "--smooth", "0"],
-                           capture_output=True, text=True)
+        script = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "contours-rocks", "rock-areas.py"
+        )
+        r = subprocess.run(
+            [
+                sys.executable,
+                script,
+                "--slope-vrt",
+                vrt,
+                "--bbox",
+                bbox,
+                "--res",
+                "10",
+                "--out",
+                out,
+                "--block-px",
+                "128",
+                "--smooth",
+                "0",
+            ],
+            capture_output=True,
+            text=True,
+        )
         return r, out
 
     def test_steep_square_becomes_a_rock(self):
