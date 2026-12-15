@@ -290,9 +290,12 @@ class PublishUnchanged(unittest.TestCase):
             publish = worker("deploy/publish-map.py")
             drive = publish.folder
             upload = mock.Mock(return_value=("W1", False))
+            share = mock.Mock()
             with mock.patch.object(publish.auth, "from_env", return_value=object()), \
                     mock.patch.object(publish.auth, "can_write", return_value=True), \
                     mock.patch.object(drive, "folder_id", return_value="root"), \
+                    mock.patch.object(drive, "ensure_folder", side_effect=lambda c, p, n: f"{p}/{n}"), \
+                    mock.patch.object(publish.layout, "share_by_link", share), \
                     mock.patch.object(drive, "ensure_path", return_value="F"), \
                     mock.patch.object(drive, "ids_in", return_value={"T1": "vysoke_tatry-terrain.zip"}), \
                     mock.patch.object(drive, "delete_named", return_value=0), \
@@ -302,6 +305,8 @@ class PublishUnchanged(unittest.TestCase):
                 self.assertEqual(publish.main(), 0)
         self.assertEqual([c.args[2] for c in upload.call_args_list], ["vysoke_tatry-water.zip"])
         self.assertIn("vysoke_tatry-terrain.zip: the same contents", out.getvalue())
+        # 698 the mountain's top is shared, or the app's download asks to sign in
+        self.assertEqual({c.args[1] for c in share.call_args_list}, {"root/mountains"})
         with open(maps) as f:
             got = json.load(f)["mountains"]["ranges"]["vysoke_tatry"]["maps"]
         self.assertEqual((got["terrain"]["run"], got["water"]["run"]), ("9", "10"))
