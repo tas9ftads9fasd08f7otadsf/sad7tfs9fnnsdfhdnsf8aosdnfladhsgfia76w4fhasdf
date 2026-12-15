@@ -17,8 +17,9 @@ name: Data · DMR 5.0
 on:
   workflow_dispatch:
     inputs:
+      # dmr5 = Slovakia, bev = Austria, dmr5g = Czechia (2 m grid), nmtpl = Poland (1 m grid)
       model:
-        description: "Which LiDAR on Drive: dmr5 = Slovakia, bev = Austria, dmr5g = Czechia (2 m grid), nmtpl = Poland (1 m grid)"
+        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl)"
         required: false
         default: dmr5
         type: choice
