@@ -1,5 +1,6 @@
 import gzip
 import io
+import math
 import os
 import tempfile
 import unittest
@@ -160,6 +161,8 @@ class BorderClass(unittest.TestCase):
                                 "properties": {
                                     "class": "conservation",
                                     "name": "Chránená krajinná oblasť Malé Karpaty",
+                                    "name:de": "Landschaftsschutzgebiet Kleine Karpaten",
+                                    "subclass": "nature_reserve",
                                 },
                             }
                         ],
@@ -175,6 +178,93 @@ class BorderClass(unittest.TestCase):
             self.assertEqual(border.main(), 0)
         with open(path, "rb") as f:
             top = mvt.decode(gzip.decompress(Reader(MmapSource(f)).get(14, 0, 0)))
+        karpaty = {
+            "class": "chránená_krajinná_oblasť",
+            "name": "Chránená krajinná oblasť Malé Karpaty",
+            "name:de": "Landschaftsschutzgebiet Kleine Karpaten",
+        }
         self.assertEqual(
-            [f["properties"] for f in top["park_border"]["features"]], [{"class": "chránená_krajinná_oblasť"}]
+            [f["properties"] for f in top["park_border"]["features"]],
+            [karpaty, {**karpaty, "label": 1}],
         )
+
+    # 711 the CHKO's name is written along its band, so the border carries the area's names
+    def test_the_border_keeps_only_the_class_and_the_names(self):
+        border = worker("tiles/area-borders.py")
+        cases = [
+            (
+                {"class": "conservation", "name": "Chránená krajinná oblasť Záhorie", "name:sk": "Záhorie"},
+                {"class": "chránená_krajinná_oblasť", "name": "Chránená krajinná oblasť Záhorie", "name:sk": "Záhorie"},
+            ),
+            ({"class": "military", "subclass": "range", "rank": 3}, {"class": "military"}),
+            ({"name_int": "X", "named": "y", "class": "national_park"}, {"class": "national_park"}),
+            ({}, {"class": ""}),
+        ]
+        for props, want in cases:
+            with self.subTest(props=props):
+                self.assertEqual(border.border_properties(props), want)
+
+
+def sharpest(lines):
+    """The largest turn, in degrees, between two segments of `lines`."""
+    worst = 0
+    for line in lines.geoms:
+        c = list(line.coords)
+        for (ax, ay), (bx, by), (cx, cy) in zip(c, c[1:], c[2:]):
+            turn = math.degrees(math.atan2(cy - by, cx - bx) - math.atan2(by - ay, bx - ax))
+            worst = max(worst, abs((turn + 180) % 360 - 180))
+    return worst
+
+
+class NameLine(unittest.TestCase):
+    # 711 a CHKO's name wasn't placed on its jagged border, past the label's maximum angle
+    @needs("shapely")
+    def test_the_name_line_is_straighter_and_close_to_the_border(self):
+        from shapely.geometry import Polygon
+
+        border = worker("tiles/area-borders.py")
+        teeth = [(x * 64, 2000 + (80 if x % 2 else 0)) for x in range(0, 64)]
+        jagged = Polygon([(0, 4000), *teeth, (4032, 4000)])
+        true, straight = (
+            border.border(jagged, 4096),
+            border.border(jagged, 4096, border.LABEL_SIMPLIFY_PX, border.LABEL_ROUNDS),
+        )
+        self.assertGreater(sharpest(true), 60)
+        self.assertLess(sharpest(straight), 30, "the label's maximum angle")
+        near = (border.LABEL_SIMPLIFY_PX + border.BUFFER_PX / 2) * 4096 / border.TILE_PX
+        self.assertLessEqual(straight.hausdorff_distance(true), near, "simplified, then corners cut")
+
+    # 711 only a named park gets a name line; a military area and a nameless park don't
+    @needs("pmtiles", "mapbox_vector_tile", "shapely")
+    def test_only_a_named_park_gets_a_name_line(self):
+        import mapbox_vector_tile as mvt
+        from pmtiles.reader import MmapSource, Reader
+
+        def areas(name):
+            park = {"class": "national_park", **({"name": name} if name else {})}
+            return mvt.encode(
+                [
+                    {"name": "park", "features": [{"geometry": TOP, "id": 3, "properties": park}]},
+                    {
+                        "name": "landuse",
+                        "features": [
+                            {"geometry": TOP, "id": 4, "properties": {"class": "military", "name": "Záhorie"}}
+                        ],
+                    },
+                ],
+                default_options={"y_coord_down": True},
+            )
+
+        border = worker("tiles/area-borders.py")
+        for name, want in (("Národný park Muránska planina", [None, 1]), ("", [None]), (None, [None])):
+            with self.subTest(name=name):
+                path = os.path.join(tempfile.mkdtemp(), "r.pmtiles")
+                pmtiles(path, {(14, 0, 0): areas(name)})
+                with mock.patch("sys.argv", ["area-borders.py", path]), redirect_stderr(io.StringIO()):
+                    self.assertEqual(border.main(), 0)
+                with open(path, "rb") as f:
+                    top = mvt.decode(gzip.decompress(Reader(MmapSource(f)).get(14, 0, 0)))
+                parks = [f["properties"].get("label") for f in top["park_border"]["features"]]
+                self.assertEqual(parks, want)
+                military = [f["properties"] for f in top["military_border"]["features"]]
+                self.assertEqual(military, [{"class": "military", "name": "Záhorie"}])

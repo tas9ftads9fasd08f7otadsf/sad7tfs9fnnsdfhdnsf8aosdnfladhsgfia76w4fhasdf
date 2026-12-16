@@ -1266,8 +1266,11 @@ const PEDESTRIAN_STREET = ["all", ["==", str("class"), "path"], ["==", str("subc
 export const PARK_LANDSCAPE_CLASSES = ["national_park", "národný_park", "národní_park", "krajinná_oblasť",
   "krajinná_oblast", "park_narodowy", "park_krajobrazowy", "nationalpark"];
 const IS_LANDSCAPE = ["any", ...PARK_LANDSCAPE_CLASSES.map((cls) => ["in", cls, str("class")])];
-const PARK_LANDSCAPE = ["all", PARK_MARKED, IS_LANDSCAPE];
-const PARK_RESERVE = ["all", PARK_MARKED, ["!", IS_LANDSCAPE]];
+// 711 a straighter copy of a named border carries its name; the band keeps to the true line
+const NAME_LINE = ["has", "label"];
+const PARK_LANDSCAPE = ["all", PARK_MARKED, ["!", NAME_LINE], IS_LANDSCAPE];
+const PARK_RESERVE = ["all", PARK_MARKED, ["!", NAME_LINE], ["!", IS_LANDSCAPE]];
+const PARK_NAME_LINE = ["all", PARK_MARKED, NAME_LINE, IS_LANDSCAPE];
 
 /**
  * Triedy `mountain_peak`, ktoré nie sú bodovým vrcholom, ale pretiahnutým
@@ -6161,18 +6164,23 @@ export function buildStyle({
   ];
   const CHKO_TITLE = "Chránená krajinná oblasť ";
   // OSM spells the title out; Mapy writes "CHKO Východné Karpaty"
+  // the title, not the class, decides: tiles class a CHKO by protect_class as `conservation`
   const parkName = ["case",
-    ["all", ["==", str("class"), "chránená_krajinná_oblasť"], ["in", CHKO_TITLE, nameExpr]],
-    ["concat", "CHKO ", ["slice", nameExpr, ["+", ["index-of", CHKO_TITLE, nameExpr], CHKO_TITLE.length]]],
+    ["==", ["index-of", CHKO_TITLE, nameExpr], 0],
+    ["concat", "CHKO ", ["slice", nameExpr, CHKO_TITLE.length]],
     ["==", str("class"), "chránená_krajinná_oblasť"], ["concat", "CHKO ", nameExpr],
     ["concat", parkPrefix, nameExpr]];
-  const parkLabel = (id, minzoom, maxzoom, geometry) => add(
+  // the areas the band layer names along their edge; area-borders.py reads the same titles
+  const BAND_TITLES = [CHKO_TITLE, "CHKO ", "Chráněná krajinná oblast ", "Park Krajobrazowy "];
+  const PARK_ALONG_BAND = ["any", IS_LANDSCAPE,
+    ...BAND_TITLES.map((t) => ["==", ["index-of", t.toLowerCase(), ["downcase", nameExpr]], 0])];
+  const parkLabel = (id, minzoom, maxzoom, geometry, only = true) => add(
     {
       id,
       type: "symbol",
       "source-layer": "park",
       filter: ["all", ["in", ["geometry-type"], ["literal", [geometry, `Multi${geometry}`]]],
-        PARK_MARKED],
+        PARK_MARKED, only],
       minzoom,
       ...(maxzoom ? { maxzoom } : {}),
       layout: {
@@ -6194,7 +6202,34 @@ export function buildStyle({
   // one label point per area from afar; close up the area names itself, as on Mapy.com
   // 602 placed after stream names: Mapy keeps a stream's name where the reserve's would sit
   parkLabel("park-name", 11, 13, "Point");
-  parkLabel("park-area-name", 13, null, "Polygon");
+  parkLabel("park-area-name", 13, null, "Polygon", ["!", PARK_ALONG_BAND]);
+  // 711 Mapy writes a CHKO's name along its band; a label in its middle is rarely on screen
+  add(
+    {
+      id: "park-band-name",
+      type: "symbol",
+      "source-layer": "park_border",
+      filter: ["all", PARK_NAME_LINE, ["!=", nameExpr, ""]],
+      minzoom: 13,
+      layout: {
+        "symbol-placement": "line",
+        "symbol-spacing": 250,
+        "text-field": parkName,
+        "text-font": ITAL,
+        "text-size": zl([[13, 14.5], [16, 16]]),
+        "text-letter-spacing": 0.05,
+        "text-max-angle": 30,
+        "text-padding": 24
+      },
+      paint: {
+        "text-color": c.parkText,
+        "text-halo-color": c.textHalo,
+        "text-halo-width": 1.2
+      }
+    },
+    ["popisky", "Názvy chránených území (pri okraji)", "text",
+      { "text-color": "parkText", "text-halo-color": "textHalo" }]
+  );
 
   // ================= popisky =================
   // pri balíku `vodstvo` sa tie isté mená kreslia z neho (meno je tam na
