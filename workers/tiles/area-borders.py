@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Add each protected and military area's border as a line running clockwise around it."""
+
 import argparse
 import gzip
 import importlib.util
@@ -17,7 +18,8 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 _spec = importlib.util.spec_from_file_location(
-    "lift", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lift-landcover.py"))
+    "lift", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lift-landcover.py")
+)
 lift = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lift)
 
@@ -28,6 +30,24 @@ BUFFER_PX = 32
 # a 22 px band along every kink of an OSM border folds over itself
 SIMPLIFY_PX = 2
 TILE_PX = 512
+# Planetiler names an area by `protect_class` first, so a CHKO comes as `conservation`
+# and a buffer zone as `national_park`; the title its name starts with tells them apart
+TITLES = {
+    "chránená krajinná oblasť": "chránená_krajinná_oblasť",
+    "chko": "chránená_krajinná_oblasť",
+    "chráněná krajinná oblast": "chráněná_krajinná_oblast",
+    "park krajobrazowy": "park_krajobrazowy",
+    "ochranné pásmo": "ochranné_pásmo",
+}
+
+
+def border_class(props):
+    """The border's class: the title the area's name starts with, else the area's class."""
+    name = " ".join(str(props.get("name") or "").lower().split())
+    for title, cls in TITLES.items():
+        if name.startswith(title + " "):
+            return cls
+    return props.get("class", "")
 
 
 def areas(reader, gz, z, x, y, source, classes):
@@ -97,13 +117,12 @@ class Borders:
             # the neighbours' buffers overlap; their union is the area without the cut edges
             line = border(unary_union(pieces), extent)
             if line is not None:
-                features.append({"geometry": line, "id": fid,
-                                 "properties": {"class": own[fid][0].get("class", "")}})
+                features.append({"geometry": line, "id": fid, "properties": {"class": border_class(own[fid][0])}})
         if not features:
             return b""
         return mapbox_vector_tile.encode(
-            [{"name": self.name, "features": features}],
-            default_options={"extents": extent, "y_coord_down": True})
+            [{"name": self.name, "features": features}], default_options={"extents": extent, "y_coord_down": True}
+        )
 
 
 def main():
@@ -120,8 +139,7 @@ def main():
         borders = [Borders(reader, gz, *rule) for rule in RULES]
         with open(tmp, "wb") as dst:
             writer = Writer(dst)
-            for (z, x, y), data in sorted(all_tiles(reader.get_bytes),
-                                          key=lambda t: zxy_to_tileid(*t[0])):
+            for (z, x, y), data in sorted(all_tiles(reader.get_bytes), key=lambda t: zxy_to_tileid(*t[0])):
                 if z >= args.from_z:
                     raw = gzip.decompress(data) if gz else data
                     for b in borders:
@@ -135,8 +153,14 @@ def main():
             layers = metadata.get("vector_layers")
             for b in borders:
                 if isinstance(layers, list) and not any(v.get("id") == b.name for v in layers):
-                    layers.append({"id": b.name, "fields": {"class": "String"},
-                                   "minzoom": args.from_z, "maxzoom": header["max_zoom"]})
+                    layers.append(
+                        {
+                            "id": b.name,
+                            "fields": {"class": "String"},
+                            "minzoom": args.from_z,
+                            "maxzoom": header["max_zoom"],
+                        }
+                    )
             writer.finalize(header, metadata)
     os.replace(tmp, args.archive)
     print(f"{args.archive}: area borders in {added} tiles from z{args.from_z}", file=sys.stderr)
