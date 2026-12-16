@@ -47,8 +47,8 @@ test("heights name the index lines, their top uphill on turned lines", { skip: !
   assert.equal(byId("contour-label-upright").layout["text-keep-upright"], true);
 });
 
-// 570 the owner: heights without a white border, bolder lines
-test("heights have no white rim and the lines are stronger than before", () => {
+// 570 the owner: heights without a white border; 708 the lines as faint as Mapy's
+test("heights have no white rim and the lines are as faint as Mapy's", () => {
   const overrides = JSON.parse(readFileSync(new URL("../../poc/web/style-overrides.json", import.meta.url)));
   const tuned = buildStyle({
     theme: "svetla", mapType: "turisticka", tilesUrl: "https://x/t.pmtiles", spriteUrl: "https://x/s",
@@ -63,8 +63,16 @@ test("heights have no white rim and the lines are stronger than before", () => {
       ["step", ["zoom"], ["literal", ["Noto Sans Bold"]], CONTOUR_LABEL_PLAIN_Z, ["literal", ["Noto Sans Regular"]]], id);
   }
   const at16 = (id, prop) => valueAtZoom(layer(id).paint[prop], 16);
-  assert.ok(at16("contour-minor", "line-opacity") >= 0.3);
-  assert.ok(at16("contour-major", "line-opacity") >= 0.45);
+  // 708 ours sat 17 % and 27 % below the land at z16, Mapy's 10 % and 17 %
+  assert.ok(at16("contour-minor", "line-opacity") <= 0.22, "a 10 m line");
+  assert.ok(at16("contour-major", "line-opacity") <= 0.35, "a 50 m line");
+  assert.ok(at16("contour-major", "line-width") <= 1.1, "Mapy's index line is thin");
+  for (const z of [12, 13, 16]) {
+    const ink = (id) => valueAtZoom(layer(id).paint["line-opacity"], z) * valueAtZoom(layer(id).paint["line-width"], z);
+    assert.ok(ink("contour-major") > ink("contour-minor"), `z${z}: the 50 m line stays a little stronger`);
+  }
+  // 708 far out too: Mapy's z13 lines are about half as dark as ours were (#a2a48b on the forest)
+  assert.equal(valueAtZoom(layer("contour-minor").paint["line-color"], 12), "#b1be96");
 });
 
 // 607 Mapy writes a height in #5e6656, plain from its z15, with half the ink of our bold
