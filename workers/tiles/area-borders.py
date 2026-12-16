@@ -28,6 +28,24 @@ BUFFER_PX = 32
 # a 22 px band along every kink of an OSM border folds over itself
 SIMPLIFY_PX = 2
 TILE_PX = 512
+# Planetiler names an area by `protect_class` first, so a CHKO comes as `conservation`
+# and a buffer zone as `national_park`; the title its name starts with tells them apart
+TITLES = {
+    "chránená krajinná oblasť": "chránená_krajinná_oblasť",
+    "chko": "chránená_krajinná_oblasť",
+    "chráněná krajinná oblast": "chráněná_krajinná_oblast",
+    "park krajobrazowy": "park_krajobrazowy",
+    "ochranné pásmo": "ochranné_pásmo",
+}
+
+
+def border_class(props):
+    """The border's class: the title the area's name starts with, else the area's class."""
+    name = " ".join(str(props.get("name") or "").lower().split())
+    for title, cls in TITLES.items():
+        if name.startswith(title + " "):
+            return cls
+    return props.get("class", "")
 
 
 def areas(reader, gz, z, x, y, source, classes):
@@ -98,7 +116,7 @@ class Borders:
             line = border(unary_union(pieces), extent)
             if line is not None:
                 features.append({"geometry": line, "id": fid,
-                                 "properties": {"class": own[fid][0].get("class", "")}})
+                                 "properties": {"class": border_class(own[fid][0])}})
         if not features:
             return b""
         return mapbox_vector_tile.encode(

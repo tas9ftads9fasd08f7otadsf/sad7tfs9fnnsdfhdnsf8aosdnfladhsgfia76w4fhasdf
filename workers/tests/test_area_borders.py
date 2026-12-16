@@ -101,3 +101,50 @@ class MilitaryBorder(unittest.TestCase):
         lowest = max(y for line in getattr(geom, "geoms", [geom]) for _, y in line.coords)
         self.assertGreater(lowest, 4096 + CUT, "it came from the tile below")
         self.assertEqual(len(top["landuse"]["features"]), 2, "the land use itself stays")
+
+
+class BorderClass(unittest.TestCase):
+    # 709 CHKO Malé Karpaty came from Planetiler as `conservation` and lost its band
+    def test_the_title_in_the_name_names_the_border(self):
+        border = worker("tiles/area-borders.py")
+        cases = [
+            ("conservation", "Chránená krajinná oblasť Malé Karpaty", "chránená_krajinná_oblasť"),
+            ("conservation", "CHKO Záhorie", "chránená_krajinná_oblasť"),
+            ("conservation", "Chráněná krajinná oblast Pálava", "chráněná_krajinná_oblast"),
+            ("conservation", "Park Krajobrazowy Beskidu Małego", "park_krajobrazowy"),
+            ("national_park", "Ochranné pásmo národného parku Muránska planina", "ochranné_pásmo"),
+            ("national_park", "Národný park Nízke Tatry", "national_park"),
+            ("conservation", "Domica", "conservation"),
+            ("conservation", "Chránená  krajinná   oblasť  Poľana", "chránená_krajinná_oblasť"),
+            ("conservation", "Chránená krajinná oblasť", "conservation"),
+            ("conservation", "CHKOvisko", "conservation"),
+            ("conservation", "", "conservation"),
+            ("conservation", None, "conservation"),
+            ("Národná prírodná rezervácia", "Roštún", "Národná prírodná rezervácia"),
+            (None, None, ""),
+        ]
+        for cls, name, want in cases:
+            props = {k: v for k, v in (("class", cls), ("name", name)) if v is not None}
+            with self.subTest(name=name):
+                self.assertEqual(border.border_class(props), want)
+
+    # 709 the archive's border line carries the title, so the style draws the CHKO band
+    @needs("pmtiles", "mapbox_vector_tile", "shapely")
+    def test_a_chko_from_planetiler_gets_its_title_on_the_border(self):
+        import mapbox_vector_tile as mvt
+        from pmtiles.reader import MmapSource, Reader
+
+        def chko(wkt):
+            return mvt.encode([{"name": "park", "features": [{"geometry": wkt, "id": 7, "properties": {
+                "class": "conservation", "name": "Chránená krajinná oblasť Malé Karpaty"}}]}],
+                default_options={"y_coord_down": True})
+
+        border = worker("tiles/area-borders.py")
+        path = os.path.join(tempfile.mkdtemp(), "r.pmtiles")
+        pmtiles(path, {(14, 0, 0): chko(TOP), (14, 0, 1): chko(BOTTOM)})
+        with mock.patch("sys.argv", ["area-borders.py", path]), redirect_stderr(io.StringIO()):
+            self.assertEqual(border.main(), 0)
+        with open(path, "rb") as f:
+            top = mvt.decode(gzip.decompress(Reader(MmapSource(f)).get(14, 0, 0)))
+        self.assertEqual([f["properties"] for f in top["park_border"]["features"]],
+                         [{"class": "chránená_krajinná_oblasť"}])
