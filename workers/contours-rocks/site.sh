@@ -70,10 +70,10 @@ fi
 # for both halves: written always, deploy builds the manifest from them
 DEM_USED=$(cat contours-out/dem-source.txt 2>/dev/null || echo '')
 # keys must match `sources.dem` of map-settings.json, or the attribution names another model
-case "$DEM_USED" in sonny|dmr35|dmr5|bev|dmr5g|nmtpl) ;; *) DEM_USED=sonny ;; esac
+case "$DEM_USED" in sonny|dmr35|dmr5|bev|dmr5g|nmtpl|itdtm) ;; *) DEM_USED=sonny ;; esac
 RSLOPE=$(cat contours-out/rock-slope.txt 2>/dev/null || echo off)
 RSRC=$(cat contours-out/rock-source.txt 2>/dev/null || echo off)
-case "$RSRC" in sonny|dmr35|dmr5|bev|dmr5g|nmtpl|shading) ;; tienovanie) RSRC=shading ;; *) RSRC=off ;; esac
+case "$RSRC" in sonny|dmr35|dmr5|bev|dmr5g|nmtpl|itdtm|shading) ;; tienovanie) RSRC=shading ;; *) RSRC=off ;; esac
 echo "dem_source=$DEM_USED" >> "$GITHUB_OUTPUT"
 echo "rock_slope=$RSLOPE" >> "$GITHUB_OUTPUT"
 echo "rock_source=$RSRC" >> "$GITHUB_OUTPUT"

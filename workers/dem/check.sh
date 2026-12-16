@@ -43,7 +43,7 @@ DMR5_MODEL=""   # the LiDAR on Drive that refills them (`dmr5`, `bev`)
 
 # LiDAR read from Drive over HTTP Range (workers/drive/dmr5.py): refilled by degree or cut-out
 drive_lidar() {
-  case "$1" in dmr5|bev|dmr5g|nmtpl) return 0 ;; *) return 1 ;; esac
+  case "$1" in dmr5|bev|dmr5g|nmtpl|itdtm) return 0 ;; *) return 1 ;; esac
 }
 
 # one source: is anything for our area in its store, and its content fingerprint

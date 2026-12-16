@@ -34,11 +34,18 @@ ENV_TILES = {
     "bev": "BEV_STORE",
     "dmr5g": "DMR5G_STORE",
     "nmtpl": "NMTPL_STORE",
+    "itdtm": "ITDTM_STORE",
 }
-ENV_AREA = {"dmr5": "UGKK_STORE", "bev": "BEV_AREA_STORE", "dmr5g": "DMR5G_AREA_STORE", "nmtpl": "NMTPL_AREA_STORE"}
+ENV_AREA = {
+    "dmr5": "UGKK_STORE",
+    "bev": "BEV_AREA_STORE",
+    "dmr5g": "DMR5G_AREA_STORE",
+    "nmtpl": "NMTPL_AREA_STORE",
+    "itdtm": "ITDTM_AREA_STORE",
+}
 
 # sources with a cut-out shape too (one full-resolution COG per range), by asset prefix
-HAS_AREA_FORM = {"dmr5": "ugkk", "bev": "bev", "dmr5g": "dmr5g", "nmtpl": "nmtpl"}
+HAS_AREA_FORM = {"dmr5": "ugkk", "bev": "bev", "dmr5g": "dmr5g", "nmtpl": "nmtpl", "itdtm": "itdtm"}
 
 
 def tiles_for(bbox):
