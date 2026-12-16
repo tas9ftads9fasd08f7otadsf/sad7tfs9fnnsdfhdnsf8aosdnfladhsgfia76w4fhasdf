@@ -51,6 +51,14 @@ test("rock walls are far darker than scree from z12", () => {
   assert.equal(byId("landcover-rock").paint["fill-opacity"], 1);
 });
 
+// 701 below z12 rock walls were green #86966f and scree #b0c09a, the forest's hue far out
+test("rock and scree keep their z13 colours far out", () => {
+  for (const id of ["rock-area", "landcover-rock"]) {
+    const color = byId(id).paint["fill-color"];
+    for (const z of [10, 11, 11.9]) assert.equal(at(color, z), at(color, 13), `${id} z${z}`);
+  }
+});
+
 // 516 dense contours striped the rock light; dark and faint, they vanish on rock as on Mapy
 // (at z12 they stay full, #455: Mapy's z13 draws them so on meadows)
 test("contours are dark and faint from z13, so rock walls stay solid", () => {

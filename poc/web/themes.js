@@ -188,8 +188,8 @@ export const THEMES = {
     river: "#a4c8e8",
     forest: "#b7d69f",
     grass: "#e4e6d2",
-    park: "#7fa35a",
-    parkFade: "#c9d6b1",
+    park: "#597f2f",
+    parkFade: "#94b379",
     parkOutline: "#90b862",
     parkText: "#3d7d32",
     sand: "#f0e6c8",
@@ -482,8 +482,8 @@ export const THEMES = {
     river: "#7ab8d4",
     forest: "#9ecb84",
     grass: "#dcdec2",
-    park: "#88b070",
-    parkFade: "#b8d0a2",
+    park: "#597f2f",
+    parkFade: "#94b379",
     parkOutline: "#88b070",
     parkText: "#3a7430",
     sand: "#ecdfb5",
@@ -1368,12 +1368,12 @@ export const BUILDINGS_ALONE_FROM_Z = 15;
 export const SETTLEMENT_AREA_UNDER_HOUSES = 0.4;
 
 /** Width in px of the strong band inside a landscape area's border: Mapy's narrows close up. */
-export const PARK_BAND = [[12, 8], [14, 9], [15, 8], [16, 7.5]];
+export const PARK_BAND = [[12, 9], [14, 9], [15, 8], [16, 7.5]];
 /** The paler band inside the strong one, at the same zooms. */
-export const PARK_BAND_FADE = [[12, 6], [14, 8], [15, 7], [16, 5]];
-/** Both bands let the land show through, as on Mapy.com, and are soft far out. */
-export const PARK_BAND_OPACITY = [[12, 0.6], [14, 0.55]];
-export const PARK_BAND_BLUR = [[12, 4], [15, 1]];
+export const PARK_BAND_FADE = [[12, 8], [14, 8], [15, 7], [16, 5]];
+/** Both bands let the land show through, as on Mapy.com; their edges are crisp as Mapy's. */
+export const PARK_BAND_OPACITY = [[12, 0.65], [16, 0.65]];
+export const PARK_BAND_BLUR = [[12, 0], [16, 0]];
 /** Mapy.com draws the bands from its z13 and a reserve's ticked line from its z14. */
 export const PARK_BAND_MIN_Z = 12;
 export const PARK_RESERVE_MIN_Z = 13;

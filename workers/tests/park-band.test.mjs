@@ -92,11 +92,39 @@ test("Natura 2000 sites and buffer zones get no border; parks a band, reserves a
     }
   });
 
-// 564 Mapy's band over open land is #9ab972–#a0be7c, the pale one #b6d196–#ccd8b4
-// 574 translucent now: a darker colour at 55 % gives the same green over a meadow
+// 701 Mapy's bands over forest are #739352 and #97b27d on #b5cc9b: both darker than the land
 test("by day the bands are Mapy's greens at every zoom, the night keeps its own", () => {
-  assert.equal(byId("park").paint["line-color"], "#7fa35a");
-  assert.equal(byId("park-fade").paint["line-color"], "#c9d6b1");
-  assert.notEqual(build("tmava").layers.find((l) => l.id === "park").paint["line-color"], "#7fa35a");
-  assert.equal(THEMES.svetla.park, "#7fa35a");
+  assert.equal(byId("park").paint["line-color"], "#597f2f");
+  assert.equal(byId("park-fade").paint["line-color"], "#94b379");
+  assert.notEqual(build("tmava").layers.find((l) => l.id === "park").paint["line-color"], "#597f2f");
+  assert.equal(THEMES.svetla.park, "#597f2f");
+  assert.equal(THEMES.outdoor.park, THEMES.svetla.park);
+});
+
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const over = (land, hex, alpha) => rgb(land).map((c, i) => c + alpha * (rgb(hex)[i] - c));
+
+// 701 the pale band was lighter than the forest it lay on, so only a faint line showed in the app
+test("over the forest both bands come out as Mapy's, the pale one too", () => {
+  for (const theme of ["svetla", "outdoor"]) {
+    const s = build(theme);
+    const layer = (id) => s.layers.find((l) => l.id === id);
+    const wood = valueAtZoom(layer("landcover-wood").paint["fill-color"], 13);
+    const alpha = valueAtZoom(layer("park").paint["line-opacity"], 13);
+    const shade = (id) => over(wood, layer(id).paint["line-color"], alpha).map((c, i) => c / rgb(wood)[i]);
+    // Mapy's strong band keeps 64, 72 and 53 % of the forest's red, green and blue; its pale 83, 87, 81 %
+    const mapy = { park: [0.64, 0.72, 0.53], "park-fade": [0.83, 0.87, 0.81] };
+    for (const [id, want] of Object.entries(mapy)) {
+      shade(id).forEach((got, i) => assert.ok(Math.abs(got - want[i]) <= 0.04, `${theme} ${id} ${i}: ${got.toFixed(2)}`));
+    }
+  }
+});
+
+// 701 a blur of 4 px on an 8 px band left it a smudge; Mapy's edges are crisp from its z13
+test("the bands have crisp edges and Mapy's width far out", () => {
+  for (const id of ["park", "park-fade"]) {
+    assert.equal(valueAtZoom(byId(id).paint["line-blur"], 12), 0, id);
+  }
+  const far = PARK_BAND[0][1] + PARK_BAND_FADE[0][1];
+  assert.ok(far >= 17 && far <= 19, `Mapy's z13 band is 17 to 19 px, ours ${far}`);
 });
