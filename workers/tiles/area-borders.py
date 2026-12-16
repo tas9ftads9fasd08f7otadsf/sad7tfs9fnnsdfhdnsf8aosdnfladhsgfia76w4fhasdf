@@ -4,6 +4,7 @@
 import argparse
 import gzip
 import importlib.util
+import math
 import os
 import sys
 from collections import defaultdict
@@ -23,12 +24,16 @@ _spec = importlib.util.spec_from_file_location(
 lift = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lift)
 
-# (source layer, the classes taken or None for all, border layer)
-RULES = [("park", None, "park_border"), ("landuse", {"military"}, "military_border")]
+# (source layer, the classes taken or None for all, border layer, whether it has name lines)
+RULES = [("park", None, "park_border", True), ("landuse", {"military"}, "military_border", False)]
 # the style's band is wider than the base map's 8 px buffer, so its line reaches further
 BUFFER_PX = 32
 # a 22 px band along every kink of an OSM border folds over itself
 SIMPLIFY_PX = 2
+# a name along the border bends at every kink and isn't placed; a straighter line, marked
+# `label`, carries it in the same layer, which the packages already split
+LABEL_SIMPLIFY_PX = 12
+LABEL_ROUNDS = 4
 TILE_PX = 512
 # Planetiler names an area by `protect_class` first, so a CHKO comes as `conservation`
 # and a buffer zone as `national_park`; the title its name starts with tells them apart
@@ -48,6 +53,12 @@ def border_class(props):
         if name.startswith(title + " "):
             return cls
     return props.get("class", "")
+
+
+def border_properties(props):
+    """The border's class and the area's names, which the style writes along the band."""
+    names = {k: v for k, v in props.items() if k == "name" or k.startswith("name:")}
+    return {"class": border_class(props), **names}
 
 
 def areas(reader, gz, z, x, y, source, classes):
@@ -76,24 +87,37 @@ def lines(geom):
     return [g for part in getattr(geom, "geoms", []) for g in lines(part)]
 
 
-def border(polygon, extent):
+def rounded(coords, rounds, reach):
+    """A closed ring with its corners cut `rounds` times, at most `reach` deep, so a name bends gently."""
+    pts = list(coords)[:-1]
+    for _ in range(rounds):
+        out = []
+        for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+            # Chaikin's quarter, but a long edge would pull the corner far off the border
+            t = min(0.25, reach / max(math.hypot(bx - ax, by - ay), 1e-9))
+            out += [(ax + t * (bx - ax), ay + t * (by - ay)), (bx - t * (bx - ax), by - t * (by - ay))]
+        pts = out
+    return pts + pts[:1]
+
+
+def border(polygon, extent, simplify_px=SIMPLIFY_PX, rounds=0):
     """Rings of `polygon` around the tile, clockwise on screen, so the area is on their right."""
     reach = BUFFER_PX * extent / TILE_PX
     window = box(-reach, -reach, extent + reach, extent + reach)
     rings = []
-    smooth = polygon.simplify(SIMPLIFY_PX * extent / TILE_PX, preserve_topology=True)
+    smooth = polygon.simplify(simplify_px * extent / TILE_PX, preserve_topology=True)
     for part in lift.polygons(smooth):
         # y points down: shapely's counter-clockwise exterior is clockwise on screen
         p = orient(part, 1.0)
-        rings += [LineString(p.exterior.coords)] + [LineString(h.coords) for h in p.interiors]
+        rings += [LineString(rounded(r.coords, rounds, reach / 2)) for r in [p.exterior, *p.interiors]]
     kept = [seg for ring in rings for seg in lines(ring.intersection(window)) if seg.length > 0]
     return MultiLineString(kept) if kept else None
 
 
 class Borders:
-    def __init__(self, reader, gz, source, classes, name):
+    def __init__(self, reader, gz, source, classes, name, labelled):
         self.reader, self.gz = reader, gz
-        self.source, self.classes, self.name = source, classes, name
+        self.source, self.classes, self.name, self.labelled = source, classes, name, labelled
         self.memo = {}
 
     def areas(self, z, x, y):
@@ -115,9 +139,16 @@ class Borders:
         features = []
         for fid, pieces in parts.items():
             # the neighbours' buffers overlap; their union is the area without the cut edges
-            line = border(unary_union(pieces), extent)
+            area = unary_union(pieces)
+            props = border_properties(own[fid][0])
+            line = border(area, extent)
             if line is not None:
-                features.append({"geometry": line, "id": fid, "properties": {"class": border_class(own[fid][0])}})
+                features.append({"geometry": line, "id": fid, "properties": props})
+            straight = (
+                border(area, extent, LABEL_SIMPLIFY_PX, LABEL_ROUNDS) if self.labelled and props.get("name") else None
+            )
+            if straight is not None:
+                features.append({"geometry": straight, "id": fid, "properties": {**props, "label": 1}})
         if not features:
             return b""
         return mapbox_vector_tile.encode(
@@ -156,7 +187,7 @@ def main():
                     layers.append(
                         {
                             "id": b.name,
-                            "fields": {"class": "String"},
+                            "fields": {"class": "String", "name": "String", "label": "Number"},
                             "minzoom": args.from_z,
                             "maxzoom": header["max_zoom"],
                         }

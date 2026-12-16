@@ -20,6 +20,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Element | Mapy.com | Style | Ours | Ticket |
 |---|---|---|---|---|
 | CHKO, national park | from z13 a see-through band inside the border with crisp edges, ~19 px at z13, ~18 px at z15, ~12 px at z17.5: a strong green next to the border, then a paler one, both darker than the forest (`#739352`, `#97b27d` on `#b5cc9b`) | `park`, `park-fade` from z12, 65 % opacity, no blur; `area-borders.py` names a border by the title its area's name starts with, since Planetiler calls a CHKO `conservation` | follows | 564, 574, 701, 709 |
+| CHKO name | from z14 "CHKO Malé Karpaty" in green italics along the band, the title shortened | `park-band-name` from z13 along a smoothed copy of the border (`label: 1` in `park_border`, which carries the area's names), since the true border is too jagged to write on; `park-area-name` leaves those areas alone | follows | 709 |
 | Reserves (NPR, PR, PP, CHA) | from z14 a 2.5–4 px line `#90b862` with short ticks pointing inside, one every ~13 px at z14 and ~22 px at z16 | `park-outline`, `park-outline-teeth` from z13 | follows | 564 |
 | Natura 2000, buffer zones | not drawn | — | not drawn | 544 |
 | Protected-area name | `CHKO …` in green italics along the area | `park-name`, `park-area-name` | follows | |
