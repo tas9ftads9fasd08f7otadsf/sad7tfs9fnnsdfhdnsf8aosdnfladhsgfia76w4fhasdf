@@ -532,6 +532,19 @@ class ItalyGrid(unittest.TestCase):
         self.assertEqual(seen[1][seen[1].index("-tr") : seen[1].index("-tr") + 5], ["-tr", "1", "1", "-r", "average"])
         self.assertTrue(all(cmd[cmd.index("-a_srs") + 1] == "EPSG:25832" for cmd in seen))
 
+    def test_to_tif_floats_integer_tiles(self):
+        # 712 run 49914947141: a South Tyrol tile in integers failed PREDICTOR=3; every output is Float32
+        seen = []
+        net = mock.Mock(run=seen.append)
+        with tempfile.TemporaryDirectory() as d:
+            for res in (None, 1):
+                src = os.path.join(d, "5h717551440_DTM.raw.tif")
+                open(src, "w").close()
+                italy.to_tif(src, os.path.join(d, "5h717551440_DTM.tif"), net, res)
+        for cmd in seen:
+            self.assertEqual(cmd[cmd.index("-ot") + 1], "Float32")
+            self.assertIn("PREDICTOR=3", cmd)
+
     def build(self, box, listing):
         seen = {"wcs": [], "fetch": [], "tifs": [], "mosaics": [], "warp": None}
 

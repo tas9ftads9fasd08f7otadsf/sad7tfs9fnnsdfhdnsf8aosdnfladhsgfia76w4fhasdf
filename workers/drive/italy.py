@@ -137,6 +137,9 @@ def to_tif(src, dest, net, res=None):
             "-a_srs",
             f"EPSG:{SRC_EPSG}",
             *shrink,
+            # some of South Tyrol's WCS tiles come as integers, which PREDICTOR=3 refuses
+            "-ot",
+            "Float32",
             "-co",
             "COMPRESS=DEFLATE",
             "-co",
