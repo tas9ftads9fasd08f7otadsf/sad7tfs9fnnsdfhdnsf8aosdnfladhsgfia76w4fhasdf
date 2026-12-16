@@ -119,7 +119,9 @@ class MilitaryBorder(unittest.TestCase):
 
 
 class BorderClass(unittest.TestCase):
-    # 709 CHKO Malé Karpaty came from Planetiler as `conservation` and lost its band
+    # 709 713 CHKO Malé Karpaty came from Planetiler as `conservation` and lost its band;
+    # the worker imports its tile libraries first, which the stdlib job lacks
+    @needs("pmtiles", "mapbox_vector_tile", "shapely")
     def test_the_title_in_the_name_names_the_border(self):
         border = worker("tiles/area-borders.py")
         cases = [
@@ -188,7 +190,8 @@ class BorderClass(unittest.TestCase):
             [karpaty, {**karpaty, "label": 1}],
         )
 
-    # 711 the CHKO's name is written along its band, so the border carries the area's names
+    # 711 713 the CHKO's name is written along its band, so the border carries the area's names
+    @needs("pmtiles", "mapbox_vector_tile", "shapely")
     def test_the_border_keeps_only_the_class_and_the_names(self):
         border = worker("tiles/area-borders.py")
         cases = [
@@ -217,8 +220,8 @@ def sharpest(lines):
 
 
 class NameLine(unittest.TestCase):
-    # 711 a CHKO's name wasn't placed on its jagged border, past the label's maximum angle
-    @needs("shapely")
+    # 711 713 a CHKO's name wasn't placed on its jagged border, past the label's maximum angle
+    @needs("pmtiles", "mapbox_vector_tile", "shapely")
     def test_the_name_line_is_straighter_and_close_to_the_border(self):
         from shapely.geometry import Polygon
 
