@@ -1,6 +1,6 @@
 # Italy LiDAR for the terrain pipeline
 
-What Italy offers for `workers/drive/raw.py` (Data · Raw map data to Drive), checked in
+What Italy offers for `workers/drive/raw.py` (Data · LiDAR and aerial import to Drive), checked in
 December 2026. Italy has **no nationwide open LiDAR terrain model**: the ministry's 1 m model
 covers rivers, coasts and critical areas only, and full coverage comes region by region. For our
 maps the Alps matter first, and there two provinces publish whole-territory models a worker can

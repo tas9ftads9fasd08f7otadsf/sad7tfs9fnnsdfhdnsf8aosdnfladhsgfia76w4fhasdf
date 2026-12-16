@@ -79,8 +79,8 @@ class Sources(unittest.TestCase):
             self.assertEqual(len(seen), len(set(seen)))
 
     def test_workflow_offers_every_source(self):
-        # 687 710 a source missing from the dropdown could never be picked
-        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "raw-data-drive.yml")
+        # 687 710 714 a source missing from the dropdown could never be picked
+        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "lidar-aerial-drive.yml")
         with open(path, encoding="utf-8") as f:
             text = f.read()
         for src in raw.SOURCES:
@@ -95,14 +95,15 @@ class Sources(unittest.TestCase):
         self.assertEqual({s.kind for s in raw.SOURCES}, {"lidar", "aerial"})
 
     def test_workflow_streams_aerial_past_the_disk(self):
-        # 710 the workflow hands every step the aerial root, defaulting to its Drive folder
-        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "raw-data-drive.yml")
+        # 710 714 the workflow hands every step the aerial root, defaulting to its Drive folder
+        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "lidar-aerial-drive.yml")
         with open(path, encoding="utf-8") as f:
             text = f.read()
-        self.assertIn("name: Data · Raw map data to Drive", text)
+        self.assertIn("name: Data · LiDAR and aerial import to Drive", text)
         self.assertIn("vars.AERIAL_DRIVE_ROOT || '1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam'", text)
         self.assertEqual(text.count('--aerial-root="$AERIAL_ROOT"'), 3)
         self.assertNotIn("dem-drive.yml", text)
+        self.assertNotIn("raw-data-drive.yml", text)
 
     def test_czechia_takes_dmr5g(self):
         # 686 Czechia copies DMR 5G alone, the more precise model

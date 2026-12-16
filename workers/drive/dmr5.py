@@ -34,7 +34,7 @@ _DATA = os.path.join(os.path.dirname(_WORKERS), "config")
 ROOT_ID = "1ijMMNA52eyZlNzbYgDyntKF3f2ReQama"
 COUNTRY_NAMES = ("Slovakia", "Slovensko", "SK")
 
-# Austria's tiles, where Data · Raw map data to Drive puts them, in its own folder
+# Austria's tiles, where Data · LiDAR and aerial import to Drive puts them, in its own folder
 AUSTRIA_FOLDER = "1N1nyiZdpzBpgMiIEUiiDwVNyV8le63-H"
 AUSTRIA_RELEASE = "20250915"
 
@@ -299,7 +299,7 @@ def tiles_folder(creds):
         if found is None:
             raise SystemExit(
                 f'::error::{MODEL.label}: folder {fid} has no subfolder "{part}". Fill it with '
-                f"Data · Raw map data to Drive, or point {MODEL.env} at the tiles."
+                f"Data · LiDAR and aerial import to Drive, or point {MODEL.env} at the tiles."
             )
         fid = found
     return fid

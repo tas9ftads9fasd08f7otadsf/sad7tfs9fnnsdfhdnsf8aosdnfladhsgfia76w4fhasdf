@@ -1,4 +1,4 @@
-name: Data · Raw map data to Drive
+name: Data · LiDAR and aerial import to Drive
 
 # One country's raw map data, LiDAR terrain or aerial photos, copied to Drive,
 # the source picked in `source`: LiDAR into <root>/<country>/…, aerial photos
@@ -56,7 +56,7 @@ permissions:
 
 concurrency:
   # one run per source; a second start of it waits instead of copying the same files
-  group: raw-data-drive-${{ inputs.source }}
+  group: lidar-aerial-drive-${{ inputs.source }}
   cancel-in-progress: false
 
 jobs:
@@ -211,7 +211,7 @@ jobs:
         if: ${{ needs.copy.result == 'success' && inputs.chain && needs.copy.outputs.more == 'true' }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/raw-data-drive.yml/dispatches" \
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lidar-aerial-drive.yml/dispatches" \
             -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
             -f "inputs[chain]=true" -f "inputs[parallel]=$PARALLEL" -f "inputs[attempt]=1"
           echo "Started the next batch."
@@ -225,13 +225,13 @@ jobs:
           if [ "$N" -lt 3 ]; then
             # a passing outage at the source or Drive gets a minute to pass
             sleep 60
-            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/raw-data-drive.yml/dispatches" \
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lidar-aerial-drive.yml/dispatches" \
               -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
               -f "inputs[chain]=$CHAIN" -f "inputs[parallel]=$PARALLEL" -f "inputs[attempt]=$(( N + 1 ))"
             echo "Attempt $N failed; started attempt $(( N + 1 )) of 3."
             exit 0
           fi
-          export TITLE="Raw map data to Drive fails: $SOURCE"
+          export TITLE="LiDAR and aerial import to Drive fails: $SOURCE"
           # issues may be off in the repository (HTTP 410): then nothing is open
           OPEN=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
             --jq '[.[] | select(.pull_request == null and .title == env.TITLE)][0].number // empty' 2>/dev/null || true)
@@ -240,7 +240,7 @@ jobs:
               -f body="It failed three times in a row again: $RUN" >/dev/null
             echo "Failed three times; added the run to issue #$OPEN."
           else
-            BODY="*Data · Raw map data to Drive* failed three times in a row copying **$SOURCE**, so its chain stopped.
+            BODY="*Data · LiDAR and aerial import to Drive* failed three times in a row copying **$SOURCE**, so its chain stopped.
 
           Last run: $RUN
 
