@@ -7,8 +7,9 @@ name: Data · LiDAR terrain to Drive
 # reported in an issue. A cancelled run starts nothing, so cancelling the
 # running one stops the chain; DEM_DRIVE_STOP=true stops every chain at its
 # next run. Running it again carries on where Drive ends. A `… grid` source
-# builds one 50 km EPSG:3035 cell a run from Czech points, Polish or Italian sheets,
-# laid out like Austria's tiles, so builds read every country the same way.
+# builds 50 km EPSG:3035 cells from Czech points, Polish or Italian sheets, laid
+# out like Austria's tiles, so builds read every country the same way; a run
+# builds `parallel` of them at once, each on a runner of its own.
 
 on:
   workflow_dispatch:
@@ -30,6 +31,11 @@ on:
         required: false
         default: true
         type: boolean
+      parallel:
+        description: "Grid cells built at once, each on its own runner (1–10)"
+        required: false
+        default: "4"
+        type: string
       attempt:
         description: "Leave at 1; a retry of a failed run raises it"
         required: false
@@ -49,12 +55,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  copy:
-    name: A batch to Drive
+  # a grid's cells are built on several runners at once, one each; a copied source keeps one
+  plan:
+    name: Runners
     if: ${{ vars.DEM_DRIVE_STOP != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      count: ${{ steps.n.outputs.count }}
+      shards: ${{ steps.n.outputs.shards }}
+    steps:
+      - name: How many runners
+        id: n
+        env:
+          PARALLEL: ${{ inputs.parallel }}
+          GRID: ${{ endsWith(inputs.source, 'grid') }}
+        run: |
+          set -euo pipefail
+          N=1
+          if [ "$GRID" = true ]; then
+            N="${PARALLEL:-4}"
+            case "$N" in
+              [1-9]|10) ;;
+              *) echo "::error::parallel must be a whole number from 1 to 10, not \"$N\"."; exit 1 ;;
+            esac
+          fi
+          echo "count=$N" >> "$GITHUB_OUTPUT"
+          echo "shards=[$(seq -s, 0 $(( N - 1 )))]" >> "$GITHUB_OUTPUT"
+          echo "$N runner(s)."
+
+  copy:
+    name: A batch to Drive (runner ${{ matrix.shard }})
+    needs: plan
     runs-on: ubuntu-latest
     # a grid cell is built in the run: a Polish one downloads ~14 GB and warps 2.5 G cells
     timeout-minutes: 300
+    strategy:
+      # a runner that fails leaves the others' cells to finish; the retry builds only what's missing
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    # every runner works out the same `more` for the whole run
+    outputs:
+      more: ${{ steps.next.outputs.more }}
     env:
       GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
       DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
@@ -63,6 +106,8 @@ jobs:
       ROOT: ${{ vars.DEM_DRIVE_ROOT || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
       SOURCE: ${{ inputs.source }}
       ATTEMPT: ${{ inputs.attempt }}
+      SHARD: ${{ matrix.shard }}
+      SHARDS: ${{ needs.plan.outputs.count }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -108,7 +153,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 workers/drive/lidar.py --next --source="$SOURCE" --root="$ROOT" \
-            --batch-file=batch.tsv --output="$GITHUB_OUTPUT"
+            --batch-file=batch.tsv --output="$GITHUB_OUTPUT" --shard="$SHARD" --shards="$SHARDS"
 
       - name: Copy the batch to Drive and check it there
         if: ${{ steps.next.outputs.count != '0' }}
@@ -117,23 +162,54 @@ jobs:
           python3 workers/drive/lidar.py --copy --source="$SOURCE" --root="$ROOT" \
             --batch-file=batch.tsv --out=dl
 
-      - name: Start the next batch
-        if: ${{ success() && inputs.chain && steps.next.outputs.more == 'true' }}
+      - name: Summary
+        if: ${{ always() }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ steps.next.outputs.count }}
+          LEFT: ${{ steps.next.outputs.left }}
+          MORE: ${{ steps.next.outputs.more }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          set -uo pipefail
+          {
+            echo "## $SOURCE to Drive"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| this runner | ${COUNT:-?} files, runner $(( SHARD + 1 )) of $SHARDS, attempt ${ATTEMPT:-1} of 3 |"
+            echo "| not on Drive before this run | ${LEFT:-?} |"
+            echo "| next | $([ "${MORE:-}" = true ] && echo "another batch" || echo "nothing") |"
+            echo "| outcome | $OUTCOME |"
+            echo
+            echo "Cancel the running run to stop the chain; run the workflow again to carry on."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # after every runner: the next run, or a retry of a failed one
+  chain:
+    name: Next run, or retry
+    needs: [plan, copy]
+    # cancelled() is true for a cancelled run, so a cancel starts nothing
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: ${{ inputs.source }}
+      ATTEMPT: ${{ inputs.attempt }}
+      CHAIN: ${{ inputs.chain }}
+      PARALLEL: ${{ inputs.parallel }}
+    steps:
+      - name: Start the next batch
+        if: ${{ needs.copy.result == 'success' && inputs.chain && needs.copy.outputs.more == 'true' }}
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dem-drive.yml/dispatches" \
             -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
-            -f "inputs[chain]=true" -f "inputs[attempt]=1"
+            -f "inputs[chain]=true" -f "inputs[parallel]=$PARALLEL" -f "inputs[attempt]=1"
           echo "Started the next batch."
 
-      # failure() is false for a cancelled run, so a cancel is never retried
       - name: Retry, or report after the third failure
-        if: ${{ failure() }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CHAIN: ${{ inputs.chain }}
+        if: ${{ needs.copy.result == 'failure' }}
         run: |
           set -euo pipefail
           N=$(( ${ATTEMPT:-1} ))
@@ -143,7 +219,7 @@ jobs:
             sleep 60
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dem-drive.yml/dispatches" \
               -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
-              -f "inputs[chain]=$CHAIN" -f "inputs[attempt]=$(( N + 1 ))"
+              -f "inputs[chain]=$CHAIN" -f "inputs[parallel]=$PARALLEL" -f "inputs[attempt]=$(( N + 1 ))"
             echo "Attempt $N failed; started attempt $(( N + 1 )) of 3."
             exit 0
           fi
@@ -173,25 +249,3 @@ jobs:
               } >> "$GITHUB_STEP_SUMMARY"
             fi
           fi
-
-      - name: Summary
-        if: ${{ always() }}
-        env:
-          COUNT: ${{ steps.next.outputs.count }}
-          LEFT: ${{ steps.next.outputs.left }}
-          MORE: ${{ steps.next.outputs.more }}
-          OUTCOME: ${{ job.status }}
-        run: |
-          set -uo pipefail
-          {
-            echo "## $SOURCE to Drive"
-            echo
-            echo "| | |"
-            echo "|---|---|"
-            echo "| this run | ${COUNT:-?} files, attempt ${ATTEMPT:-1} of 3 |"
-            echo "| not on Drive before this run | ${LEFT:-?} |"
-            echo "| next | $([ "${MORE:-}" = true ] && echo "another batch" || echo "nothing") |"
-            echo "| outcome | $OUTCOME |"
-            echo
-            echo "Cancel the running run to stop the chain; run the workflow again to carry on."
-          } >> "$GITHUB_STEP_SUMMARY"
