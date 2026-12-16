@@ -7,7 +7,7 @@ name: Data · LiDAR terrain to Drive
 # reported in an issue. A cancelled run starts nothing, so cancelling the
 # running one stops the chain; DEM_DRIVE_STOP=true stops every chain at its
 # next run. Running it again carries on where Drive ends. A `… grid` source
-# builds one 50 km EPSG:3035 cell a run from Czech points or Polish sheets,
+# builds one 50 km EPSG:3035 cell a run from Czech points, Polish or Italian sheets,
 # laid out like Austria's tiles, so builds read every country the same way.
 
 on:
@@ -24,6 +24,7 @@ on:
           - "Poland · GUGiK NMT 1 m LiDAR"
           - "Czechia · ČÚZK DMR 5G → 2 m grid"
           - "Poland · GUGiK NMT 1 m → grid"
+          - "Italy · Trentino and South Tyrol → 1 m grid"
       chain:
         description: "Go on with the next batch until everything is on Drive"
         required: false
