@@ -498,8 +498,8 @@ class Engine(unittest.TestCase):
         self.assertEqual(self.next_on(0, 1, cells=2, build=False)[1], ["count=2", "left=2", "more=false"])
 
     def test_workflow_runs_runners(self):
-        # 707 710 the workflow hands each runner its place, and every next run keeps the runner count
-        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "raw-data-drive.yml")
+        # 707 710 714 the workflow hands each runner its place, and every next run keeps the runner count
+        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "lidar-aerial-drive.yml")
         with open(path, encoding="utf-8") as f:
             text = f.read()
         self.assertIn('--shard="$SHARD" --shards="$SHARDS"', text)

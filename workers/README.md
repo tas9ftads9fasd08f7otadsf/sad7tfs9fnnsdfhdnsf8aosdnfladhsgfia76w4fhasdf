@@ -1719,7 +1719,7 @@ Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
 | (Poľsko, bez regiónu) | – | `nmtpl`: GUGiK NMT 1 m, 161 buniek v EPSG:3035 | `Poland/NMT 1 m grid` pod koreňom |
 | (Taliansko, bez regiónu) | – | `itdtm`: Trentino a Južné Tirolsko, 13 buniek 1 m v EPSG:3035 | `Italy/DTM 1 m grid` pod koreňom |
 
-`dmr5g`, `nmtpl` a `itdtm` sú mriežky, ktoré postaví *Data · Raw map data to Drive*
+`dmr5g`, `nmtpl` a `itdtm` sú mriežky, ktoré postaví *Data · LiDAR and aerial import to Drive*
 (zdroje `… grid`); české bunky sú na Drive celé.
 Všetky štyri dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`) sa čítajú rovnako, majú
 vlastné sklady (`dem-<model>`, `dem-<model>-area`, `dem-slope-<model>`) a
@@ -1735,7 +1735,7 @@ Premenné `DMR5_FOLDER` a `BEV_FOLDER` presmerujú model do iného priečinka.
 
 #### Surové dáta krajín na Drive: LiDAR a letecké snímky
 
-Workflow *Data · Raw map data to Drive* (predtým *LiDAR terrain to Drive*)
+Workflow *Data · LiDAR and aerial import to Drive* (predtým *LiDAR terrain to Drive*, potom *Raw map data to Drive*)
 skopíruje na Drive surové dáta krajiny vybranej v `source`: LiDAR terén alebo
 letecké snímky (ďalšie voľby: `chain`, a `attempt`, ktoré nechať na 1).
 LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
@@ -1789,7 +1789,7 @@ každý overí veľkosťou zo zdroja a md5 stiahnutého súboru; kópiu, ktorá
 neprejde, zmaže, aby ju ďalší beh skopíroval znova. Až potom spustí ďalší beh
 toho istého zdroja. **Nové spustenie pokračuje tam, kde Drive končí** (44 z 55
 hotových → 45.). Spadnutý beh sa po minúte **dvakrát zopakuje**; tretie
-zlyhanie otvorí issue *Raw map data to Drive fails: <zdroj>*, alebo do už
+zlyhanie otvorí issue *LiDAR and aerial import to Drive fails: <zdroj>*, alebo do už
 otvoreného pridá odkaz na beh. Zrušený beh nič nespustí, takže **reťaz zastaví
 zrušenie bežiaceho behu**; `DEM_DRIVE_STOP=true` zastaví každú reťaz pri
 ďalšom behu.
