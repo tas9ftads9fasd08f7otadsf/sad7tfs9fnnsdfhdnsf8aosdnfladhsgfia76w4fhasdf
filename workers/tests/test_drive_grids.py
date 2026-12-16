@@ -245,6 +245,94 @@ class PolandGrid(unittest.TestCase):
         self.assertEqual(seen["warp"], (["1_b.asc.vrt", "2_a.asc.vrt"], 1, None))
         self.assertEqual(sorted(seen["translate"]), ["EPSG:2177", "EPSG:2180"])
 
+    def xyz(self, text, name="s.xyz", zipped=False):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        path = os.path.join(d.name, name + (".zip" if zipped else ""))
+        if zipped:
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr(name, text)
+        else:
+            with open(path, "w") as f:
+                f.write(text)
+        with open(poland.xyz_grid(path, path + ".asc")) as f:
+            return f.read()
+
+    def test_xyz_grid_partial_sheet(self):
+        # 702 GUGiK's partial sheet: points by column, Y rising mid-column, a hole; GDAL refused it
+        text = "10.5 21.5 3.1\n11.5 22.5 3.2\n11.5 21.5 3.3\n11.5 20.5 3.4\n12.5 22.5 3.5\n12.5 20.5 3.6\n"
+        self.assertEqual(
+            self.xyz(text),
+            "ncols 3\nnrows 3\nxllcorner 10.0\nyllcorner 20.0\ncellsize 1\nNODATA_value -9999\n"
+            "-9999 3.2 3.5\n3.1 3.3 -9999\n-9999 3.4 3.6\n",
+        )
+
+    def test_xyz_grid_cases(self):
+        # 702 one point, blank lines, a zipped sheet, a repeated point (the last wins)
+        head = "ncols 1\nnrows 1\nxllcorner 0.0\nyllcorner 0.0\ncellsize 1\nNODATA_value -9999\n"
+        for name, text, zipped, body in [
+            ("one point", "0.5 0.5 7\n", False, "7\n"),
+            ("blank lines", "\n0.5 0.5 7\n\n", False, "7\n"),
+            ("zipped", "0.5 0.5 7\n", True, "7\n"),
+            ("repeated", "0.5 0.5 7\n0.5 0.5 8\n", False, "8\n"),
+            ("no newline", "0.5 0.5 -1.25", False, "-1.25\n"),
+        ]:
+            with self.subTest(name):
+                self.assertEqual(self.xyz(text, zipped=zipped), head + body)
+
+    def test_xyz_grid_refuses(self):
+        # 702 an empty sheet, a broken line and a point off the 1 m grid stop the run
+        for name, text in [
+            ("empty", ""),
+            ("blank only", "\n\n"),
+            ("two columns", "1.5 2.5\n"),
+            ("not a number", "1.5 2.5 x\n"),
+            ("off the grid", "0.5 0.5 1\n1.0 0.5 1\n"),
+        ]:
+            with self.subTest(name), self.assertRaises(SystemExit):
+                self.xyz(text)
+
+    def build_one(self, url, fails):
+        """build_cell on one sheet whose first translation `fails` decides; the inputs translated."""
+        seen = []
+
+        class Net:
+            remote_size = staticmethod(lambda url: 1)
+
+            @staticmethod
+            def fetch(url, path, size):
+                with zipfile.ZipFile(path, "w") as z:
+                    z.writestr("s.xyz", "0.5 1.5 1\n0.5 0.5 2\n")
+
+            @staticmethod
+            def run(cmd):
+                seen.append(os.path.basename(cmd[-2]))
+                if fails and len(seen) == 1:
+                    raise RuntimeError("gdal_translate failed (1): Ungridded dataset")
+                open(cmd[-1], "wb").close()
+
+            warp_cell = staticmethod(lambda parts, dest, n, e, res, epsg: open(dest, "wb").close())
+            log = staticmethod(lambda msg: None)
+
+        rows = [{"sheet": "a", "system": "PL-2000:S6", "date": "2019-01-01", "url": url}]
+        with (
+            tempfile.TemporaryDirectory() as work,
+            mock.patch.object(poland.grid50, "envelope", return_value=(0, 0, 1, 1)),
+            mock.patch.object(poland, "cell_sheets", return_value=rows),
+        ):
+            poland.build_cell(poland.cell_names()[0], work, Net)
+        return seen
+
+    def test_build_regrids_a_refused_xyz(self):
+        # 702 an XYZ sheet GDAL refuses is gridded here and translated again; one it reads is not
+        self.assertEqual(self.build_one("https://o.test/1_a.xyz.zip", True), ["s.xyz", "1_a.xyz.zip.asc"])
+        self.assertEqual(self.build_one("https://o.test/1_a.xyz.zip", False), ["s.xyz"])
+
+    def test_build_other_failure_stops(self):
+        # 702 a refused ASCII grid is no XYZ to regrid, so its failure stops the run
+        with mock.patch.object(poland, "inner", return_value="/x/a.asc"), self.assertRaises(RuntimeError):
+            self.build_one("https://o.test/1_a.asc", True)
+
     def test_build_no_sheets(self):
         # 691 a listed cell the index finds empty stops the run
         with (
