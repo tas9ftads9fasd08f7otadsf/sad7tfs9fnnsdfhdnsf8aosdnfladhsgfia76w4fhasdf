@@ -1746,11 +1746,19 @@ premenná `DEM_DRIVE_ROOT`) a súbory idú do `<koreň>/<krajina>/<produkt>/`.
 | Poland · GUGiK NMT 1 m LiDAR | ~56 000 listov 1 m (ASCII grid), PL-1992/PL-2000, voľne, ~1,8 TB | `<koreň>/Poland/NMT 1 m LiDAR/` | ≤ 500 súborov, ≤ 12 GB |
 | Czechia · ČÚZK DMR 5G → 2 m grid | 49 buniek 50 km v EPSG:3035, `CZ_DMR5G_CRS3035RES50000mN…E….tif` | `<koreň>/Czech/DMR5G 2 m grid/` | 1 bunka |
 | Poland · GUGiK NMT 1 m → grid | 161 buniek 50 km v EPSG:3035, `PL_NMT_CRS3035RES50000mN…E….tif` | `<koreň>/Poland/NMT 1 m grid/` | 1 bunka |
+| Italy · Trentino and South Tyrol → 1 m grid | 13 buniek 50 km v EPSG:3035, `IT_DTM_CRS3035RES50000mN…E….tif`; Trentino 0,5 m (CC BY 4.0), Južné Tirolsko 2,5 m a 0,5 m v obciach (CC0) | `<koreň>/Italy/DTM 1 m grid/` | 1 bunka |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
 0,5 m), z každého najnovšia verzia; zoznam dáva WFS skorowidz GUGiK, každý
 rok vlastná vrstva.
+
+Z Talianska len dve provincie, ktoré dávajú celé územie na stiahnutie
+skriptom (rozbor: `docs/italy-lidar.md`). Trentino: 25 201 listov ASCII
+0,5 m z adresára SIAT, každý hneď spriemerovaný na 1 m. Južné Tirolsko:
+WCS provincie, 2,5 m po 10 km dlaždiciach, nad tým 0,5 m (obce a doliny)
+po 2,5 km, spriemerované na 1 m. Bunka maľuje 2,5 m, potom 0,5 m, navrch
+listy Trentina; všetko v EPSG:25832.
 
 Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto. Beh
 vezme súbory, ktoré Drive nemá práve raz, stiahne ich s nadväzovaním, nahrá a

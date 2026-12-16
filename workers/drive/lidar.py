@@ -37,6 +37,7 @@ folder = load("drive_folder", "folder.py")
 austria = load("drive_austria", "austria.py")
 czech = load("drive_czech", "czech.py")
 poland = load("drive_poland", "poland.py")
+italy = load("drive_italy", "italy.py")
 
 
 @dataclass(frozen=True)
@@ -114,6 +115,18 @@ SOURCES = (
         700_000_000_000,
         "GUGiK NMT 1 m from laser scanning, the newest of each sheet, EPSG:3035, free to use",
         build=poland.build_cell,
+    ),
+    Source(
+        "italy-grid",
+        "Italy · Trentino and South Tyrol → 1 m grid",
+        "Italy",
+        ("DTM 1 m grid",),
+        lambda: [(n, "") for n in italy.cell_names()],
+        6_000_000_000,
+        50_000_000_000,
+        "LiDAR DTM of the Provincia autonoma di Trento (0.5 m, CC BY 4.0) and of the "
+        "Provincia autonoma di Bolzano (2.5 m and 0.5 m, CC0 1.0), EPSG:3035",
+        build=italy.build_cell,
     ),
 )
 

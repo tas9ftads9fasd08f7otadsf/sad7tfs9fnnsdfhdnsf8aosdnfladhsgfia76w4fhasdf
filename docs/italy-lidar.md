@@ -10,9 +10,9 @@ fetch unattended.
 
 | Area | Model | Grid | Coverage | CRS | Licence | Fetch | Verdict |
 |---|---|---|---|---|---|---|---|
-| Trentino (PAT) | LiDAR PAT 2014, 2018 flights | 0.5 m | whole province | EPSG:25832 | CC BY 4.0 | open directory, per sheet | **take first** |
-| South Tyrol (BZ) | DGM 2,5 m | 2.5 m | whole province | EPSG:25832 | not confirmed | WCS 2.0.1 | **take, licence first** |
-| South Tyrol (BZ) | DTM 0,5 m | 0.5 m | settlements, ~20 % | EPSG:25832 | not confirmed | WCS 2.0.1 | over the 2.5 m |
+| Trentino (PAT) | LiDAR PAT 2014, 2018 flights | 0.5 m | whole province | EPSG:25832 | CC BY 4.0 | open directory, per sheet | **taken** |
+| South Tyrol (BZ) | DGM 2,5 m | 2.5 m | whole province | EPSG:25832 | CC0 1.0 | WCS 2.0.1 | **taken** |
+| South Tyrol (BZ) | DTM 0,5 m | 0.5 m | settlements, ~20 % | EPSG:25832 | CC0 1.0 | WCS 2.0.1 | **taken**, over the 2.5 m |
 | Friuli Venezia Giulia | LIDAR RAFVG 2017–2020 | 0.5 m | whole region | RDN2008/TM33 | regional open licence | Eagle.fvg web map | manual only |
 | Valle d'Aosta | DTM 2005/2008 aggregato | 2 m | whole region | EPSG:23032 | CC BY | web download app | manual only |
 | Toscana | LiDAR 2019–2021 | 1 m | most of the region | ETRF2000 | CC BY | Geoscopio cartoteca | later |
@@ -44,10 +44,10 @@ fetch unattended.
   - `p_bz-Elevation__DigitalTerrainModel-EtschAdige-0.2m-2024`: the Adige valley only.
 - A 1 km × 1 km `GetCoverage` with `subset=E(…)&subset=N(…)&format=image/tiff` returned a
   400 × 400 GeoTIFF in a few seconds, so a cell can be read in tiles without a sheet index.
-- Licence: a third party names CC0 1.0, the province's catalogue (Geokatalog) was down when
-  checked. Confirm it there or with cartografia@provincia.bz.it before copying.
-- Fit: build cells from the 2.5 m model at 2 m (like Czechia's grid), the 0.5 m settlement
-  model painted over it where present.
+- Licence CC0 1.0, in the province's own metadata records of both models (Geokatalog).
+- Along the border with Trentino the 2.5 m model holds a strip of coarse fill that is no LiDAR,
+  up to 20 m off Trentino's sheets; inside the province it agrees with the 0.5 m model (0.2 m).
+- Fit: tiles of 10 km (2.5 m) and 2.5 km (0.5 m) in 5–35 s each, the 0.5 m averaged to 1 m.
 
 ## The other regions
 
@@ -69,10 +69,10 @@ fetch unattended.
 
 ## Proposal
 
-1. Trentino as a `… → grid` source: sheet index from the directory listing, sheets warped into
-   50 km EPSG:3035 cells at 1 m, a new tiled model (`dmr5.py` `MODELS`) beside `nmtpl`.
-2. South Tyrol once its licence is confirmed: cells from the WCS, 2.5 m under 0.5 m.
-3. Friuli and Valle d'Aosta only if their portals turn out to have a direct file index; ask the
+1. Done: one source, `Italy · Trentino and South Tyrol → 1 m grid` (`workers/drive/italy.py`),
+   13 cells of 50 km in EPSG:3035 at 1 m: South Tyrol's 2.5 m, its 0.5 m over it, Trentino's
+   sheets on top, so Trentino replaces the border fill. Next a tiled model in `dmr5.py`.
+2. Friuli and Valle d'Aosta only if their portals turn out to have a direct file index; ask the
    regions. MASE PST only to fill rivers and coasts outside the Alps.
 
 ## Sources
