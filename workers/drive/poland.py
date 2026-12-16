@@ -192,6 +192,53 @@ def inner(path):
     return f"/vsizip/{path}/{member}"
 
 
+def _lines(path):
+    if not path.lower().endswith(".zip"):
+        with open(path, encoding="ascii") as f:
+            yield from f
+        return
+    with zipfile.ZipFile(path) as z:
+        member = next(m for m in z.namelist() if m.lower().endswith((".xyz", ".txt")))
+        with z.open(member) as f:
+            for line in f:
+                yield line.decode("ascii")
+
+
+def xyz_grid(path, dest, step=GRID_M, nodata="-9999"):
+    """A sheet's XYZ points, in any order and with holes, as an ASCII grid; holes become nodata."""
+    points = []
+    for number, line in enumerate(_lines(path), 1):
+        parts = line.split()
+        if not parts:
+            continue
+        try:
+            x, y, z = float(parts[0]), float(parts[1]), parts[2]
+            float(z)
+        except (ValueError, IndexError):
+            raise SystemExit(f"::error::{os.path.basename(path)} line {number} is no X Y Z point: {line.strip()!r}")
+        points.append((x, y, z))
+    if not points:
+        raise SystemExit(f"::error::{os.path.basename(path)} holds no points.")
+    x0 = min(p[0] for p in points)
+    y1 = max(p[1] for p in points)
+    cells = {}
+    for x, y, z in points:
+        col, row = (x - x0) / step, (y1 - y) / step
+        if abs(col - round(col)) > 1e-6 or abs(row - round(row)) > 1e-6:
+            raise SystemExit(f"::error::{os.path.basename(path)} has point {x} {y} off its {step} m grid.")
+        cells[round(row), round(col)] = z
+    cols = max(c for _, c in cells) + 1
+    rows = max(r for r, _ in cells) + 1
+    with open(dest, "w", encoding="ascii") as out:
+        # the points are cell centres, the grid's corner lies half a cell out
+        out.write(f"ncols {cols}\nnrows {rows}\n")
+        out.write(f"xllcorner {x0 - step / 2}\nyllcorner {y1 - (rows - 0.5) * step}\n")
+        out.write(f"cellsize {step}\nNODATA_value {nodata}\n")
+        for r in range(rows):
+            out.write(" ".join(cells.get((r, c), nodata) for c in range(cols)) + "\n")
+    return dest
+
+
 def build_cell(name, work, net):
     """One 50 km cell: its newest LiDAR sheets downloaded and warped into a 1 m COG, newer on top."""
     _prefix, n, e = grid50.parse(name)
@@ -206,7 +253,15 @@ def build_cell(name, work, net):
         path = os.path.join(src, os.path.basename(urllib.parse.urlsplit(row["url"]).path))
         net.fetch(row["url"], path, net.remote_size(row["url"]))
         vrt = path + ".vrt"
-        net.run(["gdal_translate", "-q", "-of", "VRT", "-a_srs", f"EPSG:{epsg_of(row['system'])}", inner(path), vrt])
+        grid = inner(path)
+        translate = ["gdal_translate", "-q", "-of", "VRT", "-a_srs", f"EPSG:{epsg_of(row['system'])}"]
+        try:
+            net.run([*translate, grid, vrt])
+        except RuntimeError:
+            # GDAL's XYZ driver wants a whole rectangle in row order; partial sheets give neither
+            if not grid.lower().endswith((".xyz", ".txt")):
+                raise
+            net.run([*translate, xyz_grid(path, path + ".asc"), vrt])
         return vrt
 
     # gdalwarp paints later inputs over earlier ones, so the newest sheet wins an overlap
