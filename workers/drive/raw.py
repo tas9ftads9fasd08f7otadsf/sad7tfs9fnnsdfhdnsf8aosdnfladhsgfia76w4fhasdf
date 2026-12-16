@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""A country's LiDAR terrain copied to Drive a batch of files a run, each checked there by size and md5.
+"""A country's raw map data, LiDAR terrain or aerial photos, copied to Drive a batch a run, checked by md5.
 
-python3 workers/drive/lidar.py --check --source=austria --root=<id>
-python3 workers/drive/lidar.py --next --source=austria --root=<id> --batch-file=b.txt --output=o.txt
-python3 workers/drive/lidar.py --copy --source=austria --root=<id> --batch-file=b.txt
+python3 workers/drive/raw.py --check --source=austria --root=<id> --aerial-root=<id>
+python3 workers/drive/raw.py --next --source=austria --root=<id> --batch-file=b.txt --output=o.txt
+python3 workers/drive/raw.py --copy --source=austria --root=<id> --batch-file=b.txt
 """
 
 import argparse
@@ -58,6 +58,10 @@ class Source:
     build: object = None
     # files a run builds; a built cell takes long, so few go in one run
     per_run: int = 1
+    # `lidar` goes under --root, `aerial` under --aerial-root
+    kind: str = "lidar"
+    # bytes one run copies of a source streamed straight to Drive; 0 copies through the disk
+    stream_bytes: int = 0
 
 
 # a new country is an adapter listing `(name, url)` and an entry here
@@ -128,6 +132,30 @@ SOURCES = (
         "Provincia autonoma di Bolzano (2.5 m and 0.5 m, CC0 1.0), EPSG:3035",
         build=italy.build_cell,
     ),
+    Source(
+        "austria-aerial",
+        "Austria · BEV orthophoto 20 cm (aerial)",
+        "Austria",
+        ("BEV DOP 20 cm",),
+        lambda: austria.ortho_files(),
+        28_000_000_000,
+        490_000_000_000,
+        "BEV Digitales Orthophoto (DOP) RGB 20 cm, the newest flight of each block, CC BY 4.0 (© BEV)",
+        kind="aerial",
+        stream_bytes=80_000_000_000,
+    ),
+    Source(
+        "czechia-aerial",
+        "Czechia · ČÚZK orthophoto (aerial)",
+        "Czech",
+        ("ČÚZK Ortofoto",),
+        lambda: czech.ortho_files(),
+        300_000_000,
+        1_000_000_000_000,
+        "ČÚZK Ortofoto ČR, JPEG map sheets in S-JTSK, CC BY 4.0 (© ČÚZK)",
+        kind="aerial",
+        stream_bytes=40_000_000_000,
+    ),
 )
 
 MAX_FILES = 500
@@ -136,6 +164,8 @@ MAX_BYTES = 12_000_000_000
 CHUNK = 8 * 1024 * 1024
 TRIES = 6
 JOBS = 8
+# a stream holds one 32 MiB upload block in memory
+STREAMS = 4
 
 
 def log(msg):
@@ -201,6 +231,56 @@ def fetch(url, dest, size, opener=urllib.request.urlopen, sleep=time.sleep):
         raise SystemExit(f"::error::{os.path.basename(dest)}: {got} bytes downloaded, the source says {size}.")
     os.replace(part, dest)
     return size
+
+
+def read_range(url, start, length, opener=urllib.request.urlopen, sleep=time.sleep):
+    """Exactly `length` bytes of the source from `start`, retried after a drop."""
+    for attempt in range(1, TRIES + 1):
+        req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{start + length - 1}"})
+        try:
+            with opener(req, timeout=120) as resp:
+                # a 200 is the whole file, so only its head is the asked block
+                if resp.status != 206 and start:
+                    raise SystemExit(f"::error::The source ignores Range for {url}; it can't be streamed.")
+                body = resp.read(length)
+            if len(body) == length:
+                return body
+            log(f"  {url}: {len(body)} of {length} bytes at {start}, attempt {attempt}")
+        except (OSError, urllib.error.URLError) as exc:
+            log(f"  {url}: attempt {attempt} at {start} broke off: {exc}")
+        sleep(min(2**attempt, 60))
+    raise SystemExit(f"::error::{url}: no {length} bytes at {start} in {TRIES} attempts.")
+
+
+class Hashed:
+    """A reader that hashes each byte once, in order, however often Drive asks for a block again."""
+
+    def __init__(self, read):
+        self.read_block, self.md5, self.done = read, hashlib.md5(), 0
+
+    def __call__(self, start, length):
+        body = self.read_block(start, length)
+        if start > self.done:
+            raise RuntimeError(f"block at {start} skips bytes {self.done}–{start - 1}; the md5 can't follow")
+        if start + len(body) > self.done:
+            self.md5.update(body[self.done - start :])
+            self.done = start + len(body)
+        return body
+
+    def hexdigest(self):
+        return self.md5.hexdigest()
+
+
+def stream(creds, src, fid, item, opener=urllib.request.urlopen):
+    """One file from the source straight into Drive, block by block; `(name, size, md5)`."""
+    name, url, size = item[0], item[1], int(item[2])
+    hashed = Hashed(lambda start, length: read_range(url, start, length, opener))
+    # a twin or a broken copy from before goes first, so one copy is left
+    folder.delete_named(creds, fid, name)
+    folder.upload_stream(creds, hashed, size, name, fid, src.note)
+    if hashed.done != size:
+        raise RuntimeError(f"{name}: {hashed.done} of {size} bytes went to Drive")
+    return name, size, hashed.hexdigest()
 
 
 def run(cmd):
@@ -339,6 +419,15 @@ def base_of(src, root):
     return src.base or root
 
 
+def root_of(src, args):
+    """The root folder of the source's kind."""
+    root = args.aerial_root if src.kind == "aerial" else args.root
+    if not root:
+        flag = "--aerial-root" if src.kind == "aerial" else "--root"
+        raise SystemExit(f"::error::{src.label} needs {flag}, the Drive folder its countries go in.")
+    return root
+
+
 def target(creds, src, root):
     """The folder the source's files go into, made when missing."""
     parts = list(src.path) if src.base else [src.country, *src.path]
@@ -363,7 +452,7 @@ def do_check(args):
     about = auth.api_get(creds, "/drive/v3/about?fields=user(emailAddress),storageQuota(limit,usage)")
     who = (about.get("user") or {}).get("emailAddress") or "?"
     log(f"signed in as {who}")
-    fid = folder.folder_id(base_of(src, args.root))
+    fid = folder.folder_id(base_of(src, root_of(src, args)))
     try:
         info = auth.api_get(
             creds,
@@ -391,7 +480,7 @@ def do_next(args):
     if args.shards > 1 and not src.build:
         raise SystemExit(f"::error::{src.label} is copied by one runner; only a grid builds on several.")
     creds = creds_or_die()
-    fid = target(creds, src, args.root)
+    fid = target(creds, src, root_of(src, args))
     files = src.files()
     urls = dict(files)
     todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files)
@@ -404,7 +493,8 @@ def do_next(args):
     else:
         with ThreadPoolExecutor(JOBS) as pool:
             sizes = list(pool.map(lambda n: remote_size(urls[n]), todo))
-        batch = cut([(n, urls[n], s) for n, s in zip(todo, sizes)], args.max_bytes)
+        budget = src.stream_bytes or args.max_bytes
+        batch = cut([(n, urls[n], s) for n, s in zip(todo, sizes)], budget)
     runner = f", runner {args.shard + 1} of {args.shards}" if args.shards > 1 else ""
     log(
         f"{src.label}: {len(files)} files, {left} not on Drive{runner}, this run copies {len(batch)} "
@@ -423,9 +513,25 @@ def do_next(args):
 def do_copy(args):
     src = source_or_die(args.source)
     creds = creds_or_die()
-    fid = target(creds, src, args.root)
+    fid = target(creds, src, root_of(src, args))
     with open(args.batch_file, encoding="utf-8") as f:
         batch = [line.rstrip("\n").split("\t") for line in f if line.strip()]
+    t0, sent = time.time(), []
+    if src.stream_bytes:
+        failed = 0
+        with ThreadPoolExecutor(STREAMS) as pool:
+            jobs = [(item[0], pool.submit(stream, creds, src, fid, item)) for item in batch]
+            for i, (name, job) in enumerate(jobs, 1):
+                # a file that fails leaves the others to finish and be checked
+                try:
+                    done = job.result()
+                except (SystemExit, RuntimeError, OSError, auth.AuthError) as exc:
+                    failed += 1
+                    log(f"::error::{name}: {exc}")
+                    continue
+                sent.append(done)
+                log(f"  {i}/{len(batch)} on Drive: {name}, {done[1] / 1e9:.2f} GB, {time.time() - t0:.0f} s")
+        return checked(creds, src, fid, sent) or (1 if failed else 0)
     before = copies_in(folder.listing(creds, fid)[0])
 
     def download(item):
@@ -438,7 +544,6 @@ def do_copy(args):
         fetch(url, path, int(size))
         return path
 
-    t0, sent = time.time(), []
     # downloads run ahead in threads, a build alone; uploads stay in this one, sharing the token
     with ThreadPoolExecutor(1 if src.build else JOBS) as pool:
         for i, path in enumerate(pool.map(download, batch), 1):
@@ -452,6 +557,11 @@ def do_copy(args):
             sent.append((name, size, md5))
             if i % 50 == 0 or i == len(batch) or size > 1e9:
                 log(f"  {i}/{len(batch)} on Drive, {time.time() - t0:.0f} s")
+    return checked(creds, src, fid, sent)
+
+
+def checked(creds, src, fid, sent):
+    """1 when a copy on Drive is not its file, deleting it so the next run copies it again."""
     after = copies_in(folder.listing(creds, fid, extra="md5Checksum")[0])
     bad = 0
     for name, size, md5 in sent:
@@ -474,7 +584,8 @@ def main(argv=None):
     what.add_argument("--next", action="store_true", help="pick the next batch")
     what.add_argument("--copy", action="store_true", help="copy the batch to Drive and check it there")
     ap.add_argument("--source", required=True, help="a key or the workflow's label")
-    ap.add_argument("--root", default="", help="the Drive root folder, a link or an id")
+    ap.add_argument("--root", default="", help="the Drive folder of LiDAR's countries, a link or an id")
+    ap.add_argument("--aerial-root", default="", help="the Drive folder of aerial photos' countries")
     ap.add_argument("--max-files", type=int, default=MAX_FILES)
     ap.add_argument("--max-bytes", type=int, default=MAX_BYTES)
     ap.add_argument("--batch-file", default="batch.tsv")

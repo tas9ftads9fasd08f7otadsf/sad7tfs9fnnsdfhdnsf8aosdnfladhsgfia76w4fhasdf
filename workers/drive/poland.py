@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GUGiK's 1 m terrain sheets of Poland measured by laser scanning, as `(name, url)` for `lidar.py`."""
+"""GUGiK's 1 m terrain sheets of Poland measured by laser scanning, as `(name, url)` for `raw.py`."""
 
 import importlib.util
 import os

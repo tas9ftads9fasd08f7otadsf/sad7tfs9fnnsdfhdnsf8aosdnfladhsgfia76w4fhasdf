@@ -14,6 +14,14 @@ def feed(product, sheets):
     )
 
 
+def ortho_feed(sheets):
+    return "".join(
+        f"<id>https://atom.cuzk.gov.cz/ORTOFOTO/datasetFeeds/CZ-00025712-CUZK_ORTOFOTO_{s}.xml</id>" for s in sheets
+    )
+
+
+ORTHO = [f"WRTO24.{2024 + i % 2}.AB{i // 100:03d}{i % 100:02d}" for i in range(czech.MIN_ORTHO_SHEETS)]
+
 SHEETS = [f"{300 + i // 1000}_{5000 + i % 1000}" for i in range(czech.MIN_SHEETS)]
 
 
@@ -74,6 +82,48 @@ class Feed(unittest.TestCase):
         self.assertEqual(len(files), len(SHEETS))
         first = sorted(SHEETS)[0]
         self.assertEqual(files[0], (f"{first}.zip", czech.sheet_url("DMR5G", first)))
+
+
+class Ortho(unittest.TestCase):
+    def test_sheets_sorted_and_once(self):
+        # 710 a sheet listed twice is copied once, in a stable order
+        got = czech.ortho_sheets_in(ortho_feed(list(reversed(ORTHO)) + ORTHO[:2]))
+        self.assertEqual(got, sorted(ORTHO))
+
+    def test_short_codes_count(self):
+        # 710 sheets with two-letter codes (`WRTO24.2025.AS91`) are sheets too
+        got = czech.ortho_sheets_in(ortho_feed(ORTHO + ["WRTO24.2025.AS91"]))
+        self.assertIn("WRTO24.2025.AS91", got)
+
+    def test_short_or_empty_feed(self):
+        # 710 a truncated feed must not read as a smaller country
+        for text in (ortho_feed(ORTHO[:-1]), "", feed("DMR5G", SHEETS)):
+            with self.subTest(size=len(text)), self.assertRaises(SystemExit):
+                czech.ortho_sheets_in(text)
+
+    def test_files(self):
+        # 710 each sheet's zip as ČÚZK serves it, named as on Drive
+        files = czech.ortho_files(ortho_feed(ORTHO))
+        self.assertEqual(len(files), len(ORTHO))
+        first = sorted(ORTHO)[0]
+        self.assertEqual(files[0], (f"{first}.zip", f"https://openzu.cuzk.gov.cz/opendata/ORTOFOTO/{first}.zip"))
+
+    def test_reads_the_ortofoto_feed(self):
+        # 710 the sheets come from the Ortofoto feed, not a LiDAR one
+        with mock.patch.object(czech, "read_feed", return_value=ortho_feed(ORTHO)) as read:
+            self.assertEqual(len(czech.ortho_files()), len(ORTHO))
+        self.assertEqual(read.call_args.kwargs["url"], "https://atom.cuzk.gov.cz/ORTOFOTO/ORTOFOTO.xml")
+
+    def test_read_feed_at_another_url(self):
+        # 710 read_feed fetches the address it is given instead of the product's LiDAR feed
+        asked = []
+
+        def opener(req, timeout=None):
+            asked.append(req.full_url)
+            return io.BytesIO(b"<feed/>")
+
+        czech.read_feed("ORTOFOTO", opener, sleep=lambda s: None, url=czech.ORTHO_FEED)
+        self.assertEqual(asked, [czech.ORTHO_FEED])
 
 
 if __name__ == "__main__":

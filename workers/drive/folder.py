@@ -11,6 +11,7 @@ Usage:
     python3 workers/drive/folder.py --folder=<URL or id> --list
     python3 workers/drive/folder.py --folder=<URL or id> --out=dl
 """
+
 import argparse
 import importlib.util
 import json
@@ -68,9 +69,11 @@ def folder_id(text):
             return got[0]
     if re.fullmatch(r"[-\w]{10,}", text):
         return text
-    raise SystemExit(f"::error::No Drive folder id can be read from \"{text}\". "
-                     f"Expecting a link like "
-                     f"https://drive.google.com/drive/folders/<id> or an id.")
+    raise SystemExit(
+        f'::error::No Drive folder id can be read from "{text}". '
+        f"Expecting a link like "
+        f"https://drive.google.com/drive/folders/<id> or an id."
+    )
 
 
 def resolve_shortcut(creds, f, rel):
@@ -79,23 +82,30 @@ def resolve_shortcut(creds, f, rel):
     det = f.get("shortcutDetails") or {}
     tid = det.get("targetId")
     if not tid:
-        return f, (f"{rel} (a shortcut without a target – deleted or "
-                   f"inaccessible to this account)")
+        return f, (f"{rel} (a shortcut without a target – deleted or inaccessible to this account)")
     if det.get("targetMimeType") == FOLDER_MIME:
         return dict(f, id=tid, mimeType=FOLDER_MIME), ""
     try:
         target = auth.file_info(creds, tid)
-    except Exception as exc:                        # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001
         return f, f"{rel} (the shortcut target {tid} can't be asked for: {exc})"
     if target.get("name") and target["name"] != f.get("name"):
-        print(f"::warning::Shortcut \"{rel}\" points to a file of another "
-              f"name \"{target['name']}\". A tile's name promises which area "
-              f"it holds – check it really is that tile, or leave the folder "
-              f"out.", flush=True)
+        print(
+            f'::warning::Shortcut "{rel}" points to a file of another '
+            f'name "{target["name"]}". A tile\'s name promises which area '
+            f"it holds – check it really is that tile, or leave the folder "
+            f"out.",
+            flush=True,
+        )
     # `size`, `ownedByMe` and id from the target: the cap hangs on the target's owner
-    return dict(f, id=tid, size=target.get("size"),
-                ownedByMe=target.get("ownedByMe"),
-                mimeType=target.get("mimeType", ""), shortcutDetails=det), ""
+    return dict(
+        f,
+        id=tid,
+        size=target.get("size"),
+        ownedByMe=target.get("ownedByMe"),
+        mimeType=target.get("mimeType", ""),
+        shortcutDetails=det,
+    ), ""
 
 
 def listing(creds, fid, depth=0, prefix="", extra=""):
@@ -104,11 +114,12 @@ def listing(creds, fid, depth=0, prefix="", extra=""):
     out, skipped, token = [], [], ""
     while True:
         q = urllib.parse.quote(f"'{fid}' in parents and trashed = false")
-        path = (f"/drive/v3/files?q={q}&pageSize=1000&orderBy=folder,name"
-                f"&supportsAllDrives=true&includeItemsFromAllDrives=true"
-                f"&fields=nextPageToken,files(id,name,size,mimeType,ownedByMe,"
-                f"shortcutDetails(targetId,targetMimeType)"
-                + (f",{extra}" if extra else "") + ")")
+        path = (
+            f"/drive/v3/files?q={q}&pageSize=1000&orderBy=folder,name"
+            f"&supportsAllDrives=true&includeItemsFromAllDrives=true"
+            f"&fields=nextPageToken,files(id,name,size,mimeType,ownedByMe,"
+            f"shortcutDetails(targetId,targetMimeType)" + (f",{extra}" if extra else "") + ")"
+        )
         if token:
             path += "&pageToken=" + urllib.parse.quote(token)
         data = auth.api_get(creds, path)
@@ -124,17 +135,23 @@ def listing(creds, fid, depth=0, prefix="", extra=""):
                 if depth >= MAX_DEPTH:
                     skipped.append(f"{rel}/ (nested deeper than {MAX_DEPTH})")
                     continue
-                sub, sub_skipped = listing(creds, f["id"], depth + 1, rel + "/",
-                                           extra)
+                sub, sub_skipped = listing(creds, f["id"], depth + 1, rel + "/", extra)
                 out += sub
                 skipped += sub_skipped
                 continue
             if f.get("size") is None:
                 skipped.append(f"{rel} ({f.get('mimeType', '?')})")
                 continue
-            out.append({"id": f["id"], "name": name, "path": rel,
-                        "size": int(f["size"]), "owned": bool(f.get("ownedByMe")),
-                        "raw": f})
+            out.append(
+                {
+                    "id": f["id"],
+                    "name": name,
+                    "path": rel,
+                    "size": int(f["size"]),
+                    "owned": bool(f.get("ownedByMe")),
+                    "raw": f,
+                }
+            )
         token = data.get("nextPageToken") or ""
         if not token:
             return out, skipped
@@ -161,9 +178,11 @@ class Progress:
             return
         self.last = now
         rate = self.done / max(now - self.t0, 1e-6)
-        line = (f"    [{(now - self.t0) / 60:5.1f} min] {label}: "
-                f"{human(self.done)} of {human(self.total)} "
-                f"({rate / 1e6:.1f} MB/s)")
+        line = (
+            f"    [{(now - self.t0) / 60:5.1f} min] {label}: "
+            f"{human(self.done)} of {human(self.total)} "
+            f"({rate / 1e6:.1f} MB/s)"
+        )
         # near-zero speed would give thousands of minutes – worse than nothing
         if rate > 1e5 and self.done < self.total:
             line += f", ~{(self.total - self.done) / rate / 60:.0f} min left"
@@ -179,7 +198,7 @@ def fetch(pool, item, dest, progress):
         return 0
     part = dest + ".part"
     have = os.path.getsize(part) if os.path.exists(part) else 0
-    if have > item["size"]:                 # a foreign leftover or a changed file
+    if have > item["size"]:  # a foreign leftover or a changed file
         have = 0
     if have:
         print(f"    resuming from {human(have)}", flush=True)
@@ -207,33 +226,36 @@ UPLOAD_CHUNK = 32 * 1024 * 1024
 RETRY_STATUS = (408, 429, 500, 502, 503, 504)
 SESSION_GONE = (404, 410)
 
-UPLOAD_PATH = ("/upload/drive/v3/files?uploadType=resumable"
-               "&supportsAllDrives=true&fields=id,name,size")
+UPLOAD_PATH = "/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,name,size"
 
 
 def find_folder(creds, parent, name):
     """The id of subfolder `name` in `parent`, or None."""
     q = urllib.parse.quote(
-        f"'{parent}' in parents and trashed = false and "
-        f"mimeType = '{FOLDER_MIME}' and name = '{name}'")
-    data = auth.api_get(creds, f"/drive/v3/files?q={q}&pageSize=10"
-                               f"&supportsAllDrives=true"
-                               f"&includeItemsFromAllDrives=true"
-                               f"&fields=files(id,name)")
+        f"'{parent}' in parents and trashed = false and mimeType = '{FOLDER_MIME}' and name = '{name}'"
+    )
+    data = auth.api_get(
+        creds,
+        f"/drive/v3/files?q={q}&pageSize=10"
+        f"&supportsAllDrives=true"
+        f"&includeItemsFromAllDrives=true"
+        f"&fields=files(id,name)",
+    )
     files = data.get("files") or []
     return files[0]["id"] if files else None
 
 
 def files_named(creds, parent, name):
     """Files named `name` in a folder – Drive allows duplicates."""
-    q = urllib.parse.quote(
-        f"'{parent}' in parents and trashed = false and name = '{name}'")
-    data = auth.api_get(creds, f"/drive/v3/files?q={q}&pageSize=100"
-                               f"&supportsAllDrives=true"
-                               f"&includeItemsFromAllDrives=true"
-                               f"&fields=files(id,name,size,mimeType,createdTime)")
-    return [f for f in (data.get("files") or [])
-            if f.get("mimeType") != FOLDER_MIME]
+    q = urllib.parse.quote(f"'{parent}' in parents and trashed = false and name = '{name}'")
+    data = auth.api_get(
+        creds,
+        f"/drive/v3/files?q={q}&pageSize=100"
+        f"&supportsAllDrives=true"
+        f"&includeItemsFromAllDrives=true"
+        f"&fields=files(id,name,size,mimeType,createdTime)",
+    )
+    return [f for f in (data.get("files") or []) if f.get("mimeType") != FOLDER_MIME]
 
 
 def ids_in(creds, parent):
@@ -241,9 +263,11 @@ def ids_in(creds, parent):
     out, token = {}, ""
     while True:
         q = urllib.parse.quote(f"'{parent}' in parents and trashed = false")
-        path = (f"/drive/v3/files?q={q}&pageSize=1000"
-                f"&supportsAllDrives=true&includeItemsFromAllDrives=true"
-                f"&fields=nextPageToken,files(id,name,mimeType)")
+        path = (
+            f"/drive/v3/files?q={q}&pageSize=1000"
+            f"&supportsAllDrives=true&includeItemsFromAllDrives=true"
+            f"&fields=nextPageToken,files(id,name,mimeType)"
+        )
         if token:
             path += "&pageToken=" + urllib.parse.quote(token)
         data = auth.api_get(creds, path)
@@ -282,8 +306,7 @@ def upload_clobber(creds, path, name, parent, description=""):
     for duplicate in extra:
         auth.api_delete(creds, duplicate)
     if extra:
-        print(f"    deleted a duplicate of the name ({len(extra)}×)",
-              flush=True)
+        print(f"    deleted a duplicate of the name ({len(extra)}×)", flush=True)
     return fid, len(old)
 
 
@@ -310,11 +333,13 @@ def ensure_folder(creds, parent, name):
     hit = find_folder(creds, parent, name)
     if hit:
         return hit
-    data = auth.api_call(creds, "POST",
-                         "/drive/v3/files?supportsAllDrives=true&fields=id,name",
-                         {"name": name, "mimeType": FOLDER_MIME,
-                          "parents": [parent]})
-    print(f"    folder \"{name}\" made", flush=True)
+    data = auth.api_call(
+        creds,
+        "POST",
+        "/drive/v3/files?supportsAllDrives=true&fields=id,name",
+        {"name": name, "mimeType": FOLDER_MIME, "parents": [parent]},
+    )
+    print(f'    folder "{name}" made', flush=True)
     return data["id"]
 
 
@@ -334,19 +359,14 @@ def upload(creds, path, name, parent, description="", tries=4):
     """A file to Drive by resumable upload (survives a network drop). Returns the id."""
     size = os.path.getsize(path)
     meta = json.dumps({"name": name, "parents": [parent], **_meta(description)})
-    return _send(creds, path, size, name,
-                 lambda: _session(creds, meta, size, "POST", UPLOAD_PATH),
-                 tries)
+    return _send(creds, path, size, name, lambda: _session(creds, meta, size, "POST", UPLOAD_PATH), tries)
 
 
 def update(creds, path, fid, name="", description="", tries=4):
     """Overwrite an existing file's content – id, name and sharing stay (PATCH)."""
     size = os.path.getsize(path)
     meta = json.dumps(_meta(description))
-    return _send(creds, path, size, name or fid,
-                 lambda: _session(creds, meta, size, "PATCH",
-                                  _update_path(fid)),
-                 tries)
+    return _send(creds, path, size, name or fid, lambda: _session(creds, meta, size, "PATCH", _update_path(fid)), tries)
 
 
 def _meta(description):
@@ -354,16 +374,16 @@ def _meta(description):
     return {
         # `appProperties` cap a value at 124 B, cache keys are longer
         "description": description,
-        "appProperties": {
-            "repo": os.environ.get("GITHUB_REPOSITORY", ""),
-            "run": os.environ.get("GITHUB_RUN_ID", "")},
+        "appProperties": {"repo": os.environ.get("GITHUB_REPOSITORY", ""), "run": os.environ.get("GITHUB_RUN_ID", "")},
     }
 
 
 def _update_path(fid):
-    return (f"/upload/drive/v3/files/{urllib.parse.quote(fid)}"
-            f"?uploadType=resumable&supportsAllDrives=true"
-            f"&fields=id,name,size")
+    return (
+        f"/upload/drive/v3/files/{urllib.parse.quote(fid)}"
+        f"?uploadType=resumable&supportsAllDrives=true"
+        f"&fields=id,name,size"
+    )
 
 
 def _session(creds, meta, size, method, path):
@@ -376,78 +396,85 @@ def _session(creds, meta, size, method, path):
     return parts.netloc, parts.path + (("?" + parts.query) if parts.query else "")
 
 
-def _send(creds, path, size, name, open_session, tries):
-    """Send a file in blocks into a resumable session. Returns the id."""
+def upload_stream(creds, read, size, name, parent, description="", tries=4):
+    """`size` bytes `read(start, length)` hands out, to Drive without a file on disk. Returns the id."""
+    meta = json.dumps({"name": name, "parents": [parent], **_meta(description)})
+    return _send(creds, None, size, name, lambda: _session(creds, meta, size, "POST", UPLOAD_PATH), tries, read)
+
+
+def _send(creds, path, size, name, open_session, tries, read=None):
+    """Send a file, or what `read(start, length)` gives, in blocks into a resumable session."""
+    if read is None:
+        with open(path, "rb") as f:
+            return _send_blocks(creds, size, name, open_session, tries, lambda start, n: (f.seek(start), f.read(n))[1])
+    return _send_blocks(creds, size, name, open_session, tries, read)
+
+
+def _send_blocks(creds, size, name, open_session, tries, read):
     host, upath = open_session()
     progress = Progress(size)
     sent = 0
     attempt = 0
-    with open(path, "rb") as f:
-        while sent < size:
-            f.seek(sent)
-            body = f.read(min(UPLOAD_CHUNK, size - sent))
-            end = sent + len(body) - 1
-            try:
-                status, headers, _ = _put_chunk(host, upath, body, sent, end,
-                                                size, creds)
-            except Exception as exc:                # noqa: BLE001
-                attempt += 1
-                if attempt >= tries:
-                    raise RuntimeError(
-                        f"The Drive upload failed on all {tries} tries "
-                        f"({exc}). {human(sent)} of {human(size)} are saved.")
-                sent, fid = _after_drop(host, upath, size, creds, sent,
-                                        attempt, str(exc))
-                if fid:
-                    return fid
-                continue
-            if status in (200, 201):
-                progress.add(len(body), name)
-                return json.loads(headers["_body"] or b"{}").get("id", "")
-            if status == 308:
-                sent = _resume_from(headers, sent + len(body))
-                progress.add(len(body), name)
-                attempt = 0
-                continue
-            if status in (401, 403) and attempt < tries:
-                # replace an expired token and try the same block again
-                attempt += 1
-                creds.renew(None)
-                continue
-            if status in SESSION_GONE and attempt < tries:
-                # a dropped session takes no more blocks
-                attempt += 1
-                print(f"  (HTTP {status}, Drive dropped the session) – "
-                      f"starting over, try {attempt}", flush=True)
-                host, upath = open_session()
-                sent = 0
-                progress = Progress(size)
-                continue
-            if status in RETRY_STATUS:
-                attempt += 1
-                if attempt >= tries:
-                    raise RuntimeError(
-                        f"{_upload_error(status, headers, name)} – on all "
-                        f"{tries} tries. {human(sent)} of {human(size)} "
-                        f"are saved.")
-                sent, fid = _after_drop(host, upath, size, creds, sent,
-                                        attempt, f"HTTP {status}")
-                if fid:
-                    return fid
-                continue
-            raise RuntimeError(_upload_error(status, headers, name))
-    raise RuntimeError("Drive didn't finish the upload – the last block got "
-                       "no 200/201 answer.")
+    while sent < size:
+        body = read(sent, min(UPLOAD_CHUNK, size - sent))
+        end = sent + len(body) - 1
+        try:
+            status, headers, _ = _put_chunk(host, upath, body, sent, end, size, creds)
+        except Exception as exc:  # noqa: BLE001
+            attempt += 1
+            if attempt >= tries:
+                raise RuntimeError(
+                    f"The Drive upload failed on all {tries} tries ({exc}). {human(sent)} of {human(size)} are saved."
+                )
+            sent, fid = _after_drop(host, upath, size, creds, sent, attempt, str(exc))
+            if fid:
+                return fid
+            continue
+        if status in (200, 201):
+            progress.add(len(body), name)
+            return json.loads(headers["_body"] or b"{}").get("id", "")
+        if status == 308:
+            sent = _resume_from(headers, sent + len(body))
+            progress.add(len(body), name)
+            attempt = 0
+            continue
+        if status in (401, 403) and attempt < tries:
+            # replace an expired token and try the same block again
+            attempt += 1
+            creds.renew(None)
+            continue
+        if status in SESSION_GONE and attempt < tries:
+            # a dropped session takes no more blocks
+            attempt += 1
+            print(f"  (HTTP {status}, Drive dropped the session) – starting over, try {attempt}", flush=True)
+            host, upath = open_session()
+            sent = 0
+            progress = Progress(size)
+            continue
+        if status in RETRY_STATUS:
+            attempt += 1
+            if attempt >= tries:
+                raise RuntimeError(
+                    f"{_upload_error(status, headers, name)} – on all "
+                    f"{tries} tries. {human(sent)} of {human(size)} "
+                    f"are saved."
+                )
+            sent, fid = _after_drop(host, upath, size, creds, sent, attempt, f"HTTP {status}")
+            if fid:
+                return fid
+            continue
+        raise RuntimeError(_upload_error(status, headers, name))
+    raise RuntimeError("Drive didn't finish the upload – the last block got no 200/201 answer.")
 
 
 def _after_drop(host, upath, size, creds, sent, attempt, why):
     """Wait and ask Drive how much it has. Returns `(from where, id if finished)`."""
     print(f"  ({why}) – trying again, try {attempt}", flush=True)
-    time.sleep(min(2 ** attempt, 20))
+    time.sleep(min(2**attempt, 20))
     # only Drive knows how much it has; a repeated block is dropped
     try:
         return _uploaded(host, upath, size, creds)
-    except Exception as exc:                        # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001
         print(f"  (Drive didn't say how much it has: {exc})", flush=True)
         return sent, None
 
@@ -458,9 +485,11 @@ def _upload_error(status, headers, where):
     if status == 403 and "insufficient" in str(reason or "").lower():
         return auth.scope_hint(str(reason))
     if status == 403:
-        return (f"Drive refused the write ({reason or f'HTTP {status}'}) for "
-                f"\"{where}\". Most often the account's disk is full or the "
-                f"right is read-only.")
+        return (
+            f"Drive refused the write ({reason or f'HTTP {status}'}) for "
+            f'"{where}". Most often the account\'s disk is full or the '
+            f"right is read-only."
+        )
     detail = f" ({reason})" if reason else ""
     return f"Drive returned HTTP {status} while uploading{detail}"
 
@@ -478,7 +507,7 @@ def _request(host, method, path, body, headers, timeout=300):
     finally:
         try:
             conn.close()
-        except Exception:                           # noqa: BLE001
+        except Exception:  # noqa: BLE001
             pass
 
 
@@ -488,20 +517,25 @@ def _post_session(creds, meta, size, method="POST", path=UPLOAD_PATH):
     last = 4
     for attempt in range(last + 1):
         status, head, _ = _request(
-            auth.API_HOST, method, path, meta.encode("utf-8"),
-            {"Authorization": "Bearer " + creds.token(),
-             "Content-Type": "application/json; charset=UTF-8",
-             "X-Upload-Content-Type": "application/octet-stream",
-             "X-Upload-Content-Length": str(size),
-             "User-Agent": drive.UA})
+            auth.API_HOST,
+            method,
+            path,
+            meta.encode("utf-8"),
+            {
+                "Authorization": "Bearer " + creds.token(),
+                "Content-Type": "application/json; charset=UTF-8",
+                "X-Upload-Content-Type": "application/octet-stream",
+                "X-Upload-Content-Length": str(size),
+                "User-Agent": drive.UA,
+            },
+        )
         if status in (200, 201):
             return head
         if status == 401 and attempt == 0:
             creds.renew(None)
             continue
         if status in RETRY_STATUS and attempt < last:
-            print(f"  (HTTP {status} opening the session) – trying again",
-                  flush=True)
+            print(f"  (HTTP {status} opening the session) – trying again", flush=True)
             time.sleep(min(2 ** (attempt + 1), 20))
             continue
         raise RuntimeError(_upload_error(status, head, "?"))
@@ -509,20 +543,34 @@ def _post_session(creds, meta, size, method="POST", path=UPLOAD_PATH):
 
 
 def _put_chunk(host, path, body, start, end, size, creds):
-    return _request(host, "PUT", path, body,
-                    {"Authorization": "Bearer " + creds.token(),
-                     "Content-Range": f"bytes {start}-{end}/{size}",
-                     "Content-Length": str(len(body)),
-                     "User-Agent": drive.UA})
+    return _request(
+        host,
+        "PUT",
+        path,
+        body,
+        {
+            "Authorization": "Bearer " + creds.token(),
+            "Content-Range": f"bytes {start}-{end}/{size}",
+            "Content-Length": str(len(body)),
+            "User-Agent": drive.UA,
+        },
+    )
 
 
 def _uploaded(host, path, size, creds):
     """How many bytes Drive has, and the id if it finished meanwhile."""
-    status, head, _ = _request(host, "PUT", path, b"",
-                               {"Authorization": "Bearer " + creds.token(),
-                                "Content-Range": f"bytes */{size}",
-                                "Content-Length": "0",
-                                "User-Agent": drive.UA})
+    status, head, _ = _request(
+        host,
+        "PUT",
+        path,
+        b"",
+        {
+            "Authorization": "Bearer " + creds.token(),
+            "Content-Range": f"bytes */{size}",
+            "Content-Length": "0",
+            "User-Agent": drive.UA,
+        },
+    )
     if status in (200, 201):
         return size, json.loads(head["_body"] or b"{}").get("id", "")
     if status != 308:
@@ -543,16 +591,13 @@ def _resume_from(headers, default):
 
 
 def main():
-    ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--folder", default="",
-                    help="a Drive folder URL or its id")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--folder", default="", help="a Drive folder URL or its id")
     ap.add_argument("--out", default="dl", help="where to download to")
-    ap.add_argument("--mode", action="store_true",
-                    help="print `auth` or `public` and stop – the one "
-                         "answer to \"can we sign in?\"")
-    ap.add_argument("--list", action="store_true",
-                    help="print what is in the folder, download nothing")
+    ap.add_argument(
+        "--mode", action="store_true", help='print `auth` or `public` and stop – the one answer to "can we sign in?"'
+    )
+    ap.add_argument("--list", action="store_true", help="print what is in the folder, download nothing")
     args = ap.parse_args()
 
     # a partial secret pair is an error: silently falling to the public limit is worse
@@ -563,19 +608,20 @@ def main():
         return 0
 
     if creds is None:
-        print("::error::A Drive folder can be listed only signed in (the "
-              "Drive API serves no anonymous requests), but the environment "
-              "has no owner token. Add the variable DRIVE_CLIENT and secrets "
-              "DRIVE_SECRET / DRIVE_REFRESH – the workflow \"Maintenance · "
-              "Drive sign-in\" (.github/workflows/drive-login.yml) makes them, "
-              "from a computer `python3 workers/drive/auth.py --login`.")
+        print(
+            "::error::A Drive folder can be listed only signed in (the "
+            "Drive API serves no anonymous requests), but the environment "
+            "has no owner token. Add the variable DRIVE_CLIENT and secrets "
+            'DRIVE_SECRET / DRIVE_REFRESH – the workflow "Maintenance · '
+            'Drive sign-in" (.github/workflows/drive-login.yml) makes them, '
+            "from a computer `python3 workers/drive/auth.py --login`."
+        )
         return 3
 
     fid = folder_id(args.folder)
     who = auth.whoami(creds)
     print(f"Drive read mode: {auth.describe(creds)}")
-    print(f"  account  {who.get('emailAddress', '?')} "
-          f"({who.get('displayName', '?')})")
+    print(f"  account  {who.get('emailAddress', '?')} ({who.get('displayName', '?')})")
     print(f"  details  from {creds.source}")
     print(f"  folder   {fid}")
 
@@ -584,31 +630,38 @@ def main():
         # what was skipped belongs to the same message
         for f in skipped:
             print(f"  skipped: {f}")
-        print(f"::error::Folder {fid} has not one downloadable file "
-              f"({len(skipped)} items skipped, see above). Does account "
-              f"{who.get('emailAddress', '?')} see it? The folder must be "
-              f"shared at least \"anyone with the link – viewer\".")
+        print(
+            f"::error::Folder {fid} has not one downloadable file "
+            f"({len(skipped)} items skipped, see above). Does account "
+            f"{who.get('emailAddress', '?')} see it? The folder must be "
+            f'shared at least "anyone with the link – viewer".'
+        )
         return 1
     total = sum(f["size"] for f in files)
     foreign = [f for f in files if not f["owned"]]
 
     # the plan before the costly part
-    print(f"\nPlan: {len(files)} files, {human(total)}, "
-          f"~{total / (EST_MB_S * 1e6) / 60:.0f} min estimated "
-          f"at {EST_MB_S:.0f} MB/s")
+    print(
+        f"\nPlan: {len(files)} files, {human(total)}, "
+        f"~{total / (EST_MB_S * 1e6) / 60:.0f} min estimated "
+        f"at {EST_MB_S:.0f} MB/s"
+    )
     for f in skipped:
         print(f"  skipping {f}")
     if foreign:
-        print(f"  NOTE: this account does NOT own {len(foreign)} of "
-              f"{len(files)} files. A shared foreign file has the public "
-              f"link's daily download cap – signing in doesn't raise it. So "
-              f"they are downloaded here once and stored; the map build "
-              f"doesn't reach Drive for them.")
+        print(
+            f"  NOTE: this account does NOT own {len(foreign)} of "
+            f"{len(files)} files. A shared foreign file has the public "
+            f"link's daily download cap – signing in doesn't raise it. So "
+            f"they are downloaded here once and stored; the map build "
+            f"doesn't reach Drive for them."
+        )
     if args.list:
         for f in files:
-            print(f"  {'own    ' if f['owned'] else 'foreign'}  "
-                  f"{human(f['size']):>9}  {f['path']}"
-                  + ("  (shortcut)" if f["raw"].get("shortcutDetails") else ""))
+            print(
+                f"  {'own    ' if f['owned'] else 'foreign'}  "
+                f"{human(f['size']):>9}  {f['path']}" + ("  (shortcut)" if f["raw"].get("shortcutDetails") else "")
+            )
         return 0
 
     pool = drive.Pool(creds=creds)
@@ -622,10 +675,12 @@ def main():
     # MEASURED AGAINST THE ESTIMATE, or the estimate above never gets fixed
     el = time.time() - t0
     rate = fresh / max(el, 1e-6) / 1e6
-    print(f"\nDone: {len(files)} files, {human(total)} "
-          f"({human(fresh)} of them downloaded in this run) "
-          f"in {el / 60:.1f} min, {rate:.1f} MB/s "
-          f"(the estimate assumed {EST_MB_S:.0f} MB/s)")
+    print(
+        f"\nDone: {len(files)} files, {human(total)} "
+        f"({human(fresh)} of them downloaded in this run) "
+        f"in {el / 60:.1f} min, {rate:.1f} MB/s "
+        f"(the estimate assumed {EST_MB_S:.0f} MB/s)"
+    )
     return 0
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trentino's and South Tyrol's LiDAR terrain built into 50 km EPSG:3035 cells for `lidar.py`."""
+"""Trentino's and South Tyrol's LiDAR terrain built into 50 km EPSG:3035 cells for `raw.py`."""
 
 import importlib.util
 import os
