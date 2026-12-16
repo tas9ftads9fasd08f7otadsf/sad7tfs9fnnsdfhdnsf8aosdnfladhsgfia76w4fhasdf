@@ -72,14 +72,14 @@ class AustriaFiles(unittest.TestCase):
         find.assert_not_called()
 
     def test_no_release_folder(self):
-        # 690 a release not copied yet stops the run with what to do
+        # 690 710 a release not copied yet stops the run with what to do
         with (
             mock.patch.dict(os.environ, {"BEV_FOLDER": ""}),
             mock.patch.object(dmr5.folder, "find_folder", return_value=None),
             self.assertRaises(SystemExit) as caught,
         ):
             dmr5.tiles_folder(object())
-        self.assertIn("LiDAR terrain to Drive", str(caught.exception))
+        self.assertIn("Raw map data to Drive", str(caught.exception))
 
     def ids(self, files):
         with (
@@ -200,7 +200,7 @@ class GridModels(unittest.TestCase):
             self.assertEqual(m.place, (dmr5.ROOT_ID, parts))
 
     def test_grid_names_match_the_converter(self):
-        # 693 a model's prefix is the one Data · LiDAR terrain to Drive names its cells with
+        # 693 a model's prefix is the one Data · Raw map data to Drive names its cells with
         czech = worker("drive/czech.py", name="drive_czech")
         poland = worker("drive/poland.py", name="drive_poland")
         self.assertTrue(czech.cell_names()[0].startswith(dmr5.MODELS["dmr5g"].tile_prefix))
@@ -219,7 +219,7 @@ class GridModels(unittest.TestCase):
         self.assertEqual([c.args[1:] for c in find.call_args_list], [(dmr5.ROOT_ID, "Czech"), ("CZ", "DMR5G 2 m grid")])
 
     def test_grid_not_built_yet(self):
-        # 693 a grid not built yet stops the run naming the workflow that builds it
+        # 693 710 a grid not built yet stops the run naming the workflow that builds it
         dmr5.use_model("nmtpl")
         with (
             mock.patch.dict(os.environ, {"NMTPL_FOLDER": ""}),
@@ -227,7 +227,7 @@ class GridModels(unittest.TestCase):
             self.assertRaises(SystemExit) as caught,
         ):
             dmr5.tiles_folder(object())
-        self.assertIn("LiDAR terrain to Drive", str(caught.exception))
+        self.assertIn("Raw map data to Drive", str(caught.exception))
 
     def test_only_the_models_tiles(self):
         # 693 a folder's other tiles don't join the model's mosaic

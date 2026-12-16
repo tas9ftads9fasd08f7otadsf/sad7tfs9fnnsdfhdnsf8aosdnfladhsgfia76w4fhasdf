@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ČÚZK's LiDAR terrain of Czechia (DMR 5G map sheets) as `(name, url)` for `lidar.py`."""
+"""ČÚZK's LiDAR terrain (DMR 5G) and aerial photos (Ortofoto ČR) of Czechia as `(name, url)` for `raw.py`."""
 
 import importlib.util
 import json
@@ -35,11 +35,11 @@ def sheets_in(feed, product):
     return found
 
 
-def read_feed(product, opener=urllib.request.urlopen, sleep=time.sleep):
+def read_feed(product, opener=urllib.request.urlopen, sleep=time.sleep, url=""):
     """The feed's text; it is 30 MB and ČÚZK is slow, so a dropped read is retried."""
     for attempt in range(1, TRIES + 1):
         try:
-            with opener(urllib.request.Request(feed_url(product)), timeout=300) as resp:
+            with opener(urllib.request.Request(url or feed_url(product)), timeout=300) as resp:
                 return resp.read().decode("utf-8")
         except OSError as exc:
             print(f"  feed read {attempt} broke off: {exc}", flush=True)
@@ -51,6 +51,29 @@ def files(product, feed=None):
     """Every sheet of a product with its download address, sorted."""
     text = read_feed(product) if feed is None else feed
     return [(f"{s}.zip", sheet_url(product, s)) for s in sheets_in(text, product)]
+
+
+ORTHO_FEED = "https://atom.cuzk.gov.cz/ORTOFOTO/ORTOFOTO.xml"
+# 16 301 sheets in 2026, each named by its flight year
+MIN_ORTHO_SHEETS = 15_000
+
+
+def ortho_sheets_in(feed):
+    """The Ortofoto ČR sheets the feed lists, as `WRTO24.2025.BENE09`, sorted; a short list is an error."""
+    found = sorted(set(re.findall(r"CUZK_ORTOFOTO_(WRTO\d+\.\d{4}\.[A-Z]+\d+)\.xml", feed)))
+    if len(found) < MIN_ORTHO_SHEETS:
+        raise SystemExit(
+            f"::error::ČÚZK's Ortofoto feed lists {len(found)} sheets, expecting over {MIN_ORTHO_SHEETS}. "
+            f"Is {ORTHO_FEED} whole?"
+        )
+    return found
+
+
+def ortho_files(feed=None):
+    """Every Ortofoto ČR sheet, a ZIP of JPEG and world files, with its download address."""
+    text = read_feed("ORTOFOTO", url=ORTHO_FEED) if feed is None else feed
+    base = "https://openzu.cuzk.gov.cz/opendata/ORTOFOTO"
+    return [(f"{s}.zip", f"{base}/{s}.zip") for s in ortho_sheets_in(text)]
 
 
 def _load(name, path):

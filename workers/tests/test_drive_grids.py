@@ -12,7 +12,7 @@ grid50 = worker("drive/grid50.py", name="drive_grid50")
 czech = worker("drive/czech.py", name="drive_czech")
 poland = worker("drive/poland.py", name="drive_poland")
 italy = worker("drive/italy.py", name="drive_italy")
-lidar = worker("drive/lidar.py", name="drive_lidar")
+raw = worker("drive/raw.py", name="drive_raw")
 
 
 def identity(points, src, dst):
@@ -614,27 +614,27 @@ class Engine(unittest.TestCase):
         # 691 the two grids are built, one cell a run, into their own folders
         # 704 and Italy's, the third
         for key, country in (("czechia-grid", "Czech"), ("poland-grid", "Poland"), ("italy-grid", "Italy")):
-            src = lidar.source_or_die(key)
+            src = raw.source_or_die(key)
             self.assertTrue(callable(src.build))
             self.assertEqual((src.country, src.per_run), (country, 1))
             self.assertTrue(all(url == "" for _, url in src.files()))
 
     def test_next_builds_without_sizes(self):
         # 691 a built source picks its cells without asking any server for a size
-        src = lidar.Source(
+        src = raw.Source(
             "g", "G", "Gland", ("P",), lambda: [("c1.tif", ""), ("c2.tif", "")], 1, 2, "n", build=lambda *a: ""
         )
         with (
             tempfile.TemporaryDirectory() as d,
-            mock.patch.object(lidar, "SOURCES", (src,)),
-            mock.patch.object(lidar.auth, "from_env", return_value=object()),
-            mock.patch.object(lidar.folder, "ensure_path", return_value="F"),
-            mock.patch.object(lidar.folder, "listing", return_value=([], [])),
-            mock.patch.object(lidar, "remote_size") as size,
+            mock.patch.object(raw, "SOURCES", (src,)),
+            mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.folder, "ensure_path", return_value="F"),
+            mock.patch.object(raw.folder, "listing", return_value=([], [])),
+            mock.patch.object(raw, "remote_size") as size,
             mock.patch("sys.stdout", io.StringIO()),
         ):
             batch, out = os.path.join(d, "b.tsv"), os.path.join(d, "o.txt")
-            lidar.main(
+            raw.main(
                 [
                     "--next",
                     "--source=g",
@@ -652,21 +652,19 @@ class Engine(unittest.TestCase):
     def next_on(self, shard, shards, cells=5, done=(), build=True):
         """`--next` of one runner: its batch file and its key=value lines."""
         names = [(f"c{i}.tif", "") for i in range(1, cells + 1)]
-        src = lidar.Source(
-            "g", "G", "Gland", ("P",), lambda: names, 1, 2, "n", build=(lambda *a: "") if build else None
-        )
+        src = raw.Source("g", "G", "Gland", ("P",), lambda: names, 1, 2, "n", build=(lambda *a: "") if build else None)
         listing = [{"id": n, "name": n, "path": n, "size": 1} for n in done]
         with (
             tempfile.TemporaryDirectory() as d,
-            mock.patch.object(lidar, "SOURCES", (src,)),
-            mock.patch.object(lidar.auth, "from_env", return_value=object()),
-            mock.patch.object(lidar.folder, "ensure_path", return_value="F"),
-            mock.patch.object(lidar.folder, "listing", return_value=(listing, [])),
-            mock.patch.object(lidar, "remote_size", return_value=1),
+            mock.patch.object(raw, "SOURCES", (src,)),
+            mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.folder, "ensure_path", return_value="F"),
+            mock.patch.object(raw.folder, "listing", return_value=(listing, [])),
+            mock.patch.object(raw, "remote_size", return_value=1),
             mock.patch("sys.stdout", io.StringIO()),
         ):
             batch, out = os.path.join(d, "b.tsv"), os.path.join(d, "o.txt")
-            lidar.main(
+            raw.main(
                 [
                     "--next",
                     "--source=g",
@@ -704,8 +702,8 @@ class Engine(unittest.TestCase):
         self.assertEqual(self.next_on(0, 1, cells=2, build=False)[1], ["count=2", "left=2", "more=false"])
 
     def test_workflow_runs_runners(self):
-        # 707 the workflow hands each runner its place, and every next run keeps the runner count
-        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "dem-drive.yml")
+        # 707 710 the workflow hands each runner its place, and every next run keeps the runner count
+        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "raw-data-drive.yml")
         with open(path, encoding="utf-8") as f:
             text = f.read()
         self.assertIn('--shard="$SHARD" --shards="$SHARDS"', text)
@@ -727,10 +725,10 @@ class Engine(unittest.TestCase):
             path = os.path.join(work, name)
             with open(path, "wb") as f:
                 f.write(b"abc")
-            built.append(net is lidar)
+            built.append(net is raw)
             return path
 
-        src = lidar.Source("g", "G", "Gland", ("P",), lambda: [], 1, 2, "n", build=build)
+        src = raw.Source("g", "G", "Gland", ("P",), lambda: [], 1, 2, "n", build=build)
         listing = [
             {
                 "id": "x",
@@ -743,17 +741,17 @@ class Engine(unittest.TestCase):
         uploads = []
         with (
             tempfile.TemporaryDirectory() as d,
-            mock.patch.object(lidar, "SOURCES", (src,)),
-            mock.patch.object(lidar.auth, "from_env", return_value=object()),
-            mock.patch.object(lidar.folder, "ensure_path", return_value="F"),
-            mock.patch.object(lidar.folder, "listing", side_effect=[([], []), (listing, [])]),
-            mock.patch.object(lidar.folder, "upload", lambda c, p, n, parent, desc="": uploads.append(n)),
+            mock.patch.object(raw, "SOURCES", (src,)),
+            mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.folder, "ensure_path", return_value="F"),
+            mock.patch.object(raw.folder, "listing", side_effect=[([], []), (listing, [])]),
+            mock.patch.object(raw.folder, "upload", lambda c, p, n, parent, desc="": uploads.append(n)),
             mock.patch("sys.stdout", io.StringIO()),
         ):
             batch = os.path.join(d, "b.tsv")
             with open(batch, "w") as f:
                 f.write("c1.tif\t\t0\n")
-            code = lidar.main(
+            code = raw.main(
                 [
                     "--copy",
                     "--source=g",
@@ -766,24 +764,24 @@ class Engine(unittest.TestCase):
 
     def test_warp_cell(self):
         # 691 a cell is warped onto its exact 50 km square in EPSG:3035, as one COG
-        with mock.patch.object(lidar, "run") as run:
-            lidar.warp_cell(["a.tif", "b.tif"], "out.tif", 2950000, 4600000, 2, 3045)
+        with mock.patch.object(raw, "run") as run:
+            raw.warp_cell(["a.tif", "b.tif"], "out.tif", 2950000, 4600000, 2, 3045)
         cmd = run.call_args.args[0]
         te = cmd.index("-te")
         self.assertEqual(cmd[te + 1 : te + 5], ["4600000", "2950000", "4650000", "3000000"])
         self.assertEqual(cmd[cmd.index("-s_srs") + 1], "EPSG:3045")
         self.assertEqual(cmd[-3:], ["a.tif", "b.tif", "out.tif"])
         self.assertIn("COG", cmd)
-        with mock.patch.object(lidar, "run") as run:
-            lidar.warp_cell(["a.vrt"], "o.tif", 0, 0, 1, None)
+        with mock.patch.object(raw, "run") as run:
+            raw.warp_cell(["a.vrt"], "o.tif", 0, 0, 1, None)
         self.assertNotIn("-s_srs", run.call_args.args[0])
 
     def test_run_failure(self):
         # 691 a tool failing raises with the tail of what it said
         with self.assertRaises(RuntimeError) as caught:
-            lidar.run(["python3", "-c", "import sys; print('boom', file=sys.stderr); sys.exit(3)"])
+            raw.run(["python3", "-c", "import sys; print('boom', file=sys.stderr); sys.exit(3)"])
         self.assertIn("boom", str(caught.exception))
-        self.assertEqual(lidar.run(["python3", "-c", "print('ok')"]).strip(), "ok")
+        self.assertEqual(raw.run(["python3", "-c", "print('ok')"]).strip(), "ok")
 
 
 if __name__ == "__main__":

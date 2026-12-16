@@ -1719,7 +1719,7 @@ Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
 | (Poľsko, bez regiónu) | – | `nmtpl`: GUGiK NMT 1 m, 161 buniek v EPSG:3035 | `Poland/NMT 1 m grid` pod koreňom |
 | (Taliansko, bez regiónu) | – | `itdtm`: Trentino a Južné Tirolsko, 13 buniek 1 m v EPSG:3035 | `Italy/DTM 1 m grid` pod koreňom |
 
-`dmr5g`, `nmtpl` a `itdtm` sú mriežky, ktoré postaví *Data · LiDAR terrain to Drive*
+`dmr5g`, `nmtpl` a `itdtm` sú mriežky, ktoré postaví *Data · Raw map data to Drive*
 (zdroje `… grid`); české bunky sú na Drive celé.
 Všetky štyri dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`) sa čítajú rovnako, majú
 vlastné sklady (`dem-<model>`, `dem-<model>-area`, `dem-slope-<model>`) a
@@ -1733,12 +1733,15 @@ ortometrické, geoid sa neodčítava. Skaly čítajú sklon priamo z Drive a ukl
 ho do `dem-slope-bev`, nech sa kúsok na hranici nestretne so slovenským.
 Premenné `DMR5_FOLDER` a `BEV_FOLDER` presmerujú model do iného priečinka.
 
-#### LiDAR terén krajín na Drive
+#### Surové dáta krajín na Drive: LiDAR a letecké snímky
 
-Workflow *Data · LiDAR terrain to Drive* skopíruje na Drive model krajiny
-vybranej v `source` (ďalšie voľby: `chain`, a `attempt`, ktoré nechať na 1).
-Koreňový priečinok je pevný (`1ijMMNA52eyZlNzbYgDyntKF3f2ReQama`, prepíše ho
-premenná `DEM_DRIVE_ROOT`) a súbory idú do `<koreň>/<krajina>/<produkt>/`.
+Workflow *Data · Raw map data to Drive* (predtým *LiDAR terrain to Drive*)
+skopíruje na Drive surové dáta krajiny vybranej v `source`: LiDAR terén alebo
+letecké snímky (ďalšie voľby: `chain`, a `attempt`, ktoré nechať na 1).
+LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
+`DEM_DRIVE_ROOT`), letecké snímky do koreňa
+[`1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam`](https://drive.google.com/drive/folders/1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam)
+(prepíše ho `AERIAL_DRIVE_ROOT`); súbory idú do `<koreň>/<krajina>/<produkt>/`.
 
 | `source` | čo | kam | za beh |
 |---|---|---|---|
@@ -1748,6 +1751,8 @@ premenná `DEM_DRIVE_ROOT`) a súbory idú do `<koreň>/<krajina>/<produkt>/`.
 | Czechia · ČÚZK DMR 5G → 2 m grid | 49 buniek 50 km v EPSG:3035, `CZ_DMR5G_CRS3035RES50000mN…E….tif` | `<koreň>/Czech/DMR5G 2 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Poland · GUGiK NMT 1 m → grid | 161 buniek 50 km v EPSG:3035, `PL_NMT_CRS3035RES50000mN…E….tif` | `<koreň>/Poland/NMT 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Italy · Trentino and South Tyrol → 1 m grid | 13 buniek 50 km v EPSG:3035, `IT_DTM_CRS3035RES50000mN…E….tif`; Trentino 0,5 m (CC BY 4.0), Južné Tirolsko 2,5 m a 0,5 m v obciach (CC0) | `<koreň>/Italy/DTM 1 m grid/` | 1 bunka na runner, `parallel` naraz |
+| Austria · BEV orthophoto 20 cm (aerial) | 32 mozaík RGB (GeoTIFF, JPEG v dlaždiciach) po 4–27 GB, najnovší let každého bloku 2021–2024, EPSG:31254–31256, CC BY 4.0, ~490 GB | `<koreň snímok>/Austria/BEV DOP 20 cm/` | ≤ 80 GB, prúdom |
+| Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 500 súborov, ≤ 40 GB, prúdom |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1761,6 +1766,18 @@ WCS provincie, 2,5 m po 10 km dlaždiciach, nad tým 0,5 m (obce a doliny)
 po 2,5 km, spriemerované na 1 m. Bunka maľuje 2,5 m, potom 0,5 m, navrch
 listy Trentina; všetko v EPSG:25832.
 
+Letecké snímky (`… (aerial)`) idú na Drive **prúdom po kúskoch**: runner číta
+zo zdroja HTTP Range po 32 MiB a každý kúsok hneď pošle do obnoviteľného
+uploadu na Drive, md5 počíta za pochodu. Súbor teda nikdy neleží na disku celý,
+preto sa zmestí aj 27 GB mozaika; naraz bežia štyri súbory. Spadnutý súbor
+nezastaví ostatné, beh len skončí chybou a jeho opakovanie skopíruje, čo chýba.
+Drive prijme od jedného účtu najviac ~750 GB za deň: české snímky preto
+zaberú aspoň dva dni a reťaz sa po dennom limite zastaví s issue; na druhý
+deň ju stačí spustiť znova. Rakúsky zoznam je pevný v
+[`austria.py`](drive/austria.py) podľa tabuľky aktuálnosti BEV z 15. 4. 2025;
+český dáva ATOM feed ČÚZK, a keďže meno listu nesie rok letu, preletený list
+príde ako nový súbor a starý na Drive ostane.
+
 Zdroj `… grid` stavia v jednom behu `parallel` buniek naraz (vstup, 1–10,
 predvolene 4), každú na vlastnom runneri: runner *i* vezme *i*-tu bunku, ktorá
 na Drive chýba. Spadnutý runner nezastaví ostatné; opakovanie behu postaví len
@@ -1772,7 +1789,7 @@ každý overí veľkosťou zo zdroja a md5 stiahnutého súboru; kópiu, ktorá
 neprejde, zmaže, aby ju ďalší beh skopíroval znova. Až potom spustí ďalší beh
 toho istého zdroja. **Nové spustenie pokračuje tam, kde Drive končí** (44 z 55
 hotových → 45.). Spadnutý beh sa po minúte **dvakrát zopakuje**; tretie
-zlyhanie otvorí issue *LiDAR terrain to Drive fails: <zdroj>*, alebo do už
+zlyhanie otvorí issue *Raw map data to Drive fails: <zdroj>*, alebo do už
 otvoreného pridá odkaz na beh. Zrušený beh nič nespustí, takže **reťaz zastaví
 zrušenie bežiaceho behu**; `DEM_DRIVE_STOP=true` zastaví každú reťaz pri
 ďalšom behu.
@@ -1788,7 +1805,7 @@ bunky ako COG; výšky zostávajú (Bpv, PL-EVRF2007).
 
 Nová krajina je adaptér v `workers/drive/`, ktorý vráti zoznam `(meno, URL)`
 (ako [`austria.py`](drive/austria.py) či [`czech.py`](drive/czech.py)), záznam
-v `SOURCES` v [`lidar.py`](drive/lidar.py) a jej popis v ponuke `source`
+v `SOURCES` v [`raw.py`](drive/raw.py) a jej popis v ponuke `source`
 workflowu.
 
 #### Ako to dopadlo: z GitHub runnera sa k ÚGKK dostať nedá

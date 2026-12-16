@@ -50,7 +50,7 @@ class Drive:
             self.got = b""
             return self.answer(500, b"")
         if fault == "drop-after-half":
-            self.got += body[:len(body) // 2]
+            self.got += body[: len(body) // 2]
             raise OSError("connection reset")
         if fault == "drop-after-all":
             self.got += body
@@ -75,16 +75,21 @@ class Send(unittest.TestCase):
         with os.fdopen(fd, "wb") as f:
             f.write(self.DATA)
         self.addCleanup(os.remove, self.path)
-        for p in (mock.patch.object(folder, "UPLOAD_CHUNK", 8),
-                  mock.patch.object(folder.time, "sleep")):
+        for p in (mock.patch.object(folder, "UPLOAD_CHUNK", 8), mock.patch.object(folder.time, "sleep")):
             p.start()
             self.addCleanup(p.stop)
 
     def send(self, drive, tries=4, creds=None):
         sessions = iter(range(1, 99))
         with mock.patch.object(folder, "_request", drive), mock.patch("builtins.print"):
-            return folder._send(creds or Creds(), self.path, len(self.DATA), "x",
-                                lambda: ("upload.example", f"/s?id={next(sessions)}"), tries)
+            return folder._send(
+                creds or Creds(),
+                self.path,
+                len(self.DATA),
+                "x",
+                lambda: ("upload.example", f"/s?id={next(sessions)}"),
+                tries,
+            )
 
     def test_blocks_arrive_in_order(self):
         drive = Drive(len(self.DATA))
@@ -134,6 +139,50 @@ class Send(unittest.TestCase):
             self.send(Drive(len(self.DATA), [(403, ERR_FULL)] * 9), tries=1)
 
 
+class UploadStream(unittest.TestCase):
+    DATA = b"0123456789abcdefghij"
+
+    def setUp(self):
+        for p in (mock.patch.object(folder, "UPLOAD_CHUNK", 8), mock.patch.object(folder.time, "sleep")):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def send(self, drive):
+        asked, metas = [], []
+
+        def read(start, length):
+            asked.append((start, length))
+            return self.DATA[start : start + length]
+
+        def session(creds, meta, size, method, path):
+            metas.append((json.loads(meta), size, method))
+            return "upload.example", "/s?id=1"
+
+        with (
+            mock.patch.object(folder, "_request", drive),
+            mock.patch.object(folder, "_session", session),
+            mock.patch("builtins.print"),
+        ):
+            fid = folder.upload_stream(Creds(), read, len(self.DATA), "x.tif", "P", "note")
+        return fid, asked, metas
+
+    def test_blocks_from_the_reader(self):
+        # 710 a stream reaches Drive block by block, read only as each is sent
+        drive = Drive(len(self.DATA))
+        fid, asked, metas = self.send(drive)
+        self.assertEqual((fid, drive.got), ("F", self.DATA))
+        self.assertEqual(asked, [(0, 8), (8, 8), (16, 4)])
+        self.assertEqual(metas[0][0]["parents"], ["P"])
+        self.assertEqual(metas[0][1:], (20, "POST"))
+
+    def test_a_drop_reads_again_from_where_drive_is(self):
+        # 710 after a drop the reader is asked from Drive's own count, not from what was sent
+        drive = Drive(len(self.DATA), [None, "drop-after-half"])
+        fid, asked, _ = self.send(drive)
+        self.assertEqual((fid, drive.got), ("F", self.DATA))
+        self.assertEqual(asked[:3], [(0, 8), (8, 8), (12, 8)])
+
+
 class Links(unittest.TestCase):
     def test_folder_id(self):
         fid = "1AbCdEfGhIjK_-"
@@ -159,18 +208,22 @@ class Clobber(unittest.TestCase):
     def test_the_oldest_id_is_kept_and_twins_deleted(self):
         named = [{"id": "new", "createdTime": "2026-02"}, {"id": "old", "createdTime": "2026-01"}]
         updated, deleted = [], []
-        with mock.patch.object(folder, "files_named", lambda c, p, n: list(named)), \
-                mock.patch.object(folder, "update", lambda c, path, fid, *a: updated.append(fid)), \
-                mock.patch.object(folder, "upload", mock.Mock()) as upload, \
-                mock.patch.object(folder.auth, "api_delete", lambda c, fid: deleted.append(fid)), \
-                mock.patch("builtins.print"):
+        with (
+            mock.patch.object(folder, "files_named", lambda c, p, n: list(named)),
+            mock.patch.object(folder, "update", lambda c, path, fid, *a: updated.append(fid)),
+            mock.patch.object(folder, "upload", mock.Mock()) as upload,
+            mock.patch.object(folder.auth, "api_delete", lambda c, fid: deleted.append(fid)),
+            mock.patch("builtins.print"),
+        ):
             self.assertEqual(folder.upload_clobber(None, "p", "n", "parent"), ("old", 2))
         self.assertEqual((updated, deleted), (["old"], ["new"]))
         upload.assert_not_called()
 
     def test_a_new_name_is_uploaded(self):
-        with mock.patch.object(folder, "files_named", lambda c, p, n: []), \
-                mock.patch.object(folder, "upload", lambda *a: "fresh"):
+        with (
+            mock.patch.object(folder, "files_named", lambda c, p, n: []),
+            mock.patch.object(folder, "upload", lambda *a: "fresh"),
+        ):
             self.assertEqual(folder.upload_clobber(None, "p", "n", "parent"), ("fresh", 0))
 
 
