@@ -195,8 +195,8 @@ export const THEMES = {
     river: "#a4c8e8",
     forest: "#b7d69f",
     grass: "#e4e6d2",
-    park: "#597f2f",
-    parkFade: "#94b379",
+    park: "#3c7800",
+    parkFade: "#3c7800",
     parkOutline: "#90b862",
     parkText: "#3d7d32",
     sand: "#f0e6c8",
@@ -489,8 +489,8 @@ export const THEMES = {
     river: "#7ab8d4",
     forest: "#9ecb84",
     grass: "#dcdec2",
-    park: "#597f2f",
-    parkFade: "#94b379",
+    park: "#3c7800",
+    parkFade: "#3c7800",
     parkOutline: "#88b070",
     parkText: "#3a7430",
     sand: "#ecdfb5",
@@ -1383,6 +1383,15 @@ export const PARK_BAND = [[12, 9], [14, 9], [15, 8], [16, 7.5]];
 export const PARK_BAND_FADE = [[12, 8], [14, 8], [15, 7], [16, 5]];
 /** Both bands let the land show through, as on Mapy.com; their edges are crisp as Mapy's. */
 export const PARK_BAND_OPACITY = [[12, 0.65], [16, 0.65]];
+/**
+ * 715 Mapy multiplies its bands into the land, so over a field they are light; one green at
+ * these opacities comes within a few steps of it over field and forest alike, by day.
+ */
+export const PARK_BAND_DAY = {
+  themes: ["svetla", "outdoor"],
+  opacity: [[12, 0.5], [13, 0.43], [16, 0.43]],
+  fadeOpacity: [[12, 0.21], [13, 0.3], [16, 0.3]]
+};
 export const PARK_BAND_BLUR = [[12, 0], [16, 0]];
 /** Mapy.com draws the bands from its z13 and a reserve's ticked line from its z14. */
 export const PARK_BAND_MIN_Z = 12;
@@ -4327,6 +4336,7 @@ export function buildStyle({
   };
 
   // a band inside the border, not a fill: a nature park covers whole ranges of rock and ice
+  const dayBand = PARK_BAND_DAY.themes.includes(theme);
   add(
     {
       id: "park-fade",
@@ -4334,12 +4344,13 @@ export function buildStyle({
       "source-layer": "park_border",
       filter: PARK_LANDSCAPE,
       minzoom: PARK_BAND_MIN_Z,
-      layout: { "line-join": "round" },
+      // 715 a round join overlaps its neighbours, a dark wedge in a translucent band
+      layout: { "line-join": "miter" },
       paint: {
         "line-color": c.parkFade,
         "line-width": zl(PARK_BAND_FADE),
         "line-offset": zl(PARK_BAND_FADE.map(([z, w], i) => [z, PARK_BAND[i][1] + w / 2])),
-        "line-opacity": zl(PARK_BAND_OPACITY),
+        "line-opacity": zl(dayBand ? PARK_BAND_DAY.fadeOpacity : PARK_BAND_OPACITY),
         "line-blur": zl(PARK_BAND_BLUR)
       }
     },
@@ -4352,12 +4363,13 @@ export function buildStyle({
       "source-layer": "park_border",
       filter: PARK_LANDSCAPE,
       minzoom: PARK_BAND_MIN_Z,
-      layout: { "line-join": "round" },
+      // 715 a round join overlaps its neighbours, a dark wedge in a translucent band
+      layout: { "line-join": "miter" },
       paint: {
         "line-color": c.park,
         "line-width": zl(PARK_BAND),
         "line-offset": zl(PARK_BAND.map(([z, w]) => [z, w / 2])),
-        "line-opacity": zl(PARK_BAND_OPACITY),
+        "line-opacity": zl(dayBand ? PARK_BAND_DAY.opacity : PARK_BAND_OPACITY),
         "line-blur": zl(PARK_BAND_BLUR)
       }
     },

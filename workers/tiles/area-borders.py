@@ -28,12 +28,24 @@ _spec.loader.exec_module(lift)
 RULES = [("park", None, "park_border", True), ("landuse", {"military"}, "military_border", False)]
 # the style's band is wider than the base map's 8 px buffer, so its line reaches further
 BUFFER_PX = 32
-# a 22 px band along every kink of an OSM border folds over itself
+# a translucent band folds over itself, a dark wedge, where the border bends tighter than
+# its width; every bend is rounded to this radius in px, a strip narrower than twice it goes
+BAND_ROUND_PX = 12
+# the classes the style draws a band for, by substring as `PARK_LANDSCAPE_CLASSES` in themes.js
+BANDED = [
+    "national_park",
+    "národný_park",
+    "národní_park",
+    "krajinná_oblasť",
+    "krajinná_oblast",
+    "park_narodowy",
+    "park_krajobrazowy",
+    "nationalpark",
+]
 SIMPLIFY_PX = 2
 # a name along the border bends at every kink and isn't placed; a straighter line, marked
 # `label`, carries it in the same layer, which the packages already split
-LABEL_SIMPLIFY_PX = 12
-LABEL_ROUNDS = 4
+LABEL_SHAPE = (12, 4, 16)
 TILE_PX = 512
 # Planetiler names an area by `protect_class` first, so a CHKO comes as `conservation`
 # and a buffer zone as `national_park`; the title its name starts with tells them apart
@@ -88,7 +100,7 @@ def lines(geom):
 
 
 def rounded(coords, rounds, reach):
-    """A closed ring with its corners cut `rounds` times, at most `reach` deep, so a name bends gently."""
+    """A closed ring with its corners cut `rounds` times, each at most `reach` deep."""
     pts = list(coords)[:-1]
     for _ in range(rounds):
         out = []
@@ -100,16 +112,34 @@ def rounded(coords, rounds, reach):
     return pts + pts[:1]
 
 
-def border(polygon, extent, simplify_px=SIMPLIFY_PX, rounds=0):
+def banded(cls):
+    """Whether the style draws a band inside an area of class `cls`."""
+    return any(b in cls for b in BANDED)
+
+
+def opened(polygon, extent, radius_px=BAND_ROUND_PX):
+    """`polygon` with every bend rounded to `radius_px`, so a band inside never folds."""
+    px = extent / TILE_PX
+    simple = polygon.simplify(SIMPLIFY_PX * px, preserve_topology=True)
+    r = radius_px * px
+    # opening rounds the bends around the area, closing those into it, where joins overlap
+    rounded_area = simple.buffer(-r, quad_segs=8).buffer(2 * r, quad_segs=8).buffer(-r, quad_segs=8)
+    # an area thinner than the band everywhere keeps its own border, not none
+    return rounded_area if not rounded_area.is_empty else simple
+
+
+def border(polygon, extent, shape=(SIMPLIFY_PX, 0, 0)):
     """Rings of `polygon` around the tile, clockwise on screen, so the area is on their right."""
-    reach = BUFFER_PX * extent / TILE_PX
+    simplify_px, rounds, cut_px = shape
+    px = extent / TILE_PX
+    reach = BUFFER_PX * px
     window = box(-reach, -reach, extent + reach, extent + reach)
     rings = []
-    smooth = polygon.simplify(simplify_px * extent / TILE_PX, preserve_topology=True)
+    smooth = polygon.simplify(simplify_px * px, preserve_topology=True)
     for part in lift.polygons(smooth):
         # y points down: shapely's counter-clockwise exterior is clockwise on screen
         p = orient(part, 1.0)
-        rings += [LineString(rounded(r.coords, rounds, reach / 2)) for r in [p.exterior, *p.interiors]]
+        rings += [LineString(rounded(r.coords, rounds, cut_px * px)) for r in [p.exterior, *p.interiors]]
     kept = [seg for ring in rings for seg in lines(ring.intersection(window)) if seg.length > 0]
     return MultiLineString(kept) if kept else None
 
@@ -141,12 +171,10 @@ class Borders:
             # the neighbours' buffers overlap; their union is the area without the cut edges
             area = unary_union(pieces)
             props = border_properties(own[fid][0])
-            line = border(area, extent)
+            line = border(opened(area, extent), extent, (0, 0, 0)) if banded(props["class"]) else border(area, extent)
             if line is not None:
                 features.append({"geometry": line, "id": fid, "properties": props})
-            straight = (
-                border(area, extent, LABEL_SIMPLIFY_PX, LABEL_ROUNDS) if self.labelled and props.get("name") else None
-            )
+            straight = border(area, extent, LABEL_SHAPE) if self.labelled and props.get("name") else None
             if straight is not None:
                 features.append({"geometry": straight, "id": fid, "properties": {**props, "label": 1}})
         if not features:
