@@ -243,7 +243,8 @@ class PolandGrid(unittest.TestCase):
             mock.patch.object(poland, "cell_sheets", return_value=rows),
         ):
             poland.build_cell(poland.cell_names()[0], work, Net)
-        self.assertEqual(seen["warp"], (["1_b.asc.vrt", "2_a.asc.vrt"], 1, None))
+        # 706 each sheet reaches the warp as a GeoTIFF
+        self.assertEqual(seen["warp"], (["1_b.asc.tif", "2_a.asc.tif"], 1, None))
         self.assertEqual(sorted(seen["translate"]), ["EPSG:2177", "EPSG:2180"])
 
     def xyz(self, text, name="s.xyz", zipped=False):
@@ -328,6 +329,44 @@ class PolandGrid(unittest.TestCase):
         # 702 an XYZ sheet GDAL refuses is gridded here and translated again; one it reads is not
         self.assertEqual(self.build_one("https://o.test/1_a.xyz.zip", True), ["s.xyz", "1_a.xyz.zip.asc"])
         self.assertEqual(self.build_one("https://o.test/1_a.xyz.zip", False), ["s.xyz"])
+
+    def test_build_keeps_only_tiffs(self):
+        # 706 a sheet's text and its regridded copy go once its compressed GeoTIFF is written
+        left, cmds = [], []
+
+        class Net:
+            remote_size = staticmethod(lambda url: 1)
+
+            @staticmethod
+            def fetch(url, path, size):
+                with zipfile.ZipFile(path, "w") as z:
+                    z.writestr("s.xyz", "0.5 0.5 1\n")
+
+            @staticmethod
+            def run(cmd):
+                cmds.append(cmd)
+                if len(cmds) == 1:
+                    raise RuntimeError("gdal_translate failed (1): Ungridded dataset")
+                open(cmd[-1], "wb").close()
+
+            @staticmethod
+            def warp_cell(parts, dest, n, e, res, epsg):
+                left.extend(sorted(os.listdir(os.path.dirname(parts[0]))))
+                open(dest, "wb").close()
+
+            log = staticmethod(lambda msg: None)
+
+        rows = [{"sheet": "a", "system": "PL-1992", "date": "2019-01-01", "url": "https://o.test/1_a.xyz.zip"}]
+        with (
+            tempfile.TemporaryDirectory() as work,
+            mock.patch.object(poland.grid50, "envelope", return_value=(0, 0, 1, 1)),
+            mock.patch.object(poland, "cell_sheets", return_value=rows),
+        ):
+            poland.build_cell(poland.cell_names()[0], work, Net)
+        self.assertEqual(left, ["1_a.xyz.zip.tif"])
+        for cmd in cmds:
+            self.assertNotIn("VRT", cmd)
+            self.assertIn("COMPRESS=DEFLATE", cmd)
 
     def test_build_other_failure_stops(self):
         # 702 a refused ASCII grid is no XYZ to regrid, so its failure stops the run

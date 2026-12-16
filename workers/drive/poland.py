@@ -143,7 +143,9 @@ GRID_M = 1
 INDEX_EPSG = 2180
 # a sheet's own coordinate system; ASCII grids carry none
 SYSTEMS = {"PL-1992": 2180, "PL-2000:S5": 2176, "PL-2000:S6": 2177, "PL-2000:S7": 2178, "PL-2000:S8": 2179}
-JOBS = 8
+# GUGiK serves one connection at 0.5–0.8 MB/s, so the speed is in how many run at once
+JOBS = 24
+TIFF = ["-co", "COMPRESS=DEFLATE", "-co", "PREDICTOR=3", "-co", "TILED=YES"]
 
 
 def cell_names():
@@ -252,24 +254,28 @@ def build_cell(name, work, net):
     def get(row):
         path = os.path.join(src, os.path.basename(urllib.parse.urlsplit(row["url"]).path))
         net.fetch(row["url"], path, net.remote_size(row["url"]))
-        vrt = path + ".vrt"
+        tif = path + ".tif"
         grid = inner(path)
-        translate = ["gdal_translate", "-q", "-of", "VRT", "-a_srs", f"EPSG:{epsg_of(row['system'])}"]
+        # a text sheet is a GeoTIFF at once: a fifth of the disk, and the warp reads it 5× faster
+        translate = ["gdal_translate", "-q", "-a_srs", f"EPSG:{epsg_of(row['system'])}", *TIFF]
         try:
-            net.run([*translate, grid, vrt])
+            net.run([*translate, grid, tif])
         except RuntimeError:
             # GDAL's XYZ driver wants a whole rectangle in row order; partial sheets give neither
             if not grid.lower().endswith((".xyz", ".txt")):
                 raise
-            net.run([*translate, xyz_grid(path, path + ".asc"), vrt])
-        return vrt
+            net.run([*translate, xyz_grid(path, path + ".asc"), tif])
+        for done in (path, path + ".asc"):
+            if os.path.exists(done):
+                os.remove(done)
+        return tif
 
     # gdalwarp paints later inputs over earlier ones, so the newest sheet wins an overlap
     ordered = sorted(sheets, key=lambda r: (r["date"], r["url"]))
     with ThreadPoolExecutor(JOBS) as pool:
-        vrts = list(pool.map(get, ordered))
+        tifs = list(pool.map(get, ordered))
     dest = os.path.join(work, name)
-    net.warp_cell(vrts, dest, n, e, GRID_M, None)
+    net.warp_cell(tifs, dest, n, e, GRID_M, None)
     for f in os.listdir(src):
         os.remove(os.path.join(src, f))
     return dest
