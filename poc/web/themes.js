@@ -142,6 +142,13 @@ export const DEM_SOURCES = {
     note: "poľské listy z laserového skenovania, najnovšia verzia",
     attribution: '<a href="https://www.geoportal.gov.pl/">GUGiK</a> – NMT'
   },
+  itdtm: {
+    label: "LiDAR DTM Trentino a Južné Tirolsko (1 m, Taliansko)",
+    note: "listy Trentina 0,5 m a model Južného Tirolska 2,5/0,5 m v 1 m mriežke",
+    // licencia CC BY 4.0 Trentina vyžaduje uvedenie zdroja
+    attribution:
+      '<a href="https://siat.provincia.tn.it/">PAT</a> – LiDAR, <a href="https://geokatalog.buergernetz.bz.it/">Provinz Bozen</a> – DTM'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",

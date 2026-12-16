@@ -17,9 +17,10 @@ name: Data · DMR 5.0
 on:
   workflow_dispatch:
     inputs:
-      # dmr5 = Slovakia, bev = Austria, dmr5g = Czechia (2 m grid), nmtpl = Poland (1 m grid)
+      # dmr5 = Slovakia, bev = Austria, dmr5g = Czechia (2 m grid), nmtpl = Poland (1 m grid),
+      # itdtm = Italy, Trentino and South Tyrol (1 m grid)
       model:
-        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl)"
+        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl, itdtm)"
         required: false
         default: dmr5
         type: choice
@@ -28,6 +29,7 @@ on:
           - bev
           - dmr5g
           - nmtpl
+          - itdtm
       area:
         description: "Area. A range goes to dem-ugkk, the whole country to dem-dmr5-v2"
         required: true
@@ -183,6 +185,7 @@ jobs:
       BEV_FOLDER: ${{ vars.BEV_FOLDER }}
       DMR5G_FOLDER: ${{ vars.DMR5G_FOLDER }}
       NMTPL_FOLDER: ${{ vars.NMTPL_FOLDER }}
+      ITDTM_FOLDER: ${{ vars.ITDTM_FOLDER }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -231,7 +234,9 @@ jobs:
                    NOTE='From ČÚZK DMR 5G triangulated to 2 m (Czechia), read over HTTP Range. Source: ČÚZK, free to use.' ;;
             nmtpl) SRC_LABEL='GUGiK – NMT 1 m (LiDAR), grid'; SRC_CRS='EPSG:3035'
                    NOTE='From GUGiK NMT 1 m laser-scanned sheets (Poland), read over HTTP Range. Source: GUGiK, free to use.' ;;
-            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl)."; exit 1 ;;
+            itdtm) SRC_LABEL='PAT and Provinz Bozen – LiDAR DTM, 1 m grid'; SRC_CRS='EPSG:3035'
+                   NOTE='From the LiDAR DTM of Trentino (CC BY 4.0) and South Tyrol (CC0 1.0), read over HTTP Range.' ;;
+            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl, itdtm)."; exit 1 ;;
           esac
           REL=$(python3 workers/dem/target.py --source="$MODEL" --area-key="$KEY" \
                 | sed -n 's/^store=//p')

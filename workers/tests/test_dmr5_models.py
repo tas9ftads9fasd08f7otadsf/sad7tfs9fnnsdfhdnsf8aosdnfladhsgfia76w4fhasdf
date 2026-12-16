@@ -252,6 +252,29 @@ class GridModels(unittest.TestCase):
                 (tiles["store"], cut["store"], cut["assets"]), (f"dem-{key}", f"dem-{key}-area", f"{key}-krkonose.tif")
             )
 
+    def test_italian_grid(self):
+        # 705 Italy's grid is a tiled model under the root: the 13 cells italy.py (704) names IT_DTM_
+        m = dmr5.MODELS["itdtm"]
+        self.assertEqual((m.epsg, m.heights, m.tile_prefix, m.tiles), (3035, "orthometric", "IT_DTM_", 13))
+        self.assertEqual((m.place, m.env), ((dmr5.ROOT_ID, ("Italy", "DTM 1 m grid")), "ITDTM_FOLDER"))
+
+    def test_italian_targets(self):
+        # 705 Italy's grid has its own stores, and a test store can stand in for each
+        tiles = target.target("itdtm", "whole", (11.0, 46.0, 11.2, 46.1))
+        cut = target.target("itdtm", "dolomiti", (11.7, 46.4, 11.9, 46.6))
+        self.assertEqual(
+            (tiles["store"], cut["store"], cut["assets"]), ("dem-itdtm", "dem-itdtm-area", "itdtm-dolomiti.tif")
+        )
+        with mock.patch.dict(os.environ, {"ITDTM_STORE": "t-it", "ITDTM_AREA_STORE": "t-it-area"}):
+            self.assertEqual(target.target("itdtm", "whole", (11.0, 46.0, 11.2, 46.1))["store"], "t-it")
+            self.assertEqual(target.target("itdtm", "x", (11.0, 46.0, 11.2, 46.1))["store"], "t-it-area")
+
+    def test_italian_settings(self):
+        # 705 the settings name the model's stores and credit both provinces
+        meta = target.map_settings.dem_sources(None)["itdtm"]
+        self.assertEqual((meta["store"], meta["store_area"], meta["cell_m_area"]), ("dem-itdtm", "dem-itdtm-area", 1))
+        self.assertEqual(meta["credits"], ["itdtm_tn", "itdtm_bz"])
+
 
 if __name__ == "__main__":
     unittest.main()

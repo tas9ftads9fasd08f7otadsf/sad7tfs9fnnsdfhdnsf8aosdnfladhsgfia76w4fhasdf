@@ -86,12 +86,12 @@ if [ "$OPT_ROCKS" = 'true' ]; then
     # 1. where heights are read from: LiDAR straight from Drive, others local tiles
     SRC_ARGS=(--dem "$ROCK_VRT")
     case "$ROCK_DEM_USED" in
-      dmr5|bev|dmr5g|nmtpl) SRC_ARGS=(--drive --model "$ROCK_DEM_USED" --dem-cell-m 1) ;;
+      dmr5|bev|dmr5g|nmtpl|itdtm) SRC_ARGS=(--drive --model "$ROCK_DEM_USED" --dem-cell-m 1) ;;
     esac
     # a chunk is named by its place, so a neighbour's must not meet Slovakia's at the border
     SLOPE_STORE_DEFAULT=dem-slope
     case "$ROCK_DEM_USED" in
-      bev|dmr5g|nmtpl) SLOPE_STORE_DEFAULT="dem-slope-$ROCK_DEM_USED" ;;
+      bev|dmr5g|nmtpl|itdtm) SLOPE_STORE_DEFAULT="dem-slope-$ROCK_DEM_USED" ;;
     esac
 
     # a test run and a rebuild must not touch the store
