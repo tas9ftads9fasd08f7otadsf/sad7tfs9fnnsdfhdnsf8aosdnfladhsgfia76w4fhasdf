@@ -345,9 +345,10 @@ def target(creds, src, root):
     return folder.ensure_path(creds, folder.folder_id(base_of(src, root)), parts)
 
 
-def outputs(count, left):
-    """The `key=value` lines `--next` hands the workflow."""
-    return [f"count={count}", f"left={left}", f"more={'true' if left > count else 'false'}"]
+def outputs(count, left, covered=None):
+    """The `key=value` lines `--next` hands the workflow; `covered` is what the whole run takes on."""
+    covered = count if covered is None else covered
+    return [f"count={count}", f"left={left}", f"more={'true' if left > covered else 'false'}"]
 
 
 def write_lines(path, lines):
@@ -387,25 +388,31 @@ def do_check(args):
 
 def do_next(args):
     src = source_or_die(args.source)
+    if args.shards > 1 and not src.build:
+        raise SystemExit(f"::error::{src.label} is copied by one runner; only a grid builds on several.")
     creds = creds_or_die()
     fid = target(creds, src, args.root)
     files = src.files()
     urls = dict(files)
     todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files)
+    covered = None
     if src.build:
-        # a built file has no size until it is built
-        batch = [(n, "", 0) for n in todo[: src.per_run]]
+        # a built file has no size until it is built; each runner of the run takes its own cells
+        first = args.shard * src.per_run
+        batch = [(n, "", 0) for n in todo[first : first + src.per_run]]
+        covered = args.shards * src.per_run
     else:
         with ThreadPoolExecutor(JOBS) as pool:
             sizes = list(pool.map(lambda n: remote_size(urls[n]), todo))
         batch = cut([(n, urls[n], s) for n, s in zip(todo, sizes)], args.max_bytes)
+    runner = f", runner {args.shard + 1} of {args.shards}" if args.shards > 1 else ""
     log(
-        f"{src.label}: {len(files)} files, {left} not on Drive, this run copies {len(batch)} "
+        f"{src.label}: {len(files)} files, {left} not on Drive{runner}, this run copies {len(batch)} "
         f"({sum(b[2] for b in batch) / 1e9:.2f} GB)"
     )
     with open(args.batch_file, "w", encoding="utf-8") as f:
         f.write("".join(f"{n}\t{u}\t{s}\n" for n, u, s in batch))
-    lines = outputs(len(batch), left)
+    lines = outputs(len(batch), left, covered)
     for line in lines:
         log(line)
     if args.output:
@@ -473,9 +480,13 @@ def main(argv=None):
     ap.add_argument("--batch-file", default="batch.tsv")
     ap.add_argument("--output", default="", help="with --next, the file its key=value lines go to")
     ap.add_argument("--out", default="dl")
+    ap.add_argument("--shard", type=int, default=0, help="with --next, this runner's place in the run, from 0")
+    ap.add_argument("--shards", type=int, default=1, help="with --next, how many runners build at once")
     args = ap.parse_args(argv)
     if args.max_files < 1 or args.max_bytes < 1:
         raise SystemExit("::error::--max-files and --max-bytes must be at least 1.")
+    if not 0 <= args.shard < args.shards:
+        raise SystemExit(f"::error::--shard {args.shard} is not among --shards {args.shards} (0 to {args.shards - 1}).")
     if args.check:
         return do_check(args)
     if args.next:

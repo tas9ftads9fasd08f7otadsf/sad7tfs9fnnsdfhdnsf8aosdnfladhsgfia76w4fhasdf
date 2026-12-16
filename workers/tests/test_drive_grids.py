@@ -649,6 +649,76 @@ class Engine(unittest.TestCase):
                 self.assertEqual(f.read().splitlines(), ["count=1", "left=2", "more=true"])
         size.assert_not_called()
 
+    def next_on(self, shard, shards, cells=5, done=(), build=True):
+        """`--next` of one runner: its batch file and its key=value lines."""
+        names = [(f"c{i}.tif", "") for i in range(1, cells + 1)]
+        src = lidar.Source(
+            "g", "G", "Gland", ("P",), lambda: names, 1, 2, "n", build=(lambda *a: "") if build else None
+        )
+        listing = [{"id": n, "name": n, "path": n, "size": 1} for n in done]
+        with (
+            tempfile.TemporaryDirectory() as d,
+            mock.patch.object(lidar, "SOURCES", (src,)),
+            mock.patch.object(lidar.auth, "from_env", return_value=object()),
+            mock.patch.object(lidar.folder, "ensure_path", return_value="F"),
+            mock.patch.object(lidar.folder, "listing", return_value=(listing, [])),
+            mock.patch.object(lidar, "remote_size", return_value=1),
+            mock.patch("sys.stdout", io.StringIO()),
+        ):
+            batch, out = os.path.join(d, "b.tsv"), os.path.join(d, "o.txt")
+            lidar.main(
+                [
+                    "--next",
+                    "--source=g",
+                    "--root=1ijMMNA52eyZlNzbYgDyntKF3f2ReQama",
+                    f"--batch-file={batch}",
+                    f"--output={out}",
+                    f"--shard={shard}",
+                    f"--shards={shards}",
+                ]
+            )
+            with open(batch) as f, open(out) as g:
+                return f.read(), g.read().splitlines()
+
+    def test_runners_take_their_own_cells(self):
+        # 707 each runner of a run builds a cell of its own, and none builds one twice
+        got = [self.next_on(i, 3) for i in range(3)]
+        self.assertEqual([b for b, _ in got], ["c1.tif\t\t0\n", "c2.tif\t\t0\n", "c3.tif\t\t0\n"])
+        # every runner says the same of the run: 5 left, 3 taken on, so another run follows
+        self.assertEqual({tuple(o) for _, o in got}, {("count=1", "left=5", "more=true")})
+
+    def test_runners_past_the_last_cell(self):
+        # 707 a runner with no cell left builds nothing, and the chain ends once the run covers all
+        self.assertEqual(
+            self.next_on(2, 4, done=["c1.tif", "c2.tif", "c3.tif"]), ("", ["count=0", "left=2", "more=false"])
+        )
+        self.assertEqual(
+            self.next_on(1, 4, done=["c1.tif", "c2.tif", "c3.tif"])[1], ["count=1", "left=2", "more=false"]
+        )
+        self.assertEqual(self.next_on(0, 2, cells=0), ("", ["count=0", "left=0", "more=false"]))
+
+    def test_runners_only_for_a_grid(self):
+        # 707 a copied source keeps one runner, as its batch is cut by bytes, not by cell
+        with self.assertRaises(SystemExit):
+            self.next_on(0, 2, build=False)
+        self.assertEqual(self.next_on(0, 1, cells=2, build=False)[1], ["count=2", "left=2", "more=false"])
+
+    def test_workflow_runs_runners(self):
+        # 707 the workflow hands each runner its place, and every next run keeps the runner count
+        path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "dem-drive.yml")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        self.assertIn('--shard="$SHARD" --shards="$SHARDS"', text)
+        self.assertIn("fail-fast: false", text)
+        self.assertEqual(text.count("/dispatches"), text.count('"inputs[parallel]=$PARALLEL"'))
+        self.assertEqual(text.count("/dispatches"), 2)
+
+    def test_shard_out_of_range(self):
+        # 707 a runner's place outside the run is an error, not a silent empty batch
+        for shard, shards in ((2, 2), (-1, 2), (0, 0)):
+            with self.subTest(shard=shard, shards=shards), self.assertRaises(SystemExit):
+                self.next_on(shard, shards)
+
     def test_copy_uploads_what_was_built(self):
         # 691 a built cell is uploaded and checked like a downloaded file
         built = []
