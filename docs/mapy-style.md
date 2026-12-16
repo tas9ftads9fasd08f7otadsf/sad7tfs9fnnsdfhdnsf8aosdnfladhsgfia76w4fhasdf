@@ -19,10 +19,11 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 
 | Element | Mapy.com | Style | Ours | Ticket |
 |---|---|---|---|---|
-| CHKO, national park | from z13 a soft, see-through band inside the border, ~14 px at z13, ~18 px at z15, ~12 px at z17.5: a stronger green, then a paler one | `park`, `park-fade` from z12, 55–60 % opacity, blur 4 px far out | follows | 564, 574 |
+| CHKO, national park | from z13 a see-through band inside the border with crisp edges, ~19 px at z13, ~18 px at z15, ~12 px at z17.5: a strong green next to the border, then a paler one, both darker than the forest (`#739352`, `#97b27d` on `#b5cc9b`) | `park`, `park-fade` from z12, 65 % opacity, no blur | follows | 564, 574, 701 |
 | Reserves (NPR, PR, PP, CHA) | from z14 a 2.5–4 px line `#90b862` with short ticks pointing inside, one every ~13 px at z14 and ~22 px at z16 | `park-outline`, `park-outline-teeth` from z13 | follows | 564 |
 | Natura 2000, buffer zones | not drawn | — | not drawn | 544 |
 | Protected-area name | `CHKO …` in green italics along the area | `park-name`, `park-area-name` | follows | |
+| Rock walls, scree far out | grey rock and pale scree at every zoom, never the forest's green | `rock-area`, `landcover-rock` below style z12 take their z13 colours | follows | 701 |
 | Valley names | from z14, once along the valley, lower-case italics in dark brown `#453833`, letters well apart, bending with the valley | `names-valley-line` (`line-center`), `names-valley` for points, from z13 | follows; the names package keeps a valley's line 128 px past each tile edge | 566 |
 | Military district | no fill: the land shows; a light grey wash to z13; a grey translucent band inside the border, 7 px at z12, 20 px at z14, 30 px at z16 (2×); shooting ranges paler grey with a letter | `landuse-military` to z12, `military-band` | follows; the district's name and the range letters too (568) | 567 |
 | Contours | from z13 a faint line every 10 m, every 50 m a stronger one named in bold dark green-grey, its top uphill; no 5 m lines | `contour-minor` from z12, `contour-major`, `contour-label` from z13 | follows; old archives keep upright heights (`contour-label-upright`) | 570 |
