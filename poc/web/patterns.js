@@ -55,6 +55,39 @@ function stone(kind, x, y, angle, len, r) {
   return [0, 2.1, 4.2].map((a) => bar([x, y], at(a, len / 2.4)));
 }
 
+/** Mapy's bare rock: thin splinters leaning up and down, notched at the sides, and specks. */
+function flecks() {
+  const rnd = seeded(726);
+  const placed = [];
+  const torus = (a, b) => Math.hypot(...[0, 1].map((k) => {
+    const d = Math.abs(a[k] - b[k]);
+    return Math.min(d, 1 - d);
+  }));
+  for (let tries = 0; placed.length < 55 && tries < 20000; tries++) {
+    const p = [rnd(), rnd()];
+    if (placed.every((q) => torus(p, q) >= 0.09)) placed.push(p);
+  }
+  const out = [];
+  for (const [x, y] of placed) {
+    if (rnd() < 0.25) {
+      out.push(capsule(x, y, x, y + rnd() * 0.02, 0.01 + rnd() * 0.008));
+      continue;
+    }
+    // a chain of short bars down the splinter, each a little aside and of its own width
+    const len = 0.06 + rnd() * 0.09;
+    const steps = 2 + Math.floor(rnd() * 3);
+    let [px, py] = [x, y];
+    for (let k = 1; k <= steps; k++) {
+      const ny = y + (len * k) / steps;
+      const nx = x - 0.3 * (ny - y) + (rnd() - 0.5) * 0.02;
+      out.push(capsule(px, py, nx, ny, 0.01 + rnd() * 0.016));
+      if (rnd() < 0.3) out.push(capsule(nx, ny, nx + (rnd() - 0.5) * 0.05, ny - rnd() * 0.015, 0.009));
+      [px, py] = [nx, ny];
+    }
+  }
+  return out;
+}
+
 /** Mapy's scree: mostly hooks and commas of mixed sizes, none touching, across the seams too. */
 function stones() {
   const rnd = seeded(719);
@@ -168,6 +201,13 @@ export const PATTERNS = [
     label: "Kamene (suť ako Mapy)",
     scatter: true,
     shapes: stones()
+  },
+  {
+    // 726 Mapy's bare rock: vertical splinters, unlike scree's stones
+    id: "rock-flecks",
+    label: "Skalné šupiny (holá skala ako Mapy)",
+    scatter: true,
+    shapes: flecks()
   },
   {
     id: "scales",

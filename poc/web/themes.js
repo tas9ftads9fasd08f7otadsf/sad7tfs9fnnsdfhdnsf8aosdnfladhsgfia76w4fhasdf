@@ -3674,6 +3674,10 @@ export const ROUTE_SLOTS = 6;
 
 /** Mapy.com shows a via ferrata from its z14. */
 /** Scree's stones: tile px, opacity and the zoom they fade in by. */
+/** OSM's bare rock, drawn apart from scree with its own pattern. */
+export const BARE_ROCK = ["bare_rock"];
+/** Bare rock's splinters: tile px, opacity and the zoom they fade in by. */
+export const BARE_ROCK_PATTERN = { id: "rock-flecks", color: "rockPattern", size: 40, weight: 1, opacity: 0.6, from: 13 };
 export const SCREE_PATTERN = { id: "stones", color: "rockPattern", size: 26, weight: 1, opacity: 0.5, from: 13 };
 
 export const VIA_FERRATA_MIN_Z = 13;
@@ -4157,27 +4161,30 @@ export function buildStyle({
     // zoomom nezväčšuje; 26 px vyzeralo ako dlažba. Počítané skalné plochy
     // z DEM vzor zámerne nemajú: to je stena, nie sypké kamene.
     // 719 Mapy's scree is lighter; 724 its stones are solid hooks, commas and bars
-    ["rock", "Skaly a suť", ["rock", "scree", "bare_rock"], "rock", 1, SCREE_PATTERN],
+    ["rock", "Skaly a suť", ["rock", "scree", "bare_rock"], "rock", 1, SCREE_PATTERN, BARE_ROCK],
+    // 726 Mapy splinters bare rock and dots scree with stones; ours drew both as scree
+    ["bare-rock", "Holá skala", BARE_ROCK, "rock", 1, BARE_ROCK_PATTERN, [], "landcover-rock"],
     ["sand", "Piesok", ["sand", "beach"], "sand", 1],
     ["ice", "Ľadovec", ["ice", "glacier"], "ice", 1]
   ];
-  for (const [id, label, classes, paletteKey, opacity, pattern] of landcover) {
+  for (const [id, label, classes, paletteKey, opacity, pattern, apart = [], twin] of landcover) {
+    const kind = ["any",
+      ["in", str("class"), ["literal", classes]],
+      ["in", str("subclass"), ["literal", classes]]];
     add(
       {
         id: `landcover-${id}`,
         type: "fill",
         "source-layer": "landcover",
-        filter: [
-          "any",
-          ["in", str("class"), ["literal", classes]],
-          ["in", str("subclass"), ["literal", classes]]
-        ],
+        filter: apart.length ? ["all", kind, ["!", ["in", str("subclass"), ["literal", apart]]]] : kind,
         paint: { "fill-color": c[paletteKey], "fill-opacity": opacity }
       },
       // farba vzoru je kľúč palety, nie hex – nech ju má každá téma svoju
       ["krajina", label, "area", { "fill-color": paletteKey }, null,
         pattern ? { ...pattern, color: c[pattern.color] } : null]
     );
+    // a twin takes its layer's tweaks, so bare rock keeps scree's ground by day and night
+    if (twin) L.find((l) => l.id === `landcover-${id}`).metadata["frico:twin"] = twin;
   }
 
   // 548 vinice majú ikonku úponku, ako na Mapy.com, a ako tam od jeho z13
