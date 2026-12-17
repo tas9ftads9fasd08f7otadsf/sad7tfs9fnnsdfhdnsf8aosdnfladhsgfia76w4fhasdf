@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   buildStyle, normalizeOverrides, THEMES, PARK_BAND, PARK_BAND_FADE, PARK_BAND_MIN_Z, PARK_RESERVE_MIN_Z,
-  PARK_RESERVE_TICKS
+  PARK_RESERVE_TICKS, PARK_LANDSCAPE_CLASSES
 } from "../../poc/web/themes.js";
 import { styleSpec, NEEDS_SPEC } from "./spec.mjs";
 import { valueAtZoom } from "../../poc/web/layer-style.js";
@@ -34,7 +34,8 @@ test("a landscape area has Mapy's two bands inside the border line from z12: str
     // 574 owner: opaque, the band hid the land and was huge from afar, worst at night
     assert.ok(valueAtZoom(l.paint["line-opacity"], 13) <= 0.65, "the land shows through");
     assert.ok(valueAtZoom(l.paint["line-blur"], 12) >= valueAtZoom(l.paint["line-blur"], 16), "soft far out");
-    assert.equal(l.layout["line-join"], "round", "no spikes at the corners");
+    // 715 the tiles round every bend; a round join overlapped its neighbours in a dark wedge
+    assert.equal(l.layout["line-join"], "miter", "no wedges at the joins");
   }
   assert.equal(PARK_BAND_MIN_Z, 12, "Mapy's z13");
   const widths = stops(band.paint["line-width"]);
@@ -92,30 +93,40 @@ test("Natura 2000 sites and buffer zones get no border; parks a band, reserves a
     }
   });
 
-// 701 Mapy's bands over forest are #739352 and #97b27d on #b5cc9b: both darker than the land
-test("by day the bands are Mapy's greens at every zoom, the night keeps its own", () => {
-  assert.equal(byId("park").paint["line-color"], "#597f2f");
-  assert.equal(byId("park-fade").paint["line-color"], "#94b379");
-  assert.notEqual(build("tmava").layers.find((l) => l.id === "park").paint["line-color"], "#597f2f");
-  assert.equal(THEMES.svetla.park, "#597f2f");
+// 715 one green by day; the night keeps its own
+test("by day both bands are one green, the night keeps its own", () => {
+  assert.equal(byId("park").paint["line-color"], "#3c7800");
+  assert.equal(byId("park-fade").paint["line-color"], "#3c7800");
+  assert.notEqual(build("tmava").layers.find((l) => l.id === "park").paint["line-color"], "#3c7800");
   assert.equal(THEMES.outdoor.park, THEMES.svetla.park);
+  assert.deepEqual(build("tmava").layers.find((l) => l.id === "park").paint["line-opacity"],
+    ["interpolate", ["linear"], ["zoom"], 12, 0.65, 16, 0.65], "the night's opacity stays");
 });
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const over = (land, hex, alpha) => rgb(land).map((c, i) => c + alpha * (rgb(hex)[i] - c));
 
-// 701 the pale band was lighter than the forest it lay on, so only a faint line showed in the app
-test("over the forest both bands come out as Mapy's, the pale one too", () => {
+// 715 bug: over a field the band was far darker than Mapy's, which multiplies it into the land
+test("over a field and over the forest both bands darken the land as much as Mapy's", () => {
+  // the share of the land's red, green and blue Mapy's band keeps, measured at its z13 and z14
+  const mapy = {
+    12: { park: [0.64, 0.74, 0.52], "park-fade": [0.84, 0.89, 0.8] },
+    13: { park: [0.7, 0.81, 0.55], "park-fade": [0.78, 0.88, 0.7] }
+  };
   for (const theme of ["svetla", "outdoor"]) {
     const s = build(theme);
     const layer = (id) => s.layers.find((l) => l.id === id);
-    const wood = valueAtZoom(layer("landcover-wood").paint["fill-color"], 13);
-    const alpha = valueAtZoom(layer("park").paint["line-opacity"], 13);
-    const shade = (id) => over(wood, layer(id).paint["line-color"], alpha).map((c, i) => c / rgb(wood)[i]);
-    // Mapy's strong band keeps 64, 72 and 53 % of the forest's red, green and blue; its pale 83, 87, 81 %
-    const mapy = { park: [0.64, 0.72, 0.53], "park-fade": [0.83, 0.87, 0.81] };
-    for (const [id, want] of Object.entries(mapy)) {
-      shade(id).forEach((got, i) => assert.ok(Math.abs(got - want[i]) <= 0.04, `${theme} ${id} ${i}: ${got.toFixed(2)}`));
+    for (const z of [12, 13]) {
+      const lands = { field: "#f0efe4", forest: valueAtZoom(layer("landcover-wood").paint["fill-color"], z) };
+      for (const [id, want] of Object.entries(mapy[z])) {
+        const alpha = valueAtZoom(layer(id).paint["line-opacity"], z);
+        for (const [name, land] of Object.entries(lands)) {
+          over(land, layer(id).paint["line-color"], alpha).forEach((got, i) => {
+            const share = got / rgb(land)[i];
+            assert.ok(Math.abs(share - want[i]) <= 0.06, `${theme} z${z} ${id} over ${name} ${i}: ${share.toFixed(2)}`);
+          });
+        }
+      }
     }
   }
 });
@@ -127,4 +138,12 @@ test("the bands have crisp edges and Mapy's width far out", () => {
   }
   const far = PARK_BAND[0][1] + PARK_BAND_FADE[0][1];
   assert.ok(far >= 17 && far <= 19, `Mapy's z13 band is 17 to 19 px, ours ${far}`);
+});
+
+// 715 the tiles round the bends of exactly the areas the style draws a band for
+test("area-borders.py rounds the classes that get a band", () => {
+  const worker = readFileSync(new URL("../tiles/area-borders.py", import.meta.url), "utf8");
+  const list = /^BANDED = \[([^\]]*)\]/m.exec(worker);
+  assert.ok(list, "BANDED in area-borders.py");
+  assert.deepEqual([...list[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]), PARK_LANDSCAPE_CLASSES);
 });

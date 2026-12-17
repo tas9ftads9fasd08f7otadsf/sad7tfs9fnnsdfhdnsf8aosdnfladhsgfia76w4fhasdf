@@ -208,14 +208,15 @@ class BorderClass(unittest.TestCase):
                 self.assertEqual(border.border_properties(props), want)
 
 
-def sharpest(lines):
-    """The largest turn, in degrees, between two segments of `lines`."""
+def sharpest(lines, outward_only=False):
+    """The largest turn, in degrees, between two segments of `lines`; or around the area only."""
     worst = 0
     for line in lines.geoms:
         c = list(line.coords)
         for (ax, ay), (bx, by), (cx, cy) in zip(c, c[1:], c[2:]):
-            turn = math.degrees(math.atan2(cy - by, cx - bx) - math.atan2(by - ay, bx - ax))
-            worst = max(worst, abs((turn + 180) % 360 - 180))
+            turn = (math.degrees(math.atan2(cy - by, cx - bx) - math.atan2(by - ay, bx - ax)) + 180) % 360 - 180
+            # with the area on the right on screen, y down, a bend around it turns clockwise
+            worst = max(worst, turn if outward_only else abs(turn))
     return worst
 
 
@@ -229,12 +230,12 @@ class NameLine(unittest.TestCase):
         teeth = [(x * 64, 2000 + (80 if x % 2 else 0)) for x in range(0, 64)]
         jagged = Polygon([(0, 4000), *teeth, (4032, 4000)])
         true, straight = (
-            border.border(jagged, 4096),
-            border.border(jagged, 4096, border.LABEL_SIMPLIFY_PX, border.LABEL_ROUNDS),
+            border.border(jagged, 4096, (0, 0, 0)),
+            border.border(jagged, 4096, border.LABEL_SHAPE),
         )
         self.assertGreater(sharpest(true), 60)
         self.assertLess(sharpest(straight), 30, "the label's maximum angle")
-        near = (border.LABEL_SIMPLIFY_PX + border.BUFFER_PX / 2) * 4096 / border.TILE_PX
+        near = (border.LABEL_SHAPE[0] + border.LABEL_SHAPE[2]) * 4096 / border.TILE_PX
         self.assertLessEqual(straight.hausdorff_distance(true), near, "simplified, then corners cut")
 
     # 711 only a named park gets a name line; a military area and a nameless park don't
@@ -271,3 +272,46 @@ class NameLine(unittest.TestCase):
                 self.assertEqual(parks, want)
                 military = [f["properties"] for f in top["military_border"]["features"]]
                 self.assertEqual(military, [{"class": "military", "name": "Záhorie"}])
+
+
+def folds(area, band_px=9):
+    """Whether a `band_px` band inside `area` overlaps itself: some bend is tighter than it."""
+    r = band_px * 4096 / 512
+    return area.difference(area.buffer(-r, quad_segs=8).buffer(r, quad_segs=8)).area > 0.0002 * area.area
+
+
+class BandShape(unittest.TestCase):
+    # 715 bug: the band's translucent sides overlapped in a dark wedge where the border bent sharply
+    @needs("shapely")
+    def test_a_banded_area_bends_no_tighter_than_its_band_a_reserve_keeps_its_shape(self):
+        from shapely.geometry import Polygon
+
+        border = worker("tiles/area-borders.py")
+        spiky = Polygon([(500, 500), (3500, 500), (3500, 3500), (2000, 1200), (500, 3500)])
+        notch = Polygon([(500, 500), (3500, 500), (3500, 3500), (2000, 3500), (2000, 2000), (500, 2000)])
+        for polygon in (spiky, notch):
+            self.assertTrue(folds(polygon))
+            for cls, kept in (
+                ("chránená_krajinná_oblasť", False),
+                ("national_park", False),
+                ("prírodná_rezervácia", True),
+            ):
+                with self.subTest(cls=cls):
+                    area = border.opened(polygon, 4096) if border.banded(cls) else polygon
+                    self.assertEqual(folds(area), kept)
+        inner_corner = Polygon([(2001, 2001), (2050, 2001), (2001, 2050)])
+        self.assertTrue(border.opened(notch, 4096).contains(inner_corner), "the area keeps its inside")
+        outer_corner = Polygon([(1999, 2001), (1990, 2001), (1999, 2010)])
+        self.assertTrue(border.opened(notch, 4096).contains(outer_corner), "a bend into the area is rounded too")
+
+    # 715 a straight border stays where it is, an area thinner than the band keeps its border
+    @needs("shapely")
+    def test_a_straight_side_stays_and_a_thin_area_keeps_its_border(self):
+        from shapely.geometry import Polygon
+
+        border = worker("tiles/area-borders.py")
+        wide = Polygon([(-500, 1000), (5000, 1000), (5000, 5000), (-500, 5000)])
+        band = border.border(border.opened(wide, 4096), 4096, (0, 0, 0))
+        self.assertEqual({round(y) for line in band.geoms for _, y in line.coords}, {1000})
+        thin = Polygon([(500, 1000), (3500, 1000), (3500, 1080), (500, 1080)])
+        self.assertEqual(border.opened(thin, 4096), thin)
