@@ -55,57 +55,101 @@ function stone(kind, x, y, angle, len, r) {
   return [0, 2.1, 4.2].map((a) => bar([x, y], at(a, len / 2.4)));
 }
 
+/** How many times wider than a motif's own patch the tile is, so its repeat isn't seen from afar. */
+export const SCATTER_REPEAT = 3;
+
+/** `n` points spread evenly over the tile, wrapping at its seams: no clumps, no gaps. */
+const made = new Map();
+const lazy = (id, make) => made.get(id) ?? made.set(id, make()).get(id);
+
+/** Distance of two points on the tile, which wraps at its seams. */
+function torus(a, b) {
+  const dx = Math.abs(a[0] - b[0]);
+  const dy = Math.abs(a[1] - b[1]);
+  return Math.hypot(Math.min(dx, 1 - dx), Math.min(dy, 1 - dy));
+}
+
+function evenly(rnd, n) {
+  const placed = [];
+  for (let i = 0; i < n; i++) {
+    // of a dozen candidates, the one farthest from those already placed
+    let best = null;
+    let far = -1;
+    for (let c = 0; c < 12; c++) {
+      const p = [rnd(), rnd()];
+      const d = placed.reduce((m, q) => Math.min(m, torus(p, q)), Infinity);
+      if (d > far) [best, far] = [p, d];
+    }
+    placed.push(best);
+  }
+  return placed;
+}
+
+/** Ink of a motif: the area its filled bars cover, overlaps counted twice. */
+const inkOf = (shapes) => shapes.reduce((sum, c) =>
+  sum + 2 * c.r * Math.hypot(c.bx - c.ax, c.by - c.ay) + Math.PI * c.r * c.r, 0);
+
+/**
+ * Motifs at evenly spread points, each picked of several drawn so the ink around it is the
+ * average: mixed sizes, but no dark or bare patches that would show the tile's repeat.
+ */
+function balanced(rnd, n, draw) {
+  const points = evenly(rnd, n);
+  const motifs = points.map(([x, y]) => draw(x, y));
+  const inks = motifs.map(inkOf);
+  const mean = inks.reduce((a, b) => a + b, 0) / n;
+  const reach = 2.5 / Math.sqrt(n);
+  const near = points.map((p) => points.flatMap((q, j) => (torus(p, q) < reach ? [j] : [])));
+  for (let sweep = 0; sweep < 3; sweep++) {
+    points.forEach(([x, y], i) => {
+      const around = near[i].reduce((sum, j) => sum + (j === i ? 0 : inks[j]), 0);
+      const want = mean * near[i].length;
+      let best = Math.abs(around + inks[i] - want);
+      for (let t = 0; t < 6; t++) {
+        const m = draw(x, y);
+        const off = Math.abs(around + inkOf(m) - want);
+        if (off < best) [best, motifs[i], inks[i]] = [off, m, inkOf(m)];
+      }
+    });
+  }
+  return motifs.flat();
+}
+
 /** Mapy's bare rock: thin splinters leaning up and down, notched at the sides, and specks. */
 function flecks() {
   const rnd = seeded(726);
-  const placed = [];
-  const torus = (a, b) => Math.hypot(...[0, 1].map((k) => {
-    const d = Math.abs(a[k] - b[k]);
-    return Math.min(d, 1 - d);
-  }));
-  for (let tries = 0; placed.length < 55 && tries < 20000; tries++) {
-    const p = [rnd(), rnd()];
-    if (placed.every((q) => torus(p, q) >= 0.09)) placed.push(p);
-  }
-  const out = [];
-  for (const [x, y] of placed) {
-    if (rnd() < 0.25) {
-      out.push(capsule(x, y, x, y + rnd() * 0.02, 0.01 + rnd() * 0.008));
-      continue;
-    }
+  const k = SCATTER_REPEAT;
+  return balanced(rnd, 55 * k * k, (x, y) => {
+    if (rnd() < 0.25) return [capsule(x, y, x, y + (rnd() * 0.02) / k, (0.01 + rnd() * 0.008) / k)];
     // a chain of short bars down the splinter, each a little aside and of its own width
-    const len = 0.06 + rnd() * 0.09;
+    const out = [];
+    const len = (0.06 + rnd() * 0.09) / k;
     const steps = 2 + Math.floor(rnd() * 3);
-    let [px, py] = [x, y];
-    for (let k = 1; k <= steps; k++) {
-      const ny = y + (len * k) / steps;
-      const nx = x - 0.3 * (ny - y) + (rnd() - 0.5) * 0.02;
-      out.push(capsule(px, py, nx, ny, 0.01 + rnd() * 0.016));
-      if (rnd() < 0.3) out.push(capsule(nx, ny, nx + (rnd() - 0.5) * 0.05, ny - rnd() * 0.015, 0.009));
+    const top = y - len / 2;
+    let [px, py] = [x + 0.15 * len, top];
+    for (let s = 1; s <= steps; s++) {
+      const ny = top + (len * s) / steps;
+      const nx = x - 0.3 * (ny - y) + ((rnd() - 0.5) * 0.02) / k;
+      out.push(capsule(px, py, nx, ny, (0.01 + rnd() * 0.016) / k));
+      if (rnd() < 0.3) {
+        out.push(capsule(nx, ny, nx + ((rnd() - 0.5) * 0.05) / k, ny - (rnd() * 0.015) / k, 0.009 / k));
+      }
       [px, py] = [nx, ny];
     }
-  }
-  return out;
+    return out;
+  });
 }
 
-/** Mapy's scree: mostly hooks and commas of mixed sizes, none touching, across the seams too. */
+/** Mapy's scree: mostly hooks and commas of mixed sizes, across the seams too. */
 function stones() {
   const rnd = seeded(719);
-  const placed = [];
-  const torus = (a, b) => Math.hypot(...[0, 1].map((k) => {
-    const d = Math.abs(a[k] - b[k]);
-    return Math.min(d, 1 - d);
-  }));
-  for (let tries = 0; placed.length < 34 && tries < 20000; tries++) {
-    const p = [rnd(), rnd()];
-    if (placed.every((q) => torus(p, q) >= 0.15)) placed.push(p);
-  }
+  const k = SCATTER_REPEAT;
   // dot, bar, comma, hook, three-legged: Mapy's share of each
   const kinds = [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4];
-  return placed.flatMap(([x, y]) => {
+  return balanced(rnd, 34 * k * k, (x, y) => {
     const size = 0.7 + rnd() * 0.6;
     return stone(kinds[Math.floor(rnd() * kinds.length)], x, y, rnd() * 2 * Math.PI,
-      0.13 * size, 0.029 * Math.sqrt(size));
+      (0.13 * size) / k, (0.026 * Math.sqrt(size)) / k);
   });
 }
 
@@ -200,14 +244,20 @@ export const PATTERNS = [
     id: "stones",
     label: "Kamene (suť ako Mapy)",
     scatter: true,
-    shapes: stones()
+    // hundreds of shapes: made when first drawn, not by every page that loads the list
+    get shapes() {
+      return lazy("stones", stones);
+    }
   },
   {
     // 726 Mapy's bare rock: vertical splinters, unlike scree's stones
     id: "rock-flecks",
     label: "Skalné šupiny (holá skala ako Mapy)",
     scatter: true,
-    shapes: flecks()
+    // hundreds of shapes: made when first drawn, not by every page that loads the list
+    get shapes() {
+      return lazy("rock-flecks", flecks);
+    }
   },
   {
     id: "scales",
@@ -375,7 +425,7 @@ export function patternSpec(spec = {}) {
   return {
     id: PATTERN_BY_ID[spec.id] ? spec.id : "hatch",
     color: /^#[0-9a-f]{6}$/i.test(spec.color || "") ? spec.color.toLowerCase() : "#000000",
-    size: Math.min(64, Math.max(4, Math.round(Number(spec.size) || 16))),
+    size: Math.min(128, Math.max(4, Math.round(Number(spec.size) || 16))),
     weight: Math.min(8, Math.max(0.5, Math.round((Number(spec.weight) || 1) * 10) / 10))
   };
 }
@@ -458,6 +508,31 @@ function distSegment(px, py, s, ox, oy) {
   return Math.hypot(px - cx, py - cy);
 }
 
+/** Each of G × G cells of the tile: the shapes, with their tile copy's offset, that reach it. */
+function binShapes(shapes, halfWidth, G) {
+  const bins = Array.from({ length: G * G }, () => []);
+  for (const shape of shapes) {
+    const w = shape.t === "c" || shape.t === "d" ? shape.r : shape.t === "r" ? shape.r + halfWidth : halfWidth;
+    const xs = shape.t === "s" || shape.t === "c" ? [shape.ax, shape.bx] : [shape.cx, shape.cx];
+    const ys = shape.t === "s" || shape.t === "c" ? [shape.ay, shape.by] : [shape.cy, shape.cy];
+    for (let oy = -1; oy <= 1; oy++) {
+      for (let ox = -1; ox <= 1; ox++) {
+        const x0 = Math.max(0, Math.min(...xs) - w + ox);
+        const x1 = Math.min(1, Math.max(...xs) + w + ox);
+        const y0 = Math.max(0, Math.min(...ys) - w + oy);
+        const y1 = Math.min(1, Math.max(...ys) + w + oy);
+        if (x0 > x1 || y0 > y1) continue;
+        for (let gy = Math.floor(y0 * G); gy <= Math.min(G - 1, Math.floor(y1 * G)); gy++) {
+          for (let gx = Math.floor(x0 * G); gx <= Math.min(G - 1, Math.floor(x1 * G)); gx++) {
+            bins[gy * G + gx].push([shape, ox, oy]);
+          }
+        }
+      }
+    }
+  }
+  return bins;
+}
+
 /**
  * Vykreslí dlaždicu vzoru. Vracia RGBA (priehľadné pozadie – vzor sa kreslí
  * ako vrstva nad plochou, takže jej vlastná farba zostáva vidieť).
@@ -474,6 +549,8 @@ export function renderPattern(spec, pixelRatio = 1) {
   const data = new Uint8ClampedArray(size * size * 4);
   const SS = 3; // 3×3 nadvzorkovanie – vzory sú malé, kvalita je vidieť
 
+  const G = 16;
+  const bins = binShapes(def.shapes, halfWidth, G);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       let hits = 0;
@@ -482,22 +559,16 @@ export function renderPattern(spec, pixelRatio = 1) {
           const px = (x + (sx + 0.5) / SS) / size;
           const py = (y + (sy + 0.5) / SS) / size;
           let inside = false;
-          // Susedné kópie dlaždice, aby vzor na hranách nadväzoval.
-          for (let oy = -1; oy <= 1 && !inside; oy++) {
-            for (let ox = -1; ox <= 1 && !inside; ox++) {
-              for (const shape of def.shapes) {
-                if (shape.t === "s" || shape.t === "c") {
-                  const w = shape.t === "c" ? shape.r : halfWidth;
-                  if (distSegment(px, py, shape, ox, oy) <= w) inside = true;
-                } else {
-                  const d = Math.hypot(px - shape.cx - ox, py - shape.cy - oy);
-                  if (shape.t === "d" ? d <= shape.r : Math.abs(d - shape.r) <= halfWidth) {
-                    inside = true;
-                  }
-                }
-                if (inside) break;
-              }
+          // only shapes and neighbouring tile copies that reach this cell of the tile
+          for (const [shape, ox, oy] of bins[Math.min(G - 1, Math.floor(py * G)) * G + Math.min(G - 1, Math.floor(px * G))]) {
+            if (shape.t === "s" || shape.t === "c") {
+              const w = shape.t === "c" ? shape.r : halfWidth;
+              if (distSegment(px, py, shape, ox, oy) <= w) inside = true;
+            } else {
+              const d = Math.hypot(px - shape.cx - ox, py - shape.cy - oy);
+              if (shape.t === "d" ? d <= shape.r : Math.abs(d - shape.r) <= halfWidth) inside = true;
             }
+            if (inside) break;
           }
           if (inside) hits++;
         }

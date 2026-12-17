@@ -31,13 +31,13 @@ test("719 scree's ground is lighter than before, far out too", () => {
   }
 });
 
-test("724 scree's stones are Mapy's solid hooks and commas, warmer, so the whole is lighter", () => {
+test("727 scree's stones are Mapy's solid hooks and commas, warmer, so the whole is lighter", () => {
   assert.equal(SCREE_PATTERN.id, "stones");
   assert.equal(SCREE_PATTERN.opacity, 0.5);
   const pat = layer(style("svetla"), "landcover-rock__pattern");
   const spec = parsePatternName(pat.paint["fill-pattern"]);
   assert.equal(spec.id, "stones");
-  assert.equal(spec.size, 26);
+  assert.equal(spec.size, 78);
   assert.equal(spec.color, "#b4b09c");
   assert.ok(lum(spec.color) > lum("#a6aa9a"), "lighter stones than before");
   assert.equal(valueAtZoom(pat.paint["fill-opacity"], 14), 0.5);
@@ -45,12 +45,12 @@ test("724 scree's stones are Mapy's solid hooks and commas, warmer, so the whole
 });
 
 // 724 Mapy's stones cover about 29 % of its scree; our ringed pebbles were outlines
-test("724 the stones are filled, cover about Mapy's share and draw the same everywhere", () => {
+test("727 the stones are filled, cover about Mapy's share and draw the same everywhere", () => {
   const shapes = PATTERNS.find((p) => p.id === "stones").shapes;
   assert.ok(shapes.every((sh) => sh.t === "c"), "filled bars, no strokes");
   for (const r of [1, 2]) {
-    const a = renderPattern({ id: "stones", color: "#000000", size: 26 }, r);
-    const b = renderPattern({ id: "stones", color: "#000000", size: 26 }, r);
+    const a = renderPattern({ id: "stones", color: "#000000", size: 78 }, r);
+    const b = renderPattern({ id: "stones", color: "#000000", size: 78 }, r);
     assert.deepEqual(a.data, b.data, "the browser and the sprite bake the same tile");
     let ink = 0;
     for (let i = 3; i < a.data.length; i += 4) ink += a.data[i] / 255;
