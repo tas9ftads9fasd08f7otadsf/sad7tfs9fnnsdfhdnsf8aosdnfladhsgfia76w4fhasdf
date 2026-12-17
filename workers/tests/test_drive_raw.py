@@ -536,6 +536,27 @@ class RemoteSize(unittest.TestCase):
         with self.assertRaises(SystemExit):
             raw.remote_size(URL, opener)
 
+    def test_retries_a_failed_lookup(self):
+        # 717 a DNS failure in one HEAD lost Poland's runner 3; the next try gets the size
+        calls = []
+
+        def opener(req, timeout=None):
+            calls.append(req)
+            if len(calls) == 1:
+                raise urllib.error.URLError(OSError(-5, "No address associated with hostname"))
+            return Resp(b"", headers={"Content-Length": "9"})
+
+        self.assertEqual(raw.remote_size(URL, opener, sleep=lambda s: None), 9)
+        self.assertEqual(len(calls), 2)
+
+    def test_gives_up_after_the_last_try(self):
+        # 717 a source that stays unreachable stops the run with an error
+        def opener(req, timeout=None):
+            raise urllib.error.URLError("down")
+
+        with self.assertRaises(SystemExit):
+            raw.remote_size(URL, opener, sleep=lambda s: None)
+
 
 class Md5(unittest.TestCase):
     def test_md5_of_a_file(self):
