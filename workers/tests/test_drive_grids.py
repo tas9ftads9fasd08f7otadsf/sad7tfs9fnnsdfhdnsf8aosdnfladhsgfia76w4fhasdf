@@ -14,6 +14,11 @@ poland = worker("drive/poland.py", name="drive_poland")
 raw = worker("drive/raw.py", name="drive_raw")
 
 
+def unlimited(creds, now=None):
+    # 720 a signed-in account with nothing uploaded today and no storage limit
+    return raw.accounts.Account(creds, "owner@example.com", 0, None)
+
+
 def identity(points, src, dst):
     return list(points)
 
@@ -424,6 +429,7 @@ class Engine(unittest.TestCase):
             tempfile.TemporaryDirectory() as d,
             mock.patch.object(raw, "SOURCES", (src,)),
             mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.accounts, "measure", unlimited),
             mock.patch.object(raw.folder, "ensure_path", return_value="F"),
             mock.patch.object(raw.folder, "listing", return_value=([], [])),
             mock.patch.object(raw, "remote_size") as size,
@@ -454,6 +460,7 @@ class Engine(unittest.TestCase):
             tempfile.TemporaryDirectory() as d,
             mock.patch.object(raw, "SOURCES", (src,)),
             mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.accounts, "measure", unlimited),
             mock.patch.object(raw.folder, "ensure_path", return_value="F"),
             mock.patch.object(raw.folder, "listing", return_value=(listing, [])),
             mock.patch.object(raw, "remote_size", return_value=1),
@@ -499,13 +506,14 @@ class Engine(unittest.TestCase):
 
     def test_workflow_runs_runners(self):
         # 707 710 714 the workflow hands each runner its place, and every next run keeps the runner count
+        # 720 the start after a wait for Drive's daily limit too
         path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "lidar-aerial-drive.yml")
         with open(path, encoding="utf-8") as f:
             text = f.read()
         self.assertIn('--shard="$SHARD" --shards="$SHARDS"', text)
         self.assertIn("fail-fast: false", text)
         self.assertEqual(text.count("/dispatches"), text.count('"inputs[parallel]=$PARALLEL"'))
-        self.assertEqual(text.count("/dispatches"), 2)
+        self.assertEqual(text.count("/dispatches"), 3)
 
     def test_shard_out_of_range(self):
         # 707 a runner's place outside the run is an error, not a silent empty batch
@@ -539,6 +547,7 @@ class Engine(unittest.TestCase):
             tempfile.TemporaryDirectory() as d,
             mock.patch.object(raw, "SOURCES", (src,)),
             mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.accounts, "measure", unlimited),
             mock.patch.object(raw.folder, "ensure_path", return_value="F"),
             mock.patch.object(raw.folder, "listing", side_effect=[([], []), (listing, [])]),
             mock.patch.object(raw.folder, "upload", lambda c, p, n, parent, desc="": uploads.append(n)),

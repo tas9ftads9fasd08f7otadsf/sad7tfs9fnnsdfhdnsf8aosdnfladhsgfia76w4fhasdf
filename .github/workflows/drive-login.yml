@@ -24,6 +24,10 @@ name: Maintenance · Drive sign-in
 # `http://127.0.0.1:8731/?code=…` with nothing to open (that's fine, that
 # address is the whole point) → run again with the address in `code`.
 # The code is valid for a few minutes and only once.
+#
+# A second or third account uploading for the LiDAR and aerial import, when the
+# first meets Drive's daily limit, is signed in the same way with `secret_name`
+# DRIVE_REFRESH_2 or DRIVE_REFRESH_3; share both import folders with it as editor.
 
 on:
   workflow_dispatch:
@@ -34,7 +38,7 @@ on:
         default: ""
         type: string
       secret_name:
-        description: "Which secret to write the token to"
+        description: "Which secret to write the token to (DRIVE_REFRESH_2 or _3: an extra uploading account)"
         required: false
         default: DRIVE_REFRESH
         type: string
@@ -71,14 +75,16 @@ jobs:
           echo
           echo "$URL"
           echo
-          echo "Sign in with the account that OWNS DMR 5.0 on Drive and allow access."
+          echo "Sign in with the account that OWNS DMR 5.0 on Drive (for DRIVE_REFRESH_2 or _3, the extra"
+          echo "uploading account) and allow access."
           echo "The browser then ends on http://127.0.0.1:8731/?code=… , which has"
           echo "nothing to open – that's right. Copy the whole address from the address"
           echo "bar and run this workflow again with it in the 'code' field."
           {
             echo "## Sign in to Drive"
             echo
-            echo "1. Open **[this link]($URL)** and sign in with the account that **owns** DMR 5.0 on Drive."
+            echo "1. Open **[this link]($URL)** and sign in with the account that **owns** DMR 5.0 on Drive"
+            echo "   (for \`DRIVE_REFRESH_2\` or \`_3\`, the extra uploading account)."
             echo "2. Click past the unverified app via “Advanced → Go to … (unsafe)”."
             echo "3. The browser ends on \`http://127.0.0.1:8731/?code=…\`,"
             echo "   which has nothing to open – **that's right**. Copy the whole address from the address bar."
@@ -130,7 +136,7 @@ jobs:
       # checked by the same code the whole pipeline signs in with; the token comes
       # from the file – a secret doesn't show in a run already going
       - name: Check the account can read
-        if: ${{ inputs.code != '' }}
+        if: ${{ inputs.code != '' && inputs.secret_name == 'DRIVE_REFRESH' }}
         env:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
           DMR5_FOLDER: ${{ vars.DMR5_FOLDER }}
@@ -142,13 +148,26 @@ jobs:
       # and the other half: the cache is saved on Drive, so the token must write
       # too; a readonly one looks the same until the cache stops being saved
       - name: Check the account can write too (cache)
-        if: ${{ inputs.code != '' }}
+        if: ${{ inputs.code != '' && inputs.secret_name == 'DRIVE_REFRESH' }}
         env:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
         run: |
           set -euo pipefail
           DRIVE_REFRESH="$(cat refresh-token.txt)" \
             python3 workers/drive/cache.py --check
+
+      # an extra account only uploads the import, so it needs both import folders and nothing else
+      - name: Check an extra account can write the import folders
+        if: ${{ inputs.code != '' && inputs.secret_name != 'DRIVE_REFRESH' }}
+        env:
+          ROOT: ${{ vars.DEM_DRIVE_ROOT || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
+          AERIAL_ROOT: ${{ vars.AERIAL_DRIVE_ROOT || '1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam' }}
+        run: |
+          set -euo pipefail
+          for SOURCE in poland-grid austria-aerial; do
+            DRIVE_REFRESH="$(cat refresh-token.txt)" \
+              python3 workers/drive/raw.py --check --source="$SOURCE" --root="$ROOT" --aerial-root="$AERIAL_ROOT"
+          done
 
       - name: Clean up and say what's left
         if: ${{ always() && inputs.code != '' }}

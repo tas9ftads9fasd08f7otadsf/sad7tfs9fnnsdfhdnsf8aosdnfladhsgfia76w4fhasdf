@@ -1771,12 +1771,24 @@ zo zdroja HTTP Range po 32 MiB a každý kúsok hneď pošle do obnoviteľného
 uploadu na Drive, md5 počíta za pochodu. Súbor teda nikdy neleží na disku celý,
 preto sa zmestí aj 27 GB mozaika; naraz bežia štyri súbory. Spadnutý súbor
 nezastaví ostatné, beh len skončí chybou a jeho opakovanie skopíruje, čo chýba.
-Drive prijme od jedného účtu najviac ~750 GB za deň: české snímky preto
-zaberú aspoň dva dni a reťaz sa po dennom limite zastaví s issue; na druhý
-deň ju stačí spustiť znova. Rakúsky zoznam je pevný v
+Rakúsky zoznam je pevný v
 [`austria.py`](drive/austria.py) podľa tabuľky aktuálnosti BEV z 15. 4. 2025;
 český dáva ATOM feed ČÚZK, a keďže meno listu nesie rok letu, preletený list
 príde ako nový súbor a starý na Drive ostane.
+
+Drive prijme od jedného účtu najviac ~750 GB za 24 hodín. Nahrávať preto
+môže viac účtov ([`accounts.py`](drive/accounts.py)): prvý je obvyklé
+prihlásenie (`DRIVE_REFRESH`), ďalšie sú tajomstvá `DRIVE_REFRESH_2` a
+`DRIVE_REFRESH_3`, prihlásené cez toho istého OAuth klienta workflowom
+*Maintenance · Drive sign-in* s `secret_name` `DRIVE_REFRESH_2`. Extra účet
+musí mať obe koreňové priečinky zdieľané ako editor a súbory, ktoré nahrá,
+zaberajú **jeho** úložisko. Pred dávkou beh zmeria každý účet: súčet veľkostí
+súborov, ktoré za posledných 24 h vytvoril, a voľné miesto; dávku oreže na to,
+čo ešte zoberú (s rezervou 30 GB), a bunku gridu začne stavať, len keď niektorý
+účet zoberie aj najväčšiu. Súbor ide prvému účtu s miestom; keď Drive odmietne
+(`userRateLimitExceeded` a spol.), vezme ho ďalší účet. Keď sú plné všetky,
+beh neskončí chybou: reťaz počká hodinu a skúsi znova, takže denný limit
+nespáli tri pokusy ani neotvorí issue.
 
 Zdroj `… grid` stavia v jednom behu `parallel` buniek naraz (vstup, 1–10,
 predvolene 4), každú na vlastnom runneri: runner *i* vezme *i*-tu bunku, ktorá
