@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       commit:
-        description: "Commit bulletin.json, each region's part and the outlines (off: only build them and show the summary)"
+        description: "Commit bulletin.json, the regions' parts, the outlines (off: only build them and show the summary)"
         required: false
         default: true
         type: boolean
