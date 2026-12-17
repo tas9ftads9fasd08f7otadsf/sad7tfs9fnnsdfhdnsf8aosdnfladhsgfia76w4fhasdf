@@ -3,6 +3,7 @@ name: Data · avalanche API watch
 # After each avalanche bulletin run, compares every service's API in the EAWS outline with
 # config/avalanche-bulletins.json and the bulletin's sources; anything new, changed, gone or no
 # longer parsed goes into one open issue naming @skifahrer, closed once all is clean again.
+# With the repository's issues off, the run's summary and warnings carry the report instead.
 
 on:
   workflow_run:
@@ -42,8 +43,13 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          open=$(gh api "repos/$REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
-            --jq "[.[] | select(.pull_request == null and .title == env.TITLE)][0].number // empty")
+          # issues may be off in the repository (HTTP 410): then nothing is open
+          issues=$(gh api "repos/$REPO" --jq .has_issues)
+          open=
+          if [ "$issues" = true ]; then
+            open=$(gh api "repos/$REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+              --jq "[.[] | select(.pull_request == null and .title == env.TITLE)][0].number // empty")
+          fi
           if [ ! -s report.md ]; then
             echo "Nothing changed."
             if [ -n "$open" ]; then
@@ -55,7 +61,11 @@ jobs:
           fi
           cat report.md
           { cat report.md; printf '\n\nRun: %s\n\n@skifahrer\n' "$RUN"; } > body.md
-          if [ -z "$open" ]; then
+          if [ "$issues" != true ]; then
+            { echo "## $TITLE"; echo; cat report.md; } >> "$GITHUB_STEP_SUMMARY"
+            grep '^- ' report.md | sed 's/^- /::warning title=Avalanche API::/' || true
+            echo "Issues are off here; the run's summary carries the report."
+          elif [ -z "$open" ]; then
             number=$(gh api -X POST "repos/$REPO/issues" -f title="$TITLE" -F body=@body.md --jq .number)
             echo "Opened #$number"
           elif gh api "repos/$REPO/issues/$open" --jq .body | sed '/^Run: /d' \
