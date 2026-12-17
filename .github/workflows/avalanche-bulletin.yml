@@ -1,7 +1,8 @@
 name: Data · avalanche bulletin
 
 # Every source in config/avalanche-bulletins.json, each language, into bulletin.json at the
-# repo's root, which the app's Avalanche bulletin layer reads, with the outlines of regions
+# repo's root, which the app's Avalanche bulletin layer reads, each micro-region's part in
+# bulletins/ (a mountain package names its own), with the outlines of regions
 # outside EAWS in avalanche-regions/ (regions.py). Bulletins for the next day
 # come out at 17:00 and get updated in the evening, so in winter it runs hourly from 15:15
 # to 19:15 Slovak time; in summer at 18:15, and at 12:15 and 20:15 UTC for the south's
@@ -15,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       commit:
-        description: "Commit bulletin.json and the outlines (off: only build them and show the summary)"
+        description: "Commit bulletin.json, the regions' parts, the outlines (off: only build them and show the summary)"
         required: false
         default: true
         type: boolean
@@ -108,9 +109,10 @@ jobs:
           if [ "${{ steps.diff.outputs.changed }}" != "true" ]; then
             # outlines alone: a bulletin.json that only changed its time stays out
             git checkout -- bulletin.json 2>/dev/null || true
+            git checkout -- bulletins 2>/dev/null || true
             message="Avalanche region outlines of $(date -u +%Y-%m-%d)"
           fi
-          git add bulletin.json avalanche-regions
+          git add bulletin.json bulletins avalanche-regions
           git commit -m "$message"
           # master may move while the run downloads; take it and try again
           for attempt in 1 2 3 4; do

@@ -650,6 +650,10 @@ jobs:
       - name: Which trails and photos came
         run: workers/mountain/layers-env.sh >> "$GITHUB_ENV"
 
+      # the micro-region cut at its elevation line, where the bulletin's two ratings apply
+      - name: The range's avalanche elevation bands
+        run: python3 workers/mountain/avalanche.py _site
+
       # what the packer and the catalog read: bbox, zooms, models
       - name: The range's manifest
         run: |
