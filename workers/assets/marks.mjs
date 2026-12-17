@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Bakes hiking and cycling trail marks into the sprite; `poc/web/marks.js` says which.
+ * Bakes hiking and cycling trail marks and path signs into the sprite; `poc/web/marks.js` says which.
  *
  *   node workers/assets/marks.mjs --sprite=_site/sprites/osm-liberty
  */
 import { bakeIntoSprite } from "../lib/sprite-bake.mjs";
-import { MARK_COLOURS, MARK_PREFIX, markImages, renderMark } from "../../poc/web/marks.js";
+import {
+  MARK_COLOURS, MARK_PREFIX, markImages, pathSignImages, renderMark
+} from "../../poc/web/marks.js";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -32,7 +34,10 @@ const ok = bakeIntoSprite({
       name,
       // three colours at once, and never stretched
       image: renderMark(shape, MARK_COLOURS[bg], MARK_COLOURS[fg], pixelRatio)
-    }))
+    })).concat(pathSignImages().map(({ name, bg, fg, shape, side, corner }) => ({
+      name,
+      image: renderMark(shape, bg, fg, pixelRatio, { side, corner })
+    })))
 });
 
 if (!ok) {
