@@ -13,9 +13,9 @@ name: Maintenance · Drive sign-in
 # The token is never printed – the repository is public and a refresh token is
 # access to the whole Drive. It goes into a 600 file and from there into a secret.
 #
-# `GITHUB_TOKEN` can't write secrets, so a temporary fine-grained PAT is needed
-# in the `DRIVE_PAT` secret (Repository permissions: Secrets → Read and write).
-# Delete it after a successful run.
+# For the main account: `GITHUB_TOKEN` can't write secrets, so a temporary
+# fine-grained PAT is needed in the `DRIVE_PAT` secret (Repository permissions:
+# Secrets → Read and write). Delete it after a successful run.
 #
 # It also needs `DRIVE_CLIENT` (a repository VARIABLE, not a secret) and `DRIVE_SECRET`.
 #
@@ -27,7 +27,8 @@ name: Maintenance · Drive sign-in
 #
 # A second or third account uploading for the LiDAR and aerial import, when the
 # first meets Drive's daily limit, is signed in the same way, picked in `account`;
-# share both import folders with it as editor.
+# share both import folders with it as editor. Its token needs no PAT: it is kept
+# encrypted with DRIVE_SECRET on the main account's Drive (workers/drive/tokens.py).
 
 on:
   workflow_dispatch:
@@ -106,7 +107,7 @@ jobs:
       # without the right to write a secret the run would make a token with nowhere
       # to put it; fail here while the code is still good for another try
       - name: Check the right to write a secret
-        if: ${{ inputs.code != '' }}
+        if: ${{ inputs.code != '' && env.SECRET == 'DRIVE_REFRESH' }}
         env:
           GH_TOKEN: ${{ secrets.DRIVE_PAT }}
         run: |
@@ -131,7 +132,7 @@ jobs:
 
       - name: Write it into the secret
         id: save
-        if: ${{ inputs.code != '' }}
+        if: ${{ inputs.code != '' && env.SECRET == 'DRIVE_REFRESH' }}
         env:
           GH_TOKEN: ${{ secrets.DRIVE_PAT }}
         run: |
@@ -140,6 +141,14 @@ jobs:
           # neither in `set -x` nor in the process list
           gh secret set "$SECRET" --repo "$GITHUB_REPOSITORY" < refresh-token.txt
           echo "Secret $SECRET is set ✓"
+
+      # the main account's own sign-in writes it, so no PAT is needed
+      - name: Keep it on the main account's Drive, encrypted
+        id: keep
+        if: ${{ inputs.code != '' && env.SECRET != 'DRIVE_REFRESH' }}
+        env:
+          DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+        run: python3 workers/drive/tokens.py --put --slot="$SECRET" --token-file=refresh-token.txt
 
       # checked by the same code the whole pipeline signs in with; the token comes
       # from the file – a secret doesn't show in a run already going
@@ -186,7 +195,11 @@ jobs:
           {
             echo "## What's left to do"
             echo
-            if [ '${{ steps.save.outcome }}' = 'success' ]; then
+            if [ '${{ steps.keep.outcome }}' = 'success' ]; then
+              echo "The extra account's token is kept as \`$SECRET\`, encrypted, on the main account's Drive"
+              echo "(folder *Riki Maps sign-ins*); the LiDAR and aerial import uses it from its next run."
+              echo "No PAT was needed. To sign the account out, delete that file."
+            elif [ '${{ steps.save.outcome }}' = 'success' ]; then
               echo "The token is in the \`$SECRET\` secret; nothing of it stayed in this run's log."
               echo
               echo "1. **Delete the \`DRIVE_PAT\` secret** – it's no longer needed and it can write secrets."
@@ -196,7 +209,7 @@ jobs:
               echo "   and can write to the cache folder. Without writing the cache isn't saved"
               echo "   and the build recomputes everything – then run this sign-in again."
             else
-              echo "**The token wasn't saved** – the \`$SECRET\` secret is as it was."
+              echo "**The token wasn't saved** – \`$SECRET\` is as it was."
               echo "The reason is in the log above. Google's code is one-time, so"
               echo "start the sign-in again (a run without \`code\`)."
             fi
