@@ -181,14 +181,20 @@ def source_or_die(text):
     raise SystemExit(f'::error::"{text}" is no source; they are {names}.')
 
 
-def remote_size(url, opener=urllib.request.urlopen):
+def remote_size(url, opener=urllib.request.urlopen, sleep=time.sleep):
     """The source's Content-Length of a file; a missing file is an error, not zero bytes."""
-    req = urllib.request.Request(url, method="HEAD")
-    try:
-        with opener(req, timeout=60) as resp:
-            return int(resp.headers["Content-Length"])
-    except urllib.error.HTTPError as exc:
-        raise SystemExit(f"::error::The source answers {exc.code} for {url}.") from exc
+    for attempt in range(1, TRIES + 1):
+        req = urllib.request.Request(url, method="HEAD")
+        try:
+            with opener(req, timeout=60) as resp:
+                return int(resp.headers["Content-Length"])
+        except urllib.error.HTTPError as exc:
+            raise SystemExit(f"::error::The source answers {exc.code} for {url}.") from exc
+        except (OSError, urllib.error.URLError) as exc:
+            # a dropped name lookup or connection must not end the whole runner
+            log(f"  {url}: size, attempt {attempt} broke off: {exc}")
+            sleep(min(2**attempt, 60))
+    raise SystemExit(f"::error::The source gave no size for {url} in {TRIES} tries.")
 
 
 def md5_of(path):
