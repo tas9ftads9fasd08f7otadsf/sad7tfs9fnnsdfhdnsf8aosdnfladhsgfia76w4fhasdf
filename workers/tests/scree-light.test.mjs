@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildStyle, normalizeOverrides, THEMES, SCREE_PATTERN } from "../../poc/web/themes.js";
-import { parsePatternName } from "../../poc/web/patterns.js";
+import { parsePatternName, renderPattern, PATTERNS } from "../../poc/web/patterns.js";
 import { valueAtZoom } from "../../poc/web/layer-style.js";
 
 const overrides = normalizeOverrides(JSON.parse(readFileSync(
@@ -31,16 +31,34 @@ test("719 scree's ground is lighter than before, far out too", () => {
   }
 });
 
-test("719 scree's stones are Mapy's: bigger, fewer and warmer, so the whole is lighter", () => {
-  assert.equal(SCREE_PATTERN.size, 11);
-  assert.equal(SCREE_PATTERN.opacity, 0.4);
+test("719 scree's stones are Mapy's solid hooks and commas, warmer, so the whole is lighter", () => {
+  assert.equal(SCREE_PATTERN.id, "stones");
+  assert.equal(SCREE_PATTERN.opacity, 0.5);
   const pat = layer(style("svetla"), "landcover-rock__pattern");
   const spec = parsePatternName(pat.paint["fill-pattern"]);
-  assert.equal(spec.size, 11);
+  assert.equal(spec.id, "stones");
+  assert.equal(spec.size, 26);
   assert.equal(spec.color, "#b4b09c");
   assert.ok(lum(spec.color) > lum("#a6aa9a"), "lighter stones than before");
-  assert.equal(valueAtZoom(pat.paint["fill-opacity"], 14), 0.4);
+  assert.equal(valueAtZoom(pat.paint["fill-opacity"], 14), 0.5);
   assert.equal(valueAtZoom(pat.paint["fill-opacity"], 12), 0, "no stones on an overview");
+});
+
+// 719 Mapy's stones cover about 29 % of its scree; our ringed pebbles were outlines
+test("719 the stones are filled, cover about Mapy's share and draw the same everywhere", () => {
+  const shapes = PATTERNS.find((p) => p.id === "stones").shapes;
+  assert.ok(shapes.every((sh) => sh.t === "c"), "filled bars, no strokes");
+  for (const r of [1, 2]) {
+    const a = renderPattern({ id: "stones", color: "#000000", size: 26 }, r);
+    const b = renderPattern({ id: "stones", color: "#000000", size: 26 }, r);
+    assert.deepEqual(a.data, b.data, "the browser and the sprite bake the same tile");
+    let ink = 0;
+    for (let i = 3; i < a.data.length; i += 4) ink += a.data[i] / 255;
+    const cover = ink / (a.width * a.height);
+    assert.ok(cover > 0.2 && cover < 0.32, `@${r}x covers ${cover.toFixed(2)}`);
+  }
+  const kinds = new Set(PATTERNS.find((p) => p.id === "rocks").shapes.map((sh) => sh.t));
+  assert.deepEqual([...kinds], ["s"], "the old pebbles stay for whoever picks them");
 });
 
 test("719 the night theme keeps its own stone colour", () => {
