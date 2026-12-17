@@ -1,0 +1,280 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-32-BZ-17",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "regions": [
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "2b0a79f7-8b2d-4c58-a042-5b17cc0ab97c",
+   "lang": "en",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "IT-32-BZ-08-03",
+     "name": "Sarntal Alps South"
+    },
+    {
+     "regionID": "IT-32-BZ-16",
+     "name": "Nonsberger Alps East"
+    },
+    {
+     "regionID": "IT-32-BZ-17",
+     "name": "Dolomites of Fiemme North"
+    },
+    {
+     "regionID": "IT-32-BZ-18-01",
+     "name": "Lüsner Mountains"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "NW",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Further increase in avalanche danger as a consequence of new snow and wind."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Slight increase in avalanche danger as a consequence of the new snow.",
+    "comment": "Avalanches can in some places be released, even by a single winter sport participant, caution is to be exercised in particular on very steep shady slopes at higher altitudes. Avalanches are rather small."
+   },
+   "snowpackStructure": {
+    "comment": "As a consequence of new snow and moderate to strong southerly winds, soft wind slabs will form in particular on north facing slopes. The wind slabs are lying on the unfavourable surface of an old snowpack. It is faceted and its surface has a breakable crust.\n\nFrom a snow sport perspective, in most cases insufficient snow is lying."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Amb la neu recent, lleuger augment del perill d'allaus.",
+      "comment": "Les allaus poden en alguns indrets ser desencadenades fins i tot al pas d'un sol muntanyenc, precaució sobretot en vessants obacs molt inclinats en altitud. Les allaus són de mida en general petita."
+     },
+     "snowpackStructure": {
+      "comment": "Amb la neu recent i el vent del quadrant sud de moderat a fort , es formaran plaques de vent toves sobretot als vessants orientats a nord. Les acumulacions de neu ventada descansen a sobre d'una superfície desfavorable del mantell de neu vella. Aquest s'ha facetat, amb una crosta no portant a la superfície.\n\nEn general no hi ha prou neu per la pràctica dels esports d'hivern."
+     },
+     "tendency": [
+      {
+       "highlights": "A conseqüència de la neu recent i el vent, addicional augment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-03": "Alps de Sarntal meridionals",
+      "IT-32-BZ-18-01": "Muntanyes de Lüsner",
+      "IT-32-BZ-16": "Monts de Nonsberg orientals",
+      "IT-32-BZ-17": "Dolomites de Fiemme septentrional"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Leichter Anstieg der Lawinengefahr mit dem Neuschnee.",
+      "comment": "Lawinen können stellenweise schon von einzelnen Wintersportlern ausgelöst werden, Vorsicht vor allem an sehr steilen Schattenhängen in der Höhe. Lawinen sind eher klein."
+     },
+     "snowpackStructure": {
+      "comment": "Mit Neuschnee und mäßigem bis starkem Wind aus südlichen Richtungen entstehen vor allem an Nordhängen weiche Triebschneeansammlungen. Die Triebschneeansammlungen liegen auf einer ungünstigen Altschneeoberfläche. Sie ist kantig aufgebaut, mit einer nicht tragfähigen Kruste an der Oberfläche.\n\nEs liegt für Schneesport meist zu wenig Schnee."
+     },
+     "tendency": [
+      {
+       "highlights": "Weiterer Anstieg der Lawinengefahr mit Neuschnee und Wind."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-03": "Sarntaler Alpen Süd",
+      "IT-32-BZ-18-01": "Lüsner Berge",
+      "IT-32-BZ-16": "Nonsberger Alpen Ost",
+      "IT-32-BZ-17": "Fleimstaler Alpen Nord"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Con la nieve reciente, ligero aumento del peligro de aludes.",
+      "comment": "Los aludes pueden en algunos lugares ser desencadenadas incluso al paso de un solo montañero, precaución sobre todo en las laderas umbrías muy inclinadas en altitud. Los aludes son de tamaño en general pequeño."
+     },
+     "snowpackStructure": {
+      "comment": "Con la nieve reciente y el viento de moderado a fuerte del cuadrante sur , se formarán placas de viento blandas sobre todo en las laderas orientadas a norte. Las acumulaciones de nieve venteada descansan encima de una superficie desfavorable del manto de nieve antigua. Este se ha facetado, con una costra no portante en superficie.\n\nEn general no hay suficiente nieve para la práctica de los deportes de invierno."
+     },
+     "tendency": [
+      {
+       "highlights": "A consecuencia de la nieve reciente y el viento, adicional aumento del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-03": "Alpes de Sarntal meridionales",
+      "IT-32-BZ-18-01": "Montañas de Lüsner",
+      "IT-32-BZ-16": "Montes de Nonsberg orientales",
+      "IT-32-BZ-17": "Dolomites de Fiemme septentrionales"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Augmentation légère du danger d'avalanches avec la neige fraîche.",
+      "comment": "Des avalanches peuvent par endroits être déjà déclenchées par un seul amateur de sports d'hiver, prudence surtout sur les pentes très raides à l'ombre en altitude. Des avalanches sont plutôt petites."
+     },
+     "snowpackStructure": {
+      "comment": "Des accumulations de neige soufflée meubles se forment avec la neige fraîche et vent de secteur sud modéré à fort sur les pentes exposées au nord principalement. Les accumulations de neige soufflée reposent sur une surface de neige ancienne défavorable. Il a subi une métamorphose constructive à grains anguleux, avec une croûte non porteuse à la surface.\n\nIl y a en général trop peu de neige pour les sports d'hiver."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation étendue du danger d'avalanches avec la neige fraîche et le vent."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-03": "Alpes du Sarntal méridionales",
+      "IT-32-BZ-18-01": "Monts du Lüsen",
+      "IT-32-BZ-16": "Alpes du Nonsberg orientales",
+      "IT-32-BZ-17": "Dolomites du Fiemme septentrionales"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Con la neve fresca, leggero aumento del pericolo di valanghe.",
+      "comment": "Le valanghe possono in alcuni punti distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali, attenzione soprattutto sui pendii ombreggiati molto ripidi in quota. Le valanghe sono di dimensioni piuttosto piccole."
+     },
+     "snowpackStructure": {
+      "comment": "Con neve fresca e vento da moderato a forte proveniente dai quadranti meridionali soprattutto sui pendii esposti a nord si formeranno accumuli di neve ventata soffici. Gli accumuli di neve ventata poggiano su una sfavorevole superficie del manto di neve vecchia. Esso ha subito un metamorfismo costruttivo a cristalli sfaccettati, con una crosta non portante in superficie.\n\nÈ generalmente presente troppo poca neve per la pratica degli sport invernali."
+     },
+     "tendency": [
+      {
+       "highlights": "Con neve fresca e vento, ulteriore aumento del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-03": "Alpi Sarentine meridionali",
+      "IT-32-BZ-18-01": "Costiera di Luson",
+      "IT-32-BZ-16": "Alpi della Val di Non orientali",
+      "IT-32-BZ-17": "Dolomiti di Fiemme settentrionali"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-25-VA-01",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-25-aineva-lombardia",
+   "name": "AINEVA Lombardia",
+   "provider": "AINEVA Lombardia",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-25"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "c2844c0a-b7b5-4ff7-9f9f-8c92ba69b6af",
+   "lang": "it",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-25-VA-01",
+     "name": "PREALPI OCCIDENTALI"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NW",
+      "S",
+      "SE",
+      "W",
+      "E",
+      "SW",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "1300"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 1
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T23:00:00Z",
+      "endTime": "2026-12-19T23:00:00Z"
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "In queste regioni è ancora presente poca neve.",
+    "comment": "Innevamento limitato solo alle quote sommitali. Attività fuoripista generalmente poco praticabili."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP6"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "it-25-aineva-lombardia"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Lombardia",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "In diesen Gebieten liegt nur noch wenig Schnee.",
+      "comment": "⚠ Error: Incomplete joker sentence"
+     },
+     "regions": {
+      "IT-25-VA-01": "PREALPI OCCIDENTALI"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "In these regions only a little snow is now lying.",
+      "comment": "⚠ Error: Incomplete joker sentence"
+     },
+     "regions": {
+      "IT-25-VA-01": "PREALPI OCCIDENTALI"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Dans ces régions on ne trouve plus que peu de neige.",
+      "comment": "⚠ Error: Incomplete joker sentence"
+     },
+     "regions": {
+      "IT-25-VA-01": "PREALPI OCCIDENTALI"
+     }
+    }
+   }
+  }
+ ]
+}

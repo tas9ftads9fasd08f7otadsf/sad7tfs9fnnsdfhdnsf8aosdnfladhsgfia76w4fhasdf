@@ -1,0 +1,309 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-02-01-02-02",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "oc"
+ ],
+ "sources": [
+  {
+   "id": "at-02-lwd-karnten",
+   "name": "LWD Kärnten",
+   "provider": "LWD Kärnten",
+   "website": "https://lawinenwarndienst.ktn.gv.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-02"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "oc"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "oc",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "0f5e560b-83cb-4fe6-9c2d-82d945cbede4",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "AT-02-01-02-02",
+     "name": "Sadniggruppe"
+    },
+    {
+     "regionID": "AT-02-02",
+     "name": "Schobergruppe Ost"
+    },
+    {
+     "regionID": "AT-02-03-01-02",
+     "name": "Reisseckgruppe"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Allmählicher Anstieg der Lawinengefahr mit dem Neuschnee."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Schwacher Altschnee.",
+    "comment": "Schwachschichten im Altschnee können in Rinnen und Mulden durch Personen ausgelöst werden. Dies besonders an Schattenhängen. Vereinzelt sind mittlere Lawinen möglich. Dies vor allem oberhalb von rund 2200 m."
+   },
+   "snowpackStructure": {
+    "comment": "Es fäll etwas Schnee, lokal bis zu 10 cm. Windgeschützte Schattenhänge: Die Schneedecke ist kantig aufgebaut, mit einer lockeren Oberfläche aus Oberflächenreif. Steile Sonnenhänge: Es liegt nur wenig Schnee."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP1"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "at-02-lwd-karnten"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Kärnten",
+     "website": "https://lawinenwarndienst.ktn.gv.at"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Capes febles persistents.",
+      "comment": "Les capes febles a la neu vella poden ser desencadenades al pas de persones en canals i cubetes. Això es dona especialment en vessants obacs. De manera aïllada són possibles allaus de mida mitjana. Això es dona especialment per sobre dels 2200 m aproximadament."
+     },
+     "snowpackStructure": {
+      "comment": "Cau una mica de neu, localment fins a 10 cm. Als vessants protegits del vent obacs: El mantell de neu s'ha facetat, amb una superfície solta formada per gebre. Als vessants inclinats assolellats: Només hi ha una mica de neu."
+     },
+     "tendency": [
+      {
+       "highlights": "Amb la neu recent, progressiu augment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-02": "Grup de Reisseck",
+      "AT-02-01-02-02": "Grup de Sadnig",
+      "AT-02-02": "Grup de Schober oriental"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Weakly bonded old snow.",
+      "comment": "Weak layers in the old snowpack can be released by people in gullies and bowls. This applies especially on shady slopes. Medium-sized avalanches are possible in isolated cases. This applies in particular above approximately 2200 m."
+     },
+     "snowpackStructure": {
+      "comment": "Some snow is falling, locally up to 10 cm. Wind-protected shady slopes: The snowpack is faceted; its surface is loosely bonded and consists of surface hoar. Steep sunny slopes: Only a little snow is lying."
+     },
+     "tendency": [
+      {
+       "highlights": "Gradual increase in avalanche danger as a consequence of the new snow."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-02": "Reisseck Group",
+      "AT-02-01-02-02": "Sadnig Group",
+      "AT-02-02": "Schober Group East"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Capas débiles persistentes.",
+      "comment": "Las capas débiles en la nieve antigua pueden ser desencadenadas al paso de una persona en canales y cubetas. Esto se da especialmente en las laderas umbrías. De manera aislada son son posibles aludes de tamaño mediano. Esto se da especialmente por encima de los 2200 m aproximadamente."
+     },
+     "snowpackStructure": {
+      "comment": "Cae algo de nieve, localmente hasta 10 cm. En las laderas protegidas del viento umbrías: El manto de nieve se ha facetado, con una superficie suelta formada por escarcha. En las laderas inclinadas solanas: Solo hay un poco de nieve."
+     },
+     "tendency": [
+      {
+       "highlights": "Con la nieve reciente, progresivo aumento del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-02": "Grupo del Reisseck",
+      "AT-02-01-02-02": "Grupo del Sadnig",
+      "AT-02-02": "Grupo del Schober oriental"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Neige ancienne fragile.",
+      "comment": "Des couches fragiles dans la neige ancienne peuvent être déclenchées par des personnes dans les combes et couloirs. Ceci particulièrement sur les pentes à l'ombre. Des avalanches de moyenne taille sont possibles de manière isolée. Ceci surtout au-dessus d'environ 2200 m."
+     },
+     "snowpackStructure": {
+      "comment": "Il tombe un peu de neige, localement jusqu'à 10 cm. Sur les pentes protégées du vent à l'ombre: Le manteau neigeux a subi une métamorphose constructive à grains anguleux, avec une surface meuble constituée de givre de surface. Sur les pentes raides ensoleillées: Il n'y a que peu de neige."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation progressive du danger d'avalanches avec la neige fraîche."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-02": "Groupe du Reisseck",
+      "AT-02-01-02-02": "Groupe du Sadnig",
+      "AT-02-02": "Groupe du Schober oriental"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Debole manto di neve vecchia.",
+      "comment": "Nelle conche e nei canaloni, gli strati deboli presenti nella neve vecchia possono distaccarsi in seguito al passaggio di alcune persone. Ciò specialmente sui pendii ombreggiati. A livello isolato sono possibili valanghe di medie dimensioni. Ciò soprattutto al di sopra dei 2200 m circa."
+     },
+     "snowpackStructure": {
+      "comment": "Cade un po' di neve, localmente fino a 10 cm. Sui pendii riparati dal vento ombreggiati: Il manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati, con una superficie soffice formata da brina di superficie. Sui pendii ripidi esposti al sole: È presente solo poca neve."
+     },
+     "tendency": [
+      {
+       "highlights": "Con la neve fresca, progressivo aumento del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-02": "Gruppo del Reisseck",
+      "AT-02-01-02-02": "Gruppo del Sadnig",
+      "AT-02-02": "Gruppo del Schober orientale"
+     }
+    },
+    "oc": {
+     "avalancheActivity": {
+      "highlights": "Coches febles persistentes.",
+      "comment": "En canaus e conques, es coches febles ena nhèu vielha pòden desencadenar-se ath pas d'ua persona. Açò se da especiaument enes pales ombrères. De manèra isolada son possibles lauegi de mida mejana. Açò se da especiaument per dessús des 2200 m aproximativament."
+     },
+     "snowpackStructure": {
+      "comment": "Tomba un pauc de nèu, localament fins a 10 cm. Enes pales emparades deth vent ombrères: Eth mantèth de nhèu s'a facetat, damb ua superfícia sòlta formada per gibra. Enes pales arribentes soleienques: Non i a qu'un shinhau de nhèu."
+     },
+     "tendency": [
+      {
+       "highlights": "Damb era nhèu recenta, progressiu aument deth perilh de lauegi."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-02": "Grup de Reisseck",
+      "AT-02-01-02-02": "Grup de Sadnig",
+      "AT-02-02": "Grup de Schober oriental"
+     }
+    }
+   }
+  }
+ ]
+}

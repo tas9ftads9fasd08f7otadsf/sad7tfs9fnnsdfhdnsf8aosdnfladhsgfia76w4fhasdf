@@ -1,0 +1,73 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "CZ-06",
+ "languages": [
+  "cs"
+ ],
+ "sources": [
+  {
+   "id": "cz-hs-cr",
+   "name": "HS CR",
+   "provider": "Horská služba ČR",
+   "website": "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved",
+   "countries": [
+    "CZ"
+   ],
+   "regions": [
+    "CZ"
+   ],
+   "status": "ok",
+   "languages": [
+    "cs"
+   ],
+   "documents": [
+    {
+     "language": "cs",
+     "format": "hscr-json",
+     "url": "https://www.horskasluzba.cz/cz/avalanche-json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "hscr-4524",
+   "publicationTime": "2026-12-17T07:48:01Z",
+   "validTime": {
+    "startTime": "2026-12-17T07:48:01Z",
+    "endTime": "2026-12-18T07:48:01Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "CZ-06",
+     "name": "Jeseníky"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "V Jeseníkách v 1300 m n. m. po výrazné oblevě leží okolo 50 cm sněhu. Na hřebeni je uloženo přibližně 30 cm sněhu.\nDochází k postupnému provlhání sněhové pokrývky.\nV Jeseníkách platí 1. lavinový stupeň."
+   },
+   "lang": "cs",
+   "source": {
+    "provider": {
+     "name": "Horská služba ČR",
+     "website": "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "cz-hs-cr"
+    }
+   }
+  }
+ ]
+}

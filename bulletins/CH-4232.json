@@ -1,0 +1,332 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "CH-4232",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "ch-slf",
+   "name": "SLF",
+   "provider": "SLF",
+   "website": "https://whiterisk.ch/de/conditions",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "regions": [
+    "CH",
+    "LI"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/de/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/en/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/fr/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/it/json",
+     "status": "ok",
+     "bulletins": 135
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "778281c7-2329-46a3-8ccb-d72b34badf14",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "nextUpdate": "2026-12-18T07:00:00Z",
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "CH-4232",
+     "name": "Südliches Simplon Gebiet"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "considerable",
+     "comment": "Der Neuschnee und die mit dem starken bis stürmischen Südwind entstehenden Triebschneeansammlungen werden vor allem an Schattenhängen auf eine schwache Altschneedecke abgelagert. Lawinen können schon von einzelnen Wintersportlern ausgelöst werden. Sie sind meist mittelgross.\nAnzahl und Grösse der Gefahrenstellen nehmen im Tagesverlauf zu. Es sind zunehmend spontane Lawinen zu erwarten. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr und Zurückhaltung.",
+     "customData": {
+      "CH": {
+       "subdivision": "neutral",
+       "coreZoneText": "Gefahrenstufe \"erheblich\" (3=) an West- über Nordost- bis Südosthängen über 2200m.",
+       "problemID": "70"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "considerable",
+     "comment": "Der Neuschnee und die mit dem starken bis stürmischen Südwind entstehenden Triebschneeansammlungen werden vor allem an Schattenhängen auf eine schwache Altschneedecke abgelagert. Lawinen können schon von einzelnen Wintersportlern ausgelöst werden. Sie sind meist mittelgross.\nAnzahl und Grösse der Gefahrenstellen nehmen im Tagesverlauf zu. Es sind zunehmend spontane Lawinen zu erwarten. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr und Zurückhaltung.",
+     "customData": {
+      "CH": {
+       "subdivision": "neutral",
+       "coreZoneText": "Gefahrenstufe \"erheblich\" (3=) an West- über Nordost- bis Südosthängen über 2200m.",
+       "problemID": "71"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "Die Gefahr von trockenen Lawinen steigt leicht an. Schon einzelne Wintersportler können an vielen Orten Lawinen auslösen. Diese können auch in tieferen Schichten anreissen und gefährlich gross werden. Spontane Lawinen sind möglich. Für Touren und Variantenabfahrten sind die Verhältnisse kritisch."
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Die Schneedecke war vor dem Schneefall meist dünn und vielerorts windgeprägt. Vor allem an windgeschützten Hängen war sie kantig aufgebaut und locker. Besonders dort bildet sie eine ungünstige Unterlage für den Neuschnee. Mittlere Lagen und steile Südhänge unterhalb von rund 2500 m waren vor dem Schneefall weitgehend schneefrei."
+   },
+   "weatherForecast": {
+    "comment": "17.12. 17:00 – 18.12. 17:00Schneefallgrenze: Unter 1250 m bis 1460 mMaximale Temperatur auf 2000 m: -1.4 °CNeuschnee auf 2000 m: 36 cmNeuschnee auf 3000 m: 31 cmWindgeschwindigkeit: 36 km/hWindrichtung: SE"
+   },
+   "weatherReview": {
+    "comment": "15.12. 17:00 – 16.12. 17:00Schneefallgrenze: 1700 bis 2740 mMaximale Temperatur auf 2000 m: 6.9 °CNeuschnee auf 2000 m: SchneeregenNeuschnee auf 3000 m: 0 cmWindgeschwindigkeit: 12 km/hWindrichtung: S16.12. 17:00 – 17.12. 17:00Schneefallgrenze: 1440 bis 1700 mMaximale Temperatur auf 2000 m: 1.3 °CNeuschnee auf 2000 m: 1 cmNeuschnee auf 3000 m: 0 cmWindgeschwindigkeit: 29 km/hWindrichtung: S"
+   },
+   "customData": {
+    "CH": {
+     "aggregation": [
+      {
+       "category": "dry",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "wind_slab",
+        "persistent_weak_layers"
+       ],
+       "problemIDs": [
+        "70",
+        "71"
+       ]
+      }
+     ],
+     "dangerRatingEvolution": [
+      {
+       "date": "2026-12-18",
+       "dangerRating": {
+        "mainValue": "considerable",
+        "customData": {
+         "CH": {
+          "subdivision": "neutral"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-19",
+       "dangerRating": {
+        "mainValue": "considerable",
+        "customData": {
+         "CH": {
+          "subdivision": "plus"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-17",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "neutral"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-16",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "neutral"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-15",
+       "dangerRating": {
+        "mainValue": "considerable",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-14",
+       "dangerRating": {
+        "mainValue": "considerable",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "ch-slf"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "SLF",
+     "website": "https://whiterisk.ch/de/conditions"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "Before the snowfall, the snowpack was generally thin and wind-affected in many places. Especially on wind-sheltered slopes, it was faceted and loose. Particularly there, it forms an unfavourable base for the new snow. Intermediate altitudes and steep south-facing slopes below around 2500 m were largely snow-free before the snowfall."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Snowfall limit: Below 1250 m to 1460 mMaximum temperature at 2000 m: -1.4 °CFresh snow at 2000 m: 36 cmFresh snow at 3000 m: 31 cmWind speed: 36 km/hWind direction: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Snowfall limit: 1700 to 2740 mMaximum temperature at 2000 m: 6.9 °CFresh snow at 2000 m: SleetFresh snow at 3000 m: 0 cmWind speed: 12 km/hWind direction: S16.12. 17:00 – 17.12. 17:00Snowfall limit: 1440 to 1700 mMaximum temperature at 2000 m: 1.3 °CFresh snow at 2000 m: 1 cmFresh snow at 3000 m: 0 cmWind speed: 29 km/hWind direction: S"
+     },
+     "tendency": [
+      {
+       "comment": "The danger of dry avalanches will increase slightly. Even single winter sport participants can release avalanches in many places. These can also be triggered in deeper layers and reach dangerously large size. Natural avalanches are possible. The conditions are critical for backcountry touring and other off-piste activities."
+      }
+     ],
+     "regions": {
+      "CH-4232": "Southern Simplon region"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "The fresh snow and the wind slabs that are being formed by the strong to storm force southerly wind will be deposited on a weakly bonded old snowpack in particular on shady slopes. Avalanches can be released, even by a single winter sport participant. Mostly they are medium-sized.\nThe number and size of avalanche prone locations will increase as the day progresses. An increasing number of natural avalanches are to be expected. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger and restraint."
+      },
+      {
+       "comment": "The fresh snow and the wind slabs that are being formed by the strong to storm force southerly wind will be deposited on a weakly bonded old snowpack in particular on shady slopes. Avalanches can be released, even by a single winter sport participant. Mostly they are medium-sized.\nThe number and size of avalanche prone locations will increase as the day progresses. An increasing number of natural avalanches are to be expected. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger and restraint."
+      }
+     ]
+    },
+    "fr": {
+     "snowpackStructure": {
+      "comment": "Avant les chutes de neige, le manteau neigeux était généralement mince et marqué par le vent en de nombreux endroits. Surtout sur les pentes abritées du vent, il avait subi une métamorphose constructive à grains anguleux et était sans cohésion. C’est surtout là qu’il forme une base défavorable pour la neige fraîche. Les zones de moyenne altitude et les pentes raides exposées au sud en dessous d’environ 2500 m étaient en grande partie sans neige avant les chutes de neige."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite des chutes de neige: De moins de 1250 m à 1460 mTempérature maximale à 2000 m: -1.4 °CNeige fraîche à 2000 m: 36 cmNeige fraîche à 3000 m: 31 cmVitesse du vent: 36 km/hDirection du vent: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite des chutes de neige: De 1700 à 2740 mTempérature maximale à 2000 m: 6.9 °CNeige fraîche à 2000 m: Neige fondueNeige fraîche à 3000 m: 0 cmVitesse du vent: 12 km/hDirection du vent: S16.12. 17:00 – 17.12. 17:00Limite des chutes de neige: De 1440 à 1700 mTempérature maximale à 2000 m: 1.3 °CNeige fraîche à 2000 m: 1 cmNeige fraîche à 3000 m: 0 cmVitesse du vent: 29 km/hDirection du vent: S"
+     },
+     "tendency": [
+      {
+       "comment": "Le danger d'avalanches sèches augmente légèrement. Des amateurs de sports d'hiver même seuls peuvent en de nombreux endroits déclencher des avalanches. Celles-ci peuvent aussi se déclencher dans les couches plus profondes du manteau neigeux et atteindre une taille dangereuse. Des avalanches spontanées sont possibles. Pour des randonnées et descentes hors-piste les conditions sont critiques."
+      }
+     ],
+     "regions": {
+      "CH-4232": "Sud du Simplon"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "La neige fraîche et les accumulations de neige soufflée se formant avec le vent de sud fort à tempétueux se déposeront sur une couche fragile de neige ancienne surtout sur les pentes à l'ombre. Des avalanches peuvent être déjà déclenchées par un seul amateur de sports d'hiver. Elles sont généralement de taille moyenne.\nLe nombre et la taille des endroits dangereux augmentent en cours de journée. Des avalanches spontanées de plus en plus fréquentes sont à attendre. Les randonnées et descentes hors-piste demandent de l' expérience dans l'évaluation du danger d'avalanche et de la retenue."
+      },
+      {
+       "comment": "La neige fraîche et les accumulations de neige soufflée se formant avec le vent de sud fort à tempétueux se déposeront sur une couche fragile de neige ancienne surtout sur les pentes à l'ombre. Des avalanches peuvent être déjà déclenchées par un seul amateur de sports d'hiver. Elles sont généralement de taille moyenne.\nLe nombre et la taille des endroits dangereux augmentent en cours de journée. Des avalanches spontanées de plus en plus fréquentes sont à attendre. Les randonnées et descentes hors-piste demandent de l' expérience dans l'évaluation du danger d'avalanche et de la retenue."
+      }
+     ]
+    },
+    "it": {
+     "snowpackStructure": {
+      "comment": "Prima della nevicata, il manto nevoso era per lo più sottile e in molti punti caratterizzato dall’azione del vento. Soprattutto sui pendii riparati dal vento era a cristalli sfaccettati e a debole coesione. In particolare in questi punti costituisce una base sfavorevole per la neve fresca. Le quote di media montagna e i pendii ripidi esposti a sud al di sotto di circa 2500 m erano in gran parte privi di neve prima della nevicata."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite delle nevicate: Da meno di 1250 m a 1460 mTemperatura massima a 2000 m: -1.4 °CNeve fresca a 2000 m: 36 cmNeve fresca a 3000 m: 31 cmVelocità del vento: 36 km/hDirezione del vento: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite delle nevicate: Da 1700 a 2740 mTemperatura massima a 2000 m: 6.9 °CNeve fresca a 2000 m: Pioggia di neveNeve fresca a 3000 m: 0 cmVelocità del vento: 12 km/hDirezione del vento: S16.12. 17:00 – 17.12. 17:00Limite delle nevicate: Da 1440 a 1700 mTemperatura massima a 2000 m: 1.3 °CNeve fresca a 2000 m: 1 cmNeve fresca a 3000 m: 0 cmVelocità del vento: 29 km/hDirezione del vento: S"
+     },
+     "tendency": [
+      {
+       "comment": "Il pericolo di valanghe asciutte aumenterà leggermente. Già un singolo appassionato di sport invernali può in molti punti provocare il distacco di valanghe. Queste possono anche distaccarsi negli strati più profondi e raggiungere dimensioni pericolosamente grandi. Possibili valanghe spontanee. Per le escursioni e le discese fuori pista, le condizioni sono critiche."
+      }
+     ],
+     "regions": {
+      "CH-4232": "Zona del Sempione sud"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "La neve fresca e gli accumuli di neve ventata che si formeranno con il vento proveniente da sud da forte a tempestoso verranno depositati su un debole manto di neve vecchia soprattutto sui pendii ombreggiati. Le valanghe possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali. Esse sono per lo più di dimensioni medie.\nIl numero e le dimensioni dei punti pericolosi aumenteranno nel corso della giornata. Sono previste sempre più numerose valanghe spontanee. Le escursioni e le discese fuori pista richiedono esperienza nella valutazione del pericolo di valanghe e cautela."
+      },
+      {
+       "comment": "La neve fresca e gli accumuli di neve ventata che si formeranno con il vento proveniente da sud da forte a tempestoso verranno depositati su un debole manto di neve vecchia soprattutto sui pendii ombreggiati. Le valanghe possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali. Esse sono per lo più di dimensioni medie.\nIl numero e le dimensioni dei punti pericolosi aumenteranno nel corso della giornata. Sono previste sempre più numerose valanghe spontanee. Le escursioni e le discese fuori pista richiedono esperienza nella valutazione del pericolo di valanghe e cautela."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

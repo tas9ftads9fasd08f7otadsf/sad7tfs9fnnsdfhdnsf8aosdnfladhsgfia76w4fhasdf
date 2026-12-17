@@ -1,0 +1,196 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-08-01",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "at-08-lwd-vorarlberg",
+   "name": "LWD Vorarlberg",
+   "provider": "LWD Vorarlberg",
+   "website": "https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_de.html",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-08"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 4
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 4
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "f556ef0c-1eb3-4d89-8896-3a52e9f96b7e",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-08-01",
+     "name": "Bregenzerwaldgebirge"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "SW",
+      "W",
+      "E",
+      "SE",
+      "S"
+     ],
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NW",
+      "NE",
+      "W",
+      "E",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Die Lawinengefahr bleibt bestehen."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Zunehmend günstigere Situation",
+    "comment": "Lawinen können vereinzelt noch von einzelnen Wintersportlern ausgelöst werden und mittlere Größe erreichen. Gefahrenstellen befinden sich an kammnahen Steilhängen sowie in sehr steilen Rinnen, Mulden und Übergängen von viel zu wenig Schnee. Die Anzahl der Gefahrenstellen nimmt mit der Seehöhe zu.\n\nDurch den Föhn können sich hinter Geländekanten frische Triebschneeansammlungen bilden. Diese bleiben meist geringmächtig.\n\nIn tiefen und mittleren Lagen sind an sehr steilen Hängen mit glattem Untergrund Gleitschneelawinen zu erwarten. Bereiche unter Gleitschneerissen sollten vermieden werden."
+   },
+   "snowpackStructure": {
+    "comment": "Schattseitig ist der Übergang von kantig aufgebauter Altschneedecke zu Neu- und Triebschnee der letzten Woche stellenweise nur mäßig verfestigt. Die Überdeckung von Neu- und Triebschnee ist kleinräumig sehr unterschiedlich verteilt.\n\nDie Schneeoberfläche hat vielerorts einen brüchigen Harschdeckel ausgebildet. In tiefen und mittleren Lagen und generell südseitig ist der mittlere Teil der Schneedecke feucht."
+   },
+   "weatherForecast": {
+    "comment": "Stürmisches Bergwetter durch Föhn. Neben hohen Wolkenfeldern sind immer wieder sonnige Aufhellungen. Temperaturen in 2000 m: bis +2 Grad, in 3000 m: um -5 Grad. Höhenwind: stark bis stürmisch, in exponierten Hochlagen Sturmböen aus dem Südsektor."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/211fac14-2212-4a11-9851-d5e8e68163d5.webp",
+       "copyright": "Helmut Düringer",
+       "date": "2026-12-15",
+       "microRegionId": "AT-08-01",
+       "locationName": "Unter der Mittagsspitze"
+      },
+      {
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/fa16bec0-6f04-4b42-a7ee-0805ff61b76c.webp",
+       "copyright": "Helmut Düringer",
+       "date": "2026-12-15",
+       "microRegionId": "AT-08-01",
+       "locationName": "Gleitschneeaktivität"
+      },
+      {
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/1f3cde2c-fba0-4ea8-8cf2-0a9d5f91f616.webp",
+       "copyright": "Martin Simma",
+       "date": "2026-12-16",
+       "microRegionId": "AT-08-01",
+       "locationName": "Wer findet die Anrisskante im Nordhang des Hochblanken?"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-08-lwd-vorarlberg"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Vorarlberg",
+     "website": "https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_de.html"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "An increasingly favourable situation",
+      "comment": "Avalanches may still be triggered occasionally by individual winter sports enthusiasts and can reach medium size. Hazardous areas are located on steep slopes close to ridges, as well as in very steep gullies, hollows and areas where there is far too little snow. The number of hazardous areas increases with altitude.\n\nDue to the Föhn, fresh drifts of wind-blown snow may form behind terrain edges. These are usually of limited depth.\n\nAt low and medium altitudes, snow slide avalanches are to be expected on very steep slopes with a smooth surface. Areas beneath snow slide cracks should be avoided."
+     },
+     "snowpackStructure": {
+      "comment": "On the shaded side, the transition from a well-consolidated layer of old snow to the fresh and drift snow that has accumulated over the past week is only moderately consolidated in places. The distribution of the fresh and drift snow cover varies considerably on a small scale.\n\nIn many places, a brittle crust has formed on the snow surface. At low and medium altitudes, and generally on south-facing slopes, the middle layer of the snowpack is damp."
+     },
+     "weatherForecast": {
+      "comment": "Stormy mountain weather caused by the Föhn. Alongside high cloud fields, there are frequent sunny spells. Temperatures at 2,000 m: up to +2 degrees; at 3,000 m: around -5 degrees. High-altitude winds: strong to gale-force, with gales from the south in exposed high-altitude areas."
+     },
+     "tendency": [
+      {
+       "highlights": "The risk of avalanches remains."
+      }
+     ],
+     "regions": {
+      "AT-08-01": "Bregenzerwald Mountains"
+     }
+    }
+   }
+  }
+ ]
+}

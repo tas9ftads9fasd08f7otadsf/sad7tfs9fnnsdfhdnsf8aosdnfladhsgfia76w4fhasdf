@@ -1,0 +1,97 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "SE-02",
+ "languages": [
+  "en",
+  "sv"
+ ],
+ "sources": [
+  {
+   "id": "se-naturvardsverket",
+   "name": "Naturvårdsverket",
+   "provider": "Naturvårdsverket (Lavinprognoser)",
+   "website": "https://www.lavinprognoser.se",
+   "countries": [
+    "SE"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "status": "ok",
+   "languages": [
+    "sv",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sv",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;",
+     "status": "ok",
+     "bulletins": 7
+    },
+    {
+     "language": "en",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:en;",
+     "status": "ok",
+     "bulletins": 7
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "naturvardsverket-17310",
+   "publicationTime": "2026-11-24T14:02:00Z",
+   "validTime": {
+    "startTime": "2026-06-01T06:00:00Z",
+    "endTime": "2027-01-15T17:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lavinprognoserna startar den 15 januari",
+   "regions": [
+    {
+     "regionID": "SE-02",
+     "name": "Abisko/Riksgränsenfjällen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Här hittar du lavinprognoser för Abisko Riksgränsenfjällen från och med 15 januari 2027. Fram till dess behöver du göra egna bedömningar av lavinfaran. Här är några råd som hjälper dig att förstå förhållandena och välja terräng.\n\nFölj vädret och var snön samlas\nLavinfaran ökar ofta under och efter snöfall och snödrev. Följ väderutvecklingen och fundera på var vinden kan ha samlat snö, exempelvis i branta läsluttningar, raviner och bakom krön och ryggar. Var uppmärksam på förändringar och tecken på instabilitet.\n\nAnpassa terrängvalet efter vad du vet\nTidigt på säsongen kan snötäcket innehålla svaga lager och laviner kan vara möjliga även där snön är tunn. Utan aktuella prognoser är det svårt att veta vilka branta sluttningar som är säkra.\nOm du är osäker på förhållandena är det klokt att välja terräng där du inte behöver förlita dig på snötäckets stabilitet. Sluttningar som lutar mindre än 25 grader, utan brantare terräng ovanför, ger goda möjligheter att begränsa lavinexponeringen. Använd gärna lutningskartan på lavinprognoser.se när du planerar turen.\n\nÅkbar snö kan finnas i utsatt terräng\nTidigt på vintern saknas ofta ett djupt, sammanhängande snötäcke. Skidåkning kan ändå vara möjlig i raviner, svackor och andra formationer där snö samlats och marken är relativt slät. Det är ofta samma platser där drevsnöflak bildas. Att snön räcker för skidåkning innebär alltså inte att sluttningen är säker.\n\nTunt snötäcke ökar skaderisken\nStenar och andra hårda föremål kan finnas precis under snöytan. Ett fall kan därför ge allvarliga skador även utan laviner. Om en lavin inträffar kan följderna bli särskilt allvarliga i raviner, ovanför klippor och bland stenar.\n\nHjälp oss med observationer\nVi tar gärna emot information om snöförhållandena i fjällen. Har du sett en lavin eller andra tecken på instabilitet? Rapportera den via formuläret på lavinprognoser.se.\nDu får också gärna dela bilder och andra observationer om snöförhållandena, exempelvis hur mycket snö som kommit och var vinden har samlat den. Mejla till lavinprognoser@naturvardsverket.se."
+   },
+   "lang": "sv",
+   "source": {
+    "provider": {
+     "name": "Naturvårdsverket (Lavinprognoser)",
+     "website": "https://www.lavinprognoser.se"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "se-naturvardsverket"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "English summary",
+     "avalancheActivity": {
+      "comment": "No rating of avalanche danger level\n\nThe forecast season in the region has concluded for the winter and we are no longer publishing daily avalanche forecasts.\n\nHowever, this does not mean that there is no avalanche danger – avalanches can still occur well into the spring. The avalanche hazard is not assessed, and avalanche conditions are unknown; hence the hazard can range from low to high. Careful terrain and snowpack evaluation, cautious route finding and conservative decision making recommended. Assume conditions to be dangerous until proven otherwise."
+     },
+     "snowpackStructure": {
+      "comment": "This information is currently not available in English"
+     },
+     "regions": {
+      "SE-02": "Abisko/Riksgränsenfjällen"
+     }
+    }
+   }
+  }
+ ]
+}

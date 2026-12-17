@@ -1,0 +1,227 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-06-11",
+ "languages": [
+  "de",
+  "en",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "at-06-lwd-steiermark",
+   "name": "LWD Steiermark",
+   "provider": "LWD Steiermark",
+   "website": "https://www.lawine-steiermark.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-06"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "73665c82-ed6e-44f5-93b7-1fdfe6a5ac0d",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-06-04-02",
+     "name": "Schladminger Tauern Süd"
+    },
+    {
+     "regionID": "AT-06-07-01",
+     "name": " Wölzer Tauern Süd"
+    },
+    {
+     "regionID": "AT-06-08-01",
+     "name": "Triebener Tauern"
+    },
+    {
+     "regionID": "AT-06-08-02",
+     "name": "Gaaler Alpen"
+    },
+    {
+     "regionID": "AT-06-09",
+     "name": "Eisenerzer Alpen"
+    },
+    {
+     "regionID": "AT-06-11",
+     "name": "Mürzsteger Alpen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "SE",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "W",
+      "SW",
+      "SE",
+      "S",
+      "E"
+     ],
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Wenig Änderung bei der Lawinengefahr. Das Altschneeproblem bleibt bestehen."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Älteren Triebschnee beachten.",
+    "comment": "In höheren Lagen können Schneebrettlawinen von einer einzelnen Person ausgelöst werden. Die Gefahrenstellen existieren vor allem in schattigen, steilen Einfahrtsbereichen, Rinnen und Mulden sowie hinter Geländekanten. Vorsicht am Übergang von wenig zu viel Schnee, die Gefahrenstellen sind schwer zu erkennen.\nGleitschneelawinen können sich jederzeit aus steilen Grashängen lösen."
+   },
+   "snowpackStructure": {
+    "comment": "Der Triebschnee der vergangenen Tage hat sich stabilisiert, allerdings bleibt vereinzelt in schattigen nord- und ostexponierten Lagen ein instabiles Altschneefundament mit Schwachschicht aus kantigen Kristallen erhalten. Speziell sonnseitig ist der Schnee feucht bzw. nass und beginnt am Boden zu gleiten."
+   },
+   "weatherForecast": {
+    "comment": "Am Freitag dreht die Strömung auf Südwest. Im Nordern der Steiermark sind die Gipfel am Vormittag frei. Während des Tages nimmt die Bewölkung von Süden her zu. Zuerst geraten die Nockberge und die Niederen Tauern in Wolken. Hier kann es zeitweise regnen, in Lagen über 1600 m auch schneien. Die Temperaturen gehen etwas zurück. In 1500 m werden um 2 Grad erwartet. Der Wind weht teilweise stark aus südwestlichen Richtungen."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-06-lwd-steiermark"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Steiermark",
+     "website": "https://www.lawine-steiermark.at"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Be aware of old drifted snow.",
+      "comment": "At higher altitudes, snow slab avalanches can be triggered by a single person. Hazardous areas are found primarily in shaded, steep approach slopes, gullies and hollows, as well as behind terrain edges. Take care where the snow cover transitions from thin to deep, as these hazardous areas are difficult to spot.\nSliding snow avalanches can break away from steep grassy slopes at any time."
+     },
+     "snowpackStructure": {
+      "comment": "The wind-driven snow of the past few days has stabilised; however, in some shaded north- and east-facing areas, an unstable base of old snow with a weak layer of angular crystals remains. On the sunny side in particular, the snow is damp or wet and is beginning to slide on the ground."
+     },
+     "weatherForecast": {
+      "comment": "On Friday, the wind will veer south-west. In the north of Styria, the peaks will be clear in the morning. Cloud cover will increase from the south as the day progresses. The Nockberge and the Niedere Tauern will be the first to be covered in cloud. There may be occasional rain here, and snow at altitudes above 1,600 metres. Temperatures will drop slightly. Temperatures of around 2 degrees are expected at 1,500 metres. The wind will be strong at times, blowing from south-westerly directions."
+     },
+     "tendency": [
+      {
+       "highlights": "Little change in the avalanche risk. The problem with old snow persists."
+      }
+     ],
+     "regions": {
+      "AT-06-11": "Mürzsteg Alps",
+      "AT-06-09": "Eisenerzer Alps",
+      "AT-06-08-02": "Gaal Alps",
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-08-01": "Triebener Tauern",
+      "AT-06-04-02": "Schladming Tauern South"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Prestare attenzione alla neve accumulata in precedenza.",
+      "comment": "Ad altitudini più elevate, le valanghe a lastra possono essere provocate anche da una sola persona. I punti pericolosi si trovano soprattutto in zone di accesso ripide e in ombra, nei canaloni e nelle conche, nonché dietro i bordi del terreno. Prestare attenzione nel passaggio da una zona con poca neve a una con molta neve, poiché i punti pericolosi sono difficili da individuare.\nLe valanghe di neve scivolante possono staccarsi in qualsiasi momento dai ripidi pendii erbosi."
+     },
+     "snowpackStructure": {
+      "comment": "La neve fresca dei giorni scorsi si è stabilizzata, ma in alcune zone ombreggiate esposte a nord e a est persiste un fondo di neve vecchia instabile con uno strato debole costituito da cristalli spigolosi. Soprattutto sui versanti soleggiati, la neve è umida o bagnata e inizia a scivolare sul terreno."
+     },
+     "weatherForecast": {
+      "comment": "Venerdì il vento girerà a sud-ovest. Nella parte settentrionale della Stiria le cime saranno libere dalle nuvole in mattinata. Nel corso della giornata la nuvolosità aumenterà provenendo da sud. I primi a essere avvolti dalle nuvole saranno i Nockberge e i Bassi Tauri. Qui potrebbero verificarsi piogge intermittenti e, a quote superiori ai 1600 m, anche nevicate. Le temperature scenderanno leggermente. A 1500 m sono previsti circa 2 gradi. Il vento soffierà a tratti forte da sud-ovest."
+     },
+     "tendency": [
+      {
+       "highlights": "Il pericolo di valanghe è rimasto pressoché invariato. Il problema della neve vecchia persiste."
+      }
+     ],
+     "regions": {
+      "AT-06-11": "Alpi di Mürzsteg",
+      "AT-06-09": "Alpi dell'Eisenerz",
+      "AT-06-08-02": "Alpi di Gaal",
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-08-01": "Tauri di Trieben",
+      "AT-06-04-02": "Tauri di Schladming meridionali"
+     }
+    }
+   }
+  }
+ ]
+}

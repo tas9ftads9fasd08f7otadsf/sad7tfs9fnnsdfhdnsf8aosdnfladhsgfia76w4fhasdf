@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3009",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474204",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med fokksnø. Det finnes kan finnes lommer med svake lag under den vindtransporterte snøen.",
+   "regions": [
+    {
+     "regionID": "NO-3009",
+     "name": "Nord-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det finnes fokksnøflak av varierende hardhet etter kraftig vind fra sør tidligere i uka.\n\nEnkelte steder kan fokksnø ha lagt seg oppå et svakt lag av kantkorn eller overflaterim. Der fokksnøflaket er passe mykt, kan du løse ut små skred. Dette er bare aktuelt i noen få bratte heng.\n\nVær obs på faretegn som drønn i snøen eller skytende sprekker.\n\nDer snødekket er avblåst og fokksnøen er svært hard er det stabile forhold."
+   },
+   "snowpackStructure": {
+    "comment": "Det er lite snø i fjellet, særlig under 300 moh. Det er stor variasjon i snøoverflaten, og for det meste består snøoverflaten av hard fokksnø. Stedvis er det fortsatt myke flak, og i skjermede formasjoner finnes forsatt noe løs nysnø.\n\nKaldt og klart vær de siste dagene har gitt oppbyggende omvandling i snødekket. Vær obs på kantkorndannelse høyt i snødekket."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Observations indicate signs of a weak layer of faceted crystals beneath the wind slab and on the snow surface. In a few steep slopes, the properties of both the weak layer and the wind slab are sufficient for an avalanche to be triggered. The avalanche danger is greatest where the wind slab is soft.\n\nWhere faceted crystals are present, the snowpack will stabilise more slowly. Be alert for signs of instability, such as whumpfing sounds or shooting cracks.",
+     "avalancheActivity": {
+      "comment": "Det finnes fokksnøflak av varierende hardhet etter kraftig vind fra sør tidligere i uka.\n\nEnkelte steder kan fokksnø ha lagt seg oppå et svakt lag av kantkorn eller overflaterim. Der fokksnøflaket er passe mykt, kan du løse ut små skred. Dette er bare aktuelt i noen få bratte heng.\n\nVær obs på faretegn som drønn i snøen eller skytende sprekker.\n\nDer snødekket er avblåst og fokksnøen er svært hard er det stabile forhold."
+     },
+     "snowpackStructure": {
+      "comment": "Det er lite snø i fjellet, særlig under 300 moh. Det er stor variasjon i snøoverflaten, og for det meste består snøoverflaten av hard fokksnø. Stedvis er det fortsatt myke flak, og i skjermede formasjoner finnes forsatt noe løs nysnø.\n\nKaldt og klart vær de siste dagene har gitt oppbyggende omvandling i snødekket. Vær obs på kantkorndannelse høyt i snødekket."
+     },
+     "regions": {
+      "NO-3009": "Nord-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474315",
+   "publicationTime": "2026-12-17T14:29:24Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Generelt stabile forhold. Vær forsiktig i leområder med fokksnø. Det finnes lommer med mulig svake lag under den vindtransporterte snøen.",
+   "regions": [
+    {
+     "regionID": "NO-3009",
+     "name": "Nord-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Fokksnø fra kraftig sørlig vind i starten av uka er de fleste steder hard og stabil, men vær obs på at den enkelte steder kan ha lagt seg på et svakt lag av kantkorn.\nDer dette finnes tar stabiliseringen av fokksnø lengre tid og det kan fortsatt være mulig å løse ut små skred.\n\nDer snødekket er avblåst og fokksnøen er svært hard er det stabile forhold."
+   },
+   "snowpackStructure": {
+    "comment": "Det er lite snø i fjellet, særlig under 300 moh. Det er stor variasjon i snøoverflaten, og for det meste består snøoverflaten av hard fokksnø. Stedvis er det fortsatt myke flak, og i skjermede formasjoner finnes noe løs nysnø.\n\nKaldt og klart vær i slutten av forrige uke har gitt oppbyggende omvandling i snødekket. Vær obs på kantkorndannelse rundt skarelag i snødekket."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Generally stable conditions. Exercise caution in lee areas where wind slabs are present. Pockets of potentially weak layers exist beneath the wind-transported snow.",
+     "avalancheActivity": {
+      "comment": "Fokksnø fra kraftig sørlig vind i starten av uka er de fleste steder hard og stabil, men vær obs på at den enkelte steder kan ha lagt seg på et svakt lag av kantkorn.\nDer dette finnes tar stabiliseringen av fokksnø lengre tid og det kan fortsatt være mulig å løse ut små skred.\n\nDer snødekket er avblåst og fokksnøen er svært hard er det stabile forhold."
+     },
+     "snowpackStructure": {
+      "comment": "Det er lite snø i fjellet, særlig under 300 moh. Det er stor variasjon i snøoverflaten, og for det meste består snøoverflaten av hard fokksnø. Stedvis er det fortsatt myke flak, og i skjermede formasjoner finnes noe løs nysnø.\n\nKaldt og klart vær i slutten av forrige uke har gitt oppbyggende omvandling i snødekket. Vær obs på kantkorndannelse rundt skarelag i snødekket."
+     },
+     "regions": {
+      "NO-3009": "Nord-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474420",
+   "publicationTime": "2026-12-17T14:29:24Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Generelt stabile forhold. Vær forsiktig i leområder med fokksnø. Det finnes lommer med mulig svake lag under den vindtransporterte snøen.",
+   "regions": [
+    {
+     "regionID": "NO-3009",
+     "name": "Nord-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Generally stable conditions. Exercise caution in lee areas where wind slabs are present. Pockets of potentially weak layers exist beneath the wind-transported snow.",
+     "regions": {
+      "NO-3009": "Nord-Troms"
+     }
+    }
+   }
+  }
+ ]
+}

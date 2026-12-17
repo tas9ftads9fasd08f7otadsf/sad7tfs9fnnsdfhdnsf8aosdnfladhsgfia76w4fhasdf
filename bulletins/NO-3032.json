@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3032",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474220",
+   "publicationTime": "2026-12-16T14:33:22Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i bratt terreng der det ligger fokksnøflak. Det er generelt lite snø i regionen, og de fleste steder er det ikke skiføre.",
+   "regions": [
+    {
+     "regionID": "NO-3032",
+     "name": "Hallingdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Lengst vest og nord i regionen kan skiløpere løse ut små fokksnøflak over ca. 1200 moh., særlig i skjermede le-områder med større, sammenhengende snøfelt. Øst i regionen er det generelt for lite snø til at det utgjør noen skredfare."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt svært lite snø i terrenget. Tynt skarelag på snøoverflaten enkelte steder."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in steep terrain with wind deposited snow. In general, there is not enough snow for skiing in the region.",
+     "avalancheActivity": {
+      "comment": "Lengst vest og nord i regionen kan skiløpere løse ut små fokksnøflak over ca. 1200 moh., særlig i skjermede le-områder med større, sammenhengende snøfelt. Øst i regionen er det generelt for lite snø til at det utgjør noen skredfare."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt svært lite snø i terrenget. Tynt skarelag på snøoverflaten enkelte steder."
+     },
+     "regions": {
+      "NO-3032": "Hallingdal"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474331",
+   "publicationTime": "2026-12-17T14:29:26Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i bratt terreng der det ligger fokksnøflak. Det er generelt lite snø i regionen, og de fleste steder er det ikke skiføre.",
+   "regions": [
+    {
+     "regionID": "NO-3032",
+     "name": "Hallingdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det kommer nedbør som snø i kombinasjon med vind utover dagen. Det er mulig å finne skjermede le-områder med sammenhengende snøfelt enkelte steder, særlig vest i regionen. Det er disse områdene det er naturlig å søke som skiløper. Det er også her man kan finne ferske og ustabile fokksnøflak. Øst i regionen er det generelt for lite snø til at det utgjør noen skredfare."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt svært lite snø i terrenget. Tynt skarelag på snøoverflaten enkelte steder vest i regionen. Mest snø i østvendte sider"
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in steep terrain with wind deposited snow. In general, there is not enough snow for skiing in the region.",
+     "avalancheActivity": {
+      "comment": "Det kommer nedbør som snø i kombinasjon med vind utover dagen. Det er mulig å finne skjermede le-områder med sammenhengende snøfelt enkelte steder, særlig vest i regionen. Det er disse områdene det er naturlig å søke som skiløper. Det er også her man kan finne ferske og ustabile fokksnøflak. Øst i regionen er det generelt for lite snø til at det utgjør noen skredfare."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt svært lite snø i terrenget. Tynt skarelag på snøoverflaten enkelte steder vest i regionen. Mest snø i østvendte sider"
+     },
+     "regions": {
+      "NO-3032": "Hallingdal"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474379",
+   "publicationTime": "2026-12-17T14:29:27Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i bratt terreng der det ligger fokksnøflak. Det er generelt lite snø i regionen, og de fleste steder er det ikke skiføre.",
+   "regions": [
+    {
+     "regionID": "NO-3032",
+     "name": "Hallingdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in steep terrain with wind deposited snow. In general, there is not enough snow for skiing in the region.",
+     "regions": {
+      "NO-3032": "Hallingdal"
+     }
+    }
+   }
+  }
+ ]
+}

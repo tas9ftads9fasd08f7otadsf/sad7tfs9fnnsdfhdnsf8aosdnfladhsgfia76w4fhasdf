@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3014",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474209",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "På de aller høyeste fjelltoppene kan det samle seg fokksnø i områder som ligger i le for vinden. I lavere høyder er snøen i ferd med å forsvinne.",
+   "regions": [
+    {
+     "regionID": "NO-3014",
+     "name": "Lofoten og Vesterålen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "På de aller høyeste fjelltoppene kan det samle seg fokksnø i områder som ligger i le for vinden. Flakene vil være ustabile og lette å løse ut skred i mens de er ferske, men vil stabiliseres raskt.\n\nUnder mildværsgrensen har snøen vært igjennom noen runder med mildvær og vil gradvis smelte vekk."
+   },
+   "snowpackStructure": {
+    "comment": "Mildvær og nedbør som regn har fuktet opp snødekket under mildværsgrensen de siste dagene. Høyt til fjells kan nedbøren ha kommet som snø, og det vil ha samlet seg snø i leområder og forsenkninger."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "At the highest elevations, wind slabs may form in leeward areas. At lower elevations, the snow is wet or has already melted.",
+     "avalancheActivity": {
+      "comment": "På de aller høyeste fjelltoppene kan det samle seg fokksnø i områder som ligger i le for vinden. Flakene vil være ustabile og lette å løse ut skred i mens de er ferske, men vil stabiliseres raskt.\n\nUnder mildværsgrensen har snøen vært igjennom noen runder med mildvær og vil gradvis smelte vekk."
+     },
+     "snowpackStructure": {
+      "comment": "Mildvær og nedbør som regn har fuktet opp snødekket under mildværsgrensen de siste dagene. Høyt til fjells kan nedbøren ha kommet som snø, og det vil ha samlet seg snø i leområder og forsenkninger."
+     },
+     "regions": {
+      "NO-3014": "Lofoten og Vesterålen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474320",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "På de aller høyeste fjelltoppene kan det samle seg fokksnø i områder som ligger i le for vinden. Her kan det være lett å løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3014",
+     "name": "Lofoten og Vesterålen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "På de høyeste fjelltoppene kan det samle seg fokksnø i områder som ligger i le for vinden. Flakene vil være ustabile og lette å løse ut skred i mens de er ferske, men vil stabiliseres raskt. Stort sett ventes skred som løses ut å være små.\n\nI de fjellområdene hvor det kommer mest nedbør som snø, kan det ikke utelukkes at skred som løsner kan bli middels store.\n\nI lavere høyder er det lite snø og snøen som ligger der er smelteomvandlet, våt og stabil."
+   },
+   "snowpackStructure": {
+    "comment": "Under mildværsgrensen er snødekket gjennomfuktet etter dager med mildvær og regn. Høyt til fjells har nedbøren kommet som snø, og det vil ha samlet seg snø i leområder og forsenkninger.\n\nStort sett er er det lite snø opp til ca 700 moh."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Fresh wind slabs at the highest elevations may be easy to trigger but should stabilise quickly. Avalanches will generally be small, but may reach medium size in areas with the heaviest snowfall.",
+     "avalancheActivity": {
+      "comment": "På de høyeste fjelltoppene kan det samle seg fokksnø i områder som ligger i le for vinden. Flakene vil være ustabile og lette å løse ut skred i mens de er ferske, men vil stabiliseres raskt. Stort sett ventes skred som løses ut å være små.\n\nI de fjellområdene hvor det kommer mest nedbør som snø, kan det ikke utelukkes at skred som løsner kan bli middels store.\n\nI lavere høyder er det lite snø og snøen som ligger der er smelteomvandlet, våt og stabil."
+     },
+     "snowpackStructure": {
+      "comment": "Under mildværsgrensen er snødekket gjennomfuktet etter dager med mildvær og regn. Høyt til fjells har nedbøren kommet som snø, og det vil ha samlet seg snø i leområder og forsenkninger.\n\nStort sett er er det lite snø opp til ca 700 moh."
+     },
+     "regions": {
+      "NO-3014": "Lofoten og Vesterålen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474403",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Stort sett lite snø i regionen, men høyt til fjells kan det ligge fokksnø som det kan være mulig å påvirke.",
+   "regions": [
+    {
+     "regionID": "NO-3014",
+     "name": "Lofoten og Vesterålen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Generally thin snow cover, but be careful in areas with wind deposited snow. Avalanches may be possible to trigger.",
+     "regions": {
+      "NO-3014": "Lofoten og Vesterålen"
+     }
+    }
+   }
+  }
+ ]
+}

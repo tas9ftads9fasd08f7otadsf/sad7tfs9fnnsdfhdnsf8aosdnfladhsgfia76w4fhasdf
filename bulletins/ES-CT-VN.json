@@ -1,0 +1,102 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "ES-CT-VN",
+ "languages": [
+  "ca",
+  "en",
+  "es"
+ ],
+ "sources": [
+  {
+   "id": "es-ct-icgc",
+   "name": "ICGC",
+   "provider": "Institut Cartogràfic i Geològic de Catalunya",
+   "website": "https://bpa.icgc.cat",
+   "countries": [
+    "ES"
+   ],
+   "regions": [
+    "ES-CT"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "es",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;1",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "es",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;2",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "en",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;3",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "icgc-5-2026-12-17",
+   "publicationTime": "2026-12-17T13:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T13:00:00Z",
+    "endTime": "2026-12-18T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "El mantell és variat, depenent de l'orientació per la que ens moguen. En vessants Oest hi ha acumulacions antigues de neu ventada i a obagues pures trobem un mantell més fred i de feble cohesió, amb presència de cristalls facetats. Per damunt de 2.300 m i sota colls i carenes es poden mantenir algunes plaques antigues formades dies enrere, dipositades damunt d'un mantell facetat. La neu apareix a partir dels 1.800 m a obagues, tot i que de manera discontínua.\nLa nevada prevista i l'entrada de vent del S i del SW enfarinarà, de nou, el paisatge, i a cota molt alta el vent podrà generar transport eficient, en llocs amb mantell pre-existent. Els propers dies podran aparèixer problemes relacionats amb les plaques de vent a cota alta, especialment sota colls i carenes.",
+   "regions": [
+    {
+     "regionID": "ES-CT-VN",
+     "name": "Vessant Nord Cadí-Moixeró"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "lang": "ca",
+   "source": {
+    "provider": {
+     "name": "Institut Cartogràfic i Geològic de Catalunya",
+     "website": "https://bpa.icgc.cat"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "es-ct-icgc"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "ES-CT-VN": "Vessant Nord Cadí-Moixeró"
+     }
+    },
+    "es": {
+     "highlights": "El manto es variado, dependiendo de la orientación por la que nos muevan. En laderas Oeste hay acumulaciones antiguas de nieve venteada y en umbrías puras encontramos un manto más frío y de débil cohesión, con presencia de cristales facetados. Por encima de 2.300 my bajo collados y cordales se pueden mantener algunas placas antiguas formadas días atrás, depositadas sobre un manto facetado. La nieve aparece a partir de los 1.800 ma umbrías, aunque de forma discontinua. La nevada prevista y la entrada de viento del S y del SW enharinará, de nuevo, el paisaje, y en cota muy alta el viento podrá generar transporte eficiente, en lugares con manto preexistente. Los próximos días podrán aparecer problemas relacionados con las placas de viento en cota alta, especialmente bajo collados y cordales.",
+     "regions": {
+      "ES-CT-VN": "Vessant Nord Cadí-Moixeró"
+     }
+    }
+   }
+  }
+ ]
+}

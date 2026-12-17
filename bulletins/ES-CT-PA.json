@@ -1,0 +1,102 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "ES-CT-PA",
+ "languages": [
+  "ca",
+  "en",
+  "es"
+ ],
+ "sources": [
+  {
+   "id": "es-ct-icgc",
+   "name": "ICGC",
+   "provider": "Institut Cartogràfic i Geològic de Catalunya",
+   "website": "https://bpa.icgc.cat",
+   "countries": [
+    "ES"
+   ],
+   "regions": [
+    "ES-CT"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "es",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;1",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "es",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;2",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "en",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;3",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "icgc-3-2026-12-17",
+   "publicationTime": "2026-12-17T13:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T13:00:00Z",
+    "endTime": "2026-12-18T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "El mantell està format per crostes formades pel vent dels darrers dies que, amb la nevada prevista, acabaran tapades. Per sota, trobem cristalls facetats fins a la seva base. En progressar pel terreny innivat s observa el trencament del mantell en blocs. Localment, aquestes plaques formades dies enrere damunt de cristalls facetats, són sensibles a caure al nostre pas, en obagues arrecerades o en orientacions on hi hagi neu.\nL'arribada de fronts amb fort vent del Sud i de l'Oest, els propers dies, farà augmentar els problemes d'allaus, sobretot per la formació de plaques de vent a cotes elevades, especialment sota colls i carenes amb mantell pre-existent.",
+   "regions": [
+    {
+     "regionID": "ES-CT-PA",
+     "name": "Pallaresa"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "lang": "ca",
+   "source": {
+    "provider": {
+     "name": "Institut Cartogràfic i Geològic de Catalunya",
+     "website": "https://bpa.icgc.cat"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "es-ct-icgc"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "ES-CT-PA": "Pallaresa"
+     }
+    },
+    "es": {
+     "highlights": "El manto está formado por costras formadas por el viento de los últimos días que, con la nevada prevista, acabarán tapadas. Por debajo encontramos cristales facetados hasta su base. Al progresar por el terreno innivado se observa la rotura del manto en bloques. Localmente, estas placas formadas días atrás sobre cristales facetados, son sensibles a caer a nuestro paso, en umbrías resguardadas o en orientaciones donde haya nieve. La llegada de frentes con fuerte viento del Sur y del Oeste, en los próximos días, hará aumentar los problemas de aludes, sobre todo por la formación de placas de viento en cotas elevadas, especialmente bajo collados y cordales con manto preexistente.",
+     "regions": {
+      "ES-CT-PA": "Pallaresa"
+     }
+    }
+   }
+  }
+ ]
+}

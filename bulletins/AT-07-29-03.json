@@ -1,0 +1,325 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-07-29-03",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "regions": [
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "c0cfcd2f-804e-4a58-8a27-9a8527f579dd",
+   "lang": "en",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "AT-07-29-01",
+     "name": "Carnic Alps East Tirol"
+    },
+    {
+     "regionID": "AT-07-29-02",
+     "name": "Lienz Dolomites"
+    },
+    {
+     "regionID": "AT-07-29-03",
+     "name": "Kreuzeck Group East Tirol"
+    },
+    {
+     "regionID": "IT-32-BZ-18-02",
+     "name": "Gröden Dolomites"
+    },
+    {
+     "regionID": "IT-32-BZ-19",
+     "name": "Prags Dolomites"
+    },
+    {
+     "regionID": "IT-32-BZ-20",
+     "name": "Sexten Dolomites"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "later"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Increase in avalanche danger as a consequence of the new snow."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Increase in avalanche danger as a consequence of the new snow.",
+    "comment": "From midday as a consequence of the new snow there will be a gradual increase in the avalanche danger to level 2 (moderate). Weak layers in the old snowpack can be released easily by individual winter sport participants. The avalanche prone locations are to be found in particular in gullies and bowls in west to north to east facing aspects above approximately 1800 m. An increasing number of small and, in isolated cases, medium-sized avalanches are possible. In the regions exposed to heavier precipitation caution is to be exercised in particular in the afternoon. As a consequence of the snowfall the size of the avalanche prone locations will increase. Shooting cracks when stepping on the snowpack serve as an alarm sign."
+   },
+   "snowpackStructure": {
+    "comment": "Above about 1800 m, 15 to 20 cm of snow is falling, locally even more. The new snow will be deposited on the unfavourable surface of an old snowpack in particular on west to north to east facing aspects above approximately 1800 m. The old snowpack is weak; its surface is loosely bonded and consists of surface hoar and faceted crystals. The wind will be moderate to strong adjacent to ridgelines."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://avalanche.report/media_files/AT-07/4b8942bf-0c72-417c-b256-8f057d1f67f3.webp",
+       "copyright": "foto-webcam.eu",
+       "date": "2026-12-17",
+       "microRegionId": "AT-07-29-02",
+       "locationName": "Dolomitenhütte"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP1"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Amb la neu recent, augment del perill d'allaus.",
+      "comment": "Amb la neu recent, a partir del migdia el perill d'allaus augmentarà progressivament al grau 2 (moderat). Les capes febles a la neu vella poden ser desencadenades fàcilment al pas d'un sol muntanyenc. Els indrets perillosos es troben sobretot en canals i cubetes oest a est pel nord per sobre dels 1800 m aproximadament. Són possibles cada cop més nombroses allaus de mida petita i, localment, mitjana. Precaució sobretot durant la tarda als sectors més afectats per les precipitacions. Amb la nevada, l'extensió dels indrets perillosos augmentarà. Les fissures que propaguen al passar són senyals d'alarma"
+     },
+     "snowpackStructure": {
+      "comment": "Per sobre d'uns 1800 m cauen de 15 a 20 cm de neu, localment fins i tot més. La neu recent es dipositarà a sobre d'una superfície desfavorable del mantell de neu vella sobretot en orientacions oest a fins a l'est pel nord per sobre dels 1800 m aproximadament. La neu vella és feble, amb una superfície solta formada per gebre i cristalls facetats. El vent serà, prop de les carenes, de moderat a fort."
+     },
+     "tendency": [
+      {
+       "highlights": "Amb la neu recent, augment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "AT-07-29-02": "Dolomites de Lienz",
+      "AT-07-29-03": "Grup del Kreuzeck Tirol oriental",
+      "AT-07-29-01": "Alps càrnics Tirol oriental",
+      "IT-32-BZ-19": "Prags Dolomites",
+      "IT-32-BZ-18-02": "Gröden Dolomites",
+      "IT-32-BZ-20": "Sexten Dolomites"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee.",
+      "comment": "Mit dem Neuschnee steigt die Lawinengefahr ab dem Mittag allmählich an auf die Stufe 2, \"mäßig\". Schwachschichten im Altschnee können von einzelnen Wintersportlern leicht ausgelöst werden. Die Gefahrenstellen liegen vor allem in Rinnen und Mulden der Expositionen West über Nord bis Ost oberhalb von rund 1800 m. Es sind zunehmend kleine und vereinzelt mittlere Lawinen möglich. Vorsicht vor allem am Nachmittag in den Hauptniederschlagsgebieten. Mit dem Schneefall nimmt die Größe der Gefahrenstellen zu. Risse beim Betreten der Schneedecke sind Alarmzeichen."
+     },
+     "snowpackStructure": {
+      "comment": "Es fallen oberhalb von rund 1800 m 15 bis 20 cm Schnee, lokal auch mehr. Der Neuschnee wird vor allem an den Expositionen West über Nord bis Ost oberhalb von rund 1800 m auf eine ungünstige Altschneeoberfläche abgelagert. Die Altschneedecke ist schwach, mit einer lockeren Oberfläche aus Oberflächenreif und kantig aufgebauten Kristallen. Der Wind bläst in Kammlagen mäßig bis stark."
+     },
+     "tendency": [
+      {
+       "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee."
+      }
+     ],
+     "regions": {
+      "AT-07-29-02": "Lienzer Dolomiten",
+      "AT-07-29-03": "Kreuzeckgruppe Osttirol",
+      "AT-07-29-01": "Karnische Alpen Osttirol",
+      "IT-32-BZ-19": "Pragser Dolomiten",
+      "IT-32-BZ-18-02": "Grödner Dolomiten",
+      "IT-32-BZ-20": "Sextner Dolomiten"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Con la nieve reciente, aumento del peligro de aludes.",
+      "comment": "Con la nieve reciente, a partir del mediodía el peligro de aludes aumentará progresivamente al grado 2 (limitado). Las capas débiles en la nieve antigua pueden ser desencadenadas fácilmente al paso de un solo montañero. Los lugares peligrosos se encuentran sobre todo en canales y cubetas oeste a este por el norte por encima de los 1800 m aproximadamente. Son posibles cada vez más numerosas avalanchas de tamaño pequeño y, localmente, mediano. Precaución sobre todo durante la tarde en los sectores más afectados por las precipitaciones. Con la nevada, la extensión de los lugares peligrosos aumentará. Las fisuras que propagan al pasar son señales de alarma"
+     },
+     "snowpackStructure": {
+      "comment": "Por encima de unos 1800 m caen de 15 a 20 cm de nieve, localmente incluso más. La nieve reciente se depositará encima de una superficie desfavorable del manto de nieve antigua sobre todo en orientaciones oeste a este por el norte por encima de los 1800 m aproximadamente. La nieve antigua es débil, con una superficie suelta formada por escarcha y cristales facetados. El viento soplará, cerca de los cordales, de moderado a fuerte."
+     },
+     "tendency": [
+      {
+       "highlights": "Con la nieve reciente, aumento del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "AT-07-29-02": "Dolomitas de Lienz",
+      "AT-07-29-03": "Grupo del Kreuzeck Tirol oriental",
+      "AT-07-29-01": "Alpes cárnicos Tirol oriental",
+      "IT-32-BZ-19": "Prags Dolomites",
+      "IT-32-BZ-18-02": "Gröden Dolomites",
+      "IT-32-BZ-20": "Sexten Dolomites"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche.",
+      "comment": "Avec la neige fraîche le danger d'avalanches augmente progressivement à partir de midi jusqu'au degré 2, \"limité\". Des couches fragiles dans la neige ancienne peuvent être déclenchées facilement par des amateurs de sports d'hiver isolés. Les endroits dangereux se trouvent surtout dans les combes et couloirs aux expositions ouest à est en passant par le nord au-dessus d'environ 1800 m. Des avalanches de plus en plus fréquentes de petite et rarement moyenne taille sont possibles. Prudence surtout l'après-midi dans les régions concernées par les précipitations principales. Avec la chute de neige l'étendue des endroits dangereux augmente. Des fissures lors du passage sur le manteau neigeux sont des signes d'alarme."
+     },
+     "snowpackStructure": {
+      "comment": "Au-dessus de 1800 m environ, il tombe 15 à 20 cm de neige, localement davantage. La neige fraîche se déposera sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest à est en passant par le nord au-dessus d'environ 1800 m. Le manteau neigeux ancien est fragile, avec une surface meuble constituée de givre de surface et de cristaux ayant subi une métamorphose constructive à grains anguleux. Le vent souffle à proximité des crêtes modérément à fortement."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche."
+      }
+     ],
+     "regions": {
+      "AT-07-29-02": "Dolomites du Lienz",
+      "AT-07-29-03": "Groupe du Kreuzeck Tyrol oriental",
+      "AT-07-29-01": "Alpes carniques Tyrol oriental",
+      "IT-32-BZ-19": "Dolomites du Prags",
+      "IT-32-BZ-18-02": "Dolomites du Gröden",
+      "IT-32-BZ-20": "Dolomites du Sexten"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Con la neve fresca, aumento del pericolo di valanghe.",
+      "comment": "Con la neve fresca, a partire da mezzogiorno il pericolo di valanghe aumenterà progressivamente al grado 2 \"moderato\". Gli strati deboli presenti nella neve vecchia possono distaccarsi facilmente in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi si trovano soprattutto nelle conche e nei canaloni esposti da ovest a nord sino a est al di sopra dei 1800 m circa. Sono possibili sempre più numerose valanghe di piccole e, a livello isolato, di medie dimensioni. Attenzione soprattutto durante il pomeriggio nelle aree più colpite dalle precipitazioni. Con le nevicate, le dimensioni dei punti pericolosi aumenteranno. Le fessure che si formano quando si calpesta la coltre di neve sono campanelli di allarme."
+     },
+     "snowpackStructure": {
+      "comment": "Oltre i 1800 m circa cadono da 15 a 20 cm di neve, localmente anche di più. La neve fresca verrà depositata su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti da ovest a nord sino a est al di sopra dei 1800 m circa. La neve vecchia è debole, con una superficie soffice formata da brina di superficie e cristalli sfaccettati. Il vento sarà, nelle zone in prossimità delle creste, da moderato a forte."
+     },
+     "tendency": [
+      {
+       "highlights": "Con la neve fresca, aumento del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "AT-07-29-02": "Dolomiti di Lienz",
+      "AT-07-29-03": "Gruppo del Kreuzeck Tirolo Orientale",
+      "AT-07-29-01": "Alpi carniche Tirolo Orientale",
+      "IT-32-BZ-19": "Dolomiti di Braies",
+      "IT-32-BZ-18-02": "Dolomiti di Gardena",
+      "IT-32-BZ-20": "Dolomiti di Sesto"
+     }
+    }
+   }
+  }
+ ]
+}

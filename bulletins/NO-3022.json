@@ -1,0 +1,216 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3022",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474213",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3022",
+     "name": "Trollheimen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Lite snø og vind gjør at snøen gradvis stabiliserer seg. Det er færre steder å løse ut skred i fokksnøen. Vær oppmerksom der fokksnø ligger over skare. Kaldt vær og utstråling kan svekke snøen rundt skaren og gi ustabile flak noen steder."
+   },
+   "snowpackStructure": {
+    "comment": "Det er nå mer snø og jevnere i terrenget etter siste ukes snøfall. Mildvær denne uka har gitt en tynn skare i skogen. Skare også i fjellet så høyt mildværet rakk, men med litt nysnø over. Virker ikke som mildværet gikk dypt i snødekket og tirsdag oppleves snøoverflaten tørr. Det er mest snø i heng mot øst og sør.\n\nSøndag ble det meldt om kantkorndanning i snødekket etter to kalde, klare dager. Nå etter mildværet er det ikke gjort observasjoner som kan avkrefte eller bekrefte kantkorn."
+   },
+   "weatherReview": {
+    "comment": "Det ble observert skredaktivitet i bratt terreng etter at været sto på mandag. Noen små, antagelig våte løssnøskred."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "avalancheActivity": {
+      "comment": "Lite snø og vind gjør at snøen gradvis stabiliserer seg. Det er færre steder å løse ut skred i fokksnøen. Vær oppmerksom der fokksnø ligger over skare. Kaldt vær og utstråling kan svekke snøen rundt skaren og gi ustabile flak noen steder."
+     },
+     "snowpackStructure": {
+      "comment": "Det er nå mer snø og jevnere i terrenget etter siste ukes snøfall. Mildvær denne uka har gitt en tynn skare i skogen. Skare også i fjellet så høyt mildværet rakk, men med litt nysnø over. Virker ikke som mildværet gikk dypt i snødekket og tirsdag oppleves snøoverflaten tørr. Det er mest snø i heng mot øst og sør.\n\nSøndag ble det meldt om kantkorndanning i snødekket etter to kalde, klare dager. Nå etter mildværet er det ikke gjort observasjoner som kan avkrefte eller bekrefte kantkorn."
+     },
+     "weatherReview": {
+      "comment": "Det ble observert skredaktivitet i bratt terreng etter at været sto på mandag. Noen små, antagelig våte løssnøskred."
+     },
+     "regions": {
+      "NO-3022": "Trollheimen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474324",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Skredfare i fjellet. Kraftig vind fornyer skredproblemet kontinuerlig. Lavere nede er det mye skare og hardt snødekke.",
+   "regions": [
+    {
+     "regionID": "NO-3022",
+     "name": "Trollheimen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Vinden dreier fredag og gir ustabil snø i nye heng.\nDen kraftige vinden vil flytte på snøen og fornye skredproblemet gjennom dagen. Det vil være lett å løse ut små skred i utsatt terreng, og i enkelte formasjoner kan skred bli middels store. Typisk vil skredfaren være størst i formasjoner som samler snø. Lavere ned er det mye skare og hardt snødekke etter mildværet som har vært."
+   },
+   "snowpackStructure": {
+    "comment": "Mildvær denne uka har gitt en tynn skare i skogen. Skare også i fjellet så høyt mildværet rakk, men med litt nysnø over. Virker ikke som om mildværet gikk dypt i snødekket. Det er fortsatt lite snø, mye avblåst og oppstikkende stein. Det har vært mest snø i heng mot øst og sør.\n\nTorsdag 17.12 er det minusgrader, utstråling og tydelig temperaturgradient øverst i snødekket ved Oppdal. Det ble også observert små kantkorn ved bakken under et skarelag, men gradienten er først og fremst i det øverste laget der skaren ligger nært overflaten. Må følges med på."
+   },
+   "weatherReview": {
+    "comment": "Det ble observert skredaktivitet i bratt terreng etter at været sto på mandag. Noen små, antagelig våte løssnøskred. Ikke observert skredaktivitet etter dette."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avalanche danger at higher elevations. Strong winds are continuously creating fresh wind slabs. At lower elevations, the snowpack is largely crusted and hard.",
+     "avalancheActivity": {
+      "comment": "Vinden dreier fredag og gir ustabil snø i nye heng.\nDen kraftige vinden vil flytte på snøen og fornye skredproblemet gjennom dagen. Det vil være lett å løse ut små skred i utsatt terreng, og i enkelte formasjoner kan skred bli middels store. Typisk vil skredfaren være størst i formasjoner som samler snø. Lavere ned er det mye skare og hardt snødekke etter mildværet som har vært."
+     },
+     "snowpackStructure": {
+      "comment": "Mildvær denne uka har gitt en tynn skare i skogen. Skare også i fjellet så høyt mildværet rakk, men med litt nysnø over. Virker ikke som om mildværet gikk dypt i snødekket. Det er fortsatt lite snø, mye avblåst og oppstikkende stein. Det har vært mest snø i heng mot øst og sør.\n\nTorsdag 17.12 er det minusgrader, utstråling og tydelig temperaturgradient øverst i snødekket ved Oppdal. Det ble også observert små kantkorn ved bakken under et skarelag, men gradienten er først og fremst i det øverste laget der skaren ligger nært overflaten. Må følges med på."
+     },
+     "weatherReview": {
+      "comment": "Det ble observert skredaktivitet i bratt terreng etter at været sto på mandag. Noen små, antagelig våte løssnøskred. Ikke observert skredaktivitet etter dette."
+     },
+     "regions": {
+      "NO-3022": "Trollheimen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474412",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3022",
+     "name": "Trollheimen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "regions": {
+      "NO-3022": "Trollheimen"
+     }
+    }
+   }
+  }
+ ]
+}

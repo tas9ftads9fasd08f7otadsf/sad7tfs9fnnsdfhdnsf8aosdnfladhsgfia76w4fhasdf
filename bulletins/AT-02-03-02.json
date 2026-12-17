@@ -1,0 +1,352 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-02-03-02",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "oc"
+ ],
+ "sources": [
+  {
+   "id": "at-02-lwd-karnten",
+   "name": "LWD Kärnten",
+   "provider": "LWD Kärnten",
+   "website": "https://lawinenwarndienst.ktn.gv.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-02"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "oc"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "oc",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "ba23fd6d-9339-4d41-8701-d5bd7b6fac6c",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "AT-02-01-01",
+     "name": "Glocknergruppe Pasterze"
+    },
+    {
+     "regionID": "AT-02-01-02-01",
+     "name": "Goldberggruppe Süd"
+    },
+    {
+     "regionID": "AT-02-03-01-01",
+     "name": "Ankogel- Hochalmgruppe"
+    },
+    {
+     "regionID": "AT-02-03-02",
+     "name": "Hafnergruppe"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "SE",
+      "W",
+      "NE",
+      "SW",
+      "S",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 3,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Kaum Rückgang der Lawinengefahr."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Vorsicht vor schwachem Altschnee.",
+    "comment": "Schwachschichten im Altschnee können an allen Expositionen von einzelnen Wintersportlern ausgelöst werden. Dies besonders in Rinnen, Mulden und hinter Geländekanten. Ungünstig sind vor allem Schattenhänge. Sehr vereinzelt sind große Lawinen möglich. Dies oberhalb von rund 2200 m entlang der Grenze zu Salzburg. Fernauslösungen sind möglich. Wummgeräusche und Risse beim Betreten der Schneedecke sind deutliche Zeichen eines schwachen Schneedeckenaufbaus."
+   },
+   "snowpackStructure": {
+    "comment": "Es fäll etwas Schnee, lokal bis zu 10 cm. Der Wind bläst teils stark.\n\nDie Schneedecke ist ungünstig geschichtet. Unter den Triebschneeansammlungen enthält die Altschneedecke Oberflächenreif und darunter Tiefenreif.\n\nExtrem steile Sonnenhänge: Die Wetterbedingungen führten zu einer deutlichen Anfeuchtung der Schneedecke. Die nächtliche Abstrahlung ist gut. Mit der Abkühlung bildet sich eine Oberflächenkruste. Dies vor allem unterhalb von rund 3000 m."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://avalanche.report/media_files/AT-02/5c34af68-fdd7-4695-a6fc-3115e2fd70fc.webp",
+       "copyright": "foto-webcam.eu",
+       "date": "2026-12-16",
+       "microRegionId": "AT-02-03-01-01",
+       "locationName": "Vorderer Geißlkopf"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-02/f04cdbbb-903d-4542-abda-7bf3d7e3709f.webp",
+       "copyright": "foto-webcam.eu",
+       "date": "2026-12-15",
+       "microRegionId": "AT-02-03-01-01",
+       "locationName": "Vorderer Geißlkopf"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-02/1482bd30-45c2-43a2-9059-4050071b43f0.webp",
+       "copyright": "Norbert Daxbacher",
+       "date": "2026-12-15",
+       "microRegionId": "AT-02-01-02-01",
+       "locationName": "Goldzechscharte"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-02/02f7c906-5225-421a-8486-7361a83e9967.webp",
+       "copyright": "Manfred Rupitsch",
+       "date": "2026-12-16",
+       "microRegionId": "AT-02-01-02-01",
+       "locationName": "Hochfleiss"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP1"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "at-02-lwd-karnten"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Kärnten",
+     "website": "https://lawinenwarndienst.ktn.gv.at"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Atenció al problema de capes febles persistents.",
+      "comment": "Les capes febles a la neu vella poden ser desencadenades al pas d'un sol muntanyenc en totes les orientacions. Això es dona especialment en cubetes, canals i darrere de canvis abruptes de pendent. Són desfavorables sobretot els vessants obacs,. De manera molt aïllada són possibles allaus de mida gran. Això es dona per sobre dels 2200 m aproximadament al llarg de la frontera amb Salisburg. Són possibles desencadenaments a distància. Els \"whumpfs\" i les fissures que propaguen al passar són indicis típics d'una estructura feble del mantell de neu"
+     },
+     "snowpackStructure": {
+      "comment": "Cau una mica de neu, localment fins a 10 cm. El vent serà en alguns casos fort.\n\nEl mantell de neu té una estructura desfavorable. Nel manto di neve vecchia sono presenti brina di superficie e al di sotto brina di profondità sota acumulacions de neu ventada.\n\nAls vessants extremadament inclinats assolellats: Les condicions de temps han causat una clara humidificació del mantell de neu. El refredament nocturn serà bo. Amb el refredament, es formarà una crosta superficial. Això es dona especialment per sota dels 3000 m aproximadament."
+     },
+     "tendency": [
+      {
+       "highlights": "Escàs afebliment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-01": "Ankogel-Hochalm Group",
+      "AT-02-03-02": "Grup de Hafner",
+      "AT-02-01-02-01": "Grup de Goldberg meridional",
+      "AT-02-01-01": "Grup de Glockner Pasterze"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Weakly bonded old snow requires caution.",
+      "comment": "Weak layers in the old snowpack can be released by individual winter sport participants in all aspects. This applies especially in gullies and bowls, and behind abrupt changes in the terrain. In particular shady slopes are unfavourable. Large avalanches are possible in very isolated cases. This applies above approximately 2200 m along the border with Salzburg. Remotely triggered avalanches are possible. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack are a clear indication of a weakly bonded snowpack."
+     },
+     "snowpackStructure": {
+      "comment": "Some snow is falling, locally up to 10 cm. The wind will be strong in some cases.\n\nThe snowpack is unfavourably layered. Under the wind slabs the snowpack is characterised by surface hoar and below that depth hoar.\n\nExtremely steep sunny slopes: The weather conditions gave rise to significant moistening of the snowpack. Outgoing longwave radiation during the night will be good. As a consequence of falling temperatures a crust will form on the surface. This applies in particular below approximately 3000 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Hardly any decrease in avalanche danger."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-01": "Ankogel-Hochalm Group",
+      "AT-02-03-02": "Hafner Group",
+      "AT-02-01-02-01": "Goldberg Group South",
+      "AT-02-01-01": "Glockner Group Pasterze"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Atención al problema de capas débiles persistentes.",
+      "comment": "Las capas débiles en la nieve antigua pueden ser desencadenadas al paso de un solo montañero en todas las orientaciones. Esto se da especialmente en las cubetas, canales y detrás de los cambios abruptos de pendiente. Son desfavorables sobre todo las laderas umbrías,. De manera muy aislada son son posibles aludes de tamaño grande. Esto se da por encima de los 2200 m aproximadamente a lo largo de la frontera con Salisburgo. Son posibles desencadenamientos a distancia. Los \"whumpfs\" y las fisuras que propagan al pasar son indicios típicos de una estructura débil del manto de nieve"
+     },
+     "snowpackStructure": {
+      "comment": "Cae algo de nieve, localmente hasta 10 cm. El viento soplará en algunos casos fuerte.\n\nEl manto de nieve presenta una estratificación desfavorable. Nel manto di neve vecchia sono presenti brina di superficie e al di sotto brina di profondità debajo acumulaciones de nieve venteada.\n\nEn las laderas extremadamente inclinadas solanas: Las condiciones meteorológicas han causado una clara humidificación del manto de nieve. El enfriamiento nocturno será bueno. Con el enfriamiento, se formará una costra superficial. Esto se da especialmente por debajo de los 3000 m aproximadamente."
+     },
+     "tendency": [
+      {
+       "highlights": "Escaso descenso del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-01": "Ankogel-Hochalm Group",
+      "AT-02-03-02": "Grupo del Hafner",
+      "AT-02-01-02-01": "Grupo del Goldberg meridional",
+      "AT-02-01-01": "Grupo del Glockner Pasterze"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Attention à la neige ancienne fragile.",
+      "comment": "Des couches fragiles dans la neige ancienne peuvent être déclenchées par des amateurs de sports d'hiver isolés à toutes les expositions. Ceci particulièrement dans les combes, couloirs et derrière les ruptures de terrain. Ce sont surtout les pentes à l'ombre qui sont défavorables. Des avalanches de grande taille sont possibles de manière très isolée. Ceci au-dessus d'environ 2200 m le long de la frontière avec Salzbourg. Des déclenchements à distance sont possibles. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes nets d'une structure fragile du manteau neigeux."
+     },
+     "snowpackStructure": {
+      "comment": "Il tombe un peu de neige, localement jusqu'à 10 cm. Le vent souffle partiellement fortement.\n\nLe manteau neigeux présente une structure défavorable. Sous Les accumulations de neige soufflée,, la neige ancienne est caractérisée par du givre de surface et en-dessous du givre de profondeur.\n\nSur les pentes extrêmement raides ensoleillées: Les conditions météorologiques ont entraîné une humidification nette du manteau neigeux. Le rayonnement nocturne est bon. Avec le refroidissement une croûte de surface se forme. Ceci surtout en dessous d'environ 3000 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Diminution à peine marquée du danger d'avalanches."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-01": "Groupe de l'Ankogel-Hochalm",
+      "AT-02-03-02": "Groupe du Hafner",
+      "AT-02-01-02-01": "Groupe du Goldberg méridional",
+      "AT-02-01-01": "Groupe du Glockner Pasterze"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Attenzione alla neve vecchia con strati deboli persistenti.",
+      "comment": "A tutte le esposizioni, gli strati deboli presenti nella neve vecchia possono distaccarsi in seguito al passaggio di un singolo appassionato di sport invernali. Ciò specialmente nelle conche, nei canaloni e dietro ai cambi di pendenza. Sfavorevoli sono soprattutto i pendii ombreggiati, (--). A livello molto isolato sono possibili valanghe di grandi dimensioni. Ciò al di sopra dei 2200 m circa lungo il confine con il Salisburgo. Sono possibili distacchi a distanza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono i tipici indizi di una debole struttura del manto nevoso."
+     },
+     "snowpackStructure": {
+      "comment": "Cade un po' di neve, localmente fino a 10 cm. Il vento sarà in parte forte.\n\nIl manto nevoso ha una stratificazione instabile. Nel manto di neve vecchia sono presenti brina di superficie e al di sotto brina di profondità sotto gli accumuli di neve ventata.\n\nSui pendii ripidi estremi esposti al sole: Le condizioni meteo hanno causato un netto inumidimento del manto nevoso. L'irraggiamento notturno sarà buono. Con il raffreddamento, si formerà una crosta superficiale. Ciò soprattutto al di sotto dei 3000 m circa."
+     },
+     "tendency": [
+      {
+       "highlights": "Scarso calo del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-01": "Gruppo dell'Ankogel-Hochalm",
+      "AT-02-03-02": "Gruppo dell'Hafner",
+      "AT-02-01-02-01": "Gruppo del Goldberg meridionale",
+      "AT-02-01-01": "Gruppo del Glockner Pasterze"
+     }
+    },
+    "oc": {
+     "avalancheActivity": {
+      "highlights": "Atencion ath problèma de coches febles persistentes.",
+      "comment": "En totes es orientacions, es coches febles ena nhèu vielha pòden desencadenar-se ath pas d'un solet montanhaire. Açò se da especiaument enes conques, canaus e ath darrèr de cambis abruptes de pendent. Desfavorables son sustot es pales ombrères,. De manèra fòrça isolada son possibles lauegi de mida grana. Açò se da per dessús des 2200 m aproximativament ath long dera frontèra damb Salzborg. Son possibles desencadenaments a distància. Es \"whumpfs\" e es henerècles que propaguen son indicis tipics d'ua estructura febla deth mantèth de nhèu"
+     },
+     "snowpackStructure": {
+      "comment": "Tomba un pauc de nèu, localament fins a 10 cm. Eth vent serà en quauqui casi fòrt.\n\nEth mantèth de nhèu a ua estructura desfavorabla. Nel manto di neve vecchia sono presenti brina di superficie e al di sotto brina di profondità dejós acumulacions de nhèu ventada.\n\nEnes pales extrèmament arribents soleienques: Es condicions de temps an causat ua clara umidificacion deth mantèth de nhèu. Eth heiredament nocturn serà bon. Damb eth heiredament, se formarà ua crosta superficiau. Açò se da especiaument per dejós des 3000 m aproximativament."
+     },
+     "tendency": [
+      {
+       "highlights": "Escàs afebliment deth perilh de lauegi."
+      }
+     ],
+     "regions": {
+      "AT-02-03-01-01": "Ankogel-Hochalm Group",
+      "AT-02-03-02": "Grup de Hafner",
+      "AT-02-01-02-01": "Grup de Goldberg meridional",
+      "AT-02-01-01": "Grup de Glockner Pasterze"
+     }
+    }
+   }
+  }
+ ]
+}

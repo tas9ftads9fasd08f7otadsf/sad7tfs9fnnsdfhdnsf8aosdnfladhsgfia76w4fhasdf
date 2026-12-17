@@ -1,0 +1,70 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AD-02",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "ad-sma",
+   "name": "SMA",
+   "provider": "Servei Meteorològic d'Andorra",
+   "website": "https://www.meteo.ad/en/snowstate",
+   "countries": [
+    "AD"
+   ],
+   "regions": [
+    "AD"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "sma-xml",
+     "url": "https://www.meteo.ad/xml/neige.xml",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "sma-centre-2026-12-17",
+   "publicationTime": "2026-12-17T15:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T15:00:00Z",
+    "endTime": "2026-12-18T15:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AD-02",
+     "name": "Center Area"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Servei Meteorològic d'Andorra",
+     "website": "https://www.meteo.ad/en/snowstate"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "ad-sma"
+    }
+   }
+  }
+ ]
+}

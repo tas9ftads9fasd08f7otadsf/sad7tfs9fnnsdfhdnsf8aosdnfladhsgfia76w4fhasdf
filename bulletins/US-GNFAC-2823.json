@@ -1,0 +1,79 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "US-GNFAC-2823",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "us-avalanche-org",
+   "name": "Avalanche.org",
+   "provider": "National Avalanche Center and the US avalanche centers",
+   "website": "https://avalanche.org",
+   "countries": [
+    "US"
+   ],
+   "regions": [
+    "US"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "nac-json",
+     "url": "https://api.avalanche.org/v2/public/products/map-layer",
+     "status": "ok",
+     "bulletins": 73
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nac-2823-2026-12-17T14:12:00Z",
+   "publicationTime": "2026-12-17T14:12:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T14:12:00Z",
+    "endTime": "2026-12-18T07:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-GNFAC-2823",
+     "name": "Southern Madison Range"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Gallatin NF Avalanche Center",
+     "centerID": "GNFAC",
+     "centerLink": "http://www.mtavalanche.com",
+     "forecast": "https://www.mtavalanche.com/avalanche-forecast#/southern-madison-range/"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  }
+ ]
+}

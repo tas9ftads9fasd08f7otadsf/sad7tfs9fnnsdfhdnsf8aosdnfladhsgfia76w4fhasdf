@@ -1,0 +1,372 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "ES-CT-L-01",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "oc"
+ ],
+ "sources": [
+  {
+   "id": "es-ct-l-centre-de-lauegi-d-aran",
+   "name": "Centre de Lauegi d'Aran",
+   "provider": "Centre de Lauegi d'Aran",
+   "website": "https://lauegi.report/oc",
+   "countries": [
+    "ES"
+   ],
+   "regions": [
+    "ES-CT-L"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "oc"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "oc",
+     "format": "caaml6-json",
+     "url": "https://static.lauegi.report/albina_files/latest/ES-CT-L_oc_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "94aced50-d53c-4471-b635-cfd56cd06404",
+   "lang": "oc",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "ES-CT-L-01",
+     "name": "Nord i centre de l'Aran"
+    },
+    {
+     "regionID": "ES-CT-L-02",
+     "name": "Límit sud de l'Aran"
+    },
+    {
+     "regionID": "ES-CT-L-03",
+     "name": "Vessant sud de l'Aran"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "W",
+      "NW",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "W",
+      "NW",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "A conseqüéncia dera nhèu recenta e eth vent, leugèr aument deth perilh de lauegi de nhèu seca."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Nhèu ventada en còtes mejanes e nautes. Coches febles persistentes enes pales ombrères emparades deth vent.",
+    "comment": "Eth vent deth sud a transportat era nhèu recenta e era nhèu vielha. Es naues acumulacions de nhèu ventada son principaument petites mès favorables ath desencadenament. Es endrets perilhosi se tròben en particular enes zònes emparades deth vent e tanben apròp des crestes, en canaus e conques per dessús des 2000 m aproximativament. Enes sectors mès afectadi pes precipitacions era probabilitat de desencadenament ei major.\nSustot enes pales ombrères, ena part basau deth mantèth de nhèu vielha se tròben coches febles de cristalhs angulosi. Aguestes darrères son en generau de mida petita e en quauqui casi pòden èster desencadenadi per un unic montanhaire."
+   },
+   "snowpackStructure": {
+    "comment": "Enes pales ombrères: Era nhèu recenta e era ventada arrepòsen ath dessús d'un mantèth feble de nhèu vielha. En còtes mejanes e nautes son presenti de 20 a 30 cm de nhèu, locaument encara mès.\nEnes pales soleienques: Non i a qu'un shinhau de nhèu en altitud."
+   },
+   "travelAdvisory": {
+    "highlights": "Actuaument, eth servici de prediccion de lauegi a informacion limitada. Atau donc, cau avalorar atentiuament eth perilh de lauegi locau."
+   },
+   "weatherForecast": {
+    "comment": "Eth diuendres serà parciaument embromat Especiaument en limit sud d’Aran eth vent serà de feble a moderat. Queirà un po' di neve."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "es-ct-l-centre-de-lauegi-d-aran"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Centre de Lauegi d'Aran",
+     "website": "https://lauegi.report/oc"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Neu ventada en cotes mitges i altes. Capes febles persistents als vessants obacs protegits del vent.",
+      "comment": "El vent del sud ha transportat la neu recent i la neu vella. Les noves acumulacions de neu ventada són majoritàriament petites però propenses al desencadenament. Els indrets perillosos es troben en particular en zones protegides del vent i també prop de les carenes, en canals i cubetes per sobre dels 2000 m aproximadament. Als sectors més afectats per les precipitacions la probabilitat de desencadenament és major.\nA la part basal del mantell de neu vella hi ha capes febles de cristalls facetats sobretot als vessants obacs. Aquestes darreres són de mida en general petita i en alguns casos poden ser desencadenades per un sol muntanyenc."
+     },
+     "snowpackStructure": {
+      "comment": "Als vessants obacs: La neu recent i la ventada reposen a sobre d'un mantell feble de neu vella. En cotes mitges i altes són presents de 20 a 30 cm de neu, localment més.\nAls vessants assolellats: Només hi ha una mica de neu en altitud."
+     },
+     "travelAdvisory": {
+      "highlights": "Actualment, el servei de predicció d’allaus té informació limitada. Per tant, s'ha d'avaluar detingudament el perill d'allaus local."
+     },
+     "weatherForecast": {
+      "comment": "El divendres serà parcialment ennuvolat. El vent serà de feble a moderat especialment al límit sud de l’Aran. Caurà un po' di neve."
+     },
+     "tendency": [
+      {
+       "highlights": "A conseqüència de la neu recent i el vent, lleuger augment del perill d'allaus de neu seca."
+      }
+     ],
+     "regions": {
+      "ES-CT-L-02": "Límit sud de l'Aran",
+      "ES-CT-L-03": "Vessant sud de l'Aran",
+      "ES-CT-L-01": "Nord i centre de l'Aran"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Triebschnee in mittleren und hohen Lagen. Schwacher Altschnee an windgeschützten Schattenhängen.",
+      "comment": "Der Südwind hat Neu- und Altschnee verfrachtet. Die frischen Triebschneeansammlungen sind meist klein aber störanfällig. Die Gefahrenstellen liegen v.a. in windgeschützten Lagen sowie in Kammlagen, Rinnen und Mulden oberhalb von rund 2000 m. In den Hauptniederschlagsgebieten ist die Auslösebereitschaft höher.\nIm unteren Teil der Altschneedecke sind vor allem an Schattenhängen kantig aufgebaute Schwachschichten vorhanden. Diese sind eher klein und teilweise von einzelnen Wintersportlern auslösbar."
+     },
+     "snowpackStructure": {
+      "comment": "Schattenhänge: Neu- und Triebschnee liegen auf einer schwachen Altschneedecke. In mittleren und hohen Lagen liegen 20 bis 30 cm Schnee, lokal auch mehr.\nSonnenhänge: Es liegt in der Höhe nur wenig Schnee."
+     },
+     "travelAdvisory": {
+      "highlights": "Der Lawinenwarndienst hat derzeit wenig Informationen, weshalb die Lawinengefahr vor Ort besonders gründlich überprüft werden sollte."
+     },
+     "weatherForecast": {
+      "comment": "Am Freitag ist es teils bewölkt. Der Wind bläst besonders an der Südgrenze Arans schwach bis mäßig. Es fällt etwas Schnee."
+     },
+     "tendency": [
+      {
+       "highlights": "Leichter Anstieg der Gefahr von trockenen Lawinen mit Neuschnee und Wind."
+      }
+     ],
+     "regions": {
+      "ES-CT-L-02": "Südliche Grenze von Aran",
+      "ES-CT-L-03": "Südliches Aran",
+      "ES-CT-L-01": "Nördliches und zentrales Aran"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Wind slabs at mid and high altitudes. Weakly bonded old snow on wind-protected shady slopes.",
+      "comment": "The southerly wind has transported the fresh and old snow. The fresh wind slabs are mostly small but prone to triggering. The avalanche prone locations are to be found in particular in places that are protected from the wind and adjacent to ridgelines and in gullies and bowls above approximately 2000 m. In the regions exposed to heavier precipitation the likelihood of avalanches being released is greater.\nFaceted weak layers exist in the bottom section of the old snowpack in particular on shady slopes. These are rather small and can be released in some cases by a single winter sport participant."
+     },
+     "snowpackStructure": {
+      "comment": "Shady slopes: New snow and wind slabs are lying on a weakly bonded old snowpack. At mid and high altitudes there are 20 to 30 cm of snow, and even more in some localities.\nSunny slopes: Only a little snow is lying at higher altitudes."
+     },
+     "travelAdvisory": {
+      "highlights": "The Avalanche Warning Service currently has only a small amount of information, so that the avalanche danger should be investigated especially thoroughly in the relevant locality."
+     },
+     "weatherForecast": {
+      "comment": "On Friday it will be partly cloudy. The wind will be light to moderate especially on the southern border of Aran. Some snow will fall."
+     },
+     "tendency": [
+      {
+       "highlights": "Slight increase in danger of dry avalanches as a consequence of new snow and wind."
+      }
+     ],
+     "regions": {
+      "ES-CT-L-02": "Southern limit of Aran",
+      "ES-CT-L-03": "South slope of Aran",
+      "ES-CT-L-01": "North and center of Aran"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Nieve venteada en cotas medias y altas. Capas débiles persistentes en las laderas umbrías protegidas del viento.",
+      "comment": "El viento del sur ha transportado la nieve reciente y la nieve antigua. Las nuevas acumulaciones de nieve venteada son en su mayoría pequeñas pero propensas al desencadenamiento. Los lugares peligrosos se encuentran en particular en las zonas protegidas del viento y cerca de los cordales, en canales y cubetas por encima de los 2000 m aproximadamente. En los sectores más afectados por las precipitaciones la probabilidad de desencadenamiento es mayor.\nEn la parte basal del manto de nieve antigua hay capas débiles de cristales facetados sobre todo en las laderas umbrías. Estos últimos son de tamaño en general pequeño y en algunos casos pueden ser desencadenados por un solo montañero."
+     },
+     "snowpackStructure": {
+      "comment": "En las laderas umbrías: La nieve reciente y la nieve venteada descansan encima de un manto débil de nieve antigua. En cotas medias y altas están presentes de 20 a 30 cm de nieve, localmente aún más.\nEn las laderas solanas: Solo hay un poco de nieve en altitud."
+     },
+     "travelAdvisory": {
+      "highlights": "Actualmente, el servicio de predicción de aludes tiene información limitada. Por lo tanto, debe evaluarse detenidamente el peligro de aludes local."
+     },
+     "weatherForecast": {
+      "comment": "El viernes será parcialmente nublado. El viento soplará de débil a moderado especialmente en el límite sur del Arán. Caerá un po' di neve."
+     },
+     "tendency": [
+      {
+       "highlights": "A consecuencia de la nieve reciente y el viento, ligero aumento del peligro de aludes de nieve seca."
+      }
+     ],
+     "regions": {
+      "ES-CT-L-02": "Límite sur de Aran",
+      "ES-CT-L-03": "Vertiente sur de Aran",
+      "ES-CT-L-01": "Norte y centro de Aran"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Neige soufflée à moyenne et haute altitude. Neige ancienne fragile sur les pentes protégées du vent à l'ombre.",
+      "comment": "Le vent du sud a transporté la neige fraîche et la neige ancienne. Les accumulations récentes de neige soufflée sont généralement petites mais fragiles. Les endroits dangereux se situent surtout aux endroits abrités du vent ainsi que près des crêtes, combes et couloirs au-dessus d'environ 2000 m. Dans les régions concernées par les précipitations principales la probabilité de déclenchement est plus importante.\nDans la partie inférieure du manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout sur les pentes à l'ombre. Celles-ci sont plutôt petites et parfois déclenchables par un seul amateur de sports d'hiver."
+     },
+     "snowpackStructure": {
+      "comment": "Sur les pentes à l'ombre: La neige fraîche et soufflée reposent sur un manteau neigeux ancien fragile. À moyenne et haute altitude on trouve 20 à 30 cm de neige, localement plus.\nSur les pentes ensoleillées: Il n'y a que peu de neige en altitude."
+     },
+     "travelAdvisory": {
+      "highlights": "Le service de prévisions d'avalanches n'a pas beaucoup d'informations actuellement, c'est pourquoi le danger d'avalanche devrait être étudié avec une attention particulière sur le terrain."
+     },
+     "weatherForecast": {
+      "comment": "Vendredi il fait un temps partiellement nuageux. Le vent souffle faiblement à modérément spécialement à la limite sud de l'Aran. Il tombera un peu de neige."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation légère du danger d'avalanches sèches avec la neige fraîche et le vent."
+      }
+     ],
+     "regions": {
+      "ES-CT-L-02": "Frontière du sud d'Aran",
+      "ES-CT-L-03": "Aran du Sud",
+      "ES-CT-L-01": "Nord et centre d'Aran"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Neve ventata alle quote medie e alte. Debole manto di neve vecchia sui pendii ombreggiati riparati dal vento.",
+      "comment": "Il vento provenente da sud ha causato il trasporto della neve fresca e della neve vecchia. I nuovi accumuli di neve ventata sono per lo più piccoli ma instabili. I punti pericolosi si trovano soprattutto nelle zone riparate dal vento come pure nelle zone in prossimità delle creste, nei canaloni e nelle conche al di sopra dei 2000 m circa. Nelle aree più colpite dalle precipitazioni la probabilità di distacco è maggiore.\nSoprattutto sui pendii ombreggiati, nella parte basale del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati. Queste ultime sono di dimensioni piuttosto piccole e in parte distaccabili da un singolo appassionato di sport invernali."
+     },
+     "snowpackStructure": {
+      "comment": "Sui pendii ombreggiati: La neve fresca e quella ventata poggiano su un debole manto di neve vecchia. Alle quote medie e alte sono presenti dai 20 ai 30 cm di neve, localmente anche di più.\nSui pendii esposti al sole: È presente solo poca neve in quota."
+     },
+     "travelAdvisory": {
+      "highlights": "Attualmente il servizio di previsione valanghe dispone di informazioni limitate. Il pericolo di valanghe dovrebbe quindi essere valutato con particolare attenzione sul posto."
+     },
+     "weatherForecast": {
+      "comment": "Venerdì il tempo sarà in parte nuvoloso. Specialmente al confine sud di Aran, il vento sarà da debole a moderato. Cade un po' di neve."
+     },
+     "tendency": [
+      {
+       "highlights": "Con neve fresca e vento, leggero aumento del pericolo di valanghe di neve asciutta."
+      }
+     ],
+     "regions": {
+      "ES-CT-L-02": "Confine meridionale di Aran",
+      "ES-CT-L-03": "Versante meridionale di Aran",
+      "ES-CT-L-01": "Zona settentrionale e centro di Aran"
+     }
+    }
+   }
+  }
+ ]
+}

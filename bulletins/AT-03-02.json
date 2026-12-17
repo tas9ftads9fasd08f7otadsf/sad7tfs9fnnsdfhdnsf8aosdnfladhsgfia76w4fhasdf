@@ -1,0 +1,183 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-03-02",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "at-03-lwd-niederosterreich",
+   "name": "LWD Niederösterreich",
+   "provider": "LWD Niederösterreich",
+   "website": "https://www.lawinenwarndienst-niederoesterreich.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-03"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "d244a873-9dc7-4cba-9d50-5e1c621d66d6",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-03-01-01",
+     "name": "Ybbstaler Alpen"
+    },
+    {
+     "regionID": "AT-03-02",
+     "name": "Türnitzer Alpen"
+    },
+    {
+     "regionID": "AT-03-04",
+     "name": "Rax - Schneeberg Region"
+    },
+    {
+     "regionID": "AT-03-06",
+     "name": "Gippel - Göllergebiet"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NE",
+      "NW",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "SE",
+      "NE",
+      "E",
+      "W",
+      "NW",
+      "S",
+      "SW",
+      "N"
+     ],
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Wenig Änderung bei der Lawinengefahr. Das Altschneeproblem bleibt bestehen."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Schwachschichten im Altschnee – Gleitschneelawinen jederzeit möglich!",
+    "comment": "Die Lawinengefahr ist mäßig. Oberhalb der Waldgrenze können vereinzelt Schneebrettlawinen ausgelöst werden. Die Gefahrenstellen im Altschnee existieren schattseitig in kammnahen Lagen hinter Geländekanten sowie in Rinnen und Mulden und sind schwer zu erkennen. In allen Expositionen ist mit mittelgroßen Gleit- und Nassschneeentladungen zu rechnen, vor allem aus steilen Grashängen."
+   },
+   "snowpackStructure": {
+    "comment": "Die Neu- und Triebschneeauflage der letzten Woche hat sich durch die milden Temperaturen gesetzt und ist im oberen Teil angefeuchtet. Mit dem Altschneefundament ist diese Auflage noch nicht überall ausreichend verbunden. Die Altschneedecke in schattigen Lagen oberhalb der Waldgrenze ist schwach aufgebaut und besteht überwiegend aus kantigen Kristallen. Der Boden wird zunehmend feucht und bildet eine Gleitfläche für die gesamte Schneedecke."
+   },
+   "weatherForecast": {
+    "comment": "Am Freitag herrscht eine kräftige Südföhnlage. In Niederösterreichs Bergen bleibt es trocken, mit föhnigen Auflockerungen scheint zeitweise die Sonne. Hohe und mittelhohe Wolkenfelder ziehen durch. Der Wind weht stark bis stürmisch aus Südwest, in exponierten Lagen mit Spitzen bis 80 km/h. Auf 1500 m hat es um +5 Grad."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-03-lwd-niederosterreich"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Niederösterreich",
+     "website": "https://www.lawinenwarndienst-niederoesterreich.at"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Weak layers in old snow – snow slides are possible at any time!",
+      "comment": "The avalanche risk is moderate. Above the tree line, isolated snow slab avalanches may be triggered. Hazardous areas in old snow are found on the shaded side, close to ridges behind terrain features, as well as in gullies and hollows, and are difficult to spot. Medium-sized gliding and wet snow slides are to be expected in all aspects, particularly from steep grassy slopes."
+     },
+     "snowpackStructure": {
+      "comment": "The layer of fresh and drift snow that fell last week has settled due to the mild temperatures and has become damp in the upper part. This layer is not yet sufficiently bonded to the underlying old snow base in all areas. The old snow cover in shaded areas above the tree line is weakly structured and consists mainly of angular crystals. The ground is becoming increasingly damp and is forming a sliding surface for the entire snowpack."
+     },
+     "weatherForecast": {
+      "comment": "On Friday, there will be a strong southerly foehn. It will remain dry in the mountains of Lower Austria, with the sun shining at times as the clouds break up under the influence of the foehn. High and medium-level cloud fields will pass through. The wind will be strong to gale-force from the south-west, with gusts of up to 80 km/h in exposed areas. At 1,500 metres, the temperature will be around +5 degrees."
+     },
+     "tendency": [
+      {
+       "highlights": "Little change in the avalanche risk. The problem with old snow persists."
+      }
+     ],
+     "regions": {
+      "AT-03-01-01": "Ybbstaler Alps",
+      "AT-03-06": "Gippel - Göller Region",
+      "AT-03-04": "Rax - Schneeberg Region",
+      "AT-03-02": "Türnitzer Alps"
+     }
+    }
+   }
+  }
+ ]
+}

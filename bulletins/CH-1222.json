@@ -1,0 +1,324 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "CH-1222",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "ch-slf",
+   "name": "SLF",
+   "provider": "SLF",
+   "website": "https://whiterisk.ch/de/conditions",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "regions": [
+    "CH",
+    "LI"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/de/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/en/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/fr/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/it/json",
+     "status": "ok",
+     "bulletins": 135
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "35c73af3-7c67-4808-8a67-2921da276273",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "nextUpdate": "2026-12-18T07:00:00Z",
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "CH-1222",
+     "name": "Gstaad"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "comment": "Tourengeher können vereinzelt Lawinen auslösen, auch solche mittlerer Grösse. Vorsicht vor allem an sehr steilen Schattenhängen sowie im selten befahrenen Tourengelände.",
+     "customData": {
+      "CH": {
+       "subdivision": "minus",
+       "coreZoneText": "Gefahrenstufe \"mässig\" (2-) an West- über Nord- bis Osthängen über 2000m.",
+       "problemID": "475"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W"
+     ],
+     "elevation": {
+      "upperBound": "2600"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "comment": "Es sind weiterhin Gleitschneelawinen möglich. Diese können teilweise gross werden. Zonen mit Gleitschneerissen sollten möglichst gemieden werden.",
+     "customData": {
+      "CH": {
+       "coreZoneText": "Gefahrenstufe \"mässig\" (2) an Ost- über Süd- bis Westhängen unter 2600m.",
+       "problemID": "476"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "Einzelne Gefahrenstellen für trockene Lawinen liegen vor allem an sehr steilen Hängen. Nebst der Verschüttungsgefahr sollte auch die Mitreiss- und Absturzgefahr beachtet werden."
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Im mittleren Teil der Schneedecke befindet sich an West-, Nord- und Osthängen oberhalb der Waldgrenze eine kantig aufgebaute, weiche Schwachschicht. In dieser wurden in den vergangenen Tagen vereinzelt Lawinen durch Personen ausgelöst. Vielerorts findet sich an der Schneeoberfläche bis in hohe Lagen eine dünne Schmelzharschkruste."
+   },
+   "weatherForecast": {
+    "comment": "17.12. 17:00 – 18.12. 17:00Schneefallgrenze: 1490 bis 1610 mMaximale Temperatur auf 2000 m: 2.6 °CNeuschnee auf 1500 m: SchneeregenNeuschnee auf 2500 m: 0 cmWindgeschwindigkeit: 30 km/hWindrichtung: SE"
+   },
+   "weatherReview": {
+    "comment": "15.12. 17:00 – 16.12. 17:00Schneefallgrenze: 2100 bis 2810 mMaximale Temperatur auf 2000 m: 7.9 °CNeuschnee auf 1500 m: RegenNeuschnee auf 2500 m: SchneeregenWindgeschwindigkeit: 16 km/hWindrichtung: SW16.12. 17:00 – 17.12. 17:00Schneefallgrenze: 1480 bis 2090 mMaximale Temperatur auf 2000 m: 7.1 °CNeuschnee auf 1500 m: SchneeregenNeuschnee auf 2500 m: 0 cmWindgeschwindigkeit: 18 km/hWindrichtung: SW"
+   },
+   "customData": {
+    "CH": {
+     "aggregation": [
+      {
+       "category": "dry",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "wind_slab"
+       ],
+       "problemIDs": [
+        "475"
+       ],
+       "title": "Trockene Lawinen"
+      },
+      {
+       "category": "wet",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "gliding_snow"
+       ],
+       "problemIDs": [
+        "476"
+       ],
+       "title": "Gleitschneelawinen"
+      }
+     ],
+     "dangerRatingEvolution": [
+      {
+       "date": "2026-12-18",
+       "dangerRating": {
+        "mainValue": "moderate"
+       }
+      },
+      {
+       "date": "2026-12-19",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-17",
+       "dangerRating": {
+        "mainValue": "moderate"
+       }
+      },
+      {
+       "date": "2026-12-16",
+       "dangerRating": {
+        "mainValue": "moderate"
+       }
+      },
+      {
+       "date": "2026-12-15",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "plus"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-14",
+       "dangerRating": {
+        "mainValue": "considerable",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "ch-slf"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "SLF",
+     "website": "https://whiterisk.ch/de/conditions"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "In the middle part of the snowpack, there is a faceted, soft weak layer on west, north and east facing slopes above the tree line. In this layer, avalanches were triggered by people in isolated cases in recent days. In many places, a thin melt-freeze crust is found on the snow surface up to high altitude."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Snowfall limit: 1490 to 1610 mMaximum temperature at 2000 m: 2.6 °CFresh snow at 1500 m: SleetFresh snow at 2500 m: 0 cmWind speed: 30 km/hWind direction: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Snowfall limit: 2100 to 2810 mMaximum temperature at 2000 m: 7.9 °CFresh snow at 1500 m: RainFresh snow at 2500 m: SleetWind speed: 16 km/hWind direction: SW16.12. 17:00 – 17.12. 17:00Snowfall limit: 1480 to 2090 mMaximum temperature at 2000 m: 7.1 °CFresh snow at 1500 m: SleetFresh snow at 2500 m: 0 cmWind speed: 18 km/hWind direction: SW"
+     },
+     "tendency": [
+      {
+       "comment": "Individual avalanche prone locations for dry avalanches are to be found in particular on very steep slopes. Apart from the danger of being buried, restraint should be exercised as well in view of the danger of avalanches sweeping people along and giving rise to falls."
+      }
+     ],
+     "regions": {
+      "CH-1222": "Gstaad"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Backcountry tourers can release avalanches in isolated cases, including medium-sized ones. Caution is to be exercised in particular on very steep shady slopes, as well as in little used backcountry terrain."
+      },
+      {
+       "comment": "More gliding avalanches are possible. These can in some cases reach large size. Areas with glide cracks are to be avoided as far as possible."
+      }
+     ]
+    },
+    "fr": {
+     "snowpackStructure": {
+      "comment": "Dans la partie médiane du manteau neigeux, une couche fragile meuble ayant subi une métamorphose constructive à grains anguleux est présente sur les pentes exposées à l'ouest, au nord et à l'est au-dessus de la limite supérieure de la forêt. Dans cette couche, ces derniers jours, des avalanches ont été déclenchées de manière isolée par des personnes. En de nombreux endroits, une fine croûte de regel est présente à la surface de la neige jusqu'à haute altitude."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite des chutes de neige: De 1490 à 1610 mTempérature maximale à 2000 m: 2.6 °CNeige fraîche à 1500 m: Neige fondueNeige fraîche à 2500 m: 0 cmVitesse du vent: 30 km/hDirection du vent: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite des chutes de neige: De 2100 à 2810 mTempérature maximale à 2000 m: 7.9 °CNeige fraîche à 1500 m: PluieNeige fraîche à 2500 m: Neige fondueVitesse du vent: 16 km/hDirection du vent: SW16.12. 17:00 – 17.12. 17:00Limite des chutes de neige: De 1480 à 2090 mTempérature maximale à 2000 m: 7.1 °CNeige fraîche à 1500 m: Neige fondueNeige fraîche à 2500 m: 0 cmVitesse du vent: 18 km/hDirection du vent: SW"
+     },
+     "tendency": [
+      {
+       "comment": "Quelques endroits dangereux pour les avalanches sèches se situent surtout sur les pentes très raides. A côté du danger d'ensevelissement, il faut aussi penser au danger d'être emporté et de chuter."
+      }
+     ],
+     "regions": {
+      "CH-1222": "Gstaad"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Des randonneurs peuvent de manière isolée déclencher des avalanches, pouvant atteindre une taille moyenne. Prudence surtout sur les pentes très raides à l'ombre comme sur les terrains de randonnée rarement fréquentés."
+      },
+      {
+       "comment": "Des avalanches de glissement sont toujours possibles. Celles-ci peuvent parfois atteindre une grande taille. Les zones présentant des fissures de glissement doivent être évitées dans la mesure du possible."
+      }
+     ]
+    },
+    "it": {
+     "snowpackStructure": {
+      "comment": "Nella parte intermedia del manto nevoso, sui pendii esposti a ovest, nord ed est al di sopra del limite del bosco, è presente uno strato debole soffice a cristalli sfaccettati. Negli ultimi giorni, in questo strato sono state provocate a livello isolato valanghe da persone. In molti punti, sulla superficie del manto nevoso fino ad alta quota è presente una sottile crosta da rigelo."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite delle nevicate: Da 1490 a 1610 mTemperatura massima a 2000 m: 2.6 °CNeve fresca a 1500 m: Pioggia di neveNeve fresca a 2500 m: 0 cmVelocità del vento: 30 km/hDirezione del vento: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite delle nevicate: Da 2100 a 2810 mTemperatura massima a 2000 m: 7.9 °CNeve fresca a 1500 m: PioggiaNeve fresca a 2500 m: Pioggia di neveVelocità del vento: 16 km/hDirezione del vento: SW16.12. 17:00 – 17.12. 17:00Limite delle nevicate: Da 1480 a 2090 mTemperatura massima a 2000 m: 7.1 °CNeve fresca a 1500 m: Pioggia di neveNeve fresca a 2500 m: 0 cmVelocità del vento: 18 km/hDirezione del vento: SW"
+     },
+     "tendency": [
+      {
+       "comment": "Isolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii molto ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione anche al pericolo di trascinamento e caduta."
+      }
+     ],
+     "regions": {
+      "CH-1222": "Gstaad"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Un escursionista può a livello isolato provocare il distacco di valanghe, anche di medie dimensioni. Attenzione soprattutto sui pendii ombreggiati molto ripidi, come pure nelle zone escursionistiche poco frequentate."
+      },
+      {
+       "comment": "Sono ancora possibili valanghe per scivolamento di neve. Queste possono in parte raggiungere grandi dimensioni. Evitare se possibile le zone con rotture da scivolamento."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

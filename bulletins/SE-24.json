@@ -1,0 +1,109 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "SE-24",
+ "languages": [
+  "en",
+  "sv"
+ ],
+ "sources": [
+  {
+   "id": "se-naturvardsverket",
+   "name": "Naturvårdsverket",
+   "provider": "Naturvårdsverket (Lavinprognoser)",
+   "website": "https://www.lavinprognoser.se",
+   "countries": [
+    "SE"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "status": "ok",
+   "languages": [
+    "sv",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sv",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;",
+     "status": "ok",
+     "bulletins": 7
+    },
+    {
+     "language": "en",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:en;",
+     "status": "ok",
+     "bulletins": 7
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "naturvardsverket-17360",
+   "publicationTime": "2026-12-17T16:06:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T17:00:00Z",
+    "endTime": "2026-12-18T17:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lavinproblemet består",
+   "regions": [
+    {
+     "regionID": "SE-24",
+     "name": "Skäcker - och Offerdalsfjällen "
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Ett svagt lager i den äldre snön kan göra flaken lättare att utlösa och möjliggöra fjärrutlösning. Laviner kan bli stora nog att begrava en människa.\n\nAtt tänka på\nVar särskilt uppmärksam på branta sluttningar där vinden har samlat snö till sammanhängande flak. Sprickor som skjuter iväg från skidorna och suckande ljud när svaga snölager kollapsar är tydliga tecken på instabilitet. Laviner kan även komma att utlösas från terrängen intill sluttningen. Använd kartverktygen för att identifiera branta läsluttningar längs din färdväg."
+   },
+   "snowpackStructure": {
+    "comment": "Drevsnöflaken bedöms till största delen ha stabiliserats, men enstaka små, instabila flak kan finnas kvar eller bildas under fredagseftermiddagen. Ett svagt lager i den äldre snön under drevsnöflaken gör att det bestående lavinproblemet kvarstår. Kring Offerdalsfjällen är snötäcket något tunnare, men lavinproblemet bedöms finnas i både Skäckerfjällen och Offerdalsfjällen.\nSundsvalen, Skäcker - och Offerdalsfjällen - 16 december\nVi undersökte snötäcket vid Sundsvalen och sökte efter svaga lager i snön. Vi hittade inga sådana lager och såg inga tecken på instabilitet. Det stärkte vår bedömning att det bestående lavinproblemet troligen bara finns i Skäcker- och Offerdalsfjällen.\n\nStrydalen och Oldklumpen, Skäcker- och Offerdalsfjällen - 14 december\nVi genomförde fältarbete både i Strydalen och kring Oldklumpen och fann ett bestående svagt lager som gav resultat vid låg belastning på våra stabilitetstester på båda platserna. Det svaga lagret låg ungefär 30 cm ned från ytan på våra testplatser. Vi observerade också att Skäckerfjällen har betydligt mer snö än övriga delar i regionen vilket möjliggör större laviner."
+   },
+   "travelAdvisory": {
+    "comment": "Farliga förhållanden i delar av terrängen. Bedöm snötäcket och terrängen noggrant, identifiera och undvik de farligaste platserna."
+   },
+   "weatherForecast": {
+    "comment": "Normal 0 21 false false false SV X-NONE X-NONE /* Style Definitions */ table.MsoNormalTable {mso-style-name:\"Normal tabell\"; mso-tstyle-rowband-size:0; mso-tstyle-colband-size:0; mso-style-noshow:yes; mso-style-priority:99; mso-style-parent:\"\"; mso-padding-alt:0cm 5.4pt 0cm 5.4pt; mso-para-margin:0cm; mso-pagination:widow-orphan; font-size:10.0pt; font-family:\"Times New Roman\",serif;} Torsdag kväll och natt mot fredag svag till måttlig vind omkring syd, mest klart eller halvklart och 3 till 10 minusgrader, i lågterrängen lokalt ner till -15.\n\nUnder fredagen troligen fortsatt mest klart med bara höga molnslöjor, men möjligen kan det även bildas en del dimmoln. 2 till 10 minusgrader och vind omkring syd som under fredagen ökar till frisk."
+   },
+   "lang": "sv",
+   "source": {
+    "provider": {
+     "name": "Naturvårdsverket (Lavinprognoser)",
+     "website": "https://www.lavinprognoser.se"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "se-naturvardsverket"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "2. Moderate avalanche hazard",
+     "avalancheActivity": {
+      "comment": "This is an English summary of the current avalanche forecast. It contains information about the avalanche danger rating, a description of the current avalanche problems combined with recommendations for terrain travel and risk management.\n\nHeightened avalanche conditions may exist on some terrain features. Evaluate snow and terrain carefully; identify features of concern and manage risk accordingly. Read more details in the avalanche problem section below."
+     },
+     "snowpackStructure": {
+      "comment": "This information is currently not available in English"
+     },
+     "travelAdvisory": {
+      "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully, identify features of concern."
+     },
+     "regions": {
+      "SE-24": "Skäcker - och Offerdalsfjällen "
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3003",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474201",
+   "publicationTime": "2026-12-16T14:33:20Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det finnes områder med svake lag i snødekket. Vær forsiktig i leområder, særlig i eller nært terrengfeller.",
+   "regions": [
+    {
+     "regionID": "NO-3003",
+     "name": "Nordenskiöld Land"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Du kan løse ut middels store skred dersom du påvirker vedvarende svake lag under harde fokksnøflak. Det er lettest å påvirke de svake lagene der snødekket er tynt, eller ved stor tilleggsbelastning, for eksempel fra en snøskuter"
+   },
+   "snowpackStructure": {
+    "comment": "Snøoverflaten er preget av sterk vind. Det finnes noen myke fokksnøflak i overflaten i skjermet, nordvendt terreng. Det er likevel lite løssnø tilgjengelig for vindtransport, siden vinden ikke har endret retning.\n\nSnømengdene begynner å nærme seg det som er normalt for årstiden, og terrenget er flere steder i ferd med å jevnes ut. Øst- og sørvendte sider har vært mest utsatt for vind og er derfor mest avblåst.\n\nSnødekket inneholder lag av kantkorn, både ved bakken og høyere i snødekket i forbindelse med et skarelag."
+   },
+   "weatherReview": {
+    "comment": "Det er ikke observert skredaktivitet siden forrige helg."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "There are areas with weak layers in the snowpack. Be careful in lee areas, especially in or near terrain traps",
+     "avalancheActivity": {
+      "comment": "Du kan løse ut middels store skred dersom du påvirker vedvarende svake lag under harde fokksnøflak. Det er lettest å påvirke de svake lagene der snødekket er tynt, eller ved stor tilleggsbelastning, for eksempel fra en snøskuter"
+     },
+     "snowpackStructure": {
+      "comment": "Snøoverflaten er preget av sterk vind. Det finnes noen myke fokksnøflak i overflaten i skjermet, nordvendt terreng. Det er likevel lite løssnø tilgjengelig for vindtransport, siden vinden ikke har endret retning.\n\nSnømengdene begynner å nærme seg det som er normalt for årstiden, og terrenget er flere steder i ferd med å jevnes ut. Øst- og sørvendte sider har vært mest utsatt for vind og er derfor mest avblåst.\n\nSnødekket inneholder lag av kantkorn, både ved bakken og høyere i snødekket i forbindelse med et skarelag."
+     },
+     "weatherReview": {
+      "comment": "Det er ikke observert skredaktivitet siden forrige helg."
+     },
+     "regions": {
+      "NO-3003": "Nordenskiöld Land"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474312",
+   "publicationTime": "2026-12-17T14:29:24Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i områder med ustabile fokksnøflak. Det finnes også vedvarende svake lag lenger ned i snødekket.",
+   "regions": [
+    {
+     "regionID": "NO-3003",
+     "name": "Nordenskiöld Land"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Nysnø og vind gjør det mulig å løse ut skred i fersk fokksnø. Selv om det blir mildere i lavlandet og det kommer noe regn, forventes det lite våt skredaktivitet. Mye av nedbøren kommer som snø i høyden og vil føyke inn i nordvestvendte leområder.\n\nDet finnes flere svake lag i snødekket, både under eldre, harde fokksnøflak og ved bakken. I Nordenskiöld Land ventes det ikke nok nedbør til at skred på disse svake lagene forventes å løsne av seg selv. Du kan likevel løse ut middels store skred dersom du påvirker vedvarende svake lag under harde fokksnøflak. De svake lagene er lettest å påvirke der snødekket er tynt, eller ved stor tilleggsbelastning, for eksempel fra en snøskuter.\n\nI nabo regionene Svalbard Øst og Svalbard Sør er det mulig at noen større skred kan løsne av seg selv, ettersom det ventes mer nedbør der enn i region Nordenskiöld Land."
+   },
+   "snowpackStructure": {
+    "comment": "Det er mer nysnø tilgjengelig for vindtransport i den østlige delen av regionen. Mye av nedbøren i fjellet kom som snø, mens det i lavlandet har vært mildere temperaturer og noe regn. Fra ca. 200 moh. er snøoverflaten tørr.\n\nDen gamle snøoverflaten er preget av sterk vind. Det finnes noen myke fokksnøflak i overflaten i skjermet, nordvendt terreng.\n\nSnødekket inneholder lag av kantkorn, både ved bakken og høyere i snødekket i forbindelse med et skarelag."
+   },
+   "weatherReview": {
+    "comment": "Det er ikke observert skredaktivitet i Nordenskiöld Land siden forrige helg. Tirsdag ble det registrert et skred i nærheten av Ny-Ålesund."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in areas with windslabs. A persistent weak layer of facets may be triggered, especially where the snow cover is thin.",
+     "avalancheActivity": {
+      "comment": "Nysnø og vind gjør det mulig å løse ut skred i fersk fokksnø. Selv om det blir mildere i lavlandet og det kommer noe regn, forventes det lite våt skredaktivitet. Mye av nedbøren kommer som snø i høyden og vil føyke inn i nordvestvendte leområder.\n\nDet finnes flere svake lag i snødekket, både under eldre, harde fokksnøflak og ved bakken. I Nordenskiöld Land ventes det ikke nok nedbør til at skred på disse svake lagene forventes å løsne av seg selv. Du kan likevel løse ut middels store skred dersom du påvirker vedvarende svake lag under harde fokksnøflak. De svake lagene er lettest å påvirke der snødekket er tynt, eller ved stor tilleggsbelastning, for eksempel fra en snøskuter.\n\nI nabo regionene Svalbard Øst og Svalbard Sør er det mulig at noen større skred kan løsne av seg selv, ettersom det ventes mer nedbør der enn i region Nordenskiöld Land."
+     },
+     "snowpackStructure": {
+      "comment": "Det er mer nysnø tilgjengelig for vindtransport i den østlige delen av regionen. Mye av nedbøren i fjellet kom som snø, mens det i lavlandet har vært mildere temperaturer og noe regn. Fra ca. 200 moh. er snøoverflaten tørr.\n\nDen gamle snøoverflaten er preget av sterk vind. Det finnes noen myke fokksnøflak i overflaten i skjermet, nordvendt terreng.\n\nSnødekket inneholder lag av kantkorn, både ved bakken og høyere i snødekket i forbindelse med et skarelag."
+     },
+     "weatherReview": {
+      "comment": "Det er ikke observert skredaktivitet i Nordenskiöld Land siden forrige helg. Tirsdag ble det registrert et skred i nærheten av Ny-Ålesund."
+     },
+     "regions": {
+      "NO-3003": "Nordenskiöld Land"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474417",
+   "publicationTime": "2026-12-17T14:29:24Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i områder med ustabile fokksnøflak. Det finnes også vedvarende svake lag lenger ned i snødekket.",
+   "regions": [
+    {
+     "regionID": "NO-3003",
+     "name": "Nordenskiöld Land"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in areas with windslabs. A persistent weak layer of facets may be triggered, especially where the snow cover is thin.",
+     "regions": {
+      "NO-3003": "Nordenskiöld Land"
+     }
+    }
+   }
+  }
+ ]
+}

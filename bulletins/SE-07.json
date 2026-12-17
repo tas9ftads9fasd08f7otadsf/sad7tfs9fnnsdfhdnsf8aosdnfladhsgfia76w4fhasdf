@@ -1,0 +1,109 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "SE-07",
+ "languages": [
+  "en",
+  "sv"
+ ],
+ "sources": [
+  {
+   "id": "se-naturvardsverket",
+   "name": "Naturvårdsverket",
+   "provider": "Naturvårdsverket (Lavinprognoser)",
+   "website": "https://www.lavinprognoser.se",
+   "countries": [
+    "SE"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "status": "ok",
+   "languages": [
+    "sv",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sv",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;",
+     "status": "ok",
+     "bulletins": 7
+    },
+    {
+     "language": "en",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:en;",
+     "status": "ok",
+     "bulletins": 7
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "naturvardsverket-17362",
+   "publicationTime": "2026-12-17T16:21:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T17:00:00Z",
+    "endTime": "2026-12-18T17:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Enstaka instabila drevsnöflak kan finnas kvar",
+   "regions": [
+    {
+     "regionID": "SE-07",
+     "name": "Västra Härjedalsfjällen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Laviner är osannolika eftersom snötäcket på många håll är tunt och drevsnöflaken till stor del har stabiliserats. Enstaka instabila flak kan dock finnas kvar på mycket branta läsluttningar.\n\nAtt tänka på:\nSnötäcket är ofta hårt. Tänk på terrängen nedanför dig när du färdas i branta sluttningar. Stenar, stup och träd ökar risken för skador om du faller och glider utför sluttningen."
+   },
+   "snowpackStructure": {
+    "comment": "Förhållandena är fortsatt försäsongslika. Många sluttningar saknar sammanhängande snötäcke och det är främst i vindskyddade rännor och svackor som större snömängder har samlats. I de nordvästra delarna av Västra Härjedalsfjällen och vidare norrut i de västra delarna av Södra Jämtlandsfjällen bedöms drevsnöflaken till största delen ha stabiliserats, men enstaka små, instabila flak kan finnas kvar. Från Funäsfjällen via Ljungdalen och vidare mot Vålådalsfjällen och Oviksfjällen är snötäcket mycket tunt.\n\nHamrafjället, 17 december 2026\nTorsdagens fältarbete på Hamrafjället fokuserade på snötäckets stabilitet i sluttningar med sammanhängande snöfält. Vi hittade ett fåtal sådana snöfält där tester visade att snötäcket kunde vara instabilt. Vi bedömde att snöfälten var för små för att producera laviner.\n\nSnasahögarna – 17 december 2026\nUnder torsdagen undersökte vi drevsnön vid Snasahögarna. Vi hittade ingen lös snö och såg inga tecken på instabilitet. Vi bedömde att drevsnön hade bundit väl till underlaget och stabiliserats i områdets västra del.\n\nLunndörren, 16 december 2026\nVi observerade fjällen i Lunndörren och Storådörren på avstånd. Många sluttningar saknade snö och vi saknar lavinproblem. En osäkerhet finns för rännor och andra terrängformationer där snö samlats. Vi kan därför inte utesluta att det finns mindre sluttningar med sammanhängande snöfält där laviner kan gå."
+   },
+   "travelAdvisory": {
+    "comment": "Förhållandena är säkra i allmänhet. Var uppmärksam på att snön kan vara instabil på enstaka platser i terrängen."
+   },
+   "weatherForecast": {
+    "comment": "Normal 0 21 false false false SV X-NONE X-NONE /* Style Definitions */ table.MsoNormalTable {mso-style-name:\"Normal tabell\"; mso-tstyle-rowband-size:0; mso-tstyle-colband-size:0; mso-style-noshow:yes; mso-style-priority:99; mso-style-parent:\"\"; mso-padding-alt:0cm 5.4pt 0cm 5.4pt; mso-para-margin:0cm; mso-pagination:widow-orphan; font-size:10.0pt; font-family:\"Times New Roman\",serif;} Torsdag kväll och natt mot fredag svag till måttlig sydlig eller sydvästlig vind, mest klart eller halvklart och 5 till 10 minusgrader, i lågterrängen lokalt ner till -15.\n\nUnder fredagen mulnande, ökande vind omkring syd som på eftermiddagen blir frisk till hård och temperaturen stiger under eftermiddagen till 1 till 7 minusgrader."
+   },
+   "lang": "sv",
+   "source": {
+    "provider": {
+     "name": "Naturvårdsverket (Lavinprognoser)",
+     "website": "https://www.lavinprognoser.se"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "se-naturvardsverket"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "1. Low avalanche hazard",
+     "avalancheActivity": {
+      "comment": "This is an English summary of the current avalanche forecast. It contains information about the avalanche danger rating, a description of the current avalanche problems combined with recommendations for terrain travel and risk management.\n\nGenerally safe avalanche conditions.\nUnstable snow may still exist on a few terrain features.\n\nMore information about the current conditions can be found in the avalanche problem section below."
+     },
+     "snowpackStructure": {
+      "comment": "This information is currently not available in English"
+     },
+     "travelAdvisory": {
+      "comment": "Generally safe avalanche conditions. Watch for unstable snow on isolated terrain features."
+     },
+     "regions": {
+      "SE-07": "Västra Härjedalsfjällen"
+     }
+    }
+   }
+  }
+ ]
+}

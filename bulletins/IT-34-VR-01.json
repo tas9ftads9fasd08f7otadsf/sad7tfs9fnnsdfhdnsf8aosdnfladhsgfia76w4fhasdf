@@ -1,0 +1,229 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-34-VR-01",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-34-aineva-veneto",
+   "name": "AINEVA Veneto",
+   "provider": "AINEVA Veneto",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-34"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "789c0ce9-5135-4248-b205-c3ae511be0b5",
+   "lang": "it",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-34-BL-05",
+     "name": "Alpago - Cansiglio"
+    },
+    {
+     "regionID": "IT-34-BL-06",
+     "name": "Vette Feltrine, Visentin, Grappa"
+    },
+    {
+     "regionID": "IT-34-VI-01",
+     "name": "Altopiano, Pasubio, Carega"
+    },
+    {
+     "regionID": "IT-34-VR-01",
+     "name": "Baldo, Lessini"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NW",
+      "S",
+      "SE",
+      "W",
+      "E",
+      "N",
+      "SW",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T23:00:00Z",
+      "endTime": "2026-12-19T23:00:00Z"
+     },
+     "highlights": "Fino a domenica cadrà neve al di sopra dei 1400 m circa. Soprattutto dalle Prealpi occidentali sino alle Prealpi orientali sabato cadranno localmente sino a 25 cm di neve al di sopra dei 1600 m circa. Sabato il vento sarà, in prossimità delle cime, moderato. Con neve fresca e vento, nella giornata di sabato gli accumuli di neve ventata cresceranno ulteriormente. Nelle regioni colpite dalle precipitazioni il pericolo di valanghe è leggermente superiore."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Nelle regioni più colpite dalle precipitazioni, al di sopra dei 1600 m circa, durante la mattinata verrà raggiunto il grado di pericolo 2 \"moderato\".",
+    "comment": "Vento e neve fresca al di sopra dei 1400 m circa. Venerdì cadranno da 20 a 40 cm di neve al di sopra dei 1600 m circa. Con neve fresca e vento da moderato a forte proveniente da sud ovest soprattutto nelle zone in prossimità delle creste così come in alta montagna si formeranno accumuli di neve ventata.\nSono possibili valanghe spontanee di dimensioni medio-piccole."
+   },
+   "snowpackStructure": {
+    "comment": "Alle quote di bassa e media montagna è presente poca neve. All'interno del manto di neve vecchia si trovano strati fragili.\nVento e neve fresca al di sopra dei 1400 m circa. Venerdì cadranno da 20 a 40 cm di neve al di sopra dei 1600 m circa."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP5"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "it-34-aineva-veneto"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Veneto",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Am Vormittag wird in den Hauptniederschlagsgebieten oberhalb von rund 1600 m die Gefahrenstufe 2, \"mäßig\" erreicht.",
+      "comment": "Wind und Neuschnee oberhalb von rund 1400 m. Am Freitag fallen oberhalb von rund 1600 m 20 bis 40 cm Schnee. Mit Neuschnee und mäßigem bis starkem Südwestwind entstehen vor allem in Kammlagen sowie im Hochgebirge Triebschneeansammlungen.\nKleine bis mittlere spontane Lawinen sind möglich."
+     },
+     "snowpackStructure": {
+      "comment": "In tiefen und mittleren Lagen liegt wenig Schnee. In der Altschneedecke sind Schwachschichten vorhanden.\nWind und Neuschnee oberhalb von rund 1400 m. Am Freitag fallen oberhalb von rund 1600 m 20 bis 40 cm Schnee."
+     },
+     "tendency": [
+      {
+       "highlights": "Bis Sonntag fällt Schnee oberhalb von rund 1400 m. Am Samstag fallen vor allem von den westlichen Voralpen bis in die östlichen Voralpen oberhalb von rund 1600 m lokal bis zu 25 cm Schnee. Am Samstag bläst der Wind in Gipfellagen mäßig. Mit Neuschnee und Wind wachsen die Triebschneeansammlungen am Samstag weiter an. In den Niederschlagsgebieten ist die Lawinengefahr etwas höher."
+      }
+     ],
+     "regions": {
+      "IT-34-BL-05": "Alpago - Cansiglio",
+      "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",
+      "IT-34-VR-01": "Baldo, Lessini",
+      "IT-34-VI-01": "Altopiano, Pasubio, Carega"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "In the late morning danger level 2 (moderate) will be reached in the regions exposed to heavier precipitation above approximately 1600 m.",
+      "comment": "Wind and new snow above approximately 1400 m. 20 to 40 cm of snow will fall on Friday above approximately 1600 m. As a consequence of new snow and a moderate to strong southwesterly wind, wind slabs will form in particular adjacent to ridgelines as well as in high Alpine regions.\nSmall to medium-sized natural avalanches are possible."
+     },
+     "snowpackStructure": {
+      "comment": "At low and intermediate altitudes a little snow is lying. Weak layers exist in the old snowpack.\nWind and new snow above approximately 1400 m. 20 to 40 cm of snow will fall on Friday above approximately 1600 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Above approximately 1400 m snow will fall until Sunday. In particular from the western Prealps to the eastern Prealps in some localities up to 25 cm of snow will fall on Saturday above approximately 1600 m. On Saturday the wind will be moderate in the vicinity of peaks. As a consequence of new snow and wind the wind slabs will increase in size additionally on Saturday. In the regions exposed to precipitation the avalanche danger is a little higher."
+      }
+     ],
+     "regions": {
+      "IT-34-BL-05": "Alpago - Cansiglio",
+      "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",
+      "IT-34-VR-01": "Baldo, Lessini",
+      "IT-34-VI-01": "Altopiano, Pasubio, Carega"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "En matinée dans les régions concernées par les précipitations principales au-dessus d'environ 1600 m le degré de danger 2, \"limité\" sera atteint.",
+      "comment": "Vent et neige fraîche au-dessus d'environ 1400 m. Vendredi il tombera au-dessus d'environ 1600 m de 20 à 40 cm de neige. Des accumulations de neige soufflée se forment avec la neige fraîche et le vent de sud-ouest modéré à fort surtout à proximité des crêtes ainsi qu'en haute montagne.\nDes avalanches spontanées de petite à moyenne taille sont possibles."
+     },
+     "snowpackStructure": {
+      "comment": "À basse et moyenne altitude il y a peu de neige. Dans le manteau neigeux ancien des couches fragiles sont présentes.\nVent et neige fraîche au-dessus d'environ 1400 m. Vendredi il tombera au-dessus d'environ 1600 m de 20 à 40 cm de neige."
+     },
+     "tendency": [
+      {
+       "highlights": "Jusqu'à dimanche il tombera de la neige au-dessus d'environ 1400 m. Samedi il tombera surtout de l'ouest des Préalpes jusqu'à l'est des Préalpes au-dessus d'environ 1600 m localement jusqu'à 25 cm de neige. Samedi le vent souffle à proximité des sommets modérément. Samedi les accumulations de neige soufflée se développent encore avec la neige fraîche et le vent. Dans les régions concernées par les précipitations le danger d'avalanches est un peu plus haut."
+      }
+     ],
+     "regions": {
+      "IT-34-BL-05": "Alpago - Cansiglio",
+      "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",
+      "IT-34-VR-01": "Baldo, Lessini",
+      "IT-34-VI-01": "Altopiano, Pasubio, Carega"
+     }
+    }
+   }
+  }
+ ]
+}

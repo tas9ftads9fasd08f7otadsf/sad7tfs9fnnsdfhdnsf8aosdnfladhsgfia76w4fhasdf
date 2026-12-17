@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3017",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474212",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet mye fokksnø de siste dagene. Her kan det stedvis være lett å løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3017",
+     "name": "Svartisen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "I fjellet kan det fortsatt finnes fokksnøflak som det kan være lett å løse ut skred i. Fra Svartisen og sørover har det kommet mye snø i fjellet de siste dagene. Selvom fokksnøflakene gradvis vil stabiliseres, vil det finnes områder i fjellet hvor det fremdeles kan være lett å løse ut skred. Lenger nord i regionen vil det stedvis også være lett å løse ut skred, men her venter vi stort sett at skred som løsner vil være mindre.\n\nVedvarende svake lag lenger ned i snødekket er stort sett vanskelig å påvirke siden det nå ligger en del fokksnø over. Vær oppmerksom der fokksnøflakene er tynnere, her er det lettere å påvirke svake lag under."
+   },
+   "snowpackStructure": {
+    "comment": "De siste dagene har det kommet mye nedbør, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regnværet.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nEn observasjon fra Beiarn mandag viste at det skulle lite til for å skape et brudd i et lag av løs nysnø og kantkorn under små, ferske fokksnøflak. Tilsammen hadde det svake laget og flaket også god evne til å forplante bruddet. Det er tidligere gjort observasjoner av et svakt lag av kantkorn under eldre flak av fokksnø også andre steder i regionen."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow from the last days. Avalanches may be easy to trigger, especially where the slabs are thin or soft.",
+     "avalancheActivity": {
+      "comment": "I fjellet kan det fortsatt finnes fokksnøflak som det kan være lett å løse ut skred i. Fra Svartisen og sørover har det kommet mye snø i fjellet de siste dagene. Selvom fokksnøflakene gradvis vil stabiliseres, vil det finnes områder i fjellet hvor det fremdeles kan være lett å løse ut skred. Lenger nord i regionen vil det stedvis også være lett å løse ut skred, men her venter vi stort sett at skred som løsner vil være mindre.\n\nVedvarende svake lag lenger ned i snødekket er stort sett vanskelig å påvirke siden det nå ligger en del fokksnø over. Vær oppmerksom der fokksnøflakene er tynnere, her er det lettere å påvirke svake lag under."
+     },
+     "snowpackStructure": {
+      "comment": "De siste dagene har det kommet mye nedbør, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regnværet.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nEn observasjon fra Beiarn mandag viste at det skulle lite til for å skape et brudd i et lag av løs nysnø og kantkorn under små, ferske fokksnøflak. Tilsammen hadde det svake laget og flaket også god evne til å forplante bruddet. Det er tidligere gjort observasjoner av et svakt lag av kantkorn under eldre flak av fokksnø også andre steder i regionen."
+     },
+     "regions": {
+      "NO-3017": "Svartisen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474323",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3017",
+     "name": "Svartisen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Noe nysnø og kraftig vind vil legge opp et og annet nytt fokksnøflak, men utbredelsen er i utgangspunktet begrenset.\nFokksnøflakene fra tidligere i uken har gradvis stabilisert seg, men vær litt ekstra oppmerksom der fokksnøflakene er tynne og myke, typisk når du går inn i et område med vindtransportert snø. Her kan det være lettere å påvirke svake lag av kantkorn lenger ned i snødekket."
+   },
+   "snowpackStructure": {
+    "comment": "Over 400 moh har største delen av nedbøren de siste dagene kommet som snø. Kraftig vind har lagt opp harde flak av fokksnø i leområder i fjellet.\n\nI lavlandet er snøen generelt fuktet opp av mildvær og regn, men i indre strøk der det har holdt seg kaldere kan det fremdeles være litt løs og ubunden snø i skogen.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nDet er tidligere observert vedvarende svake lag av kantkorn rundt skarelag i snødekket. Nå ligger det imidlertid harde flak av fokksnø over og det skal generelt mye til for å påvirke svake lag lenger ned i snødekket."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "avalancheActivity": {
+      "comment": "Noe nysnø og kraftig vind vil legge opp et og annet nytt fokksnøflak, men utbredelsen er i utgangspunktet begrenset.\nFokksnøflakene fra tidligere i uken har gradvis stabilisert seg, men vær litt ekstra oppmerksom der fokksnøflakene er tynne og myke, typisk når du går inn i et område med vindtransportert snø. Her kan det være lettere å påvirke svake lag av kantkorn lenger ned i snødekket."
+     },
+     "snowpackStructure": {
+      "comment": "Over 400 moh har største delen av nedbøren de siste dagene kommet som snø. Kraftig vind har lagt opp harde flak av fokksnø i leområder i fjellet.\n\nI lavlandet er snøen generelt fuktet opp av mildvær og regn, men i indre strøk der det har holdt seg kaldere kan det fremdeles være litt løs og ubunden snø i skogen.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nDet er tidligere observert vedvarende svake lag av kantkorn rundt skarelag i snødekket. Nå ligger det imidlertid harde flak av fokksnø over og det skal generelt mye til for å påvirke svake lag lenger ned i snødekket."
+     },
+     "regions": {
+      "NO-3017": "Svartisen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474387",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3017",
+     "name": "Svartisen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "regions": {
+      "NO-3017": "Svartisen"
+     }
+    }
+   }
+  }
+ ]
+}

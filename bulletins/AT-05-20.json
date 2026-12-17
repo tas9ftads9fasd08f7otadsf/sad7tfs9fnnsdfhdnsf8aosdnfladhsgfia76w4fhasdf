@@ -1,0 +1,229 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-05-20",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "at-05-lwd-salzburg",
+   "name": "LWD Salzburg",
+   "provider": "LWD Salzburg",
+   "website": "https://lawine.salzburg.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-05"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "4527542d-bb09-44ec-a0f4-7a15ea97d706",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-05-08",
+     "name": "Niedere Tauern Nord"
+    },
+    {
+     "regionID": "AT-05-12",
+     "name": "Pongauer Grasberge"
+    },
+    {
+     "regionID": "AT-05-13",
+     "name": "Dientner Grasberge"
+    },
+    {
+     "regionID": "AT-05-14",
+     "name": "Kitzbüheler Alpen Glemmtal"
+    },
+    {
+     "regionID": "AT-05-19",
+     "name": "Osterhorngruppe, Gamsfeldgruppe"
+    },
+    {
+     "regionID": "AT-05-20",
+     "name": "Untersbergstock"
+    },
+    {
+     "regionID": "AT-05-21",
+     "name": "Chiemgauer Alpen Süd"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "W",
+      "NE",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "E",
+      "SW",
+      "SE",
+      "W",
+      "S"
+     ],
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Das Altschneeproblem bleibt bestehen. Es bleibt windig."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Langlebiges Altschneeproblem",
+    "comment": "Schneebrettlawinen können oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen, in Rinnen, Mulden und hinter Geländekanten. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin. Vorsicht am Übergang von wenig zu viel Schnee.\n\nAuch gesetzte und bereits weniger störanfällige Triebschneepakete sollten gemieden werden. In ungünstigen Fällen können Lawinen in den Altschnee durchreißen und mittelgroß werden.\n\nAuf steilem Grasmattengelände können sich Gleitschneelawinen spontan lösen."
+   },
+   "snowpackStructure": {
+    "comment": "Seit Mittwoch, dem 9. Dezember, sind 100 cm bis 150 cm Neuschnee gefallen. Darunter befindet sich verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen, teilweise auch aus Reif. Vor allem in den Föhnschneisen wird die Oberfläche von Wind behandelt. Die Verbindung zwischen den Schichten in der Schneedecke ist teilweise schlecht.\n\nWo vorhanden, ist die bodennahe Altschneedecke aus dem Herbst schwach aufgebaut: Krusten und Schichten aus kantigen Kristallen und Tiefenreif wechseln einander ab."
+   },
+   "weatherForecast": {
+    "comment": "Am Freitag stellt sich föhniges Bergwetter ein. Es wechseln hohe Wolken mit Sonnenschein ab, die Sicht ist meist gut. Die Temperaturen liegen in 2000 m zwischen 1 Grad im Süden und 5 Grad im Norden."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/a6e4d16e-58d1-49dc-987c-5567961e7cd7.webp",
+       "copyright": "Mario Wallner",
+       "date": "2026-12-15",
+       "microRegionId": "AT-05-13",
+       "locationName": "Hocheck"
+      },
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/18a1b52f-b9f5-4fba-bdfe-4d7a490a317f.webp",
+       "copyright": "Panomax",
+       "date": "2026-12-16",
+       "microRegionId": "AT-05-19",
+       "locationName": "Gaisberg"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-05-lwd-salzburg"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Salzburg",
+     "website": "https://lawine.salzburg.at"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "A long-standing problem with old snow",
+      "comment": "Snow slab avalanches can still be easily triggered in some places above 1,800 metres and may reach medium size. Take particular care on steep west-, north- and east-facing slopes, in gullies, hollows and behind terrain edges. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate a risk. Take care at the transition from thin to deep snow.\n\nEven settled drifts that are already less prone to disruption should be avoided. In unfavourable conditions, avalanches can break through into the old snow and reach medium size.\n\nOn steep grassy slopes, snow slides can be triggered spontaneously."
+     },
+     "snowpackStructure": {
+      "comment": "Since Wednesday 9 December, 100 cm to 150 cm of fresh snow has fallen. Beneath this, there is a widespread, distinct weak layer consisting of angular crystals and, in places, hoar frost. The surface has been wind-blown, particularly in the foehn corridors. The bonding between the layers in the snowpack is poor in places.\n\nWhere present, the old snowpack from the autumn near the ground is weakly structured: crusts and layers of angular crystals and deep hoar alternate with one another."
+     },
+     "weatherForecast": {
+      "comment": "On Friday, Föhn-influenced mountain weather will set in. High clouds will alternate with sunshine, and visibility will generally be good. Temperatures at 2,000 metres will range from 1 degree in the south to 5 degrees in the north."
+     },
+     "tendency": [
+      {
+       "highlights": "The problem with old snow persists. It remains windy."
+      }
+     ],
+     "regions": {
+      "AT-05-12": "Pongau Grass Mountains",
+      "AT-05-21": "Chiemgau Alps South",
+      "AT-05-20": "Untersberg Massif",
+      "AT-05-19": "Osterhorn Group,Gamsfeld Group",
+      "AT-05-08": "Lower Tauern North",
+      "AT-05-14": "Kitzbühel Alps Glemmtal",
+      "AT-05-13": "Dienten Mountains"
+     }
+    }
+   }
+  }
+ ]
+}

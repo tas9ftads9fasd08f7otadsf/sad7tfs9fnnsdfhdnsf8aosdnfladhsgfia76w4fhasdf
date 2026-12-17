@@ -1,0 +1,85 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "GB-SCT-5",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "gb-sais",
+   "name": "SAIS",
+   "provider": "Scottish Avalanche Information Service",
+   "website": "https://www.sais.gov.uk",
+   "countries": [
+    "GB"
+   ],
+   "regions": [
+    "GB"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "sais-json",
+     "url": "https://www.sais.gov.uk/api?action=getForecast",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "sais-13567",
+   "publicationTime": "2026-12-17T18:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T18:00:00Z",
+    "endTime": "2026-12-18T18:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "GB-SCT-5",
+     "name": "Southern Cairngorms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "New shallow accumulations of windslab will develop only in the most wind sheltered locations on North-West through North-East to East aspects above 950 metres. Where deposits develop and achieve depth over older snow minor surface instabilities will develop. The avalanche hazard will be Low."
+   },
+   "snowpackStructure": {
+    "comment": "Sparse snow cover mostly bare ground. Cloud base was at 900 metres all day. Winds approx 40 - 50 mph making progress very difficult and strenuous."
+   },
+   "travelAdvisory": {
+    "comment": "Likely to be a very poor day on the hill. Limited snow cover below 950 metres."
+   },
+   "weatherForecast": {
+    "comment": "New light snow is expected only around the summits otherwise rain at lower altitudes. Very strong winds from the South-South-East will ease and veer to the South-South-West by the end of the day."
+   },
+   "weatherReview": {
+    "comment": "Cold overnight with very light snowfall above 900 metres followed by occasional rain by afternoon. Winds were very strong, mostly South-West but backing Southerly by afternoon."
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Scottish Avalanche Information Service",
+     "website": "https://www.sais.gov.uk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "gb-sais"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-34-BL-03",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-34-aineva-veneto",
+   "name": "AINEVA Veneto",
+   "provider": "AINEVA Veneto",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-34"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-34_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "26688014-af13-4a74-ba3c-dfd73c2e4fcf",
+   "lang": "it",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-34-BL-01",
+     "name": "Agordino, Zoldano"
+    },
+    {
+     "regionID": "IT-34-BL-02",
+     "name": "Ampezzo - Cadore"
+    },
+    {
+     "regionID": "IT-34-BL-03",
+     "name": "Ansiei - Comelico"
+    },
+    {
+     "regionID": "IT-34-BL-04",
+     "name": "Cadore"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NW",
+      "S",
+      "SE",
+      "W",
+      "E",
+      "N",
+      "SW",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T23:00:00Z",
+      "endTime": "2026-12-19T23:00:00Z"
+     },
+     "highlights": "Fino a domenica cadrà neve al di sopra dei 1000 m circa. In molte regioni sabato cadranno 20 cm di neve al di sopra dei 1600 m circa. Sabato il vento sarà, in prossimità delle cime, da moderato a forte. Con neve fresca e vento, nella giornata di sabato gli accumuli di neve ventata cresceranno ulteriormente. Nelle regioni colpite dalle precipitazioni il pericolo di valanghe è leggermente superiore."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Nelle regioni più colpite dalle precipitazioni, al di sopra dei 1800 m circa, durante la mattinata verrà raggiunto il grado di pericolo 2 \"moderato\".",
+    "comment": "Il manto di neve vecchia rimane sfavorevole in molti punti. Vento e neve fresca al di sopra dei 1000 m circa. Venerdì cadranno da 10 a 30 cm di neve al di sopra dei 1200 m circa. Con neve fresca e vento da moderato a forte proveniente da sud ovest soprattutto nelle zone in prossimità delle creste così come in alta montagna si formeranno accumuli di neve ventata.\nSono possibili valanghe spontanee di dimensioni medio-piccole."
+   },
+   "snowpackStructure": {
+    "comment": "Alle quote di bassa e media montagna è presente poca neve. Soprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nVento e neve fresca al di sopra dei 1200 m circa. Venerdì cadranno da 10 a 30 cm di neve al di sopra dei 1200 m circa."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP5"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "it-34-aineva-veneto"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Veneto",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Am Vormittag wird in den Hauptniederschlagsgebieten oberhalb von rund 1800 m die Gefahrenstufe 2, \"mäßig\" erreicht.",
+      "comment": "Die Altschneedecke bleibt verbreitet ungünstig. Wind und Neuschnee oberhalb von rund 1000 m. Am Freitag fallen oberhalb von rund 1200 m 10 bis 30 cm Schnee. Mit Neuschnee und mäßigem bis starkem Südwestwind entstehen vor allem in Kammlagen sowie im Hochgebirge Triebschneeansammlungen.\nKleine bis mittlere spontane Lawinen sind möglich."
+     },
+     "snowpackStructure": {
+      "comment": "In tiefen und mittleren Lagen liegt wenig Schnee. In der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden.\nWind und Neuschnee oberhalb von rund 1200 m. Am Freitag fallen oberhalb von rund 1200 m 10 bis 30 cm Schnee."
+     },
+     "tendency": [
+      {
+       "highlights": "Bis Sonntag fällt Schnee oberhalb von rund 1000 m. Am Samstag fallen verbreitet oberhalb von rund 1600 m 20 cm Schnee. Am Samstag bläst der Wind in Gipfellagen mäßig bis stark. Mit Neuschnee und Wind wachsen die Triebschneeansammlungen am Samstag weiter an. In den Niederschlagsgebieten ist die Lawinengefahr etwas höher."
+      }
+     ],
+     "regions": {
+      "IT-34-BL-03": "Ansiei - Comelico",
+      "IT-34-BL-04": "Cadore",
+      "IT-34-BL-01": "Agordino, Zoldano",
+      "IT-34-BL-02": "Ampezzo - Cadore"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "In the late morning danger level 2 (moderate) will be reached in the regions exposed to heavier precipitation above approximately 1800 m.",
+      "comment": "The old snowpack remains unfavourable over a wide area. Wind and new snow above approximately 1000 m. 10 to 30 cm of snow will fall on Friday above approximately 1200 m. As a consequence of new snow and a moderate to strong southwesterly wind, wind slabs will form in particular adjacent to ridgelines as well as in high Alpine regions.\nSmall to medium-sized natural avalanches are possible."
+     },
+     "snowpackStructure": {
+      "comment": "At low and intermediate altitudes a little snow is lying. Weak layers exist in the old snowpack in particular on shady slopes.\nWind and new snow above approximately 1200 m. 10 to 30 cm of snow will fall on Friday above approximately 1200 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Above approximately 1000 m snow will fall until Sunday. Over a wide area 20 cm of snow will fall on Saturday above approximately 1600 m. On Saturday the wind will be moderate to strong in the vicinity of peaks. As a consequence of new snow and wind the wind slabs will increase in size additionally on Saturday. In the regions exposed to precipitation the avalanche danger is a little higher."
+      }
+     ],
+     "regions": {
+      "IT-34-BL-03": "Ansiei - Comelico",
+      "IT-34-BL-04": "Cadore",
+      "IT-34-BL-01": "Agordino, Zoldano",
+      "IT-34-BL-02": "Ampezzo - Cadore"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "En matinée dans les régions concernées par les précipitations principales au-dessus d'environ 1800 m le degré de danger 2, \"limité\" sera atteint.",
+      "comment": "En général le manteau neigeux ancien reste défavorable. Vent et neige fraîche au-dessus d'environ 1000 m. Vendredi il tombera au-dessus d'environ 1200 m de 10 à 30 cm de neige. Des accumulations de neige soufflée se forment avec la neige fraîche et le vent de sud-ouest modéré à fort surtout à proximité des crêtes ainsi qu'en haute montagne.\nDes avalanches spontanées de petite à moyenne taille sont possibles."
+     },
+     "snowpackStructure": {
+      "comment": "À basse et moyenne altitude il y a peu de neige. Dans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre.\nVent et neige fraîche au-dessus d'environ 1200 m. Vendredi il tombera au-dessus d'environ 1200 m de 10 à 30 cm de neige."
+     },
+     "tendency": [
+      {
+       "highlights": "Jusqu'à dimanche il tombera de la neige au-dessus d'environ 1000 m. Samedi il tombera en général au-dessus d'environ 1600 m 20 cm de neige. Samedi le vent souffle à proximité des sommets modérément à fortement. Samedi les accumulations de neige soufflée se développent encore avec la neige fraîche et le vent. Dans les régions concernées par les précipitations le danger d'avalanches est un peu plus haut."
+      }
+     ],
+     "regions": {
+      "IT-34-BL-03": "Ansiei - Comelico",
+      "IT-34-BL-04": "Cadore",
+      "IT-34-BL-01": "Agordino, Zoldano",
+      "IT-34-BL-02": "Ampezzo - Cadore"
+     }
+    }
+   }
+  }
+ ]
+}

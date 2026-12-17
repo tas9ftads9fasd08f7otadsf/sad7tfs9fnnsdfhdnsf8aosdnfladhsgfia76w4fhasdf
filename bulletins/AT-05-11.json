@@ -1,0 +1,286 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-05-11",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "at-05-lwd-salzburg",
+   "name": "LWD Salzburg",
+   "provider": "LWD Salzburg",
+   "website": "https://lawine.salzburg.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-05"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "92c91ef8-1761-4401-ab5c-c09e7712fce4",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-05-02",
+     "name": "Niedere Tauern Süd"
+    },
+    {
+     "regionID": "AT-05-03",
+     "name": "Weisseck, Muhrtal"
+    },
+    {
+     "regionID": "AT-05-04",
+     "name": "Niedere Tauern Alpenhauptkamm"
+    },
+    {
+     "regionID": "AT-05-05",
+     "name": "Goldberggruppe Mitte"
+    },
+    {
+     "regionID": "AT-05-06",
+     "name": "Glocknergruppe Mitte"
+    },
+    {
+     "regionID": "AT-05-07",
+     "name": "Venedigergruppe Mitte"
+    },
+    {
+     "regionID": "AT-05-09",
+     "name": "Goldberggruppe Nord"
+    },
+    {
+     "regionID": "AT-05-10",
+     "name": "Glocknergruppe Nord"
+    },
+    {
+     "regionID": "AT-05-11",
+     "name": "Venedigergruppe Nord"
+    },
+    {
+     "regionID": "AT-05-15",
+     "name": "Kitzbüheler Alpen Oberpinzgau"
+    },
+    {
+     "regionID": "AT-05-16",
+     "name": "Tennengebirge, Gosaukamm"
+    },
+    {
+     "regionID": "AT-05-17",
+     "name": "Steinernes Meer, Hochkönig, Hagengebirge, Göllstock"
+    },
+    {
+     "regionID": "AT-05-18",
+     "name": "Loferer und Leoganger Steinberge"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "W",
+      "NE",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 3,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "SW",
+      "SE",
+      "W",
+      "NE",
+      "N",
+      "S",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Das Altschneeproblem bleibt bestehen. Der Föhn schwächt am Samstag ab, erreicht aber immer noch Spitzen um 80 km/h."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Südföhn legt frischen Triebschnee auf schwachen Altschnee",
+    "comment": "Starker Südföhn bildet frische Triebschneeansammlungen in allen Expositionen, welche an einigen Stellen als mittelgroßes Schneebrett durch Wintersport ausgelöst werden können. Der Bereich ab der Waldgrenze aufwärts ist besonders gefährdet. Mit Durchreißen in den Altschnee können Lawinen groß werden. Triebschneeansammlungen sollten gemieden werden.\n\nAb etwa 1800 m können Schneebrettlawinen auch im Altschnee an einigen Stellen leicht ausgelöst werden. Vermehrt treten Gefahrenstellen in schattigen Lagen auf. Ab etwa 2400 m können Lawinen auch tiefer in bodennahe Schwachschichten durchschlagen. Die Gefahrenstellen im Altschnee sind kaum erkennbar. Fernauslösungen sind möglich, Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin. Vorsicht an Übergängen von wenig zu viel Schnee.\n\nVereinzelt ist Gleitschneeaktivität zu verzeichnen."
+   },
+   "snowpackStructure": {
+    "comment": "In der vorigen Woche ist über ein Meter Neuschnee gefallen, welcher umfangreich verfrachtet wurde. Mit dem einsetzenden starken Südföhn werden darauf erneut frische Triebschneepakete abgelagert. Unter dem Neu- und Triebschnee der Vorwoche befindet sich verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen, teilweise auch aus Reif. Die Verbindung zwischen den Schichten in der Schneedecke ist schlecht. Die Oberfläche wird durch einsetzenden Südwind behandelt.\n\nDie bodennahe Altschneedecke aus dem Herbst ist schwach aufgebaut: Krusten und Schichten aus kantigen Kristallen und Tiefenreif wechseln einander ab."
+   },
+   "weatherForecast": {
+    "comment": "Am Freitag stellt sich föhniges Bergwetter ein. Nördlich des Hauptkamms wechseln hohe Wolken mit Sonnenschein ab, die Sicht ist meist gut. Entlang der Hohen Tauern stauen sich von Süden her kompakte Wolken bei schlechter Sicht, hier fällt auch immer wieder Regen oder Schnee. Die Mengen sind aber insgesamt gering. Der Wind weht dort stark bis stürmisch aus Süd und erreicht in den Hochlagen Spitzen über 100 km/h. Weiter im Norden werden Spitzen um 80 km/h erreicht. Die Temperaturen liegen in 2000 m zwischen 0 Grad im Süden und 5 Grad im Norden, in 3000 m zwischen -6 und -2 Grad."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/888c33d2-4aa7-413b-8326-ba9839da473a.webp",
+       "copyright": "Martin Voglreiter",
+       "date": "2026-12-16",
+       "microRegionId": "AT-05-06",
+       "locationName": "Mooserboden"
+      },
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/a502fa8c-5e04-4f7f-a762-80c82bf9f7aa.webp",
+       "copyright": "Gerald Valentin",
+       "date": "2026-12-16",
+       "microRegionId": "AT-05-17",
+       "locationName": "Birgkar"
+      },
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/c21f226c-c434-4710-a706-5aa1de2e9840.webp",
+       "copyright": "Stephan Aberger",
+       "date": "2026-12-16",
+       "microRegionId": "AT-05-11",
+       "locationName": "Pihapper"
+      },
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/1fb8479d-8fa3-4ad8-8d30-23f487e347bb.webp",
+       "copyright": "Peter Aubrunner",
+       "date": "2026-12-15",
+       "microRegionId": "AT-05-04",
+       "locationName": "Seekarschneid"
+      },
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/b2e22ad4-5a60-4bcf-8281-ae225307b243.webp",
+       "copyright": "Klaus Gruber",
+       "date": "2026-12-16",
+       "microRegionId": "AT-05-03",
+       "locationName": "Großkessel Zederhaus"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-05-lwd-salzburg"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Salzburg",
+     "website": "https://lawine.salzburg.at"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "A southerly foehn wind is depositing fresh drift snow on a thin layer of old snow",
+      "comment": "A strong southerly foehn is forming fresh drifts of wind-blown snow on all aspects, which in some places may be triggered by winter sports as medium-sized snow slabs. The area from the tree line upwards is particularly at risk. Avalanches can become large if they break through the old snow. Drifted snow accumulations should be avoided.\n\nFrom around 1,800 m, snow slab avalanches can also be easily triggered in old snow in some places. Hazardous areas are increasingly found in shaded locations. From around 2,400 m, avalanches can also penetrate deeper into weak layers close to the ground. Hazardous areas in old snow are barely discernible. Remote triggering is possible; cracks in the snowpack and rumbling noises indicate the danger. Exercise caution at transitions from areas with little snow to those with deep snow.\n\nIsolated instances of snow sliding have been reported."
+     },
+     "snowpackStructure": {
+      "comment": "Over the past week, more than a metre of fresh snow has fallen, much of which has been blown about. With the onset of a strong southerly foehn, fresh drifts are once again being deposited on top of this. Beneath last week’s fresh and drifted snow, there is a widespread, distinct weak layer consisting of angular crystals, and in some places hoarfrost. The bond between the layers in the snowpack is poor. The surface is being affected by the onset of a southerly wind.\n\nThe old snowpack near the ground, dating from autumn, has a weak structure: crusts and layers of angular crystals and deep hoar alternate with one another."
+     },
+     "weatherForecast": {
+      "comment": "On Friday, Föhn-influenced mountain weather will set in. North of the main ridge, high clouds will alternate with sunshine, and visibility will generally be good. Along the Hohe Tauern, dense clouds are building up from the south, causing poor visibility; rain or snow is also falling intermittently here. However, the amounts are generally small. The wind there is strong to gale-force from the south, reaching peak speeds of over 100 km/h at higher altitudes. Further north, gusts of around 80 km/h will be recorded. Temperatures at 2,000 m will range from 0 degrees in the south to 5 degrees in the north, and at 3,000 m from -6 to -2 degrees."
+     },
+     "tendency": [
+      {
+       "highlights": "The problem with old snow persists. The Föhn will ease off on Saturday, but will still reach peak speeds of around 80 km/h."
+      }
+     ],
+     "regions": {
+      "AT-05-09": "Goldberg Group North",
+      "AT-05-07": "Venediger Group Central",
+      "AT-05-18": "Lofer and Leogang Mountains",
+      "AT-05-06": "Glockner Group Central",
+      "AT-05-17": "Steinernes Meer, Hochkönig, Hagen Mountains, Göll massif",
+      "AT-05-05": "Goldberg Group Central",
+      "AT-05-16": "Tennen Mountains, Gosaukamm",
+      "AT-05-04": "Lower Tauern Central ",
+      "AT-05-15": "Kitzbühel Alps Upper Pinzgau",
+      "AT-05-03": "Weisseck, Muhr Valley",
+      "AT-05-02": "Lower Tauern South ",
+      "AT-05-11": "Venediger Group North",
+      "AT-05-10": "Glockner Group North"
+     }
+    }
+   }
+  }
+ ]
+}

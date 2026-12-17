@@ -1,0 +1,162 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-05-01",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "at-05-lwd-salzburg",
+   "name": "LWD Salzburg",
+   "provider": "LWD Salzburg",
+   "website": "https://lawine.salzburg.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-05"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "7ccf58d3-6831-4331-89cb-00950ad3be4d",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-05-01",
+     "name": "Nockberge"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "W",
+      "NE",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Keine wesentliche Änderung der Lawinengefahr am Samstag."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Ungünstiger Schneedeckenaufbau in der Höhe",
+    "comment": "Oberhalb von 2000 m können Schneebrettlawinen an wenigen Stellen von einzelnen Personen ausgelöst werden. Gefahrenstellen befinden sich im Steilgelände an West- über Nord- bis Osthängen. Lawinen können vereinzelt mittlere Größe erreichen. Vorsicht vor allem am Übergang von wenig zu viel Schnee, die Gefahrenstellen sind schwer zu erkennen."
+   },
+   "snowpackStructure": {
+    "comment": "Unter dem geringmächtigen Neu- und Triebschnee befindet sich verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen und Reif. Die Verbindung zwischen dem Neu- bzw. Triebschnee und der Altschneeoberfläche ist schlecht. Die Oberfläche wird durch einsetzenden Südwind behandelt."
+   },
+   "weatherForecast": {
+    "comment": "Am Freitag stellt sich föhniges Bergwetter ein. Von Süden her stauen sich kompakte Wolken bei schlechter Sicht, hier fällt auch immer wieder Regen oder Schnee. Die Mengen sind aber insgesamt gering. Die Temperaturen liegen in 2000 m um 0 Grad."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/18ab6ca5-5392-473b-a8b6-c116abb7693f.webp",
+       "copyright": "Thomas Eckerstorfer",
+       "date": "2026-12-12",
+       "microRegionId": "AT-05-01",
+       "locationName": "Schönfeld"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-05-lwd-salzburg"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Salzburg",
+     "website": "https://lawine.salzburg.at"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Unfavourable snowpack structure at high altitudes",
+      "comment": "Above 2,000 metres, snow slab avalanches may be triggered by individual people in a few places. Hazardous areas are located on steep terrain on west-facing, north-facing and east-facing slopes. Avalanches may occasionally reach medium size. Take particular care where there is a transition from little to a lot of snow, as the hazardous areas are difficult to spot."
+     },
+     "snowpackStructure": {
+      "comment": "Beneath the thin layer of fresh and drift snow, there is a widespread, distinct weak layer consisting of angular crystals and hoar frost. The bond between the fresh or drift snow and the surface of the old snow is poor. The surface is being affected by a south wind that has just started to blow."
+     },
+     "weatherForecast": {
+      "comment": "On Friday, Föhn-influenced mountain weather will set in. Dense clouds will build up from the south, causing poor visibility, and there will be frequent showers of rain or snow. However, the amounts will be small overall. Temperatures at 2,000 metres will be around 0 degrees."
+     },
+     "tendency": [
+      {
+       "highlights": "No significant change in the avalanche risk on Saturday."
+      }
+     ],
+     "regions": {
+      "AT-05-01": "Nock Mountains"
+     }
+    }
+   }
+  }
+ ]
+}

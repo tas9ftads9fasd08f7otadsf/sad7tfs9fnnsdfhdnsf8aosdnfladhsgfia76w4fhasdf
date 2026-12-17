@@ -1,0 +1,85 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "GB-SCT-3",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "gb-sais",
+   "name": "SAIS",
+   "provider": "Scottish Avalanche Information Service",
+   "website": "https://www.sais.gov.uk",
+   "countries": [
+    "GB"
+   ],
+   "regions": [
+    "GB"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "sais-json",
+     "url": "https://www.sais.gov.uk/api?action=getForecast",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "sais-13564",
+   "publicationTime": "2026-12-17T18:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T18:00:00Z",
+    "endTime": "2026-12-18T18:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "GB-SCT-3",
+     "name": "Lochaber"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "The existing snowpack will consolidate in the mild evening temperatures and stability will improve. Localised and shallow areas of fresh unstable windslab will then develop mainly on North-West through North to East aspects above 1100 metres. Features such as gully tops, and corrie rims will be most affected. Fragile cornices will be present above these aspects. The avalanche hazard will be Low."
+   },
+   "snowpackStructure": {
+    "comment": "Snow cover and depth increasing. Poor visibility in showers. Winds 30 - 40 mph."
+   },
+   "travelAdvisory": {
+    "comment": "After a brief mild period on Thursday evening it will be wintery on the summits for the next few days."
+   },
+   "weatherForecast": {
+    "comment": "Gale force South-South-Easterly winds in the evening ease and veer to become strong South-South-Westerlies during the day. Showers will fall as snow only on the highest summits in the evening but down to around 900 metres for the remainder of the period. The freezing level will be above the summits in the evening, then dropping to around 1100 metres."
+   },
+   "weatherReview": {
+    "comment": "There were very strong Southerly winds and snow showers, although these gradually turned to rain during the afternoon except on the highest summits. The freezing level was around 900 metres in the morning rising to 1250 metres in the afternoon."
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Scottish Avalanche Information Service",
+     "website": "https://www.sais.gov.uk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "gb-sais"
+    }
+   }
+  }
+ ]
+}

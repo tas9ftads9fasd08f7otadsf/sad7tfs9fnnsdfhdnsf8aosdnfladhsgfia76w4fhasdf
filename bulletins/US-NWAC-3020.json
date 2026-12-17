@@ -1,0 +1,79 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "US-NWAC-3020",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "us-avalanche-org",
+   "name": "Avalanche.org",
+   "provider": "National Avalanche Center and the US avalanche centers",
+   "website": "https://avalanche.org",
+   "countries": [
+    "US"
+   ],
+   "regions": [
+    "US"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "nac-json",
+     "url": "https://api.avalanche.org/v2/public/products/map-layer",
+     "status": "ok",
+     "bulletins": 73
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nac-3020-2026-12-17T02:00:00Z",
+   "publicationTime": "2026-12-17T02:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T02:00:00Z",
+    "endTime": "2026-12-18T02:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-NWAC-3020",
+     "name": "Olympics"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Watch for signs of unstable snow such as recent avalanches, cracking in the snow, and audible collapsing. Avoid traveling on or under similar slopes."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Northwest Avalanche Center",
+     "centerID": "NWAC",
+     "centerLink": "https://www.nwac.us/",
+     "forecast": "https://nwac.us/forecasts/avalanche/olympics"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  }
+ ]
+}

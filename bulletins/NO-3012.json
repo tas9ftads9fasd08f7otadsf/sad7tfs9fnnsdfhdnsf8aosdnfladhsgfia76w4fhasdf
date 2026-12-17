@@ -1,0 +1,210 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3012",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474207",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred på vedvarende svake lag.",
+   "regions": [
+    {
+     "regionID": "NO-3012",
+     "name": "Sør-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "I enkelte leområder i fjellet kan det fortsatt være lett å løse ut skred der det ligger vedvarende svake lag under fokksnøen.\n\nSkredproblemet finnes først og fremst i leområder der snøen fra de siste dagene har samlet seg. Merk at dette er de samme stedene vi gjerne søker oss til på tur når det ellers er lite snø i terrenget som det stedvis er nå."
+   },
+   "snowpackStructure": {
+    "comment": "I ytre deler av regionen, slik som på Senja og rundt Harstad, er det mindre snø, og snøen i fjellet har samlet seg i leområder og forsenkninger i terrenget.\n\nI indre og sørlige deler av regionen ligger det generelt noe mer snø.\n\nFlere observasjoner fra regionen de siste dagene viser at det har dannet seg et vedvarende svakt lag av kantkorn mellom fokksnøflakene fra de siste dagene og mildværsskaren fra 5. desember."
+   },
+   "weatherReview": {
+    "comment": "En observasjon fra Sollia 15. desember viser at det skulle lite til for å løse ut et lite skred der fokksnøen hadde lagt seg over et svakt lag av kantkorn."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs may be easy to trigger due to a persistent weak layer beneath. Keep in mind that the avalanche problem is found exactly where you want to ski as the snow amount in the mountain is limited.",
+     "avalancheActivity": {
+      "comment": "I enkelte leområder i fjellet kan det fortsatt være lett å løse ut skred der det ligger vedvarende svake lag under fokksnøen.\n\nSkredproblemet finnes først og fremst i leområder der snøen fra de siste dagene har samlet seg. Merk at dette er de samme stedene vi gjerne søker oss til på tur når det ellers er lite snø i terrenget som det stedvis er nå."
+     },
+     "snowpackStructure": {
+      "comment": "I ytre deler av regionen, slik som på Senja og rundt Harstad, er det mindre snø, og snøen i fjellet har samlet seg i leområder og forsenkninger i terrenget.\n\nI indre og sørlige deler av regionen ligger det generelt noe mer snø.\n\nFlere observasjoner fra regionen de siste dagene viser at det har dannet seg et vedvarende svakt lag av kantkorn mellom fokksnøflakene fra de siste dagene og mildværsskaren fra 5. desember."
+     },
+     "weatherReview": {
+      "comment": "En observasjon fra Sollia 15. desember viser at det skulle lite til for å løse ut et lite skred der fokksnøen hadde lagt seg over et svakt lag av kantkorn."
+     },
+     "regions": {
+      "NO-3012": "Sør-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1) Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474318",
+   "publicationTime": "2026-12-17T14:29:24Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut små skred.",
+   "regions": [
+    {
+     "regionID": "NO-3012",
+     "name": "Sør-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "I enkelte leområder i fjellet kan det fortsatt være lett å løse ut skred der fokksnøen ligger over vedvarende svake lag.\n\nSkredproblemet finnes først og fremst i leområder der snøen fra de siste dagene har samlet seg. Merk at dette er de samme stedene vi gjerne søker oss til på tur når det ellers er lite snø i terrenget, slik det stedvis er nå.\n\nHelt sør i regionen kan det komme litt ny snø i høyden som sterk vind raskt vil frakte over i leområder."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt lite snø i regionen, særlig i ytre deler, slik som på Senja og rundt Harstad. Vedvarende vind fra sørlige retninger har gjort at snøen har samlet seg til myke flak i nordvendte leområder og forsenkninger i terrenget.\n\nI indre og sørlige deler av regionen ligger det generelt noe mer snø.\n\nRundt skarelaget som ble dannet av mildværet 5. desember har det dannet seg vedvarende svake lag av kantkorn. Stedvis kan dette være lett å påvirke, slik som i det skiløperutløste skredet fra Sollia utenfor Harstad 15. desember. Det er også gjort tilsvarende observasjoner av kantkornlag rundt skare ved Gratangen i indre deler av regionen."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs may be easy to trigger due to a persistent weak layer beneath. Keep in mind that the avalanche problem is found exactly where you want to ski as the snow amount in the mountain is limited.",
+     "avalancheActivity": {
+      "comment": "I enkelte leområder i fjellet kan det fortsatt være lett å løse ut skred der fokksnøen ligger over vedvarende svake lag.\n\nSkredproblemet finnes først og fremst i leområder der snøen fra de siste dagene har samlet seg. Merk at dette er de samme stedene vi gjerne søker oss til på tur når det ellers er lite snø i terrenget, slik det stedvis er nå.\n\nHelt sør i regionen kan det komme litt ny snø i høyden som sterk vind raskt vil frakte over i leområder."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt lite snø i regionen, særlig i ytre deler, slik som på Senja og rundt Harstad. Vedvarende vind fra sørlige retninger har gjort at snøen har samlet seg til myke flak i nordvendte leområder og forsenkninger i terrenget.\n\nI indre og sørlige deler av regionen ligger det generelt noe mer snø.\n\nRundt skarelaget som ble dannet av mildværet 5. desember har det dannet seg vedvarende svake lag av kantkorn. Stedvis kan dette være lett å påvirke, slik som i det skiløperutløste skredet fra Sollia utenfor Harstad 15. desember. Det er også gjort tilsvarende observasjoner av kantkornlag rundt skare ved Gratangen i indre deler av regionen."
+     },
+     "regions": {
+      "NO-3012": "Sør-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1) Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474411",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut små skred.",
+   "regions": [
+    {
+     "regionID": "NO-3012",
+     "name": "Sør-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs may be easy to trigger due to a persistent weak layer beneath. Keep in mind that the avalanche problem is found exactly where you want to ski as the snow amount in the mountain is limited.",
+     "regions": {
+      "NO-3012": "Sør-Troms"
+     }
+    }
+   }
+  }
+ ]
+}

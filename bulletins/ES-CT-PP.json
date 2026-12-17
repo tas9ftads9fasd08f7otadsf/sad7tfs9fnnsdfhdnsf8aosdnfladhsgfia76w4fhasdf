@@ -1,0 +1,102 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "ES-CT-PP",
+ "languages": [
+  "ca",
+  "en",
+  "es"
+ ],
+ "sources": [
+  {
+   "id": "es-ct-icgc",
+   "name": "ICGC",
+   "provider": "Institut Cartogràfic i Geològic de Catalunya",
+   "website": "https://bpa.icgc.cat",
+   "countries": [
+    "ES"
+   ],
+   "regions": [
+    "ES-CT"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "es",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;1",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "es",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;2",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "en",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;3",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "icgc-4-2026-12-17",
+   "publicationTime": "2026-12-17T13:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T13:00:00Z",
+    "endTime": "2026-12-18T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "En aquest sector del Pirineu trobem un mantell nival molt escàs i és inesquiable. Hi ha alguns centímetres de neu al terra a obagues per sobre de 2.000 m, a excepció dels vessants més assolellats, on és inexistent. Algunes obagues poden tenir, en alguna fondalada, una mica més de gruix en forma de petites congestes. Les nevades dels propers dies aportaran més gruix i podran aparèixer problemes relacionats amb les plaques de vent a cota alta, sota colls i carenes.",
+   "regions": [
+    {
+     "regionID": "ES-CT-PP",
+     "name": "Perafita-Puigpedrós"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "lang": "ca",
+   "source": {
+    "provider": {
+     "name": "Institut Cartogràfic i Geològic de Catalunya",
+     "website": "https://bpa.icgc.cat"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "es-ct-icgc"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "ES-CT-PP": "Perafita-Puigpedrós"
+     }
+    },
+    "es": {
+     "highlights": "En este sector del Pirineo encontramos un manto nivoso muy escaso y es inesquiable. Hay algunos centímetros de nieve en el suelo a umbrías por encima de 2.000 m, a excepción de las vertientes más soleadas, donde es inexistente. Algunas umbrías pueden tener, en alguna hondonada, algo más de grosor en forma de pequeñas congestas. Las nevadas de los próximos días aportarán mayor grosor y podrán aparecer problemas relacionados con las placas de viento en cota alta, bajo collados y cordales.",
+     "regions": {
+      "ES-CT-PP": "Perafita-Puigpedrós"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-07-10",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "regions": [
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "ab7786f7-c67d-4074-8945-7542b762a40d",
+   "lang": "en",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "AT-07-01",
+     "name": "Allgäu Alps East"
+    },
+    {
+     "regionID": "AT-07-07",
+     "name": "Lechtal Alps West"
+    },
+    {
+     "regionID": "AT-07-10",
+     "name": "Verwall Mountains Central"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "SE",
+      "W",
+      "SW",
+      "S",
+      "E"
+     ],
+     "elevation": {
+      "upperBound": "2400"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "The avalanche danger will persist."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Weak layers in the old snowpack necessitate caution.",
+    "comment": "Avalanches can in some cases be released in the old snowpack. This applies even in case of a single winter sport participant. Mostly avalanches are medium-sized.\n\nThe avalanche prone locations are to be found in particular on west, north and east facing slopes above approximately 1800 m and on south facing slopes above approximately 2500 m, especially at transitions from a shallow to a deep snowpack. In regions neighbouring those that are subject to danger level 3 (considerable) the avalanche prone locations are more prevalent. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nGliding avalanches can also occur at any time. This applies in particular on cut and grassy slopes."
+   },
+   "snowpackStructure": {
+    "comment": "Under the large quantities of fresh snow of the last week you find widespread a weak layer consisting of facets.\n\nUnder the various new snow and snow-drift layers that formed in the middle of November the snowpack is characterised above approximately 2400 m at the base by melt-freeze crusts and embedded faceted layers. This applies in particular on shady slopes."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://avalanche.report/media_files/AT-07/7988efb9-0979-4147-9178-df77f64e2127.webp",
+       "copyright": "Holger Molzberger",
+       "date": "2026-12-16",
+       "microRegionId": "AT-07-07",
+       "locationName": "Namlos"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/39809544-00d9-4763-bae4-1522291b2f1f.webp",
+       "copyright": "Marvin Kärle",
+       "date": "2026-12-15",
+       "microRegionId": "AT-07-01",
+       "locationName": "Häselgehrer Berge"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP1",
+      "DP2"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Les capes febles a la neu vella requereixen cautela.",
+      "comment": "Les allaus poden, en alguns casos, desprendre's per la neu vella. Això es dona fins i tot al pas d'un sol muntanyenc. Les allaus són com a mínim de mida mitjana.\n\nEls indrets perillosos es troben sobretot als vessants orientats a oest, nord i est per sobre dels 1800 m aproximadament i també als vessants orientats a sud per sobre dels 2500 m aproximadament, sobretot en zones de transició de mantell prim a gruixut. Als sectors que limiten amb els afectats per grau de perill 3 (marcat), els indrets perillosos són més freqüents. Els \"whumpfs\" i les fissures que propaguen al passar són senyals d'alarma que indiquen aquest perill\n\nA més, són possibles allaus de lliscament basal en qualsevol moment. Això es dona especialment als talussos i als vessants herbosos."
+     },
+     "snowpackStructure": {
+      "comment": "È spesso presente uno strato debole di cristalli sfaccettati sota vielen Neuschnee caduta nell'ultima settimana.\n\nAl di sopra dei 2400 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati sotales diverses capes de neu recent i ventada di metà novembre. Això es dona especialment en vessants obacs."
+     },
+     "tendency": [
+      {
+       "highlights": "El perill d'allaus romandrà invariable."
+      }
+     ],
+     "regions": {
+      "AT-07-07": "Alps del Lechtal occidentals",
+      "AT-07-10": "Grup del Verwall central",
+      "AT-07-01": "Alps de l’Allgäu orientals"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Schwachschichten im Altschnee erfordern Vorsicht.",
+      "comment": "Lawinen können teilweise im Altschnee ausgelöst werden. Dies bereits durch einzelne Wintersportler. Lawinen sind meist mittelgroß.\n\nDie Gefahrenstellen liegen vor allem an West-, Nord- und Osthängen oberhalb von rund 1800 m sowie an Südhängen oberhalb von rund 2500 m, besonders an Übergängen von wenig zu viel Schnee. In den an die Gefahrenstufe 3, \"erheblich\" angrenzenden Gebieten sind die Gefahrenstellen häufiger. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nZudem sind jederzeit Gleitschneelawinen möglich. Dies vor allem an Böschungen und Grashängen."
+     },
+     "snowpackStructure": {
+      "comment": "Unter dem vielen Neuschnee der letzten Woche befindet sich verbreitet eine Schwachschicht aus kantig aufgebauten Kristallen.\n\nUnter den verschiedenen Neu- und Triebschneeschichten von Mitte November enthält die Altschneedecke oberhalb von rund 2400 m in ihrem unteren Teil Schmelzkrusten und dazwischen kantig aufgebaute Schichten. Dies vor allem an Schattenhängen."
+     },
+     "tendency": [
+      {
+       "highlights": "Die Lawinengefahr bleibt bestehen."
+      }
+     ],
+     "regions": {
+      "AT-07-07": "Lechtaler Alpen West",
+      "AT-07-10": "Verwallgruppe Mitte",
+      "AT-07-01": "Allgäuer Alpen Ost"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Las capas débiles en la nieve antigua requieren cautela.",
+      "comment": "Los aludes pueden, en algunos casos, desprenderse por la nieve antigua. Esto se da incluso al paso de un solo montañero. Los aludes son como mínimo de tamaño mediano.\n\nLos lugares peligrosos se encuentran sobre todo en las laderas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente y en las laderas orientadas a sur por encima de los 2500 m aproximadamente, sobre todo en las zonas de transición de manto delgado a grueso. En los sectores que limitan con los afectados por grado de peligro 3 (notable), los lugares peligrosos son más frecuentes. Los \"whumpfs\" y las fisuras que propagan al pasar son señales de alarma que indican este peligro\n\nAdemás son posibles aludes de deslizamiento basal en cualquier momento. Esto se da especialmente en los taludes y las laderas herbosas."
+     },
+     "snowpackStructure": {
+      "comment": "È spesso presente uno strato debole di cristalli sfaccettati debajo vielen Neuschnee caduta nell'ultima settimana.\n\nAl di sopra dei 2400 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati debajo las diversas capas de nieve reciente y venteada di metà novembre. Esto se da especialmente en las laderas umbrías."
+     },
+     "tendency": [
+      {
+       "highlights": "El peligro de aludes permanecerá invariable."
+      }
+     ],
+     "regions": {
+      "AT-07-07": "Alpes de Lechtal occidentales",
+      "AT-07-10": "Grupo del Verwall central",
+      "AT-07-01": "Alpes de Allgäu orientales"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Des couches fragiles dans la neige ancienne demandent de la prudence.",
+      "comment": "Des avalanches peuvent parfois être déclenchées dans la neige ancienne. Ceci même par un seul adepte des sports d'hiver. Des avalanches sont généralement de taille moyenne.\n\nLes endroits dangereux se situent surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m ainsi que sur les pentes exposées au sud au-dessus d'environ 2500 m, notamment aux transitions entre les endroits peu enneigés et les endroits très enneigés. Dans les régions adjacentes au degré de danger 3, \"marqué\" les endroits dangereux sont plus fréquents. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nEn outre, des avalanches de glissement sont possibles à tout moment. Ceci surtout sur les talus et pentes herbeuses."
+     },
+     "snowpackStructure": {
+      "comment": "Sous la grande quantité de neige fraîche de la semaine dernière il y a fréquemment une couche fragile de cristaux anguleux.\n\nSous les différentes couches de neige fraîche et soufflée {⚠ von_Anfangs} novembre, au-dessus d'environ 2400 m, la neige ancienne est caractérisée par des croûtes de regel et entre celles-ci des couches à grains facettés, dans sa partie inférieure. Ceci surtout sur les pentes à l'ombre."
+     },
+     "tendency": [
+      {
+       "highlights": "Le danger d'avalanches subsiste."
+      }
+     ],
+     "regions": {
+      "AT-07-07": "Alpes de Lechtal occidentales",
+      "AT-07-10": "Groupe du Verwall central",
+      "AT-07-01": "Alpes de l’Allgäu orientales"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Gli strati deboli presenti nella neve vecchia richiedono attenzione.",
+      "comment": "Le valanghe possono in parte subire un distacco nella neve vecchia. Ciò già da parte di un singolo appassionato di sport invernali. Le valanghe sono per lo più di dimensioni medie.\n\nI punti pericolosi si trovano soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 1800 m circa come pure sui pendii esposti a sud al di sopra dei 2500 m circa, soprattutto nelle zone di passaggio da poca a molta neve. Nelle aree confinanti con quelle interessate dal grado di pericolo 3 \"marcato\", i punti pericolosi sono più frequenti. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nInoltre sono possibili in qualsiasi momento valanghe di slittamento. Ciò soprattutto sulle scarpate e sui pendii erbosi."
+     },
+     "snowpackStructure": {
+      "comment": "È spesso presente uno strato debole di cristalli sfaccettati sotto l'abbondante neve fresca caduta nell'ultima settimana.\n\nAl di sopra dei 2400 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati sotto i diversi strati di neve fresca e ventata di metà novembre. Ciò soprattutto sui pendii ombreggiati."
+     },
+     "tendency": [
+      {
+       "highlights": "Il pericolo di valanghe rimarrà invariato."
+      }
+     ],
+     "regions": {
+      "AT-07-07": "Alpi della Lechtal occidentali",
+      "AT-07-10": "Gruppo del Verwall centrale",
+      "AT-07-01": "Alpi dell'Allgäu orientali"
+     }
+    }
+   }
+  }
+ ]
+}

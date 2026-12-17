@@ -1,0 +1,114 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "FI-05",
+ "languages": [
+  "en",
+  "fi",
+  "sv"
+ ],
+ "sources": [
+  {
+   "id": "fi-fmi",
+   "name": "FMI",
+   "provider": "Ilmatieteen laitos",
+   "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet",
+   "countries": [
+    "FI"
+   ],
+   "regions": [
+    "FI"
+   ],
+   "status": "ok",
+   "languages": [
+    "fi",
+    "sv",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "fi",
+     "format": "fmi-png",
+     "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "sv",
+     "format": "fmi-png",
+     "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=sv",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "en",
+     "format": "fmi-png",
+     "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=en",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "fmi-FI-05-2026-12-17",
+   "validTime": {
+    "startTime": "2026-12-16T22:00:00Z",
+    "endTime": "2026-12-17T22:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "FI-05",
+     "name": "Luosto-Pyhä"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-graph.php?location=Luosto-Pyh%C3%A4",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Luosto-Pyhä",
+       "microRegionId": "FI-05"
+      },
+      {
+       "url": "https://cdn.fmi.fi/apps/avalanche-forecast/show-map.php?lang=fi",
+       "copyright": "Ilmatieteen laitos",
+       "locationName": "Lappi"
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "fi-fmi"
+    }
+   },
+   "lang": "fi",
+   "source": {
+    "provider": {
+     "name": "Ilmatieteen laitos",
+     "website": "https://www.ilmatieteenlaitos.fi/lumivyoryennusteet"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "FI-05": "Luosto-Pyhä"
+     }
+    },
+    "sv": {
+     "regions": {
+      "FI-05": "Luosto-Pyhä"
+     }
+    }
+   }
+  }
+ ]
+}

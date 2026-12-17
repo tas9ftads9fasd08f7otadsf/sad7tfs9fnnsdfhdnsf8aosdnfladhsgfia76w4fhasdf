@@ -1,0 +1,218 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "DE-BY-60",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "de-by-lwd-bayern",
+   "name": "LWD Bayern",
+   "provider": "LWD Bayern",
+   "website": "https://lawinenwarndienst.bayern.de/",
+   "countries": [
+    "DE"
+   ],
+   "regions": [
+    "DE-BY"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "d81d64a1-f645-4825-9c00-98b73f597735",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "DE-BY-12",
+     "name": "Allgäuer Alpen Mitte"
+    },
+    {
+     "regionID": "DE-BY-30",
+     "name": "Werdenfelser Alpen"
+    },
+    {
+     "regionID": "DE-BY-60",
+     "name": "Berchtesgadener Alpen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "E",
+      "NE",
+      "W",
+      "SE",
+      "NW",
+      "N",
+      "S",
+      "SW"
+     ],
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "NE",
+      "W",
+      "NW",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Die Lawinengefahr geht langsam zurück."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Gefahrenstellen, an denen Wintersportler Lawinen auslösen können, sind zu beachten.",
+    "comment": "Die Lawinengefahr ist mäßig.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an steilen Hängen mit glattem Untergrund von selbst. Am Allgäuer Hauptkamm können sie vereinzelt groß werden, ansonsten erreichen sie mittlere Größe.\nZudem ist in höheren Lagen Altschnee zu beachten. Schneebrettlawinen können am Übergang von wenig zu viel Schnee insbesondere durch große Zusatzbelastung ausgelöst und vereinzelt groß werden. Gefahrenstellen befinden sich unter anderem bei der Einfahrt in steile Rinnen und Mulden."
+   },
+   "snowpackStructure": {
+    "comment": "Die Schneedeckenbasis ist bis in hohe Lagen nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie mächtig ist. In den mittleren Lagen ist die Schneeoberfläche morgens verharscht. Sie kann im Tagesverlauf wieder aufweichen. Die Schneedecke ist südseitig schwach feucht bis feucht. Nordseitig ist der Schnee in höheren Lagen pulvrig, bodennah sind hier Schichten aus großen, kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen eine mittelmäßige bis gute Stabilität."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-17-laDokDetailedObservations-05c672dd-b008-4ce4-9384-75803dd00a21.jpeg",
+       "copyright": "F. Schäfer",
+       "microRegionId": "DE-BY-12",
+       "locationName": "Gatterkopf, Gleitschneelawine, 1500 m, NO"
+      }
+     ]
+    },
+    "GEOSPHERE": {
+     "mountainExpositions": [
+      {
+       "validTimePeriod": "all_day",
+       "mountainExpositionAspects": {
+        "top": {
+         "E": "moderate",
+         "N": "moderate",
+         "NE": "moderate",
+         "NW": "moderate",
+         "S": "low",
+         "SE": "low",
+         "SW": "low",
+         "W": "moderate"
+        },
+        "middle": {},
+        "bottom": {
+         "E": "moderate",
+         "N": "moderate",
+         "NE": "moderate",
+         "NW": "moderate",
+         "S": "moderate",
+         "SE": "moderate",
+         "SW": "moderate",
+         "W": "moderate"
+        }
+       },
+       "elevationLow": "2200"
+      }
+     ],
+     "additionalSnowlines": {
+      "south": 1200
+     }
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "de-by-lwd-bayern"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Bayern",
+     "website": "https://lawinenwarndienst.bayern.de/"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Be aware of hazardous areas where winter sports enthusiasts may trigger avalanches.",
+      "comment": "The avalanche risk is moderate.\nSnow slippage is the main concern. Snow slippage avalanches occur spontaneously on steep slopes with a smooth surface. On the Allgäu Main Ridge, they may occasionally be large; otherwise, they are of medium size.\nIn addition, old snow is a factor at higher altitudes. Snow slab avalanches can be triggered at the transition from thin to deep snow, particularly by heavy additional loads, and may occasionally be large. Hazardous areas include, amongst others, the entrances to steep gullies and hollows."
+     },
+     "snowpackStructure": {
+      "comment": "The base of the snowpack is wet right up to high altitudes. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is deep. At medium altitudes, the snow surface is crusted over in the morning. It may soften again as the day progresses. On south-facing slopes, the snowpack is slightly damp to damp. On north-facing slopes at higher altitudes, the snow is powdery; near the ground, layers of large, angular crystals have remained intact. Snowpack tests indicate moderate to good stability."
+     },
+     "tendency": [
+      {
+       "highlights": "The risk of avalanches is gradually decreasing."
+      }
+     ],
+     "regions": {
+      "DE-BY-30": "Werdenfels Alps",
+      "DE-BY-60": "Berchtesgaden Alps",
+      "DE-BY-12": "Allgäu Alps Central"
+     }
+    }
+   }
+  }
+ ]
+}

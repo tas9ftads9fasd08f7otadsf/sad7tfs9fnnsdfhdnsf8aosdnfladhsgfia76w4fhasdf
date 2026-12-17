@@ -1,0 +1,242 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-06-07-02",
+ "languages": [
+  "de",
+  "en",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "at-06-lwd-steiermark",
+   "name": "LWD Steiermark",
+   "provider": "LWD Steiermark",
+   "website": "https://www.lawine-steiermark.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-06"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "555aece2-f87f-4941-89e8-f4fcd2a532b3",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-06-07-02",
+     "name": "Murberge Ost"
+    },
+    {
+     "regionID": "AT-06-12",
+     "name": "Mürztaler Alpen"
+    },
+    {
+     "regionID": "AT-06-13-01",
+     "name": "Fischbacher Alpen Ost"
+    },
+    {
+     "regionID": "AT-06-13-02",
+     "name": "Steirisches Wechselgebiet"
+    },
+    {
+     "regionID": "AT-06-13-03",
+     "name": "Jogelland"
+    },
+    {
+     "regionID": "AT-06-14-01",
+     "name": " Fischbacher Alpen West"
+    },
+    {
+     "regionID": "AT-06-15-01",
+     "name": "Stub- und Gleinalpe"
+    },
+    {
+     "regionID": "AT-06-16",
+     "name": "Koralpe Ost"
+    },
+    {
+     "regionID": "AT-06-17",
+     "name": "Seetaler Alpen"
+    },
+    {
+     "regionID": "AT-06-18-01",
+     "name": "Murberge West"
+    },
+    {
+     "regionID": "AT-06-18-02",
+     "name": "Gurktaler Alpen Ost"
+    },
+    {
+     "regionID": "AT-06-18-03",
+     "name": "Gurktaler Alpen West"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "W",
+      "SW",
+      "SE",
+      "S",
+      "E"
+     ],
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Die Lawinengefahr steigt zwischen der Turrach und der Koralpe etwas an. Neuschnee und stürmischer Südwestwind führen zu einer Zunahme der Schneebrettgefahr."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Wenig Schnee - vereinzelte Gefahrenstellen beachten.",
+    "comment": "Die Lawinengefahr ist gering, trotzdem besteht die Gefahr von kleinen Schneebrettlawinen. Dies vor allem in steilen Bereichen mit mehr Schnee sowie in steilen Rinnen und Mulden."
+   },
+   "snowpackStructure": {
+    "comment": "Es liegt wenig Schnee. Vereinzelt ist in schattigen nord- und ostexponierten Lagen ein instabiles Altschneefundament erhalten Mit der Erwärmung wurde der Schnee angefeuchtet."
+   },
+   "weatherForecast": {
+    "comment": "Am Freitag dreht die Strömung auf Südwest. Im Nordern der Steiermark sind die Gipfel am Vormittag frei. Während des Tages nimmt die Bewölkung von Süden her zu. Zuerst geraten die Nockberge und die Niederen Tauern in Wolken. Hier kann es zeitweise regnen, in Lagen über 1600 m auch schneien. Im Bereich der Turracher Höhe werden ca. 5cm Neuschnee erwartet. Die Temperaturen gehen etwas zurück. In 1500 m werden um 2 Grad erwartet. Der Wind weht teilweise stark aus südwestlichen Richtungen.\nAm Samstag bleibt die milde Südwestwetterlage bestehen. Zwischen der Turrach und der Koralpe werden 10 bis 20cm Neuschnee bei stürmischen Wind erwartet. Die Schneefallgrenze wird bei 1500m erwartet."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-06-lwd-steiermark"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Steiermark",
+     "website": "https://www.lawine-steiermark.at"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Little snow – be aware of isolated hazardous areas.",
+      "comment": "The risk of avalanches is low, but there is still a risk of small snow slab avalanches. This is particularly the case in steep areas with deeper snow, as well as in steep gullies and hollows."
+     },
+     "snowpackStructure": {
+      "comment": "There is little snow. In isolated cases, an unstable base of old snow remains in shaded north- and east-facing areas. As temperatures have risen, the snow has become damp."
+     },
+     "weatherForecast": {
+      "comment": "On Friday, the wind will veer south-west. In the north of Styria, the peaks will be clear in the morning. Cloud cover will increase from the south during the day. The Nockberge and the Niedere Tauern will be the first to be covered in cloud. It may rain here at times, and snow at altitudes above 1,600 metres. Around 5 cm of fresh snow is expected in the Turracher Höhe area. Temperatures will drop slightly. At 1,500 metres, temperatures are expected to be around 2 degrees. The wind will be strong at times, blowing from the south-west.\nOn Saturday, the mild south-westerly weather conditions will persist. Between the Turrach and the Koralpe, 10 to 20 cm of fresh snow is expected, accompanied by gale-force winds. The snow line is expected to be at 1,500 m."
+     },
+     "tendency": [
+      {
+       "highlights": "The risk of avalanches is rising slightly between Turrach and the Koralpe. Fresh snow and a stormy south-westerly wind are leading to an increased risk of snow slab avalanches."
+      }
+     ],
+     "regions": {
+      "AT-06-13-01": "Eastern Fischbach Alps",
+      "AT-06-14-01": "Western Fischbach Alps",
+      "AT-06-12": "Mürztal Alps",
+      "AT-06-07-02": "Eastern Mur Mountains",
+      "AT-06-18-02": "Eastern Gurktal Alps",
+      "AT-06-18-01": "Western Mur Mountains",
+      "AT-06-17": "Seetaler Alps",
+      "AT-06-16": "Koralpe East",
+      "AT-06-15-01": "Stub and Gleinalpe",
+      "AT-06-18-03": "Western Gurktal Alps",
+      "AT-06-13-03": "Jogelland",
+      "AT-06-13-02": "Styrian Wechsel Area"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Neve scarsa – prestare attenzione ai punti di pericolo isolati.",
+      "comment": "Il pericolo di valanghe è basso, ma sussiste comunque il rischio di piccole valanghe da lastra di neve. Ciò vale soprattutto nei tratti ripidi con maggiore accumulo di neve, nonché nei canaloni e nelle conche ripide."
+     },
+     "snowpackStructure": {
+      "comment": "C'è poca neve. In alcuni punti, nei versanti ombreggiati esposti a nord e a est, persiste uno strato instabile di neve vecchia. Con l'innalzamento della temperatura, la neve si è inumidita."
+     },
+     "weatherForecast": {
+      "comment": "Venerdì il vento girerà a sud-ovest. Nella parte settentrionale della Stiria le cime saranno libere dalle nuvole in mattinata. Nel corso della giornata la nuvolosità aumenterà provenendo da sud. I Nockberge e i Niedere Tauern saranno i primi a essere coperti dalle nuvole. Qui potrebbero verificarsi piogge intermittenti e, a quote superiori ai 1600 m, anche nevicate. Nella zona della Turracher Höhe sono previsti circa 5 cm di neve fresca. Le temperature scenderanno leggermente; a 1500 m sono previsti circa 2 gradi. Il vento soffierà a tratti forte da sud-ovest.\nSabato persisterà la mite situazione meteorologica proveniente da sud-ovest. Tra la Turrach e la Koralpe sono previsti da 10 a 20 cm di neve fresca con vento tempestoso. Il limite delle nevicate è previsto a 1500 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Il pericolo di valanghe aumenta leggermente tra il Turrach e la Koralpe. La neve fresca e il vento forte da sud-ovest determinano un aumento del pericolo di valanghe a lastra."
+      }
+     ],
+     "regions": {
+      "AT-06-13-01": "Eastern Fischbach Alps",
+      "AT-06-14-01": "Western Fischbach Alps",
+      "AT-06-12": "Alpi di Mürztal",
+      "AT-06-07-02": "Eastern Mur Mountains",
+      "AT-06-18-02": "Eastern Gurktal Alps",
+      "AT-06-18-01": "Western Mur Mountains",
+      "AT-06-17": "Alpi di Seetal",
+      "AT-06-16": "Koralpe orientale",
+      "AT-06-15-01": "Stub- e Gleinalpe",
+      "AT-06-18-03": "Western Gurktal Alps",
+      "AT-06-13-03": "Jogelland",
+      "AT-06-13-02": "Styrian Wechsel Area"
+     }
+    }
+   }
+  }
+ ]
+}

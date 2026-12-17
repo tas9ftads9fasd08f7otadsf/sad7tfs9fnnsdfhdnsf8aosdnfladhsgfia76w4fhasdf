@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3023",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474214",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3023",
+     "name": "Romsdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Fokksnø i fjellet fra onsdag trenger tid til å stabilisere seg og enkelte steder kan en løse ut middels store skred. I høyfjellet der det meste av nedbøren har kommet som snø er det usikkert om det ligger rim under den siste nysnøen som har overlevd vind og mildvær etter helgen."
+   },
+   "snowpackStructure": {
+    "comment": "Det er nå mer snø og jevnere i terrenget etter siste ukes snøfall. Det ble meldt om tørr løssnø og fokksnø i fjellet i helgen, men mildvær mandag og tirsdag endrer snødekket. Det har vært mest snø i heng mot øst og sør.\n\nPå Sunnmøre er det observert oppbyggende omvandling under torsdagens fokksnø. Dette kan ikke utelukkes for Romsdal og må følges med på. Rim i overflaten har vært observert i Romsdal og det er usikkert om det har snødd ned i løpet av mandag eller om det er ødelagt av vind og mildvær."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "avalancheActivity": {
+      "comment": "Fokksnø i fjellet fra onsdag trenger tid til å stabilisere seg og enkelte steder kan en løse ut middels store skred. I høyfjellet der det meste av nedbøren har kommet som snø er det usikkert om det ligger rim under den siste nysnøen som har overlevd vind og mildvær etter helgen."
+     },
+     "snowpackStructure": {
+      "comment": "Det er nå mer snø og jevnere i terrenget etter siste ukes snøfall. Det ble meldt om tørr løssnø og fokksnø i fjellet i helgen, men mildvær mandag og tirsdag endrer snødekket. Det har vært mest snø i heng mot øst og sør.\n\nPå Sunnmøre er det observert oppbyggende omvandling under torsdagens fokksnø. Dette kan ikke utelukkes for Romsdal og må følges med på. Rim i overflaten har vært observert i Romsdal og det er usikkert om det har snødd ned i løpet av mandag eller om det er ødelagt av vind og mildvær."
+     },
+     "regions": {
+      "NO-3023": "Romsdal"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474325",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Skredfare i fjellet. Kraftig vind fornyer skredproblemet kontinuerlig. Lavere nede er det mye skare og hardt snødekke.",
+   "regions": [
+    {
+     "regionID": "NO-3023",
+     "name": "Romsdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Vinden dreier fredag og gir ustabil snø i nye heng. Kraftig vind fredag vil flytte på snøen og fornye skredproblemet gjennom dagen. Det vil være lett å løse ut små skred i utsatt terreng, og i enkelte formasjoner kan skred bli middels store. Typisk vil skredfaren være størst i formasjoner som samler snø. Lavere ned er det mye skare og hardt snødekke etter mildværet som har vært."
+   },
+   "snowpackStructure": {
+    "comment": "Snødekket er preget av mildværet mandag-onsdag med mye brytende skare og fuktig snø der det ikke har vært utstråling. Det er fortsatt lite snø med mye ruhet i terrenget med oppstikkende steiner og avblåste terrengformasjoner. Over 11-1200moh er det observert snøføyk og det antas tørrsnø her.\n\nRim i overflaten har vært observert i Romsdal og det er usikkert om det har snødd ned i løpet av mandag eller om det er ødelagt av vind og mildvær denne uka."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avalanche danger at higher elevations. Strong winds are continuously creating fresh wind slabs. At lower elevations, the snowpack is largely crusted and hard.",
+     "avalancheActivity": {
+      "comment": "Vinden dreier fredag og gir ustabil snø i nye heng. Kraftig vind fredag vil flytte på snøen og fornye skredproblemet gjennom dagen. Det vil være lett å løse ut små skred i utsatt terreng, og i enkelte formasjoner kan skred bli middels store. Typisk vil skredfaren være størst i formasjoner som samler snø. Lavere ned er det mye skare og hardt snødekke etter mildværet som har vært."
+     },
+     "snowpackStructure": {
+      "comment": "Snødekket er preget av mildværet mandag-onsdag med mye brytende skare og fuktig snø der det ikke har vært utstråling. Det er fortsatt lite snø med mye ruhet i terrenget med oppstikkende steiner og avblåste terrengformasjoner. Over 11-1200moh er det observert snøføyk og det antas tørrsnø her.\n\nRim i overflaten har vært observert i Romsdal og det er usikkert om det har snødd ned i løpet av mandag eller om det er ødelagt av vind og mildvær denne uka."
+     },
+     "regions": {
+      "NO-3023": "Romsdal"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474421",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3023",
+     "name": "Romsdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "regions": {
+      "NO-3023": "Romsdal"
+     }
+    }
+   }
+  }
+ ]
+}

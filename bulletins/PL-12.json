@@ -1,0 +1,121 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "PL-12",
+ "languages": [
+  "en",
+  "pl"
+ ],
+ "sources": [
+  {
+   "id": "pl-12-tatrzanskie-opr",
+   "name": "Tatrzańskie OPR",
+   "provider": "TOPR – Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+   "website": "https://lawiny.topr.pl/",
+   "countries": [
+    "PL"
+   ],
+   "regions": [
+    "PL-12"
+   ],
+   "status": "ok",
+   "languages": [
+    "pl",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "pl",
+     "format": "topr-html",
+     "url": "https://lawiny.topr.pl/",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "en",
+     "format": "topr-html",
+     "url": "https://lawiny.topr.pl/en/home-english/",
+     "status": "ok",
+     "bulletins": 1
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "topr-2026-12-17-0",
+   "publicationTime": "2026-12-17T16:44:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:44:00Z",
+    "endTime": "2026-12-18T19:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "PL-12",
+     "name": "Polskie Tatry"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ]
+    },
+    {
+     "problemType": "no_distinct_avalanche_problem"
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Należy zwracać szczególną uwagę na problem słabej warstwy w nawianym śniegu w pokrywie śnieżnej we wszystkich formacjach wklęsłych , pod graniami, pod ścianami oraz na rozległych polach śnieżnych na wszystkich wystawach."
+   },
+   "travelAdvisory": {
+    "comment": "Stabilność pokrywy śnieżnej: Pokrywa śnieżna jest na ogół związana dobrze, ale na niektórych stromych stokach jest związana umiarkowanie.\nPrawdopodobieństwo wyzwolenia lawiny: Wyzwolenie lawiny jest możliwe przeważnie przy dużym obciążeniu dodatkowym, szczególnie na stromych stokach wskazanych w komunikacie lawinowym. Samoistne zejście bardzo dużych lawin jest mało prawdopodobne.\nZalecenia dla ruchu osób: Częściowo niekorzystne warunki. Poruszanie się wymaga umiejętności oceny lokalnego zagrożenia lawinowego, odpowiedniego wyboru trasy oraz zachowania elementarnych środków bezpieczeństwa na wszystkich stromych stokach, a szczególnie na wskazanych w komunikacie lawinowym, jako niekorzystnych pod względem wystawy lub wysokości."
+   },
+   "lang": "pl",
+   "source": {
+    "provider": {
+     "name": "TOPR – Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+     "website": "https://lawiny.topr.pl/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "pl-12-tatrzanskie-opr"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "comment": "Special attention should be paid to the problem of weak layers in wind-drifted snow within the snowpack in all concave formations, beneath ridges, beneath cliffs, and on extensive snowfields on all aspects. [ATTENTION: The translation is automatic]"
+     },
+     "travelAdvisory": {
+      "comment": "Snowpack stability: The snowpack is only moderately well bonded on some steep slopes; otherwise well bonded in general.\nAvalanche triggering: Triggering is possible, primarily from high additional loads, particularly on the indicated steep slopes. Very large natural avalanches are unlikely.\nTravel recommendations: Partially unfavourable conditions. Acitvity in the mountains requires ability to adequately assess local avalanche danger, appropriate selection of itinerary, as well as following the elementary principles of avalanche safety on all steep slopes, particularly those indicated in avalanche bulletin as unfavourable in regard of aspect or altitude."
+     },
+     "regions": {
+      "PL-12": "Polskie Tatry"
+     }
+    }
+   }
+  }
+ ]
+}

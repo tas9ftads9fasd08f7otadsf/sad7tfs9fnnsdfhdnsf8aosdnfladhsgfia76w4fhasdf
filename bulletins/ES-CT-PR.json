@@ -1,0 +1,102 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "ES-CT-PR",
+ "languages": [
+  "ca",
+  "en",
+  "es"
+ ],
+ "sources": [
+  {
+   "id": "es-ct-icgc",
+   "name": "ICGC",
+   "provider": "Institut Cartogràfic i Geològic de Catalunya",
+   "website": "https://bpa.icgc.cat",
+   "countries": [
+    "ES"
+   ],
+   "regions": [
+    "ES-CT"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "es",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;1",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "es",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;2",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "en",
+     "format": "icgc-json",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-17;3",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "icgc-6-2026-12-17",
+   "publicationTime": "2026-12-17T13:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T13:00:00Z",
+    "endTime": "2026-12-18T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "El mantell és escàs i amb la nevada prevista el paisatge canviarà, amb una nova capa de neu recent que acabarà fragmentant-se a causa del vent fort previst. Per sota d'aquesta neu nova el gruix és escàs, format per crostes superficials i acumulacions antigues a obagues on trobem un mantell més fred i de feble cohesió, amb presència de cristalls facetats. Per damunt de 2.300 m i sota colls i carenes es poden mantenir algunes plaques antigues formades dies enrere, dipositades damunt d'un mantell facetat.\nLes nevades dels propers dies amb vent de l'Oest i del Sud aportaran neu nova i podran aparèixer problemes relacionats amb les plaques de vent a cota alta, especialment sota colls i carenes.",
+   "regions": [
+    {
+     "regionID": "ES-CT-PR",
+     "name": "Prepirineu"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "lang": "ca",
+   "source": {
+    "provider": {
+     "name": "Institut Cartogràfic i Geològic de Catalunya",
+     "website": "https://bpa.icgc.cat"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "es-ct-icgc"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "ES-CT-PR": "Prepirineu"
+     }
+    },
+    "es": {
+     "highlights": "El manto es escaso y con la nevada prevista el paisaje cambiará, con una nueva capa de nieve reciente que acabará fragmentándose a causa del viento fuerte previsto. Por debajo de esta nieve nueva el grosor es escaso, formado por costras superficiales y acumulaciones antiguas a umbrías donde encontramos un manto más frío y de débil cohesión, con presencia de cristales facetados. Por encima de 2.300 my bajo collados y cordales se pueden mantener algunas placas antiguas formadas días atrás, depositadas sobre un manto facetado. Las nevadas de los próximos días con viento del Oeste y del Sur aportarán nieve nueva y podrán aparecer problemas relacionados con las placas de viento en cota alta, especialmente bajo collados y cordales.",
+     "regions": {
+      "ES-CT-PR": "Prepirineu"
+     }
+    }
+   }
+  }
+ ]
+}
