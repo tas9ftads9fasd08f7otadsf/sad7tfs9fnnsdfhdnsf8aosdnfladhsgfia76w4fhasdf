@@ -7,7 +7,9 @@ name: Data · LiDAR and aerial import to Drive
 # on the runner, so a 27 GB file fits. A run
 # copies a batch Drive lacks, checks every file there by size and md5, then
 # starts the next run of the same source. A failed run is retried twice, then
-# reported in an issue. A cancelled run starts nothing, so cancelling the
+# reported in an issue. Uploads go through the first Drive account with room left
+# of its ~750 GB a day (DRIVE_REFRESH, then DRIVE_REFRESH_2 and _3); when none
+# has, the chain waits an hour and tries again. A cancelled run starts nothing, so cancelling the
 # running one stops the chain; DEM_DRIVE_STOP=true stops every chain at its
 # next run. Running it again carries on where Drive ends. A `… grid` source
 # builds 50 km EPSG:3035 cells from Czech points, Polish or Italian sheets, laid
@@ -103,11 +105,15 @@ jobs:
     # every runner works out the same `more` for the whole run
     outputs:
       more: ${{ steps.next.outputs.more }}
+      # every Drive account is at its daily limit
+      wait: ${{ steps.next.outputs.wait || steps.copy.outputs.wait }}
     env:
       GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
       DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
       DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
       DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+      DRIVE_REFRESH_2: ${{ secrets.DRIVE_REFRESH_2 }}
+      DRIVE_REFRESH_3: ${{ secrets.DRIVE_REFRESH_3 }}
       ROOT: ${{ vars.DEM_DRIVE_ROOT || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
       AERIAL_ROOT: ${{ vars.AERIAL_DRIVE_ROOT || '1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam' }}
       SOURCE: ${{ inputs.source }}
@@ -164,11 +170,12 @@ jobs:
             --batch-file=batch.tsv --output="$GITHUB_OUTPUT" --shard="$SHARD" --shards="$SHARDS"
 
       - name: Copy the batch to Drive and check it there
+        id: copy
         if: ${{ steps.next.outputs.count != '0' }}
         run: |
           set -euo pipefail
           python3 workers/drive/raw.py --copy --source="$SOURCE" --root="$ROOT" --aerial-root="$AERIAL_ROOT" \
-            --batch-file=batch.tsv --out=dl
+            --batch-file=batch.tsv --out=dl --output="$GITHUB_OUTPUT"
 
       - name: Summary
         if: ${{ always() }}
@@ -199,7 +206,8 @@ jobs:
     # cancelled() is true for a cancelled run, so a cancel starts nothing
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # an hour's wait for Drive's daily limit, and the start after it
+    timeout-minutes: 75
     env:
       GH_TOKEN: ${{ github.token }}
       SOURCE: ${{ inputs.source }}
@@ -208,9 +216,21 @@ jobs:
       PARALLEL: ${{ inputs.parallel }}
     steps:
       - name: Start the next batch
-        if: ${{ needs.copy.result == 'success' && inputs.chain && needs.copy.outputs.more == 'true' }}
+        if: ${{ needs.copy.result == 'success' && inputs.chain && needs.copy.outputs.more == 'true' && needs.copy.outputs.wait != 'true' }}
         run: |
           set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lidar-aerial-drive.yml/dispatches" \
+            -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
+            -f "inputs[chain]=true" -f "inputs[parallel]=$PARALLEL" -f "inputs[attempt]=1"
+          echo "Started the next batch."
+
+      # the limit counts the last 24 hours, so room comes back as the oldest uploads age out
+      - name: Wait for Drive's daily limit, then go on
+        if: ${{ needs.copy.result == 'success' && inputs.chain && needs.copy.outputs.wait == 'true' }}
+        run: |
+          set -euo pipefail
+          echo "Every Drive account is at its daily upload limit; trying again in an hour."
+          sleep 3600
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lidar-aerial-drive.yml/dispatches" \
             -f ref="$GITHUB_REF_NAME" -f "inputs[source]=$SOURCE" \
             -f "inputs[chain]=true" -f "inputs[parallel]=$PARALLEL" -f "inputs[attempt]=1"

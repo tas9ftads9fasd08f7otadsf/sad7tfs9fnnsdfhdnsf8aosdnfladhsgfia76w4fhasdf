@@ -138,6 +138,18 @@ class Send(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "disk is full"):
             self.send(Drive(len(self.DATA), [(403, ERR_FULL)] * 9), tries=1)
 
+    def test_the_daily_limit_is_a_full_account(self):
+        # 720 run 50009744629: userRateLimitExceeded is the account's day used up, not a full disk
+        limit = json.dumps({"error": {"errors": [{"reason": "userRateLimitExceeded"}]}}).encode()
+        with self.assertRaisesRegex(folder.AccountFull, "750 GB"):
+            self.send(Drive(len(self.DATA), [(403, limit)] * 9), tries=1)
+
+    def test_other_refusals_are_no_full_account(self):
+        # 720 a missing right still fails as before, so no other account is tried for it
+        with self.assertRaises(RuntimeError) as ctx:
+            self.send(Drive(len(self.DATA), [(403, ERR_SCOPE)] * 9), tries=1)
+        self.assertNotIsInstance(ctx.exception, folder.AccountFull)
+
 
 class UploadStream(unittest.TestCase):
     DATA = b"0123456789abcdefghij"

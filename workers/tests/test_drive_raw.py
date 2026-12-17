@@ -57,6 +57,11 @@ def quiet():
     return mock.patch("sys.stdout", io.StringIO())
 
 
+def unlimited(creds, now=None):
+    # 720 a signed-in account with nothing uploaded today and no storage limit
+    return raw.accounts.Account(creds, "owner@example.com", 0, None)
+
+
 class Sources(unittest.TestCase):
     def test_by_key_and_label(self):
         # 687 the dropdown's label and the short key name the same source
@@ -412,12 +417,15 @@ class Stream(unittest.TestCase):
         return "id"
 
     def stream(self, item, upload=None):
+        # 720 an old copy is listed by the first account and deleted by whichever owns it
+        pool = raw.accounts.Pool([unlimited(object())], log=lambda m: None)
         with (
-            mock.patch.object(raw.folder, "delete_named", lambda c, p, n: self.deleted.append((p, n))),
+            mock.patch.object(raw.folder, "files_named", lambda c, p, n: [{"id": f"{p}/{n}"}]),
+            mock.patch.object(raw.auth, "api_delete", lambda c, fid: self.deleted.append(tuple(fid.split("/")))),
             mock.patch.object(raw.folder, "upload_stream", upload or self.upload_stream),
             quiet(),
         ):
-            return raw.stream(object(), self.src, "F", item, opener=Server())
+            return raw.stream(pool, self.src, "F", item, opener=Server())
 
     def test_file_straight_to_drive(self):
         # 710 the source's bytes go to Drive block by block, with their md5
@@ -454,6 +462,7 @@ class StreamRuns(unittest.TestCase):
         for p in (
             mock.patch.object(raw, "SOURCES", (src,)),
             mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.accounts, "measure", unlimited),
             mock.patch.object(raw.folder, "ensure_path", lambda creds, root, parts: f"{root}/{'/'.join(parts)}"),
             quiet(),
         ):
@@ -590,12 +599,6 @@ class Access(unittest.TestCase):
 
 
 class Space(unittest.TestCase):
-    def test_free_bytes(self):
-        # 683 free space is the limit less the usage; no limit is None
-        self.assertEqual(raw.free_bytes({"limit": "100", "usage": "30"}), 70)
-        self.assertEqual(raw.free_bytes({"limit": "100"}), 100)
-        self.assertIsNone(raw.free_bytes({"usage": "5"}))
-
     def test_levels(self):
         # 687 each source's own sizes: room for all passes, for one warns, for none fails
         for src in raw.SOURCES:
@@ -614,6 +617,9 @@ class Check(unittest.TestCase):
 
         def api_get(creds, path):
             paths.append(path)
+            # 720 the account's uploads of the last day are a listing of files
+            if path.startswith("/drive/v3/files?"):
+                return {"files": []}
             answer = about if path.startswith("/drive/v3/about") else info
             if isinstance(answer, Exception):
                 raise answer
@@ -682,6 +688,7 @@ class Runs(unittest.TestCase):
         patches += [
             mock.patch.object(raw, "SOURCES", (self.src,)),
             mock.patch.object(raw.auth, "from_env", return_value=object()),
+            mock.patch.object(raw.accounts, "measure", unlimited),
             mock.patch.object(raw.folder, "ensure_path", ensure_path),
             quiet(),
         ]

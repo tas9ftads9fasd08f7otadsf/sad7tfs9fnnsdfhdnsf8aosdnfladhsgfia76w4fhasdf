@@ -34,6 +34,7 @@ def load(name, path):
 
 auth = load("drive_auth", "auth.py")
 folder = load("drive_folder", "folder.py")
+accounts = load("drive_accounts", "accounts.py")
 austria = load("drive_austria", "austria.py")
 czech = load("drive_czech", "czech.py")
 poland = load("drive_poland", "poland.py")
@@ -277,13 +278,14 @@ class Hashed:
         return self.md5.hexdigest()
 
 
-def stream(creds, src, fid, item, opener=urllib.request.urlopen):
+def stream(pool, src, fid, item, opener=urllib.request.urlopen):
     """One file from the source straight into Drive, block by block; `(name, size, md5)`."""
     name, url, size = item[0], item[1], int(item[2])
     hashed = Hashed(lambda start, length: read_range(url, start, length, opener))
     # a twin or a broken copy from before goes first, so one copy is left
-    folder.delete_named(creds, fid, name)
-    folder.upload_stream(creds, hashed, size, name, fid, src.note)
+    for old in folder.files_named(pool.accounts[0].creds, fid, name):
+        pool.delete(old["id"])
+    pool.upload(size, lambda creds: folder.upload_stream(creds, hashed, size, name, fid, src.note))
     if hashed.done != size:
         raise RuntimeError(f"{name}: {hashed.done} of {size} bytes went to Drive")
     return name, size, hashed.hexdigest()
@@ -394,13 +396,6 @@ def access_problem(info):
     return ""
 
 
-def free_bytes(quota):
-    """Free bytes on Drive, or None when the account has no limit."""
-    if not quota.get("limit"):
-        return None
-    return int(quota["limit"]) - int(quota.get("usage") or 0)
-
-
 def space_problem(free, largest, total):
     """`(level, message)` for the free space, `("", "")` when every file fits."""
     if free is None or free >= total:
@@ -411,14 +406,21 @@ def space_problem(free, largest, total):
     return "warning", f"{gb} on Drive, all files need {total / 1e9:.0f} GB; the chain will stop on a full Drive"
 
 
-def creds_or_die():
-    creds = auth.from_env()
-    if creds is None:
+def pool_or_die():
+    """Every uploading account, measured; the first also lists and checks the folder."""
+    pool = accounts.pool_from_env(log)
+    if not pool.accounts:
         raise SystemExit(
             "::error::No Drive sign-in: set GDRIVE_CREDENTIALS, or DRIVE_CLIENT "
             "with DRIVE_SECRET and DRIVE_REFRESH (Maintenance · Drive sign-in)."
         )
-    return creds
+    return pool
+
+
+def total_free(pool):
+    """Free bytes of all accounts together, or None when one has no limit."""
+    frees = [a.free for a in pool.accounts]
+    return None if None in frees else sum(frees)
 
 
 def base_of(src, root):
@@ -440,10 +442,12 @@ def target(creds, src, root):
     return folder.ensure_path(creds, folder.folder_id(base_of(src, root)), parts)
 
 
-def outputs(count, left, covered=None):
+def outputs(count, left, covered=None, wait=False):
     """The `key=value` lines `--next` hands the workflow; `covered` is what the whole run takes on."""
     covered = count if covered is None else covered
-    return [f"count={count}", f"left={left}", f"more={'true' if left > covered else 'false'}"]
+    lines = [f"count={count}", f"left={left}", f"more={'true' if left > covered else 'false'}"]
+    # every account is at its daily limit: the chain waits instead of failing
+    return lines + ["wait=true"] if wait else lines
 
 
 def write_lines(path, lines):
@@ -454,25 +458,14 @@ def write_lines(path, lines):
 
 def do_check(args):
     src = source_or_die(args.source)
-    creds = creds_or_die()
-    about = auth.api_get(creds, "/drive/v3/about?fields=user(emailAddress),storageQuota(limit,usage)")
-    who = (about.get("user") or {}).get("emailAddress") or "?"
-    log(f"signed in as {who}")
+    pool = pool_or_die()
     fid = folder.folder_id(base_of(src, root_of(src, args)))
-    try:
-        info = auth.api_get(
-            creds,
-            f"/drive/v3/files/{fid}?supportsAllDrives=true&fields=id,name,mimeType,trashed,capabilities(canAddChildren)",
-        )
-    except auth.AuthError as exc:
-        log(f"::error::{who} can't open Drive folder {fid}: {exc}. Share the folder with {who} as editor.")
-        return 1
-    why = access_problem(info)
-    if why:
-        log(f"::error::Drive folder {fid}: {why}.")
-        return 1
-    log(f'folder "{info.get("name")}" ({fid}) is writable')
-    free = free_bytes(about.get("storageQuota") or {})
+    for account in pool.accounts:
+        if not folder_writable(account, fid):
+            return 1
+    for line in pool.report():
+        log(line)
+    free = total_free(pool)
     level, msg = space_problem(free, src.largest, src.total)
     if level:
         log(f"::{level}::{msg}.")
@@ -481,26 +474,52 @@ def do_check(args):
     return 1 if level == "error" else 0
 
 
+def folder_writable(account, fid):
+    """Whether the account may put files into the folder, saying why not."""
+    who = account.email
+    log(f"signed in as {who}")
+    try:
+        info = auth.api_get(
+            account.creds,
+            f"/drive/v3/files/{fid}?supportsAllDrives=true&fields=id,name,mimeType,trashed,capabilities(canAddChildren)",
+        )
+    except auth.AuthError as exc:
+        log(f"::error::{who} can't open Drive folder {fid}: {exc}. Share the folder with {who} as editor.")
+        return False
+    why = access_problem(info)
+    if why:
+        log(f"::error::Drive folder {fid}: {why}.")
+        return False
+    log(f'folder "{info.get("name")}" ({fid}) is writable by {who}')
+    return True
+
+
 def do_next(args):
     src = source_or_die(args.source)
     if args.shards > 1 and not src.build:
         raise SystemExit(f"::error::{src.label} is copied by one runner; only a grid builds on several.")
-    creds = creds_or_die()
+    pool = pool_or_die()
+    creds = pool.accounts[0].creds
     fid = target(creds, src, root_of(src, args))
+    room = pool.room()
+    for line in pool.report():
+        log(line)
     files = src.files()
     urls = dict(files)
     todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files)
-    covered = None
+    covered, mine = None, todo
     if src.build:
         # a built file has no size until it is built; each runner of the run takes its own cells
         first = args.shard * src.per_run
-        batch = [(n, "", 0) for n in todo[first : first + src.per_run]]
+        # a cell is built for hours, so it starts only when an account can take its largest
+        mine = todo[first : first + src.per_run]
+        batch = [(n, "", 0) for n in mine] if room >= src.largest else []
         covered = args.shards * src.per_run
     else:
         with ThreadPoolExecutor(JOBS) as pool:
             sizes = list(pool.map(lambda n: remote_size(urls[n]), todo))
-        budget = src.stream_bytes or args.max_bytes
-        batch = cut([(n, urls[n], s) for n, s in zip(todo, sizes)], budget)
+        budget = min(src.stream_bytes or args.max_bytes, room)
+        batch = [b for b in cut([(n, urls[n], s) for n, s in zip(todo, sizes)], budget) if b[2] <= room]
     runner = f", runner {args.shard + 1} of {args.shards}" if args.shards > 1 else ""
     log(
         f"{src.label}: {len(files)} files, {left} not on Drive{runner}, this run copies {len(batch)} "
@@ -508,7 +527,7 @@ def do_next(args):
     )
     with open(args.batch_file, "w", encoding="utf-8") as f:
         f.write("".join(f"{n}\t{u}\t{s}\n" for n, u, s in batch))
-    lines = outputs(len(batch), left, covered)
+    lines = outputs(len(batch), left, covered, wait=bool(mine) and not batch)
     for line in lines:
         log(line)
     if args.output:
@@ -518,26 +537,32 @@ def do_next(args):
 
 def do_copy(args):
     src = source_or_die(args.source)
-    creds = creds_or_die()
+    pool = pool_or_die()
+    creds = pool.accounts[0].creds
     fid = target(creds, src, root_of(src, args))
     with open(args.batch_file, encoding="utf-8") as f:
         batch = [line.rstrip("\n").split("\t") for line in f if line.strip()]
     t0, sent = time.time(), []
     if src.stream_bytes:
-        failed = 0
-        with ThreadPoolExecutor(STREAMS) as pool:
-            jobs = [(item[0], pool.submit(stream, creds, src, fid, item)) for item in batch]
+        failed, full = 0, 0
+        with ThreadPoolExecutor(STREAMS) as streams:
+            jobs = [(item[0], streams.submit(stream, pool, src, fid, item)) for item in batch]
             for i, (name, job) in enumerate(jobs, 1):
                 # a file that fails leaves the others to finish and be checked
                 try:
                     done = job.result()
+                except folder.AccountFull as exc:
+                    full += 1
+                    log(f"::warning::{name}: {exc}")
+                    continue
                 except (SystemExit, RuntimeError, OSError, auth.AuthError) as exc:
                     failed += 1
                     log(f"::error::{name}: {exc}")
                     continue
                 sent.append(done)
                 log(f"  {i}/{len(batch)} on Drive: {name}, {done[1] / 1e9:.2f} GB, {time.time() - t0:.0f} s")
-        return checked(creds, src, fid, sent) or (1 if failed else 0)
+        wait_out(args, full)
+        return checked(pool, src, fid, sent) or (1 if failed else 0)
     before = copies_in(folder.listing(creds, fid)[0])
 
     def download(item):
@@ -551,24 +576,34 @@ def do_copy(args):
         return path
 
     # downloads run ahead in threads, a build alone; uploads stay in this one, sharing the token
-    with ThreadPoolExecutor(1 if src.build else JOBS) as pool:
-        for i, path in enumerate(pool.map(download, batch), 1):
+    with ThreadPoolExecutor(1 if src.build else JOBS) as downloads:
+        for i, path in enumerate(downloads.map(download, batch), 1):
             name = os.path.basename(path)
             size, md5 = os.path.getsize(path), md5_of(path)
-            if name in before:
-                folder.upload_clobber(creds, path, name, fid, src.note)
-            else:
-                folder.upload(creds, path, name, fid, src.note)
+            put = folder.upload_clobber if name in before else folder.upload
+            try:
+                pool.upload(size, lambda c, put=put, path=path, name=name: put(c, path, name, fid, src.note))
+            except folder.AccountFull as exc:
+                # what is left stays off Drive, so the run after the wait copies it
+                log(f"::warning::{name}: {exc}")
+                wait_out(args, 1)
+                return checked(pool, src, fid, sent)
             os.remove(path)
             sent.append((name, size, md5))
             if i % 50 == 0 or i == len(batch) or size > 1e9:
                 log(f"  {i}/{len(batch)} on Drive, {time.time() - t0:.0f} s")
-    return checked(creds, src, fid, sent)
+    return checked(pool, src, fid, sent)
 
 
-def checked(creds, src, fid, sent):
+def wait_out(args, full):
+    """Tell the chain to wait for the daily limit when files found every account full."""
+    if full and args.output:
+        write_lines(args.output, ["wait=true"])
+
+
+def checked(pool, src, fid, sent):
     """1 when a copy on Drive is not its file, deleting it so the next run copies it again."""
-    after = copies_in(folder.listing(creds, fid, extra="md5Checksum")[0])
+    after = copies_in(folder.listing(pool.accounts[0].creds, fid, extra="md5Checksum")[0])
     bad = 0
     for name, size, md5 in sent:
         why = verify(after.get(name, []), size, md5)
@@ -576,7 +611,7 @@ def checked(creds, src, fid, sent):
             bad += 1
             log(f"::error::{name}: {why}; deleted, so the next run copies it again.")
             for copy in after.get(name, []):
-                auth.api_delete(creds, copy["id"])
+                pool.delete(copy["id"])
     if bad:
         return 1
     log(f"{len(sent)} files of {src.label} on Drive, each checked by size and md5 ✓")
@@ -595,7 +630,7 @@ def main(argv=None):
     ap.add_argument("--max-files", type=int, default=MAX_FILES)
     ap.add_argument("--max-bytes", type=int, default=MAX_BYTES)
     ap.add_argument("--batch-file", default="batch.tsv")
-    ap.add_argument("--output", default="", help="with --next, the file its key=value lines go to")
+    ap.add_argument("--output", default="", help="the file key=value lines for the workflow go to")
     ap.add_argument("--out", default="dl")
     ap.add_argument("--shard", type=int, default=0, help="with --next, this runner's place in the run, from 0")
     ap.add_argument("--shards", type=int, default=1, help="with --next, how many runners build at once")

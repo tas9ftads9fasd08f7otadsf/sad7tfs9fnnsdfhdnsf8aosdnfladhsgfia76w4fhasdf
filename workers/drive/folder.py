@@ -47,6 +47,14 @@ SHORTCUT_MIME = "application/vnd.google-apps.shortcut"
 # big enough for request overhead, small enough to resume a cancelled run
 CHUNK = 16 * 1024 * 1024
 
+# Drive's answers when an account may take no more today, or holds no more at all
+FULL_REASONS = ("userRateLimitExceeded", "uploadLimitExceeded", "dailyLimitExceeded", "storageQuotaExceeded")
+
+
+class AccountFull(RuntimeError):
+    """The signed-in account may upload no more: its daily limit or its storage is used up."""
+
+
 # a starting estimate until measured; the script prints the measured MB/s
 EST_MB_S = 20.0
 
@@ -463,7 +471,7 @@ def _send_blocks(creds, size, name, open_session, tries, read):
             if fid:
                 return fid
             continue
-        raise RuntimeError(_upload_error(status, headers, name))
+        raise _upload_failure(status, headers, name)
     raise RuntimeError("Drive didn't finish the upload – the last block got no 200/201 answer.")
 
 
@@ -477,6 +485,17 @@ def _after_drop(host, upath, size, creds, sent, attempt, why):
     except Exception as exc:  # noqa: BLE001
         print(f"  (Drive didn't say how much it has: {exc})", flush=True)
         return sent, None
+
+
+def _upload_failure(status, headers, where):
+    """The exception for a refused upload: `AccountFull` when another account could take it."""
+    reason = drive.api_error(headers.get("_body") or b"")
+    if status in (403, 429) and reason in FULL_REASONS:
+        return AccountFull(
+            f'Drive takes no more from this account ({reason}) for "{where}": its daily '
+            "upload limit (about 750 GB) is reached or its disk is full."
+        )
+    return RuntimeError(_upload_error(status, headers, where))
 
 
 def _upload_error(status, headers, where):
@@ -538,7 +557,7 @@ def _post_session(creds, meta, size, method="POST", path=UPLOAD_PATH):
             print(f"  (HTTP {status} opening the session) – trying again", flush=True)
             time.sleep(min(2 ** (attempt + 1), 20))
             continue
-        raise RuntimeError(_upload_error(status, head, "?"))
+        raise _upload_failure(status, head, "?")
     raise RuntimeError("Drive didn't start the upload")
 
 
