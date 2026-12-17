@@ -1780,7 +1780,11 @@ Drive prijme od jedného účtu najviac ~750 GB za 24 hodín. Nahrávať preto
 môže viac účtov ([`accounts.py`](drive/accounts.py)): prvý je obvyklé
 prihlásenie (`DRIVE_REFRESH`), ďalšie sú tajomstvá `DRIVE_REFRESH_2` a
 `DRIVE_REFRESH_3`, prihlásené cez toho istého OAuth klienta workflowom
-*Maintenance · Drive sign-in* s voľbou `account` „Second uploading account“. Extra účet
+*Maintenance · Drive sign-in* s voľbou `account` „Second uploading account“. Jeho
+token sa neukladá do tajomstva (netreba `DRIVE_PAT`): hlavný účet si ho drží
+na svojom Drive v priečinku *Riki Maps sign-ins*, zašifrovaný kľúčom
+`DRIVE_SECRET` ([`tokens.py`](drive/tokens.py)); zmazaním súboru sa účet
+odhlási a tajomstvo `DRIVE_REFRESH_2`, ak je, má prednosť. Extra účet
 musí mať obe koreňové priečinky zdieľané ako editor a súbory, ktoré nahrá,
 zaberajú **jeho** úložisko. Pred dávkou beh zmeria každý účet: súčet veľkostí
 súborov, ktoré za posledných 24 h vytvoril, a voľné miesto; dávku oreže na to,

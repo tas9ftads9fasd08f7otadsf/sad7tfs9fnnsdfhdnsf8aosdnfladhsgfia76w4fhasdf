@@ -24,8 +24,9 @@ def load(name, path):
 
 auth = load("drive_auth", "auth.py")
 folder = load("drive_folder", "folder.py")
+tokens = load("drive_tokens", "tokens.py")
 
-EXTRA = ("DRIVE_REFRESH_2", "DRIVE_REFRESH_3")
+EXTRA = tokens.SLOTS
 # Drive lets one account upload about 750 GB a day; what it counts is not public
 DAILY = 750_000_000_000
 # other workflows upload too, and a refused upload is lost work
@@ -33,15 +34,16 @@ MARGIN = 30_000_000_000
 DAY = datetime.timedelta(hours=24)
 
 
-def from_env(env=None):
+def from_env(env=None, kept=None):
     """Every account's sign-in, the usual one first; [] when there is none."""
+    # an extra account's secret wins over its token kept on Drive
     env = os.environ if env is None else env
     first = auth.from_env(env)
     if first is None:
         return []
     found = [first]
     for name in EXTRA:
-        token = (env.get(name) or "").strip()
+        token = (env.get(name) or "").strip() or (kept or {}).get(name, "")
         if token:
             client_id, secret, _ = auth.client_from_env(env)
             found.append(auth.Credentials(client_id, secret, token, f"secret {name}"))
@@ -158,6 +160,15 @@ class Pool:
         return lines
 
 
+def kept_tokens(env=None, log=print):
+    """Extra accounts' tokens the main account keeps on its Drive, for those without a secret."""
+    env = os.environ if env is None else env
+    first, key = auth.from_env(env), tokens.key_from_env(env)
+    if first is None or not key or all((env.get(n) or "").strip() for n in EXTRA):
+        return {}
+    return tokens.stored(first, key, log)
+
+
 def pool_from_env(log=print, env=None, now=None):
     """Every account measured, as a pool; [] accounts when there is no sign-in."""
-    return Pool([measure(c, now) for c in from_env(env)], log)
+    return Pool([measure(c, now) for c in from_env(env, kept_tokens(env, log))], log)
