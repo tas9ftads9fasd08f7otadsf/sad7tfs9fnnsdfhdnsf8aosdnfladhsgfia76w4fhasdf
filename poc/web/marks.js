@@ -248,11 +248,12 @@ function rozlozFarbu(hex) {
  * @param {string} bgHex       farba podkladu
  * @param {string} fgHex       farba pásu / tvaru
  * @param {number} pixelRatio  1 alebo 2 (varianta @2x)
+ * @param {{side?: number, corner?: number}} [size]  strana a zaoblenie, ak nie sú značkové
  * @returns {{width:number, height:number, data:Uint8Array}}
  */
-export function renderMark(shape, bgHex, fgHex, pixelRatio = 1) {
+export function renderMark(shape, bgHex, fgHex, pixelRatio = 1, { side = MARK_BOX, corner = MARK_RADIUS } = {}) {
   const r = pixelRatio;
-  const box = Math.round(MARK_BOX * r);
+  const box = Math.round(side * r);
   const edge = MARK_EDGE_W * r;
   // Priehľadný okraj (rozpis pri `MARK_PAD`).
   const pad = Math.max(1, Math.round(MARK_PAD * r));
@@ -262,7 +263,7 @@ export function renderMark(shape, bgHex, fgHex, pixelRatio = 1) {
   const fg = rozlozFarbu(fgHex);
   const ed = rozlozFarbu(MARK_EDGE);
   // štvorec so zaoblenými rohmi, zmenšený o `inset` zo všetkých strán
-  const radius = MARK_RADIUS * r;
+  const radius = corner * r;
   const insideRounded = (px, py, inset) => {
     const lo = inset;
     const hi = box - inset;
@@ -315,4 +316,30 @@ export function renderMark(shape, bgHex, fgHex, pixelRatio = 1) {
   }
 
   return { width: size, height: size, data };
+}
+
+/** The sign Mapy puts on a path section with a ladder: a white ladder on a dark grey square. */
+export const LADDER_SIGN = {
+  name: `${MARK_PREFIX}sign-ladder`,
+  bg: "#585858",
+  fg: "#ffffff",
+  // Mapy's sign is smaller than a trail mark and almost square-cornered
+  side: 11,
+  corner: 1,
+  shape: {
+    id: "ladder",
+    draw: (u, v) => {
+      if (v < 0.12 || v > 0.88) return false;
+      // the ladder leans a little, as Mapy draws it
+      const x = u + 0.12 * (v - 0.5);
+      const rail = Math.abs(x - 0.3) <= 0.07 || Math.abs(x - 0.7) <= 0.07;
+      const rung = x > 0.3 && x < 0.7 && [0.3, 0.5, 0.7].some((y) => Math.abs(v - y) <= 0.05);
+      return rail || rung;
+    }
+  }
+};
+
+/** Path signs baked next to the trail marks. */
+export function pathSignImages() {
+  return [LADDER_SIGN];
 }

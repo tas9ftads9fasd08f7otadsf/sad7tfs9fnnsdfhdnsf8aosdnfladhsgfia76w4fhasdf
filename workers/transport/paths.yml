@@ -40,6 +40,9 @@ definitions:
       value:
         tag_value: "climbing:grade:uiaa"
     - key: via_ferrata_scale
+    # a ladder or chains on a path or steps, which Mapy marks with a sign
+    - key: ladder
+    - key: safety_rope
     - key: bridge
     - key: tunnel
     - key: layer
@@ -190,6 +193,38 @@ examples:
         tags:
           class: ladder
           family: highway
+
+  - name: A path with a ladder says so – Mapy marks it with a sign
+    input:
+      source: osm
+      geometry: line
+      tags:
+        highway: steps
+        ladder: "yes"
+    output:
+      - layer: paths
+        geometry: line
+        min_zoom: 13
+        tags:
+          class: steps
+          family: highway
+          ladder: "yes"
+
+  - name: Chains on a path say so – Mapy marks them with the ladder sign
+    input:
+      source: osm
+      geometry: line
+      tags:
+        highway: path
+        safety_rope: "yes"
+    output:
+      - layer: paths
+        geometry: line
+        min_zoom: 13
+        tags:
+          class: path
+          family: highway
+          safety_rope: "yes"
 
   - name: A lift is no path – Ski & winter carries it
     input:

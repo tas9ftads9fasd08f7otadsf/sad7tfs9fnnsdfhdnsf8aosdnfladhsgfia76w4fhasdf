@@ -38,7 +38,8 @@ import {
   DEFAULT_MARK_SHAPE,
   MARK_BOX,
   MARK_MINZOOM,
-  markImage
+  markImage,
+  LADDER_SIGN
 } from "./marks.js";
 import { SHIELD_SHAPE_IDS } from "./shields.js";
 import {
@@ -3673,6 +3674,16 @@ export const ROUTE_SLOTS = 6;
 
 /** Mapy.com shows a via ferrata from its z14. */
 export const VIA_FERRATA_MIN_Z = 13;
+
+/** Mapy shows ladder signs from its z16; at our z14 the section is a dot. */
+export const LADDER_SIGN_MIN_Z = 15;
+/** A ladder way, or a path or steps with a ladder or chains: Mapy signs both alike. */
+export const LADDER_FILTER = ["any",
+  ["==", ["get", "class"], "ladder"],
+  ["==", ["get", "ladder"], "yes"],
+  ["==", ["get", "safety_rope"], "yes"]];
+/** Mapy keeps one sign where ladders are a few metres apart. */
+export const LADDER_SIGN_PADDING = 12;
 /** Dot diameter by zoom: Mapy's dots are 2.5 px at its z17. */
 export const VIA_FERRATA_DOT = [[13, 1.6], [16, 2.5], [20, 5]];
 /** A zero dash with round caps is a dot; the gap is in dot widths, ~6 px at z16. */
@@ -5498,6 +5509,27 @@ export function buildStyle({
         }
       },
       ["prvky", "Napätie vedenia", "text", { "text-color": "powerLine", "text-halo-color": "textHalo" }]
+    );
+  }
+
+  // 718 Mapy marks each path section with a ladder or chains by a sign; ours drew a plain path
+  if (pathsUrl && hasIcon(LADDER_SIGN.name)) {
+    add(
+      {
+        id: "path-ladder-sign",
+        type: "symbol",
+        source: "paths",
+        "source-layer": "paths",
+        minzoom: LADDER_SIGN_MIN_Z,
+        filter: LADDER_FILTER,
+        layout: {
+          "symbol-placement": "line-center",
+          "icon-image": LADDER_SIGN.name,
+          "icon-rotation-alignment": "viewport",
+          "icon-padding": LADDER_SIGN_PADDING
+        }
+      },
+      ["prvky", "Rebríky na chodníkoch", "point", {}]
     );
   }
 
