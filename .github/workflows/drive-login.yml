@@ -26,8 +26,8 @@ name: Maintenance · Drive sign-in
 # The code is valid for a few minutes and only once.
 #
 # A second or third account uploading for the LiDAR and aerial import, when the
-# first meets Drive's daily limit, is signed in the same way with `secret_name`
-# DRIVE_REFRESH_2 or DRIVE_REFRESH_3; share both import folders with it as editor.
+# first meets Drive's daily limit, is signed in the same way, picked in `account`;
+# share both import folders with it as editor.
 
 on:
   workflow_dispatch:
@@ -37,11 +37,15 @@ on:
         required: false
         default: ""
         type: string
-      secret_name:
-        description: "Which secret to write the token to (DRIVE_REFRESH_2 or _3: an extra uploading account)"
-        required: false
-        default: DRIVE_REFRESH
-        type: string
+      account:
+        description: "Which account signs in (its token goes to the secret in brackets)"
+        required: true
+        default: "Main account (DRIVE_REFRESH)"
+        type: choice
+        options:
+          - "Main account (DRIVE_REFRESH)"
+          - "Second uploading account (DRIVE_REFRESH_2)"
+          - "Third uploading account (DRIVE_REFRESH_3)"
 
 permissions:
   contents: read
@@ -58,6 +62,9 @@ jobs:
     env:
       DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
       DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
+      ACCOUNT: ${{ inputs.account }}
+      # the secret the chosen account's token goes to
+      SECRET: ${{ startsWith(inputs.account, 'Second') && 'DRIVE_REFRESH_2' || startsWith(inputs.account, 'Third') && 'DRIVE_REFRESH_3' || 'DRIVE_REFRESH' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -75,16 +82,18 @@ jobs:
           echo
           echo "$URL"
           echo
-          echo "Sign in with the account that OWNS DMR 5.0 on Drive (for DRIVE_REFRESH_2 or _3, the extra"
-          echo "uploading account) and allow access."
+          echo "Signing in: $ACCOUNT. For the main account sign in with the account that"
+          echo "OWNS DMR 5.0 on Drive, otherwise with the extra uploading account; allow access."
           echo "The browser then ends on http://127.0.0.1:8731/?code=… , which has"
           echo "nothing to open – that's right. Copy the whole address from the address"
           echo "bar and run this workflow again with it in the 'code' field."
           {
             echo "## Sign in to Drive"
             echo
+            echo "Signing in: **$ACCOUNT**."
+            echo
             echo "1. Open **[this link]($URL)** and sign in with the account that **owns** DMR 5.0 on Drive"
-            echo "   (for \`DRIVE_REFRESH_2\` or \`_3\`, the extra uploading account)."
+            echo "   for the main account, otherwise with the extra uploading account."
             echo "2. Click past the unverified app via “Advanced → Go to … (unsafe)”."
             echo "3. The browser ends on \`http://127.0.0.1:8731/?code=…\`,"
             echo "   which has nothing to open – **that's right**. Copy the whole address from the address bar."
@@ -125,18 +134,17 @@ jobs:
         if: ${{ inputs.code != '' }}
         env:
           GH_TOKEN: ${{ secrets.DRIVE_PAT }}
-          NAME: ${{ inputs.secret_name }}
         run: |
           set -euo pipefail
           # on stdin from a file – not an argument or `echo`, so the value shows
           # neither in `set -x` nor in the process list
-          gh secret set "$NAME" --repo "$GITHUB_REPOSITORY" < refresh-token.txt
-          echo "Secret $NAME is set ✓"
+          gh secret set "$SECRET" --repo "$GITHUB_REPOSITORY" < refresh-token.txt
+          echo "Secret $SECRET is set ✓"
 
       # checked by the same code the whole pipeline signs in with; the token comes
       # from the file – a secret doesn't show in a run already going
       - name: Check the account can read
-        if: ${{ inputs.code != '' && inputs.secret_name == 'DRIVE_REFRESH' }}
+        if: ${{ inputs.code != '' && env.SECRET == 'DRIVE_REFRESH' }}
         env:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
           DMR5_FOLDER: ${{ vars.DMR5_FOLDER }}
@@ -148,7 +156,7 @@ jobs:
       # and the other half: the cache is saved on Drive, so the token must write
       # too; a readonly one looks the same until the cache stops being saved
       - name: Check the account can write too (cache)
-        if: ${{ inputs.code != '' && inputs.secret_name == 'DRIVE_REFRESH' }}
+        if: ${{ inputs.code != '' && env.SECRET == 'DRIVE_REFRESH' }}
         env:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
         run: |
@@ -158,7 +166,7 @@ jobs:
 
       # an extra account only uploads the import, so it needs both import folders and nothing else
       - name: Check an extra account can write the import folders
-        if: ${{ inputs.code != '' && inputs.secret_name != 'DRIVE_REFRESH' }}
+        if: ${{ inputs.code != '' && env.SECRET != 'DRIVE_REFRESH' }}
         env:
           ROOT: ${{ vars.DEM_DRIVE_ROOT || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
           AERIAL_ROOT: ${{ vars.AERIAL_DRIVE_ROOT || '1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam' }}
@@ -179,7 +187,7 @@ jobs:
             echo "## What's left to do"
             echo
             if [ '${{ steps.save.outcome }}' = 'success' ]; then
-              echo "The token is in the \`${{ inputs.secret_name }}\` secret; nothing of it stayed in this run's log."
+              echo "The token is in the \`$SECRET\` secret; nothing of it stayed in this run's log."
               echo
               echo "1. **Delete the \`DRIVE_PAT\` secret** – it's no longer needed and it can write secrets."
               echo "2. Try \`Data · DMR 5.0\` in *probe only* mode: the *Drive sign-in*"
@@ -188,7 +196,7 @@ jobs:
               echo "   and can write to the cache folder. Without writing the cache isn't saved"
               echo "   and the build recomputes everything – then run this sign-in again."
             else
-              echo "**The token wasn't saved** – the \`${{ inputs.secret_name }}\` secret is as it was."
+              echo "**The token wasn't saved** – the \`$SECRET\` secret is as it was."
               echo "The reason is in the log above. Google's code is one-time, so"
               echo "start the sign-in again (a run without \`code\`)."
             fi
