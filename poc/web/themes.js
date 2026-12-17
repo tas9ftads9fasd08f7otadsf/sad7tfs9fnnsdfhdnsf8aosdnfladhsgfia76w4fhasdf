@@ -3674,7 +3674,7 @@ export const ROUTE_SLOTS = 6;
 
 /** Mapy.com shows a via ferrata from its z14. */
 /** Scree's stones: tile px, opacity and the zoom they fade in by. */
-export const SCREE_PATTERN = { id: "rocks", color: "rockPattern", size: 11, weight: 1.1, opacity: 0.4, from: 13 };
+export const SCREE_PATTERN = { id: "stones", color: "rockPattern", size: 26, weight: 1, opacity: 0.5, from: 13 };
 
 export const VIA_FERRATA_MIN_Z = 13;
 
@@ -4156,7 +4156,7 @@ export function buildStyle({
     // a lúkou. Dlaždica sa zadáva v pixeloch obrazovky, takže sa vzor so
     // zoomom nezväčšuje; 26 px vyzeralo ako dlažba. Počítané skalné plochy
     // z DEM vzor zámerne nemajú: to je stena, nie sypké kamene.
-    // 719 Mapy's scree is lighter, its stones bigger and fewer
+    // 719 Mapy's scree is lighter; 724 its stones are solid hooks, commas and bars
     ["rock", "Skaly a suť", ["rock", "scree", "bare_rock"], "rock", 1, SCREE_PATTERN],
     ["sand", "Piesok", ["sand", "beach"], "sand", 1],
     ["ice", "Ľadovec", ["ice", "glacier"], "ice", 1]

@@ -17,6 +17,8 @@
 const seg = (ax, ay, bx, by) => ({ t: "s", ax, ay, bx, by });
 const dot = (cx, cy, r) => ({ t: "d", cx, cy, r });
 const ring = (cx, cy, r) => ({ t: "r", cx, cy, r });
+/** A filled bar with round ends, `r` its half-width in tile units. */
+const capsule = (ax, ay, bx, by, r) => ({ t: "c", ax, ay, bx, by, r });
 
 /** Lomená čiara ako séria úsečiek. */
 const poly = (pts) => {
@@ -26,6 +28,53 @@ const poly = (pts) => {
   }
   return out;
 };
+
+/** A fixed pseudo-random sequence, so the tile is the same in the browser and the sprite. */
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** One of Mapy's scree stones around (x, y): a dot, bar, comma, hook or three-legged stone. */
+function stone(kind, x, y, angle, len, r) {
+  const at = (a, d) => [x + Math.cos(angle + a) * d, y + Math.sin(angle + a) * d];
+  const bar = ([ax, ay], [bx, by], w = r) => capsule(ax, ay, bx, by, w);
+  if (kind === 0) return [capsule(x, y, x, y, r * 1.5)];
+  if (kind === 1) return [bar(at(0, len / 2), at(Math.PI, len / 2))];
+  if (kind === 2) return [bar(at(Math.PI, len / 2), [x, y], r * 1.3), bar([x, y], at(0.8, len / 2))];
+  if (kind === 3) {
+    const arc = [-1.2, -0.4, 0.4, 1.2].map((a) => [x + Math.cos(angle + a) * len / 2,
+      y + Math.sin(angle + a) * len / 2]);
+    return [bar(arc[0], arc[1]), bar(arc[1], arc[2]), bar(arc[2], arc[3])];
+  }
+  return [0, 2.1, 4.2].map((a) => bar([x, y], at(a, len / 2.4)));
+}
+
+/** Mapy's scree: mostly hooks and commas of mixed sizes, none touching, across the seams too. */
+function stones() {
+  const rnd = seeded(719);
+  const placed = [];
+  const torus = (a, b) => Math.hypot(...[0, 1].map((k) => {
+    const d = Math.abs(a[k] - b[k]);
+    return Math.min(d, 1 - d);
+  }));
+  for (let tries = 0; placed.length < 34 && tries < 20000; tries++) {
+    const p = [rnd(), rnd()];
+    if (placed.every((q) => torus(p, q) >= 0.15)) placed.push(p);
+  }
+  // dot, bar, comma, hook, three-legged: Mapy's share of each
+  const kinds = [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4];
+  return placed.flatMap(([x, y]) => {
+    const size = 0.7 + rnd() * 0.6;
+    return stone(kinds[Math.floor(rnd() * kinds.length)], x, y, rnd() * 2 * Math.PI,
+      0.13 * size, 0.029 * Math.sqrt(size));
+  });
+}
 
 /**
  * Vzory pre plochy aj línie. `shapes` sú v jednotkovej dlaždici,
@@ -112,6 +161,13 @@ export const PATTERNS = [
       ...poly([[0.90, -0.01], [0.90, 0.08], [0.80, 0.14], [0.75, 0.03],
                [0.79, -0.07], [0.90, -0.01]])
     ]
+  },
+  {
+    // 724 Mapy's scree: solid stones of five shapes, where `rocks` draws ringed pebbles
+    id: "stones",
+    label: "Kamene (suť ako Mapy)",
+    scatter: true,
+    shapes: stones()
   },
   {
     id: "scales",
@@ -390,8 +446,9 @@ export function renderPattern(spec, pixelRatio = 1) {
           for (let oy = -1; oy <= 1 && !inside; oy++) {
             for (let ox = -1; ox <= 1 && !inside; ox++) {
               for (const shape of def.shapes) {
-                if (shape.t === "s") {
-                  if (distSegment(px, py, shape, ox, oy) <= halfWidth) inside = true;
+                if (shape.t === "s" || shape.t === "c") {
+                  const w = shape.t === "c" ? shape.r : halfWidth;
+                  if (distSegment(px, py, shape, ox, oy) <= w) inside = true;
                 } else {
                   const d = Math.hypot(px - shape.cx - ox, py - shape.cy - oy);
                   if (shape.t === "d" ? d <= shape.r : Math.abs(d - shape.r) <= halfWidth) {
