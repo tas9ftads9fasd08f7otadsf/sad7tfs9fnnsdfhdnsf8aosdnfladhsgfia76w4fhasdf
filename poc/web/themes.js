@@ -3672,6 +3672,9 @@ export const EURO_NETWORK = "e-road";
 export const ROUTE_SLOTS = 6;
 
 /** Mapy.com shows a via ferrata from its z14. */
+/** Scree's stones: tile px, opacity and the zoom they fade in by. */
+export const SCREE_PATTERN = { id: "rocks", color: "rockPattern", size: 11, weight: 1.1, opacity: 0.4, from: 13 };
+
 export const VIA_FERRATA_MIN_Z = 13;
 /** Dot diameter by zoom: Mapy's dots are 2.5 px at its z17. */
 export const VIA_FERRATA_DOT = [[13, 1.6], [16, 2.5], [20, 5]];
@@ -4142,8 +4145,8 @@ export function buildStyle({
     // a lúkou. Dlaždica sa zadáva v pixeloch obrazovky, takže sa vzor so
     // zoomom nezväčšuje; 26 px vyzeralo ako dlažba. Počítané skalné plochy
     // z DEM vzor zámerne nemajú: to je stena, nie sypké kamene.
-    ["rock", "Skaly a suť", ["rock", "scree", "bare_rock"], "rock", 1,
-     { id: "rocks", color: "rockPattern", size: 9, weight: 1.1, opacity: 0.45, from: 13 }],
+    // 719 Mapy's scree is lighter, its stones bigger and fewer
+    ["rock", "Skaly a suť", ["rock", "scree", "bare_rock"], "rock", 1, SCREE_PATTERN],
     ["sand", "Piesok", ["sand", "beach"], "sand", 1],
     ["ice", "Ľadovec", ["ice", "glacier"], "ice", 1]
   ];
