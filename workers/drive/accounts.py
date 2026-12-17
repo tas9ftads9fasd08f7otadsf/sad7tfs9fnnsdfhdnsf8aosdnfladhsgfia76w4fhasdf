@@ -51,17 +51,21 @@ def from_env(env=None, kept=None):
 
 
 def uploaded_since(creds, since):
-    """Bytes of the files the account made since `since`: what counts against its daily limit."""
+    """Bytes of the files the account put on Drive since `since`: what counts against its daily limit."""
+    # a file in a shared drive belongs to the drive, so the uploader is its last modifier
     stamp = since.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-    q = f"'me' in owners and createdTime > '{stamp}' and mimeType != '{folder.FOLDER_MIME}'"
+    q = f"createdTime > '{stamp}' and mimeType != '{folder.FOLDER_MIME}'"
     total, page = 0, ""
     while True:
         path = (
-            f"/drive/v3/files?q={urllib.parse.quote(q)}&spaces=drive&pageSize=1000"
-            f"&fields=nextPageToken,files(size)" + (f"&pageToken={urllib.parse.quote(page)}" if page else "")
+            f"/drive/v3/files?q={urllib.parse.quote(q)}&corpora=allDrives&includeItemsFromAllDrives=true"
+            "&supportsAllDrives=true&pageSize=1000&fields=nextPageToken,files(size,ownedByMe,lastModifyingUser(me))"
+            + (f"&pageToken={urllib.parse.quote(page)}" if page else "")
         )
         data = auth.api_get(creds, path)
-        total += sum(int(f.get("size") or 0) for f in data.get("files") or [])
+        for f in data.get("files") or []:
+            if f.get("ownedByMe") or (f.get("lastModifyingUser") or {}).get("me"):
+                total += int(f.get("size") or 0)
         page = data.get("nextPageToken") or ""
         if not page:
             return total
