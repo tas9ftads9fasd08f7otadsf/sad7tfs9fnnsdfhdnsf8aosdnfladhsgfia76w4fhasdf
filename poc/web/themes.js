@@ -3677,8 +3677,8 @@ export const ROUTE_SLOTS = 6;
 /** OSM's bare rock, drawn apart from scree with its own pattern. */
 export const BARE_ROCK = ["bare_rock"];
 /** Bare rock's splinters: tile px, opacity and the zoom they fade in by. */
-export const BARE_ROCK_PATTERN = { id: "rock-flecks", color: "rockPattern", size: 40, weight: 1, opacity: 0.6, from: 13 };
-export const SCREE_PATTERN = { id: "stones", color: "rockPattern", size: 26, weight: 1, opacity: 0.5, from: 13 };
+export const BARE_ROCK_PATTERN = { id: "rock-flecks", color: "rockPattern", size: 120, weight: 1, opacity: 0.6, from: 13 };
+export const SCREE_PATTERN = { id: "stones", color: "rockPattern", size: 78, weight: 1, opacity: 0.5, from: 13 };
 
 export const VIA_FERRATA_MIN_Z = 13;
 

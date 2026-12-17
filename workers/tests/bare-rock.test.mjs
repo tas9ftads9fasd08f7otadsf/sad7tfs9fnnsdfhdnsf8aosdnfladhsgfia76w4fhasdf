@@ -62,14 +62,14 @@ test("726 bare rock's ground follows scree's by day and night, far out too", () 
   }
 });
 
-test("726 the splinters are filled, run up and down, cover about Mapy's share, the same everywhere", () => {
+test("727 the splinters are filled, run up and down, cover about Mapy's share, the same everywhere", () => {
   const shapes = PATTERNS.find((p) => p.id === "rock-flecks").shapes;
   assert.ok(shapes.every((sh) => sh.t === "c"));
   const along = (k) => shapes.reduce((sum, sh) => sum + Math.abs(sh[`b${k}`] - sh[`a${k}`]), 0);
   assert.ok(along("y") > 2 * along("x"), "splinters stand, they don't lie");
   for (const r of [1, 2]) {
-    const a = renderPattern({ id: "rock-flecks", color: "#000000", size: 40 }, r);
-    assert.deepEqual(a.data, renderPattern({ id: "rock-flecks", color: "#000000", size: 40 }, r).data);
+    const a = renderPattern({ id: "rock-flecks", color: "#000000", size: 120 }, r);
+    assert.deepEqual(a.data, renderPattern({ id: "rock-flecks", color: "#000000", size: 120 }, r).data);
     let ink = 0;
     for (let i = 3; i < a.data.length; i += 4) ink += a.data[i] / 255;
     const cover = ink / (a.width * a.height);
