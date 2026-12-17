@@ -1193,6 +1193,20 @@ manifest balíka ho dá do `regions.<pohorie>.eaws` a katalóg do
 `mountains.ranges.<pohorie>.eaws` (`"SK-02"`) – appka tak k pohoriu nájde
 lavínovú predpoveď toho istého id, aké má bulletin Lavíny.sk.
 
+**Lavínová predpoveď a výškové pásma pohoria.** Manifest a katalóg dajú pohoriu s `eaws`
+aj `bulletin`, adresu jeho vlastnej predpovede: „Data · avalanche bulletin“ okrem
+`bulletin.json` zapíše každý mikroregión zvlášť do `bulletins/<id>.json` (tá istá
+kolekcia CAAML v6, len bulletiny, ktoré ho menujú, a ich zdroje; mikroregión, ktorý už
+žiadny platný bulletin nemenuje, si súbor nechá prázdny). Pohorie si tak stiahne len
+svoju predpoveď, nie 2,7 MB celej Európy. `workers/mountain/avalanche.py` vloží do
+balíka `boundaries` vrstvu `avalanche_elevation`
+(`tiles/<pohorie>-avalanche-elevation.geojson`): mikroregión rozdelený na pásma `low`
+a `high` pri výškovej čiare EAWS (`elevation_line`, v Tatrách 1 800 m), tak ako ich
+publikuje regions.avalanches.org v `SK_micro-regions_elevation.geojson.json`, ktorý je
+v `config/eaws/` vedľa tvarov mikroregiónov (adresa a hash v `source.json`). Predpoveď
+hodnotí nebezpečenstvo zvlášť nad a pod touto čiarou (`treeline`), a tak pásma ukážu,
+kde ktoré platí.
+
 **Okraj pohoria** je tvar jeho mikroregiónu (`eaws`). Tvary sú v repozitári
 v [`config/eaws/`](../config/eaws/) (`SK_micro-regions.geojson.json` tak, ako ho
 publikuje regions.avalanches.org, názvy `sk-names.json`, odkiaľ a z ktorého dňa
