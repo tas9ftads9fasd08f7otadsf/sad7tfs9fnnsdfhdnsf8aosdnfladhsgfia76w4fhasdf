@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "SI-1",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "aa696b04-ea5e-4422-a7b8-c4221d489fee",
+   "bulletinID": "c56efcdc-5467-46d2-80bf-0c46d3b6b0c0",
    "lang": "sl",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -86,46 +86,59 @@
     {
      "regionID": "SI-4",
      "name": "Savinjske Alpe in Koroška"
+    },
+    {
+     "regionID": "SI-8",
+     "name": "Vzhodne Julijske Alpe"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "1800"
-     },
-     "validTimePeriod": "later"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "1800"
-     },
-     "validTimePeriod": "later"
+     "mainValue": "considerable",
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "new_snow",
+     "problemType": "wind_slab",
      "aspects": [
-      "NE",
       "SE",
-      "N",
-      "E",
+      "NE",
       "S",
+      "E",
       "NW",
+      "W",
       "SW",
-      "W"
+      "N"
      ],
      "elevation": {
       "lowerBound": "1800"
      },
-     "validTimePeriod": "later",
-     "dangerRatingValue": "moderate",
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "SE",
+      "NE",
+      "S",
+      "E",
+      "NW",
+      "W",
+      "SW",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "loose"
@@ -133,24 +146,25 @@
      }
     },
     {
-     "problemType": "wind_slab",
+     "problemType": "wet_snow",
      "aspects": [
-      "NE",
       "SE",
-      "N",
-      "E",
+      "NE",
       "S",
+      "E",
       "NW",
-      "W"
+      "W",
+      "SW",
+      "N"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "upperBound": "1800"
      },
-     "validTimePeriod": "later",
-     "dangerRatingValue": "moderate",
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
-       "avalancheType": "slab"
+       "avalancheType": "loose"
       }
      }
     }
@@ -159,25 +173,25 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
-     "highlights": "Sneženje se bo nadaljevalo, v noči na soboto se bo meja sneženja spet nekoliko spustila, padlo bo še pol metra snega. Nevarnost plazov se bo še povečala. Sneženje se bo verjetno nadaljevalo tudi v nedeljo, meja sneženja se bo dvignila nad višino 2000 m. Nevarnost plazov bo ostala povečana."
+     "highlights": "Trenutno kaže, da bo vremensko in plazovno dogajanje najbolj intenzivno v nedeljo - obilne padavine, še močnejši veter in še višja meja sneženja. V primeru uresničitve tega scenarija se bo nevarnost snežnih plazov v nedeljo čez dan ŠE POVEČALA."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Precej novega snega na vrhovih",
-    "comment": "Nad višino meje sneženja se bodo naravno prožili plazovi suhega nesprijetega snega, ki bodo večinoma srednje veliki. Ob prečkanju snežnih zametov lahko posameznik sproži srednje velik plaz sprijetega snega."
+    "highlights": "Nevarnost plazov se povečuje",
+    "comment": "Nad 1800 m je pričakovano naravno proženje plazov suhega snega, ki so lahko tudi veliki. Novi snežni zameti so nestabilni in jih zlahka preobremenimo, zaradi močnih padavin pa jih je tudi težko opaziti. Pod mejo sneženja je pričakovano naravno proženje srednje velikih plazov mokrega snega."
    },
    "snowpackStructure": {
-    "comment": "Za ta čas je snega v gorah malo. Prisotne so izrazite razlike med prisojami in osojami. Na prisojah se sneg drži tam, kjer je zapadel že zgodaj v sezoni, torej nad 2000 m. Nižje ga večinoma ni več. Izjema so grape, v katere je sneg naplazilo ali napihalo. Na prisojah je na vrhu snežne odeje hrapav sren. Na osojah sneg leži do nižje višine in je v veliki meri osrežen, ponekod je površina zbita zaradi delovanja vetra.\nV petek čez dan bo padlo do 30 cm snega, veter bo gradil zamete. Nov sneg bo ponekod v osojah padel na nesprijeto, šibko osreženo snežno odejo."
+    "comment": "Nad 1800 m je padlo okoli 20 cm novega snega. Snežilo je do približno 1600 m, ponekod v zatišnih dolinah še niže. Ves čas piha močan jugozahodnik-jugo, ki sneg prenaša, gradi snežne zamete in opasti. Nov sneg se v osojah visokogorja odlaga na tanko staro snežno odejo, v kateri so stare šibke plasti. Do sobotnega večera bo nad 1800 m padlo še več kot 50 cm novega snega. Pod mejo sneženja se bo tanka snežna odeja prepojila z vodo."
    },
    "weatherForecast": {
-    "comment": "V prvem delu noči na petek se bo povsod pooblačilo. V petek zjutraj se bodo pojavile padavine, nad 1600 m bo snežilo. Sredi dneva se bo meja sneženja dvignila na 1800 m. Pihal bo zmeren jugozahodnik, ki se bo popoldne krepil. Gore bodo v oblakih."
+    "comment": "Intenziteta padavin se bo v 1. polovici noči na soboto nekoliko zmanjšala, proti jutru pa se bodo padavine spet okrepile. V soboto bo oblačno in megleno z močnimi padavinami, meja sneženja bo na okoli 1600 m. Pihal bo močan jugozahodnik-jugo. Popoldne se bodo padavine prehodno umirile, morda za kratek čas ponehale."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18"
+     "mainDate": "2026-12-19"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -195,21 +209,22 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Ziemlich viel Neuschnee auf den Gipfeln",
-      "comment": "Oberhalb der Schneefallgrenze kommt es zu natürlichen Lawinen aus trockenem, nicht verfestigtem Schnee, die überwiegend mittelgroß sein werden. Beim Überqueren von Schneeverwehungen kann eine einzelne Person eine mittelgroße Lawine aus verfestigtem Schnee auslösen."
+      "highlights": "Die Lawinengefahr nimmt zu",
+      "comment": "Oberhalb von 1800 m ist mit einer natürlichen Auslösung von Trockenschneelawinen zu rechnen, die auch groß sein können. Neue Schneeverwehungen sind instabil und können leicht überlastet werden; aufgrund starker Niederschläge sind sie zudem schwer zu erkennen. Unterhalb der Schneefallgrenze ist mit natürlichen Abgängen mittelgroßer Nassschneelawinen zu rechnen."
      },
      "snowpackStructure": {
-      "comment": "Für diese Jahreszeit liegt in den Bergen nur wenig Schnee. Es gibt deutliche Unterschiede zwischen den Sonnen- und Schattenhängen. An den Sonnenhängen bleibt der Schnee dort liegen, wo er bereits früh in der Saison gefallen ist, also oberhalb von 2000 m. Weiter unten ist er größtenteils nicht mehr vorhanden. Eine Ausnahme bilden die Geröllhalden, in die der Schnee hineingeschoben oder hineingeweht wurde. An den Sonnenhängen liegt auf der Schneeoberfläche eine raue Kruste. An den Schattenhängen reicht der Schnee bis in tiefere Lagen und ist weitgehend abgefräst; stellenweise ist die Oberfläche durch Windeinwirkung verdichtet.\nAm Freitag wird tagsüber bis zu 30 cm Schnee fallen, der Wind wird Verwehungen bilden. Der Neuschnee wird stellenweise auf den Nordhängen auf eine nicht verfestigte, schwach verwehte Schneedecke fallen."
+      "comment": "Oberhalb von 1800 m sind etwa 20 cm Neuschnee gefallen. Es hat bis auf etwa 1600 m geschneit, stellenweise in windgeschützten Tälern sogar noch tiefer. Es weht durchgehend ein starker Südwest- bis Südwind, der den Schnee verweht und Schneeverwehungen sowie Schneewälle bildet. Der Neuschnee lagert sich in den Windschattenlagen des Hochgebirges auf einer dünnen alten Schneedecke ab, in der sich alte, schwache Schichten befinden. Bis Samstagabend werden oberhalb von 1800 m noch mehr als 50 cm Neuschnee fallen. Unterhalb der Schneefallgrenze wird die dünne Schneedecke mit Wasser durchtränkt sein."
      },
      "weatherForecast": {
-      "comment": "In der ersten Hälfte der Nacht zum Freitag wird es überall bewölkt. Am Freitagmorgen kommt es zu Niederschlägen, oberhalb von 1600 m schneit es. Gegen Mittag wird die Schneefallgrenze auf 1800 m ansteigen. Es weht ein mäßiger Südwestwind, der am Nachmittag an Stärke zunimmt. Die Berge liegen in den Wolken."
+      "comment": "Die Niederschlagsintensität wird in der ersten Hälfte der Nacht zum Samstag etwas nachlassen, gegen Morgen werden die Niederschläge jedoch wieder zunehmen. Am Samstag ist es bewölkt und neblig mit starken Niederschlägen, die Schneefallgrenze liegt bei etwa 1600 m. Es weht ein starker Südwest- bis Südwind. Am Nachmittag lassen die Niederschläge vorübergehend nach und hören möglicherweise für kurze Zeit ganz auf."
      },
      "tendency": [
       {
-       "highlights": "Der Schneefall wird anhalten, in der Nacht auf Samstag wird die Schneefallgrenze wieder etwas sinken, es wird noch ein halber Meter Schnee fallen. Die Lawinengefahr wird weiter zunehmen. Der Schneefall wird voraussichtlich auch am Sonntag anhalten, die Schneefallgrenze wird sich auf über 2000 m erheben. Die Lawinengefahr bleibt erhöht."
+       "highlights": "Derzeit deutet alles darauf hin, dass die Wetter- und Lawinenlage am Sonntag am intensivsten sein wird – mit starken Niederschlägen, noch stärkerem Wind und einer noch höheren Schneefallgrenze. Sollte dieses Szenario eintreten, wird die Lawinengefahr am Sonntag tagsüber NOCH WEITER ANSTEIGEN."
       }
      ],
      "regions": {
+      "SI-8": "Östliche Julische Alpen",
       "SI-3": "Steiner Alpen",
       "SI-4": "Kamnik-Savinja-Alpen",
       "SI-1": "Westliche Karawanken",
@@ -218,21 +233,22 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Quite a lot of fresh snow on the peaks",
-      "comment": "Above the snow line, avalanches of dry, unconsolidated snow will occur naturally; these will mostly be of medium size. When crossing snowdrifts, an individual may trigger a medium-sized avalanche of consolidated snow."
+      "highlights": "The risk of landslides is increasing",
+      "comment": "Above 1,800 m, natural triggering of dry-snow avalanches is expected; these may be large. New snowdrifts are unstable and can easily be overloaded; heavy snowfall also makes them difficult to spot. Below the snow line, natural triggering of medium-sized wet-snow avalanches is expected."
      },
      "snowpackStructure": {
-      "comment": "There is little snow in the mountains at this time of year. There are marked differences between the sunny and shaded slopes. On the sunny slopes, snow remains where it fell early in the season, i.e. above 2,000 metres. Lower down, it has mostly disappeared. The exception is in gullies, where snow has been blown or drifted in. On the sunny slopes, the top of the snowpack consists of rough, granular snow. On the north-facing slopes, the snow lies at lower altitudes and is largely compacted; in some places, the surface is hardened by the wind.\nOn Friday, up to 30 cm of snow will fall during the day, and the wind will form snowdrifts. In some places on the leeward slopes, the new snow will fall onto an unconsolidated, weakly compacted snowpack."
+      "comment": "Above 1,800 m, around 20 cm of fresh snow has fallen. It snowed down to around 1,600 m, and in some sheltered valleys even lower. A strong south-westerly to southerly wind is blowing continuously, drifting the snow and forming snowdrifts and cornices. In the high-altitude valleys, the new snow is settling on a thin layer of old snow, which contains old, weak layers. By Saturday evening, more than 50 cm of fresh snow will have fallen above 1,800 m. Below the snow line, the thin snowpack will become saturated with water."
      },
      "weatherForecast": {
-      "comment": "During the early hours of Friday, it will become cloudy everywhere. On Friday morning, there will be precipitation; above 1,600 metres, it will snow. By midday, the snow line will rise to 1,800 metres. A moderate south-westerly wind will blow, strengthening in the afternoon. The mountains will be shrouded in cloud."
+      "comment": "The intensity of the rainfall will decrease slightly during the first half of the night on Saturday, but it will pick up again towards morning. On Saturday, it will be cloudy and foggy with heavy rainfall; the snow line will be at around 1,600 metres. A strong south-westerly to southerly wind will blow. In the afternoon, the rainfall will temporarily ease off and may even stop for a short while."
      },
      "tendency": [
       {
-       "highlights": "Snowfall will continue; during the night leading into Saturday, the snow line will drop slightly again, and a further half a metre of snow is expected. The risk of avalanches will increase further. Snowfall is likely to continue on Sunday as well, with the snow line rising above 2,000 metres. The risk of avalanches will remain high."
+       "highlights": "It currently appears that the weather and avalanche conditions will be at their most severe on Sunday – with heavy rainfall, even stronger winds and an even higher snow line. Should this scenario materialise, the risk of avalanches will INCREASE FURTHER during the day on Sunday."
       }
      ],
      "regions": {
+      "SI-8": "Eastern Julian Alps",
       "SI-3": "Kamnik Alps",
       "SI-4": "Savinja Alps and Carinthia",
       "SI-1": "Western Karawanks",
@@ -241,21 +257,22 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "C'è parecchia neve fresca sulle cime",
-      "comment": "Al di sopra del limite della neve, si verificheranno valanghe naturali di neve asciutta e non compatta, per lo più di medie dimensioni. Attraversando i cumuli di neve, una persona può provocare una valanga di medie dimensioni di neve compatta."
+      "highlights": "Il rischio di frane è in aumento",
+      "comment": "Al di sopra dei 1800 m sono previste valanghe naturali di neve asciutta, che potrebbero anche essere di grandi dimensioni. I nuovi cumuli di neve sono instabili e possono essere facilmente sovraccaricati; inoltre, a causa delle forti precipitazioni, sono difficili da individuare. Al di sotto del limite della neve è previsto lo scivolamento naturale di valanghe di neve bagnata di medie dimensioni."
      },
      "snowpackStructure": {
-      "comment": "In questo periodo c'è poca neve in montagna. Si notano notevoli differenze tra i versanti esposti al sole e quelli in ombra. Sui versanti esposti al sole la neve si mantiene dove è caduta all’inizio della stagione, ovvero sopra i 2000 m. A quote inferiori, per lo più non ce n’è più. Fanno eccezione i canaloni, nei quali la neve è stata trasportata o accumulata dal vento. Sui versanti esposti al sole, la superficie del manto nevoso è ricoperta da una crosta irregolare. Sui versanti in ombra la neve si estende fino a quote più basse ed è in gran parte smussata; in alcuni punti la superficie è compattata dall’azione del vento.\nVenerdì, durante il giorno, cadranno fino a 30 cm di neve e il vento formerà cumuli. La neve fresca cadrà in alcuni punti sui versanti esposti al vento su un manto nevoso non consolidato e poco compattato."
+      "comment": "Sopra i 1800 m sono caduti circa 20 cm di neve fresca. Ha nevicato fino a circa 1600 m, in alcuni punti nelle valli riparate anche più in basso. Soffia costantemente un forte vento da sud-ovest-sud che trasporta la neve, formando cumuli e cumuli di neve. La neve fresca si deposita nei versanti dell'alta montagna su un sottile manto nevoso preesistente, in cui sono presenti vecchi strati fragili. Entro sabato sera, sopra i 1800 m cadranno ancora più di 50 cm di neve fresca. Al di sotto del limite della neve, il sottile manto nevoso si impregnerà d’acqua."
      },
      "weatherForecast": {
-      "comment": "Nella prima parte della notte di venerdì il cielo si coprirà ovunque. Venerdì mattina sono previste precipitazioni; al di sopra dei 1600 m nevicherà. A metà giornata il limite delle nevicate si innalzerà a 1800 m. Soffierà un vento moderato da sud-ovest, che nel pomeriggio si intensificherà. Le montagne saranno avvolte dalle nuvole."
+      "comment": "L'intensità delle precipitazioni diminuirà leggermente nella prima metà della notte di sabato, ma verso mattina le precipitazioni si intensificheranno nuovamente. Sabato il cielo sarà nuvoloso e nebbioso con piogge intense; il limite della neve si attesterà intorno ai 1600 m. Soffierà un forte vento da sud-ovest-sud. Nel pomeriggio le precipitazioni si attenueranno temporaneamente, forse cessando per un breve periodo."
      },
      "tendency": [
       {
-       "highlights": "Le nevicate proseguiranno; nella notte tra venerdì e sabato il limite delle nevicate scenderà nuovamente di qualche metro e cadrà ancora mezzo metro di neve. Il pericolo di valanghe aumenterà ulteriormente. Le nevicate proseguiranno probabilmente anche domenica, con il limite delle nevicate che si innalzerà oltre i 2000 m. Il pericolo di valanghe rimarrà elevato."
+       "highlights": "Al momento sembra che le condizioni meteorologiche e il rischio di valanghe raggiungeranno il picco domenica: precipitazioni abbondanti, venti ancora più forti e una quota di neve ancora più alta. Se questo scenario dovesse verificarsi, il pericolo di valanghe domenica durante il giorno AUMENTERÀ ULTERIORMENTE."
       }
      ],
      "regions": {
+      "SI-8": "Alpi Giulie orientali",
       "SI-3": "Alpi di Kamnik",
       "SI-4": "Alpi di Savinja e Carinzia",
       "SI-1": "Caravanche occidentali",

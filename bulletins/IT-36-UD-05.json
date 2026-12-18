@@ -1,0 +1,254 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-18T17:40:56Z",
+ "region": "IT-36-UD-05",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-36-aineva-friuli-venezia-giulia",
+   "name": "AINEVA Friuli Venezia Giulia",
+   "provider": "AINEVA Friuli Venezia Giulia",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-36"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "6e5f3de0-e739-464e-87b0-f7433fc82d82",
+   "lang": "it",
+   "publicationTime": "2026-12-18T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-36-PN-01",
+     "name": "PREALPI CARNICHE OCCIDENTALI"
+    },
+    {
+     "regionID": "IT-36-PN-02",
+     "name": "PRALPI CARNICHE ORIENTALI"
+    },
+    {
+     "regionID": "IT-36-UD-01",
+     "name": "ALPI CARNICHE OCCIDENTALI"
+    },
+    {
+     "regionID": "IT-36-UD-02",
+     "name": "ALPI CARNICHE ORIENTALI"
+    },
+    {
+     "regionID": "IT-36-UD-05",
+     "name": "PREALPI GIULIE"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "W",
+      "E",
+      "NE",
+      "S",
+      "SW",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 3
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "NE",
+      "S",
+      "SW",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 3
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-19T23:00:00Z",
+      "endTime": "2026-12-20T23:00:00Z"
+     },
+     "highlights": "Abbondanti nevicate al di sopra dei 2000 m circa."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Aumento del pericolo di valanghe. Nelle regioni più colpite dalle precipitazioni, i punti pericolosi sono più frequenti.",
+    "comment": "In alcune regioni cadranno sino a 70 cm di neve. Soprattutto nelle regioni più colpite dalle precipitazioni sono possibili valanghe di dimensioni grandi e molto grandi. Esse possono coinvolgere il manto di neve vecchia. Con neve fresca e vento si formeranno accumuli di neve ventata. Essi sono con il cattivo tempo appena individuabili. Particolarmente insidiosi sono i punti dove nel manto di neve vecchia sono presenti strati deboli. Le valanghe possono in molti punti distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali. Le escursioni richiedono esperienza nella valutazione del pericolo di valanghe."
+   },
+   "snowpackStructure": {
+    "comment": "La neve fresca e la neve ventata verranno depositate su una sfavorevole superficie del manto di neve vecchia. All'interno del manto nevoso si trovano strati fragili."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-19"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "it-36-aineva-friuli-venezia-giulia"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Friuli Venezia Giulia",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Anstieg der Lawinengefahr. In den Hauptniederschlagsgebieten sind die Gefahrenstellen häufiger.",
+      "comment": "Es fallen gebietsweise bis zu 70 cm Schnee. Vor allem in den Hauptniederschlagsgebieten sind große bis sehr große Lawinen möglich. Sie können im Altschnee anbrechen. Mit Neuschnee und Wind entstehen Triebschneeansammlungen. Sie sind bei der schlechten Sicht kaum zu erkennen. Besonders heikel sind Stellen, wo Schwachstellen im Altschnee vorhanden sind. Lawinen können an vielen Stellen schon von einzelnen Wintersportlern ausgelöst werden. Touren erfordern Erfahrung in der Beurteilung der Lawinengefahr."
+     },
+     "snowpackStructure": {
+      "comment": "Neu- und Triebschnee werden auf eine ungünstige Altschneeoberfläche abgelagert. In der Schneedecke sind Schwachschichten vorhanden."
+     },
+     "tendency": [
+      {
+       "highlights": "Ergiebiger Schneefall oberhalb von rund 2000 m."
+      }
+     ],
+     "regions": {
+      "IT-36-PN-02": "PRALPI CARNICHE ORIENTALI",
+      "IT-36-UD-05": "PREALPI GIULIE",
+      "IT-36-PN-01": "PREALPI CARNICHE OCCIDENTALI",
+      "IT-36-UD-02": "ALPI CARNICHE ORIENTALI",
+      "IT-36-UD-01": "ALPI CARNICHE OCCIDENTALI"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Increase in avalanche danger. In regions exposed to heavier precipitation the avalanche prone locations are more prevalent.",
+      "comment": "In some regions up to 70 cm of snow will fall. In particular in the regions exposed to heavier precipitation large to very large avalanches are possible. They can be triggered in the old snowpack. As a consequence of new snow and wind, wind slabs will form. They are barely recognisable because of the poor visibility. Places where weaknesses exist in the old snowpack are especially precarious. Avalanches can in many places be released, even by a single winter sport participant. Backcountry touring calls for experience in the assessment of avalanche danger."
+     },
+     "snowpackStructure": {
+      "comment": "The new snow and wind slabs will be deposited on the unfavourable surface of an old snowpack. Weak layers exist in the snowpack."
+     },
+     "tendency": [
+      {
+       "highlights": "Heavy snowfall above approximately 2000 m."
+      }
+     ],
+     "regions": {
+      "IT-36-PN-02": "PRALPI CARNICHE ORIENTALI",
+      "IT-36-UD-05": "PREALPI GIULIE",
+      "IT-36-PN-01": "PREALPI CARNICHE OCCIDENTALI",
+      "IT-36-UD-02": "ALPI CARNICHE ORIENTALI",
+      "IT-36-UD-01": "ALPI CARNICHE OCCIDENTALI"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Augmentation du danger d'avalanches. Dans les régions concernées par les précipitations principales les endroits dangereux sont plus fréquents.",
+      "comment": "Il tombe dans certaines régions jusqu'à 70 cm de neige. Des avalanches de grande à très grande taille sont possibles surtout dans les régions concernées par les précipitations principales. Elles peuvent se déclencher dans la neige ancienne. Des accumulations de neige soufflée se forment avec la neige fraîche et le vent. Ils sont à peine identifiables par mauvaise visibilité. Ce sont les zones où des endroits fragiles sont présents dans la neige ancienne qui sont particulièrement délicates. Des avalanches peuvent en de nombreux endroits être déjà déclenchées par un seul amateur de sports d'hiver. Les randonnées demandent une expérience dans l'évaluation du danger d'avalanche."
+     },
+     "snowpackStructure": {
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une surface de neige ancienne défavorable. Dans le manteau neigeux des couches fragiles sont présentes."
+     },
+     "tendency": [
+      {
+       "highlights": "Chutes de neige abondantes au-dessus d'environ 2000 m."
+      }
+     ],
+     "regions": {
+      "IT-36-PN-02": "PRALPI CARNICHE ORIENTALI",
+      "IT-36-UD-05": "PREALPI GIULIE",
+      "IT-36-PN-01": "PREALPI CARNICHE OCCIDENTALI",
+      "IT-36-UD-02": "ALPI CARNICHE ORIENTALI",
+      "IT-36-UD-01": "ALPI CARNICHE OCCIDENTALI"
+     }
+    }
+   }
+  }
+ ]
+}

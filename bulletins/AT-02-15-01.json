@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "AT-02-15-01",
  "languages": [
   "ca",
@@ -10,7 +10,8 @@
   "es",
   "fr",
   "it",
-  "oc"
+  "oc",
+  "sl"
  ],
  "sources": [
   {
@@ -32,7 +33,8 @@
     "es",
     "fr",
     "it",
-    "oc"
+    "oc",
+    "sl"
    ],
    "documents": [
     {
@@ -40,68 +42,71 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
+    },
+    {
+     "language": "sl",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 6
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "1acfd73d-4c70-46ae-81c1-53d03a163386",
+   "bulletinID": "ff2e7934-3fe8-499d-a47d-cacd8cb08bcb",
    "lang": "de",
-   "publicationTime": "2026-12-17T16:30:34Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
-    {
-     "regionID": "AT-02-09",
-     "name": "Kreuzeckgruppe"
-    },
     {
      "regionID": "AT-02-10",
      "name": "Gailtaler Alpen West"
@@ -121,26 +126,34 @@
     {
      "regionID": "AT-02-16",
      "name": "Karnische Alpen – Oisternig"
+    },
+    {
+     "regionID": "AT-07-29-01",
+     "name": "Karnische Alpen Osttirol"
+    },
+    {
+     "regionID": "AT-07-29-02",
+     "name": "Lienzer Dolomiten"
+    },
+    {
+     "regionID": "IT-32-BZ-20",
+     "name": "Sextner Dolomiten"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "1800"
      },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "1800"
      },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
@@ -156,11 +169,11 @@
      "elevation": {
       "lowerBound": "1800"
      },
-     "validTimePeriod": "later",
-     "snowpackStability": "poor",
-     "frequency": "few",
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "many",
      "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -172,22 +185,22 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee."
+     "highlights": "Mit Neuschnee und Wind steigt die Lawinengefahr weiter an. Schwacher Altschnee ist die Hauptgefahr. Mit dem Anstieg der Schneefallgrenze sind am Sonntag vermehrt spontane Lawinen möglich."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee.",
-    "comment": "Mit dem Neuschnee steigt die Lawinengefahr ab dem Mittag allmählich an auf die Stufe 2, \"mäßig\". Schwachschichten im Altschnee können von einzelnen Wintersportlern leicht ausgelöst werden. Die Gefahrenstellen liegen vor allem in Rinnen und Mulden der Expositionen West über Nord bis Ost oberhalb von rund 1800 m. Es sind zunehmend kleine und vereinzelt mittlere Lawinen möglich. Vorsicht vor allem am Nachmittag in den Hauptniederschlagsgebieten. Mit dem Schneefall nimmt die Größe der Gefahrenstellen zu. Risse beim Betreten der Schneedecke sind Alarmzeichen."
+    "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee. Lawinen können leicht ausgelöst werden oder spontan abgehen.",
+    "comment": "Lawinen können verbreitet schon von einzelnen Wintersportlern ausgelöst werden oder spontan abgehen. Sie können im Altschnee ausgelöst werden und vor allem in windgeschützten Lagen mittlere Größe erreichen. Ungünstig sind vor allem Rinnen und Mulden. Fernauslösungen sind möglich.\n\nMit dem Schneefall nimmt die Größe der Gefahrenstellen zu. Wummgeräusche und Risse beim Betreten der Schneedecke sind deutliche Zeichen eines schwachen Schneedeckenaufbaus."
    },
    "snowpackStructure": {
-    "comment": "Es fallen oberhalb von rund 1800 m 15 bis 20 cm Schnee, lokal auch mehr. Der Neuschnee wird vor allem an den Expositionen West über Nord bis Ost oberhalb von rund 1800 m auf eine ungünstige Altschneeoberfläche abgelagert. Die Altschneedecke ist kantig aufgebaut, mit einer lockeren Oberfläche aus Oberflächenreif und kantig aufgebauten Kristallen. Der Wind bläst in Kammlagen mäßig."
+    "comment": "Bisher fielen in den Hauptniederschlagsgebieten mit teils mäßigem Südwestwind 15 cm. Am Samstag kommen verbreitet 20 cm Schnee dazu. Im Osten fallen oberhalb von rund 1800 m lokal bis zu 40 cm Schnee. Der Wind bläst in Kammlagen mäßig.\n\nDer Neuschnee wird vor allem an den Expositionen West über Nord bis Ost oberhalb von rund 1800 m auf eine ungünstige Altschneeoberfläche abgelagert. Der Neuschnee ist gebunden. Die Altschneedecke ist kantig aufgebaut und schwach.\n\nSteile Südhänge: Unterhalb von rund 2100 m liegt nur wenig Schnee. Unter dem Neuschnee ist die Altschneedecke meist stabil."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18"
+     "mainDate": "2026-12-19"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -207,134 +220,170 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Amb la neu recent, augment del perill d'allaus.",
-      "comment": "Amb la neu recent, a partir del migdia el perill d'allaus augmentarà progressivament al grau 2 (moderat). Les capes febles a la neu vella poden ser desencadenades fàcilment al pas d'un sol muntanyenc. Els indrets perillosos es troben sobretot en canals i cubetes oest a est pel nord per sobre dels 1800 m aproximadament. Són possibles cada cop més nombroses allaus de mida petita i, localment, mitjana. Precaució sobretot durant la tarda als sectors més afectats per les precipitacions. Amb la nevada, l'extensió dels indrets perillosos augmentarà. Les fissures que propaguen al passar són senyals d'alarma"
+      "highlights": "Amb la neu recent, augment del perill d'allaus. Les allaus poden desencadenar-se de manera accidental o natural.",
+      "comment": "Les allaus poden en molts indrets ser desencadenades fins i tot al pas d'un sol muntanyenc o de manera natural. Aquestes poden desprendre's per la neu vella i atènyer mides mitjanes sobretot a les zones protegides del vent. Són desfavorables sobretot els vessants tipus canals i cubetes. Són possibles desencadenaments a distància.\n\nAmb la nevada, l'extensió dels indrets perillosos augmentarà. Els \"whumpfs\" i les fissures que propaguen al passar són indicis típics d'una estructura feble del mantell de neu"
      },
      "snowpackStructure": {
-      "comment": "Per sobre d'uns 1800 m cauen de 15 a 20 cm de neu, localment fins i tot més. La neu recent es dipositarà a sobre d'una superfície desfavorable del mantell de neu vella sobretot en orientacions oest a fins a l'est pel nord per sobre dels 1800 m aproximadament. La neu vella s'ha facetat, amb una superfície solta formada per gebre i cristalls facetats. El vent serà, prop de les carenes, moderat."
+      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con el vent amb ratxes moderades el vent del sud-oest, 15 cm. Il sabalto si aggiungeranno in molte aree 20 cm di neve. Al di sopra dei 1800 m circa nelle a l'est cadranno localmente fino a 40 cm di neve. El vent serà, prop de les carenes, moderat.\n\nLa neu recent es dipositarà a sobre d'una superfície desfavorable del mantell de neu vella sobretot en orientacions oest a fins a l'est pel nord per sobre dels 1800 m aproximadament. La neu recent s’ha consolidat. La neu vella s'ha facetat i és feble.\n\nAls vessants inclinats orientats a sud: Per sota dels 2100 m aproximadament només hi ha una mica de neu. Il manto di neve vecchia è quasi sempre stabile sota la neu recent."
      },
      "tendency": [
       {
-       "highlights": "Amb la neu recent, augment del perill d'allaus."
+       "highlights": "Amb la neu recent i el vent, el perill d'allaus augmentarà posteriorment. El problema de capes febles persistents és la principal font de perill. Amb la pujada de la cota de neu, el diumenge són possibles cada cop més nombroses allaus naturals."
       }
      ],
      "regions": {
-      "AT-02-09": "Grup del Kreuzeck",
       "AT-02-14": "Alps càrnics de Lesachtal",
       "AT-02-16": "Alps càrnics d'Oisternig",
-      "AT-02-10": "Alps occidentals de Gailtal",
       "AT-02-15-02": "Alps càrnics de Nassfeld",
-      "AT-02-15-01": "Alps càrnics de Plöckenpass"
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-15-01": "Alps càrnics de Plöckenpass",
+      "AT-07-29-02": "Dolomites de Lienz",
+      "AT-07-29-01": "Alps càrnics Tirol oriental",
+      "IT-32-BZ-20": "Sexten Dolomites"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Increase in avalanche danger as a consequence of the new snow.",
-      "comment": "From midday as a consequence of the new snow there will be a gradual increase in the avalanche danger to level 2 (moderate). Weak layers in the old snowpack can be released easily by individual winter sport participants. The avalanche prone locations are to be found in particular in gullies and bowls in west to north to east facing aspects above approximately 1800 m. An increasing number of small and, in isolated cases, medium-sized avalanches are possible. In the regions exposed to heavier precipitation caution is to be exercised in particular in the afternoon. As a consequence of the snowfall the size of the avalanche prone locations will increase. Shooting cracks when stepping on the snowpack serve as an alarm sign."
+      "highlights": "Increase in avalanche danger as a consequence of the new snow. Avalanches can occur easily or triggered naturally.",
+      "comment": "Avalanches can over a wide area be released, even by a single winter sport participant or triggered naturally. They can be released in the old snowpack and reach medium size in particular in places that are protected from the wind. In particular gullies and bowls are unfavourable. Remotely triggered avalanches are possible.\n\nAs a consequence of the snowfall the size of the avalanche prone locations will increase. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack are a clear indication of a weakly bonded snowpack."
      },
      "snowpackStructure": {
-      "comment": "Above about 1800 m, 15 to 20 cm of snow is falling, locally even more. The new snow will be deposited on the unfavourable surface of an old snowpack in particular on west to north to east facing aspects above approximately 1800 m. The old snowpack is faceted; its surface is loosely bonded and consists of surface hoar and faceted crystals. The wind will be moderate adjacent to ridgelines."
+      "comment": "15 cm has fallen in the main precipitation regions so far, with occasionally moderate southwesterly winds. On Saturday, in many areas 20 cm of snow will fall. Above approximately 1800 m, locally up to 40 cm of snow will fall in the east,. The wind will be moderate adjacent to ridgelines.\n\nThe new snow will be deposited on the unfavourable surface of an old snowpack in particular on west to north to east facing aspects above approximately 1800 m. The new snow has bonded. The old snowpack is faceted and weak.\n\nSteep south facing slopes: Below approximately 2100 m only a little snow is lying. Under the fresh snow the snowpack is almost always stable."
      },
      "tendency": [
       {
-       "highlights": "Increase in avalanche danger as a consequence of the new snow."
+       "highlights": "As a consequence of new snow and wind there will be an additional increase in the avalanche danger. Weakly bonded old snow represents the main danger. As the snowfall level rises more frequent natural avalanches are possible on Sunday."
       }
      ],
      "regions": {
-      "AT-02-09": "Kreuzeck Group",
       "AT-02-14": "Carnic Alps Lesachtal",
       "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-10": "Gailtal Alps West",
       "AT-02-15-02": "Carnic Alps Nassfeld",
-      "AT-02-15-01": "Carnic Alps Plöckenpass"
+      "AT-02-10": "Gailtal Alps West",
+      "AT-02-15-01": "Carnic Alps Plöckenpass",
+      "AT-07-29-02": "Lienz Dolomites",
+      "AT-07-29-01": "Carnic Alps East Tirol",
+      "IT-32-BZ-20": "Sexten Dolomites"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Con la nieve reciente, aumento del peligro de aludes.",
-      "comment": "Con la nieve reciente, a partir del mediodía el peligro de aludes aumentará progresivamente al grado 2 (limitado). Las capas débiles en la nieve antigua pueden ser desencadenadas fácilmente al paso de un solo montañero. Los lugares peligrosos se encuentran sobre todo en canales y cubetas oeste a este por el norte por encima de los 1800 m aproximadamente. Son posibles cada vez más numerosas avalanchas de tamaño pequeño y, localmente, mediano. Precaución sobre todo durante la tarde en los sectores más afectados por las precipitaciones. Con la nevada, la extensión de los lugares peligrosos aumentará. Las fisuras que propagan al pasar son señales de alarma"
+      "highlights": "Con la nieve reciente, aumento del peligro de aludes. Los aludes pueden desencadenarse de manera accidental o natural.",
+      "comment": "Los aludes pueden en muchos lugares ser desencadenadas incluso al paso de un solo montañero o de forma natural. Estos pueden desprenderse por la nieve antigua y alcanzar tamaños medianos sobre todo en las zonas protegidas del viento. Son desfavorables sobre todo las canales y las cubetas. Son posibles desencadenamientos a distancia.\n\nCon la nevada, la extensión de los lugares peligrosos aumentará. Los \"whumpfs\" y las fisuras que propagan al pasar son indicios típicos de una estructura débil del manto de nieve"
      },
      "snowpackStructure": {
-      "comment": "Por encima de unos 1800 m caen de 15 a 20 cm de nieve, localmente incluso más. La nieve reciente se depositará encima de una superficie desfavorable del manto de nieve antigua sobre todo en orientaciones oeste a este por el norte por encima de los 1800 m aproximadamente. La nieve antigua se ha facetado, con una superficie suelta formada por escarcha y cristales facetados. El viento soplará, cerca de los cordales, moderado."
+      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con el viento con rachas moderadas del sudoeste, 15 cm. Il sabalto si aggiungeranno in molte aree 20 cm di neve. Al di sopra dei 1800 m circa nelle este cadranno localmente fino a 40 cm di neve. El viento soplará, cerca de los cordales, moderado.\n\nLa nieve reciente se depositará encima de una superficie desfavorable del manto de nieve antigua sobre todo en orientaciones oeste a este por el norte por encima de los 1800 m aproximadamente. La nieve reciente se ha consolidado. La nieve antigua se ha facetado y es débil.\n\nEn las laderas inclinadas orientadas a sur: Por debajo de los 2100 m aproximadamente solo hay un poco de nieve. Il manto di neve vecchia è quasi sempre stabile debajo Neuschnee."
      },
      "tendency": [
       {
-       "highlights": "Con la nieve reciente, aumento del peligro de aludes."
+       "highlights": "Con la nieve reciente y el viento, el peligro de aludes aumentará posteriormente. El problema de capas débiles persistentes es la principal fuente de peligro. Con la subida de la cota de nieve, el domingo son posibles cada vez más numerosas avalanchas naturales."
       }
      ],
      "regions": {
-      "AT-02-09": "Grupo del Kreuzeck",
       "AT-02-14": "Alpes carnícas de Lesachtal",
       "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-10": "Alpes de la Gailtal occidentales",
       "AT-02-15-02": "Alpes cárnicos de Nassfeld",
-      "AT-02-15-01": "Alpes cárnicos de Plöckenpass"
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-15-01": "Alpes cárnicos de Plöckenpass",
+      "AT-07-29-02": "Dolomitas de Lienz",
+      "AT-07-29-01": "Alpes cárnicos Tirol oriental",
+      "IT-32-BZ-20": "Sexten Dolomites"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche.",
-      "comment": "Avec la neige fraîche le danger d'avalanches augmente progressivement à partir de midi jusqu'au degré 2, \"limité\". Des couches fragiles dans la neige ancienne peuvent être déclenchées facilement par des amateurs de sports d'hiver isolés. Les endroits dangereux se trouvent surtout dans les combes et couloirs aux expositions ouest à est en passant par le nord au-dessus d'environ 1800 m. Des avalanches de plus en plus fréquentes de petite et rarement moyenne taille sont possibles. Prudence surtout l'après-midi dans les régions concernées par les précipitations principales. Avec la chute de neige l'étendue des endroits dangereux augmente. Des fissures lors du passage sur le manteau neigeux sont des signes d'alarme."
+      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche. Des avalanches peuvent se déclencher facilement ou spontanément.",
+      "comment": "Des avalanches peuvent en général être déjà déclenchées par un seul amateur de sports d'hiver ou se déclencher spontanément. Elles peuvent être déclenchées dans la neige ancienne et surtout aux endroits abrités du vent atteindre une taille moyenne. Ce sont surtout les combes et goulottes qui sont défavorables. Des déclenchements à distance sont possibles.\n\nAvec la chute de neige l'étendue des endroits dangereux augmente. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes nets d'une structure fragile du manteau neigeux."
      },
      "snowpackStructure": {
-      "comment": "Au-dessus de 1800 m environ, il tombe 15 à 20 cm de neige, localement davantage. La neige fraîche se déposera sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest à est en passant par le nord au-dessus d'environ 1800 m. Le manteau neigeux ancien a subi une métamorphose constructive à grains anguleux, avec une surface meuble constituée de givre de surface et de cristaux ayant subi une métamorphose constructive à grains anguleux. Le vent souffle à proximité des crêtes modérément."
+      "comment": "Jusqu'ici il est tombé dans les régions concernées par les précipitations principales, sous un vent de sud-ouest partiellement modéré, 15 cm. Samedi il s'ajoutera en général 20 cm de neige. À l'est il tombera localement jusqu'à 40 cm de neige au-dessus d'environ 1800 m. Le vent souffle à proximité des crêtes modérément.\n\nLa neige fraîche se déposera sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest à est en passant par le nord au-dessus d'environ 1800 m. La neige fraîche est liée. Le manteau neigeux ancien a subi une métamorphose constructive à grains anguleux et est fragile.\n\nSur les pentes raides exposées au sud: En dessous d'environ 2100 m il n'y a que peu de neige. Sous la neige fraîche la neige ancienne est le plus souvent stable."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche."
+       "highlights": "Avec la neige fraîche et le vent le danger d'avalanches augmente encore. Neige ancienne fragile constituant le danger principal. Avec la remontée de la limite des chutes de neige dimanche des avalanches spontanées de plus en plus nombreuses sont possibles."
       }
      ],
      "regions": {
-      "AT-02-09": "Groupe du Kreuzeck",
       "AT-02-14": "Alpes carniques de Lesachtal",
       "AT-02-16": "Alpes carniques d'Oisternig",
-      "AT-02-10": "Alpes de la Gailtal occidentales",
       "AT-02-15-02": "Alpes carniques de Nassfeld",
-      "AT-02-15-01": "Alpes carniques de Plöckenpass"
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-15-01": "Alpes carniques de Plöckenpass",
+      "AT-07-29-02": "Dolomites du Lienz",
+      "AT-07-29-01": "Alpes carniques Tyrol oriental",
+      "IT-32-BZ-20": "Dolomites du Sexten"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Con la neve fresca, aumento del pericolo di valanghe.",
-      "comment": "Con la neve fresca, a partire da mezzogiorno il pericolo di valanghe aumenterà progressivamente al grado 2 \"moderato\". Gli strati deboli presenti nella neve vecchia possono distaccarsi facilmente in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi si trovano soprattutto nelle conche e nei canaloni esposti da ovest a nord sino a est al di sopra dei 1800 m circa. Sono possibili sempre più numerose valanghe di piccole e, a livello isolato, di medie dimensioni. Attenzione soprattutto durante il pomeriggio nelle aree più colpite dalle precipitazioni. Con le nevicate, le dimensioni dei punti pericolosi aumenteranno. Le fessure che si formano quando si calpesta la coltre di neve sono campanelli di allarme."
+      "highlights": "Con la neve fresca, aumento del pericolo di valanghe. Le valanghe possono staccarsi in modo provocato o spontaneo.",
+      "comment": "Le valanghe possono in molti punti distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali oppure spontaneamente. Esse possono subire un distacco nella neve vecchia e, soprattutto nelle zone al riparo dal vento, raggiungere dimensioni medie. Sfavorevoli sono soprattutto i canaloni e le conche, (--). Sono possibili distacchi a distanza.\n\nCon le nevicate, le dimensioni dei punti pericolosi aumenteranno. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono i tipici indizi di una debole struttura del manto nevoso."
      },
      "snowpackStructure": {
-      "comment": "Oltre i 1800 m circa cadono da 15 a 20 cm di neve, localmente anche di più. La neve fresca verrà depositata su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti da ovest a nord sino a est al di sopra dei 1800 m circa. La neve vecchia ha subito un metamorfismo costruttivo a cristalli sfaccettati, con una superficie soffice formata da brina di superficie e cristalli sfaccettati. Il vento sarà, nelle zone in prossimità delle creste, moderato."
+      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con vento a tratti moderato proveniente da sud-ovest, 15 cm. Il sabalto si aggiungeranno in molte aree 20 cm di neve. Al di sopra dei 1800 m circa nelle aree orientali cadranno localmente fino a 40 cm di neve. Il vento sarà, nelle zone in prossimità delle creste, moderato.\n\nLa neve fresca verrà depositata su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti da ovest a nord sino a est al di sopra dei 1800 m circa. La neve fresca si è legata. La neve vecchia ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole.\n\nSui pendii ripidi esposti a sud: Al di sotto dei 2100 m circa è presente solo poca neve. Il manto di neve vecchia è quasi sempre stabile sotto la neve fresca."
      },
      "tendency": [
       {
-       "highlights": "Con la neve fresca, aumento del pericolo di valanghe."
+       "highlights": "Con neve fresca e vento, il pericolo di valanghe aumenterà ulteriormente. La neve vecchia con strati deboli persistenti è la principale fonte di pericolo. Con l'innalzamento del limite delle nevicate, domenica sono possibili sempre più numerose valanghe spontanee."
       }
      ],
      "regions": {
-      "AT-02-09": "Gruppo del Kreuzeck",
       "AT-02-14": "Alpi carniche Lesachtal",
       "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-10": "Alpi della Gailtal occidentali",
       "AT-02-15-02": "Alpi carniche Nassfeld",
-      "AT-02-15-01": "Alpi carniche Plöckenpass"
+      "AT-02-10": "Alpi della Gailtal occidentali",
+      "AT-02-15-01": "Alpi carniche Plöckenpass",
+      "AT-07-29-02": "Dolomiti di Lienz",
+      "AT-07-29-01": "Alpi carniche Tirolo Orientale",
+      "IT-32-BZ-20": "Dolomiti di Sesto"
      }
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi.",
-      "comment": "Damb era nhèu recenta, a compdar de meddia eth perilh de lauegi aumentarà progressivament ath grad 2 (moderat). Es coches febles ena nhèu vielha pòden desencadenar-se facilament ath pas d'un solet montanhaire. Es endrets perilhosi se tròben sustot en canaus e conques oèst a èst peth nòrd per dessús des 1800 m aproximativament. Son possibles cada viatge mès nombrosi lauegi de mida petita e, locaument, mejana. Precaucion sustot pendent era tarde enes sectors mès afectadi pes precipitacions. Damb era nheuada, era extension des endrets perilhosi aumentarà. Es henerècles que propaguen son senhaus d'alarma"
+      "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi. Es lauegi pòden desencadenar-se de manèra accidentau o naturau.",
+      "comment": "Es lauegi pòden en fòrça endrets desencadenar-se tanben ath pas d'un solet montanhaire o naturaument. Aguestes pòden produsir un desencadenament ena nhèu vielha e, arténher mides mejanes sustot enes zònes emparades deth vent. Desfavorables son sustot es canaus e es conques. Son possibles desencadenaments a distància.\n\nDamb era nheuada, era extension des endrets perilhosi aumentarà. Es \"whumpfs\" e es henerècles que propaguen son indicis tipics d'ua estructura febla deth mantèth de nhèu"
      },
      "snowpackStructure": {
-      "comment": "Al dessús de 1800 m environ, tomban de 15 a 20 cm de nèu, localament encara mai. Era nhèu recenta se depositarà ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en orientacions oèst enquiar èst peth nòrd per dessús des 1800 m aproximativament. Era nhèu vielha s'a facetat, damb ua superfícia sòlta formada per gibra e cristaus facetadi. Eth vent serà, apròp des crestes, moderat."
+      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con eth vent damb bohades moderades deth sud-oèst, 15 cm. Il sabalto si aggiungeranno in molte aree 20 cm di neve. Al di sopra dei 1800 m circa nelle ar èst cadranno localmente fino a 40 cm di neve. Eth vent serà, apròp des crestes, moderat.\n\nEra nhèu recenta se depositarà ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en orientacions oèst enquiar èst peth nòrd per dessús des 1800 m aproximativament. Era nhèu recenta s’a consolidat. Era nhèu vielha s'a facetat e ei febla.\n\nEnes pales arribentes orientades a sud: Per dejós des 2100 m aproximativament non i a qu'un shinhau de nhèu. Il manto di neve vecchia è quasi sempre stabile dejós era nhèu recenta."
      },
      "tendency": [
       {
-       "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi."
+       "highlights": "Damb era nhèu recenta e eth vent, eth perilh de lauegi aumentarà posteriorament. Eth problèma de coches febles persistentes ei era hònt principau de perilh. Damb era pujada dera còta de nhèu, eth dimenge son possibles cada viatge mès nombrosi lauegi naturaus."
       }
      ],
      "regions": {
-      "AT-02-09": "Grup del Kreuzeck",
       "AT-02-14": "Alps càrnics de Lesachtal",
       "AT-02-16": "Alps càrnics d'Oisternig",
-      "AT-02-10": "Alps occidentals de Gailtal",
       "AT-02-15-02": "Alps càrnics de Nassfeld",
-      "AT-02-15-01": "Alps càrnics de Plöckenpass"
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-15-01": "Alps càrnics de Plöckenpass",
+      "AT-07-29-02": "Dolomites de Lienz",
+      "AT-07-29-01": "Alps càrnics Tirol oriental",
+      "IT-32-BZ-20": "Sexten Dolomites"
+     }
+    },
+    "sl": {
+     "avalancheActivity": {
+      "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom. Snežni plazovi lahko se prožijo lahko sprožljivi ali spontano.",
+      "comment": "Snežni plazovi se lahko razširjeno se lahko sprožijo že po posameznih zimskih športnikih ali spontano oditi. Ta se lahko so sproženi v stari snežni odeji in dosežejo srednjo velikost predvsem na pred vetrom zaščitenih legah. Predvsem v grapah in žlebovih. so neugodno. Sprožitve na daljavo so možno.\n\nS sneženjem obseg ta nevarnih mest se bo povečal. Zvoki rušenja »vuuuf« in razpoke ob obremenitvi snežne odeje so jasni znak šibke zgradbe snežne odeje."
+     },
+     "snowpackStructure": {
+      "comment": "{⚠ Območje} 15 cm. doslej so v območjih z največ padavinami padale ob deloma zmernim jugozahodnik {⚠ nad višino}. {⚠ Območje} krajevno do 10 cm sneg. v vzhod padajo {⚠ nad višino}. Veter piha zmeren v območju grebenov.\n\nNov sneg se bo odložil na neugodno površino stare snežne odeje predvsem na zahodnih prek Severa do vzhod ekspozicijah nad približno 1800 m. Nov sneg se je povezal. Stara snežna odeja je oglato preoblikovana in šibka.\n\nStrme južnih pobočja: Pod približno 2100 m le malo snega je. Pod nov sneg je stara snežna odeja večinoma stabilna."
+     },
+     "tendency": [
+      {
+       "highlights": "Z novim snegom in vetrom bo dodaten se dvigne nevarnost snežnih plazov naprej na. Šibka stara snežna odeja je glavna nevarnost. Z dvigom meje sneženja povečano spontano proženi plazovi so možno v nedeljo."
+      }
+     ],
+     "regions": {
+      "AT-02-14": "Karnijske Alpe - Lesna dolina",
+      "AT-02-16": "Carnic Alps Oisternig",
+      "AT-02-15-02": "Karnijske Alpe - Mokrine",
+      "AT-02-10": "Gailtaler Alpen West",
+      "AT-02-15-01": "Karnijske Alpe - Plöckenpass",
+      "AT-07-29-02": "Lienz Dolomites",
+      "AT-07-29-01": "Karnijske Alpe - Vzhodna Tirolska",
+      "IT-32-BZ-20": "Sexten Dolomites"
      }
     }
    }

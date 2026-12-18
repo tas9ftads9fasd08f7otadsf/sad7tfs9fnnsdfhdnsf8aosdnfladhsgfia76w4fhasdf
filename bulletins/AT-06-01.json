@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "AT-06-01",
  "languages": [
   "de",
@@ -32,33 +32,33 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "738ffa41-6649-4922-a5d6-e40752876360",
+   "bulletinID": "3191dbb5-b98c-4b8d-b867-f3c27cfaa2f5",
    "lang": "de",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -79,6 +79,10 @@
      "name": "Schladminger Tauern Nord"
     },
     {
+     "regionID": "AT-06-04-02",
+     "name": "Schladminger Tauern Süd"
+    },
+    {
      "regionID": "AT-06-05",
      "name": "Wölzer Tauern Nord"
     },
@@ -87,12 +91,32 @@
      "name": "Rottenmanner Tauern"
     },
     {
+     "regionID": "AT-06-07-01",
+     "name": " Wölzer Tauern Süd"
+    },
+    {
+     "regionID": "AT-06-08-01",
+     "name": "Triebener Tauern"
+    },
+    {
+     "regionID": "AT-06-08-02",
+     "name": "Gaaler Alpen"
+    },
+    {
+     "regionID": "AT-06-09",
+     "name": "Eisenerzer Alpen"
+    },
+    {
      "regionID": "AT-06-10-01",
      "name": "Steirische Ybbstaler Alpen"
     },
     {
      "regionID": "AT-06-10-02",
      "name": "Hochschwabgebiet"
+    },
+    {
+     "regionID": "AT-06-11",
+     "name": "Mürzsteger Alpen"
     }
    ],
    "dangerRatings": [
@@ -103,13 +127,13 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "wind_slab",
      "aspects": [
       "W",
+      "E",
       "NW",
-      "N",
       "NE",
-      "E"
+      "N"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -125,14 +149,14 @@
     {
      "problemType": "gliding_snow",
      "aspects": [
-      "W",
       "SW",
-      "NW",
-      "N",
-      "NE",
-      "SE",
+      "W",
       "S",
-      "E"
+      "SE",
+      "E",
+      "NW",
+      "NE",
+      "N"
      ],
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
@@ -147,25 +171,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
      "highlights": "Das Altschneeproblem bleibt vorerst das Hauptproblem!"
     }
    ],
    "avalancheActivity": {
-    "highlights": "In den Hochlagen steht das Altschneeproblem im Vordergrund! Spontane Gleitschneelawinen sind möglich!",
-    "comment": "In den Hochlagen können im Nordsektor nach wie vor Schneebrettlawinen bei geringer Zusatzbelastung ausgelöst werden. Die Gefahrenstellen im Altschnee existieren schattseitig hinter Geländekanten sowie in Rinnen und Mulden. Die Gefahrenstellen sind schwer zu erkennen. Vorsicht am Übergang von wenig zu viel Schnee. Das Schneebrett kann noch bis in den Altschnee durchreißen.\nIn steilen Hängen mit glattem Untergrund können sich Gleitschneelawinen jederzeit spontan lösen."
+    "highlights": "Keine wesentlich Änderung der Lawinengefahr. Frischer Triebschnee in den Kammlagen.",
+    "comment": "In den Hochlagen können im Nordsektor nach wie vor Schneebrettlawinen bei großer Zusatzbelastung ausgelöst werden. Der frische Triebschnee im Nordsektor hat nur wenig Verbindung zur Altschneedecke. Die Gefahrenstellen im Altschnee existieren in den Hochlagen schattseitig hinter Geländekanten sowie in Rinnen und Mulden. Mit der Erwärmung und der nächtlichen Abkühlung konnte sich teilweise ein Harschdeckel bilden, der jedoch nicht immer trägt.\nIn steilen Hängen mit glattem Untergrund können sich Gleitschneelawinen jederzeit spontan lösen."
    },
    "snowpackStructure": {
     "comment": "Der Neuschnee des letzten Niederschlagsereignisses konnte sich witterungsbedingt stabilisieren. Im Bereich einer vorhandenen Altschneedecke existieren weiterhin Schwachschichten aus kantigen Kristallen, teilweise auch aus Reif. Die Verbindung zwischen der Schneeauflage und der Altschneeoberfläche ist noch nicht ausreichend.\nDurch den weiteren Wärmeeintrag verliert die Schneedecke an Stabilität und kann als Gleitschneelawine am feuchten Boden abgleiten."
    },
    "weatherForecast": {
-    "comment": "Am Freitag dreht die Strömung auf Südwest. Im Nordern der Steiermark sind die Gipfel am Vormittag frei. Während des Tages nimmt die Bewölkung von Süden her zu. Zuerst geraten die Nockberge und die Niederen Tauern in Wolken. Hier kann es zeitweise regnen, in Lagen über 1600 m auch schneien. Die Temperaturen gehen etwas zurück. In 1500 m werden um 2 Grad erwartet. Der Wind weht teilweise stark aus südwestlichen Richtungen."
+    "comment": "Mit der südwestlichen Höhenströmung ziehen am Samstag dichte Wolken zwischen der Turrach und der Koralpe herein. In den Niederen Tauern und zwischen dem Dachstein und dem Hochschwab ist es aufgelockert. Schnee fällt von der Turracher Höhe bis zur Koralpe. Die Schneefallgrenze liegt zwischen 1500 m und 1800 m. Der kräftige Südwind weht alpennordseitig teils stürmisch. In 2000 m hat es -1 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18"
+     "mainDate": "2026-12-19"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -183,14 +207,14 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "In higher elevations, the problem of old snow is the main concern! Spontaneous snow slides are possible!",
-      "comment": "At high altitudes, snow slab avalanches can still be triggered in the northern sector by even a slight additional load. Hazardous areas in old snow are found on the shaded side behind terrain edges, as well as in gullies and hollows. These hazardous areas are difficult to spot. Exercise caution where the snow cover transitions from thin to deep. The snow slab can still tear through into the old snow.\nOn steep slopes with a smooth surface, gliding snow avalanches can be triggered spontaneously at any time."
+      "highlights": "No significant change in avalanche risk. Fresh drift snow on the ridges.",
+      "comment": "At high altitudes, snow slab avalanches can still be triggered in the northern sector when subjected to significant additional load. The fresh drift snow in the northern sector has little bond with the old snowpack. Hazardous areas in the old snow are found at high altitudes on the shaded side behind terrain edges, as well as in gullies and hollows. As a result of daytime warming and night-time cooling, a crust has formed in some places, though it is not always stable.\nOn steep slopes with a smooth surface, gliding snow avalanches can be triggered spontaneously at any time."
      },
      "snowpackStructure": {
       "comment": "The fresh snow from the most recent snowfall has stabilised due to weather conditions. Within the existing old snowpack, there are still weak layers consisting of angular crystals and, in some places, hoar frost. The bond between the fresh snow layer and the surface of the old snowpack is not yet sufficient.\nAs temperatures continue to rise, the snowpack loses stability and may slide down the damp ground as a gliding snow avalanche."
      },
      "weatherForecast": {
-      "comment": "On Friday, the wind will veer south-west. In the north of Styria, the peaks will be clear in the morning. Cloud cover will increase from the south as the day progresses. The Nockberge and the Niedere Tauern will be the first to be covered in cloud. There may be occasional rain here, and snow at altitudes above 1,600 metres. Temperatures will drop slightly. Temperatures of around 2 degrees are expected at 1,500 metres. The wind will be strong at times, blowing from south-westerly directions."
+      "comment": "Driven by the south-westerly upper-level flow, thick clouds will move in on Saturday between the Turrach and the Koralpe. In the Niedere Tauern and between the Dachstein and the Hochschwab, the skies will be partly cloudy. Snow will fall from the Turracher Höhe to the Koralpe. The snow line will be between 1,500 m and 1,800 m. A strong southerly wind will blow, at times reaching gale force, on the northern side of the Alps. At 2,000 m, the temperature will be -1 degree."
      },
      "tendency": [
       {
@@ -198,26 +222,32 @@
       }
      ],
      "regions": {
-      "AT-06-02": "Totes Gebirge South",
-      "AT-06-01": "Dachstein Mountains",
+      "AT-06-09": "Eisenerzer Alps",
       "AT-06-06": "Rottenmann Tauern",
       "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-04-01": "Schladming Tauern North",
       "AT-06-10-02": "Hochschwab Mountains",
       "AT-06-05": "Wölz Tauern North",
-      "AT-06-03": "Ennstal Alps"
+      "AT-06-03": "Ennstal Alps",
+      "AT-06-02": "Totes Gebirge South",
+      "AT-06-01": "Dachstein Mountains",
+      "AT-06-11": "Mürzsteg Alps",
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-08-02": "Gaal Alps",
+      "AT-06-08-01": "Triebener Tauern",
+      "AT-06-04-01": "Schladming Tauern North",
+      "AT-06-04-02": "Schladming Tauern South"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Alle quote elevate il problema della neve vecchia è in primo piano! Sono possibili valanghe spontanee di neve scivolante!",
-      "comment": "Alle quote elevate, nel settore nord, è ancora possibile che si verifichino valanghe da lastra di neve in presenza di un carico aggiuntivo minimo. I punti a rischio nella neve vecchia si trovano sul versante in ombra, dietro i bordi del terreno, nonché nei canaloni e nelle conche. Questi punti a rischio sono difficili da individuare. Prestare attenzione nel passaggio da un manto nevoso sottile a uno più spesso. La lastra di neve può ancora lacerare lo strato di neve vecchia.\nSui pendii ripidi con fondo liscio, le valanghe di neve scivolante possono staccarsi spontaneamente in qualsiasi momento."
+      "highlights": "Nessun cambiamento significativo del pericolo di valanghe. Neve fresca accumulata sulle creste.",
+      "comment": "Alle quote elevate, nel settore nord, è ancora possibile che si verifichino valanghe da lastra di neve in presenza di un carico aggiuntivo consistente. La neve fresca trasportata dal vento nel settore nord presenta solo un legame minimo con il manto nevoso preesistente. I punti pericolosi con neve vecchia si trovano nelle zone di alta quota sul versante in ombra, dietro i bordi del terreno, nonché nei canaloni e nelle conche. Con il riscaldamento diurno e il raffreddamento notturno si è formata in alcuni casi una crosta dura, che tuttavia non sempre è portante.\nSui pendii ripidi con fondo liscio possono verificarsi in qualsiasi momento valanghe spontanee di neve scivolante."
      },
      "snowpackStructure": {
       "comment": "La neve fresca dell’ultima nevicata si è stabilizzata grazie alle condizioni meteorologiche. All’interno del manto nevoso preesistente permangono strati deboli costituiti da cristalli angolari e, in alcuni casi, anche da brina. Il legame tra lo strato di neve fresca e la superficie del manto nevoso preesistente non è ancora sufficiente.\nA causa dell’ulteriore apporto di calore, il manto nevoso perde stabilità e può scivolare via sotto forma di valanga di scorrimento sul terreno umido."
      },
      "weatherForecast": {
-      "comment": "Venerdì il vento girerà a sud-ovest. Nella parte settentrionale della Stiria le cime saranno libere dalle nuvole in mattinata. Nel corso della giornata la nuvolosità aumenterà provenendo da sud. I primi a essere avvolti dalle nuvole saranno i Nockberge e i Bassi Tauri. Qui potrebbero verificarsi piogge intermittenti e, a quote superiori ai 1600 m, anche nevicate. Le temperature subiranno un leggero calo. A 1500 m sono previsti circa 2 gradi. Il vento soffierà a tratti forte da sud-ovest."
+      "comment": "Sabato, con la corrente d’alta quota da sud-ovest, nuvole dense si addenseranno tra il Turrach e la Koralpe. Nei Bassi Tauri e tra il Dachstein e l’Hochschwab il cielo sarà parzialmente sereno. Nevicherà dalla Turracher Höhe fino alla Koralpe. Il limite delle nevicate si attesta tra i 1500 m e i 1800 m. Il forte vento da sud soffia a tratti con intensità tempestosa sul versante nord delle Alpi. A 2000 m la temperatura è di -1 grado."
      },
      "tendency": [
       {
@@ -225,14 +255,20 @@
       }
      ],
      "regions": {
-      "AT-06-02": "Totes Gebirge meridionali",
-      "AT-06-01": "Monti del Dachstein",
+      "AT-06-09": "Alpi dell'Eisenerz",
       "AT-06-06": "Tauri di Rottenmann",
       "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-04-01": "Tauri di Schladming settentrionali",
       "AT-06-10-02": "Monti del Hochschwab",
       "AT-06-05": "Tauri di Wölz settentrionali",
-      "AT-06-03": "Alpi dell'Ennstal"
+      "AT-06-03": "Alpi dell'Ennstal",
+      "AT-06-02": "Totes Gebirge meridionali",
+      "AT-06-01": "Monti del Dachstein",
+      "AT-06-11": "Alpi di Mürzsteg",
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-08-02": "Alpi di Gaal",
+      "AT-06-08-01": "Tauri di Trieben",
+      "AT-06-04-01": "Tauri di Schladming settentrionali",
+      "AT-06-04-02": "Tauri di Schladming meridionali"
      }
     }
    }

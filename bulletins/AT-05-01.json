@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "AT-05-01",
  "languages": [
   "de",
@@ -30,26 +30,26 @@
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "7ccf58d3-6831-4331-89cb-00950ad3be4d",
+   "bulletinID": "c6a5b99e-e944-4318-89e7-a03e55ddda47",
    "lang": "de",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -61,6 +61,16 @@
    "dangerRatings": [
     {
      "mainValue": "low",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1800"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -68,20 +78,20 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "E",
       "W",
       "NE",
       "N",
+      "E",
       "NW"
      ],
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
+     "snowpackStability": "poor",
      "frequency": "few",
      "avalancheSize": 2,
-     "dangerRatingValue": "low",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -91,12 +101,12 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
-     "highlights": "Keine wesentliche Änderung der Lawinengefahr am Samstag."
+     "highlights": "Anstieg der Lawinengefahr mit Föhn und Neuschnee."
     }
    ],
    "avalancheActivity": {
@@ -104,14 +114,14 @@
     "comment": "Oberhalb von 2000 m können Schneebrettlawinen an wenigen Stellen von einzelnen Personen ausgelöst werden. Gefahrenstellen befinden sich im Steilgelände an West- über Nord- bis Osthängen. Lawinen können vereinzelt mittlere Größe erreichen. Vorsicht vor allem am Übergang von wenig zu viel Schnee, die Gefahrenstellen sind schwer zu erkennen."
    },
    "snowpackStructure": {
-    "comment": "Unter dem geringmächtigen Neu- und Triebschnee befindet sich verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen und Reif. Die Verbindung zwischen dem Neu- bzw. Triebschnee und der Altschneeoberfläche ist schlecht. Die Oberfläche wird durch einsetzenden Südwind behandelt."
+    "comment": "Anhaltender Südwind bildet frische Triebschneeansammlungen. Im unteren Teil der Schneedecke befindet sich verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen und Reif. Die Verbindung zwischen dem Neu- bzw. Triebschnee und der Altschneeoberfläche ist schlecht."
    },
    "weatherForecast": {
-    "comment": "Am Freitag stellt sich föhniges Bergwetter ein. Von Süden her stauen sich kompakte Wolken bei schlechter Sicht, hier fällt auch immer wieder Regen oder Schnee. Die Mengen sind aber insgesamt gering. Die Temperaturen liegen in 2000 m um 0 Grad."
+    "comment": "Am Samstag stecken die Berge im Lungau meist in Wolken und es regnet und schneit zeitweise ein wenig. Die Schneefallgrenze liegt bei 1200 bis 1500 m. Die Temperatur beträgt in 2000 m 0 bis 3 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18",
+     "mainDate": "2026-12-19",
      "bulletinPhotos": [
       {
        "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/18ab6ca5-5392-473b-a8b6-c116abb7693f.webp",
@@ -139,17 +149,17 @@
     "en": {
      "avalancheActivity": {
       "highlights": "Unfavourable snowpack structure at high altitudes",
-      "comment": "Above 2,000 metres, snow slab avalanches may be triggered by individual people in a few places. Hazardous areas are located on steep terrain on west-facing, north-facing and east-facing slopes. Avalanches may occasionally reach medium size. Take particular care where there is a transition from little to a lot of snow, as the hazardous areas are difficult to spot."
+      "comment": "Above 2,000 metres, snow slab avalanches may be triggered by individual people in a few places. Hazardous areas are located on steep terrain on west, north and east-facing slopes. Avalanches may occasionally reach medium size. Take particular care where there is a transition from little to a lot of snow, as the hazardous areas are difficult to spot."
      },
      "snowpackStructure": {
-      "comment": "Beneath the thin layer of fresh and drift snow, there is a widespread, distinct weak layer consisting of angular crystals and hoar frost. The bond between the fresh or drift snow and the surface of the old snow is poor. The surface is being affected by a south wind that has just started to blow."
+      "comment": "A persistent southerly wind is causing fresh drifts to form. A pronounced weak layer consisting of angular crystals and hoar frost is present across much of the lower part of the snowpack. The bond between the new snow or drifts and the surface of the old snow is poor."
      },
      "weatherForecast": {
-      "comment": "On Friday, Föhn-influenced mountain weather will set in. Dense clouds will build up from the south, causing poor visibility, and there will be frequent showers of rain or snow. However, the amounts will be small overall. Temperatures at 2,000 metres will be around 0 degrees."
+      "comment": "On Saturday, the mountains in the Lungau region will mostly be shrouded in cloud, with occasional light rain and snow. The snow line will be between 1,200 and 1,500 metres. The temperature at 2,000 metres will be between 0 and 3 degrees."
      },
      "tendency": [
       {
-       "highlights": "No significant change in the avalanche risk on Saturday."
+       "highlights": "Increased avalanche risk due to the Föhn and fresh snow."
       }
      ],
      "regions": {

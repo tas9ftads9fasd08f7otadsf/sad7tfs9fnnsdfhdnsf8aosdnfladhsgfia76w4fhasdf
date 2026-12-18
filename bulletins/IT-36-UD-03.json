@@ -1,0 +1,253 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-18T17:40:56Z",
+ "region": "IT-36-UD-03",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-36-aineva-friuli-venezia-giulia",
+   "name": "AINEVA Friuli Venezia Giulia",
+   "provider": "AINEVA Friuli Venezia Giulia",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-36"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-36_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "72c12f21-be85-4d8a-bdb6-c261718a28a3",
+   "lang": "it",
+   "publicationTime": "2026-12-18T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-36-UD-03",
+     "name": "ALPI GIULIE SENZA CANIN"
+    },
+    {
+     "regionID": "IT-36-UD-04",
+     "name": "CANIN"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "high",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "W",
+      "E",
+      "NE",
+      "S",
+      "SW",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "many",
+     "avalancheSize": 4
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "NE",
+      "S",
+      "SW",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "many",
+     "avalancheSize": 4
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "W",
+      "E",
+      "NE",
+      "S",
+      "SW",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "some",
+     "avalancheSize": 2
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-19T23:00:00Z",
+      "endTime": "2026-12-20T23:00:00Z"
+     },
+     "highlights": "Intense nevicate al di sopra dei 1900 m circa."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Aumento del pericolo di valanghe.\nVerrà raggiunto il grado di pericolo 4 \"forte\".",
+    "comment": "Cadranno sino a 120 cm di neve al di sopra dei 1800 m circa. Con neve fresca e vento a tutte le esposizioni si formeranno estesi accumuli di neve ventata. Essi sono con il cattivo tempo appena individuabili. Soprattutto nelle regioni più colpite dalle precipitazioni, i punti pericolosi sono più frequenti. Particolarmente insidiosi sono i punti dove nel manto di neve vecchia sono presenti strati deboli. A tutte le esposizioni sono possibili valanghe di dimensioni grandi e molto grandi. Esse possono coinvolgere il manto di neve vecchia. Con la pioggia, sono possibili valanghe umide e bagnate al di sotto dei 1800 m circa. Le pratiche sportive invernali sono sconsigliate."
+   },
+   "snowpackStructure": {
+    "comment": "La neve fresca e la neve ventata verranno depositate su una sfavorevole superficie del manto di neve vecchia. All'interno del manto nevoso si trovano strati fragili. Le condizioni meteo causeranno al di sotto dei 1800 m circa un progressivo impregnamento del manto nevoso."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-19"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "it-36-aineva-friuli-venezia-giulia"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Friuli Venezia Giulia",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Anstieg der Lawinengefahr.\nEs wird die Gefahrenstufe 4, \"groß\" erreicht.",
+      "comment": "Es fallen oberhalb von rund 1800 m bis zu 120 cm Schnee. Mit Neuschnee und Wind entstehen an allen Expositionen flächige Triebschneeansammlungen. Sie sind bei der schlechten Sicht kaum zu erkennen. Vor allem in den Hauptniederschlagsgebieten sind die Gefahrenstellen häufiger. Besonders heikel sind Stellen, wo Schwachstellen im Altschnee vorhanden sind. An allen Expositionen sind große bis sehr große Lawinen möglich. Sie können im Altschnee anbrechen. Mit dem Regen sind unterhalb von rund 1800 m feuchte und nasse Lawinen möglich. Von Wintersport wird abgeraten."
+     },
+     "snowpackStructure": {
+      "comment": "Neu- und Triebschnee werden auf eine ungünstige Altschneeoberfläche abgelagert. In der Schneedecke sind Schwachschichten vorhanden. Die Wetterbedingungen führen unterhalb von rund 1800 m zu einer zunehmenden Durchnässung der Schneedecke."
+     },
+     "tendency": [
+      {
+       "highlights": "Intensiver Schneefall oberhalb von rund 1900 m."
+      }
+     ],
+     "regions": {
+      "IT-36-UD-04": "CANIN",
+      "IT-36-UD-03": "ALPI GIULIE SENZA CANIN"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Increase in avalanche danger.\nDanger level 4 (high) will be reached.",
+      "comment": "Up to 120 cm of snow will fall above approximately 1800 m. As a consequence of new snow and wind, large surface-area wind slabs will form in all aspects. They are barely recognisable because of the poor visibility. In particular in regions exposed to heavier precipitation the avalanche prone locations are more prevalent. Places where weaknesses exist in the old snowpack are especially precarious. In all aspects large to very large avalanches are possible. They can be triggered in the old snowpack. As a consequence of the rain moist and wet avalanches are possible below approximately 1800 m. It is inadvisable to engage in winter sport activities."
+     },
+     "snowpackStructure": {
+      "comment": "The new snow and wind slabs will be deposited on the unfavourable surface of an old snowpack. Weak layers exist in the snowpack. The weather conditions will give rise to increasing and thorough wetting of the snowpack below approximately 1800 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Intensive snowfall above approximately 1900 m."
+      }
+     ],
+     "regions": {
+      "IT-36-UD-04": "CANIN",
+      "IT-36-UD-03": "ALPI GIULIE SENZA CANIN"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Augmentation du danger d'avalanches.\nLe degré de danger 4, \"fort\" sera atteint.",
+      "comment": "Il tombe au-dessus d'environ 1800 m jusqu'à 120 cm de neige. Des accumulations de neige soufflée étendues se forment avec la neige fraîche et le vent à toutes les expositions. Ils sont à peine identifiables par mauvaise visibilité. Surtout dans les régions concernées par les précipitations principales les endroits dangereux sont plus fréquents. Ce sont les zones où des endroits fragiles sont présents dans la neige ancienne qui sont particulièrement délicates. Des avalanches de grande à très grande taille sont possibles à toutes les expositions. Elles peuvent se déclencher dans la neige ancienne. Des avalanches humides et mouillées sont possibles avec la pluie en dessous d'environ 1800 m. Il est déconseillé d'effectuer des sports d'hiver."
+     },
+     "snowpackStructure": {
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une surface de neige ancienne défavorable. Dans le manteau neigeux des couches fragiles sont présentes. Les conditions météorologiques entraînent en dessous d'environ 1800 m une saturation d'eau croissante du manteau neigeux."
+     },
+     "tendency": [
+      {
+       "highlights": "Chutes de neige intensives au-dessus d'environ 1900 m."
+      }
+     ],
+     "regions": {
+      "IT-36-UD-04": "CANIN",
+      "IT-36-UD-03": "ALPI GIULIE SENZA CANIN"
+     }
+    }
+   }
+  }
+ ]
+}

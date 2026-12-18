@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "IT-34-VI-01",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "789c0ce9-5135-4248-b205-c3ae511be0b5",
+   "bulletinID": "30c156d2-6af6-4ede-875e-8ce8de1f5a01",
    "lang": "it",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T23:00:00Z",
-    "endTime": "2026-12-18T23:00:00Z"
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -97,7 +97,7 @@
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      },
@@ -108,47 +108,66 @@
     {
      "problemType": "new_snow",
      "aspects": [
-      "NW",
-      "S",
-      "SE",
       "W",
       "E",
-      "N",
+      "NE",
+      "S",
       "SW",
-      "NE"
+      "N",
+      "NW",
+      "SE"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 2
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
      "frequency": "some",
      "avalancheSize": 2
     }
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-18T23:00:00Z",
-      "endTime": "2026-12-19T23:00:00Z"
+      "startTime": "2026-12-19T23:00:00Z",
+      "endTime": "2026-12-20T23:00:00Z"
      },
-     "highlights": "Fino a domenica cadrà neve al di sopra dei 1400 m circa. Soprattutto dalle Prealpi occidentali sino alle Prealpi orientali sabato cadranno localmente sino a 25 cm di neve al di sopra dei 1600 m circa. Sabato il vento sarà, in prossimità delle cime, moderato. Con neve fresca e vento, nella giornata di sabato gli accumuli di neve ventata cresceranno ulteriormente. Nelle regioni colpite dalle precipitazioni il pericolo di valanghe è leggermente superiore."
+     "highlights": "Con neve fresca e vento, il pericolo di valanghe aumenterà ulteriormente. Con l'innalzamento del limite delle nevicate, domenica sono possibili sempre più numerose valanghe spontanee."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Nelle regioni più colpite dalle precipitazioni, al di sopra dei 1600 m circa, durante la mattinata verrà raggiunto il grado di pericolo 2 \"moderato\".",
-    "comment": "Vento e neve fresca al di sopra dei 1400 m circa. Venerdì cadranno da 20 a 40 cm di neve al di sopra dei 1600 m circa. Con neve fresca e vento da moderato a forte proveniente da sud ovest soprattutto nelle zone in prossimità delle creste così come in alta montagna si formeranno accumuli di neve ventata.\nSono possibili valanghe spontanee di dimensioni medio-piccole."
+    "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo.",
+    "comment": "Con neve fresca e vento da moderato a forte proveniente dai quadranti meridionali si formeranno accumuli di neve ventata instabili. Essi possono in alcuni punti distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali. La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sotto del limite del bosco. Con l'intensificarsi delle nevicate, a partire dal mattino le dimensioni dei punti pericolosi aumenteranno.\nSono possibili valanghe spontanee di medie dimensioni, principalmente sui pendii molto ripidi.\nGli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\n\nSpecialmente sui pendii erbosi ripidi estremi e al di sotto dei 2600 m circa sono possibili isolate valanghe per scivolamento di neve di piccole e, a livello isolato, di medie dimensioni. Evitare le zone con rotture da scivolamento."
    },
    "snowpackStructure": {
-    "comment": "Alle quote di bassa e media montagna è presente poca neve. All'interno del manto di neve vecchia si trovano strati fragili.\nVento e neve fresca al di sopra dei 1400 m circa. Venerdì cadranno da 20 a 40 cm di neve al di sopra dei 1600 m circa."
+    "comment": "Sono caduti diffusamente da 10 a 30 cm di neve al di sopra dei 1000 m circa, localmente anche di più. Sabato cadranno da 10 a 30 cm di neve al di sopra dei 1400 m circa, localmente anche di più.\nIl vento provenente da sud ha causato il trasporto della neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nAlle quote di bassa e media montagna è presente poca neve.\nSui pendii ripidi esposti al sole alle quote medie e alte: In molti punti la neve fresca poggia su una crosta dura."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18"
+     "mainDate": "2026-12-19"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
+      "DP6",
       "DP5"
      ]
     },
@@ -165,15 +184,15 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Am Vormittag wird in den Hauptniederschlagsgebieten oberhalb von rund 1600 m die Gefahrenstufe 2, \"mäßig\" erreicht.",
-      "comment": "Wind und Neuschnee oberhalb von rund 1400 m. Am Freitag fallen oberhalb von rund 1600 m 20 bis 40 cm Schnee. Mit Neuschnee und mäßigem bis starkem Südwestwind entstehen vor allem in Kammlagen sowie im Hochgebirge Triebschneeansammlungen.\nKleine bis mittlere spontane Lawinen sind möglich."
+      "highlights": "Neu- und Triebschnee sind die Hauptgefahr.",
+      "comment": "Mit Neuschnee und mäßigem bis starkem Wind aus südlichen Richtungen entstehen störanfällige Triebschneeansammlungen. Sie können stellenweise schon von einzelnen Wintersportlern ausgelöst werden. Neu- und Triebschnee werden vor allem an den Expositionen Nordwest über Nord bis Nordost unterhalb der Waldgrenze auf eine schwache Altschneedecke abgelagert. Mit der Intensivierung der Schneefälle nimmt die Größe der Gefahrenstellen ab dem Morgen zu.\nMittlere spontane Lawinen sind möglich, v.a. an sehr steilen Hängen.\nSchwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.\n\nV.a. an extrem steilen Grashängen und unterhalb von rund 2600 m sind einzelne kleine und vereinzelt mittlere Gleitschneelawinen möglich. Zonen mit Gleitschneerissen sollten gemieden werden."
      },
      "snowpackStructure": {
-      "comment": "In tiefen und mittleren Lagen liegt wenig Schnee. In der Altschneedecke sind Schwachschichten vorhanden.\nWind und Neuschnee oberhalb von rund 1400 m. Am Freitag fallen oberhalb von rund 1600 m 20 bis 40 cm Schnee."
+      "comment": "Es fielen oberhalb von rund 1000 m verbreitet 10 bis 30 cm Schnee, lokal auch mehr. Am Samstag fallen oberhalb von rund 1400 m 10 bis 30 cm Schnee, lokal auch mehr.\nDer Südwind hat den Neuschnee verfrachtet. Die Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden.\nIn tiefen und mittleren Lagen liegt wenig Schnee.\nSteile Sonnenhänge mittlere und hohe Lagen: Der Neuschnee liegt verbreitet auf einer harten Kruste."
      },
      "tendency": [
       {
-       "highlights": "Bis Sonntag fällt Schnee oberhalb von rund 1400 m. Am Samstag fallen vor allem von den westlichen Voralpen bis in die östlichen Voralpen oberhalb von rund 1600 m lokal bis zu 25 cm Schnee. Am Samstag bläst der Wind in Gipfellagen mäßig. Mit Neuschnee und Wind wachsen die Triebschneeansammlungen am Samstag weiter an. In den Niederschlagsgebieten ist die Lawinengefahr etwas höher."
+       "highlights": "Mit Neuschnee und Wind steigt die Lawinengefahr weiter an. Mit dem Anstieg der Schneefallgrenze sind am Sonntag vermehrt spontane Lawinen möglich."
       }
      ],
      "regions": {
@@ -185,15 +204,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "In the late morning danger level 2 (moderate) will be reached in the regions exposed to heavier precipitation above approximately 1600 m.",
-      "comment": "Wind and new snow above approximately 1400 m. 20 to 40 cm of snow will fall on Friday above approximately 1600 m. As a consequence of new snow and a moderate to strong southwesterly wind, wind slabs will form in particular adjacent to ridgelines as well as in high Alpine regions.\nSmall to medium-sized natural avalanches are possible."
+      "highlights": "New snow and wind slabs represent the main danger.",
+      "comment": "As a consequence of new snow and a moderate to strong wind from southerly directions, avalanche prone wind slabs will form. They can in some places be released, even by a single winter sport participant. The new snow and wind slabs will be deposited on a weakly bonded old snowpack in particular on northwest to north to northeast facing aspects below the tree line. As the snowfall becomes more intense the size of the avalanche prone locations will increase from the early morning.\nMedium-sized natural avalanches are possible, in particular on very steep slopes.\nWeak layers in the old snowpack necessitate caution and restraint.\n\nIn particular on extremely steep grassy slopes and below approximately 2600 m individual small and, in isolated cases, medium-sized gliding avalanches are possible. Areas with glide cracks are to be avoided."
      },
      "snowpackStructure": {
-      "comment": "At low and intermediate altitudes a little snow is lying. Weak layers exist in the old snowpack.\nWind and new snow above approximately 1400 m. 20 to 40 cm of snow will fall on Friday above approximately 1600 m."
+      "comment": "Over a wide area 10 to 30 cm of snow, and even more in some localities, has fallen above approximately 1000 m. 10 to 30 cm of snow, and even more in some localities, will fall on Saturday above approximately 1400 m.\nThe southerly wind has transported the new snow. The wind slabs have bonded poorly with the old snowpack.\nWeak layers exist in the old snowpack in particular on shady slopes.\nAt low and intermediate altitudes a little snow is lying.\nSteep sunny slopes intermediate and high altitudes: Over a wide area new snow is lying on a hard crust."
      },
      "tendency": [
       {
-       "highlights": "Above approximately 1400 m snow will fall until Sunday. In particular from the western Prealps to the eastern Prealps in some localities up to 25 cm of snow will fall on Saturday above approximately 1600 m. On Saturday the wind will be moderate in the vicinity of peaks. As a consequence of new snow and wind the wind slabs will increase in size additionally on Saturday. In the regions exposed to precipitation the avalanche danger is a little higher."
+       "highlights": "As a consequence of new snow and wind there will be an additional increase in the avalanche danger. As the snowfall level rises more frequent natural avalanches are possible on Sunday."
       }
      ],
      "regions": {
@@ -205,15 +224,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "En matinée dans les régions concernées par les précipitations principales au-dessus d'environ 1600 m le degré de danger 2, \"limité\" sera atteint.",
-      "comment": "Vent et neige fraîche au-dessus d'environ 1400 m. Vendredi il tombera au-dessus d'environ 1600 m de 20 à 40 cm de neige. Des accumulations de neige soufflée se forment avec la neige fraîche et le vent de sud-ouest modéré à fort surtout à proximité des crêtes ainsi qu'en haute montagne.\nDes avalanches spontanées de petite à moyenne taille sont possibles."
+      "highlights": "Neige fraîche et soufflée constituant le danger principal.",
+      "comment": "Des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec la neige fraîche et le vent de secteur sud modéré à fort. Elles peuvent par endroits être déjà déclenchées par un seul amateur de sports d'hiver. La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne surtout sur les pentes exposées au nord-ouest à nord-est en passant par le nord sous la limite de la forêt. Avec l'intensification des chutes de neige l'étendue des endroits dangereux augmente à partir du matin.\nDes avalanches spontanées de moyenne taille sont possibles, surtout sur les pentes très raides.\nDes couches fragiles dans la neige ancienne demandent prudence et retenue.\n\nDe rares avalanches de glissement de petite et rarement moyenne taille sont possibles surtout sur les pentes extrêmement raides herbeuses et en dessous d'environ 2600 m. Les zones présentant des fissures de glissement doivent être évitées."
      },
      "snowpackStructure": {
-      "comment": "À basse et moyenne altitude il y a peu de neige. Dans le manteau neigeux ancien des couches fragiles sont présentes.\nVent et neige fraîche au-dessus d'environ 1400 m. Vendredi il tombera au-dessus d'environ 1600 m de 20 à 40 cm de neige."
+      "comment": "Il est tombé au-dessus d'environ 1000 m en général de 10 à 30 cm de neige, localement plus. Samedi il tombera au-dessus d'environ 1400 m de 10 à 30 cm de neige, localement plus.\nLe vent du sud a transporté la neige fraîche. Les accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a peu de neige.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées: La neige fraîche repose en général sur une croûte dure."
      },
      "tendency": [
       {
-       "highlights": "Jusqu'à dimanche il tombera de la neige au-dessus d'environ 1400 m. Samedi il tombera surtout de l'ouest des Préalpes jusqu'à l'est des Préalpes au-dessus d'environ 1600 m localement jusqu'à 25 cm de neige. Samedi le vent souffle à proximité des sommets modérément. Samedi les accumulations de neige soufflée se développent encore avec la neige fraîche et le vent. Dans les régions concernées par les précipitations le danger d'avalanches est un peu plus haut."
+       "highlights": "Avec la neige fraîche et le vent le danger d'avalanches augmente encore. Avec la remontée de la limite des chutes de neige dimanche des avalanches spontanées de plus en plus nombreuses sont possibles."
       }
      ],
      "regions": {

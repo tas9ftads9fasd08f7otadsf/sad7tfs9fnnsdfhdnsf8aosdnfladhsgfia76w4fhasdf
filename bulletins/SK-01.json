@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "SK-01",
  "languages": [
   "en",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "5d106ea5-7cd4-434b-9886-ac580156109c",
+   "bulletinID": "9f516b66-52f8-494a-8642-abf2a6ed86ab",
    "lang": "sk",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T23:00:00Z",
-    "endTime": "2026-12-18T23:00:00Z"
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -88,10 +88,30 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate"
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1800"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "1800"
+     }
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "drifting_snow",
+     "aspects": [
+      "NE",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     }
+    },
     {
      "problemType": "wet_snow",
      "aspects": [
@@ -103,33 +123,39 @@
       "N",
       "NW",
       "S"
-     ]
+     ],
+     "elevation": {
+      "upperBound": "treeline"
+     }
     },
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "gliding_snow",
      "aspects": [
       "NE",
       "E",
+      "SW",
       "W",
+      "SE",
       "N",
-      "NW"
+      "NW",
+      "S"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "upperBound": "treeline"
      }
     }
    ],
    "tendency": [
     {
-     "comment": "Bez výraznej zmeny."
+     "comment": "Kombinácia dažďa, veľmi silného vetra a sneženia bude lavínovú situáciu zhoršovať."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Výskyt mokrých lavín z výrazného oteplenia !",
-    "comment": "Vplyvom výrazného oteplenia trvá MIERNE lavínové nebezpečenstvo vo všetkých pohoriach a na všetkých orientáciách. Vyskytnúť sa môžu menšie mokré lavíny s typickým bodovým odtrhom. V miestach, kde sa kriticky slabá vrstva z predchádzajúcich chladných dní nachádza bližšie pri povrchu, sa môžu pri veľkom dodatočnom zaťažení uvoľniť aj stredne veľké lavíny. Vo vysokých polohách sa bude postupne ochladzovať, čo bude snahovú pokrývku stabilizovať."
+    "highlights": "V stredných polohách oteplenie s dažďom, v najvyšších polohách sneženie s veľmi silným vetrom.",
+    "comment": "Po hornú hranicu lesa sa očakáva dážď a hlavným lavínovým problémom v stredných polohách bude mokrý sneh a teda mokré lavíny a splazy. V kombinácii s dažďom, najmä v Nízkych Tatrách a Veľkej a Malej Fatre, sa na trávnatých svahoch môžu objaviť základové lavíny a nátrže. V polohách nad 1800m n.m. sa v severnom sektore, vplyvom sneženia a veľmi silného vetra, budú tvoriť snehové dosky a vankúše, ktoré nebudú previazané s tvrdým podkladom. Pravdepodobnosť uvoľnenia lavíny je hlavne pri veľkom dodatočnom zaťažení."
    },
    "snowpackStructure": {
-    "comment": "Do strednej Európy od juhozápadu prúdi vo vyšších vrstvách ovzdušia teplý vzduch. V nadmorskej výške 1500 m n. m. sa očakáva +3°C. V kombinácii so slnečným počasím bude snehová pokrývka naďalej vlhnúť a oťažievať. Najkritickejšie podmienky sa vytvoria tam, kde sa sneh premočí až po vrstvu hranato-zrnného snehu, ktorá sa stále nachádza v snehovej pokrývke. Väčšinou leží pod staršou firnovou krustou. Popoludní a večer sa pri ochladení vytvorí na povrchu snehovej pokrývky kôra."
+    "comment": "V polohách nad 1300m n.m. sa snehová pokrývka vplyvom oteplenia premočila a následným miernym ochladením v kombinácii so silným vetrom stuhla. Povrch tvorí tvrdý sneh, ktorý sa pri pešom pohybe lokálne prebára do nižších mäkších vrstiev. Vplyvom prichádzajúceho dažďa v stredných polohách sa sneh bude naďalej premáčať. Naopak v najvyšších polohách na tvrdý sneh, veľmi silný vietor naveje snehové dosky a vankúše. Najmä na sever orientovaných svahoch."
    },
    "source": {
     "provider": {
@@ -145,15 +171,15 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Wet avalanches caused by a significant warming trend!",
-      "comment": "Due to the significant warming, a MODERATE avalanche danger persists in all mountain ranges and on all aspect types. Smaller wet avalanches with a typical point release may occur. In areas where a critically weak layer from previous cold days is located closer to the surface, even medium-sized avalanches may be triggered by a large additional load. At high elevations, temperatures will gradually drop, which will help stabilize the snowpack."
+      "highlights": "In the mid-elevation areas, warmer weather with rain; in the highest elevations, snowfall with very strong winds.",
+      "comment": "Rain is expected above the tree line, and the main avalanche hazard at mid-elevation will be wet snow, leading to wet avalanches and snow slides. In combination with rain, especially in the Low Tatras and the Greater and Lesser Fatra Mountains, base avalanches and snow slides may occur on grassy slopes. At elevations above 1,800 meters above sea level in the northern sector, snow slabs and pillows will form due to snowfall and very strong winds; these will not be bonded to the hard base. The likelihood of an avalanche is highest when there is a significant additional load."
      },
      "snowpackStructure": {
-      "comment": "Warm air is flowing into Central Europe from the southwest in the upper layers of the atmosphere. A temperature of +3°C is expected at an elevation of 1,500 meters above sea level. Combined with sunny weather, the snowpack will continue to become wet and heavier. The most critical conditions will develop where the snow becomes saturated all the way down to the layer of angular-grained snow, which is still present in the snowpack. This layer is usually found beneath an older firn crust. In the afternoon and evening, as temperatures drop, a crust will form on the surface of the snowpack."
+      "comment": "At elevations above 1,300 meters above sea level, the snowpack became saturated due to warming and then hardened as a result of a subsequent slight cooling combined with strong winds. The surface consists of hard snow, which, when walked on, locally breaks through into lower, softer layers. Due to the approaching rain at mid-elevation locations, the snow will continue to become saturated. In contrast, at the highest elevations, very strong winds will blow snow slabs and drifts onto the hard snow, particularly on north-facing slopes."
      },
      "tendency": [
       {
-       "comment": "No significant change."
+       "comment": "A combination of rain, very strong winds, and snowfall will worsen the avalanche conditions."
       }
      ],
      "regions": {

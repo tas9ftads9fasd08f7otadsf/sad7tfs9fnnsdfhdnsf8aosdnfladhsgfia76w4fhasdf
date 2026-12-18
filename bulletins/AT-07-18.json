@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "AT-07-18",
  "languages": [
   "ca",
@@ -42,56 +42,56 @@
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 13
+     "bulletins": 14
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 13
+     "bulletins": 14
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 13
+     "bulletins": 14
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 13
+     "bulletins": 14
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 13
+     "bulletins": 14
     },
     {
      "language": "ca",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 13
+     "bulletins": 14
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "8aabadd1-2484-4d94-bc0b-c562cc530cd9",
+   "bulletinID": "6d9a6228-69ed-43dd-a5cd-4850c402e9c6",
    "lang": "en",
-   "publicationTime": "2026-12-17T16:30:34Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
      "regionID": "AT-07-02-01",
@@ -110,10 +110,6 @@
      "name": "Kaiser Mountains - Waidring Alps"
     },
     {
-     "regionID": "AT-07-17-01",
-     "name": "Kitzbühel Alps Wildschönau"
-    },
-    {
      "regionID": "AT-07-17-02",
      "name": "Kitzbühel Alps Brixental"
     },
@@ -124,14 +120,14 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "low",
      "elevation": {
       "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "1800"
      },
@@ -153,59 +149,36 @@
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "many",
-     "avalancheSize": 2,
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "SE",
-      "W",
-      "SW",
-      "S",
-      "E"
-     ],
-     "elevation": {
-      "upperBound": "2400"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
+     "frequency": "some",
      "avalancheSize": 2,
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "glide"
+       "avalancheType": "slab"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
-     "highlights": "The avalanche danger will decrease gradually."
+     "highlights": "In some places avalanches can be released in near-ground layers and reach medium size."
     }
    ],
    "avalancheActivity": {
-    "highlights": "A precarious avalanche situation will persist. Weak layers in the old snowpack necessitate caution and restraint.",
-    "comment": "Avalanches can as before be released, even by a single winter sport participant. They can be triggered in the old snowpack and reach medium size. This applies especially on west, north and east facing slopes above approximately 1800 m. Caution is to be exercised at transitions from a shallow to a deep snowpack.\n\nThe avalanche prone locations are currently prevalent immediately adjacent to the pistes as well. Remotely triggered avalanches are possible in isolated cases. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nGliding avalanches are also to be expected. This applies in particular on cut and grassy slopes."
+    "highlights": "Weak layers in the old snowpack represent the main danger.",
+    "comment": "Avalanches can in some places be released by a single winter sport participant. They can in some cases be triggered in the old snowpack and reach medium size. This applies especially on west, north and east facing slopes above approximately 1800 m. Caution is to be exercised at transitions from a shallow to a deep snowpack.\nIn addition the mostly small wind slabs are capable of being triggered in isolated cases, especially in gullies and bowls on very steep shady slopes. The wind slabs are clearly recognisable.\n\nIndividual gliding avalanches can also occur. This applies on very steep grassy slopes."
    },
    "snowpackStructure": {
-    "comment": "Under the various new snow and snow-drift layers that formed during the last week you find widespread a reactive weak layer consisting of facets. This applies in particular on west, north and east facing slopes above approximately 1800 m."
+    "comment": "As a consequence of strong southerly foehn winds, small wind slabs formed since Friday especially in the regions exposed to the foehn wind, in particular in gullies and bowls at higher altitudes.\nUnder the large quantities of fresh snow of the last week you find a weak layer consisting of facets. The weather conditions fostered a gradual strengthening of the old snowpack."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18",
+     "mainDate": "2026-12-19",
      "bulletinPhotos": [
       {
        "url": "https://avalanche.report/media_files/AT-07/283d273e-d6eb-4c68-aa7d-df356975718e.webp",
@@ -213,34 +186,13 @@
        "date": "2026-12-15",
        "microRegionId": "AT-07-18",
        "locationName": "Bäckengraben"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/d1b42642-48af-442d-ba9f-14abd55d3f60.webp",
-       "copyright": "LWD Tirol",
-       "date": "2026-12-16",
-       "microRegionId": "AT-07-17-01",
-       "locationName": "Schafkopf"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/2933f5c6-6c34-4eb8-876d-d3e054da38f3.webp",
-       "copyright": "Max Meissner",
-       "date": "2026-12-16",
-       "microRegionId": "AT-07-17-01",
-       "locationName": "Wilde Krimml"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/2d86cf45-e3b7-4a55-8b4d-eeef3f87dbfc.webp",
-       "copyright": "Christoph Silberberger",
-       "date": "2026-12-17",
-       "microRegionId": "AT-07-17-01",
-       "locationName": "Lämpersberg Nordost"
       }
      ]
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
       "DP1",
-      "DP2"
+      "DP6"
      ]
     },
     "RIKI": {
@@ -256,15 +208,15 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "La situació d'allaus és encara delicada. Les capes febles a la neu vella requereixen cautela i prudència.",
-      "comment": "Les allaus poden encara ser desencadenades fins i tot al pas d'un sol muntanyenc. Aquestes poden desencadenar-se per la neu vella i atènyer mides mitjanes. Això s'aplica principalment en vessants orientats a oest, nord i est per sobre dels 1800 m aproximadament. Precaució en zones de transició de mantell prim a gruixut.\n\nEls indrets perillosos són actualment freqüents també a les immediacions de les pistes. De manera aïllada són possibles desencadenaments a distància. Els \"whumpfs\" i les fissures que propaguen al passar són senyals d'alarma que indiquen aquest perill\n\nA més, són d'esperar allaus de lliscament basal. Això es dona especialment als talussos i als vessants herbosos."
+      "highlights": "Les capes febles a la neu vella representen la principal font de perill.",
+      "comment": "Les allaus poden en alguns indrets ser desencadenades al pas d'un muntanyenc. Aquestes poden, en alguns casos, desencadenar-se per la neu vella i atènyer mides mitjanes. Això s'aplica principalment en vessants orientats a oest, nord i est per sobre dels 1800 m aproximadament. Precaució en zones de transició de mantell prim a gruixut.\nA més les plaques de vent majoritàriament de mida petita poden de manera aïllada desencadenar-se, sobretot en canals i cubetes en vessants obacs molt inclinats. Les acumulacions de neu ventada són fàcils d'identificar.\n\nA més, són possibles algunes allaus de lliscament basal. Això es dona en vessants herbosos molt inclinats."
      },
      "snowpackStructure": {
-      "comment": "È spesso presente uno strato debole di cristalli sfaccettati suscettibile al distacco sotales diverses capes de neu recent i ventada dell'ultima settimana. Això es dona especialment en vessants orientats a oest, nord i est per sobre dels 1800 m aproximadament."
+      "comment": "Des del divendres , amb el fogony del sud fort , s'han format plaques de vent de mida petita especialment als sectors exposats al fogony, principalment en canals i cubetes en altitud.\nÈ presente uno strato debole di cristalli sfaccettati sota vielen Neuschnee caduta nell'ultima settimana. Les condicions del temps han afavorit un gradual enfortiment del mantell de neu vell."
      },
      "tendency": [
       {
-       "highlights": "El perill d'allaus disminuirà progressivament."
+       "highlights": "En alguns indrets, les allaus poden desprendre's per les capes basals del mantell de neu i atènyer mides mitjanes."
       }
      ],
      "regions": {
@@ -273,21 +225,20 @@
       "AT-07-18": "Alps de Kitzbühel Wildseeloder",
       "AT-07-02-01": "Alps d’Ammergau meridionals",
       "AT-07-04-02": "Monts del Karwendel orientals",
-      "AT-07-17-02": "Alps de Kitzbühel Brixental",
-      "AT-07-17-01": "Alps de Kitzbühel Wildschönau"
+      "AT-07-17-02": "Alps de Kitzbühel Brixental"
      }
     },
     "de": {
      "avalancheActivity": {
-      "highlights": "Weiterhin heikle Lawinensituation. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.",
-      "comment": "Lawinen können weiterhin schon von einzelnen Wintersportlern ausgelöst werden. Sie können im Altschnee anbrechen und mittlere Größe erreichen. Dies besonders an West-, Nord- und Osthängen oberhalb von rund 1800 m. Vorsicht an Übergängen von wenig zu viel Schnee.\n\nDie Gefahrenstellen sind gegenwärtig auch unmittelbar neben den Pisten ausgeprägt vorhanden. Fernauslösungen sind vereinzelt möglich. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nZudem sind Gleitschneelawinen zu erwarten. Dies vor allem an Böschungen und Grashängen."
+      "highlights": "Schwachschichten im Altschnee sind die Hauptgefahr.",
+      "comment": "Lawinen können stellenweise von einzelnen Wintersportlern ausgelöst werden. Sie können teilweise im Altschnee anbrechen und mittlere Größe erreichen. Dies besonders an West-, Nord- und Osthängen oberhalb von rund 1800 m. Vorsicht an Übergängen von wenig zu viel Schnee.\nZudem sind die meist kleinen Triebschneeansammlungen vereinzelt auslösbar, besonders in Rinnen und Mulden an sehr steilen Schattenhängen. Die Triebschneeansammlungen sind gut erkennbar.\n\nZudem sind einzelne Gleitschneelawinen möglich. Dies an sehr steilen Grashängen."
      },
      "snowpackStructure": {
-      "comment": "Unter den verschiedenen Neu- und Triebschneeschichten der letzten Woche befindet sich verbreitet eine störanfällige Schwachschicht aus kantig aufgebauten Kristallen. Dies vor allem an West-, Nord- und Osthängen oberhalb von rund 1800 m."
+      "comment": "Mit starkem Südföhn entstanden seit Freitag besonders in den Föhngebieten kleine Triebschneeansammlungen, v.a. in Rinnen und Mulden in der Höhe.\nUnter dem vielen Neuschnee der letzten Woche befindet sich eine Schwachschicht aus kantig aufgebauten Kristallen. Die Wetterbedingungen begünstigten eine allmähliche Verfestigung der Altschneedecke."
      },
      "tendency": [
       {
-       "highlights": "Die Lawinengefahr nimmt allmählich ab."
+       "highlights": "Stellenweise können Lawinen in bodennahen Schichten ausgelöst werden und mittlere Größe erreichen."
       }
      ],
      "regions": {
@@ -296,21 +247,20 @@
       "AT-07-18": "Kitzbüheler Alpen Wildseeloder",
       "AT-07-02-01": "Ammergauer Alpen Süd",
       "AT-07-04-02": "Karwendel Ost",
-      "AT-07-17-02": "Kitzbüheler Alpen Brixental",
-      "AT-07-17-01": "Kitzbüheler Alpen Wildschönau"
+      "AT-07-17-02": "Kitzbüheler Alpen Brixental"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "La situación de aludes es aún delicada. Las capas débiles en la nieve antigua requieren cautela y prudencia.",
-      "comment": "Los aludes todavía pueden ser desencadenadas incluso al paso de un solo montañero. Estos pueden desencadenarse por la nieve antigua y alcanzar tamaños medianos. Esto se da principalmente en las laderas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente. Precaución en las zonas de transición de manto delgado a grueso.\n\nLos lugares peligrosos son frecuentes en las inmediaciones de las pistas. De manera aislada son posibles desencadenamientos a distancia. Los \"whumpfs\" y las fisuras que propagan al pasar son señales de alarma que indican este peligro\n\nAdemás son de esperar aludes de deslizamiento basal. Esto se da especialmente en los taludes y las laderas herbosas."
+      "highlights": "Las capas débiles en la nieve antigua representan la principal fuente de peligro.",
+      "comment": "Los aludes pueden en algunos lugares ser desencadenadas al paso de un montañero. Estos pueden, en algunos casos, desencadenarse por la nieve antigua y alcanzar tamaños medianos. Esto se da principalmente en las laderas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente. Precaución en las zonas de transición de manto delgado a grueso.\nAdemás las placas de viento, en su mayoría de tamaño pequeño, pueden de manera aislada desencadenarse, sobre todo en canales y cubetas en las laderas umbrías muy inclinadas. Las acumulaciones de nieve venteada son fáciles de identificar.\n\nAdemás son posibles algunos aludes de deslizamiento basal. Esto se da en las laderas herbosas muy inclinadas."
      },
      "snowpackStructure": {
-      "comment": "È spesso presente uno strato debole di cristalli sfaccettati suscettibile al distacco debajo las diversas capas de nieve reciente y venteada dell'ultima settimana. Esto se da especialmente en las laderas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente."
+      "comment": "Desde el viernes , con el Foehn fuerte del sur , se han formado pequeñas placas de viento especialmente en los sectores expuestos al Foehn, principalmente en canales y cubetas en altitud.\nÈ presente uno strato debole di cristalli sfaccettati debajo vielen Neuschnee caduta nell'ultima settimana. Las condiciones del tiempo han favorecido un gradual fortalecimiento del manto de nieve antiguo."
      },
      "tendency": [
       {
-       "highlights": "El peligro de aludes disminuirá progresivamente."
+       "highlights": "En algunos lugares, los aludes pueden desprenderse por las capas basales del manto de nieve y alcanzar tamaños medianos."
       }
      ],
      "regions": {
@@ -319,21 +269,20 @@
       "AT-07-18": "Alpes de Kitzbühel Wildseeloder",
       "AT-07-02-01": "Alpes de Ammergau meridionales",
       "AT-07-04-02": "Montes del Karwendel orientales",
-      "AT-07-17-02": "Alpes de Kitzbühel Brixental",
-      "AT-07-17-01": "Alpes de Kitzbühel Wildschönau"
+      "AT-07-17-02": "Alpes de Kitzbühel Brixental"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Situation avalancheuse toujours délicate. Des couches fragiles dans la neige ancienne demandent prudence et retenue.",
-      "comment": "Des avalanches peuvent toujours être déjà déclenchées par un seul amateur de sports d'hiver. Elles peuvent se déclencher dans la neige ancienne et atteindre une taille moyenne. Ceci particulièrement sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m. Prudence aux transitions entre les endroits peu enneigés et les endroits très enneigés.\n\nLes endroits dangereux sont actuellement largement présents également à proximité des pistes. Des déclenchements à distance sont possibles de manière isolée. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nEn outre, des avalanches de glissement sont à attendre. Ceci surtout sur les talus et pentes herbeuses."
+      "highlights": "Des couches fragiles dans la neige ancienne constituent le danger principal.",
+      "comment": "Des avalanches peuvent par endroits être déclenchées par un seul amateur de sports d'hiver. Elles peuvent parfois se déclencher dans la neige ancienne et atteindre une taille moyenne. Ceci particulièrement sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m. Prudence aux transitions entre les endroits peu enneigés et les endroits très enneigés.\nEn outre les accumulations de neige soufflée généralement petites sont de manière isolée déclenchables, notamment dans les combes et couloirs sur les pentes très raides à l'ombre. Les accumulations de neige soufflée sont facilement reconnaissables.\n\nEn outre, des avalanches de glissement isolées sont possibles. Ceci sur les pentes très raides herbeuses."
      },
      "snowpackStructure": {
-      "comment": "Sous les différentes couches de neige fraîche et soufflée de la semaine dernière il y a fréquemment une couche fragile de cristaux anguleux susceptible d'être déclenchée. Ceci surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m."
+      "comment": "De petites accumulations de neige soufflée se sont formées avec foehn de sud fort depuis vendredi spécialement dans les régions concernées par le foehn, surtout dans les combes et couloirs en altitude.\nSous la grande quantité de neige fraîche de la semaine dernière il y a une couche fragile de cristaux anguleux. Les conditions météorologiques ont favorisé une progressive solidification du manteau neigeux ancien."
      },
      "tendency": [
       {
-       "highlights": "Le danger d'avalanches diminue progressivement."
+       "highlights": "Des avalanches peuvent par endroits être déclenchées dans les couches proches du sol et atteindre une taille moyenne."
       }
      ],
      "regions": {
@@ -342,21 +291,20 @@
       "AT-07-18": "Alpes de Kitzbühel Wildseeloder",
       "AT-07-02-01": "Alpes d’Ammergau méridionales",
       "AT-07-04-02": "Monts du Karwendel orientaux",
-      "AT-07-17-02": "Alpes de Kitzbühel Brixental",
-      "AT-07-17-01": "Alpes de Kitzbühel Wildschönau"
+      "AT-07-17-02": "Alpes de Kitzbühel Brixental"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "La situazione valanghiva è ancora delicata. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.",
-      "comment": "Le valanghe possono ancora distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali. Esse possono coinvolgere il manto di neve vecchia e raggiungere dimensioni medie. Ciò specialmente sui pendii esposti a ovest, nord ed est al di sopra dei 1800 m circa. Attenzione nelle zone di passaggio da poca a molta neve.\n\nI punti pericolosi sono attualmente presenti in modo pronunciato anche nelle immediate vicinanze delle piste. A livello isolato sono possibili distacchi a distanza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nInoltre sono previste valanghe di slittamento. Ciò soprattutto sulle scarpate e sui pendii erbosi."
+      "highlights": "Gli strati deboli presenti nella neve vecchia rappresentano la principale fonte di pericolo.",
+      "comment": "Le valanghe possono in alcuni punti distaccarsi in seguito al passaggio di un singolo appassionato di sport invernali. Esse possono in parte coinvolgere il manto di neve vecchia e raggiungere dimensioni medie. Ciò specialmente sui pendii esposti a ovest, nord ed est al di sopra dei 1800 m circa. Attenzione nelle zone di passaggio da poca a molta neve.\nInoltre gli accumuli di neve ventata per lo più di piccole dimensioni possono a livello isolato subire un distacco, soprattutto nelle conche e nei canaloni sui pendii ombreggiati molto ripidi. Gli accumuli di neve ventata sono ben individuabili.\n\nInoltre sono possibili isolate valanghe di slittamento. Ciò sui pendii erbosi molto ripidi."
      },
      "snowpackStructure": {
-      "comment": "È spesso presente uno strato debole di cristalli sfaccettati suscettibile al distacco sotto i diversi strati di neve fresca e ventata dell'ultima settimana. Ciò soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 1800 m circa."
+      "comment": "Con Föhn forte proveniente da sud da venerdì specialmente nelle aree esposte al Föhn si sono formati accumuli di neve ventata di piccole dimensioni, principalmente nelle conche e nei canaloni in quota.\nÈ presente uno strato debole di cristalli sfaccettati sotto l'abbondante neve fresca caduta nell'ultima settimana. Le condizioni meteo hanno favorito un graduale consolidamento del manto di neve vecchia."
      },
      "tendency": [
       {
-       "highlights": "Il pericolo di valanghe diminuirà progressivamente."
+       "highlights": "In alcuni punti, le valanghe possono subire un distacco negli strati basali del manto e raggiungere dimensioni medie."
       }
      ],
      "regions": {
@@ -365,8 +313,7 @@
       "AT-07-18": "Alpi di Kitzbühel Wildseeloder",
       "AT-07-02-01": "Alpi dell'Ammergau meridionali",
       "AT-07-04-02": "Monti del Karwendel orientali",
-      "AT-07-17-02": "Alpi di Kitzbühel Brixental",
-      "AT-07-17-01": "Alpi di Kitzbühel Wildschönau"
+      "AT-07-17-02": "Alpi di Kitzbühel Brixental"
      }
     }
    }

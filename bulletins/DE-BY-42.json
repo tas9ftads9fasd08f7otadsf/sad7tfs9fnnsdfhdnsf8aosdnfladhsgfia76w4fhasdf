@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "DE-BY-42",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "c5f92691-7ddf-428f-a853-172c03d90173",
+   "bulletinID": "d0c6be36-21d9-4b0b-9f1a-e1e40e8bb12f",
    "lang": "de",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -84,7 +84,17 @@
    ],
    "dangerRatings": [
     {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1400"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1400"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -92,12 +102,15 @@
     {
      "problemType": "gliding_snow",
      "aspects": [
-      "E",
-      "NE",
-      "W",
+      "N",
       "NW",
-      "N"
+      "E",
+      "W",
+      "NE"
      ],
+     "elevation": {
+      "lowerBound": "1400"
+     },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
      "customData": {
@@ -105,34 +118,61 @@
        "avalancheType": "glide"
       }
      }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "SW",
+      "SE",
+      "NW",
+      "S",
+      "E",
+      "W",
+      "NE"
+     ],
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
+      }
+     }
     }
    ],
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
-     "highlights": "Die Lawinengefahr nimmt ab."
+     "highlights": "Die Gefahr nasser Lawinen nimmt langsam ab."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Südseitig gibt es weniger Gefahrenstellen.",
-    "comment": "Die Lawinengefahr ist verbreitet mäßig.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an noch nicht entladenen Hängen mit glattem Untergrund von selbst. Sie können mittlere Größe erreichen.\nIn den Gipfellagen ist schattseitig vereinzelt schwacher Altschnee zu beachten. Am Übergang von wenig zu viel Schnee können insbesondere durch große Zusatzbelastung meist kleine Schneebrettlawinen ausgelöst werden."
+    "highlights": "Bereiche um Gleitschneemäuler meiden!",
+    "comment": "Die Lawinengefahr ist schattseitig oberhalb 1400 m mäßig, ansonsten gering.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an noch nicht entladenen Hängen mit glattem Untergrund von selbst. Sie können vereinzelt auch mittlere Größe erreichen.\nZudem können sich aus dem extrem steilen Gelände kleine, nasse Lockerschneelawinen von selbst lösen."
    },
    "snowpackStructure": {
-    "comment": "Die Schneedeckenbasis ist bis weit hinauf nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie mächtig ist. Die Schneeoberfläche ist morgens vielerorts verharscht. Sie kann im Tagesverlauf wieder aufweichen. Schichtgrenzen in der Schneedecke lösen sich zunehmend auf. Die Feuchtigkeit in der Schneedecke nimmt zu. Nordseitig sind in den höchsten Lagen bodennah Schichten aus großen, kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen verbreitet eine gute Stabilität."
+    "comment": "Die Schneedeckenbasis ist nass. Wo die Schneedecke noch mächtig genug ist, kann sie an Hängen mit glattem Untergrund gleiten. Die Schneedecke ist generell stark durchfeuchtet. Aufgrund der Durchfeuchtung verliert der Schnee seine Bindung und Schichten in der Schneedecke lösen sich auf. Nordseitig sind in den höchsten Lagen bodennah Schichten aus großen, kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen verbreitet eine gute Stabilität."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18",
+     "mainDate": "2026-12-19",
      "bulletinPhotos": [
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-17-lolaSimpleObservation-b077ec07-3fc9-41c2-b642-05fba0de2fe7.jpg",
-       "copyright": "M. Furtner",
-       "date": "2026-12-17",
-       "microRegionId": "DE-BY-52",
-       "locationName": "brüchiger Harschdeckel, Schwarzeck, 1500m, Süd "
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-18-lolaSimpleObservation-0b512a77-bc2d-44e6-bf99-241c8a3e43cb.jpg",
+       "copyright": "A. Oehmichen",
+       "date": "2026-12-18",
+       "microRegionId": "DE-BY-43",
+       "locationName": "variable Schneedecke, Oberes Arzmoos, Blick Richtung Süden "
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-18-laDokDetailedObservations-9cfb71cd-96ba-42f5-ac82-53c8ef7c8af4.jpeg",
+       "copyright": "F. Schäfer",
+       "date": "2026-12-18",
+       "microRegionId": "DE-BY-11",
+       "locationName": "südseitig Frühjahrsverhältnisse, Hörnergruppe, 1600m"
       }
      ]
     },
@@ -153,20 +193,21 @@
         },
         "middle": {},
         "bottom": {
-         "E": "moderate",
-         "N": "moderate",
-         "NE": "moderate",
-         "NW": "moderate",
+         "E": "low",
+         "N": "low",
+         "NE": "low",
+         "NW": "low",
          "S": "low",
          "SE": "low",
          "SW": "low",
-         "W": "moderate"
+         "W": "low"
         }
-       }
+       },
+       "elevationLow": "1400"
       }
      ],
      "additionalSnowlines": {
-      "south": 1200
+      "south": 1300
      }
     },
     "LWD_Tyrol": {
@@ -185,15 +226,15 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "There are fewer danger spots on the south-facing side.",
-      "comment": "The avalanche risk is generally moderate.\nSnow slippage is the main concern. Snow slippage avalanches occur spontaneously on slopes that have not yet been cleared of snow and have a smooth surface. They can reach medium size.\nAt higher altitudes, isolated patches of weak old snow should be watched out for on the shaded side. Where there is a transition from little to a lot of snow, small snow slab avalanches can usually be triggered, particularly by heavy additional loads."
+      "highlights": "Avoid areas around snow slides!",
+      "comment": "The avalanche risk is moderate on the shaded side above 1,400 metres; elsewhere, it is low.\nSliding snow is the main problem. Sliding snow avalanches start spontaneously on slopes that have not yet been cleared of snow and have a smooth surface. In isolated cases, they can also reach medium size.\nIn addition, small, wet loose-snow avalanches can start spontaneously on extremely steep terrain."
      },
      "snowpackStructure": {
-      "comment": "The base of the snowpack is wet right up to high altitudes. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is deep. The snow surface is crusted in many places in the morning. It may soften again as the day progresses. Layers within the snowpack are increasingly breaking down. The moisture content of the snowpack is increasing. On north-facing slopes at the highest altitudes, layers of large, angular crystals have remained near the ground. Snowpack tests show good stability across a wide area."
+      "comment": "The base of the snowpack is wet. Where the snowpack is still thick enough, it can slide down slopes with a smooth surface. The snowpack is generally heavily saturated. As a result of this saturation, the snow is losing its cohesion and layers within the snowpack are breaking up. On north-facing slopes at the highest altitudes, layers of large, angular crystals have remained near the ground. Snowpack tests indicate good stability across a wide area."
      },
      "tendency": [
       {
-       "highlights": "The risk of avalanches is decreasing."
+       "highlights": "The risk of wet avalanches is gradually decreasing."
       }
      ],
      "regions": {

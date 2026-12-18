@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "DE-BY-12",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "d81d64a1-f645-4825-9c00-98b73f597735",
+   "bulletinID": "5b02938f-8c9d-4f7f-a40c-08fe31e61c1c",
    "lang": "de",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -68,7 +68,17 @@
    ],
    "dangerRatings": [
     {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1400"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1400"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -76,17 +86,17 @@
     {
      "problemType": "gliding_snow",
      "aspects": [
-      "E",
-      "NE",
-      "W",
+      "N",
+      "SW",
       "SE",
       "NW",
-      "N",
       "S",
-      "SW"
+      "E",
+      "W",
+      "NE"
      ],
      "elevation": {
-      "upperBound": "2200"
+      "lowerBound": "1400"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
@@ -99,14 +109,14 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "E",
-      "NE",
-      "W",
+      "N",
       "NW",
-      "N"
+      "E",
+      "W",
+      "NE"
      ],
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
@@ -120,28 +130,36 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
      "highlights": "Die Lawinengefahr geht langsam zurück."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Gefahrenstellen, an denen Wintersportler Lawinen auslösen können, sind zu beachten.",
-    "comment": "Die Lawinengefahr ist mäßig.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an steilen Hängen mit glattem Untergrund von selbst. Am Allgäuer Hauptkamm können sie vereinzelt groß werden, ansonsten erreichen sie mittlere Größe.\nZudem ist in höheren Lagen Altschnee zu beachten. Schneebrettlawinen können am Übergang von wenig zu viel Schnee insbesondere durch große Zusatzbelastung ausgelöst und vereinzelt groß werden. Gefahrenstellen befinden sich unter anderem bei der Einfahrt in steile Rinnen und Mulden."
+    "highlights": "An einzelnen Stellen hat sich frischer Triebschnee gebildet.",
+    "comment": "Die Lawinengefahr ist oberhalb 1400 m mäßig.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an steilen Hängen mit glattem Untergrund von selbst. Sie können mittlere Größe erreichen.\nZudem ist an schattseitigen Steilhängen der Hochlagen Altschnee problematisch. Hier können Schneebrettlawinen am Übergang von wenig zu viel Schnee insbesondere durch große Zusatzbelastung ausgelöst und mittelgroß werden."
    },
    "snowpackStructure": {
-    "comment": "Die Schneedeckenbasis ist bis in hohe Lagen nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie mächtig ist. In den mittleren Lagen ist die Schneeoberfläche morgens verharscht. Sie kann im Tagesverlauf wieder aufweichen. Die Schneedecke ist südseitig schwach feucht bis feucht. Nordseitig ist der Schnee in höheren Lagen pulvrig, bodennah sind hier Schichten aus großen, kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen eine mittelmäßige bis gute Stabilität."
+    "comment": "Die Schneedeckenbasis ist bis in hohe Lagen nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie mächtig ist. Die Schneedecke der mittleren Lagen ist auch nordseitig allgemein schwach feucht bis feucht. In den Schattseiten der höheren Lagen ist der Schnee noch pulvrig. Vereinzelt gibt es Stellen mit frischem Triebschnee. Bodennah sind in der Höhe Schichten aus großen, kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen verbreitet eine mittlere bis gute Stabilität."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18",
+     "mainDate": "2026-12-19",
      "bulletinPhotos": [
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-17-laDokDetailedObservations-05c672dd-b008-4ce4-9384-75803dd00a21.jpeg",
-       "copyright": "F. Schäfer",
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-18-lolaSnowProfile-aa93c896-0440-44e4-b399-e9149a992ca4.jpg",
+       "copyright": "M. Mühlbauer",
+       "date": "2026-12-18",
+       "microRegionId": "DE-BY-60",
+       "locationName": "Watzmannkar, 2100m, N"
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-18-lolaSimpleObservation-d422a563-c9fc-4a47-af0a-40bd310b3051.jpg",
+       "copyright": "F. Hellberg",
+       "date": "2026-12-18",
        "microRegionId": "DE-BY-12",
-       "locationName": "Gatterkopf, Gleitschneelawine, 1500 m, NO"
+       "locationName": "Gleitschneeaktivität, 1800m, W"
       }
      ]
     },
@@ -155,24 +173,24 @@
          "N": "moderate",
          "NE": "moderate",
          "NW": "moderate",
-         "S": "low",
-         "SE": "low",
-         "SW": "low",
-         "W": "moderate"
-        },
-        "middle": {},
-        "bottom": {
-         "E": "moderate",
-         "N": "moderate",
-         "NE": "moderate",
-         "NW": "moderate",
          "S": "moderate",
          "SE": "moderate",
          "SW": "moderate",
          "W": "moderate"
+        },
+        "middle": {},
+        "bottom": {
+         "E": "low",
+         "N": "low",
+         "NE": "low",
+         "NW": "low",
+         "S": "low",
+         "SE": "low",
+         "SW": "low",
+         "W": "low"
         }
        },
-       "elevationLow": "2200"
+       "elevationLow": "1400"
       }
      ],
      "additionalSnowlines": {
@@ -195,11 +213,11 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Be aware of hazardous areas where winter sports enthusiasts may trigger avalanches.",
-      "comment": "The avalanche risk is moderate.\nSnow slippage is the main concern. Snow slippage avalanches occur spontaneously on steep slopes with a smooth surface. On the Allgäu Main Ridge, they may occasionally be large; otherwise, they are of medium size.\nIn addition, old snow is a factor at higher altitudes. Snow slab avalanches can be triggered at the transition from thin to deep snow, particularly by heavy additional loads, and may occasionally be large. Hazardous areas include, amongst others, the entrances to steep gullies and hollows."
+      "highlights": "Fresh drift snow has formed in a few places.",
+      "comment": "The avalanche risk is moderate above 1,400 metres.\nSnow slides are the main concern. Snow slides occur spontaneously on steep slopes with a smooth surface. They can reach medium size.\nIn addition, old snow is a problem on steep, north-facing slopes at high altitudes. Here, slab avalanches can be triggered at the transition from thin to deep snow, particularly by heavy additional loads, and can reach medium size."
      },
      "snowpackStructure": {
-      "comment": "The base of the snowpack is wet right up to high altitudes. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is deep. At medium altitudes, the snow surface is crusted over in the morning. It may soften again as the day progresses. On south-facing slopes, the snowpack is slightly damp to damp. On north-facing slopes at higher altitudes, the snow is powdery; near the ground, layers of large, angular crystals have remained intact. Snowpack tests indicate moderate to good stability."
+      "comment": "The base of the snowpack is wet right up to high altitudes. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is deep. The snowpack at medium altitudes is generally slightly damp to damp, even on north-facing slopes. On the shaded sides at higher altitudes, the snow is still powdery. There are isolated patches of fresh drift snow. Close to the ground at higher altitudes, layers of large, angular crystals have remained intact. Snowpack tests show moderate to good stability across a wide area."
      },
      "tendency": [
       {

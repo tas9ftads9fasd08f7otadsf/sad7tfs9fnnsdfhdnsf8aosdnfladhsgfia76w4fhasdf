@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "CH-1122",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "a5444e80-57d1-4707-b5a2-7f478cec1112",
+   "bulletinID": "1705125f-8e55-4cd3-8bfd-8b61c9fabc45",
    "lang": "de",
-   "publicationTime": "2026-12-17T16:00:00Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
-   "nextUpdate": "2026-12-18T07:00:00Z",
+   "nextUpdate": "2026-12-19T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -79,9 +79,25 @@
      "name": "Gruyère"
     }
    ],
+   "tendency": [
+    {
+     "comment": "Einzelne Gefahrenstellen für trockene Lawinen liegen vor allem an sehr steilen Hängen. Nebst der Verschüttungsgefahr sollte auch die Mitreiss- und Absturzgefahr beachtet werden."
+    }
+   ],
    "customData": {
     "CH": {
      "dangerRatingEvolution": [
+      {
+       "date": "2026-12-20",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      },
       {
        "date": "2026-12-17",
        "dangerRating": {
@@ -96,17 +112,6 @@
       },
       {
        "date": "2026-12-15",
-       "dangerRating": {
-        "mainValue": "moderate",
-        "customData": {
-         "CH": {
-          "subdivision": "minus"
-         }
-        }
-       }
-      },
-      {
-       "date": "2026-12-14",
        "dangerRating": {
         "mainValue": "moderate",
         "customData": {
@@ -130,16 +135,31 @@
    },
    "translations": {
     "en": {
+     "tendency": [
+      {
+       "comment": "Individual avalanche prone locations for dry avalanches are to be found in particular on very steep slopes. Apart from the danger of being buried, restraint should be exercised as well in view of the danger of avalanches sweeping people along and giving rise to falls."
+      }
+     ],
      "regions": {
       "CH-1122": "Gruyère"
      }
     },
     "fr": {
+     "tendency": [
+      {
+       "comment": "Quelques endroits dangereux pour les avalanches sèches se situent surtout sur les pentes très raides. A côté du danger d'ensevelissement, il faut aussi penser au danger d'être emporté et de chuter."
+      }
+     ],
      "regions": {
       "CH-1122": "Gruyère"
      }
     },
     "it": {
+     "tendency": [
+      {
+       "comment": "Isolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii molto ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione anche al pericolo di trascinamento e caduta."
+      }
+     ],
      "regions": {
       "CH-1122": "Gruyère"
      }

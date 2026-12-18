@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-17T17:53:39Z",
+ "generatedAt": "2026-12-18T17:40:56Z",
  "region": "AT-02-06-01",
  "languages": [
   "ca",
@@ -10,7 +10,8 @@
   "es",
   "fr",
   "it",
-  "oc"
+  "oc",
+  "sl"
  ],
  "sources": [
   {
@@ -32,7 +33,8 @@
     "es",
     "fr",
     "it",
-    "oc"
+    "oc",
+    "sl"
    ],
    "documents": [
     {
@@ -40,72 +42,71 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
+    },
+    {
+     "language": "sl",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 6
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "fc75154d-de22-4f1c-834e-7518cb707396",
+   "bulletinID": "b918644b-152e-41b2-b669-0083856bd354",
    "lang": "de",
-   "publicationTime": "2026-12-17T16:30:34Z",
+   "publicationTime": "2026-12-18T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-17T16:00:00Z",
-    "endTime": "2026-12-18T16:00:00Z"
+    "startTime": "2026-12-18T16:00:00Z",
+    "endTime": "2026-12-19T16:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
-    {
-     "regionID": "AT-02-04-01",
-     "name": "Nockberge Mitte"
-    },
-    {
-     "regionID": "AT-02-04-02",
-     "name": "Nockberge Süd"
-    },
     {
      "regionID": "AT-02-05-01",
      "name": "Gurktaler Alpen Mitte"
@@ -129,18 +130,6 @@
     {
      "regionID": "AT-02-08",
      "name": "Koralpe West"
-    },
-    {
-     "regionID": "AT-02-11",
-     "name": "Gailtaler Alpen Mitte"
-    },
-    {
-     "regionID": "AT-02-12-01",
-     "name": "Gailtaler Alpen Ost"
-    },
-    {
-     "regionID": "AT-02-12-02",
-     "name": "Goldeckgruppe"
     }
    ],
    "dangerRatings": [
@@ -153,8 +142,8 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-18T16:00:00Z",
-      "endTime": "2026-12-19T16:00:00Z"
+      "startTime": "2026-12-19T16:00:00Z",
+      "endTime": "2026-12-20T16:00:00Z"
      },
      "highlights": "Gebietsweiser Anstieg der Lawinengefahr mit dem Neuschnee."
     }
@@ -164,27 +153,11 @@
     "comment": "Lawinen können kaum ausgelöst werden. Sehr vereinzelte Gefahrenstellen liegen an sehr steilen Schattenhängen in hohen Lagen."
    },
    "snowpackStructure": {
-    "comment": "Gebietsweise fällt etwas Schnee.\n\nWindgeschützte Schattenhänge: Die Schneedecke ist kantig aufgebaut, mit einer lockeren Oberfläche aus Oberflächenreif.\n\nSteile Sonnenhänge: Gebietsweise liegt kein Schnee."
+    "comment": "Es fällt etwas Schnee. Windgeschützte Schattenhänge: Die Schneedecke ist kantig aufgebaut.\n\nSteile Sonnenhänge: Gebietsweise liegt kein Schnee."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18",
-     "bulletinPhotos": [
-      {
-       "url": "https://avalanche.report/media_files/AT-02/eb4a8e7d-3692-4643-8f5c-e589f25146ea.webp",
-       "copyright": "foto-webcam.eu",
-       "date": "2026-12-12",
-       "microRegionId": "AT-02-08",
-       "locationName": "Blick zur Koralpe"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-02/19d009f4-8cfe-49dc-8331-2a422b8540fc.webp",
-       "copyright": "foto-webcam.eu",
-       "date": "2026-12-12",
-       "microRegionId": "AT-02-13",
-       "locationName": "Dobratsch"
-      }
-     ]
+     "mainDate": "2026-12-19"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -206,7 +179,7 @@
       "comment": "Les allaus no poden pràcticament més ser desencadenades. Els indrets perillosos molt aïllats es troben en vessants molt inclinats obacs a cotes altes."
      },
      "snowpackStructure": {
-      "comment": "Cau una mica de neu en algunes zones.\n\nAls vessants protegits del vent obacs: El mantell de neu s'ha facetat, amb una superfície solta formada per gebre.\n\nAls vessants inclinats assolellats: En alguns sectors no hi ha neu."
+      "comment": "Caurà un po' di neve. Als vessants protegits del vent obacs: El mantell de neu s'ha facetat.\n\nAls vessants inclinats assolellats: En alguns sectors no hi ha neu."
      },
      "tendency": [
       {
@@ -215,15 +188,10 @@
      ],
      "regions": {
       "AT-02-05-02": "Alps meridionals de Gurktal",
-      "AT-02-06-02": "Saualpe meridional",
       "AT-02-05-01": "Alps centrals de Gurktal",
-      "AT-02-04-01": "Nockberge central",
-      "AT-02-04-02": "Nockberge meridional",
+      "AT-02-06-02": "Saualpe meridional",
       "AT-02-08": "Koralpe occidental",
       "AT-02-07": "Packalpe",
-      "AT-02-12-02": "Grup de Goldeck",
-      "AT-02-12-01": "Alps orientals de Gailtal",
-      "AT-02-11": "Alps centrals de Gailtal",
       "AT-02-06-01": "Saualpe septentrional"
      }
     },
@@ -233,7 +201,7 @@
       "comment": "Avalanches can scarcely be released. Very isolated avalanche prone locations are to be found on very steep shady slopes at high altitudes."
      },
      "snowpackStructure": {
-      "comment": "Some snow is falling in places.\n\nWind-protected shady slopes: The snowpack is faceted; its surface is loosely bonded and consists of surface hoar.\n\nSteep sunny slopes: In some regions no snow is lying."
+      "comment": "Some snow will fall. Wind-protected shady slopes: The snowpack is faceted.\n\nSteep sunny slopes: In some regions no snow is lying."
      },
      "tendency": [
       {
@@ -242,15 +210,10 @@
      ],
      "regions": {
       "AT-02-05-02": "Gurktal Alps South",
-      "AT-02-06-02": "Saualpe South",
       "AT-02-05-01": "Gurktal Alps Central",
-      "AT-02-04-01": "Nockberge Central",
-      "AT-02-04-02": "Nockberge South",
+      "AT-02-06-02": "Saualpe South",
       "AT-02-08": "Koralpe West",
       "AT-02-07": "Packalpe",
-      "AT-02-12-02": "Goldeck Group",
-      "AT-02-12-01": "Gailtal Alps East",
-      "AT-02-11": "Gailtal Alps Central",
       "AT-02-06-01": "Saualpe North"
      }
     },
@@ -260,7 +223,7 @@
       "comment": "Los aludes prácticamente ya no pueden ser desencadenadas. Los lugares peligrosos muy aislados se encuentran en laderas muy inclinadas umbrías en cotas altas."
      },
      "snowpackStructure": {
-      "comment": "Cae algo de nieve en algunas zonas.\n\nEn las laderas protegidas del viento umbrías: El manto de nieve se ha facetado, con una superficie suelta formada por escarcha.\n\nEn las laderas inclinadas solanas: En algunos sectores no hay nieve."
+      "comment": "Caerá un po' di neve. En las laderas protegidas del viento umbrías: El manto de nieve se ha facetado.\n\nEn las laderas inclinadas solanas: En algunos sectores no hay nieve."
      },
      "tendency": [
       {
@@ -269,15 +232,10 @@
      ],
      "regions": {
       "AT-02-05-02": "Alpes de la Gurktal meridionales",
-      "AT-02-06-02": "Saualpe meridional",
       "AT-02-05-01": "Alpes de la Gurktal centrales",
-      "AT-02-04-01": "Nockberge centrales",
-      "AT-02-04-02": "Nockberge meridionales",
+      "AT-02-06-02": "Saualpe meridional",
       "AT-02-08": "Koralpe occidental",
       "AT-02-07": "Packalpe",
-      "AT-02-12-02": "Grupo del Goldeck",
-      "AT-02-12-01": "Alpes de la Gailtal orientales",
-      "AT-02-11": "Alpes de la Gailtal centrales",
       "AT-02-06-01": "Saualpe septentrional"
      }
     },
@@ -287,7 +245,7 @@
       "comment": "Des avalanches peuvent à peine être déclenchées. Des endroits dangereux très isolés se situent sur les pentes très raides à l'ombre à haute altitude."
      },
      "snowpackStructure": {
-      "comment": "Il tombe un peu de neige par endroits.\n\nSur les pentes protégées du vent à l'ombre: Le manteau neigeux a subi une métamorphose constructive à grains anguleux, avec une surface meuble constituée de givre de surface.\n\nSur les pentes raides ensoleillées: Par régions il n'y a pas de neige."
+      "comment": "Il tombera un peu de neige. Sur les pentes protégées du vent à l'ombre: Le manteau neigeux a subi une métamorphose constructive à grains anguleux.\n\nSur les pentes raides ensoleillées: Par régions il n'y a pas de neige."
      },
      "tendency": [
       {
@@ -296,15 +254,10 @@
      ],
      "regions": {
       "AT-02-05-02": "Alpes de la Gurktal méridionales",
-      "AT-02-06-02": "Saualpe méridionale",
       "AT-02-05-01": "Alpes de la Gurktal centrales",
-      "AT-02-04-01": "Nockberge centraux",
-      "AT-02-04-02": "Nockberge méridionaux",
+      "AT-02-06-02": "Saualpe méridionale",
       "AT-02-08": "Koralpe occidentale",
       "AT-02-07": "Packalpe",
-      "AT-02-12-02": "Groupe du Goldeck",
-      "AT-02-12-01": "Alpes de la Gailtal orientales",
-      "AT-02-11": "Alpes de la Gailtal centrales",
       "AT-02-06-01": "Saualpe septentrionale"
      }
     },
@@ -314,7 +267,7 @@
       "comment": "Le valanghe non possono praticamente più distaccarsi. Punti pericolosi molto isolati si trovano sui pendii molto ripidi ombreggiati in alta quota."
      },
      "snowpackStructure": {
-      "comment": "Localmente cade un po' di neve.\n\nSui pendii riparati dal vento ombreggiati: Il manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati, con una superficie soffice formata da brina di superficie.\n\nSui pendii ripidi esposti al sole: In alcune aree non c'è neve."
+      "comment": "Cade un po' di neve. Sui pendii riparati dal vento ombreggiati: Il manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati.\n\nSui pendii ripidi esposti al sole: In alcune aree non c'è neve."
      },
      "tendency": [
       {
@@ -323,15 +276,10 @@
      ],
      "regions": {
       "AT-02-05-02": "Alpi della Gurktal meridionali",
-      "AT-02-06-02": "Saualpe meridionale",
       "AT-02-05-01": "Alpi della Gurktal centrali",
-      "AT-02-04-01": "Nockberge centrali",
-      "AT-02-04-02": "Nockberge meridionali",
+      "AT-02-06-02": "Saualpe meridionale",
       "AT-02-08": "Koralpe occidentale",
       "AT-02-07": "Packalpe",
-      "AT-02-12-02": "Gruppo del Goldeck",
-      "AT-02-12-01": "Alpi della Gailtal orientali",
-      "AT-02-11": "Alpi della Gailtal centrali",
       "AT-02-06-01": "Saualpe settentrionale"
      }
     },
@@ -341,7 +289,7 @@
       "comment": "Es lauegi non pòden practicament mès desencadenar-se. Es endrets perilhosi fòrça isoladi se tròben en pales fòrça arribentes ombrères en còtes nautes."
      },
      "snowpackStructure": {
-      "comment": "Tomba un pauc de nèu per endreches.\n\nEnes pales emparades deth vent ombrères: Eth mantèth de nhèu s'a facetat, damb ua superfícia sòlta formada per gibra.\n\nEnes pales arribentes soleienques: En quauqui sectors non i a nhèu."
+      "comment": "Queirà un po' di neve. Enes pales emparades deth vent ombrères: Eth mantèth de nhèu s'a facetat.\n\nEnes pales arribentes soleienques: En quauqui sectors non i a nhèu."
      },
      "tendency": [
       {
@@ -350,16 +298,33 @@
      ],
      "regions": {
       "AT-02-05-02": "Alps meridionals de Gurktal",
-      "AT-02-06-02": "Saualpe meridional",
       "AT-02-05-01": "Alps centrals de Gurktal",
-      "AT-02-04-01": "Nockberge central",
-      "AT-02-04-02": "Nockberge meridional",
+      "AT-02-06-02": "Saualpe meridional",
       "AT-02-08": "Koralpe occidental",
       "AT-02-07": "Packalpe",
-      "AT-02-12-02": "Grup de Goldeck",
-      "AT-02-12-01": "Alps orientals de Gailtal",
-      "AT-02-11": "Alps centrals de Gailtal",
       "AT-02-06-01": "Saualpe septentrional"
+     }
+    },
+    "sl": {
+     "avalancheActivity": {
+      "highlights": "Bo prevladovala majhna nevarnost snežnih plazov.",
+      "comment": "Snežni plazovi se lahko komaj se lahko sprožijo.. Zelo posamična nevarna mesta so na zelo strmih osojnih pobočjih v visokih legah."
+     },
+     "snowpackStructure": {
+      "comment": "Nekaj snega pada {⚠ Območje}. Zavetrne osojna pobočja: Snežna odeja je oglato preoblikovan.\n\nStrme prisojna pobočja: Ponekod ni snega."
+     },
+     "tendency": [
+      {
+       "highlights": "⚠ TypeError: Reduce of empty array with no initial value"
+      }
+     ],
+     "regions": {
+      "AT-02-05-02": "Južne Krške Alpe",
+      "AT-02-05-01": "Osrednje Krške Alpe",
+      "AT-02-06-02": "Južna Svinja",
+      "AT-02-08": "Zahodna Golica",
+      "AT-02-07": "Packalpe",
+      "AT-02-06-01": "Severna Svinja"
      }
     }
    }

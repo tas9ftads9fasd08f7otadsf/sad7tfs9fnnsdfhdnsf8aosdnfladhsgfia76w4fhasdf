@@ -1,0 +1,187 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-18T17:40:56Z",
+ "region": "IT-57-AP-01",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-57-aineva-marche",
+   "name": "AINEVA Marche",
+   "provider": "AINEVA Marche",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-57"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-57_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 1
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "c2bfb42e-67c4-48ee-9ea7-24da9ad10b52",
+   "lang": "it",
+   "publicationTime": "2026-12-18T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-57-AP-01",
+     "name": "Monti Sibillini Ovest"
+    },
+    {
+     "regionID": "IT-57-MC-01",
+     "name": "Appennino Fabrianese"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "NE",
+      "S",
+      "SW",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 1
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-19T23:00:00Z",
+      "endTime": "2026-12-20T23:00:00Z"
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Neve fresca e neve ventata in alta montagna.",
+    "comment": "Con neve fresca e vento forte proveniente da sud ovest al di sopra dei 2000 m circa si formeranno accumuli di neve ventata di piccole dimensioni."
+   },
+   "snowpackStructure": {
+    "comment": "Alle quote di bassa e media montagna non c'è neve. Ad alta quota c'è solo poca neve. Specialmente nelle regioni esposte al favonio, il vento sarà forte. Deboli nevicate ad alta quota: Il vento a tratti forte causerà il trasporto della neve fresca. Gli accumuli di neve ventata si formeranno principalmente al di sopra dei 2000 m circa."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-19"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "it-57-aineva-marche"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Marche",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Neu- und Triebschnee im Hochgebirge.",
+      "comment": "Mit Neuschnee und starkem Südwestwind entstehen oberhalb von rund 2000 m kleine Triebschneeansammlungen."
+     },
+     "snowpackStructure": {
+      "comment": "In tiefen und mittleren Lagen liegt kein Schnee. In hohen Lagen liegt nur wenig Schnee. Der Wind bläst v.a. in den Föhngebieten stark. Leichter Schneefall in hohen Lagen: Der teilweise starke Wind verfrachtet den Neuschnee. Die Triebschneeansammlungen entstehen besonders oberhalb von rund 2000 m."
+     },
+     "regions": {
+      "IT-57-AP-01": "Monti Sibillini Ovest",
+      "IT-57-MC-01": "Appennino Fabrianese"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "New snow and wind slabs in high Alpine regions.",
+      "comment": "As a consequence of new snow and a strong southwesterly wind, small wind slabs will form above approximately 2000 m."
+     },
+     "snowpackStructure": {
+      "comment": "At low and intermediate altitudes no snow is lying. At high altitude only a little snow is lying. The wind will be strong in particular in the regions exposed to the foehn wind. Light snowfall at high altitude: The sometimes strong wind will transport the new snow. The wind slabs will form especially above approximately 2000 m."
+     },
+     "regions": {
+      "IT-57-AP-01": "Monti Sibillini Ovest",
+      "IT-57-MC-01": "Appennino Fabrianese"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Neige fraîche et soufflée en haute montagne.",
+      "comment": "De petites accumulations de neige soufflée se forment avec la neige fraîche et le vent de sud-ouest fort au-dessus d'environ 2000 m."
+     },
+     "snowpackStructure": {
+      "comment": "À basse et moyenne altitude il n'y a pas de neige. À haute altitude il n'y a que peu de neige. Le vent souffle fortement surtout dans les régions concernées par le foehn. Chutes de neige légères à haute altitude: Le vent parfois fort transporte la neige fraîche. Les accumulations de neige soufflée se forment spécialement au-dessus d'environ 2000 m."
+     },
+     "regions": {
+      "IT-57-AP-01": "Monti Sibillini Ovest",
+      "IT-57-MC-01": "Appennino Fabrianese"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-18T17:40:56Z",
+ "region": "US-KPAC-2990",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "us-avalanche-org",
+   "name": "Avalanche.org",
+   "provider": "National Avalanche Center and the US avalanche centers",
+   "website": "https://avalanche.org",
+   "countries": [
+    "US"
+   ],
+   "regions": [
+    "US"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "nac-json",
+     "url": "https://api.avalanche.org/v2/public/products/map-layer",
+     "status": "ok",
+     "bulletins": 77
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nac-2990-2026-12-18T14:00:00Z",
+   "publicationTime": "2026-12-18T14:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-18T14:00:00Z",
+    "endTime": "2026-12-21T13:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-KPAC-2990",
+     "name": "San Francisco Peaks / Kachina Peaks Wilderness"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Watch for signs of unstable snow such as recent avalanches, cracking in the snow, and audible collapsing. Avoid traveling on or under similar slopes."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Kachina Peaks Avalanche Center",
+     "centerID": "KPAC",
+     "centerLink": "https://kachinapeaks.org/Forecast/#/san-francisco-peaks-%2F-kachina-peaks-wilderness",
+     "forecast": "https://kachinapeaks.org/Forecast/#/san-francisco-peaks-%2F-kachina-peaks-wilderness"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  }
+ ]
+}
