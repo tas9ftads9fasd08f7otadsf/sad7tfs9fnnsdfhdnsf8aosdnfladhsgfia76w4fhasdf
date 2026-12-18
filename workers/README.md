@@ -1842,8 +1842,8 @@ workflowu aj kontroly nižšie.
 ([`complete.py`](drive/complete.py)): pre každý zdroj (alebo jeden vybraný)
 porovná zoznam súborov zo zdroja s priečinkom na Drive a v súhrne ukáže riadok
 so stĺpcami očakávané / celé / chýbajú / dvakrát / prázdne / iná veľkosť / navyše.
-Beh **zlyhá, kým niektorý zdroj nie je celý**; mená chybných súborov sú v
-artefakte `faulty-files`. Voľba `sizes` porovná veľkosť každej kópie so zdrojom
+Beh **zlyhá, kým niektorý zdroj nie je celý**; mená všetkých chybných súborov
+sú v logu behu (súhrn ukáže prvých 20). Voľba `sizes` porovná veľkosť každej kópie so zdrojom
 (HEAD na súbor, pri tisícoch listov pomalé), `fix` zmaže prázdne kópie a kópie
 inej veľkosti, aby ich import skopíroval znova. Chýbajúce súbory a dvojičky
 doplní nové spustenie importu. Priečinok, ktorý import ešte nevytvoril, kontrola

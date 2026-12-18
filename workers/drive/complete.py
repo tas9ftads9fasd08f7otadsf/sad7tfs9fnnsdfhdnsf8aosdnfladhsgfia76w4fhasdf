@@ -30,7 +30,7 @@ auth, folder = raw.auth, raw.folder
 
 # source sizes are asked by HEAD, each a round trip to a slow server
 HEADS = 16
-# names listed in the summary per kind of fault; the artifact holds all
+# names listed in the summary per kind of fault; the run's log holds all
 SHOWN = 20
 
 
@@ -146,21 +146,22 @@ def summary(reports, fixed=False):
             ("On Drive but not in the source's list", r.extra),
         ):
             if names:
-                more = f", and {len(names) - SHOWN} more in the artifact" if len(names) > SHOWN else ""
+                more = f", and {len(names) - SHOWN} more in the run's log" if len(names) > SHOWN else ""
                 lines.append(f"- {title}: " + ", ".join(names[:SHOWN]) + more)
         if fixed and r.fixed:
             lines.append(f"- Deleted {r.fixed} broken copies; the import copies them again.")
     return lines
 
 
-def write_lists(reports, out):
-    """Each incomplete source's names at fault, a file per source, for the run's artifact."""
-    os.makedirs(out, exist_ok=True)
+def log_lists(reports):
+    """Every faulty name of each incomplete source, folded in the run's log."""
     for r in reports:
         names = r.missing + r.twins + r.empty + r.wrong
-        if names or r.error:
-            with open(os.path.join(out, f"{r.src.key}.txt"), "w", encoding="utf-8") as f:
-                f.write("".join(n + "\n" for n in names or [r.error]))
+        if names:
+            raw.log(f"::group::{r.src.label}: {len(names)} files to copy")
+            for name in names:
+                raw.log(name)
+            raw.log("::endgroup::")
 
 
 def main(argv=None):
@@ -171,7 +172,6 @@ def main(argv=None):
     ap.add_argument("--sizes", action="store_true", help="compare each copied file's size with the source's")
     ap.add_argument("--fix", action="store_true", help="delete empty and wrong-sized copies")
     ap.add_argument("--summary", default="", help="the Markdown file the table is added to")
-    ap.add_argument("--lists", default="", help="the folder each source's faulty names go in")
     args = ap.parse_args(argv)
     every = args.source.strip().lower() in ("all", "all sources")
     sources = raw.SOURCES if every else (raw.source_or_die(args.source),)
@@ -188,8 +188,7 @@ def main(argv=None):
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
-    if args.lists:
-        write_lists(reports, args.lists)
+    log_lists(reports)
     return 0 if all(r.complete() for r in reports) else 1
 
 

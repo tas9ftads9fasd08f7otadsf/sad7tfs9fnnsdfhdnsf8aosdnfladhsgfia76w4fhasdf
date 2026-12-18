@@ -145,13 +145,13 @@ class Check(unittest.TestCase):
 
 
 class Main(unittest.TestCase):
-    """The whole run: a table per source, the lists, and the exit code."""
+    """The whole run: a table per source, the names in the log, and the exit code."""
 
     def run_main(self, sources, copies, argv):
+        self.out = io.StringIO()
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         out = os.path.join(tmp.name, "summary.md")
-        lists = os.path.join(tmp.name, "faulty")
         files = [{"id": n, "name": n, "path": n, "size": 4} for n in copies]
         pool = mock.Mock()
         pool.accounts = [mock.Mock(creds="C")]
@@ -160,29 +160,28 @@ class Main(unittest.TestCase):
             mock.patch.object(raw, "pool_or_die", return_value=pool),
             mock.patch.object(complete.folder, "find_folder", return_value="F"),
             mock.patch.object(complete.folder, "listing", return_value=(files, [])),
-            mock.patch("sys.stdout", io.StringIO()),
+            mock.patch("sys.stdout", self.out),
         ):
             p.start()
             self.addCleanup(p.stop)
-        code = complete.main([*argv, f"--root={ROOT}", "--aerial-root=A", f"--summary={out}", f"--lists={lists}"])
+        code = complete.main([*argv, f"--root={ROOT}", "--aerial-root=A", f"--summary={out}"])
         with open(out, encoding="utf-8") as f:
-            return code, f.read(), lists
+            return code, f.read(), self.out.getvalue()
 
     def test_complete_passes(self):
         # 731 every file there once: the run is green and leaves no list
-        code, text, lists = self.run_main((source(),), [n for n, _ in FILES], ["--source=All sources"])
+        code, text, log = self.run_main((source(),), [n for n, _ in FILES], ["--source=All sources"])
         self.assertEqual(code, 0)
         self.assertIn("| T | 5 | 5 | 0 | 0 | 0 | 0 | 0 | ✅ complete |", text)
-        self.assertFalse(os.path.exists(os.path.join(lists, "t.txt")))
+        self.assertNotIn("::group::", log)
 
     def test_incomplete_fails_and_lists_the_missing(self):
-        # 731 a source lacking files fails the run and names every missing file in the artifact
-        code, text, lists = self.run_main((source(), source("u")), ["a.zip"], ["--source=all"])
+        # 731 a source lacking files fails the run and names every missing file in the log
+        code, text, log = self.run_main((source(), source("u")), ["a.zip"], ["--source=all"])
         self.assertEqual(code, 1)
         self.assertIn("| U | 5 | 1 | 4 | 0 | 0 | 0 | 0 | ⏳ 4 to copy |", text)
         self.assertIn("- Missing: b.zip, c.zip, d.zip, e.zip", text)
-        with open(os.path.join(lists, "t.txt"), encoding="utf-8") as f:
-            self.assertEqual(f.read().split(), ["b.zip", "c.zip", "d.zip", "e.zip"])
+        self.assertIn("::group::T: 4 files to copy\nb.zip\nc.zip\nd.zip\ne.zip\n::endgroup::", log)
 
     def test_one_source_by_label(self):
         # 731 a label from the dropdown checks that source alone
@@ -191,11 +190,11 @@ class Main(unittest.TestCase):
         self.assertNotIn("| T |", text)
 
     def test_long_lists_are_cut_in_the_summary(self):
-        # 731 thousands of missing sheets would swamp the summary; the artifact keeps them all
+        # 731 thousands of missing sheets would swamp the summary; the log keeps them all
         many = [(f"{i:04}.zip", "") for i in range(complete.SHOWN + 5)]
         big = raw.Source("t", "T", "Tland", ("P",), lambda: many, 4, 12, "n")
         _, text, _ = self.run_main((big,), [], ["--source=t"])
-        self.assertIn("and 5 more in the artifact", text)
+        self.assertIn("and 5 more in the run's log", text)
 
 
 class Workflow(unittest.TestCase):

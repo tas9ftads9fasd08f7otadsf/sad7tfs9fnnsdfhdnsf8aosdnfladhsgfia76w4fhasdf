@@ -4,7 +4,7 @@ name: Data · Check LiDAR and aerial on Drive
 # source on Drive: each file the source lists is there once and not empty, and,
 # with `sizes`, of the size the source serves (one HEAD per file, slow for
 # thousands). The run fails while a source is incomplete; the summary has a row
-# per source and the artifact every faulty name. `fix` deletes empty and
+# per source and the log every faulty name. `fix` deletes empty and
 # wrong-sized copies so the import's next run copies them again; missing files
 # and twins need only the import run again (workers/drive/complete.py).
 
@@ -68,12 +68,5 @@ jobs:
           if [ "$SIZES" = true ]; then flags+=(--sizes); fi
           if [ "$FIX" = true ]; then flags+=(--fix); fi
           python3 workers/drive/complete.py --source="$SOURCE" --root="$ROOT" --aerial-root="$AERIAL_ROOT" \
-            --summary="$GITHUB_STEP_SUMMARY" --lists=faulty "${flags[@]}"
+            --summary="$GITHUB_STEP_SUMMARY" "${flags[@]}"
 
-      - name: Keep the faulty names
-        if: ${{ failure() && hashFiles('faulty/*.txt') != '' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: faulty-files
-          path: faulty/
-          retention-days: 14
