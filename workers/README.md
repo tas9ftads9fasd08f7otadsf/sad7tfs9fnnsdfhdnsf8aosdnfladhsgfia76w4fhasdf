@@ -851,8 +851,8 @@ je jedna na celý región, z10 ich je tisíc). S približovaním pribúdajú det
 |---|---|
 | mriežka, na ktorej sa obrys počíta | **auto** (`rock_res`) – najjemnejšia, ktorá sa zmestí do času a má pri danom DEM zmysel |
 | krok sklonu v mozaike | **0,01°** (Int16) – hrubší krok robil obrys zubatý |
-| zjednodušenie obrysu | štvrtina mriežky (`ROCK_SIMPLIFY: -1`) – zmaže schodíky |
-| zaoblenie rohov | **limitná krivka** (`ROCK_SMOOTH: 2` = priehyb pol kroku mriežky dlaždice) – priemerný lom 28,5° → 7,7° |
+| zjednodušenie obrysu | **1,5 m** (`ROCK_SIMPLIFY: 1.5`) – zmaže schodíky a nechá ostré hrany stien ako na Mapy.com |
+| zaoblenie rohov | **vypnuté** (`ROCK_SMOOTH: 0`) – steny sú hranaté klíny, nie oblé škvrny |
 | bunka zdrojového DEM (Sonny 20 m) | ~20 m → **strop skutočného detailu** |
 | najmenšia ponechaná plocha | jedna bunka mriežky: **4 m²** pri 2 m, **1 m²** pri 1 m |
 | filter drobných prvkov v dlaždiciach | vypnutý na najvyššom zoome |

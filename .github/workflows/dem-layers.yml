@@ -342,12 +342,12 @@ env:
   ROCK_RES: auto # fallback slope grid (m) when the option rock_res is missing
   # the grid the outline is traced on; `auto` = the finest still visible
   ROCK_VEC_RES: auto
-  # the smallest area = one grid cell; outline simplification (m): -1 = a quarter of the grid, 0 = off
-  ROCK_SIMPLIFY: "-1"
-  # rounding the outline – as CONTOUR_SMOOTH, by ROCK_MAXZOOM. 0 = off.
-  ROCK_SMOOTH: "2"
-  # the algorithm version in the asset name: another algorithm = other rocks. v5 = seams really merge.
-  ROCK_ALGO: v5
+  # outline simplification (m), -1 = a quarter of the grid; 1.5 m leaves Mapy's angular walls
+  ROCK_SIMPLIFY: "1.5"
+  # rounding the outline – as CONTOUR_SMOOTH, by ROCK_MAXZOOM. 0 = off: walls are angular
+  ROCK_SMOOTH: "0"
+  # the algorithm version in the asset name: another outline = other rocks. v6 = angular walls.
+  ROCK_ALGO: v6
   ROCK_CLIFF_PLUS: "15" # degrees above the threshold where class `cliff` (darker) starts
   # slope is computed in parts: a region bbox has over 3 bn cells at 2 m
   ROCK_CHUNK_CELLS: "150000000"
