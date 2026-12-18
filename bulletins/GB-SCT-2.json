@@ -1,0 +1,85 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "GB-SCT-2",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "gb-sais",
+   "name": "SAIS",
+   "provider": "Scottish Avalanche Information Service",
+   "website": "https://www.sais.gov.uk",
+   "countries": [
+    "GB"
+   ],
+   "regions": [
+    "GB"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "sais-json",
+     "url": "https://www.sais.gov.uk/api?action=getForecast",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "sais-13563",
+   "publicationTime": "2026-12-17T18:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T18:00:00Z",
+    "endTime": "2026-12-18T18:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "GB-SCT-2",
+     "name": "Northern Cairngorms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Small localised areas of windslab will continue to build mainly on North-West through North to East aspects above 1000 metres. Steep wind sheltered areas will be most affected such as coire rims and gully tops. Elsewhere, a thin dusting of snow will be present, mainly on bare ground. The old remaining snow patches will be stable, firm and well bonded. The avalanche hazard will be Low."
+   },
+   "snowpackStructure": {
+    "comment": "Many wind exposed areas bare with a cosmetic dusting of snow above 900 metres. Cloud base around 1000 metres with a few opportunistic clearings. Winds approx 40 - 50 mph making progress very difficult and strenuous."
+   },
+   "travelAdvisory": {
+    "comment": "Heaviest snowfall expected during the first part of the forecast period on storm force winds. Snow ablation into the atmosphere expected."
+   },
+   "weatherForecast": {
+    "comment": "Storm force winds will persist initially before gradually easing as it veers to the South-West. Heavy precipitation, falling as snow around 1000 metres will become lighter from midnight and continue through the forecast period. Freezing level will fluctuate around the highest summits."
+   },
+   "weatherReview": {
+    "comment": "A stormy day with winds generally from the South. Limited new snowfall settling at ground level. Summit temperature of -1.5 at midday."
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Scottish Avalanche Information Service",
+     "website": "https://www.sais.gov.uk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "gb-sais"
+    }
+   }
+  }
+ ]
+}

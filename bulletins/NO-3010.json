@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3010",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474205",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med fokksnø. Det finnes lommer med mulig svake lag under den vindtransporterte snøen.",
+   "regions": [
+    {
+     "regionID": "NO-3010",
+     "name": "Lyngen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det finnes fokksnøflak av varierende hardhet etter kraftig vind fra sør tidligere i uka.\n\nObservasjoner viser enkelte steder tegn til et svakt lag av kantkorn under fokksnøen og i overflaten. Der fokksnøflaket er passe mykt og ligger på kantkorn eller overflaterim, vil du kunne løse ut skred. Dette er aktuelt i noen få bratte heng.\n\nVær obs på faretegn som drønn i snøen eller skytende sprekker.\n\nDer snødekket er avblåst og fokksnøen er svært hard vil snøskredfaren være lavere."
+   },
+   "snowpackStructure": {
+    "comment": "Snødekket er preget av kraftig vind fra sør tidlig i uka, og fokksnø av varierende hardhet.\nI skjerma heng og renner finnes fortsatt løs snø. I vindutsatt terreng er fokksnøen hard. Nord på Lyngenhalvøya er det tirsdag observert at snøoverflaten består av hard fokksnø eller skare der snødekket har vært eksponert for vind.\n\nDet er fortsatt mye fukt i snødekket etter mildværet 5.desember. Kaldt og klart vær den siste perioden har gitt oppbyggende omvandling både høyt i snødekket og i overflaten.\n\nKantkorn er observert flere steder, men har foreløpig gitt få faretegn og lite utslag i stabilitetstester."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Observations indicate signs of a weak layer of faceted crystals beneath the wind slab and on the snow surface. In a few steep slopes, the properties of both the weak layer and the wind slab are sufficient for an avalanche to be triggered. The avalanche danger is greatest where the wind slab is soft.\n\nWhere faceted crystals are present, the snowpack will stabilise more slowly. Be alert for signs of instability, such as whumpfing sounds or shooting cracks.",
+     "avalancheActivity": {
+      "comment": "Det finnes fokksnøflak av varierende hardhet etter kraftig vind fra sør tidligere i uka.\n\nObservasjoner viser enkelte steder tegn til et svakt lag av kantkorn under fokksnøen og i overflaten. Der fokksnøflaket er passe mykt og ligger på kantkorn eller overflaterim, vil du kunne løse ut skred. Dette er aktuelt i noen få bratte heng.\n\nVær obs på faretegn som drønn i snøen eller skytende sprekker.\n\nDer snødekket er avblåst og fokksnøen er svært hard vil snøskredfaren være lavere."
+     },
+     "snowpackStructure": {
+      "comment": "Snødekket er preget av kraftig vind fra sør tidlig i uka, og fokksnø av varierende hardhet.\nI skjerma heng og renner finnes fortsatt løs snø. I vindutsatt terreng er fokksnøen hard. Nord på Lyngenhalvøya er det tirsdag observert at snøoverflaten består av hard fokksnø eller skare der snødekket har vært eksponert for vind.\n\nDet er fortsatt mye fukt i snødekket etter mildværet 5.desember. Kaldt og klart vær den siste perioden har gitt oppbyggende omvandling både høyt i snødekket og i overflaten.\n\nKantkorn er observert flere steder, men har foreløpig gitt få faretegn og lite utslag i stabilitetstester."
+     },
+     "regions": {
+      "NO-3010": "Lyngen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474316",
+   "publicationTime": "2026-12-17T14:29:24Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med myk fokksnø. Det finnes lommer med mulig svake lag under den vindtransporterte snøen.",
+   "regions": [
+    {
+     "regionID": "NO-3010",
+     "name": "Lyngen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Fokksnø fra kraftig sørlig vind i starten av uka er de fleste steder hard og stabil, men vær obs på at den enkelte steder kan ha lagt seg på et svakt lag av kantkorn. Der dette finnes tar stabiliseringen av fokksnø lengre tid og det kan fortsatt være mulig å løse ut små skred.\n\nLitt nysnø over ca. 600 moh onsdag og torsdag gir enkelte nye fokksnøflak i høyden.\n\nDer nedbøren kommer som regn vil kantkorn i overflaten nøytraliseres. Der snødekket er avblåst og fokksnøen er svært hard er snøskredfaren lavere."
+   },
+   "snowpackStructure": {
+    "comment": "Onsdag kom det rundt 3 cm nysnø, som la seg på fokksnø av varierende hardhet.\nI skjermete heng og renner finnes fortsatt løs snø, som i stor grad er blitt kantet. I vindutsatt terreng er fokksnøen hard.\n\nDet er stedvis fortsatt fuktighet i snødekket etter mildværet 5.desember.\n\nPå Breivikeidet er det observert kantkorn over skarelaget fra 5.desember dypt i snødekket. Dette er foreløpig ikke skredproblem, men kan bli det om det kommer nedbør av betydning. Andre steder er det observert kantkorn i overflaten."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Pockets of faceted grains exist as weak layers beneath the older wind slab. The wind slabs are generally small and are only present on a few steep slopes. Where the wind slab overlies faceted grains, it is easier to trigger an avalanche, and the snowpack will take longer to stabilize.\n\nA small amount of new snow above approximately 600 masl on Wednesday and Thursday will form isolated new wind slabs at higher elevations.\n\nWhere precipitation falls as rain, surface facets will be destroyed. Where the snowpack is wind-scoured and the wind slab is very hard, the likelihood of triggering an avalanche is lower.",
+     "avalancheActivity": {
+      "comment": "Fokksnø fra kraftig sørlig vind i starten av uka er de fleste steder hard og stabil, men vær obs på at den enkelte steder kan ha lagt seg på et svakt lag av kantkorn. Der dette finnes tar stabiliseringen av fokksnø lengre tid og det kan fortsatt være mulig å løse ut små skred.\n\nLitt nysnø over ca. 600 moh onsdag og torsdag gir enkelte nye fokksnøflak i høyden.\n\nDer nedbøren kommer som regn vil kantkorn i overflaten nøytraliseres. Der snødekket er avblåst og fokksnøen er svært hard er snøskredfaren lavere."
+     },
+     "snowpackStructure": {
+      "comment": "Onsdag kom det rundt 3 cm nysnø, som la seg på fokksnø av varierende hardhet.\nI skjermete heng og renner finnes fortsatt løs snø, som i stor grad er blitt kantet. I vindutsatt terreng er fokksnøen hard.\n\nDet er stedvis fortsatt fuktighet i snødekket etter mildværet 5.desember.\n\nPå Breivikeidet er det observert kantkorn over skarelaget fra 5.desember dypt i snødekket. Dette er foreløpig ikke skredproblem, men kan bli det om det kommer nedbør av betydning. Andre steder er det observert kantkorn i overflaten."
+     },
+     "regions": {
+      "NO-3010": "Lyngen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474416",
+   "publicationTime": "2026-12-17T14:29:24Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med myk fokksnø. Det finnes lommer med mulig svake lag under den vindtransporterte snøen.",
+   "regions": [
+    {
+     "regionID": "NO-3010",
+     "name": "Lyngen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. Exercise caution in lee areas where soft wind slabs are present. Pockets of potentially weak layers exist beneath the wind-transported snow.",
+     "regions": {
+      "NO-3010": "Lyngen"
+     }
+    }
+   }
+  }
+ ]
+}

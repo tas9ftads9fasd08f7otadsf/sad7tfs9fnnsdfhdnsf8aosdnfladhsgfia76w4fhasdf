@@ -168,6 +168,17 @@ class Outline(unittest.TestCase):
         self.assertEqual(salzburg["website"], "https://lawinen.test/de")
         self.assertEqual([d["language"] for d in salzburg["bulletins"]], ["de", "en"])
 
+    def test_own_api_is_the_outline_s_where_it_lists_the_service(self):
+        # 730 the outline names the API of a service a source of the config's own reads
+        config = copy.deepcopy(CONFIG)
+        config["sources"][0]["api"] = ["https://laviny.test/old"]
+        config["sources"].insert(1, {"id": "elsewhere", "regions": ["GE"], "api": ["https://ge.test/api"]})
+        out = quiet(outline.imported, config, OUTLINE, fake(PAGES))
+        api = {s["id"]: s.get("api") for s in out["sources"]}
+        self.assertEqual(api["laviny-sk"], ["https://sk.test/{lang}.json"])
+        # one the outline does not list keeps the API it noted
+        self.assertEqual(api["elsewhere"], ["https://ge.test/api"])
+
     def test_one_address_takes_the_document_language(self):
         # 643 Romania's site is Romanian, its API English: the document decides
         ro = self.imported()["sources"][2]

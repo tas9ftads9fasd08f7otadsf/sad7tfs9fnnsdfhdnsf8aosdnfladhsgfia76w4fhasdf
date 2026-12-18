@@ -1,0 +1,274 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "CH-3211",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "ch-slf",
+   "name": "SLF",
+   "provider": "SLF",
+   "website": "https://whiterisk.ch/de/conditions",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "regions": [
+    "CH",
+    "LI"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/de/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/en/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/fr/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/it/json",
+     "status": "ok",
+     "bulletins": 135
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "5a683dce-ef28-4c40-8e8f-96a46cbc0b11",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "nextUpdate": "2026-12-18T07:00:00Z",
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "CH-3211",
+     "name": "Appenzeller Alpen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "no_distinct_avalanche_problem",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1400"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "low",
+     "comment": "Einzelne Gefahrenstellen liegen vor allem im extremen Steilgelände. Nebst der Verschüttungsgefahr sollte vor allem die Mitreiss- und Absturzgefahr beachtet werden.",
+     "customData": {
+      "CH": {
+       "coreZoneText": "Gefahrenstufe \"gering\" (1) an Nordwest- über Nordost- bis Osthängen über 1400m.",
+       "problemID": "109"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "Einzelne Gefahrenstellen für trockene Lawinen liegen vor allem im extremen Steilgelände. Die Mitreiss- und Absturzgefahr sollte beachtet werden."
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Die Schneedecke ist von Sonne und Wärme geprägt und meist gut verfestigt. An der Oberfläche hat sich eine Schmelzharschkruste gebildet. An Nordhängen oberhalb der Waldgrenze sind sehr vereinzelt noch Schwachschichten in der Schneedecke vorhanden. Unterhalb von 1300 m liegt meist nur wenig oder gar kein Schnee."
+   },
+   "weatherForecast": {
+    "comment": "17.12. 17:00 – 18.12. 17:00Schneefallgrenze: 1550 bis 1680 mMaximale Temperatur auf 2000 m: 3.4 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: RegenWindgeschwindigkeit: 35 km/hWindrichtung: S"
+   },
+   "weatherReview": {
+    "comment": "15.12. 17:00 – 16.12. 17:00Schneefallgrenze: 1820 bis 3020 mMaximale Temperatur auf 2000 m: 9.6 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: RegenWindgeschwindigkeit: 11 km/hWindrichtung: SW16.12. 17:00 – 17.12. 17:00Schneefallgrenze: 1390 bis 2270 mMaximale Temperatur auf 2000 m: 7 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 12 km/hWindrichtung: SW"
+   },
+   "customData": {
+    "CH": {
+     "aggregation": [
+      {
+       "category": "dry",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "no_distinct_avalanche_problem"
+       ],
+       "problemIDs": [
+        "109"
+       ]
+      }
+     ],
+     "dangerRatingEvolution": [
+      {
+       "date": "2026-12-18",
+       "dangerRating": {
+        "mainValue": "low"
+       }
+      },
+      {
+       "date": "2026-12-19",
+       "dangerRating": {
+        "mainValue": "low"
+       }
+      },
+      {
+       "date": "2026-12-17",
+       "dangerRating": {
+        "mainValue": "low"
+       }
+      },
+      {
+       "date": "2026-12-16",
+       "dangerRating": {
+        "mainValue": "low"
+       }
+      },
+      {
+       "date": "2026-12-15",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-14",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "ch-slf"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "SLF",
+     "website": "https://whiterisk.ch/de/conditions"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "The snowpack has been shaped by sun and warmth and is mostly well consolidated. A melt-freeze crust has formed on the surface. On north-facing slopes above the tree line, weak layers are still present in the snowpack in very isolated cases. Below 1300 m there is mostly only a little snow or no snow at all."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Snowfall limit: 1550 to 1680 mMaximum temperature at 2000 m: 3.4 °CFresh snow at 1000 m: RainFresh snow at 1500 m: RainWind speed: 35 km/hWind direction: S"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Snowfall limit: 1820 to 3020 mMaximum temperature at 2000 m: 9.6 °CFresh snow at 1000 m: RainFresh snow at 1500 m: RainWind speed: 11 km/hWind direction: SW16.12. 17:00 – 17.12. 17:00Snowfall limit: 1390 to 2270 mMaximum temperature at 2000 m: 7 °CFresh snow at 1000 m: RainFresh snow at 1500 m: SleetWind speed: 12 km/hWind direction: SW"
+     },
+     "tendency": [
+      {
+       "comment": "Individual avalanche prone locations for dry avalanches are to be found in particular in extremely steep terrain. Restraint should be exercised because avalanches can sweep people along and give rise to falls."
+      }
+     ],
+     "regions": {
+      "CH-3211": "Appenzell Alps"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Individual avalanche prone locations are to be found in particular in extremely steep terrain. Apart from the danger of being buried, restraint should be exercised in particular in view of the danger of avalanches sweeping people along and giving rise to falls."
+      }
+     ]
+    },
+    "fr": {
+     "snowpackStructure": {
+      "comment": "Le manteau neigeux est marqué par le soleil et la chaleur et est généralement bien consolidé. Une croûte de regel s'est formée à la surface. Sur les pentes exposées au nord au-dessus de la limite supérieure de la forêt, des couches fragiles sont encore présentes de manière très isolée dans le manteau neigeux. En dessous de 1300 m, il n'y a généralement que peu ou pas de neige."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite des chutes de neige: De 1550 à 1680 mTempérature maximale à 2000 m: 3.4 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: PluieVitesse du vent: 35 km/hDirection du vent: S"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite des chutes de neige: De 1820 à 3020 mTempérature maximale à 2000 m: 9.6 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: PluieVitesse du vent: 11 km/hDirection du vent: SW16.12. 17:00 – 17.12. 17:00Limite des chutes de neige: De 1390 à 2270 mTempérature maximale à 2000 m: 7 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: Neige fondueVitesse du vent: 12 km/hDirection du vent: SW"
+     },
+     "tendency": [
+      {
+       "comment": "Des endroits dangereux isolés pour les avalanches sèches se situent surtout sur les pentes extrêmement raides. Il convient de tenir compte du danger d'être emporté et entraîné dans une chute."
+      }
+     ],
+     "regions": {
+      "CH-3211": "Alpes d’Appenzell"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Quelques endroits dangereux se situent surtout sur les pentes extrêmement raides. A côté du danger d'ensevelissement, il faut surtout penser au danger d'être emporté et de chuter."
+      }
+     ]
+    },
+    "it": {
+     "snowpackStructure": {
+      "comment": "Il manto nevoso è caratterizzato dal sole e dal caldo ed è per lo più ben consolidato. Sulla superficie si è formata una crosta da rigelo. Sui pendii esposti a nord al di sopra del limite del bosco sono ancora presenti strati deboli nel manto nevoso a livello molto isolato. Al di sotto dei 1300 m è presente per lo più solo poca neve o non ce n'è affatto."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite delle nevicate: Da 1550 a 1680 mTemperatura massima a 2000 m: 3.4 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: PioggiaVelocità del vento: 35 km/hDirezione del vento: S"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite delle nevicate: Da 1820 a 3020 mTemperatura massima a 2000 m: 9.6 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: PioggiaVelocità del vento: 11 km/hDirezione del vento: SW16.12. 17:00 – 17.12. 17:00Limite delle nevicate: Da 1390 a 2270 mTemperatura massima a 2000 m: 7 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 12 km/hDirezione del vento: SW"
+     },
+     "tendency": [
+      {
+       "comment": "Isolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii estremamente ripidi. Attenzione al pericolo di trascinamento e di caduta."
+      }
+     ],
+     "regions": {
+      "CH-3211": "Alpi Appenzellesi"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Isolati punti pericolosi si trovano soprattutto sui pendii estremamente ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione soprattutto al pericolo di trascinamento e caduta."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

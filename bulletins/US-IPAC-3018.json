@@ -1,0 +1,79 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "US-IPAC-3018",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "us-avalanche-org",
+   "name": "Avalanche.org",
+   "provider": "National Avalanche Center and the US avalanche centers",
+   "website": "https://avalanche.org",
+   "countries": [
+    "US"
+   ],
+   "regions": [
+    "US"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "nac-json",
+     "url": "https://api.avalanche.org/v2/public/products/map-layer",
+     "status": "ok",
+     "bulletins": 73
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nac-3018-2026-12-17T15:01:00Z",
+   "publicationTime": "2026-12-17T15:01:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T15:01:00Z",
+    "endTime": "2026-12-18T12:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-IPAC-3018",
+     "name": "Selkirk Mountains"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Idaho Panhandle Avalanche Center",
+     "centerID": "IPAC",
+     "centerLink": "http://www.idahopanhandleavalanche.org/",
+     "forecast": "https://www.idahopanhandleavalanche.org/forecasts/#/selkirk-mountains/"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  }
+ ]
+}

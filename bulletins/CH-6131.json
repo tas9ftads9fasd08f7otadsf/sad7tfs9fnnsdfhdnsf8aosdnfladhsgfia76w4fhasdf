@@ -1,0 +1,255 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "CH-6131",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "ch-slf",
+   "name": "SLF",
+   "provider": "SLF",
+   "website": "https://whiterisk.ch/de/conditions",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "regions": [
+    "CH",
+    "LI"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/de/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/en/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/fr/json",
+     "status": "ok",
+     "bulletins": 135
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://aws.slf.ch/api/bulletin/caaml/it/json",
+     "status": "ok",
+     "bulletins": 135
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "33c4432f-0631-4353-baca-78cc8992d2a5",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "nextUpdate": "2026-12-18T07:00:00Z",
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "CH-6131",
+     "name": "Luganese"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1600"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "comment": "Der Neuschnee ist teils störanfällig. Dies besonders an sehr steilen Hängen.\nTouren und Schneeschuhwanderungen erfordern eine vorsichtige Routenwahl.",
+     "customData": {
+      "CH": {
+       "subdivision": "neutral",
+       "coreZoneText": "Gefahrenstufe \"mässig\" (2=) an allen Expositionen über 1600m.",
+       "problemID": "64"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "Die Gefahr von trockenen Lawinen steigt leicht an. Personen können Lawinen auslösen. Eine vorsichtige Routenwahl ist nötig."
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Die Schneedecke war vor dem Schneefall meist dünn und vielerorts windgeprägt. Vor allem an windgeschützten Hängen war sie kantig aufgebaut und locker. Besonders dort bildet sie eine ungünstige Unterlage für den Neuschnee. Mittlere Lagen und steile Südhänge unterhalb von rund 2500 m waren vor dem Schneefall weitgehend schneefrei."
+   },
+   "weatherForecast": {
+    "comment": "17.12. 17:00 – 18.12. 17:00Schneefallgrenze: 1020 bis 1550 mMaximale Temperatur auf 2000 m: -0.9 °CNeuschnee auf 1000 m: RegenNeuschnee auf 2000 m: 32 cmWindgeschwindigkeit: 18 km/hWindrichtung: SE"
+   },
+   "weatherReview": {
+    "comment": "15.12. 17:00 – 16.12. 17:00Schneefallgrenze: 1750 bis 2800 mMaximale Temperatur auf 2000 m: 7.9 °CNeuschnee auf 1000 m: RegenNeuschnee auf 2000 m: SchneeregenWindgeschwindigkeit: 7 km/hWindrichtung: SW16.12. 17:00 – 17.12. 17:00Schneefallgrenze: 1550 bis 1880 mMaximale Temperatur auf 2000 m: 1.6 °CNeuschnee auf 1000 m: RegenNeuschnee auf 2000 m: 0 cmWindgeschwindigkeit: 9 km/hWindrichtung: S"
+   },
+   "customData": {
+    "CH": {
+     "aggregation": [
+      {
+       "category": "dry",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "new_snow"
+       ],
+       "problemIDs": [
+        "64"
+       ]
+      }
+     ],
+     "dangerRatingEvolution": [
+      {
+       "date": "2026-12-18",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "neutral"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-19",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "plus"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "RIKI": {
+     "sourceID": "ch-slf"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "SLF",
+     "website": "https://whiterisk.ch/de/conditions"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "Before the snowfall, the snowpack was generally thin and wind-affected in many places. Especially on wind-sheltered slopes, it was faceted and loose. Particularly there, it forms an unfavourable base for the new snow. Intermediate altitudes and steep south-facing slopes below around 2500 m were largely snow-free before the snowfall."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Snowfall limit: 1020 to 1550 mMaximum temperature at 2000 m: -0.9 °CFresh snow at 1000 m: RainFresh snow at 2000 m: 32 cmWind speed: 18 km/hWind direction: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Snowfall limit: 1750 to 2800 mMaximum temperature at 2000 m: 7.9 °CFresh snow at 1000 m: RainFresh snow at 2000 m: SleetWind speed: 7 km/hWind direction: SW16.12. 17:00 – 17.12. 17:00Snowfall limit: 1550 to 1880 mMaximum temperature at 2000 m: 1.6 °CFresh snow at 1000 m: RainFresh snow at 2000 m: 0 cmWind speed: 9 km/hWind direction: S"
+     },
+     "tendency": [
+      {
+       "comment": "The danger of dry avalanches will increase slightly. Persons can release avalanches. Careful route selection is required."
+      }
+     ],
+     "regions": {
+      "CH-6131": "Lugano area"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "The new snow is in some cases prone to triggering. This applies especially on very steep slopes.\nBackcountry touring and snowshoe hiking call for careful route selection."
+      }
+     ]
+    },
+    "fr": {
+     "snowpackStructure": {
+      "comment": "Avant les chutes de neige, le manteau neigeux était généralement mince et marqué par le vent en de nombreux endroits. Surtout sur les pentes abritées du vent, il avait subi une métamorphose constructive à grains anguleux et était sans cohésion. C’est surtout là qu’il forme une base défavorable pour la neige fraîche. Les zones de moyenne altitude et les pentes raides exposées au sud en dessous d’environ 2500 m étaient en grande partie sans neige avant les chutes de neige."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite des chutes de neige: De 1020 à 1550 mTempérature maximale à 2000 m: -0.9 °CNeige fraîche à 1000 m: PluieNeige fraîche à 2000 m: 32 cmVitesse du vent: 18 km/hDirection du vent: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite des chutes de neige: De 1750 à 2800 mTempérature maximale à 2000 m: 7.9 °CNeige fraîche à 1000 m: PluieNeige fraîche à 2000 m: Neige fondueVitesse du vent: 7 km/hDirection du vent: SW16.12. 17:00 – 17.12. 17:00Limite des chutes de neige: De 1550 à 1880 mTempérature maximale à 2000 m: 1.6 °CNeige fraîche à 1000 m: PluieNeige fraîche à 2000 m: 0 cmVitesse du vent: 9 km/hDirection du vent: S"
+     },
+     "tendency": [
+      {
+       "comment": "Le danger d'avalanches sèches augmente légèrement. Des amateurs de sports d'hiver peuvent déclencher des avalanches. Un choix prudent des itinéraires est nécessaire."
+      }
+     ],
+     "regions": {
+      "CH-6131": "Luganese"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "La neige fraîche est partiellement fragile. Ceci particulièrement sur les pentes très raides.\nLes sorties en raquettes et randonnées demandent un choix prudent des itinéraires."
+      }
+     ]
+    },
+    "it": {
+     "snowpackStructure": {
+      "comment": "Prima della nevicata, il manto nevoso era per lo più sottile e in molti punti caratterizzato dall’azione del vento. Soprattutto sui pendii riparati dal vento era a cristalli sfaccettati e a debole coesione. In particolare in questi punti costituisce una base sfavorevole per la neve fresca. Le quote di media montagna e i pendii ripidi esposti a sud al di sotto di circa 2500 m erano in gran parte privi di neve prima della nevicata."
+     },
+     "weatherForecast": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite delle nevicate: Da 1020 a 1550 mTemperatura massima a 2000 m: -0.9 °CNeve fresca a 1000 m: PioggiaNeve fresca a 2000 m: 32 cmVelocità del vento: 18 km/hDirezione del vento: SE"
+     },
+     "weatherReview": {
+      "comment": "15.12. 17:00 – 16.12. 17:00Limite delle nevicate: Da 1750 a 2800 mTemperatura massima a 2000 m: 7.9 °CNeve fresca a 1000 m: PioggiaNeve fresca a 2000 m: Pioggia di neveVelocità del vento: 7 km/hDirezione del vento: SW16.12. 17:00 – 17.12. 17:00Limite delle nevicate: Da 1550 a 1880 mTemperatura massima a 2000 m: 1.6 °CNeve fresca a 1000 m: PioggiaNeve fresca a 2000 m: 0 cmVelocità del vento: 9 km/hDirezione del vento: S"
+     },
+     "tendency": [
+      {
+       "comment": "Il pericolo di valanghe asciutte aumenterà leggermente. Un individuo può provocare il distacco di valanghe. È necessaria una prudente scelta dell'itinerario."
+      }
+     ],
+     "regions": {
+      "CH-6131": "Luganese"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "La neve fresca è in parte instabile. Ciò specialmente sui pendii molto ripidi.\nLe escursioni con gli sci e le racchette da neve richiedono una prudente scelta dell'itinerario."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

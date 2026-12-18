@@ -1,0 +1,216 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3018",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474224",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet mye fokksnø de siste dagene. Her kan det stedvis være lett å løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3018",
+     "name": "Helgeland"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Selvom fokksnøflakene fra de siste dagene gradvis vil stabiliseres, vil det finnes områder i fjellet hvor det fremdeles kan være lett å løse ut skred.\n\nVedvarende svake lag lenger ned i snødekket er stort sett vanskelig å påvirke siden det nå ligger en del fokksnø over. Vær oppmerksom der fokksnøflakene er tynnere, her er det lettere å påvirke svake lag under."
+   },
+   "snowpackStructure": {
+    "comment": "De siste dagene har det kommet en del nedbør, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regn og milde temperaturer.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nSist helg var det forhold at et vedvarende svakt lag av kantkorn kunne utvikle seg mellom det fuktige nedre delen av snødekket og den tørre snøen over. På Kveldstuva, 650 moh, ble det søndag observert svake lag av kantkorn i snødekket. Det ga imidlertid ikke utslag på stabilitetstester og status på det nå etter noen dager med mildere vær er ukjent."
+   },
+   "weatherReview": {
+    "comment": "Onsdag er det registrert to flakskred fra Øyfjellet (ca 390 og 590 moh), som har løsnet en gang mellom tirsdag ettermiddag og onsdag morgen. Begge skredene har markerte bruddkanter, men er små og avgrenset."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow from the last days. Avalanches may be easy to trigger, especially where the slabs are thin or soft.",
+     "avalancheActivity": {
+      "comment": "Selvom fokksnøflakene fra de siste dagene gradvis vil stabiliseres, vil det finnes områder i fjellet hvor det fremdeles kan være lett å løse ut skred.\n\nVedvarende svake lag lenger ned i snødekket er stort sett vanskelig å påvirke siden det nå ligger en del fokksnø over. Vær oppmerksom der fokksnøflakene er tynnere, her er det lettere å påvirke svake lag under."
+     },
+     "snowpackStructure": {
+      "comment": "De siste dagene har det kommet en del nedbør, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regn og milde temperaturer.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nSist helg var det forhold at et vedvarende svakt lag av kantkorn kunne utvikle seg mellom det fuktige nedre delen av snødekket og den tørre snøen over. På Kveldstuva, 650 moh, ble det søndag observert svake lag av kantkorn i snødekket. Det ga imidlertid ikke utslag på stabilitetstester og status på det nå etter noen dager med mildere vær er ukjent."
+     },
+     "weatherReview": {
+      "comment": "Onsdag er det registrert to flakskred fra Øyfjellet (ca 390 og 590 moh), som har løsnet en gang mellom tirsdag ettermiddag og onsdag morgen. Begge skredene har markerte bruddkanter, men er små og avgrenset."
+     },
+     "regions": {
+      "NO-3018": "Helgeland"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474335",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Noen steder i fjellet kan det være mulig å løse ut skred i fokksnøen.",
+   "regions": [
+    {
+     "regionID": "NO-3018",
+     "name": "Helgeland"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "På tross av sterk vind er det det lite snø og flytte på og stor utbredelse av nye, ferske fokksnøflak ventes ikke.\n\nI fjellet vi fokksnøen fra onsdag og torsdag gradvis stabiliseres, men noen steder vil det være mulig å løse ut skred.\n\nVær spesielt oppmerksom der fokksnøflakene fra de siste dagene er tynne og mykere. Her kan det være lettere å påvirke svake lag under fokksnøen."
+   },
+   "snowpackStructure": {
+    "comment": "Tidligere i uken kom det en del nedbør i regionen, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. Under mildværsgrensen, på ca 600 moh, er snøen fuktet opp av regn og milde temperaturer.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nI høyden kan det fremdeles være vedvarende svake lag av kantkorn rundt et skarelag i lenger ned i snødekket. Men nå ligger det antageligvis harde flak av fokksnø over, slik at det er vanskelig å påvirke disse lagene."
+   },
+   "weatherReview": {
+    "comment": "Onsdag er det registrert to flakskred fra Øyfjellet (ca 390 og 590 moh), som har løsnet en gang mellom tirsdag ettermiddag og onsdag morgen. Begge skredene har markerte bruddkanter, men er små."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow from the last days. Avalanches may be easy to trigger, especially where the slabs are thin or soft.",
+     "avalancheActivity": {
+      "comment": "På tross av sterk vind er det det lite snø og flytte på og stor utbredelse av nye, ferske fokksnøflak ventes ikke.\n\nI fjellet vi fokksnøen fra onsdag og torsdag gradvis stabiliseres, men noen steder vil det være mulig å løse ut skred.\n\nVær spesielt oppmerksom der fokksnøflakene fra de siste dagene er tynne og mykere. Her kan det være lettere å påvirke svake lag under fokksnøen."
+     },
+     "snowpackStructure": {
+      "comment": "Tidligere i uken kom det en del nedbør i regionen, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. Under mildværsgrensen, på ca 600 moh, er snøen fuktet opp av regn og milde temperaturer.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nI høyden kan det fremdeles være vedvarende svake lag av kantkorn rundt et skarelag i lenger ned i snødekket. Men nå ligger det antageligvis harde flak av fokksnø over, slik at det er vanskelig å påvirke disse lagene."
+     },
+     "weatherReview": {
+      "comment": "Onsdag er det registrert to flakskred fra Øyfjellet (ca 390 og 590 moh), som har løsnet en gang mellom tirsdag ettermiddag og onsdag morgen. Begge skredene har markerte bruddkanter, men er små."
+     },
+     "regions": {
+      "NO-3018": "Helgeland"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474373",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Enkelte steder i fjellet kan det være mulig å løse ut skred i fokksnøen.",
+   "regions": [
+    {
+     "regionID": "NO-3018",
+     "name": "Helgeland"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow from the last days. Avalanches may be easy to trigger, especially where the slabs are thin or soft.",
+     "regions": {
+      "NO-3018": "Helgeland"
+     }
+    }
+   }
+  }
+ ]
+}

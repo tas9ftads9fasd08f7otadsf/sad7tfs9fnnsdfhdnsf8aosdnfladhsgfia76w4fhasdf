@@ -9,6 +9,7 @@ config/avalanche-bulletins.json
   → duplicates left out      a bulletin or a region told twice; the region's own service wins
   → each source's state      out of season, or stale since its newest bulletin in season
   → bulletin.json            a CAAML v6 collection any v6 reader takes, with the run's sources
+  → bulletins/<region>.json  the same, cut to the bulletins of one micro-region (a range's own)
 
 python3 workers/avalanche/collect.py [--config=config/avalanche-bulletins.json] [--out=bulletin.json]
 """
@@ -29,6 +30,8 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 TEXT_KEYS = ("highlights", *caaml.TEXT_GROUPS)
 SCHEMA = "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json"
 STALE_DAYS = 7
+# beside the output, one file per micro-region, so a range downloads its bulletin alone
+REGIONS_DIR = "bulletins"
 NOTHING = "no bulletins in the document"
 
 
@@ -378,6 +381,43 @@ def by_region(bulletins):
     return sorted(bulletins, key=lambda b: (b["regions"][0]["regionID"], b["bulletinID"]))
 
 
+def regional(doc, known=()):
+    """Each micro-region's own collection: the bulletins naming it, the sources they come from.
+
+    A region in `known` that no bulletin names any more keeps an empty collection.
+    """
+    held = {}
+    for b in doc["bulletins"]:
+        for r in b["regions"]:
+            held.setdefault(r["regionID"], []).append(b)
+    out = {}
+    for region in sorted(set(held) | set(known)):
+        bulletins = held.get(region, [])
+        ids = {source_of(b) for b in bulletins}
+        languages = {lang for b in bulletins for lang in [b.get("lang"), *b.get("translations", {})] if lang}
+        out[region] = {
+            "$schema": doc["$schema"],
+            "version": doc["version"],
+            "generatedAt": doc["generatedAt"],
+            "region": region,
+            "languages": sorted(languages),
+            "sources": [s for s in doc["sources"] if s["id"] in ids],
+            "bulletins": bulletins,
+        }
+    return out
+
+
+def write_regional(doc, folder):
+    """`<folder>/<region>.json` for every micro-region, the ones written before kept."""
+    os.makedirs(folder, exist_ok=True)
+    known = [n[: -len(".json")] for n in os.listdir(folder) if n.endswith(".json")]
+    files = regional(doc, known)
+    for region, part in files.items():
+        with open(os.path.join(folder, f"{region}.json"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(part, ensure_ascii=False, indent=1) + "\n")
+    return files
+
+
 def max_danger(b):
     rated = [r["mainValue"] for r in b.get("dangerRatings", []) if caaml.danger_level(r.get("mainValue"))]
     return max(rated, key=caaml.danger_level) if rated else "–"
@@ -454,6 +494,10 @@ def main(argv=None):
         f"Wrote {out}: {len(text.encode()):,} B, {len(doc['bulletins'])} bulletins, "
         f"{len(doc['duplicates'])} duplicates left out"
     )
+    folder = os.path.join(os.path.dirname(os.path.abspath(out)), REGIONS_DIR)
+    files = write_regional(doc, folder)
+    empty = sum(1 for part in files.values() if not part["bulletins"])
+    log(f"Wrote {len(files)} regions' bulletins to {folder}/, {empty} of them without a valid one")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(summary(doc))

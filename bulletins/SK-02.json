@@ -1,0 +1,173 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "SK-02",
+ "languages": [
+  "en",
+  "sk"
+ ],
+ "sources": [
+  {
+   "id": "laviny-sk",
+   "name": "Lavíny.sk",
+   "provider": "Stredisko lavínovej prevencie HZS",
+   "website": "https://www.laviny.sk",
+   "countries": [
+    "SK"
+   ],
+   "regions": [
+    "SK"
+   ],
+   "status": "ok",
+   "languages": [
+    "sk",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sk",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/sk.xml",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "en",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/en.xml",
+     "status": "ok",
+     "bulletins": 1
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "5d106ea5-7cd4-434b-9886-ac580156109c",
+   "lang": "sk",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "SK-01",
+     "name": "Vysoké Tatry - východ"
+    },
+    {
+     "regionID": "SK-02",
+     "name": "Vysoké Tatry - západ"
+    },
+    {
+     "regionID": "SK-03",
+     "name": "Západné Tatry"
+    },
+    {
+     "regionID": "SK-04",
+     "name": "Nízke Tatry - východ"
+    },
+    {
+     "regionID": "SK-05",
+     "name": "Nízke Tatry - západ"
+    },
+    {
+     "regionID": "SK-06",
+     "name": "Veľká Fatra"
+    },
+    {
+     "regionID": "SK-07",
+     "name": "Krivánska Malá Fatra"
+    },
+    {
+     "regionID": "SK-08",
+     "name": "Lúčanská Malá Fatra"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "NE",
+      "E",
+      "W",
+      "SW",
+      "SE",
+      "N",
+      "NW",
+      "S"
+     ]
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NE",
+      "E",
+      "W",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "Bez výraznej zmeny."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Výskyt mokrých lavín z výrazného oteplenia !",
+    "comment": "Vplyvom výrazného oteplenia trvá MIERNE lavínové nebezpečenstvo vo všetkých pohoriach a na všetkých orientáciách. Vyskytnúť sa môžu menšie mokré lavíny s typickým bodovým odtrhom. V miestach, kde sa kriticky slabá vrstva z predchádzajúcich chladných dní nachádza bližšie pri povrchu, sa môžu pri veľkom dodatočnom zaťažení uvoľniť aj stredne veľké lavíny. Vo vysokých polohách sa bude postupne ochladzovať, čo bude snahovú pokrývku stabilizovať."
+   },
+   "snowpackStructure": {
+    "comment": "Do strednej Európy od juhozápadu prúdi vo vyšších vrstvách ovzdušia teplý vzduch. V nadmorskej výške 1500 m n. m. sa očakáva +3°C. V kombinácii so slnečným počasím bude snehová pokrývka naďalej vlhnúť a oťažievať. Najkritickejšie podmienky sa vytvoria tam, kde sa sneh premočí až po vrstvu hranato-zrnného snehu, ktorá sa stále nachádza v snehovej pokrývke. Väčšinou leží pod staršou firnovou krustou. Popoludní a večer sa pri ochladení vytvorí na povrchu snehovej pokrývky kôra."
+   },
+   "source": {
+    "provider": {
+     "name": "Stredisko lavínovej prevencie HZS",
+     "website": "https://www.laviny.sk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "laviny-sk"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Wet avalanches caused by a significant warming trend!",
+      "comment": "Due to the significant warming, a MODERATE avalanche danger persists in all mountain ranges and on all aspect types. Smaller wet avalanches with a typical point release may occur. In areas where a critically weak layer from previous cold days is located closer to the surface, even medium-sized avalanches may be triggered by a large additional load. At high elevations, temperatures will gradually drop, which will help stabilize the snowpack."
+     },
+     "snowpackStructure": {
+      "comment": "Warm air is flowing into Central Europe from the southwest in the upper layers of the atmosphere. A temperature of +3°C is expected at an elevation of 1,500 meters above sea level. Combined with sunny weather, the snowpack will continue to become wet and heavier. The most critical conditions will develop where the snow becomes saturated all the way down to the layer of angular-grained snow, which is still present in the snowpack. This layer is usually found beneath an older firn crust. In the afternoon and evening, as temperatures drop, a crust will form on the surface of the snowpack."
+     },
+     "tendency": [
+      {
+       "comment": "No significant change."
+      }
+     ],
+     "regions": {
+      "SK-01": "Vysoké Tatry - východ",
+      "SK-02": "Vysoké Tatry - západ",
+      "SK-07": "Krivánska Malá Fatra",
+      "SK-08": "Lúčanská Malá Fatra",
+      "SK-03": "Západné Tatry",
+      "SK-04": "Nízke Tatry - východ",
+      "SK-05": "Nízke Tatry - západ",
+      "SK-06": "Veľká Fatra"
+     }
+    }
+   }
+  }
+ ]
+}

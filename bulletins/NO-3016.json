@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3016",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474211",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred på vedvarende svake lag!",
+   "regions": [
+    {
+     "regionID": "NO-3016",
+     "name": "Salten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Et vedvarende svakt lag høyt i snødekket gjør det lett å løse ut skred i fokksnøen. Vær obs når du søker inn i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred!\n\nDet det har samlet seg en del snø de siste dagene ventes det at skred som blir løst ut kan bli middels store."
+   },
+   "snowpackStructure": {
+    "comment": "Tidligere denne uken kom det mye nedbør, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regnværet.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nMandag ble det observert vedvarende svake lag av kantkorn høyt i snødekket og rimkrystaller i overflaten. I stabilitetstester på mandag ga dette liten grad utslag fordi vi manglet flaket over. Siden mandag har det imidlertid både kommet snø og blåst, slik at rimkrystallene kan ha føyket ned, i tillegg til at vi har fått mer fokksnø over det svake laget av kantkorn. Det kan derfor nå antas at det er svake lag av både kantkorn og rim under fokksnøen."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avoid areas with fresh wind deposited snow at high elevations. Fresh wind slabs can rest on weak layers of facets",
+     "avalancheActivity": {
+      "comment": "Et vedvarende svakt lag høyt i snødekket gjør det lett å løse ut skred i fokksnøen. Vær obs når du søker inn i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred!\n\nDet det har samlet seg en del snø de siste dagene ventes det at skred som blir løst ut kan bli middels store."
+     },
+     "snowpackStructure": {
+      "comment": "Tidligere denne uken kom det mye nedbør, som snø i høyden. Kraftig vind har lagt opp fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regnværet.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nMandag ble det observert vedvarende svake lag av kantkorn høyt i snødekket og rimkrystaller i overflaten. I stabilitetstester på mandag ga dette liten grad utslag fordi vi manglet flaket over. Siden mandag har det imidlertid både kommet snø og blåst, slik at rimkrystallene kan ha føyket ned, i tillegg til at vi har fått mer fokksnø over det svake laget av kantkorn. Det kan derfor nå antas at det er svake lag av både kantkorn og rim under fokksnøen."
+     },
+     "regions": {
+      "NO-3016": "Salten"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474322",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3016",
+     "name": "Salten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "I leheng hvor snøen har samlet seg de siste dagene kan det stedvis være lett å løse ut skred. Både fordi fokksnøen fra torsdag kan trenge litt tid for å stabilisere seg høyt til fjells og fordi det ligger vedvarende svake lag av kantkorn og rim lenger ned i snødekket.\n\nVær ekstra oppmerksom når du går inn i terrengformasjoner som har samlet snø de siste dagene. Skred er lettest å løse ut der fokksnøflakene er tynne og myke. Her er avstanden til svake lag under kortere.\n\nDet det har samlet seg en del snø de siste dagene ventes det at skred som blir løst ut kan bli middels store."
+   },
+   "snowpackStructure": {
+    "comment": "Tidligere denne uken kom det mye nedbør, som snø i høyden. Kraftig vind har lagt opp harde flak av fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regnværet.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nMandag ble det observert vedvarende svake lag av kantkorn rundt skarelag i snødekket, og det var obsevert rimkrystaller på overflaten. Nå ligger det imidlertid harde fokksnøflak over mange steder og mange steder skal det nå mer til for å å påvirke vedvarende svake lag."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avoid areas with fresh wind deposited snow at high elevations. Fresh wind slabs can rest on weak layers of facets or loose snow.",
+     "avalancheActivity": {
+      "comment": "I leheng hvor snøen har samlet seg de siste dagene kan det stedvis være lett å løse ut skred. Både fordi fokksnøen fra torsdag kan trenge litt tid for å stabilisere seg høyt til fjells og fordi det ligger vedvarende svake lag av kantkorn og rim lenger ned i snødekket.\n\nVær ekstra oppmerksom når du går inn i terrengformasjoner som har samlet snø de siste dagene. Skred er lettest å løse ut der fokksnøflakene er tynne og myke. Her er avstanden til svake lag under kortere.\n\nDet det har samlet seg en del snø de siste dagene ventes det at skred som blir løst ut kan bli middels store."
+     },
+     "snowpackStructure": {
+      "comment": "Tidligere denne uken kom det mye nedbør, som snø i høyden. Kraftig vind har lagt opp harde flak av fokksnø i leområder i fjellet. I lavlandet er snøen fuktet opp av regnværet.\n\nDet er generelt mer snø i indre deler av regionen enn lenger ut mot kysten.\n\nMandag ble det observert vedvarende svake lag av kantkorn rundt skarelag i snødekket, og det var obsevert rimkrystaller på overflaten. Nå ligger det imidlertid harde fokksnøflak over mange steder og mange steder skal det nå mer til for å å påvirke vedvarende svake lag."
+     },
+     "regions": {
+      "NO-3016": "Salten"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474390",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3016",
+     "name": "Salten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avoid areas with fresh wind deposited snow at high elevations. Fresh wind slabs can rest on weak layers of facets or loose snow.",
+     "regions": {
+      "NO-3016": "Salten"
+     }
+    }
+   }
+  }
+ ]
+}

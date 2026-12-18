@@ -1,0 +1,419 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-07-14-04",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "regions": [
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "a98cb9b4-0f0e-4aa9-bc9f-d7ea3b6cf22f",
+   "lang": "en",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "AT-07-09",
+     "name": "Grieskogel Mountains"
+    },
+    {
+     "regionID": "AT-07-12",
+     "name": "Silvretta East"
+    },
+    {
+     "regionID": "AT-07-13",
+     "name": "Samnaun Mountains"
+    },
+    {
+     "regionID": "AT-07-14-01",
+     "name": "Kauner Ridge"
+    },
+    {
+     "regionID": "AT-07-14-02",
+     "name": "Kühtai - Geigen Ridge"
+    },
+    {
+     "regionID": "AT-07-14-03",
+     "name": "Sellrain - Alpein Mountains"
+    },
+    {
+     "regionID": "AT-07-14-04",
+     "name": "Kalkkögel"
+    },
+    {
+     "regionID": "AT-07-14-05",
+     "name": "Serles Ridge"
+    },
+    {
+     "regionID": "AT-07-15",
+     "name": "Tuxer Alps West"
+    },
+    {
+     "regionID": "AT-07-16",
+     "name": "Tuxer Alps East"
+    },
+    {
+     "regionID": "AT-07-19",
+     "name": "Glockturm Group"
+    },
+    {
+     "regionID": "AT-07-20",
+     "name": "Weißkugel Group"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "many",
+     "avalancheSize": 3,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "SE",
+      "W",
+      "SW",
+      "S",
+      "E"
+     ],
+     "elevation": {
+      "upperBound": "2400"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "A precarious avalanche situation will persist."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "The backcountry and freeriding conditions remain precarious. Weak layers in the old snowpack necessitate caution and restraint.",
+    "comment": "Weak layers in the old snowpack can be released over a wide area by individual winter sport participants. This applies especially on west, north and east facing slopes above approximately 1800 m, as well as on south facing slopes above approximately 2500 m. Avalanches can reach large size in isolated cases.\n\nThe avalanche prone locations are currently prevalent immediately adjacent to the pistes as well. Caution is to be exercised at transitions from a shallow to a deep snowpack. Remotely triggered avalanches are possible. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nAs a consequence of strong southerly foehn winds, further wind slabs will form.\nGliding avalanches are also to be expected. This applies on cut and grassy slopes."
+   },
+   "snowpackStructure": {
+    "comment": "Snow profiles and stability tests confirm the existence of a weak snowack.\n\nUnder the various new snow and snow-drift layers that formed during the last week you find widespread a reactive weak layer consisting of facets. The wind slabs are poorly bonded with the old snowpack.\n\nUnder the various new snow and snow-drift layers that formed in the middle of November the snowpack is characterised above approximately 2400 m at the base by melt-freeze crusts and embedded faceted layers. This applies in particular on shady slopes, as well as in all aspects in high Alpine regions.\nAs a consequence of storm force southerly foehn winds, further wind slabs will form."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://avalanche.report/media_files/AT-07/db1c5220-9ae9-4fa1-93de-146179fd9115.webp",
+       "copyright": "LWD Tirol",
+       "date": "2026-12-16",
+       "microRegionId": "AT-07-15",
+       "locationName": "Hobarjoch"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/ae2c6f53-daea-4748-9199-8bf23e728fdb.webp",
+       "copyright": "Florian Wechselberger",
+       "date": "2026-12-15",
+       "microRegionId": "AT-07-16",
+       "locationName": "Gilfert, Rastkogel"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/03334bf4-7bd7-4ffb-9622-9b31877576d5.webp",
+       "copyright": "Stefan Haller",
+       "date": "2026-12-15",
+       "microRegionId": "AT-07-14-04",
+       "locationName": "Saile/Nockspitze"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/379b2608-7cd5-49ce-9536-d05fa4101249.webp",
+       "copyright": "Luis Dilitz",
+       "date": "2026-12-14",
+       "microRegionId": "AT-07-19"
+      }
+     ]
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP1",
+      "DP2"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Les condicions per les excursions i el freeride romanen precaries. Les capes febles a la neu vella requereixen cautela i prudència.",
+      "comment": "Les capes febles a la neu vella poden ser desencadenades en molts indrets al pas d'un sol muntanyenc. Això s'aplica principalment en vessants orientats a oest, nord i est per sobre dels 1800 m aproximadament, i també en vessants orientats a sud per sobre dels 2500 m aproximadament. Les allaus poden atènyer mides grans de manera aïllada.\n\nEls indrets perillosos són actualment freqüents també a les immediacions de les pistes. Precaució en zones de transició de mantell prim a gruixut. Són possibles desencadenaments a distància. Els \"whumpfs\" i les fissures que propaguen al passar són senyals d'alarma que indiquen aquest perill\n\nAmb el fogony del sud fort , es formaran plaques de vent addicionals.\nA més, són d'esperar allaus de lliscament basal. Això es dona als talussos i als vessants herbosos."
+     },
+     "snowpackStructure": {
+      "comment": "Els perfils de neu i els tests d'estabilitat confirmen l'estructura feble del mantell de neu.\n\nÈ spesso presente uno strato debole di cristalli sfaccettati suscettibile al distacco sotales diverses capes de neu recent i ventada dell'ultima settimana. Les acumulacions de neu ventada no s'han lligat bé amb la neu vella.\n\nAl di sopra dei 2400 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati sotales diverses capes de neu recent i ventada di metà novembre. Això es dona especialment en vessants obacs, i també en totes les orientacions a l'alta muntanya.\nAmb el fogony del sud molt fort , es formaran plaques de vent addicionals."
+     },
+     "tendency": [
+      {
+       "highlights": "La situació d'allaus és encara delicada."
+      }
+     ],
+     "regions": {
+      "AT-07-15": "Alps del Tux occidentals",
+      "AT-07-16": "Alps del Tux orientals",
+      "AT-07-19": "Grup del Glockturm",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grup del Grieskogel",
+      "AT-07-14-05": "Carena del Serles",
+      "AT-07-14-02": "Kühtai – Carena Geigen",
+      "AT-07-14-03": "Sellrain – Monts de l’Alpein",
+      "AT-07-14-01": "Carena Kauner",
+      "AT-07-20": "Grup del Weißkugel",
+      "AT-07-12": "Grup de la Silvretta oriental",
+      "AT-07-13": "Grup del Samnaun"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Die Verhältnisse für Touren und zum Freeriden bleiben heikel. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.",
+      "comment": "Schwachschichten im Altschnee können verbreitet von einzelnen Wintersportlern ausgelöst werden. Dies besonders an West-, Nord- und Osthängen oberhalb von rund 1800 m sowie an Südhängen oberhalb von rund 2500 m. Lawinen können vereinzelt groß werden.\n\nDie Gefahrenstellen sind gegenwärtig auch unmittelbar neben den Pisten ausgeprägt vorhanden. Vorsicht an Übergängen von wenig zu viel Schnee. Fernauslösungen sind möglich. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nMit starkem Südföhn entstehen weitere Triebschneeansammlungen.\nZudem sind Gleitschneelawinen zu erwarten. Dies an Böschungen und Grashängen."
+     },
+     "snowpackStructure": {
+      "comment": "Schneeprofile und Stabilitätstests bestätigen den schwachen Schneedeckenaufbau.\n\nUnter den verschiedenen Neu- und Triebschneeschichten der letzten Woche befindet sich verbreitet eine störanfällige Schwachschicht aus kantig aufgebauten Kristallen. Die Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\n\nUnter den verschiedenen Neu- und Triebschneeschichten von Mitte November enthält die Altschneedecke oberhalb von rund 2400 m in ihrem unteren Teil Schmelzkrusten und dazwischen kantig aufgebaute Schichten. Dies vor allem an Schattenhängen sowie an allen Expositionen im Hochgebirge.\nMit stürmischem Südföhn entstehen weitere Triebschneeansammlungen."
+     },
+     "tendency": [
+      {
+       "highlights": "Weiterhin heikle Lawinensituation."
+      }
+     ],
+     "regions": {
+      "AT-07-15": "Tuxer Alpen West",
+      "AT-07-16": "Tuxer Alpen Ost",
+      "AT-07-19": "Glockturmgruppe",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grieskogelgruppe",
+      "AT-07-14-05": "Serleskamm",
+      "AT-07-14-02": "Kühtai - Geigenkamm",
+      "AT-07-14-03": "Sellrain - Alpeiner Berge",
+      "AT-07-14-01": "Kaunergrat",
+      "AT-07-20": "Weißkugelgruppe",
+      "AT-07-12": "Silvretta Ost",
+      "AT-07-13": "Samnaungruppe"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Las condiciones para las excursiones y el freeride permanecen precarias. Las capas débiles en la nieve antigua requieren cautela y prudencia.",
+      "comment": "Las capas débiles en la nieve antigua pueden ser desencadenadas en muchos lugares al paso de un solo montañero. Esto se da principalmente en las laderas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente, y en las laderas orientadas a sur por encima de los 2500 m aproximadamente. Los aludes pueden alcanzar tamaños grandes de manera aislada.\n\nLos lugares peligrosos son frecuentes en las inmediaciones de las pistas. Precaución en las zonas de transición de manto delgado a grueso. Son posibles desencadenamientos a distancia. Los \"whumpfs\" y las fisuras que propagan al pasar son señales de alarma que indican este peligro\n\nCon el Foehn fuerte del sur , se formarán placas de viento adicionales.\nAdemás son de esperar aludes de deslizamiento basal. Esto se da en los taludes y las laderas herbosas."
+     },
+     "snowpackStructure": {
+      "comment": "Los perfiles de nieve y los tests de estabilidad confirman la estructura débil del manto de nieve.\n\nÈ spesso presente uno strato debole di cristalli sfaccettati suscettibile al distacco debajo las diversas capas de nieve reciente y venteada dell'ultima settimana. Las acumulaciones de nieve venteada no se han unido bien con la nieve antigua.\n\nAl di sopra dei 2400 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati debajo las diversas capas de nieve reciente y venteada di metà novembre. Esto se da especialmente en las laderas umbrías, y en todas las orientaciones en alta montaña.\nCon el Foehn muy fuerte del sur , se formarán placas de viento adicionales."
+     },
+     "tendency": [
+      {
+       "highlights": "La situación de aludes es aún delicada."
+      }
+     ],
+     "regions": {
+      "AT-07-15": "Alpes de Tux occidentales",
+      "AT-07-16": "Alpes de Tux orientales",
+      "AT-07-19": "Grupo del Glockturm",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grupo del Grieskogel",
+      "AT-07-14-05": "Cordillera del Serles",
+      "AT-07-14-02": "Kühtai - Cordillera Geigen",
+      "AT-07-14-03": "Sellrain - Montes del Alpein",
+      "AT-07-14-01": "Cordillera Kauner",
+      "AT-07-20": "Grupo de la Weißkugel",
+      "AT-07-12": "Silvretta oriental",
+      "AT-07-13": "Grupo del Samnaun"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Les conditions pour les randonnées et le hors-piste restent délicates. Des couches fragiles dans la neige ancienne demandent prudence et retenue.",
+      "comment": "Des couches fragiles dans la neige ancienne peuvent être déclenchées en de nombreux endroits par des amateurs de sports d'hiver isolés. Ceci particulièrement sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m comme sur les pentes exposées au sud au-dessus d'environ 2500 m. Des avalanches peuvent atteindre une grande taille de manière isolée.\n\nLes endroits dangereux sont actuellement largement présents également à proximité des pistes. Prudence aux transitions entre les endroits peu enneigés et les endroits très enneigés. Des déclenchements à distance sont possibles. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nDes accumulations de neige soufflée supplémentaires se forment avec foehn de sud fort.\nEn outre, des avalanches de glissement sont à attendre. Ceci sur les talus et pentes herbeuses."
+     },
+     "snowpackStructure": {
+      "comment": "Les profils de neige et les tests de stabilité confirment la structure fragile du manteau neigeux.\n\nSous les différentes couches de neige fraîche et soufflée de la semaine dernière il y a fréquemment une couche fragile de cristaux anguleux susceptible d'être déclenchée. Les accumulations de neige soufflée sont mal liées avec la neige ancienne.\n\nSous les différentes couches de neige fraîche et soufflée {⚠ von_Anfangs} novembre, au-dessus d'environ 2400 m, la neige ancienne est caractérisée par des croûtes de regel et entre celles-ci des couches à grains facettés, dans sa partie inférieure. Ceci surtout sur les pentes à l'ombre comme à toutes les expositions en haute montagne.\nDes accumulations de neige soufflée supplémentaires se forment avec foehn de sud tempétueux."
+     },
+     "tendency": [
+      {
+       "highlights": "Situation avalancheuse toujours délicate."
+      }
+     ],
+     "regions": {
+      "AT-07-15": "Alpes du Tux occidentales",
+      "AT-07-16": "Alpes du Tux orientales",
+      "AT-07-19": "Groupe du Glockturm",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Groupe du Grieskogel",
+      "AT-07-14-05": "Chaîne du Serles",
+      "AT-07-14-02": "Kühtai - Chaîne Geigen",
+      "AT-07-14-03": "Sellrain - Monts de l’Alpein",
+      "AT-07-14-01": "Chaîne Kauner",
+      "AT-07-20": "Groupe de la Weißkugel",
+      "AT-07-12": "Silvretta orientale",
+      "AT-07-13": "Groupe du Samnaun"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Le condizioni per le escursioni e il freeride rimangono insidiose. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.",
+      "comment": "Gli strati deboli presenti nella neve vecchia possono distaccarsi in molti punti in seguito al passaggio di un singolo appassionato di sport invernali. Ciò specialmente sui pendii esposti a ovest, nord ed est al di sopra dei 1800 m circa, come pure sui pendii esposti a sud al di sopra dei 2500 m circa. Le valanghe possono raggiungere grandi dimensioni a livello isolato.\n\nI punti pericolosi sono attualmente presenti in modo pronunciato anche nelle immediate vicinanze delle piste. Attenzione nelle zone di passaggio da poca a molta neve. Sono possibili distacchi a distanza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nCon Föhn forte proveniente da sud si formeranno ulteriori accumuli di neve ventata.\nInoltre sono previste valanghe di slittamento. Ciò sulle scarpate e sui pendii erbosi."
+     },
+     "snowpackStructure": {
+      "comment": "I profili stratigrafici e i test di stabilità confermano la debole struttura del manto nevoso.\n\nÈ spesso presente uno strato debole di cristalli sfaccettati suscettibile al distacco sotto i diversi strati di neve fresca e ventata dell'ultima settimana. Gli accumuli di neve ventata non si sono ben legati con la neve vecchia.\n\nAl di sopra dei 2400 m circa nella parte basale del manto di neve vecchia sono presenti croste da fusione e rigelo e, tra di loro, strati da metamorfismo costruttivo a cristalli sfaccettati sotto i diversi strati di neve fresca e ventata di metà novembre. Ciò soprattutto sui pendii ombreggiati, come pure a tutte le esposizioni in alta montagna.\nCon Föhn tempestoso proveniente da sud si formeranno ulteriori accumuli di neve ventata."
+     },
+     "tendency": [
+      {
+       "highlights": "La situazione valanghiva è ancora delicata."
+      }
+     ],
+     "regions": {
+      "AT-07-15": "Alpi del Tux occidentali",
+      "AT-07-16": "Alpi del Tux orientali",
+      "AT-07-19": "Gruppo della Punta della Gallina",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Gruppo del Grieskogel",
+      "AT-07-14-05": "Catena del Serles",
+      "AT-07-14-02": "Kühtai - Catena Geigen",
+      "AT-07-14-03": "Sellrain - Monti dell'Alpein",
+      "AT-07-14-01": "Catena Kauner",
+      "AT-07-20": "Gruppo della Palla Bianca",
+      "AT-07-12": "Silvretta orientale",
+      "AT-07-13": "Gruppo del Samnaun"
+     }
+    }
+   }
+  }
+ ]
+}

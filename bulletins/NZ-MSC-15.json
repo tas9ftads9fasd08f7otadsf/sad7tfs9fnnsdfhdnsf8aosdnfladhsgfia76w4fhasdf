@@ -1,0 +1,151 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NZ-MSC-15",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "nz-avalanche-advisory",
+   "name": "NZ Avalanche Advisory",
+   "provider": "Mountain Safety Council",
+   "website": "https://www.avalanche.net.nz",
+   "countries": [
+    "NZ"
+   ],
+   "regions": [
+    "NZ"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "nzaa-json",
+     "url": "https://www.avalanche.net.nz/api/forecast/1",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nzaa-29882",
+   "publicationTime": "2026-12-17T09:06:21Z",
+   "validTime": {
+    "startTime": "2026-12-17T08:52:22Z",
+    "endTime": "2026-12-19T08:52:22Z"
+   },
+   "unscheduled": false,
+   "highlights": "Rain, snow, fluctuating temperatures and gale-force winds are all in the forecast for Friday.\n\nWith such unpredictable weather, you should keep your objectives mellow until conditions improve.",
+   "regions": [
+    {
+     "regionID": "NZ-MSC-15",
+     "name": "Aspiring"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2000"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1500",
+      "upperBound": "2000"
+     }
+    },
+    {
+     "mainValue": "no_snow",
+     "elevation": {
+      "upperBound": "1500"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "comment": "Loose wet activity may be on the rise if heavy rain and temperatures remain warmer than forecast on Friday. All aspects and elevations may be affected.",
+     "customData": {
+      "NZAA": {
+       "name": "Loose Wet",
+       "likelihood": 2,
+       "size": 1.5,
+       "trend": "Increasing"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW"
+     ],
+     "comment": "If temperatures decrease and the precipitation eventuates, we may see a layer of wind slab start to form in the upper elevation band. Winds are likely to be strong, so any new loading should be isolated to specific features lee of the westerly winds.",
+     "customData": {
+      "NZAA": {
+       "name": "Wind Slab",
+       "likelihood": 2,
+       "size": 1.5,
+       "trend": "Increasing"
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "There have been no recent reports of avalanche activity.\n\nIf you see any recent avalanche activity or have relevant snowpack information or photos, share them via the Public Observations link on the NZAA home page."
+   },
+   "snowpackStructure": {
+    "comment": "Recent snow from late last week, 100cm above 2000m and tapering to rain around 1600m, should have settled quickly and, with warmer temperatures in the forecast, will melt quickly. Before this last storm cycle, a spring snowpack existed at all elevations and aspects. Conditions are generally firm and icy in the mornings, then isothermic, wet, and unsupportive during the warmer hours of the day. There is currently very little snow below 1800m."
+   },
+   "travelAdvisory": {
+    "comment": "At this time of year, firm ice is often likely in the mornings. Depending on your timing and objectives, you may need an ice axe and crampons."
+   },
+   "weatherForecast": {
+    "comment": "Mt Aspiring National Park Forecast\nA few showers. Then rain developing towards midday, falling as snow to 1800 metres. Rain heavy for a time early afternoon, and possible thunderstorms in the evening. Easing back to showers at night.\nWind at 1000 metres Northwesterly 30 km/h, rising to severe gale 100 km/h for a time in the morning, then becoming westerly 30 km/h.\nWind at 2000 metres Northwesterly gale 70 km/h, but severe gale 90 km/h for a time late morning. Then becoming westerly 50 km/h.\nWind at 3000 metres Northwesterly severe gale 90 km/h, rising to severe gale 110 km/h for a time in the morning. Becoming westerly gale 70 km/h in the afternoon.\nFreezing level 3000 metres, lowering to 2100 metres before dawn.\nIssued: 1:40pm Thu 17 Dec"
+   },
+   "customData": {
+    "NZAA": {
+     "confidence": "Moderate",
+     "confidenceReasons": [
+      "We are uncertain due to a limited number of field observations.",
+      "We are uncertain about forecast precipitation amounts.",
+      "We are uncertain due to variable freezing levels."
+     ]
+    },
+    "RIKI": {
+     "sourceID": "nz-avalanche-advisory"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Mountain Safety Council",
+     "website": "https://www.avalanche.net.nz"
+    }
+   }
+  }
+ ]
+}

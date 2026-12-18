@@ -1,0 +1,210 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3015",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474210",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred på vedvarende svake lag!",
+   "regions": [
+    {
+     "regionID": "NO-3015",
+     "name": "Ofoten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Et vedvarende svakt lag høyt i snødekket gjør det lett å løse ut skred i fokksnøen. Mange steder er det avblåst og skare, men vær obs når du søker inn i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred!\n\nStort sett ventes skred som løsner å bli små, men det kan ikke utelukkes at det kan løsne større skred der snødekket er sammenhengende over større områder."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt lite snø i fjellet. I terrengformasjoner der vinden har lagt igjen snø har det dannet seg fokksnøflak. På vindutsatte plasser er det avblåst ned til skare eller barmark.\n\nForholdene har ligget til rette for at det skal ha kunnet danne seg vedvarende svake lag av kantkorn mellom den fuktige snøen fra tidlig i desember og den kalde snøen som har kommet siden helgen. Det er bekreftet av flere observasjoner fra naboregionene. En observasjon fra skoggrensen rundt Fagernesfjellet viser at det også ligger et vedvarende svak lag av kantkorn nær bakken."
+   },
+   "weatherReview": {
+    "comment": "Tirsdag er der meldt om et skiløperutløst skred ved Losistua i Skjomen. Etter bildene å dømme er det svake laget et vedvarende svakt lag av kantkorn."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs may be easy to trigger due to a persistent weak layer beneath. Keep in mind that the avalanche problem is found exactly where you want to ski as the snow amount in the mountain is limited.",
+     "avalancheActivity": {
+      "comment": "Et vedvarende svakt lag høyt i snødekket gjør det lett å løse ut skred i fokksnøen. Mange steder er det avblåst og skare, men vær obs når du søker inn i terrengformasjoner som har samlet snø de siste dagene. Her kan det være lett å løse ut skred!\n\nStort sett ventes skred som løsner å bli små, men det kan ikke utelukkes at det kan løsne større skred der snødekket er sammenhengende over større områder."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt lite snø i fjellet. I terrengformasjoner der vinden har lagt igjen snø har det dannet seg fokksnøflak. På vindutsatte plasser er det avblåst ned til skare eller barmark.\n\nForholdene har ligget til rette for at det skal ha kunnet danne seg vedvarende svake lag av kantkorn mellom den fuktige snøen fra tidlig i desember og den kalde snøen som har kommet siden helgen. Det er bekreftet av flere observasjoner fra naboregionene. En observasjon fra skoggrensen rundt Fagernesfjellet viser at det også ligger et vedvarende svak lag av kantkorn nær bakken."
+     },
+     "weatherReview": {
+      "comment": "Tirsdag er der meldt om et skiløperutløst skred ved Losistua i Skjomen. Etter bildene å dømme er det svake laget et vedvarende svakt lag av kantkorn."
+     },
+     "regions": {
+      "NO-3015": "Ofoten"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474321",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det enkelte steder være lett å løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3015",
+     "name": "Ofoten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Et vedvarende svakt lag høyt i snødekket gjør det stedvis lett å løse ut skred i fokksnøen. Mange steder er det nå avblåst og skare, men vær obs når du søker inn i terrengformasjoner som har samlet snø de siste dagene. Det kan ikke utelukkes at du kan løse ut skred på svake lag under fokksnøen.\n\nStort sett ventes skred som løsner å bli små, men det kan ikke utelukkes at det kan løsne større skred der snødekket er sammenhengende over større områder.\n\nLitt nysnø og vind i fjellet ventes ikke å endre snøskredfaren vesentlig."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt lite snø i fjellet. I terrengformasjoner der vinden har lagt igjen snø har det dannet seg fokksnøflak. På vindutsatte plasser er det avblåst ned til skare eller barmark. På Bjørnfjell viste observasjoner fra torsdag at det hadde kommet 5-6 cm snø siden onsdag. I høyden var det dannet tynne fokksnøflak i leområder.\n\nDet er tidligere observert vedvarende svake lag av kantkorn rundt skarelag i snødekket, og det skiløperutløste skredet ved Losistua tirsdag har etter bildene å dømme gått på en vedvarende svakt lag. Det er imidlertid ikke observert faretegn som andre ferske skred, drønn og skytende sprekker de siste dagene."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs may be easy to trigger due to a persistent weak layer. Keep in mind that the avalanche problem is found exactly where you want to ski as the snow amount in the mountain is limited.",
+     "avalancheActivity": {
+      "comment": "Et vedvarende svakt lag høyt i snødekket gjør det stedvis lett å løse ut skred i fokksnøen. Mange steder er det nå avblåst og skare, men vær obs når du søker inn i terrengformasjoner som har samlet snø de siste dagene. Det kan ikke utelukkes at du kan løse ut skred på svake lag under fokksnøen.\n\nStort sett ventes skred som løsner å bli små, men det kan ikke utelukkes at det kan løsne større skred der snødekket er sammenhengende over større områder.\n\nLitt nysnø og vind i fjellet ventes ikke å endre snøskredfaren vesentlig."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt lite snø i fjellet. I terrengformasjoner der vinden har lagt igjen snø har det dannet seg fokksnøflak. På vindutsatte plasser er det avblåst ned til skare eller barmark. På Bjørnfjell viste observasjoner fra torsdag at det hadde kommet 5-6 cm snø siden onsdag. I høyden var det dannet tynne fokksnøflak i leområder.\n\nDet er tidligere observert vedvarende svake lag av kantkorn rundt skarelag i snødekket, og det skiløperutløste skredet ved Losistua tirsdag har etter bildene å dømme gått på en vedvarende svakt lag. Det er imidlertid ikke observert faretegn som andre ferske skred, drønn og skytende sprekker de siste dagene."
+     },
+     "regions": {
+      "NO-3015": "Ofoten"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474394",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i terrengformasjoner som har samlet snø de siste dagene. Her kan det enkelte steder være lett å løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3015",
+     "name": "Ofoten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs may be easy to trigger due to a persistent weak layer. Keep in mind that the avalanche problem is found exactly where you want to ski as the snow amount in the mountain is limited.",
+     "regions": {
+      "NO-3015": "Ofoten"
+     }
+    }
+   }
+  }
+ ]
+}

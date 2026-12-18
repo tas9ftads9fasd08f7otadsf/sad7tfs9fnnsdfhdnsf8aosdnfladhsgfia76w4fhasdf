@@ -243,7 +243,9 @@ def replaced(service, own):
 
 def imported(config, outline, fetch, today=None):
     """The config with the outline's services as sources, or as unsupported where unreadable."""
-    own = [{k: v for k, v in s.items() if k != "api"} for s in config["sources"] if s.get("from") != "outline"]
+    mine = [s for s in config["sources"] if s.get("from") != "outline"]
+    # the outline rewrites the API of the sources it lists; one it does not list keeps its own
+    own = [{k: v for k, v in s.items() if k != "api"} for s in mine]
     today = today or datetime.date.today()
     sources, unsupported = [], []
     for service in sorted(services(outline), key=lambda s: (sorted(s["regions"])[0], s["name"])):
@@ -280,6 +282,9 @@ def imported(config, outline, fetch, today=None):
             continue
         sources.append(source_of(service, primary))
         log(f"  ✔ {label}: {', '.join(sorted(languages))}, {primary} kept whole")
+    for s, was in zip(own, mine):
+        if "api" not in s and "api" in was:
+            s["api"] = was["api"]
     out = dict(config)
     out["sources"] = own + sources
     out["unsupported"] = unsupported

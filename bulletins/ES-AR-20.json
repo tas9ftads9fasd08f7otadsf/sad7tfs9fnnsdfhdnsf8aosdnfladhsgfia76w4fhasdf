@@ -1,0 +1,222 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "ES-AR-20",
+ "languages": [
+  "en",
+  "es",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "es-ar-centro-de-aludes-de-aragon",
+   "name": "Centro de Aludes de Aragón",
+   "provider": "Centro de Aludes de Aragón",
+   "website": "https://aludes.aragon.es/",
+   "countries": [
+    "ES"
+   ],
+   "regions": [
+    "ES-AR"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "5807e55b-a7d6-4e09-b177-a5ef1156ff62",
+   "lang": "es",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "ES-AR-13",
+     "name": "Sur de Bielsa - Gistaín"
+    },
+    {
+     "regionID": "ES-AR-15",
+     "name": "Posets"
+    },
+    {
+     "regionID": "ES-AR-16",
+     "name": "Cotiella-Sierra de Chía"
+    },
+    {
+     "regionID": "ES-AR-18",
+     "name": "Vallibierna- Llauset"
+    },
+    {
+     "regionID": "ES-AR-19",
+     "name": "Cerler-Castanesa"
+    },
+    {
+     "regionID": "ES-AR-20",
+     "name": "Turbón"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "E",
+      "NW",
+      "NE",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Con la nieve reciente, progresivo aumento del peligro de aludes de nieve seca."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Las placas de viento, en su mayoría de tamaño pequeño, deberían ser evaluadas con cautela en particular en laderas donde hay peligro de caída.",
+    "comment": "Las nuevas acumulaciones de nieve venteada pueden desencadenarse al paso de un solo montañero. Estas se depositarán encima de capas desfavorables sobre todo en laderas umbrías inclinadas por encima de los 2200 m aproximadamente. Los lugares peligrosos se encuentran en particular en canales y cubetas. Los aludes son a menudo de tamaño en general pequeño."
+   },
+   "snowpackStructure": {
+    "comment": "La nieve reciente prevista se está depositando sobre un manto muy escaso e irregular. Las nuevas placas de viento serán especialmente peligrosas donde existiera un manto previo más o menos continuo. Para ello hace falta que reúna las condiciones de ser una ladera lisa, umbría, alta y no muy erosionada por el viento del norte de los días previos.\nEl manto antiguo es continuo en orientaciones norte a partir de los 2300m pero está muy afectado por el viento con zonas de sobre acumulación y zonas de erosión, con espesores entorno a los 20 cm a 2500m y los 40 cm a 3000m. En orientaciones sur el manto es continuo a partir de los 2800m, aunque su distribución es muy variable en función de la pendiente."
+   },
+   "travelAdvisory": {
+    "comment": "Las condiciones para practicar esquí de travesía son difíciles; el manto de nieve sigue siendo muy fino.\nProcede con precaución en las laderas de sotavento y en zonas con riesgo de acumulación transversal de nieve en terreno alpino.\nEvita los barrancos y las hondonadas con acumulaciones de nieve arrastrada por el viento sobre terreno trampa."
+   },
+   "weatherForecast": {
+    "comment": "Muy nuboso o cubierto, con apertura de grandes claros por la tarde. Precipitaciones débiles, que tenderán a remitir por la tarde, 2-5 mm, sin descartar localmente 10 mm. Cota de nieve en 1200-1400 metros, subiendo al final del día a 1600. Acumulados de 1-5 cm, sin descartar localmente 5-10 cm. Viento de componente oeste, moderado con intervalos fuertes en cotas altas. Temperaturas mínimas en ligero descenso. Máximas sin cambios o en ligero descenso. Isocero en torno a 1400 metros, subiendo al final del día a 1600-1800.\nFondo de valle (1200 m). Entre 0ºC y 3ºC. Viento SW-W 5-20 km/h.\nCotas medias (2200 m). Entre -5ºC y -3ºC. Viento W 20-30 km/h.\nCotas altas (3000 m). Entre -12ºC y -5ºC. Viento W 40-60 km/h"
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "es-ar-centro-de-aludes-de-aragon"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Centro de Aludes de Aragón",
+     "website": "https://aludes.aragon.es/"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "The mostly small wind slabs are to be evaluated with care and prudence in particular in terrain where there is a danger of falling.",
+      "comment": "The fresh wind slabs can be released by a single winter sport participant. They will be deposited on unfavourable layers in particular on steep shady slopes above approximately 2200 m. The avalanche prone locations are to be found in particular in gullies and bowls. In many cases avalanches are rather small."
+     },
+     "snowpackStructure": {
+      "comment": "The forecast fresh snow is falling on a very thin and uneven snowpack. New wind slabs will be especially dangerous where there was a more or less continuous snowpack previously. For this to occur, the slope must be smooth, shaded, high, and not heavily eroded by the north wind from the previous days.\nThe old snowpack is continuous on north-facing slopes starting at 2,300 m but is heavily affected by the wind, with areas of overaccumulation and areas of erosion, with depths of around 20 cm at 2,500 m and 40 cm at 3,000 m. On south-facing slopes, the snowpack is continuous starting at 2,800 m, although its distribution varies greatly depending on the slope."
+     },
+     "travelAdvisory": {
+      "comment": "Conditions are challenging for backcountry skiing; the snowpack remains very thin.\nProceed with caution on leeward slopes and in areas with potential for cross-load in alpine terrain.\nAvoid gullies and ravines with accumulations of wind-blown snow over trap terrain."
+     },
+     "weatherForecast": {
+      "comment": "Mostly cloudy or overcast, with large clearings developing in the afternoon. Light precipitation, which will tend to subside in the afternoon, 2–5 mm, though up to 10 mm is possible locally. Snow line at 1,200–1,400 meters, rising to 1,600 meters by the end of the day. Accumulations of 1–5 cm, with the possibility of 5–10 cm in some areas. Winds from the west, moderate with strong gusts at higher elevations. Minimum temperatures dropping slightly. Maximum temperatures unchanged or dropping slightly. Freezing level around 1,400 meters, rising to 1,600–1,800 by the end of the day.\nValley floor (1,200 m). Between 0°C and 3°C. SW-W wind 5–20 km/h.\nMid-elevations (2,200 m). Between –5°C and –3°C. W wind 20–30 km/h.\nHigh elevations (3,000 m). Between -12°C and -5°C. Wind from the W at 40–60 km/h"
+     },
+     "tendency": [
+      {
+       "highlights": "Gradual increase in danger of dry avalanches as a consequence of the new snow."
+      }
+     ],
+     "regions": {
+      "ES-AR-20": "Turbón",
+      "ES-AR-13": "Bielsa South-Gistaín",
+      "ES-AR-16": "Cotiella-Sierra de Chía",
+      "ES-AR-15": "Posets",
+      "ES-AR-18": "Vallibierna- Llauset",
+      "ES-AR-19": "Cerler-Castanesa"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Les accumulations de neige soufflée généralement petites devraient être évaluées avec prudence surtout en terrain où la chute est dangereuse.",
+      "comment": "Les accumulations récentes de neige soufflée peuvent être déclenchées par un seul amateur de sports d'hiver. Elles se déposeront sur des couches défavorables surtout sur les pentes raides à l'ombre au-dessus d'environ 2200 m. Les endroits dangereux se situent surtout dans les combes et couloirs. Des avalanches sont souvent plutôt petites."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation progressive du danger d'avalanches sèches avec la neige fraîche."
+      }
+     ],
+     "regions": {
+      "ES-AR-20": "Turbón",
+      "ES-AR-13": "Bielsa Sud - Gistaín",
+      "ES-AR-16": "Cotiella-Sierra de Chía",
+      "ES-AR-15": "Posets",
+      "ES-AR-18": "Vallibierna- Llauset",
+      "ES-AR-19": "Cerler-Castanesa"
+     }
+    }
+   }
+  }
+ ]
+}

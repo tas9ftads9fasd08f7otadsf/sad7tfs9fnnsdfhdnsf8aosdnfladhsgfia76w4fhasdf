@@ -1,0 +1,330 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-32-TN-01",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "regions": [
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "7825b127-5246-403b-9cbe-2000518462a8",
+   "lang": "en",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "IT-32-TN-01",
+     "name": "Adamello - Presanella"
+    },
+    {
+     "regionID": "IT-32-TN-04",
+     "name": "Northern Brenta - Peller"
+    },
+    {
+     "regionID": "IT-32-TN-05",
+     "name": "Southern Brenta"
+    },
+    {
+     "regionID": "IT-32-TN-19",
+     "name": "Sole, Pejo and Rabbi"
+    },
+    {
+     "regionID": "IT-32-TN-20",
+     "name": "Maddalene"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "SE",
+      "W",
+      "NE",
+      "SW",
+      "S",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 3,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "2600"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Another 20 cm of snow will fall on Saturday, with occasionally strong winds. Increase in avalanche danger."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Wind slabs and weakly bonded old snow require caution. Increase in danger of dry avalanches as a consequence of new snow and strong wind.",
+    "comment": "The fresh wind slabs can be released even by a single winter sport participant. This applies in particular on steep slopes. Sometimes the dry avalanches are quite large and easily released. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger.\n\nAvalanches can additionally in some places be released in deeper layers in particular on steep slopes. They can reach medium size. The avalanche prone locations are to be found in particular adjacent to ridgelines and in gullies and bowls in west to north to east facing aspects above approximately 2600 m."
+   },
+   "snowpackStructure": {
+    "comment": "As a consequence of occasionally strong southerly winds, sometimes large wind slabs will form on Friday in all aspects. Fresh wind slabs are bonding poorly with the old snowpack.\n\nIsolated avalanche prone weak layers exist deeper in the old snowpack in particular on steep shady slopes, especially above approximately 2600 m."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP6",
+      "DP1"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Atenció a la neu ventada i les capes febles persistents. A conseqüència de la neu recent i el vent fort, augment del perill d'allaus de neu seca.",
+      "comment": "Les noves acumulacions de neu ventada ja poden ser desencadenades al pas d'un sol muntanyenc. Això es dona especialment en vessants inclinats. Les allaus seques són de vegades de mida en general gran i fàcils de desencadenar. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent. Els \"whumpfs\" i les fissures que propaguen al passar són possibles senyals de perill\n\nTambé, en alguns indrets, les allaus poden desencadenar-se a les capes més profundes del mantell de neu en particular als vessants inclinats. Aquestes poden atènyer mides mitjanes. Els indrets perillosos es troben sobretot prop de carenes, canals i cubetes oest a est pel nord per sobre dels 2600 m aproximadament."
+     },
+     "snowpackStructure": {
+      "comment": "El divendres , amb el vent del quadrant sud amb ratxes fortes , es formaran plaques de vent en alguns casos de mida gran en totes les orientacions. Noves acumulacions de neu ventada no es lligaran bé amb la neu vella.\n\nA les capes més profundes del mantell de neu vella hi ha , de manera aïllada, capes febles inestables sobretot als vessants obacs inclinats, sobretot per sobre dels 2600 m aproximadament."
+     },
+     "tendency": [
+      {
+       "highlights": "El dissabte cadranno, con el vent amb ratxes fortes el vent, ancora 20 cm di neve. Augment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-01": "Adamello - Presanella",
+      "IT-32-TN-04": "Brenta - Peller Nord",
+      "IT-32-TN-05": "Brenta Sud",
+      "IT-32-TN-19": "Sole, Pejo i Rabbi",
+      "IT-32-TN-20": "Maddalene"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Vorsicht vor Triebschnee und schwachem Altschnee. Anstieg der Gefahr von trockenen Lawinen mit Neuschnee und starkem Wind.",
+      "comment": "Die frischen Triebschneeansammlungen können schon von einzelnen Wintersportlern ausgelöst werden. Dies vor allem an steilen Hängen. Die trockenen Lawinen sind manchmal recht groß und leicht auslösbar. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen.\n\nZudem können stellenweise Lawinen v.a. an steilen Hängen in tieferen Schichten ausgelöst werden. Sie können mittlere Größe erreichen. Die Gefahrenstellen liegen vor allem in Kammlagen, Rinnen und Mulden der Expositionen West über Nord bis Ost oberhalb von rund 2600 m."
+     },
+     "snowpackStructure": {
+      "comment": "Mit teils starkem Wind aus südlichen Richtungen entstehen am Freitag an allen Expositionen teils große Triebschneeansammlungen. Frische Triebschneeansammlungen verbinden sich schlecht mit dem Altschnee.\n\nTiefer in der Altschneedecke sind vor allem an steilen Schattenhängen vereinzelt störanfällige Schwachschichten vorhanden, besonders oberhalb von rund 2600 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Am Samstag fallen mit teils starkem Wind nochmals 20 cm Schnee. Anstieg der Lawinengefahr."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-01": "Adamello - Presanella",
+      "IT-32-TN-04": "Brenta Nord - Peller",
+      "IT-32-TN-05": "Brenta Süd",
+      "IT-32-TN-19": "Sole, Pejo und Rabbi",
+      "IT-32-TN-20": "Maddalene"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Atención a la nieve venteada y las capas débiles persistentes. A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes de nieve seca.",
+      "comment": "Las nuevas acumulaciones de nieve venteada ya pueden desencadenarse al paso de un solo montañero. Esto se da especialmente en las laderas inclinadas. Los aludes de nieve seca son a veces de tamaño en general grande y fáciles de desencadenar. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente. Los \"whumpfs\" y las fisuras que propagan al pasar son posibles señales de peligro\n\nEn algunos lugares, los aludes pueden desencadenarse en las capas más profundas del manto de nieve en particular en las laderas inclinadas. Estos pueden alcanzar tamaños medianos. Los lugares peligrosos se encuentran sobre todo cerca de cordales, canales y cubetas oeste a este por el norte por encima de los 2600 m aproximadamente."
+     },
+     "snowpackStructure": {
+      "comment": "El viernes , con el viento con rachas fuertes del cuadrante sur , se formarán placas de viento en algunos casos de tamaño grande en todas las orientaciones. Nuevas acumulaciones de nieve venteada no se unirán bien con la nieve antigua.\n\nEn las capas más profundas del manto de nieve antigua hay , de manera aislada, capas débiles inestables sobre todo en las laderas umbrías inclinadas, sobre todo por encima de los 2600 m aproximadamente."
+     },
+     "tendency": [
+      {
+       "highlights": "El sábado cadranno, con el viento con rachas fuertes, ancora 20 cm di neve. Aumento del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-01": "Adamello - Presanella",
+      "IT-32-TN-04": "Brenta Norte - Peller",
+      "IT-32-TN-05": "Brenta Sur",
+      "IT-32-TN-19": "Sole, Pejo y Rabbi",
+      "IT-32-TN-20": "Maddalene"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Attention à la neige soufflée et neige ancienne fragile. Augmentation du danger d'avalanches sèches avec la neige fraîche et le vent fort.",
+      "comment": "Les accumulations récentes de neige soufflée peuvent déjà être déclenchées par un seul amateur de sports d'hiver. Ceci surtout sur les pentes raides. Les avalanches sèches sont parfois assez grandes et facilement déclenchables. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger.\n\nDes avalanches peuvent aussi par endroits être déclenchées surtout sur les pentes raides dans les couches plus profondes du manteau neigeux. Elles peuvent atteindre une taille moyenne. Les endroits dangereux se trouvent surtout à proximité des crêtes et dans les combes et couloirs aux expositions ouest à est en passant par le nord au-dessus d'environ 2600 m."
+     },
+     "snowpackStructure": {
+      "comment": "Des accumulations de neige soufflée en partie grandes se forment avec vent de secteur sud partiellement fort vendredi à toutes les expositions. Des accumulations récentes de neige soufflée se lient mal avec la neige ancienne.\n\nPlus profondément dans le manteau neigeux ancien des couches fragiles isolées susceptibles d'être déclenchées sont présentes, surtout sur les pentes raides à l'ombre, notamment au-dessus d'environ 2600 m."
+     },
+     "tendency": [
+      {
+       "highlights": "Samedi il tombera, sous un vent partiellement fort, encore une fois 20 cm de neige. Augmentation du danger d'avalanches."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-01": "Adamello - Presanella",
+      "IT-32-TN-04": "Brenta du nord - Peller",
+      "IT-32-TN-05": "Brenta du sud",
+      "IT-32-TN-19": "Sole, Pejo et Rabbi",
+      "IT-32-TN-20": "Maddalene"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Attenzione alla neve ventata e alla neve vecchia con strati deboli persistenti. Con neve fresca e forte vento, aumento del pericolo di valanghe di neve asciutta.",
+      "comment": "I nuovi accumuli di neve ventata possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali. Ciò soprattutto sui pendii ripidi. Le valanghe di neve asciutta sono a volte di dimensioni piuttosto grandi e facilmente distaccabili. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo.\n\nInoltre, in alcuni punti le valanghe possono subire un distacco negli strati più profondi del manto nevoso soprattutto sui pendii ripidi. Esse possono raggiungere dimensioni medie. I punti pericolosi si trovano soprattutto nei punti in prossimità delle creste, nelle conche e nei canaloni esposti da ovest a nord sino a est al di sopra dei 2600 m circa."
+     },
+     "snowpackStructure": {
+      "comment": "Con vento a tratti forte proveniente dai quadranti meridionali nella giornata di venerdì a tutte le esposizioni si formeranno accumuli di neve ventata in parte di grandi dimensioni. I nuovi accumuli di neve ventata non si legheranno bene con la neve vecchia.\n\nSoprattutto sui pendii ombreggiati ripidi, negli strati più profondi del manto di neve vecchia si trovano, a livello isolato, strati fragili instabili, soprattutto al di sopra dei 2600 m circa."
+     },
+     "tendency": [
+      {
+       "highlights": "Sabato cadranno, con vento a tratti forte, ancora 20 cm di neve. Aumento del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-01": "Adamello - Presanella",
+      "IT-32-TN-04": "Brenta settentrionale - Peller",
+      "IT-32-TN-05": "Brenta meridionale",
+      "IT-32-TN-19": "Sole, Pejo e Rabbi",
+      "IT-32-TN-20": "Maddalene"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "PL-01",
+ "languages": [
+  "en",
+  "pl"
+ ],
+ "sources": [
+  {
+   "id": "pl-gopr",
+   "name": "Górskie OPR",
+   "provider": "GOPR – Górskie Ochotnicze Pogotowie Ratunkowe",
+   "website": "https://lawiny.gopr.pl",
+   "countries": [
+    "PL"
+   ],
+   "regions": [
+    "PL"
+   ],
+   "status": "ok",
+   "languages": [
+    "pl",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "pl",
+     "format": "gopr-json",
+     "url": "https://lawiny.gopr.pl/api/bulletins",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "gopr-json",
+     "url": "https://lawiny.gopr.pl/api/bulletins",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "PLGOPR2601206",
+   "lang": "pl",
+   "publicationTime": "2026-12-17T16:25:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:21:50Z",
+    "endTime": "2026-12-18T16:21:50Z"
+   },
+   "unscheduled": false,
+   "highlights": "Zagrożenie występuje przede wszystkim w miejscach odłożenia większych depozytów śniegu na stronach zawietrznych (wystawy wschodnie i południowe). Ze względu na pojawienie się w pokrywie słabej warstwy na granicy z gruntem zagrożenie obecne jest również na stokach o podłożu trawiastym gdzie pokrywa nie jest stabilizowana przez wystające kamienie i roślinność.",
+   "regions": [
+    {
+     "regionID": "PL-01",
+     "name": "Karkonosze"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "lowerBound": 1200
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Na stronach zawietrznych, zalegają wcześniej utworzone depozyty śniegu. Trwające ocieplenie prowadzi do obecności w pokrywie płynnej wody, która gromadzi się nad słabiej przepuszczającymi warstwami, tworząc namoknięte słabsze warstwy. Na gruncie tworzy się kilku, kilkunastocentymetrowa warstwa zbudowana z kryształów o formach kanciastych i szronu wgłębnego.\nW szczytowych partiach Karkonoszy pokrywa śniegu zróżnicowana od 20 do 80 cm., większe depozyty po stronach zawietrznych i w zagłębieniach terenowych. Na większości terenu śnieg stabilizowany przez niską roślinność i rumosz skalny. W nielicznych miejscach śnieg wywiany do lodu."
+   },
+   "travelAdvisory": {
+    "comment": "Warunki turystyczne, miejscami trudne niektóre szlaki mniej uczęszczane są nie przetarte, mogą wystapić utrudnienia podczas wędrowania.\nWięcej informacji o szlakach na stronie Karkonoskiego Parku Narodowego\nhttps://kpn.gov.pl"
+   },
+   "weatherForecast": {
+    "comment": "Trwa ocieplenie, w południe możliwy niewielki opad deszczu, temperatura w szczytowych partiach Karkonoszy ok +2⁰C poniżej do +5⁰C. Wiatr południowy do ok. 20 km/h w porywach"
+   },
+   "source": {
+    "provider": {
+     "name": "GOPR – Górskie Ochotnicze Pogotowie Ratunkowe",
+     "website": "https://lawiny.gopr.pl"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "pl-gopr"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "PL-01": "Karkonosze"
+     }
+    }
+   }
+  }
+ ]
+}

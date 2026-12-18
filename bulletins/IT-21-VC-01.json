@@ -1,0 +1,292 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-21-VC-01",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-21-aineva-piemonte",
+   "name": "AINEVA Piemonte",
+   "provider": "AINEVA Piemonte",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-21"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "473802aa-aedd-455a-b5e0-c4f69276501d",
+   "lang": "it",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-21-VB-01",
+     "name": "Alpi Pennine di confine"
+    },
+    {
+     "regionID": "IT-21-VB-02",
+     "name": "Alpi Lepontine Nord"
+    },
+    {
+     "regionID": "IT-21-VB-03",
+     "name": "Alpi Lepontine Sud"
+    },
+    {
+     "regionID": "IT-21-VC-01",
+     "name": "Alpi Pennine"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "later"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NW",
+      "W",
+      "E",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "earlier",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NW",
+      "S",
+      "SE",
+      "W",
+      "E",
+      "N",
+      "SW",
+      "NE"
+     ],
+     "validTimePeriod": "earlier",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 1
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NW",
+      "W",
+      "SE",
+      "E",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "many",
+     "avalancheSize": 2
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NW",
+      "S",
+      "SE",
+      "W",
+      "E",
+      "N",
+      "SW",
+      "NE"
+     ],
+     "validTimePeriod": "later",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 2
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T23:00:00Z",
+      "endTime": "2026-12-19T23:00:00Z"
+     },
+     "highlights": "Con neve fresca e vento, progressivo aumento del pericolo di valanghe."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Con neve fresca e forte vento, progressivo aumento del pericolo di valanghe asciutte.",
+    "comment": "Fino a sera cadranno da 20 a 40 cm di neve al di sopra dei 1100 m circa.\nCon neve fresca e vento forte proveniente da sud nel corso della giornata soprattutto nelle zone in prossimità delle creste e dei passi così come in quota si formeranno accumuli di neve ventata in parte spessi. La neve fresca e soprattutto gli accumuli di neve ventata possono facilmente subire un distacco provocato o spontaneo sui pendii molto ripidi ombreggiati ad alta quota e in alta montagna.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere dimensioni piuttosto grandi.\nI punti pericolosi e la probabilità di distacco aumenteranno nel corso della giornata. Questi punti sono in parte innevati e quindi con il cattivo tempo appena individuabili."
+   },
+   "snowpackStructure": {
+    "comment": "Nelle ultime ore sono caduti diffusamente da 10 a 20 cm di neve al di sopra dei 1000 m circa.\nSpecialmente ad alta quota l'innevamento è estremamente variabile a seconda dell'azione del vento. Il vento provenente da sud rimaneggerà intensamente la neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte sfavorevole.\n\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati.\nSui pendii ripidi esposti al sole come pure alle quote di bassa e media montagna: Con l'irradiazione solare, si è formata una crosta superficiale.\nIn tutte le regioni è ancora presente poca neve."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP6"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "it-21-aineva-piemonte"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Piemonte",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Allmählicher Anstieg der Gefahr von trockenen Lawinen mit Neuschnee und starkem Wind.",
+      "comment": "Bis am Abend fallen oberhalb von rund 1100 m 20 bis 40 cm Schnee.\nMit Neuschnee und starkem Südwind entstehen im Tagesverlauf vor allem in Kamm- und Passlagen sowie in der Höhe teils dicke Triebschneeansammlungen. Der Neuschnee und insbesondere die Triebschneeansammlungen können an sehr steilen Schattenhängen in hohen Lagen und im Hochgebirge leicht ausgelöst werden oder spontan abgleiten.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden und recht groß werden.\nGefahrenstellen und Auslösebereitschaft nehmen im Tagesverlauf zu. Diese Stellen sind teils überschneit und damit bei der schlechten Sicht kaum zu erkennen."
+     },
+     "snowpackStructure": {
+      "comment": "In den letzten Stunden fielen oberhalb von rund 1000 m verbreitet 10 bis 20 cm Schnee.\nV.a. in hohen Lagen liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen. Der Südwind verfrachtet den Neuschnee intensiv. Die Triebschneeansammlungen sind teilweise schlecht mit dem Altschnee verbunden.\n\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen.\nSteile Sonnenhänge sowie tiefe und mittlere Lagen: Mit Sonneneinstrahlung bildete sich eine Oberflächenkruste.\nIn allen Gebieten liegt nur noch wenig Schnee."
+     },
+     "tendency": [
+      {
+       "highlights": "Allmählicher Anstieg der Lawinengefahr mit Neuschnee und Wind."
+      }
+     ],
+     "regions": {
+      "IT-21-VB-03": "Alpi Lepontine Sud",
+      "IT-21-VC-01": "Alpi Pennine",
+      "IT-21-VB-01": "Alpi Pennine di confine",
+      "IT-21-VB-02": "Alpi Lepontine Nord"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Gradual increase in danger of dry avalanches as a consequence of new snow and strong wind.",
+      "comment": "20 to 40 cm of snow will fall until the evening above approximately 1100 m.\nAs a consequence of new snow and a strong southerly wind, sometimes deep wind slabs will form in the course of the day in particular adjacent to ridgelines and in pass areas as well as at elevated altitudes. The fresh snow and in particular the wind slabs can be released easily or naturally on very steep shady slopes at high altitudes and in high Alpine regions.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow and reach quite a large size.\nThe prevalence of avalanche prone locations and likelihood of triggering will increase as the day progresses. These places are sometimes covered with new snow and are therefore barely recognisable because of the poor visibility."
+     },
+     "snowpackStructure": {
+      "comment": "Over a wide area 10 to 20 cm of snow fell in the past few hours above approximately 1000 m.\nIn particular at high altitude snow depths vary greatly, depending on the infuence of the wind. The southerly wind will transport the new snow significantly. In some cases the wind slabs have bonded poorly with the old snowpack.\n\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nSteep sunny slopes as well as low and intermediate altitudes: As a consequence of solar radiation a crust formed on the surface.\nIn all regions only a little snow is now lying."
+     },
+     "tendency": [
+      {
+       "highlights": "Gradual increase in avalanche danger as a consequence of new snow and wind."
+      }
+     ],
+     "regions": {
+      "IT-21-VB-03": "Alpi Lepontine Sud",
+      "IT-21-VC-01": "Alpi Pennine",
+      "IT-21-VB-01": "Alpi Pennine di confine",
+      "IT-21-VB-02": "Alpi Lepontine Nord"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Augmentation progressive du danger d'avalanches sèches avec la neige fraîche et le vent fort.",
+      "comment": "Jusqu'au soir il tombera au-dessus d'environ 1100 m de 20 à 40 cm de neige.\nDes accumulations de neige soufflée en partie épaisses se forment avec la neige fraîche et le vent de sud fort en cours de journée surtout à proximité des crêtes et des cols ainsi qu'en altitude. La neige fraîche et en particulier les accumulations de neige soufflée peuvent être déclenchées facilement ou glisser spontanément sur les pentes très raides à l'ombre à haute altitude et en haute montagne.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales et atteindre une taille assez importante.\nLes endroits dangereux et la probabilité de déclenchement augmentent en cours de journée. Ces endroits sont en partie couverts de neige fraîche, et ainsi à peine identifiables par mauvaise visibilité."
+     },
+     "snowpackStructure": {
+      "comment": "Au cours des dernières heures il est tombé au-dessus d'environ 1000 m en général de 10 à 20 cm de neige.\nSurtout à haute altitude on trouve suivant l'influence du vent des hauteurs de neiges très différentes. Le vent du sud transporte intensivement la neige fraîche. Les accumulations de neige soufflée sont parfois mal liées avec la neige ancienne.\n\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSur les pentes raides ensoleillées et aussi à basses et moyennes altitudes: Avec le rayonnement solaire une croûte de surface s'est formée.\nDans toutes les régions on ne trouve plus que peu de neige."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation progressive du danger d'avalanches avec la neige fraîche et le vent."
+      }
+     ],
+     "regions": {
+      "IT-21-VB-03": "Alpi Lepontine Sud",
+      "IT-21-VC-01": "Alpi Pennine",
+      "IT-21-VB-01": "Alpi Pennine di confine",
+      "IT-21-VB-02": "Alpi Lepontine Nord"
+     }
+    }
+   }
+  }
+ ]
+}

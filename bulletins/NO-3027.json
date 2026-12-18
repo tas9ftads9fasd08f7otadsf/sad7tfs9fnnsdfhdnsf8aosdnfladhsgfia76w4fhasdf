@@ -1,0 +1,219 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3027",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474216",
+   "publicationTime": "2026-12-16T14:33:21Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Stor Usikkerhet! Fokksnøflak i høyden trenger tid for å stabilisere seg. De kan ligge over vedvarende svakt lag.",
+   "regions": [
+    {
+     "regionID": "NO-3027",
+     "name": "Indre Fjordane"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det er lett å løse ut skred i ferske fokksnøflak.. Der fokksnøen ligger oppå vedvarende svake lag av kantkorn eller overflaterim, kan brudd forplante seg over større områder og gi store skred."
+   },
+   "snowpackStructure": {
+    "comment": "Under mildværet natt til onsdag kom nedbøren som regn opp til ca. 1000 moh., etterfulgt av synkende temperaturer og nedbør som snø. Vest i regionen og i lavlandet har mye av nedbøren kommet som regn, mens det lenger øst og over 600 moh. hovedsakelig har kommet snø. Nysnøen har lagt seg over en tynn mildværsskare. Det forventes at vinden transporterer nysnø inn i nordøstvendte leområder.\n\nDet er generelt lite snø i regionen, med mye oppstikkende terreng.\n\nForrige helg ble det observert overflaterim eller kantkorn under den siste fokksnøen ved Høgenibba, nær grensen til Sunnmøre. I samme område ble det også meldt inn flere skred som hadde løsnet av seg selv. Det er usikkert hvordan disse svake lagene ble påvirket av mildværet natt til onsdag."
+   },
+   "weatherReview": {
+    "comment": "Natt til onsdag ble et skred som løsnet av seg selv, automatisk registrert i Grasdalen."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "High uncertainty! Wind slabs at higher elevations need time to stabilize. They may be resting on a persistent weak layer.",
+     "avalancheActivity": {
+      "comment": "Det er lett å løse ut skred i ferske fokksnøflak.. Der fokksnøen ligger oppå vedvarende svake lag av kantkorn eller overflaterim, kan brudd forplante seg over større områder og gi store skred."
+     },
+     "snowpackStructure": {
+      "comment": "Under mildværet natt til onsdag kom nedbøren som regn opp til ca. 1000 moh., etterfulgt av synkende temperaturer og nedbør som snø. Vest i regionen og i lavlandet har mye av nedbøren kommet som regn, mens det lenger øst og over 600 moh. hovedsakelig har kommet snø. Nysnøen har lagt seg over en tynn mildværsskare. Det forventes at vinden transporterer nysnø inn i nordøstvendte leområder.\n\nDet er generelt lite snø i regionen, med mye oppstikkende terreng.\n\nForrige helg ble det observert overflaterim eller kantkorn under den siste fokksnøen ved Høgenibba, nær grensen til Sunnmøre. I samme område ble det også meldt inn flere skred som hadde løsnet av seg selv. Det er usikkert hvordan disse svake lagene ble påvirket av mildværet natt til onsdag."
+     },
+     "weatherReview": {
+      "comment": "Natt til onsdag ble et skred som løsnet av seg selv, automatisk registrert i Grasdalen."
+     },
+     "regions": {
+      "NO-3027": "Indre Fjordane"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury a car or destroy a small house (size 3). Remote triggering is possible."
+      },
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474327",
+   "publicationTime": "2026-12-17T14:29:25Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med mye fokksnø, særlig i eller nær terrengfeller. Det kan finnes områder med vedvarende svake lag i snødekket.\n\nI lavlandet er det lite snø og dermed liten skredfare.",
+   "regions": [
+    {
+     "regionID": "NO-3027",
+     "name": "Indre Fjordane"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Vinden øker i styrke og dreier fra sørvest til sørøst. Det vil være lett å løse ut skred i terrengformasjoner der nysnøen samler seg som fokksnø.\n\nSelv om den ferske fokksnøen vil stabilisere seg raskt er det usikkert om fokksnøflakene enkelte steder legger seg over et svakt lag av kantkorn eller overflaterim. Om dette skredrproblemet finnes har den trolig liten utbredelse."
+   },
+   "snowpackStructure": {
+    "comment": "I høyfjellet er snøoverflaten vindpåvirket. I noen le områder samles det mykere snø, men er ellers avblåst til skare eller bakken.\n\nUnder mildværet natt til onsdag kom nedbøren som regn opp til ca. 1000 moh., etterfulgt av synkende temperaturer og nedbør som snø. Vest i regionen og i lavlandet har mye av nedbøren komet som regn, mens det lenger øst og over 600 moh. hovedsakelig har kommet snø. Nysnøen har lagt seg over en tynn mildværsskare.\n\nForrige helg ble det observert overflaterim eller kantkorn under den siste fokksnøen ved Høgenibba, nær grensen til Sunnmøre. I samme område ble det også meldt inn flere skred som hadde løsnet av seg selv. Det er usikkert hvordan disse svake lagene ble påvirket av mildværet natt til onsdag. Det har også tidligere vært observert kantkornet snø under et skare lag i høyden i søre Sunnmøre, men det har ikke vært observert skred aktivitet eller faretegn i forbindelse med dette laget den siste uka."
+   },
+   "weatherReview": {
+    "comment": "Natt til onsdag ble et skred som løsnet av seg selv, automatisk registrert i Grasdalen."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. Be aware that there can be pockets with persistent weak layers and unstable wind slabs.\n\nThere is little snow at low elevations, and therefore little avalanche danger.",
+     "avalancheActivity": {
+      "comment": "Vinden øker i styrke og dreier fra sørvest til sørøst. Det vil være lett å løse ut skred i terrengformasjoner der nysnøen samler seg som fokksnø.\n\nSelv om den ferske fokksnøen vil stabilisere seg raskt er det usikkert om fokksnøflakene enkelte steder legger seg over et svakt lag av kantkorn eller overflaterim. Om dette skredrproblemet finnes har den trolig liten utbredelse."
+     },
+     "snowpackStructure": {
+      "comment": "I høyfjellet er snøoverflaten vindpåvirket. I noen le områder samles det mykere snø, men er ellers avblåst til skare eller bakken.\n\nUnder mildværet natt til onsdag kom nedbøren som regn opp til ca. 1000 moh., etterfulgt av synkende temperaturer og nedbør som snø. Vest i regionen og i lavlandet har mye av nedbøren komet som regn, mens det lenger øst og over 600 moh. hovedsakelig har kommet snø. Nysnøen har lagt seg over en tynn mildværsskare.\n\nForrige helg ble det observert overflaterim eller kantkorn under den siste fokksnøen ved Høgenibba, nær grensen til Sunnmøre. I samme område ble det også meldt inn flere skred som hadde løsnet av seg selv. Det er usikkert hvordan disse svake lagene ble påvirket av mildværet natt til onsdag. Det har også tidligere vært observert kantkornet snø under et skare lag i høyden i søre Sunnmøre, men det har ikke vært observert skred aktivitet eller faretegn i forbindelse med dette laget den siste uka."
+     },
+     "weatherReview": {
+      "comment": "Natt til onsdag ble et skred som løsnet av seg selv, automatisk registrert i Grasdalen."
+     },
+     "regions": {
+      "NO-3027": "Indre Fjordane"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474409",
+   "publicationTime": "2026-12-17T14:29:26Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med mye fokksnø, særlig i eller nær terrengfeller. Det kan finnes områder med vedvarende svake lag i snødekket.\n\nI lavlandet er det lite snø og dermed liten skredfare.",
+   "regions": [
+    {
+     "regionID": "NO-3027",
+     "name": "Indre Fjordane"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. Be aware that there can be pockets with persistent weak layers and unstable wind slabs.\n\nThere is little snow at low elevations, and therefore little avalanche danger.",
+     "regions": {
+      "NO-3027": "Indre Fjordane"
+     }
+    }
+   }
+  }
+ ]
+}

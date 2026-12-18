@@ -1,0 +1,186 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "RO-2",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "ro-anm",
+   "name": "ANM",
+   "provider": "ANM",
+   "website": "https://www.meteoromania.ro/Upload-Produse/nivologie/nivologie.pdf",
+   "countries": [
+    "RO"
+   ],
+   "regions": [
+    "RO"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://www.meteoromania.ro/Upload-Produse/nivologie/avalanche_report.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "ca52e28d-af9c-479b-9987-e2be07f2641f",
+   "lang": "en",
+   "publicationTime": "2026-12-16T14:43:14.000Z",
+   "validTime": {
+    "startTime": "2026-12-16T18:00:00.000Z",
+    "endTime": "2026-12-18T18:00:00.000Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "RO-1",
+     "name": "Rodnei"
+    },
+    {
+     "regionID": "RO-2",
+     "name": "Bistritei, Ceahlau, Calimani"
+    },
+    {
+     "regionID": "RO-3",
+     "name": "Bucegi"
+    },
+    {
+     "regionID": "RO-4",
+     "name": "Fagaras"
+    },
+    {
+     "regionID": "RO-5",
+     "name": "Parang, Sureanu"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "SW",
+      "S",
+      "SE",
+      "W",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
+      }
+     }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "endTime": "2026-12-19T18:00:00.000Z",
+      "startTime": "2026-12-18T18:00:00.000Z"
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Vreme rece, temporar geroasă pe creste.",
+    "comment": "La peste 1800 m: Zăpada pulver care se va depune va forma noi plăci de vânt pe versanții estici, parțial pe cei nordici și sudici, datorită vântului puternic. Împreună cu stratul puțin rezistent deja existent, stratul de la suprafață poate fi angrenat în alunecări peste zăpada mai veche și mai dură. Unele plăci de vânt pot să se fisureze și să alunece și ele peste straturile mai vechi, ducând la declanșarea de avalanșe de dimensiuni mici și izolat medii, mai ales la supraîncărcări ale stratului (risc moderat - 2)\nSub 1800 m: Izolat vor fi condiții pentru unele avalanșe în general de mici dimensiuni între 1500 și 1800 m, în special la supraîncărcări mari ale stratului (risc redus - 1)"
+   },
+   "snowpackStructure": {
+    "comment": "La peste 1800 m: Temporar va ninge, iar stratul va avea local creșteri de 10..15 centimetri în majoritatea masivelor, iar în Vlădeasa și Călimani de 20...25 cm, izolat mai însemnate. În partea superioară a zăpezii vor fi noi plăci de vânt, dar și zone cu zăpadă tip pulver, depuse peste zăpada preexistentă, care este în cea mai mare parte înghețată spre sol. Vântul puternic va favoriza de asemenea formarea de depozite mari (pe alocuri de peste 60…100 cm) pe versanții adăpostiți.\nSub 1800 m: stratul de zăpadă este consolidat, exceptând unele văi unde sunt acumulări mai importante. Temporar va ninge și se va depune un strat nou de zăpadă, de 8...15 cm, izolat de peste 15 cm în masivele nordice și vestice."
+   },
+   "weatherForecast": {
+    "comment": "The weather will turn significantly colder. The sky will be mostly cloudy, and snowfall will occur over extensive areas. Precipitation amounts of 10–20 l/m² are expected across all mountain massifs; in the northern Eastern Carpathians and the Southern Carpathians, these amounts will locally reach 20–40 l/m², while in the western part of the Southern Carpathians, they may exceed 40 l/m² in isolated areas. Snow accumulation will reach 15–25 cm in most mountain massifs, with over 25–35 cm expected in the northern Eastern Carpathians and the Southern Carpathians. The wind will blow moderately, with intensifications—on November 23, primarily in the Southern and Curvature Carpathians, and subsequently on November 24, mainly in the Eastern Carpathians—reaching speeds of 70–90 km/h (and 90–120 km/h along the ridges), causing drifting snow or blowing snow.\n\nMinimum temperatures above 1800 m: dropping from -8…-3°C to -17…-11°C; maximum temperatures above 1800 m: dropping from -5…-1°C to -16…-9°C. The altitude of the 0°C isotherm: descending from 1000–1700 m to 300–800 m by the end of the period, with the lowest values ​​occurring in the northern massifs."
+   },
+   "weatherReview": {
+    "comment": "The weather has turned colder compared to previous days. Widespread mixed precipitation occurred at lower altitudes, while at higher elevations—above 1,800 meters—it fell as snow, resulting in a new snow accumulation of 10–15 cm. The wind intensified, particularly along mountain ridges, causing the snow to drift or be blown about.\nOn November 22, at 14:00, snow depths recorded at meteorological station sites were as follows:\n40 cm at Omu Peak, 16 cm at Lăcăuți, 14 cm at Iezer Peak, 12 cm at Țarcu, 11 cm at Bâlea-Lac, 10 cm at Călimani, and 2 cm at Penteleu."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-16"
+    },
+    "RIKI": {
+     "sourceID": "ro-anm"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "ANM",
+     "website": "https://www.meteoromania.ro/Upload-Produse/nivologie/nivologie.pdf"
+    }
+   }
+  }
+ ]
+}

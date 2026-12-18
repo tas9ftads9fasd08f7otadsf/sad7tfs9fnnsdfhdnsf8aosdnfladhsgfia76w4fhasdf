@@ -1,0 +1,150 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-08-07",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "at-08-lwd-vorarlberg",
+   "name": "LWD Vorarlberg",
+   "provider": "LWD Vorarlberg",
+   "website": "https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_de.html",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-08"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 4
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 4
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "98c71c5a-d584-4b45-9b52-01cc098f2d2d",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-08-07",
+     "name": "Voralpenbereich"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "SW",
+      "W",
+      "E",
+      "SE",
+      "S"
+     ],
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Die Lawinengefahr bleibt gering."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Bereiche unter Gleitschneerissen meiden",
+    "comment": "Wintersportler können insbesondere mit großer Zusatzbelastung meist nur kleine Lawinen auslösen. Gefahrenstellen befinden sich im extrem steilen Gelände, vor allem kammnah und in eingeblasenen Bereichen.\n\nIn mittleren Lagen sind an sehr steilen Hängen mit glattem Untergrund Gleitschneelawinen zu erwarten. Bereiche unter Gleitschneerissen sollten vermieden werden."
+   },
+   "snowpackStructure": {
+    "comment": "Die Schneedecke ist vielerorts aufgeweicht und bildet über Nacht einen brüchigen Harschdeckel aus."
+   },
+   "weatherForecast": {
+    "comment": "Stürmisches Bergwetter durch Föhn. Neben hohen Wolkenfeldern sind immer wieder sonnige Aufhellungen. Temperaturen in 2000 m: bis +2 Grad, in 3000 m: um -5 Grad. Höhenwind: stark bis stürmisch, in exponierten Hochlagen Sturmböen aus dem Südsektor."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-08-lwd-vorarlberg"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Vorarlberg",
+     "website": "https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_de.html"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Avoid areas beneath avalanches",
+      "comment": "Winter sports enthusiasts, particularly when carrying a heavy additional load, are usually only capable of triggering small avalanches. Hazardous areas are found on extremely steep terrain, especially near ridges and in areas where snow has been blown in.\n\nAt mid-altitudes, sliding snow avalanches are to be expected on very steep slopes with a smooth surface. Areas beneath sliding snow cracks should be avoided."
+     },
+     "snowpackStructure": {
+      "comment": "In many places, the snow cover has softened and formed a brittle crust overnight."
+     },
+     "weatherForecast": {
+      "comment": "Stormy mountain weather caused by the Föhn. Alongside high cloud fields, there are frequent sunny spells. Temperatures at 2,000 m: up to +2 degrees; at 3,000 m: around -5 degrees. High-altitude winds: strong to gale-force, with gales from the south in exposed high-altitude areas."
+     },
+     "tendency": [
+      {
+       "highlights": "The risk of avalanches remains low."
+      }
+     ],
+     "regions": {
+      "AT-08-07": "Pre Alps"
+     }
+    }
+   }
+  }
+ ]
+}

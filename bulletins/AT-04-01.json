@@ -1,0 +1,180 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-04-01",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "at-04-lwd-oberosterreich",
+   "name": "LWD Oberösterreich",
+   "provider": "LWD Oberösterreich",
+   "website": "https://oberoesterreich.avalanche-warnings.eu",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-04"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-04.lawinen-warnung.eu/bulletins/latest/AT-04_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-04.lawinen-warnung.eu/bulletins/latest/AT-04_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "b1838876-bfa1-44b6-901c-5077ba4e42ce",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-04-01",
+     "name": "Dachstein, Gosaukamm"
+    },
+    {
+     "regionID": "AT-04-03",
+     "name": "Totes Gebirge Nord"
+    },
+    {
+     "regionID": "AT-04-04",
+     "name": "Phyrgas, Haller Mauern"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "N",
+      "NE",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "E",
+      "W",
+      "N",
+      "NE",
+      "SW",
+      "NW",
+      "S",
+      "SE"
+     ],
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Keine wesentliche Änderung der Lawinensituation."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Starker Südföhn - milde Temperaturen bis in die höheren Lagen - mäßige Lawinengefahr!",
+    "comment": "Die Lawinengefahr wird vor allem in den höheren Lagen nord- und schattseitig als mäßig eingestuft. Hier können ältere Triebschneeablagerungen meist bei großer, durch stürmischen Föhn frisch gebildete auch bei geringer Zusatzbelastung ausgelöst werden. Vor allem kammnahe Steilhänge, Übergänge, gefüllte steile Mulden und Rinnen sind zu beachten. Im Steilgelände sind durch die milden Temperaturen aus nicht entladenen Bereichen spontane Nassschnee- und auf vergrasten Steilhängen Gleitschneelawinen möglich."
+   },
+   "snowpackStructure": {
+    "comment": "Die Schneedecke und die Triebschneepakete konnten sich schon deutlich setzen und besser binden. Die Schneedecke ist oberflächig sehr unterschiedlich ausgeprägt und ist mit den milden Temperaturen feucht und instabil. Ältere Verfrachtungen sind vor allem in den höheren Lagen teils noch störanfällig. Je nach Schneebeschaffenheit kann stürmischer Föhn in den Hochlagen zu Verfrachtungen führen. Das Schneedeckenfundament enthält lockere kantige Kristalle, teils wurde Oberflächenreif eingeschneit."
+   },
+   "weatherForecast": {
+    "comment": "Am Freitag stellt sich in den Alpen föhniges Bergwetter ein. Sonne und bewölkte Phasen wechseln sich ab, die Sicht bleibt meist gut. In den Hochlagen der Alpen weht stürmischer Südwind. Die Temperaturen steigen in 1000 m auf 5 bis 8 Grad, in 2000 m auf 5 Grad.\nAm Samstag setzt sich die insgesamt föhnige Witterung fort. Hohe Wolkenfelder ziehen zeitweise über die Gipfel, dazwischen zeigt sich die Sonne. Der Südwind in den Hochlagen der Alpen lässt etwas nach, erreicht aber immer noch Spitzen um 60 km/h. Die Temperaturen steigen in 1000 m auf 6 bis 8 Grad, in 2000 m werden um 2 Grad erreicht."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-04-lwd-oberosterreich"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Oberösterreich",
+     "website": "https://oberoesterreich.avalanche-warnings.eu"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Strong southerly foehn – mild temperatures even at higher altitudes – moderate avalanche risk!",
+      "comment": "The avalanche risk is classified as moderate, particularly at higher altitudes on the north-facing and shaded slopes. Here, older drifts of wind-blown snow can usually be triggered by strong, stormy Föhn winds – even with minimal additional weight. Particular attention should be paid to steep slopes near ridges, crossings, and steep hollows and gullies filled with snow. On steep terrain, the mild temperatures may lead to spontaneous wet-snow avalanches from areas where snow has not yet settled, and on grassy steep slopes, sliding snow avalanches are possible."
+     },
+     "snowpackStructure": {
+      "comment": "The snowpack and wind-drifted snow deposits have already settled considerably and bonded more effectively. The snowpack varies greatly in character at the surface and, due to the mild temperatures, is damp and unstable. Older snow drifts are still prone to failure in places, particularly at higher altitudes. Depending on snow conditions, stormy Föhn winds may lead to new snow drifts forming at high altitudes. The snowpack base contains loose, angular crystals; in some places, surface hoar has been buried by fresh snow."
+     },
+     "weatherForecast": {
+      "comment": "On Friday, Föhn-influenced mountain weather will set in across the Alps. Sunny spells will alternate with cloudy periods, and visibility will remain mostly good. A gale-force southerly wind will blow in the higher reaches of the Alps. Temperatures will rise to between 5 and 8 degrees at 1,000 metres and to 5 degrees at 2,000 metres.\nOn Saturday, the generally foehn-influenced weather will continue. High cloud fields will drift over the peaks at times, with the sun peeking through in between. The southerly wind in the higher reaches of the Alps will ease slightly, but will still reach gusts of around 60 km/h. Temperatures will rise to between 6 and 8 degrees at 1,000 metres and to around 2 degrees at 2,000 metres."
+     },
+     "tendency": [
+      {
+       "highlights": "No significant change in the avalanche situation."
+      }
+     ],
+     "regions": {
+      "AT-04-03": "Totes Gebirge North",
+      "AT-04-04": "Phyrgas, Haller Mauern",
+      "AT-04-01": "Dachstein, Gosaukamm"
+     }
+    }
+   }
+  }
+ ]
+}

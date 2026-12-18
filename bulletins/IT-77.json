@@ -1,0 +1,75 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-77",
+ "languages": [
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-meteomont-carabinieri",
+   "name": "METEOMONT Carabinieri",
+   "provider": "METEOMONT Carabinieri",
+   "website": "https://meteomont.carabinieri.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-42",
+    "IT-45",
+    "IT-52",
+    "IT-65",
+    "IT-77",
+    "IT-82"
+   ],
+   "status": "ok",
+   "languages": [
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "it",
+     "format": "meteomont-json",
+     "url": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data=2026-12-17",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "meteomont-IT-77-2026-12-17",
+   "publicationTime": "2026-12-16T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-77",
+     "name": "Basilicata"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "it",
+   "source": {
+    "provider": {
+     "name": "METEOMONT Carabinieri",
+     "website": "https://meteomont.carabinieri.it"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "it-meteomont-carabinieri"
+    }
+   }
+  }
+ ]
+}

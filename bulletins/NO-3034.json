@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3034",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474221",
+   "publicationTime": "2026-12-16T14:33:22Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Fortsatt snøvær i fjellet og vind opprettholder faren for å løse ut skred. Vær varsom der vinden legger igjen snøen.",
+   "regions": [
+    {
+     "regionID": "NO-3034",
+     "name": "Hardanger"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Fortsatt snøvær i fjellet og vind opprettholder faren for å løse ut skred. Vær varsom der vinden legger igjen snøen. Synkende temperatur gjør at snødekket fryser igjen i lavlandet.\n\nDet er generelt store lokale forskjeller i regionen og mange steder har fortsatt svært lite snø og lav skredfare. Det er betydelig mindre snø i ytre deler av regionen."
+   },
+   "snowpackStructure": {
+    "comment": "Mildvær mandag og tirsdag har tært på snødekket. Fra tidligere har det vært lite snø, selv i høyden. I ytre deler er det et slags sammenhengende skiføret fra 1000moh. I indre deler av regionen er det skiføret også lavere nede og mer snø.\n\nFredag ble det meldt om svakt lag av kantkorn og oppbyggende omvandling i mellom mildværsskare i snødekket. Det er lite sammenhengende snødekke i området så problemet er begrenset."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Continued snowfall and wind in the mountains maintain the risk of triggering avalanches. Be cautious in areas where wind-drifted snow accumulates.",
+     "avalancheActivity": {
+      "comment": "Fortsatt snøvær i fjellet og vind opprettholder faren for å løse ut skred. Vær varsom der vinden legger igjen snøen. Synkende temperatur gjør at snødekket fryser igjen i lavlandet.\n\nDet er generelt store lokale forskjeller i regionen og mange steder har fortsatt svært lite snø og lav skredfare. Det er betydelig mindre snø i ytre deler av regionen."
+     },
+     "snowpackStructure": {
+      "comment": "Mildvær mandag og tirsdag har tært på snødekket. Fra tidligere har det vært lite snø, selv i høyden. I ytre deler er det et slags sammenhengende skiføret fra 1000moh. I indre deler av regionen er det skiføret også lavere nede og mer snø.\n\nFredag ble det meldt om svakt lag av kantkorn og oppbyggende omvandling i mellom mildværsskare i snødekket. Det er lite sammenhengende snødekke i området så problemet er begrenset."
+     },
+     "regions": {
+      "NO-3034": "Hardanger"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474332",
+   "publicationTime": "2026-12-17T14:29:27Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Unngå områder med fersk fokksnø. Vinden øker og dreier. Snø som ligger på bakken fra før, vil blåse inn i nye leområder.",
+   "regions": [
+    {
+     "regionID": "NO-3034",
+     "name": "Hardanger"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det kan bli lett å løse ut skred i fersk fokksnø. Temperaturen skal stige noe fredag, men det er vinden som har mest å si for skredfaren. Stiv kuling fra sørøst i fjellet vil gjøre snøen ustabil i leheng. Særlig mot nord og vest.\n\nDet er meldt om mye løs snø i terrenget rundt Røldal og ned mot Sauda. Det meldes om mindre snø på Haukeli.\n\nDet er generelt store lokale forskjeller i regionen og mange steder har fortsatt svært lite snø og lav skredfare. Det er betydelig mindre snø vest for Folgefonna."
+   },
+   "snowpackStructure": {
+    "comment": "Torsdag er det nysnø over et snødekke som er preget av mildværet mandag-onsdag.Det er fortsatt lite snø i terrenget med oppstikkende stein og buskas. Dette gjelder også på Haukeli og indre strøk. I ytre deler er det et slags sammenhengende skiføret fra 1000moh.\n\nFredag 11. desember ble det meldt om svakt lag av kantkorn og oppbyggende omvandling i mellom mildværsskare i snødekket. Det er lite sammenhengende snødekke i området så problemet er begrenset. 17. desember er det observert avrundet kantkorn på 1200moh."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avoid areas with recent wind slabs. The wind is picking up and turns. Snow on the ground will be eroded and deposited in wind sheltered slopes.",
+     "avalancheActivity": {
+      "comment": "Det kan bli lett å løse ut skred i fersk fokksnø. Temperaturen skal stige noe fredag, men det er vinden som har mest å si for skredfaren. Stiv kuling fra sørøst i fjellet vil gjøre snøen ustabil i leheng. Særlig mot nord og vest.\n\nDet er meldt om mye løs snø i terrenget rundt Røldal og ned mot Sauda. Det meldes om mindre snø på Haukeli.\n\nDet er generelt store lokale forskjeller i regionen og mange steder har fortsatt svært lite snø og lav skredfare. Det er betydelig mindre snø vest for Folgefonna."
+     },
+     "snowpackStructure": {
+      "comment": "Torsdag er det nysnø over et snødekke som er preget av mildværet mandag-onsdag.Det er fortsatt lite snø i terrenget med oppstikkende stein og buskas. Dette gjelder også på Haukeli og indre strøk. I ytre deler er det et slags sammenhengende skiføret fra 1000moh.\n\nFredag 11. desember ble det meldt om svakt lag av kantkorn og oppbyggende omvandling i mellom mildværsskare i snødekket. Det er lite sammenhengende snødekke i området så problemet er begrenset. 17. desember er det observert avrundet kantkorn på 1200moh."
+     },
+     "regions": {
+      "NO-3034": "Hardanger"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474400",
+   "publicationTime": "2026-12-17T14:29:27Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3034",
+     "name": "Hardanger"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "regions": {
+      "NO-3034": "Hardanger"
+     }
+    }
+   }
+  }
+ ]
+}

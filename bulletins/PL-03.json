@@ -1,0 +1,94 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "PL-03",
+ "languages": [
+  "en",
+  "pl"
+ ],
+ "sources": [
+  {
+   "id": "pl-gopr",
+   "name": "Górskie OPR",
+   "provider": "GOPR – Górskie Ochotnicze Pogotowie Ratunkowe",
+   "website": "https://lawiny.gopr.pl",
+   "countries": [
+    "PL"
+   ],
+   "regions": [
+    "PL"
+   ],
+   "status": "ok",
+   "languages": [
+    "pl",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "pl",
+     "format": "gopr-json",
+     "url": "https://lawiny.gopr.pl/api/bulletins",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "gopr-json",
+     "url": "https://lawiny.gopr.pl/api/bulletins",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "PLGOPR2601207",
+   "lang": "pl",
+   "publicationTime": "2026-12-17T16:25:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:21:50Z",
+    "endTime": "2026-12-18T16:21:50Z"
+   },
+   "unscheduled": false,
+   "highlights": "Zagrożenie lawinowe występuje na stromych stokach w miejscach odkładania śniegu. Ze względu na zmienne kierunki wiatru depozytów można spodziewać się na różnych wystawach.",
+   "regions": [
+    {
+     "regionID": "PL-03",
+     "name": "Bieszczady"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Pod wpływem marznacej mżawki na wierzchniej warstwie utworzyla się warstwa lodoszreni. Pokrywa śniegu w partiach połonin 60 cm, w miejscach działania wiatru utworzyły się liczne zaspy. Śnieg przewiany, na części obszaru stabilizowany przez roślinność."
+   },
+   "weatherForecast": {
+    "comment": "W dniu jutrzejszym pochmurnie. Postępujace ocieplenie. Temperatura w partiach szczytowych -1°C , wiatr południowo-zachodni do 80 km/h."
+   },
+   "source": {
+    "provider": {
+     "name": "GOPR – Górskie Ochotnicze Pogotowie Ratunkowe",
+     "website": "https://lawiny.gopr.pl"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "pl-gopr"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "PL-03": "Bieszczady"
+     }
+    }
+   }
+  }
+ ]
+}

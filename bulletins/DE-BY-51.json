@@ -1,0 +1,212 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "DE-BY-51",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "de-by-lwd-bayern",
+   "name": "LWD Bayern",
+   "provider": "LWD Bayern",
+   "website": "https://lawinenwarndienst.bayern.de/",
+   "countries": [
+    "DE"
+   ],
+   "regions": [
+    "DE-BY"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "c5f92691-7ddf-428f-a853-172c03d90173",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "DE-BY-11",
+     "name": "Allgäuer Voralpen"
+    },
+    {
+     "regionID": "DE-BY-20",
+     "name": "Ammergauer Alpen Nord"
+    },
+    {
+     "regionID": "DE-BY-41",
+     "name": "Bayrische Voralpen West"
+    },
+    {
+     "regionID": "DE-BY-42",
+     "name": "Bayrische Voralpen Mitte"
+    },
+    {
+     "regionID": "DE-BY-43",
+     "name": "Bayrische Voralpen Ost"
+    },
+    {
+     "regionID": "DE-BY-51",
+     "name": "Chiemgauer Alpen West"
+    },
+    {
+     "regionID": "DE-BY-52",
+     "name": "Chiemgauer Alpen Ost"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "E",
+      "NE",
+      "W",
+      "NW",
+      "N"
+     ],
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Die Lawinengefahr nimmt ab."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Südseitig gibt es weniger Gefahrenstellen.",
+    "comment": "Die Lawinengefahr ist verbreitet mäßig.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an noch nicht entladenen Hängen mit glattem Untergrund von selbst. Sie können mittlere Größe erreichen.\nIn den Gipfellagen ist schattseitig vereinzelt schwacher Altschnee zu beachten. Am Übergang von wenig zu viel Schnee können insbesondere durch große Zusatzbelastung meist kleine Schneebrettlawinen ausgelöst werden."
+   },
+   "snowpackStructure": {
+    "comment": "Die Schneedeckenbasis ist bis weit hinauf nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie mächtig ist. Die Schneeoberfläche ist morgens vielerorts verharscht. Sie kann im Tagesverlauf wieder aufweichen. Schichtgrenzen in der Schneedecke lösen sich zunehmend auf. Die Feuchtigkeit in der Schneedecke nimmt zu. Nordseitig sind in den höchsten Lagen bodennah Schichten aus großen, kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen verbreitet eine gute Stabilität."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18",
+     "bulletinPhotos": [
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-17-lolaSimpleObservation-b077ec07-3fc9-41c2-b642-05fba0de2fe7.jpg",
+       "copyright": "M. Furtner",
+       "date": "2026-12-17",
+       "microRegionId": "DE-BY-52",
+       "locationName": "brüchiger Harschdeckel, Schwarzeck, 1500m, Süd "
+      }
+     ]
+    },
+    "GEOSPHERE": {
+     "mountainExpositions": [
+      {
+       "validTimePeriod": "all_day",
+       "mountainExpositionAspects": {
+        "top": {
+         "E": "moderate",
+         "N": "moderate",
+         "NE": "moderate",
+         "NW": "moderate",
+         "S": "low",
+         "SE": "low",
+         "SW": "low",
+         "W": "moderate"
+        },
+        "middle": {},
+        "bottom": {
+         "E": "moderate",
+         "N": "moderate",
+         "NE": "moderate",
+         "NW": "moderate",
+         "S": "low",
+         "SE": "low",
+         "SW": "low",
+         "W": "moderate"
+        }
+       }
+      }
+     ],
+     "additionalSnowlines": {
+      "south": 1200
+     }
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "de-by-lwd-bayern"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Bayern",
+     "website": "https://lawinenwarndienst.bayern.de/"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "There are fewer danger spots on the south-facing side.",
+      "comment": "The avalanche risk is generally moderate.\nSnow slippage is the main concern. Snow slippage avalanches occur spontaneously on slopes that have not yet been cleared of snow and have a smooth surface. They can reach medium size.\nAt higher altitudes, isolated patches of weak old snow should be watched out for on the shaded side. Where there is a transition from little to a lot of snow, small snow slab avalanches can usually be triggered, particularly by heavy additional loads."
+     },
+     "snowpackStructure": {
+      "comment": "The base of the snowpack is wet right up to high altitudes. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is deep. The snow surface is crusted in many places in the morning. It may soften again as the day progresses. Layers within the snowpack are increasingly breaking down. The moisture content of the snowpack is increasing. On north-facing slopes at the highest altitudes, layers of large, angular crystals have remained near the ground. Snowpack tests show good stability across a wide area."
+     },
+     "tendency": [
+      {
+       "highlights": "The risk of avalanches is decreasing."
+      }
+     ],
+     "regions": {
+      "DE-BY-41": "Bavarian Prealps West",
+      "DE-BY-52": "Chiemgau Alps East",
+      "DE-BY-51": "Chiemgau Alps West",
+      "DE-BY-11": "Allgäu Prealps",
+      "DE-BY-43": "Bavarian Prealps East",
+      "DE-BY-20": "Ammergau Alps North",
+      "DE-BY-42": "Bavarian Prealps Central"
+     }
+    }
+   }
+  }
+ ]
+}

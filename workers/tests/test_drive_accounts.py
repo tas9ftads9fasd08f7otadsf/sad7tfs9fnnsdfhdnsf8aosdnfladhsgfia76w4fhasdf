@@ -46,8 +46,15 @@ class FromEnv(unittest.TestCase):
 class Measure(unittest.TestCase):
     def test_uploads_of_the_last_day_over_every_page(self):
         # 720 the day's uploads are the sizes of the files the account made in the last 24 hours
+        # 728 run 50073298163 saw 64 GB of ~700: files in a shared drive count by their uploader
         asked = []
-        pages = [{"files": [{"size": "5"}, {"size": "7"}], "nextPageToken": "p2"}, {"files": [{}, {"size": "3"}]}]
+        pages = [
+            {
+                "files": [{"size": "5", "ownedByMe": True}, {"size": "7", "lastModifyingUser": {"me": True}}],
+                "nextPageToken": "p2",
+            },
+            {"files": [{"ownedByMe": True}, {"size": "3", "ownedByMe": True}, {"size": "100", "ownedByMe": False}]},
+        ]
 
         def api_get(creds, path):
             asked.append(urllib.parse.unquote(path))
@@ -55,7 +62,8 @@ class Measure(unittest.TestCase):
 
         with mock.patch.object(accounts.auth, "api_get", api_get):
             self.assertEqual(accounts.uploaded_since("c", NOW - accounts.DAY), 15)
-        self.assertIn("'me' in owners and createdTime > '2026-12-16T12:00:00'", asked[0])
+        self.assertIn("createdTime > '2026-12-16T12:00:00'", asked[0])
+        self.assertIn("corpora=allDrives", asked[0])
         self.assertIn("pageToken=p2", asked[1])
 
     def test_measure(self):
@@ -63,7 +71,7 @@ class Measure(unittest.TestCase):
         def api_get(creds, path):
             if path.startswith("/drive/v3/about"):
                 return {"user": {"emailAddress": "a@example.com"}, "storageQuota": {"limit": "100", "usage": "40"}}
-            return {"files": [{"size": "9"}]}
+            return {"files": [{"size": "9", "ownedByMe": True}]}
 
         with mock.patch.object(accounts.auth, "api_get", api_get):
             got = accounts.measure("c", NOW)

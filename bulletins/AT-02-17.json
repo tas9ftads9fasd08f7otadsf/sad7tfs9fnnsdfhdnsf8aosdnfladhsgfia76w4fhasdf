@@ -1,0 +1,309 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-02-17",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "oc"
+ ],
+ "sources": [
+  {
+   "id": "at-02-lwd-karnten",
+   "name": "LWD Kärnten",
+   "provider": "LWD Kärnten",
+   "website": "https://lawinenwarndienst.ktn.gv.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-02"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "oc"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "oc",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "4365e5ec-55d1-41d3-a381-6116f9d1522e",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "AT-02-13",
+     "name": "Villacher Alpe"
+    },
+    {
+     "regionID": "AT-02-17",
+     "name": "Karawanken West"
+    },
+    {
+     "regionID": "AT-02-18",
+     "name": "Karawanken Mitte"
+    },
+    {
+     "regionID": "AT-02-19",
+     "name": "Karawanken Ost"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "SE",
+      "W",
+      "NE",
+      "SW",
+      "S",
+      "NW",
+      "N",
+      "E"
+     ],
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Anstieg der Lawinengefahr."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Mit dem Regen sind kleine nasse Rutsche möglich.",
+    "comment": "Mit dem Regen steigt die Gefahr von nassen Rutschen am Nachmittag an. Dies vor allem an extrem steilen Schattenhängen in den Hauptniederschlagsgebieten."
+   },
+   "snowpackStructure": {
+    "comment": "Windgeschützte Schattenhänge: Die Schneedecke ist kantig aufgebaut, mit einer lockeren Oberfläche aus Oberflächenreif. Der Regen führt am Nachmittag zu einer Durchnässung der Schneedecke.\n\nSteile Sonnenhänge: Gebietsweise liegt kein Schnee. Es fallen oberhalb von rund 1800 m 10 cm bis 15 cm Schnee, darunter Regen."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP3"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "at-02-lwd-karnten"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Kärnten",
+     "website": "https://lawinenwarndienst.ktn.gv.at"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Amb la pluja, són possibles purgues de neu molt humida de mida petita.",
+      "comment": "Amb la pluja, durant la tarda el perill de purgues augmentarà. Això es dona especialment en vessants obacs extremadament inclinats als sectors més afectats per les precipitacions."
+     },
+     "snowpackStructure": {
+      "comment": "Als vessants protegits del vent obacs: El mantell de neu s'ha facetat, amb una superfície solta formada per gebre. Durant la tarda la pluja causarà un amarament del mantell de neu.\n\nAls vessants inclinats assolellats: En alguns sectors no hi ha neu. Per sobre d'uns 1800 m cauen de 10 a 15 cm de neu, per sota pluja."
+     },
+     "tendency": [
+      {
+       "highlights": "Augment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "AT-02-19": "Karawanken oriental",
+      "AT-02-18": "Karawanken central",
+      "AT-02-17": "Karawanken occidental",
+      "AT-02-13": "Alps de Villaco"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "As a consequence of the rain small wet snow slides are possible.",
+      "comment": "In the afternoon as a consequence of the rain there will be an increase in the danger of wet snow slides. This applies in particular on extremely steep shady slopes in the regions exposed to heavier precipitation."
+     },
+     "snowpackStructure": {
+      "comment": "Wind-protected shady slopes: The snowpack is faceted; its surface is loosely bonded and consists of surface hoar. The rain will give rise in the afternoon to thorough wetting of the snowpack.\n\nSteep sunny slopes: In some regions no snow is lying. Above about 1800 m, 10 to 15 cm of snow is falling, with rain below."
+     },
+     "tendency": [
+      {
+       "highlights": "Increase in avalanche danger."
+      }
+     ],
+     "regions": {
+      "AT-02-19": "Karawanks East",
+      "AT-02-18": "Karawanks Central",
+      "AT-02-17": "Karawanks West",
+      "AT-02-13": "Villach Alps"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Con la lluvia, son posibles purgas de nieve muy húmeda de tamaño pequeño.",
+      "comment": "Con la lluvia, durante la tarde el peligro de purgas aumentará. Esto se da especialmente en las laderas umbrías extremadamente inclinadas en los sectores más afectados por las precipitaciones."
+     },
+     "snowpackStructure": {
+      "comment": "En las laderas protegidas del viento umbrías: El manto de nieve se ha facetado, con una superficie suelta formada por escarcha. Durante la tarde la lluvia causará un empapamiento del manto de nieve.\n\nEn las laderas inclinadas solanas: En algunos sectores no hay nieve. Por encima de unos 1800 m caen de 10 a 15 cm de nieve, por debajo lluvia."
+     },
+     "tendency": [
+      {
+       "highlights": "Aumento del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "AT-02-19": "Karawanken orientales",
+      "AT-02-18": "Karawanken centrales",
+      "AT-02-17": "Karawanken occidentales",
+      "AT-02-13": "Alpes de Villaco"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Des coulées mouillées de petite taille sont possibles avec la pluie.",
+      "comment": "Avec la pluie le danger de coulées mouillées augmente l'après-midi. Ceci surtout sur les pentes extrêmement raides à l'ombre dans les régions concernées par les précipitations principales."
+     },
+     "snowpackStructure": {
+      "comment": "Sur les pentes protégées du vent à l'ombre: Le manteau neigeux a subi une métamorphose constructive à grains anguleux, avec une surface meuble constituée de givre de surface. La pluie entraîne l'après-midi une saturation d'eau du manteau neigeux.\n\nSur les pentes raides ensoleillées: Par régions il n'y a pas de neige. Au-dessus de 1800 m environ, il tombe 10 à 15 cm de neige, de la pluie plus bas."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation du danger d'avalanches."
+      }
+     ],
+     "regions": {
+      "AT-02-19": "Karawanken orientaux",
+      "AT-02-18": "Karawanken centraux",
+      "AT-02-17": "Karawanken occidentaux",
+      "AT-02-13": "Alpes de Villaco"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Con la pioggia, sono possibili colate di neve bagnata di piccole dimensioni.",
+      "comment": "Con la pioggia, durante il pomeriggio il pericolo di colate di neve bagnata aumenterà. Ciò soprattutto sui pendii ombreggiati ripidi estremi nelle aree più colpite dalle precipitazioni."
+     },
+     "snowpackStructure": {
+      "comment": "Sui pendii riparati dal vento ombreggiati: Il manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati, con una superficie soffice formata da brina di superficie. Durante il pomeriggio la pioggia causerà un impregnamento del manto nevoso.\n\nSui pendii ripidi esposti al sole: In alcune aree non c'è neve. Oltre i 1800 m circa cadono da 10 a 15 cm di neve, più in basso pioggia."
+     },
+     "tendency": [
+      {
+       "highlights": "Aumento del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "AT-02-19": "Karawanken orientali",
+      "AT-02-18": "Karawanken centrali",
+      "AT-02-17": "Karawanken occidentali",
+      "AT-02-13": "Alpe di Villaco"
+     }
+    },
+    "oc": {
+     "avalancheActivity": {
+      "highlights": "Damb era ploja, son possibles purgues de nhèu fòrça umida de mida petita.",
+      "comment": "Damb era ploja, pendent era tarde eth perilh de purgues aumentarà. Açò se da especiaument enes pales ombrères extrèmament arribentes enes sectors mès afectadi pes precipitacions."
+     },
+     "snowpackStructure": {
+      "comment": "Enes pales emparades deth vent ombrères: Eth mantèth de nhèu s'a facetat, damb ua superfícia sòlta formada per gibra. Pendent era tarde era ploja causarà un amarament deth mantèth de nhèu.\n\nEnes pales arribentes soleienques: En quauqui sectors non i a nhèu. Al dessús de 1800 m environ, tomban de 10 a 15 cm de nèu, en dessota de pluèja."
+     },
+     "tendency": [
+      {
+       "highlights": "Aument deth perilh de lauegi."
+      }
+     ],
+     "regions": {
+      "AT-02-19": "Karawanken oriental",
+      "AT-02-18": "Karawanken central",
+      "AT-02-17": "Karawanken occidental",
+      "AT-02-13": "Alps de Villaco"
+     }
+    }
+   }
+  }
+ ]
+}

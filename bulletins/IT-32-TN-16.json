@@ -1,0 +1,329 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-32-TN-16",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "regions": [
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "84a0d549-819e-4ad2-a639-78c87a7a0566",
+   "lang": "en",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "IT-32-TN-07",
+     "name": "Northern Lagorai"
+    },
+    {
+     "regionID": "IT-32-TN-08",
+     "name": "Southern Lagorai"
+    },
+    {
+     "regionID": "IT-32-TN-09",
+     "name": "Latemar"
+    },
+    {
+     "regionID": "IT-32-TN-13",
+     "name": "Primiero - Pale di S. Martino"
+    },
+    {
+     "regionID": "IT-32-TN-16",
+     "name": "Fassa Valley"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "SE",
+      "W",
+      "NE",
+      "SW",
+      "S",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "SE",
+      "W",
+      "NE",
+      "SW",
+      "S",
+      "NW",
+      "N",
+      "E"
+     ],
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Above the tree line, a further 10 cm of snow will fall, and locally even larger amounts. Increase in avalanche danger as a consequence of new snow and strong wind."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "The new snow and wind slabs represent the main danger.",
+    "comment": "Wind slabs can be released, even by a single winter sport participant and reach large size in isolated cases. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain.\nThe new snow of the last few days represents the main danger. In particular in the regions exposed to heavier precipitation mostly small dry avalanches are to be expected. This snow can be released easily or naturally in all aspects above the tree line. Restraint should be exercised because avalanches can sweep people along and give rise to falls."
+   },
+   "snowpackStructure": {
+    "comment": "The new snow can be released by a single winter sport participant especially on west to north to south facing aspects above the tree line. As a consequence of new snow and strong southerly winds, sometimes large wind slabs will form in the course of the day in all aspects."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP6"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "La neu recent i les plaques de vent representen la principal font de perill.",
+      "comment": "Les plaques de vent poden ser desencadenades fins i tot al pas d'un sol muntanyenc i, de manera aïllada, assolir grans dimensions. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent.\nLa neu recent dels darrers dies representa la principal font de perill. Sobretot als sectors més afectats per les precipitacions són d'esperar allaus de neu seca com a mínim de mida petita. Aquesta neu pot fàcilment desencadenar-se de manera natural o accidental en totes les orientacions per sobre del límit del bosc. Atenció al perill de ser arrossegats per una allau sobre penya-segats."
+     },
+     "snowpackStructure": {
+      "comment": "La neu recent pot ser desencadenada al pas d’un sol muntanyenc sobretot en orientacions oest a fins al sud pel nord per sobre del límit del bosc. En el transcurs de la jornada , amb la neu recent i el vent del sud fort , es formaran plaques de vent en alguns casos de mida gran en totes les orientacions."
+     },
+     "tendency": [
+      {
+       "highlights": "Al di sopra del limite del bosco cadranno ulteriori 10 cm di neve, localmente anche di più. A conseqüència de la neu recent i el vent fort, augment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-13": "Primiero - Pale di S. Martino",
+      "IT-32-TN-16": "Val di Fassa",
+      "IT-32-TN-08": "Lagorai Sud",
+      "IT-32-TN-07": "Lagorai Nord",
+      "IT-32-TN-09": "Latemar"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Neu- und Triebschnee bilden die Hauptgefahr.",
+      "comment": "Triebschneeansammlungen können schon von einzelnen Wintersportlern ausgelöst werden und vereinzelt groß werden. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten.\nDer Neuschnee der letzten Tage bildet die Hauptgefahr. Vor allem in den Hauptniederschlagsgebieten sind meist kleine trockene Lawinen zu erwarten. Er kann an allen Expositionen oberhalb der Waldgrenze leicht ausgelöst werden oder spontan abgleiten. Die Mitreiß- und Absturzgefahr sollte beachtet werden."
+     },
+     "snowpackStructure": {
+      "comment": "Der Neuschnee kann besonders an den Expositionen West über Nord bis Süd oberhalb der Waldgrenze von einzelnen Wintersportlern ausgelöst werden. Mit Neuschnee und starkem Südwind entstehen im Tagesverlauf an allen Expositionen teils große Triebschneeansammlungen."
+     },
+     "tendency": [
+      {
+       "highlights": "Es fallen oberhalb der Waldgrenze weitere 10 cm Schnee, lokal auch mehr. Anstieg der Lawinengefahr mit Neuschnee und starkem Wind."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-13": "Primiero - Pale di S. Martino",
+      "IT-32-TN-16": "Fassatal",
+      "IT-32-TN-08": "Lagorai Süd",
+      "IT-32-TN-07": "Lagorai Nord",
+      "IT-32-TN-09": "Latemar"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "La nieve reciente y la nieve venteada representan la principal fuente de peligro.",
+      "comment": "Las placas de viento pueden ser desencadenadas incluso al paso de un solo montañero y, de manera aislada, alcanzar grandes dimensiones. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente.\nLa nieve reciente de los últimos días representa la principal fuente de peligro. Sobre todo en los sectores más afectados por las precipitaciones son probables avalanchas de nieve seca como mínimo de tamaño pequeño. Esta nieve puede fácilmente desencadenarse de manera natural o accidental en todas las orientaciones por encima del límite del bosque. Atención al peligro de ser arrastrados por un alud sobre despeñaderos."
+     },
+     "snowpackStructure": {
+      "comment": "La nieve reciente puede ser desencadenada al paso de un solo montañero sobre todo en orientaciones oeste a sur por el norte por encima del límite del bosque. En el transcurso de la jornada , con la nieve reciente y el viento fuerte del sud , se formarán placas de viento en algunos casos de tamaño grande en todas las orientaciones."
+     },
+     "tendency": [
+      {
+       "highlights": "Al di sopra del limite del bosco cadranno ulteriori 10 cm di neve, localmente anche di più. A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-13": "Primiero - Pale di S. Martino",
+      "IT-32-TN-16": "Valle de Fassa",
+      "IT-32-TN-08": "Lagorai Sur",
+      "IT-32-TN-07": "Lagorai Norte",
+      "IT-32-TN-09": "Latemar"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "La neige fraîche et la neige soufflée constituent le danger principal.",
+      "comment": "Les accumulations de neige soufflée peuvent être déjà déclenchées par un seul amateur de sports d'hiver et atteindre une grande taille de manière isolée. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain.\nLa neige fraîche des derniers jours constitue le danger principal. Des avalanches sèches en général de petite taille sont à attendre surtout dans les régions concernées par les précipitations principales. Elle peut facilement être déclenchée, ou glisser spontanément à toutes les expositions au-dessus de la limite de la forêt. Il convient de tenir compte du danger d'être emporté et entraîné dans une chute."
+     },
+     "snowpackStructure": {
+      "comment": "La neige fraîche peut être déclenchée par un seul amateur de sports d'hiver particulièrement sur les pentes exposées à l'ouest à sud en passant par le nord au-dessus de la limite de la forêt. Des accumulations de neige soufflée en partie grandes se forment avec la neige fraîche et vent de sud fort en cours de journée à toutes les expositions."
+     },
+     "tendency": [
+      {
+       "highlights": "Il tombera encore 10 cm de neige au-dessus de la limite de la forêt, localement aussi plus. Augmentation du danger d'avalanches avec la neige fraîche et le vent fort."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-13": "Primiero - Pale di S. Martino",
+      "IT-32-TN-16": "Vallée de Fassa",
+      "IT-32-TN-08": "Lagorai du sud",
+      "IT-32-TN-07": "Lagorai du nord",
+      "IT-32-TN-09": "Latemar"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "La neve fresca e la neve ventata rappresentano la principale fonte di pericolo.",
+      "comment": "Gli accumuli di neve ventata possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali e, a livello isolato, raggiungere grandi dimensioni. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza.\nLa neve fresca degli ultimi giorni rappresenta la principale fonte di pericolo. Soprattutto nelle aree più colpite dalle precipitazioni sono previste valanghe di neve asciutta per lo più di piccole dimensioni. Essa può facilmente subire un distacco provocato o spontaneo a tutte le esposizioni al di sopra del limite del bosco. Attenzione al pericolo di trascinamento e di caduta."
+     },
+     "snowpackStructure": {
+      "comment": "La neve fresca può subire un distacco in seguito al passaggio di un singolo appassionato di sport invernali soprattutto sui pendii esposti da ovest a nord sino a sud al di sopra del limite del bosco. Con neve fresca e vento forte proveniente da sud nel corso della giornata a tutte le esposizioni si formeranno accumuli di neve ventata in parte di grandi dimensioni."
+     },
+     "tendency": [
+      {
+       "highlights": "Al di sopra del limite del bosco cadranno ulteriori 10 cm di neve, localmente anche di più. Con neve fresca e forte vento, aumento del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "IT-32-TN-13": "Primiero - Pale di S. Martino",
+      "IT-32-TN-16": "Valle di Fassa",
+      "IT-32-TN-08": "Lagorai meridionale",
+      "IT-32-TN-07": "Lagorai settentrionale",
+      "IT-32-TN-09": "Latemar"
+     }
+    }
+   }
+  }
+ ]
+}

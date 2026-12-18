@@ -1,0 +1,97 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "PL-02",
+ "languages": [
+  "en",
+  "pl"
+ ],
+ "sources": [
+  {
+   "id": "pl-gopr",
+   "name": "Górskie OPR",
+   "provider": "GOPR – Górskie Ochotnicze Pogotowie Ratunkowe",
+   "website": "https://lawiny.gopr.pl",
+   "countries": [
+    "PL"
+   ],
+   "regions": [
+    "PL"
+   ],
+   "status": "ok",
+   "languages": [
+    "pl",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "pl",
+     "format": "gopr-json",
+     "url": "https://lawiny.gopr.pl/api/bulletins",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "gopr-json",
+     "url": "https://lawiny.gopr.pl/api/bulletins",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "PLGOPR2601208",
+   "lang": "pl",
+   "publicationTime": "2026-12-17T16:25:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:21:50Z",
+    "endTime": "2026-12-18T16:21:50Z"
+   },
+   "unscheduled": false,
+   "highlights": "Umiarkowane zagrożenie lawinowe występuje głównie w miejscach zwiększonego odłożenia śniegu, przede wszystkim na podłożu trawiastym. Ze względu na zmienne kierunki wiatru, depozyty mogły się utworzyć po różnych stronach masywu, również na niewielkich ściankach po południowej stronie (np. rejon ruin schroniska BV).\nW wyniku całodobowego ocieplenia następuje szybka redukcja pokrywy śnieżnej i powolny spadek zagrożenia lawinowego",
+   "regions": [
+    {
+     "regionID": "PL-02",
+     "name": "Babia Góra"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Na większości obszaru pokrywa śnieżna stabilizowana przez wystającą wysoką roślinność, wzrastająca wraz z wysokością. W partiach szczytowych ok 60cm śniegu, w miejscach nawianych więcej. W starej pokrywie kilka warstw o różnej zwięzłości, w partiach przypowierzchniowych warstwa szreni i lodu, na której odłożone jest ok 30cm śniegu mokrego z ostatnich opadów."
+   },
+   "travelAdvisory": {
+    "comment": "Szlaki w części nieprzetarte, z niewidocznym ich przebiegiem, lokalnie w miejscach wywianych twardo. Zalecamy używanie adekwatnego sprzętu"
+   },
+   "weatherForecast": {
+    "comment": "Jutro przejaśnienia, temperatura w partiach szczytowych ok +1C, na poziomie 1000m npm +4C, wiatr południowy i południowo-zachodni do 80 km/h."
+   },
+   "source": {
+    "provider": {
+     "name": "GOPR – Górskie Ochotnicze Pogotowie Ratunkowe",
+     "website": "https://lawiny.gopr.pl"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "pl-gopr"
+    }
+   },
+   "translations": {
+    "en": {
+     "regions": {
+      "PL-02": "Babia Góra"
+     }
+    }
+   }
+  }
+ ]
+}

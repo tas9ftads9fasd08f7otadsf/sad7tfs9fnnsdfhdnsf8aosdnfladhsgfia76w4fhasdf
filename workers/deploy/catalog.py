@@ -618,6 +618,7 @@ def write_catalog(
         "orthophoto_source",
         "countries",
         "eaws",
+        "bulletin",
     ):
         if reg.get(k) is not None:
             entry[k] = reg[k]

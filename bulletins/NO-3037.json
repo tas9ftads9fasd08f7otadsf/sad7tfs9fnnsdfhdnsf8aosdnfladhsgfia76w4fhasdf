@@ -1,0 +1,204 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3037",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474223",
+   "publicationTime": "2026-12-16T14:33:22Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Skredfaren gjelder på de høyeste toppene nord og øst i regionen. Ellers lite snø.",
+   "regions": [
+    {
+     "regionID": "NO-3037",
+     "name": "Heiane"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "På de høyeste toppene kan en løse ut små skred i enkelte formasjoner. Ellers lite snø."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt sparsomt med snø i regionen, selv i høyden. I enkelte leområder over 1000 moh er det sammenhengende snøfelt, men mange steder er det mest oppstikkende stein og lyng."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "The avalanche danger is limited to the highest peaks in the northern and eastern parts of the region. Elsewhere, little snow. In avalanche terrain; be aware of caution where there is fresh wind-drifted snow.",
+     "avalancheActivity": {
+      "comment": "På de høyeste toppene kan en løse ut små skred i enkelte formasjoner. Ellers lite snø."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt sparsomt med snø i regionen, selv i høyden. I enkelte leområder over 1000 moh er det sammenhengende snøfelt, men mange steder er det mest oppstikkende stein og lyng."
+     },
+     "regions": {
+      "NO-3037": "Heiane"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474334",
+   "publicationTime": "2026-12-17T14:29:27Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Nedbør og vind gir skredfare i høyfjellet. Ellers lite snø.",
+   "regions": [
+    {
+     "regionID": "NO-3037",
+     "name": "Heiane"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Vinden dreier på sørøst og øker i styrke. På de høyeste toppene nord i regionen kan en lett løse ut små skred. Ellers er det lite snø og ikke skiføre."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt sparsomt med snø i regionen, selv i høyden. I enkelte leområder over 1000 moh. er det sammenhengende snøfelt, men mange steder er det mest oppstikkende stein og lyng."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "The avalanche danger is limited to the highest peaks in the northern and eastern parts of the region. Wind is coming from south east, changing the most critical aspects.",
+     "avalancheActivity": {
+      "comment": "Vinden dreier på sørøst og øker i styrke. På de høyeste toppene nord i regionen kan en lett løse ut små skred. Ellers er det lite snø og ikke skiføre."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt sparsomt med snø i regionen, selv i høyden. I enkelte leområder over 1000 moh. er det sammenhengende snøfelt, men mange steder er det mest oppstikkende stein og lyng."
+     },
+     "regions": {
+      "NO-3037": "Heiane"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474360",
+   "publicationTime": "2026-12-17T14:29:27Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Nedbør og vind gir skredfare i høyfjellet. Ellers lite snø.",
+   "regions": [
+    {
+     "regionID": "NO-3037",
+     "name": "Heiane"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "The avalanche danger is limited to the highest peaks in the northern and eastern parts of the region.",
+     "regions": {
+      "NO-3037": "Heiane"
+     }
+    }
+   }
+  }
+ ]
+}

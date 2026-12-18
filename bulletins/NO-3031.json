@@ -1,0 +1,216 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3031",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474219",
+   "publicationTime": "2026-12-16T14:33:22Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med fersk fokksnø.",
+   "regions": [
+    {
+     "regionID": "NO-3031",
+     "name": "Voss"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Temperaturen synker og mer av nedbøren kommer som snø. I fjellet kan en løse ut skred der snøen er bundet i flak. Siden mildværet tok høyt opp kan snøen ligge på glatt skare. Da kan det være svært lett å løse ut skred."
+   },
+   "snowpackStructure": {
+    "comment": "Mildværet natt til tirsdag og onsdag gikk høyt og det har vært plussgrader på 900moh på Vikafjellet hele tirsdag og deler av natt til onsdag. Før dette kom det litt ny snø i flere omganger forrige uke. Sist med vind fra vest og nordvest. Det er generelt lite snø i terrenget, steiner stikker opp og kuler og rygger kan være avblåst. Snøfordelingen har vært ujevn med mest snø i heng mot sør og øst. Det er mest snø rundt Myrkdalen/ Vikafjellet.\n\nKlarvær og kulde sist helg førte til begynnende kantkorndanning mellom gammel skare og ny snø. Det er ikke observert skred på lagene under mildværsperioden nå. Antagelig er kantingen avrundet av mildværet, men det trengs observasjoner for å kunne bekrefte dette."
+   },
+   "weatherReview": {
+    "comment": "Det ble kunstig utløst to små skred på Vikafjellet tirsdag morgen. Begge i tørr snø før mildværet slo til."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. A skier or a snow mobile may trigger avalanches in the fresh wind slabs.",
+     "avalancheActivity": {
+      "comment": "Temperaturen synker og mer av nedbøren kommer som snø. I fjellet kan en løse ut skred der snøen er bundet i flak. Siden mildværet tok høyt opp kan snøen ligge på glatt skare. Da kan det være svært lett å løse ut skred."
+     },
+     "snowpackStructure": {
+      "comment": "Mildværet natt til tirsdag og onsdag gikk høyt og det har vært plussgrader på 900moh på Vikafjellet hele tirsdag og deler av natt til onsdag. Før dette kom det litt ny snø i flere omganger forrige uke. Sist med vind fra vest og nordvest. Det er generelt lite snø i terrenget, steiner stikker opp og kuler og rygger kan være avblåst. Snøfordelingen har vært ujevn med mest snø i heng mot sør og øst. Det er mest snø rundt Myrkdalen/ Vikafjellet.\n\nKlarvær og kulde sist helg førte til begynnende kantkorndanning mellom gammel skare og ny snø. Det er ikke observert skred på lagene under mildværsperioden nå. Antagelig er kantingen avrundet av mildværet, men det trengs observasjoner for å kunne bekrefte dette."
+     },
+     "weatherReview": {
+      "comment": "Det ble kunstig utløst to små skred på Vikafjellet tirsdag morgen. Begge i tørr snø før mildværet slo til."
+     },
+     "regions": {
+      "NO-3031": "Voss"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474330",
+   "publicationTime": "2026-12-17T14:29:26Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i områder med fersk fokksnø. Vinden øker og dreier. Snø som ligger på bakken fra før, vil blåse inn i nye leområder.",
+   "regions": [
+    {
+     "regionID": "NO-3031",
+     "name": "Voss"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det er lett å løse ut skred i fersk fokksnø. Etter en rolig dag torsdag øker vinden fra sørøst og flytter på snøen. Det vil legges opp ustabil fokksnø i leheng. Vær varsom der snøen er bundet i flak. Det antas at snøen kan ligge på glatt skare flere steder etter mildværet som har vært. Da kan det være svært lett å løse ut skred enkelte steder."
+   },
+   "snowpackStructure": {
+    "comment": "Mildværet natt til tirsdag og onsdag gikk høyt og det har vært plussgrader på 900moh på Vikafjellet hele tirsdag og deler av natt til onsdag. Utover dagen onsdag kom det likevel påfyll som snø i høyden og det ligger løssnø i terrenget. Snøfordelingen har vært ujevn med mest snø i heng mot sør og øst. Det har vært mest snø rundt Myrkdalen/ Vikafjellet, men observasjoner torsdager viser at det er kommet mest nedbør ved Mjølfjell og Myrdal siste døgn.\n\nKlarvær og kulde sist helg førte til begynnende kantkorndanning mellom gammel skare og ny snø. Det er ikke observert skred på lagene under mildværsperioden nå. Antagelig er kantingen avrundet av mildværet, men det trengs observasjoner for å kunne bekrefte dette."
+   },
+   "weatherReview": {
+    "comment": "Det ble kunstig utløst to små skred på Vikafjellet tirsdag morgen. Begge i tørr snø før mildværet slo til."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avoid areas with recent wind slabs. The wind is picking up and turns. Snow on the ground will be eroded and deposited in wind sheltered slopes.",
+     "avalancheActivity": {
+      "comment": "Det er lett å løse ut skred i fersk fokksnø. Etter en rolig dag torsdag øker vinden fra sørøst og flytter på snøen. Det vil legges opp ustabil fokksnø i leheng. Vær varsom der snøen er bundet i flak. Det antas at snøen kan ligge på glatt skare flere steder etter mildværet som har vært. Da kan det være svært lett å løse ut skred enkelte steder."
+     },
+     "snowpackStructure": {
+      "comment": "Mildværet natt til tirsdag og onsdag gikk høyt og det har vært plussgrader på 900moh på Vikafjellet hele tirsdag og deler av natt til onsdag. Utover dagen onsdag kom det likevel påfyll som snø i høyden og det ligger løssnø i terrenget. Snøfordelingen har vært ujevn med mest snø i heng mot sør og øst. Det har vært mest snø rundt Myrkdalen/ Vikafjellet, men observasjoner torsdager viser at det er kommet mest nedbør ved Mjølfjell og Myrdal siste døgn.\n\nKlarvær og kulde sist helg førte til begynnende kantkorndanning mellom gammel skare og ny snø. Det er ikke observert skred på lagene under mildværsperioden nå. Antagelig er kantingen avrundet av mildværet, men det trengs observasjoner for å kunne bekrefte dette."
+     },
+     "weatherReview": {
+      "comment": "Det ble kunstig utløst to små skred på Vikafjellet tirsdag morgen. Begge i tørr snø før mildværet slo til."
+     },
+     "regions": {
+      "NO-3031": "Voss"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474385",
+   "publicationTime": "2026-12-17T14:29:26Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Ver varsom i terreng som har samla fokksnø. Skred er lettast å løyse ut der fokksnølaget er tynt eller mjukt.",
+   "regions": [
+    {
+     "regionID": "NO-3031",
+     "name": "Voss"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "regions": {
+      "NO-3031": "Voss"
+     }
+    }
+   }
+  }
+ ]
+}

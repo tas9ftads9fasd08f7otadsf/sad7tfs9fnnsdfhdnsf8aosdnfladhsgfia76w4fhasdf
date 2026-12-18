@@ -1,0 +1,343 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "AT-02-16",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "oc"
+ ],
+ "sources": [
+  {
+   "id": "at-02-lwd-karnten",
+   "name": "LWD Kärnten",
+   "provider": "LWD Kärnten",
+   "website": "https://lawinenwarndienst.ktn.gv.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-02"
+   ],
+   "status": "ok",
+   "languages": [
+    "ca",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "oc"
+   ],
+   "documents": [
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "oc",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "1acfd73d-4c70-46ae-81c1-53d03a163386",
+   "lang": "de",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "AT-02-09",
+     "name": "Kreuzeckgruppe"
+    },
+    {
+     "regionID": "AT-02-10",
+     "name": "Gailtaler Alpen West"
+    },
+    {
+     "regionID": "AT-02-14",
+     "name": "Karnische Alpen Lesachtal"
+    },
+    {
+     "regionID": "AT-02-15-01",
+     "name": "Karnische Alpen Plöckenpass"
+    },
+    {
+     "regionID": "AT-02-15-02",
+     "name": "Karnische Alpen Nassfeld"
+    },
+    {
+     "regionID": "AT-02-16",
+     "name": "Karnische Alpen – Oisternig"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "later"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee.",
+    "comment": "Mit dem Neuschnee steigt die Lawinengefahr ab dem Mittag allmählich an auf die Stufe 2, \"mäßig\". Schwachschichten im Altschnee können von einzelnen Wintersportlern leicht ausgelöst werden. Die Gefahrenstellen liegen vor allem in Rinnen und Mulden der Expositionen West über Nord bis Ost oberhalb von rund 1800 m. Es sind zunehmend kleine und vereinzelt mittlere Lawinen möglich. Vorsicht vor allem am Nachmittag in den Hauptniederschlagsgebieten. Mit dem Schneefall nimmt die Größe der Gefahrenstellen zu. Risse beim Betreten der Schneedecke sind Alarmzeichen."
+   },
+   "snowpackStructure": {
+    "comment": "Es fallen oberhalb von rund 1800 m 15 bis 20 cm Schnee, lokal auch mehr. Der Neuschnee wird vor allem an den Expositionen West über Nord bis Ost oberhalb von rund 1800 m auf eine ungünstige Altschneeoberfläche abgelagert. Die Altschneedecke ist kantig aufgebaut, mit einer lockeren Oberfläche aus Oberflächenreif und kantig aufgebauten Kristallen. Der Wind bläst in Kammlagen mäßig."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP1"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "at-02-lwd-karnten"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Kärnten",
+     "website": "https://lawinenwarndienst.ktn.gv.at"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Amb la neu recent, augment del perill d'allaus.",
+      "comment": "Amb la neu recent, a partir del migdia el perill d'allaus augmentarà progressivament al grau 2 (moderat). Les capes febles a la neu vella poden ser desencadenades fàcilment al pas d'un sol muntanyenc. Els indrets perillosos es troben sobretot en canals i cubetes oest a est pel nord per sobre dels 1800 m aproximadament. Són possibles cada cop més nombroses allaus de mida petita i, localment, mitjana. Precaució sobretot durant la tarda als sectors més afectats per les precipitacions. Amb la nevada, l'extensió dels indrets perillosos augmentarà. Les fissures que propaguen al passar són senyals d'alarma"
+     },
+     "snowpackStructure": {
+      "comment": "Per sobre d'uns 1800 m cauen de 15 a 20 cm de neu, localment fins i tot més. La neu recent es dipositarà a sobre d'una superfície desfavorable del mantell de neu vella sobretot en orientacions oest a fins a l'est pel nord per sobre dels 1800 m aproximadament. La neu vella s'ha facetat, amb una superfície solta formada per gebre i cristalls facetats. El vent serà, prop de les carenes, moderat."
+     },
+     "tendency": [
+      {
+       "highlights": "Amb la neu recent, augment del perill d'allaus."
+      }
+     ],
+     "regions": {
+      "AT-02-09": "Grup del Kreuzeck",
+      "AT-02-14": "Alps càrnics de Lesachtal",
+      "AT-02-16": "Alps càrnics d'Oisternig",
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-15-02": "Alps càrnics de Nassfeld",
+      "AT-02-15-01": "Alps càrnics de Plöckenpass"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Increase in avalanche danger as a consequence of the new snow.",
+      "comment": "From midday as a consequence of the new snow there will be a gradual increase in the avalanche danger to level 2 (moderate). Weak layers in the old snowpack can be released easily by individual winter sport participants. The avalanche prone locations are to be found in particular in gullies and bowls in west to north to east facing aspects above approximately 1800 m. An increasing number of small and, in isolated cases, medium-sized avalanches are possible. In the regions exposed to heavier precipitation caution is to be exercised in particular in the afternoon. As a consequence of the snowfall the size of the avalanche prone locations will increase. Shooting cracks when stepping on the snowpack serve as an alarm sign."
+     },
+     "snowpackStructure": {
+      "comment": "Above about 1800 m, 15 to 20 cm of snow is falling, locally even more. The new snow will be deposited on the unfavourable surface of an old snowpack in particular on west to north to east facing aspects above approximately 1800 m. The old snowpack is faceted; its surface is loosely bonded and consists of surface hoar and faceted crystals. The wind will be moderate adjacent to ridgelines."
+     },
+     "tendency": [
+      {
+       "highlights": "Increase in avalanche danger as a consequence of the new snow."
+      }
+     ],
+     "regions": {
+      "AT-02-09": "Kreuzeck Group",
+      "AT-02-14": "Carnic Alps Lesachtal",
+      "AT-02-16": "Carnic Alps Oisternig",
+      "AT-02-10": "Gailtal Alps West",
+      "AT-02-15-02": "Carnic Alps Nassfeld",
+      "AT-02-15-01": "Carnic Alps Plöckenpass"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Con la nieve reciente, aumento del peligro de aludes.",
+      "comment": "Con la nieve reciente, a partir del mediodía el peligro de aludes aumentará progresivamente al grado 2 (limitado). Las capas débiles en la nieve antigua pueden ser desencadenadas fácilmente al paso de un solo montañero. Los lugares peligrosos se encuentran sobre todo en canales y cubetas oeste a este por el norte por encima de los 1800 m aproximadamente. Son posibles cada vez más numerosas avalanchas de tamaño pequeño y, localmente, mediano. Precaución sobre todo durante la tarde en los sectores más afectados por las precipitaciones. Con la nevada, la extensión de los lugares peligrosos aumentará. Las fisuras que propagan al pasar son señales de alarma"
+     },
+     "snowpackStructure": {
+      "comment": "Por encima de unos 1800 m caen de 15 a 20 cm de nieve, localmente incluso más. La nieve reciente se depositará encima de una superficie desfavorable del manto de nieve antigua sobre todo en orientaciones oeste a este por el norte por encima de los 1800 m aproximadamente. La nieve antigua se ha facetado, con una superficie suelta formada por escarcha y cristales facetados. El viento soplará, cerca de los cordales, moderado."
+     },
+     "tendency": [
+      {
+       "highlights": "Con la nieve reciente, aumento del peligro de aludes."
+      }
+     ],
+     "regions": {
+      "AT-02-09": "Grupo del Kreuzeck",
+      "AT-02-14": "Alpes carnícas de Lesachtal",
+      "AT-02-16": "Carnic Alps Oisternig",
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-15-02": "Alpes cárnicos de Nassfeld",
+      "AT-02-15-01": "Alpes cárnicos de Plöckenpass"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche.",
+      "comment": "Avec la neige fraîche le danger d'avalanches augmente progressivement à partir de midi jusqu'au degré 2, \"limité\". Des couches fragiles dans la neige ancienne peuvent être déclenchées facilement par des amateurs de sports d'hiver isolés. Les endroits dangereux se trouvent surtout dans les combes et couloirs aux expositions ouest à est en passant par le nord au-dessus d'environ 1800 m. Des avalanches de plus en plus fréquentes de petite et rarement moyenne taille sont possibles. Prudence surtout l'après-midi dans les régions concernées par les précipitations principales. Avec la chute de neige l'étendue des endroits dangereux augmente. Des fissures lors du passage sur le manteau neigeux sont des signes d'alarme."
+     },
+     "snowpackStructure": {
+      "comment": "Au-dessus de 1800 m environ, il tombe 15 à 20 cm de neige, localement davantage. La neige fraîche se déposera sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest à est en passant par le nord au-dessus d'environ 1800 m. Le manteau neigeux ancien a subi une métamorphose constructive à grains anguleux, avec une surface meuble constituée de givre de surface et de cristaux ayant subi une métamorphose constructive à grains anguleux. Le vent souffle à proximité des crêtes modérément."
+     },
+     "tendency": [
+      {
+       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche."
+      }
+     ],
+     "regions": {
+      "AT-02-09": "Groupe du Kreuzeck",
+      "AT-02-14": "Alpes carniques de Lesachtal",
+      "AT-02-16": "Alpes carniques d'Oisternig",
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-15-02": "Alpes carniques de Nassfeld",
+      "AT-02-15-01": "Alpes carniques de Plöckenpass"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Con la neve fresca, aumento del pericolo di valanghe.",
+      "comment": "Con la neve fresca, a partire da mezzogiorno il pericolo di valanghe aumenterà progressivamente al grado 2 \"moderato\". Gli strati deboli presenti nella neve vecchia possono distaccarsi facilmente in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi si trovano soprattutto nelle conche e nei canaloni esposti da ovest a nord sino a est al di sopra dei 1800 m circa. Sono possibili sempre più numerose valanghe di piccole e, a livello isolato, di medie dimensioni. Attenzione soprattutto durante il pomeriggio nelle aree più colpite dalle precipitazioni. Con le nevicate, le dimensioni dei punti pericolosi aumenteranno. Le fessure che si formano quando si calpesta la coltre di neve sono campanelli di allarme."
+     },
+     "snowpackStructure": {
+      "comment": "Oltre i 1800 m circa cadono da 15 a 20 cm di neve, localmente anche di più. La neve fresca verrà depositata su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti da ovest a nord sino a est al di sopra dei 1800 m circa. La neve vecchia ha subito un metamorfismo costruttivo a cristalli sfaccettati, con una superficie soffice formata da brina di superficie e cristalli sfaccettati. Il vento sarà, nelle zone in prossimità delle creste, moderato."
+     },
+     "tendency": [
+      {
+       "highlights": "Con la neve fresca, aumento del pericolo di valanghe."
+      }
+     ],
+     "regions": {
+      "AT-02-09": "Gruppo del Kreuzeck",
+      "AT-02-14": "Alpi carniche Lesachtal",
+      "AT-02-16": "Carnic Alps Oisternig",
+      "AT-02-10": "Alpi della Gailtal occidentali",
+      "AT-02-15-02": "Alpi carniche Nassfeld",
+      "AT-02-15-01": "Alpi carniche Plöckenpass"
+     }
+    },
+    "oc": {
+     "avalancheActivity": {
+      "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi.",
+      "comment": "Damb era nhèu recenta, a compdar de meddia eth perilh de lauegi aumentarà progressivament ath grad 2 (moderat). Es coches febles ena nhèu vielha pòden desencadenar-se facilament ath pas d'un solet montanhaire. Es endrets perilhosi se tròben sustot en canaus e conques oèst a èst peth nòrd per dessús des 1800 m aproximativament. Son possibles cada viatge mès nombrosi lauegi de mida petita e, locaument, mejana. Precaucion sustot pendent era tarde enes sectors mès afectadi pes precipitacions. Damb era nheuada, era extension des endrets perilhosi aumentarà. Es henerècles que propaguen son senhaus d'alarma"
+     },
+     "snowpackStructure": {
+      "comment": "Al dessús de 1800 m environ, tomban de 15 a 20 cm de nèu, localament encara mai. Era nhèu recenta se depositarà ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en orientacions oèst enquiar èst peth nòrd per dessús des 1800 m aproximativament. Era nhèu vielha s'a facetat, damb ua superfícia sòlta formada per gibra e cristaus facetadi. Eth vent serà, apròp des crestes, moderat."
+     },
+     "tendency": [
+      {
+       "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi."
+      }
+     ],
+     "regions": {
+      "AT-02-09": "Grup del Kreuzeck",
+      "AT-02-14": "Alps càrnics de Lesachtal",
+      "AT-02-16": "Alps càrnics d'Oisternig",
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-15-02": "Alps càrnics de Nassfeld",
+      "AT-02-15-01": "Alps càrnics de Plöckenpass"
+     }
+    }
+   }
+  }
+ ]
+}

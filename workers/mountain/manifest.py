@@ -15,6 +15,9 @@ from plane import plane  # noqa: E402
 
 # the style's own number (`poc/web/themes.js`), so the client never invents another
 TERRAIN_EXAGGERATION = 1.3
+# the bulletin job's file of one micro-region (`workers/avalanche/collect.py`)
+BULLETIN = "https://raw.githubusercontent.com/{repo}/master/bulletins/{eaws}.json"
+REPOSITORY = "tas9ftads9fasd08f7otadsf/sad7tfs9fnnsdfhdnsf8aosdnfladhsgfia76w4fhasdf"
 OUTLINES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "outlines")
 
 
@@ -91,6 +94,9 @@ def manifest(site):
         region["countries"] = env("COUNTRIES").split(",")
     if env("EAWS"):
         region["eaws"] = env("EAWS")
+        region["bulletin"] = BULLETIN.format(repo=env("GITHUB_REPOSITORY") or REPOSITORY, eaws=env("EAWS"))
+    if os.path.isfile(os.path.join(tiles, f"{key}-avalanche-elevation.geojson")):
+        region["avalanche_elevation"] = f"tiles/{key}-avalanche-elevation.geojson"
     for kind in ("transport", "paths"):
         if has[kind]:
             region[kind] = f"tiles/{key}-{kind}.pmtiles"

@@ -1,0 +1,405 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-32-BZ-08-01",
+ "languages": [
+  "ca",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
+   "countries": [
+    "AT",
+    "IT"
+   ],
+   "regions": [
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "it",
+    "en",
+    "fr",
+    "es",
+    "ca"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 13
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "d76dc132-dfa5-4ef8-b253-f47fee449765",
+   "lang": "en",
+   "publicationTime": "2026-12-17T16:30:34Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": true,
+   "regions": [
+    {
+     "regionID": "IT-32-BZ-04-01",
+     "name": "Stubai Alps South"
+    },
+    {
+     "regionID": "IT-32-BZ-04-02",
+     "name": "Ratschings"
+    },
+    {
+     "regionID": "IT-32-BZ-05-01",
+     "name": "Pfitsch"
+    },
+    {
+     "regionID": "IT-32-BZ-07-01",
+     "name": "Upper Passeier Valley"
+    },
+    {
+     "regionID": "IT-32-BZ-07-02",
+     "name": "Texel Mountains"
+    },
+    {
+     "regionID": "IT-32-BZ-08-01",
+     "name": "Hirzer Range"
+    },
+    {
+     "regionID": "IT-32-BZ-15",
+     "name": "Ulten Valley"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "later"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "earlier",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "earlier",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "W",
+      "NE",
+      "NW",
+      "N",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "As a consequence of new snow and strong wind there will be an increase in the avalanche danger within the current danger level. Wind slabs and weakly bonded old snow are to be assessed with care and prudence."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Wind slabs and weakly bonded old snow represent the main danger. Increase in danger of dry avalanches as a consequence of new snow and strong wind.",
+    "comment": "The fresh wind slabs can be released even by a single winter sport participant above the tree line. This applies in particular on steep west, north and east facing slopes. Remotely triggered and natural avalanches are possible. In the regions exposed to a lot of new snow caution is to be exercised in particular in the afternoon. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain. Avalanche prone locations are to be found also in shady places that are protected from the wind. They are barely recognisable because of the poor visibility. In some cases avalanches are medium-sized.\n\nBackcountry touring calls for extensive experience in the assessment of avalanche danger."
+   },
+   "snowpackStructure": {
+    "comment": "Above approximately 1800 m, 15 to 25 cm of snow will fall, and locally even up to 30 cm.\nAs a consequence of new snow and moderate to strong southerly winds, soft wind slabs will form in particular on north facing slopes. The wind slabs will be deposited on the unfavourable surface of an old snowpack on steep shady slopes above the tree line. It is faceted."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP5",
+      "DP6"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "avalanche-report"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
+    }
+   },
+   "translations": {
+    "ca": {
+     "avalancheActivity": {
+      "highlights": "Neu ventada i capes febles persistents són la principal font de perill. A conseqüència de la neu recent i el vent fort, augment del perill d'allaus de neu seca.",
+      "comment": "Les noves acumulacions de neu ventada ja poden ser desencadenades al pas d'un sol muntanyenc per sobre del límit del bosc. Això es dona especialment en vessants inclinats orientats a oest, nord i est. Són possibles desencadenaments a distància i allaus naturals. Precaució sobretot durant la tarda als sectors amb fortes acumulacions de neu nova. Els \"whumpfs\" i les fissures que propaguen al passar són possibles senyals de perill Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent. Indrets perillosos es troben també en zones obagues i protegides del vent. Aquests són difícils de reconèixer amb mala visibilitat. Les allaus són en part de mida mitjana.\n\nLes excursions de muntanya requereixen molta experiència en l'avaluació del perill d'allaus."
+     },
+     "snowpackStructure": {
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-25 cm di neve, localmente anche fino a 30 cm.\nAmb la neu recent i el vent del quadrant sud de moderat a fort , es formaran plaques de vent toves sobretot als vessants orientats a nord. Les acumulacions de neu ventada es dipositaran a sobre d'una superfície desfavorable del mantell de neu vella en vessants obacs inclinats per sobre del límit del bosc. Aquest s'ha facetat."
+     },
+     "tendency": [
+      {
+       "highlights": "Amb la neu recent i el vent fort, el perill d'allaus augmentarà sense pujar de grau. La neu ventada i les capes febles persistents han d'avaluar-se amb atenció."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-01": "Serra de Hirzer",
+      "IT-32-BZ-07-01": "Vall de Passeier superior",
+      "IT-32-BZ-07-02": "Texel Mountains",
+      "IT-32-BZ-04-02": "Ratschings",
+      "IT-32-BZ-04-01": "Alps de Stubai meridionals",
+      "IT-32-BZ-05-01": "Pfitsch",
+      "IT-32-BZ-15": "Vall d'Ulten"
+     }
+    },
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Triebschnee und schwacher Altschnee sind die Hauptgefahr. Anstieg der Gefahr von trockenen Lawinen mit Neuschnee und starkem Wind.",
+      "comment": "Die frischen Triebschneeansammlungen können oberhalb der Waldgrenze schon von einzelnen Wintersportlern ausgelöst werden. Dies vor allem an steilen West-, Nord- und Osthängen. Fernauslösungen und spontane Lawinen sind möglich. Vorsicht vor allem am Nachmittag in den Gebieten mit viel Neuschnee. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten. Gefahrenstellen liegen auch in schattigen, windgeschützten Lagen. Sie sind bei der schlechten Sicht kaum zu erkennen. Lawinen sind teilweise mittelgroß.\n\nTouren erfordern viel Erfahrung in der Beurteilung der Lawinengefahr."
+     },
+     "snowpackStructure": {
+      "comment": "Es fallen oberhalb von rund 1800 m 15 bis 25 cm Schnee, lokal auch bis zu 30 cm.\nMit Neuschnee und mäßigem bis starkem Wind aus südlichen Richtungen entstehen vor allem an Nordhängen weiche Triebschneeansammlungen. Die Triebschneeansammlungen werden an steilen Schattenhängen oberhalb der Waldgrenze auf eine ungünstige Altschneeoberfläche abgelagert. Sie ist kantig aufgebaut."
+     },
+     "tendency": [
+      {
+       "highlights": "Mit Neuschnee und starkem Wind steigt die Lawinengefahr innerhalb der Gefahrenstufe an. Triebschnee und schwachen Altschnee vorsichtig beurteilen."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-01": "Hirzergruppe",
+      "IT-32-BZ-07-01": "Hinteres Passeiertal",
+      "IT-32-BZ-07-02": "Texelgruppe",
+      "IT-32-BZ-04-02": "Ratschings",
+      "IT-32-BZ-04-01": "Stubaier Alpen Süd",
+      "IT-32-BZ-05-01": "Pfitsch",
+      "IT-32-BZ-15": "Ultental"
+     }
+    },
+    "es": {
+     "avalancheActivity": {
+      "highlights": "Nieve venteada y capas débiles persistentes son la principal fuente de peligro. A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes de nieve seca.",
+      "comment": "Las nuevas acumulaciones de nieve venteada ya pueden desencadenarse al paso de un solo montañero por encima del límite del bosque. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este. Son posibles desencadenamientos a distancia y aludes naturales. Precaución sobre todo durante la tarde en los sectores con fuertes acumulaciones de nieve nueva. Los \"whumpfs\" y las fisuras que propagan al pasar son posibles señales de peligro Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente. Lugares peligrosos se encuentran también en las zonas umbrías y protegidas del viento. Estos son resultan difíciles de reconocer con poca visibilidad. Los aludes son en parte de tamaño mediano.\n\nLas excursiones por la montaña requieren mucha experiencia en la evaluación del peligro de aludes."
+     },
+     "snowpackStructure": {
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-25 cm di neve, localmente anche fino a 30 cm.\nCon la nieve reciente y el viento de moderado a fuerte del cuadrante sur , se formarán placas de viento blandas sobre todo en las laderas orientadas a norte. Las acumulaciones de nieve venteada se depositarán encima de una superficie desfavorable del manto de nieve antigua en laderas umbrías inclinadas por encima del límite del bosque. Este se ha facetado."
+     },
+     "tendency": [
+      {
+       "highlights": "Con la nieve reciente y el viento fuerte, el peligro de aludes aumentará sin subir de grado. La nieve venteada y las capas débiles persistentes deben evaluarse con atención."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-01": "Sierra de Hirzer",
+      "IT-32-BZ-07-01": "Alto Valle de Passeier",
+      "IT-32-BZ-07-02": "Texel Mountains",
+      "IT-32-BZ-04-02": "Ratschings",
+      "IT-32-BZ-04-01": "Alpes de Stubai meridionales",
+      "IT-32-BZ-05-01": "Pfitsch",
+      "IT-32-BZ-15": "Valle de Ulten"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Neige soufflée et neige ancienne fragile constituant le danger principal. Augmentation du danger d'avalanches sèches avec la neige fraîche et le vent fort.",
+      "comment": "Les accumulations récentes de neige soufflée peuvent déjà être déclenchées par un seul amateur de sports d'hiver au-dessus de la limite de la forêt. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est. Des déclenchements à distance et des avalanches spontanées sont possibles. Prudence surtout l'après-midi dans les régions ayant reçu beaucoup de neige fraîche. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain. Des endroits dangereux se situent aussi dans les endroits à l'ombre et abrités du vent. Ils sont à peine identifiables par mauvaise visibilité. Des avalanches sont en partie de taille moyenne.\n\nLes randonnées demandent beaucoup d'expérience dans l'évaluation du danger d'avalanche."
+     },
+     "snowpackStructure": {
+      "comment": "Il tombera entre 15 et 25 cm de neige au-dessus d'environ 1800 m, localement aussi jusqu'à 30 cm.\nDes accumulations de neige soufflée meubles se forment avec la neige fraîche et vent de secteur sud modéré à fort sur les pentes exposées au nord principalement. Les accumulations de neige soufflée se déposeront sur une surface de neige ancienne défavorable sur les pentes raides à l'ombre au-dessus de la limite de la forêt. Il a subi une métamorphose constructive à grains anguleux."
+     },
+     "tendency": [
+      {
+       "highlights": "Avec la neige fraîche et le vent fort le danger d'avalanches augmente au sein du degré de danger. Neige soufflée et neige ancienne fragile à évaluer avec précaution."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-01": "Groupe du Hirzer",
+      "IT-32-BZ-07-01": "Haute vallée du Passeier",
+      "IT-32-BZ-07-02": "Montagnes Texel",
+      "IT-32-BZ-04-02": "Ratschings",
+      "IT-32-BZ-04-01": "Alpes du Stubai méridionales",
+      "IT-32-BZ-05-01": "Pfitsch",
+      "IT-32-BZ-15": "Vallée d'Ulten"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Neve ventata e neve vecchia con strati deboli persistenti sono la principale fonte di pericolo. Con neve fresca e forte vento, aumento del pericolo di valanghe di neve asciutta.",
+      "comment": "I nuovi accumuli di neve ventata possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali al di sopra del limite del bosco. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est. Sono possibili distacchi a distanza e valanghe spontanee. Attenzione soprattutto durante il pomeriggio nelle aree dove gli apporti di neve fresca sono stati considerevoli. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza. Punti pericolosi si trovano anche nelle zone ombreggiate e riparate dal vento. Essi sono con il cattivo tempo appena individuabili. Le valanghe sono in parte di dimensioni medie.\n\nLe escursioni richiedono molta esperienza nella valutazione del pericolo di valanghe."
+     },
+     "snowpackStructure": {
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-25 cm di neve, localmente anche fino a 30 cm.\nCon neve fresca e vento da moderato a forte proveniente dai quadranti meridionali soprattutto sui pendii esposti a nord si formeranno accumuli di neve ventata soffici. Gli accumuli di neve ventata verranno depositati su una sfavorevole superficie del manto di neve vecchia sui pendii ripidi ombreggiati al di sopra del limite del bosco. Esso ha subito un metamorfismo costruttivo a cristalli sfaccettati."
+     },
+     "tendency": [
+      {
+       "highlights": "Con neve fresca e forte vento, il pericolo di valanghe aumenterà all'interno dello stesso grado. La neve ventata e la neve vecchia con strati deboli persistenti devono essere valutate con attenzione."
+      }
+     ],
+     "regions": {
+      "IT-32-BZ-08-01": "Gruppo della Punta Cervina",
+      "IT-32-BZ-07-01": "Alta Val Passiria",
+      "IT-32-BZ-07-02": "Gruppo Tessa",
+      "IT-32-BZ-04-02": "Racines",
+      "IT-32-BZ-04-01": "Alpi dello Stubai meridionali",
+      "IT-32-BZ-05-01": "Val di Vizze",
+      "IT-32-BZ-15": "Val d'Ultimo"
+     }
+    }
+   }
+  }
+ ]
+}

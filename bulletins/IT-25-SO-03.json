@@ -1,0 +1,245 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-25-SO-03",
+ "languages": [
+  "de",
+  "en",
+  "fr",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-25-aineva-lombardia",
+   "name": "AINEVA Lombardia",
+   "provider": "AINEVA Lombardia",
+   "website": "https://bollettini.aineva.it",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-25"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "fr",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "fr",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "22ec283d-51cc-4b7f-8767-d33643fba9b8",
+   "lang": "it",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-25-BG-01",
+     "name": "OROBIE CENTRALI"
+    },
+    {
+     "regionID": "IT-25-BS-01",
+     "name": "ADAMELLO"
+    },
+    {
+     "regionID": "IT-25-SO-01",
+     "name": "RETICHE OCCIDENTALI"
+    },
+    {
+     "regionID": "IT-25-SO-02",
+     "name": "RETICHE CENTRALI"
+    },
+    {
+     "regionID": "IT-25-SO-03",
+     "name": "RETICHE ORIENTALI"
+    },
+    {
+     "regionID": "IT-25-SO-04",
+     "name": "IT-25-SO-04"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NW",
+      "SE",
+      "E",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 3
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NW",
+      "S",
+      "SE",
+      "W",
+      "E",
+      "SW",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "1600"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-12-18T23:00:00Z",
+      "endTime": "2026-12-19T23:00:00Z"
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo. Gli strati deboli presenti nella neve vecchia sono insidiosi.",
+    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sopra dei 1400 m circa. In queste regioni si prevedono valanghe spontanee di grandi dimensioni. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\nSui versanti soleggiati, la maggiore coesione e portanza del manto nevoso preesistente potrebbero inizialmente limitare l'attività valanghiva spontanea. Tuttavia, in presenza di accumuli significativi, il progressivo sovraccarico potrà determinare condizioni di instabilità anche su queste esposizioni, con possibili distacchi spontanei e provocati."
+   },
+   "snowpackStructure": {
+    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili instabili."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP6",
+      "DP1"
+     ]
+    },
+    "RIKI": {
+     "sourceID": "it-25-aineva-lombardia"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "AINEVA Lombardia",
+     "website": "https://bollettini.aineva.it"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Neu- und Triebschnee sind die Hauptgefahr. Schwachschichten im Altschnee sind heimtückisch.",
+      "comment": "⚠ Error: Incomplete joker sentence"
+     },
+     "snowpackStructure": {
+      "comment": "Neu- und Triebschnee werden auf eine schwache Altschneedecke abgelagert.\nIn der Altschneedecke sind vor allem an Schattenhängen störanfällige Schwachschichten vorhanden."
+     },
+     "regions": {
+      "IT-25-SO-03": "RETICHE ORIENTALI",
+      "IT-25-SO-04": "IT-25-SO-04",
+      "IT-25-SO-01": "RETICHE OCCIDENTALI",
+      "IT-25-SO-02": "RETICHE CENTRALI",
+      "IT-25-BG-01": "OROBIE CENTRALI",
+      "IT-25-BS-01": "ADAMELLO"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "New snow and wind slabs represent the main danger. Weak layers in the old snowpack are treacherous.",
+      "comment": "⚠ Error: Incomplete joker sentence"
+     },
+     "snowpackStructure": {
+      "comment": "The new snow and wind slabs will be deposited on a weakly bonded old snowpack.\nAvalanche prone weak layers exist in the old snowpack in particular on shady slopes."
+     },
+     "regions": {
+      "IT-25-SO-03": "RETICHE ORIENTALI",
+      "IT-25-SO-04": "IT-25-SO-04",
+      "IT-25-SO-01": "RETICHE OCCIDENTALI",
+      "IT-25-SO-02": "RETICHE CENTRALI",
+      "IT-25-BG-01": "OROBIE CENTRALI",
+      "IT-25-BS-01": "ADAMELLO"
+     }
+    },
+    "fr": {
+     "avalancheActivity": {
+      "highlights": "Neige fraîche et soufflée constituant le danger principal. Des couches fragiles dans la neige ancienne sont traîtres.",
+      "comment": "⚠ Error: Incomplete joker sentence"
+     },
+     "snowpackStructure": {
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne.\nDans le manteau neigeux ancien des couches fragiles susceptibles d'être déclenchées sont présentes, surtout sur les pentes à l'ombre."
+     },
+     "regions": {
+      "IT-25-SO-03": "RETICHE ORIENTALI",
+      "IT-25-SO-04": "IT-25-SO-04",
+      "IT-25-SO-01": "RETICHE OCCIDENTALI",
+      "IT-25-SO-02": "RETICHE CENTRALI",
+      "IT-25-BG-01": "OROBIE CENTRALI",
+      "IT-25-BS-01": "ADAMELLO"
+     }
+    }
+   }
+  }
+ ]
+}

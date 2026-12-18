@@ -1,0 +1,73 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "CZ-04",
+ "languages": [
+  "cs"
+ ],
+ "sources": [
+  {
+   "id": "cz-hs-cr",
+   "name": "HS CR",
+   "provider": "Horská služba ČR",
+   "website": "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved",
+   "countries": [
+    "CZ"
+   ],
+   "regions": [
+    "CZ"
+   ],
+   "status": "ok",
+   "languages": [
+    "cs"
+   ],
+   "documents": [
+    {
+     "language": "cs",
+     "format": "hscr-json",
+     "url": "https://www.horskasluzba.cz/cz/avalanche-json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "hscr-4523",
+   "publicationTime": "2026-12-17T06:32:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T06:32:00Z",
+    "endTime": "2026-12-18T06:32:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "CZ-04",
+     "name": "Krkonoše"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Za poslední periodu sněžení napadlo ca 85 cm sněhu za působení velmi silného severozápadního větru. Na závětrných místech (SV, V, JV, J, JZ) je sněhu uloženo mnohem více.\nVe vrcholových částech leží okolo 50 až 100 cm sněhu. Teplota se pohybuje nad nulou, převládá inverzní ráz počasí, sněhová pokrývka tak postupně sesedá.\nV závislosti na teplotě vzduchu sněhová pokrývka buď vlhne a těžkne (zejména na prosluněných svazích) nebo tuhne.\n\nUvolnění lavin je obecně možné jen při velkém dodatečném zatížení a to jen ojediněle ve velmi strmých až extrémních svazích. Možné jsou pouze malé a střední samovolné laviny.\n\nTendence lavinového nebezpečí je setrvávající."
+   },
+   "lang": "cs",
+   "source": {
+    "provider": {
+     "name": "Horská služba ČR",
+     "website": "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "cz-hs-cr"
+    }
+   }
+  }
+ ]
+}

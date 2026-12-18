@@ -1,0 +1,268 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "SI-2",
+ "languages": [
+  "de",
+  "en",
+  "it",
+  "sl"
+ ],
+ "sources": [
+  {
+   "id": "si-arso-meteo",
+   "name": "ARSO METEO",
+   "provider": "ARSO METEO",
+   "website": "https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/avalanche/bulletin/",
+   "countries": [
+    "SI"
+   ],
+   "regions": [
+    "SI"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "it",
+    "sl"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    },
+    {
+     "language": "sl",
+     "format": "caaml6-json",
+     "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_sl_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "aa696b04-ea5e-4422-a7b8-c4221d489fee",
+   "lang": "sl",
+   "publicationTime": "2026-12-17T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:00:00Z",
+    "endTime": "2026-12-18T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "SI-1",
+     "name": "Zahodne Karavanke"
+    },
+    {
+     "regionID": "SI-2",
+     "name": "Osrednje Karavanke"
+    },
+    {
+     "regionID": "SI-3",
+     "name": "Kamniške Alpe"
+    },
+    {
+     "regionID": "SI-4",
+     "name": "Savinjske Alpe in Koroška"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "later"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NE",
+      "SE",
+      "N",
+      "E",
+      "S",
+      "NW",
+      "SW",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "later",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "SE",
+      "N",
+      "E",
+      "S",
+      "NW",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "later",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "increasing",
+     "validTime": {
+      "startTime": "2026-12-18T16:00:00Z",
+      "endTime": "2026-12-19T16:00:00Z"
+     },
+     "highlights": "Sneženje se bo nadaljevalo, v noči na soboto se bo meja sneženja spet nekoliko spustila, padlo bo še pol metra snega. Nevarnost plazov se bo še povečala. Sneženje se bo verjetno nadaljevalo tudi v nedeljo, meja sneženja se bo dvignila nad višino 2000 m. Nevarnost plazov bo ostala povečana."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Precej novega snega na vrhovih",
+    "comment": "Nad višino meje sneženja se bodo naravno prožili plazovi suhega nesprijetega snega, ki bodo večinoma srednje veliki. Ob prečkanju snežnih zametov lahko posameznik sproži srednje velik plaz sprijetega snega."
+   },
+   "snowpackStructure": {
+    "comment": "Za ta čas je snega v gorah malo. Prisotne so izrazite razlike med prisojami in osojami. Na prisojah se sneg drži tam, kjer je zapadel že zgodaj v sezoni, torej nad 2000 m. Nižje ga večinoma ni več. Izjema so grape, v katere je sneg naplazilo ali napihalo. Na prisojah je na vrhu snežne odeje hrapav sren. Na osojah sneg leži do nižje višine in je v veliki meri osrežen, ponekod je površina zbita zaradi delovanja vetra.\nV petek čez dan bo padlo do 30 cm snega, veter bo gradil zamete. Nov sneg bo ponekod v osojah padel na nesprijeto, šibko osreženo snežno odejo."
+   },
+   "weatherForecast": {
+    "comment": "V prvem delu noči na petek se bo povsod pooblačilo. V petek zjutraj se bodo pojavile padavine, nad 1600 m bo snežilo. Sredi dneva se bo meja sneženja dvignila na 1800 m. Pihal bo zmeren jugozahodnik, ki se bo popoldne krepil. Gore bodo v oblakih."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-18"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "si-arso-meteo"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "ARSO METEO",
+     "website": "https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/avalanche/bulletin/"
+    }
+   },
+   "translations": {
+    "de": {
+     "avalancheActivity": {
+      "highlights": "Ziemlich viel Neuschnee auf den Gipfeln",
+      "comment": "Oberhalb der Schneefallgrenze kommt es zu natürlichen Lawinen aus trockenem, nicht verfestigtem Schnee, die überwiegend mittelgroß sein werden. Beim Überqueren von Schneeverwehungen kann eine einzelne Person eine mittelgroße Lawine aus verfestigtem Schnee auslösen."
+     },
+     "snowpackStructure": {
+      "comment": "Für diese Jahreszeit liegt in den Bergen nur wenig Schnee. Es gibt deutliche Unterschiede zwischen den Sonnen- und Schattenhängen. An den Sonnenhängen bleibt der Schnee dort liegen, wo er bereits früh in der Saison gefallen ist, also oberhalb von 2000 m. Weiter unten ist er größtenteils nicht mehr vorhanden. Eine Ausnahme bilden die Geröllhalden, in die der Schnee hineingeschoben oder hineingeweht wurde. An den Sonnenhängen liegt auf der Schneeoberfläche eine raue Kruste. An den Schattenhängen reicht der Schnee bis in tiefere Lagen und ist weitgehend abgefräst; stellenweise ist die Oberfläche durch Windeinwirkung verdichtet.\nAm Freitag wird tagsüber bis zu 30 cm Schnee fallen, der Wind wird Verwehungen bilden. Der Neuschnee wird stellenweise auf den Nordhängen auf eine nicht verfestigte, schwach verwehte Schneedecke fallen."
+     },
+     "weatherForecast": {
+      "comment": "In der ersten Hälfte der Nacht zum Freitag wird es überall bewölkt. Am Freitagmorgen kommt es zu Niederschlägen, oberhalb von 1600 m schneit es. Gegen Mittag wird die Schneefallgrenze auf 1800 m ansteigen. Es weht ein mäßiger Südwestwind, der am Nachmittag an Stärke zunimmt. Die Berge liegen in den Wolken."
+     },
+     "tendency": [
+      {
+       "highlights": "Der Schneefall wird anhalten, in der Nacht auf Samstag wird die Schneefallgrenze wieder etwas sinken, es wird noch ein halber Meter Schnee fallen. Die Lawinengefahr wird weiter zunehmen. Der Schneefall wird voraussichtlich auch am Sonntag anhalten, die Schneefallgrenze wird sich auf über 2000 m erheben. Die Lawinengefahr bleibt erhöht."
+      }
+     ],
+     "regions": {
+      "SI-3": "Steiner Alpen",
+      "SI-4": "Kamnik-Savinja-Alpen",
+      "SI-1": "Westliche Karawanken",
+      "SI-2": "Zentrale Karawanken"
+     }
+    },
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Quite a lot of fresh snow on the peaks",
+      "comment": "Above the snow line, avalanches of dry, unconsolidated snow will occur naturally; these will mostly be of medium size. When crossing snowdrifts, an individual may trigger a medium-sized avalanche of consolidated snow."
+     },
+     "snowpackStructure": {
+      "comment": "There is little snow in the mountains at this time of year. There are marked differences between the sunny and shaded slopes. On the sunny slopes, snow remains where it fell early in the season, i.e. above 2,000 metres. Lower down, it has mostly disappeared. The exception is in gullies, where snow has been blown or drifted in. On the sunny slopes, the top of the snowpack consists of rough, granular snow. On the north-facing slopes, the snow lies at lower altitudes and is largely compacted; in some places, the surface is hardened by the wind.\nOn Friday, up to 30 cm of snow will fall during the day, and the wind will form snowdrifts. In some places on the leeward slopes, the new snow will fall onto an unconsolidated, weakly compacted snowpack."
+     },
+     "weatherForecast": {
+      "comment": "During the early hours of Friday, it will become cloudy everywhere. On Friday morning, there will be precipitation; above 1,600 metres, it will snow. By midday, the snow line will rise to 1,800 metres. A moderate south-westerly wind will blow, strengthening in the afternoon. The mountains will be shrouded in cloud."
+     },
+     "tendency": [
+      {
+       "highlights": "Snowfall will continue; during the night leading into Saturday, the snow line will drop slightly again, and a further half a metre of snow is expected. The risk of avalanches will increase further. Snowfall is likely to continue on Sunday as well, with the snow line rising above 2,000 metres. The risk of avalanches will remain high."
+      }
+     ],
+     "regions": {
+      "SI-3": "Kamnik Alps",
+      "SI-4": "Savinja Alps and Carinthia",
+      "SI-1": "Western Karawanks",
+      "SI-2": "Central Karawanks"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "C'è parecchia neve fresca sulle cime",
+      "comment": "Al di sopra del limite della neve, si verificheranno valanghe naturali di neve asciutta e non compatta, per lo più di medie dimensioni. Attraversando i cumuli di neve, una persona può provocare una valanga di medie dimensioni di neve compatta."
+     },
+     "snowpackStructure": {
+      "comment": "In questo periodo c'è poca neve in montagna. Si notano notevoli differenze tra i versanti esposti al sole e quelli in ombra. Sui versanti esposti al sole la neve si mantiene dove è caduta all’inizio della stagione, ovvero sopra i 2000 m. A quote inferiori, per lo più non ce n’è più. Fanno eccezione i canaloni, nei quali la neve è stata trasportata o accumulata dal vento. Sui versanti esposti al sole, la superficie del manto nevoso è ricoperta da una crosta irregolare. Sui versanti in ombra la neve si estende fino a quote più basse ed è in gran parte smussata; in alcuni punti la superficie è compattata dall’azione del vento.\nVenerdì, durante il giorno, cadranno fino a 30 cm di neve e il vento formerà cumuli. La neve fresca cadrà in alcuni punti sui versanti esposti al vento su un manto nevoso non consolidato e poco compattato."
+     },
+     "weatherForecast": {
+      "comment": "Nella prima parte della notte di venerdì il cielo si coprirà ovunque. Venerdì mattina sono previste precipitazioni; al di sopra dei 1600 m nevicherà. A metà giornata il limite delle nevicate si innalzerà a 1800 m. Soffierà un vento moderato da sud-ovest, che nel pomeriggio si intensificherà. Le montagne saranno avvolte dalle nuvole."
+     },
+     "tendency": [
+      {
+       "highlights": "Le nevicate proseguiranno; nella notte tra venerdì e sabato il limite delle nevicate scenderà nuovamente di qualche metro e cadrà ancora mezzo metro di neve. Il pericolo di valanghe aumenterà ulteriormente. Le nevicate proseguiranno probabilmente anche domenica, con il limite delle nevicate che si innalzerà oltre i 2000 m. Il pericolo di valanghe rimarrà elevato."
+      }
+     ],
+     "regions": {
+      "SI-3": "Alpi di Kamnik",
+      "SI-4": "Alpi di Savinja e Carinzia",
+      "SI-1": "Caravanche occidentali",
+      "SI-2": "Caravanche centrali"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "NO-3035",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "sources": [
+  {
+   "id": "no-nve",
+   "name": "NVE",
+   "provider": "Norges vassdrags- og energidirektorat (Varsom)",
+   "website": "https://www.varsom.no",
+   "countries": [
+    "NO"
+   ],
+   "regions": [
+    "NO"
+   ],
+   "status": "ok",
+   "languages": [
+    "no",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "no",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
+     "status": "ok",
+     "bulletins": 72
+    },
+    {
+     "language": "en",
+     "format": "nve-json",
+     "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
+     "status": "ok",
+     "bulletins": 72
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "nve-474222",
+   "publicationTime": "2026-12-16T14:33:22Z",
+   "validTime": {
+    "startTime": "2026-12-16T23:00:00Z",
+    "endTime": "2026-12-17T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i bratt terreng der det ligger fokksnøflak. Det er generelt lite snø i regionen, og de fleste steder er det ikke skiføre.",
+   "regions": [
+    {
+     "regionID": "NO-3035",
+     "name": "Vest-Telemark"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Generelt lite snø og mildvær til topps begrenser skredfaren. Det anses ikke å være noe aktivt skredproblem i regionen. Det er mulig å finne skjermede le-områder med sammenhengende snøfelt enkelte steder i vestlige deler. Øst i regionen er det generelt for lite snø til at det utgjør noen skredfare."
+   },
+   "snowpackStructure": {
+    "comment": "Lite snø og svært begrenset skiføre i regionen."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in steep terrain with wind deposited snow. In general, there is not enough snow for skiing in the region.",
+     "avalancheActivity": {
+      "comment": "Generelt lite snø og mildvær til topps begrenser skredfaren. Det anses ikke å være noe aktivt skredproblem i regionen. Det er mulig å finne skjermede le-områder med sammenhengende snøfelt enkelte steder i vestlige deler. Øst i regionen er det generelt for lite snø til at det utgjør noen skredfare."
+     },
+     "snowpackStructure": {
+      "comment": "Lite snø og svært begrenset skiføre i regionen."
+     },
+     "regions": {
+      "NO-3035": "Vest-Telemark"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474333",
+   "publicationTime": "2026-12-17T14:29:27Z",
+   "validTime": {
+    "startTime": "2026-12-17T23:00:00Z",
+    "endTime": "2026-12-18T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Stort sett lite snø i regionen, men vær forsiktig i leområder som samler fokksnø. Husk at også små skred kan få store konsekvenser pga oppstikkende stein.",
+   "regions": [
+    {
+     "regionID": "NO-3035",
+     "name": "Vest-Telemark"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Generelt er det lite snø i terrenget. Det kommer nedbør som snø i kombinasjon med vind utover dagen. Det er mulig å finne skjermede le-områder med sammenhengende snøfelt enkelte steder. Det er disse områdene det er naturlig å søke som skiløper. Det er også her man kan finne ferske og ustabile fokksnøflak. Det finnes kantkorn ved bakken, men det anses ikke å være et aktivt skredproblem nå."
+   },
+   "snowpackStructure": {
+    "comment": "Lite snø og svært begrenset skiføre i regionen.\n\nKantkornet snø under skare ved bakken."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Generally thin snow cover, but be careful in areas with fresh wind deposited snow. Keep in mind that even small avalanches can have consequences if you fall into rocky terrain.",
+     "avalancheActivity": {
+      "comment": "Generelt er det lite snø i terrenget. Det kommer nedbør som snø i kombinasjon med vind utover dagen. Det er mulig å finne skjermede le-områder med sammenhengende snøfelt enkelte steder. Det er disse områdene det er naturlig å søke som skiløper. Det er også her man kan finne ferske og ustabile fokksnøflak. Det finnes kantkorn ved bakken, men det anses ikke å være et aktivt skredproblem nå."
+     },
+     "snowpackStructure": {
+      "comment": "Lite snø og svært begrenset skiføre i regionen.\n\nKantkornet snø under skare ved bakken."
+     },
+     "regions": {
+      "NO-3035": "Vest-Telemark"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-474370",
+   "publicationTime": "2026-12-17T14:29:27Z",
+   "validTime": {
+    "startTime": "2026-12-18T23:00:00Z",
+    "endTime": "2026-12-19T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Stort sett lite snø i regionen, men vær forsiktig i leområder som samler fokksnø. Husk at også små skred kan få store konsekvenser pga oppstikkende stein.",
+   "regions": [
+    {
+     "regionID": "NO-3035",
+     "name": "Vest-Telemark"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Generally thin snow cover, but be careful in areas with fresh wind deposited snow. Keep in mind that even small avalanches can have consequences if you fall into rocky terrain.",
+     "regions": {
+      "NO-3035": "Vest-Telemark"
+     }
+    }
+   }
+  }
+ ]
+}

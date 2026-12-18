@@ -1,0 +1,73 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "CZ-07",
+ "languages": [
+  "cs"
+ ],
+ "sources": [
+  {
+   "id": "cz-hs-cr",
+   "name": "HS CR",
+   "provider": "Horská služba ČR",
+   "website": "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved",
+   "countries": [
+    "CZ"
+   ],
+   "regions": [
+    "CZ"
+   ],
+   "status": "ok",
+   "languages": [
+    "cs"
+   ],
+   "documents": [
+    {
+     "language": "cs",
+     "format": "hscr-json",
+     "url": "https://www.horskasluzba.cz/cz/avalanche-json",
+     "status": "ok",
+     "bulletins": 3
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "hscr-4525",
+   "publicationTime": "2026-12-17T07:48:01Z",
+   "validTime": {
+    "startTime": "2026-12-17T07:48:01Z",
+    "endTime": "2026-12-18T07:48:01Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "CZ-07",
+     "name": "Beskydy"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Po poslední periodě sněžení kdy napadlo do 30cm nového sněhu se v Beskydech vytvořilo nebezpečí uvolnění sněhových desek a sněhových splazů. Nový sníh byl transportován a uložen silným SZ větrem do závětrných míst .Vlivem oteplení a následného prudkého ochlazení se ve sněhovém profilu nachází nestabilní vrstva hranatozrnitého sněhu a sněhových krupek.\nNebezpečná místa mohou být strmé svahy od 35st. blízko koryt a žlebů potoků.\nPro pohyb v těchto lokalitách doporučujeme mít lavinovou výbavu."
+   },
+   "lang": "cs",
+   "source": {
+    "provider": {
+     "name": "Horská služba ČR",
+     "website": "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "cz-hs-cr"
+    }
+   }
+  }
+ ]
+}

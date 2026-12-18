@@ -1,0 +1,82 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "GB-SCT-4",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "gb-sais",
+   "name": "SAIS",
+   "provider": "Scottish Avalanche Information Service",
+   "website": "https://www.sais.gov.uk",
+   "countries": [
+    "GB"
+   ],
+   "regions": [
+    "GB"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "sais-json",
+     "url": "https://www.sais.gov.uk/api?action=getForecast",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "sais-13565",
+   "publicationTime": "2026-12-17T18:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T18:00:00Z",
+    "endTime": "2026-12-18T18:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "GB-SCT-4",
+     "name": "Glencoe"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "The shallow snow cover will be well bonded and stable. Any new snow deposits, on the highest summits, will be wet snow and stability is expected to be good. The avalanche hazard will be Low."
+   },
+   "snowpackStructure": {
+    "comment": "Shallow snow pack, cloudy on the tops with some brighter spells in the morning. Winds approx 40 - 50 mph."
+   },
+   "weatherForecast": {
+    "comment": "Heavy rain overnight will turn to snow on the highest summits during daylight hours. The freezing level will fall to around 1000 metres. Strong Southerly winds will ease and become South-Westerly."
+   },
+   "weatherReview": {
+    "comment": "Light showers in the morning became more frequent in the afternoon, initially snow above 900 metres turning to rain at most levels later in the day. Strong South-South-Easterly winds. The freezing level rose above the summits."
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Scottish Avalanche Information Service",
+     "website": "https://www.sais.gov.uk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "gb-sais"
+    }
+   }
+  }
+ ]
+}

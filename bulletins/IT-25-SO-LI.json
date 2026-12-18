@@ -1,0 +1,128 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-17T17:53:39Z",
+ "region": "IT-25-SO-LI",
+ "languages": [
+  "en",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "it-25-so-li-alpsolut",
+   "name": "ALPSOLUT",
+   "provider": "ALPSOLUT for APT Livigno",
+   "website": "https://webview.livigno.eu/en/avalanche-bulletin",
+   "countries": [
+    "IT"
+   ],
+   "regions": [
+    "IT-25-SO-LI"
+   ],
+   "status": "ok",
+   "languages": [
+    "it",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "it",
+     "format": "livigno-html",
+     "url": "https://webview.livigno.eu/bollettino-valanghe",
+     "status": "ok",
+     "bulletins": 1
+    },
+    {
+     "language": "en",
+     "format": "livigno-html",
+     "url": "https://webview.livigno.eu/en/avalanche-bulletin",
+     "status": "ok",
+     "bulletins": 1
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "livigno-2026-12-17",
+   "publicationTime": "2026-12-17T16:30:00Z",
+   "validTime": {
+    "startTime": "2026-12-17T16:30:00Z",
+    "endTime": "2026-12-18T16:30:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IT-25-SO-LI",
+     "name": "Livigno"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ]
+    },
+    {
+     "problemType": "new_snow"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "A tutte le quote ed esposizioni, la neve nuova si deposita su strati deboli persistenti rendendo difficile l'individuazione delle zone più pericolose. Dove presenti vecchi accumuli da vento, le valanghe possono aumentare di dimensione. Sono possibili valanghe naturali di dimensione media. La visibilità scarsa renderà difficile la valutazione del pericolo. Sui pendii più ripidi, in quota, sono possibili piccoli scaricamenti di neve a debole coesione."
+   },
+   "snowpackStructure": {
+    "comment": "La nuova neve si depositerà su un manto rimaneggiato dal vento con nuovi accumuli soffici in formazione sui versanti settentrionali. I vecchi accumuli sono presenti dietro i cambi di pendenza soprattutto sui pendii meridionali. A tutte le quote, alla base sono presenti cristalli sfaccettati."
+   },
+   "travelAdvisory": {
+    "comment": "Le escursioni in quota sono sconsigliate. Prestare molta attenzione ai pendii ripidi a tutte le quote ed esposizioni e anche al passaggio sotto di essi. Prestare particolare attenzione alla linea del bosco, dove sono presenti i vecchi accumuli."
+   },
+   "weatherForecast": {
+    "comment": "Cielo coperto con nevicate persistenti, attesi 20-30 cm. Venti moderati da sud con temperature vicine a 0 °C."
+   },
+   "lang": "it",
+   "source": {
+    "provider": {
+     "name": "ALPSOLUT for APT Livigno",
+     "website": "https://webview.livigno.eu/en/avalanche-bulletin"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "it-25-so-li-alpsolut"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "comment": "At all elevations and aspects, new snow is deposited on persistent weak layers, making avalanche-prone locations difficult to identify. Avalanches may reach larger sizes where old wind slabs are present. Medium-sized natural avalanches are possible. Poor visibility will hamper avalanche danger assessment. On steeper slopes, in alpine, small dry loose snow avalanches are possible."
+     },
+     "snowpackStructure": {
+      "comment": "The new snow will settle on a wind-affected snowpack, with fresh, soft wind accumulations forming on north-facing slopes. Older accumulations are present below slope transitions, mainly on south-facing slopes. At all elevations, faceted crystals are present at the base of the snowpack."
+     },
+     "travelAdvisory": {
+      "comment": "Tours at high altitudes are not recommended. Exercise great caution on and below steep slopes at all elevations and aspects. Pay particular attention to the treeline, where old wind slabs are present."
+     },
+     "weatherForecast": {
+      "comment": "Overcast with persistent snowfall, 20-30 cm expected. Moderate southerly winds with temperatures close to 0 °C."
+     },
+     "regions": {
+      "IT-25-SO-LI": "Livigno"
+     }
+    }
+   }
+  }
+ ]
+}
