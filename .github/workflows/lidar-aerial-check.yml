@@ -1,0 +1,79 @@
+name: Data · Check LiDAR and aerial on Drive
+
+# Whether "Data · LiDAR and aerial import to Drive" has put every file of a
+# source on Drive: each file the source lists is there once and not empty, and,
+# with `sizes`, of the size the source serves (one HEAD per file, slow for
+# thousands). The run fails while a source is incomplete; the summary has a row
+# per source and the artifact every faulty name. `fix` deletes empty and
+# wrong-sized copies so the import's next run copies them again; missing files
+# and twins need only the import run again (workers/drive/complete.py).
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "What to check"
+        required: true
+        default: "All sources"
+        type: choice
+        options:
+          - "All sources"
+          - "Austria · BEV ALS DTM 1 m"
+          - "Czechia · ČÚZK DMR 5G"
+          - "Poland · GUGiK NMT 1 m LiDAR"
+          - "Czechia · ČÚZK DMR 5G → 2 m grid"
+          - "Poland · GUGiK NMT 1 m → grid"
+          - "Italy · Trentino and South Tyrol → 1 m grid"
+          - "Austria · BEV orthophoto 20 cm (aerial)"
+          - "Czechia · ČÚZK orthophoto (aerial)"
+      sizes:
+        description: "Compare each copied file's size with the source's (slow)"
+        required: false
+        default: false
+        type: boolean
+      fix:
+        description: "Delete empty and wrong-sized copies, so the import copies them again"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Every file on Drive
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
+      DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
+      DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
+      DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+      DRIVE_REFRESH_2: ${{ secrets.DRIVE_REFRESH_2 }}
+      DRIVE_REFRESH_3: ${{ secrets.DRIVE_REFRESH_3 }}
+      ROOT: ${{ vars.DEM_DRIVE_ROOT || '1ijMMNA52eyZlNzbYgDyntKF3f2ReQama' }}
+      AERIAL_ROOT: ${{ vars.AERIAL_DRIVE_ROOT || '1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam' }}
+      SOURCE: ${{ inputs.source }}
+      SIZES: ${{ inputs.sizes }}
+      FIX: ${{ inputs.fix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check every source's files on Drive
+        run: |
+          set -euo pipefail
+          flags=()
+          if [ "$SIZES" = true ]; then flags+=(--sizes); fi
+          if [ "$FIX" = true ]; then flags+=(--fix); fi
+          python3 workers/drive/complete.py --source="$SOURCE" --root="$ROOT" --aerial-root="$AERIAL_ROOT" \
+            --summary="$GITHUB_STEP_SUMMARY" --lists=faulty "${flags[@]}"
+
+      - name: Keep the faulty names
+        if: ${{ failure() && hashFiles('faulty/*.txt') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: faulty-files
+          path: faulty/
+          retention-days: 14
