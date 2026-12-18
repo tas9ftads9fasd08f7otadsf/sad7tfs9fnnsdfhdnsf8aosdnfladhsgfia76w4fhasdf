@@ -183,6 +183,15 @@ class Main(unittest.TestCase):
         self.assertIn("- Missing: b.zip, c.zip, d.zip, e.zip", text)
         self.assertIn("::group::T: 4 files to copy\nb.zip\nc.zip\nd.zip\ne.zip\n::endgroup::", log)
 
+    def test_all_skips_a_source_nobody_reads(self):
+        # 732 the raw Polish sheets aren't needed, so they don't keep "All sources" red
+        self.assertFalse(raw.source_or_die("poland").wanted)
+        code, text, _ = self.run_main((source(), source("u", wanted=False)), [n for n, _ in FILES], ["--source=all"])
+        self.assertEqual(code, 0)
+        self.assertNotIn("| U |", text)
+        code, _, _ = self.run_main((source(), source("u", wanted=False)), ["a.zip"], ["--source=u"])
+        self.assertEqual(code, 1)
+
     def test_one_source_by_label(self):
         # 731 a label from the dropdown checks that source alone
         code, text, _ = self.run_main((source(), source("u")), [n for n, _ in FILES], ["--source=U"])

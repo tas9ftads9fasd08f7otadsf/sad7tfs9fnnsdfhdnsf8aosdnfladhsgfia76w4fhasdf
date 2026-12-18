@@ -97,6 +97,28 @@ class Streams(unittest.TestCase):
         self.assertEqual(src.streams, 16)
         self.assertEqual(raw.source_or_die("austria-aerial").streams, 4)
 
+    def test_czech_aerial_runs_are_short(self):
+        # 732 a run of ~100 sheets, not 500, so a slow source never nears the job's time limit
+        self.assertEqual(raw.source_or_die("czechia-aerial").stream_bytes, 6_000_000_000)
+
+    def test_sizes_are_asked_only_up_to_the_batch(self):
+        # 732 a HEAD to ČÚZK takes seconds, so 500 of them for a 100-sheet batch wasted minutes
+        names = [f"s{i}.zip" for i in range(200)]
+        urls = {n: "u/" + n for n in names}
+        asked = []
+
+        def size_of(url):
+            asked.append(url)
+            return 10
+
+        with mock.patch.object(raw, "remote_size", size_of):
+            got = raw.sized(names, urls, 50)
+        self.assertEqual(len(asked), raw.JOBS * 4)
+        self.assertEqual(got[0], ("s0.zip", "u/s0.zip", 10))
+        with mock.patch.object(raw, "remote_size", size_of):
+            self.assertEqual(len(raw.sized(names, urls, 10**9)), 200)
+        self.assertEqual(raw.sized([], {}, 5), [])
+
     def test_copy_streams_the_sources_count(self):
         # 732 the copy opens as many streams as the source asks for
         src = raw.Source("a", "A", "Aland", ("P",), list, 4, 24, "n", kind="aerial", stream_bytes=100, streams=9)
