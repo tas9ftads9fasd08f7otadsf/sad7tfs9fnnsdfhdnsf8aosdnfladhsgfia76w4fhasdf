@@ -1836,7 +1836,18 @@ bunky ako COG; výšky zostávajú (Bpv, PL-EVRF2007).
 Nová krajina je adaptér v `workers/drive/`, ktorý vráti zoznam `(meno, URL)`
 (ako [`austria.py`](drive/austria.py) či [`czech.py`](drive/czech.py)), záznam
 v `SOURCES` v [`raw.py`](drive/raw.py) a jej popis v ponuke `source`
-workflowu.
+workflowu aj kontroly nižšie.
+
+**Je všetko stiahnuté?** Povie workflow *Data · Check LiDAR and aerial on Drive*
+([`complete.py`](drive/complete.py)): pre každý zdroj (alebo jeden vybraný)
+porovná zoznam súborov zo zdroja s priečinkom na Drive a v súhrne ukáže riadok
+so stĺpcami očakávané / celé / chýbajú / dvakrát / prázdne / iná veľkosť / navyše.
+Beh **zlyhá, kým niektorý zdroj nie je celý**; mená všetkých chybných súborov
+sú v logu behu (súhrn ukáže prvých 20). Voľba `sizes` porovná veľkosť každej kópie so zdrojom
+(HEAD na súbor, pri tisícoch listov pomalé), `fix` zmaže prázdne kópie a kópie
+inej veľkosti, aby ich import skopíroval znova. Chýbajúce súbory a dvojičky
+doplní nové spustenie importu. Priečinok, ktorý import ešte nevytvoril, kontrola
+nevytvára.
 
 #### Ako to dopadlo: z GitHub runnera sa k ÚGKK dostať nedá
 
