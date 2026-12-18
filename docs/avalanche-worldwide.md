@@ -18,12 +18,23 @@ napísané); odkazy na zdroje sú v §7.
 | zdroj | v behu | príčina | čo s tým |
 |---|---|---|---|
 | `at-03-lwd-niederosterreich`, `at-04-lwd-oberosterreich` | `failed`, 404 | sezóna nezačala: `latest` neexistuje, archív z marca 2026 áno | **hotové**: `out-of-season`, nie `failed` (AWW-003C, #669) |
-| `es-ar-centro-de-aludes-de-aragon` | `partial` | outline sľubuje 7 jazykov, Aragón dáva len `en`, `es`, `fr` | **hotové**: `outline.py` nechá len jazyky, ktoré odpovedajú (AWW-001C, #664) |
+| `es-ar-aludes-aragon-gobierno-aragon` (do 2026-12-18 `es-ar-centro-de-aludes-de-aragon`) | `partial` | outline sľubuje 7 jazykov, Aragón dáva len `en`, `es`, `fr` | **hotové**: `outline.py` nechá len jazyky, ktoré odpovedajú (AWW-001C, #664) |
 | `it-25-so-li-aineva` | `failed`, 404 | AINEVA pre Livigno CAAML nedáva; Livigno má ALPSOLUT | **hotové**: do `unsupported` s dôvodom (AWW-001C, #664) |
 | `es-aemet` | `failed` | mimo sezóny vracia oznam bez stupňa (742 B) | **hotové**: ako AT-03 (#669) |
 | `ua-ukrhmc` | `ok`, 0 bulletinov | `_attns-snigo.json` má `"UPD":"23.12.2024"`: feed stojí dva roky | **nahlásené**: `staleSince` 2024-12-23 a `::warning::` (#669). Stránka `meteo.gov.ua/ua/Sniholavinni-poperedzhennya` už číta `_attns-snigolav.json` (`UPD` 2026-09-01, 2026-12-10 prázdny `OBJ`): prepnúť naň, keď v ňom budú dáta |
 | `is-imo` | `ok`, 0 bulletinov | XML má `update_time` 2025-12-15: stojí rok, IMO na webe varuje ďalej | **nahlásené**: `staleSince` 2025-12-15 (#669). Nové API: `gottvedur.is/api/avalanche/forecast/timeline` (JSON za webom, neopísané): 3 dni, 5 regiónov (SV, VN, TN, EY, AF), stupeň slovom (`Stable`…), nie číslom EAWS; nový `format` po overení stupnice |
 | Météo-France | `unsupported` | `rwg.meteofrance.com` bez kľúča 401 | oficiálne API `DPBRA` s kľúčom zadarmo (AWW-006C) |
+
+Strážca API (`watch.py`) 2026-12-17 nahlásil tri zmeny, overené 2026-12-18 (#730):
+
+| zdroj | čo nahlásil | príčina | čo s tým |
+|---|---|---|---|
+| ES-AR | `new` + `gone` | outline premenoval službu na „Aludes Aragón, Gobierno Aragón“, API to isté | `outline.py` prepísal meno aj `id` na `es-ar-aludes-aragon-gobierno-aragon` |
+| `pl-12-tatrzanskie-opr` | `changed` | TOPR dáva aj JSON `caaml_{lang}_{date}.json`, nie je to CAAML v6: holý zoznam, `bulletinId`, vlastné regióny `CAAML_PLTAT01/02`, čas bez zóny, dnešný súbor až večer | API zapísané v `api`; číta sa ďalej `topr-html`, ktoré funguje |
+| `es-aemet` | `unreadable` | `p18tarn1.xml` už nie je bulletin, len odkaz na stránku: Aragón vydáva Aludes Aragón (CAAML, ES-AR), Katalánsko ICGC (`p18tcat1.xml` rovnako). AEMET svoj text dáva v `p18tnav1.xml` (Pirineo navarro y aragonés; teraz oznam o konci sezóny z 2026-05-04) | zdroj číta `p18tnav1.xml` |
+
+`outline.py` pri tom bral `api` aj zdrojom, ktoré outline nepozná (`ge-`, `us-`, `nz-`): také si ho
+teraz nechajú.
 
 Chyba v behu dnes zmizne v súhrne; ticho stojaci feed (UA, IS) nevidno vôbec, lebo
 „0 bulletinov“ je pre `collect.py` úspech.
