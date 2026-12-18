@@ -1766,7 +1766,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Poland · GUGiK NMT 1 m → grid | 161 buniek 50 km v EPSG:3035, `PL_NMT_CRS3035RES50000mN…E….tif` | `<koreň>/Poland/NMT 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Italy · Trentino and South Tyrol → 1 m grid | 13 buniek 50 km v EPSG:3035, `IT_DTM_CRS3035RES50000mN…E….tif`; Trentino 0,5 m (CC BY 4.0), Južné Tirolsko 2,5 m a 0,5 m v obciach (CC0) | `<koreň>/Italy/DTM 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Austria · BEV orthophoto 20 cm (aerial) | 32 mozaík RGB (GeoTIFF, JPEG v dlaždiciach) po 4–27 GB, najnovší let každého bloku 2021–2024, EPSG:31254–31256, CC BY 4.0, ~490 GB | `<koreň snímok>/Austria/BEV DOP 20 cm/` | ≤ 80 GB, prúdom |
-| Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 500 súborov, ≤ 40 GB, prúdom |
+| Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 500 súborov, ≤ 40 GB na runner, 16 prúdov, `parallel` runnerov |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1812,6 +1812,13 @@ Zdroj `… grid` stavia v jednom behu `parallel` buniek naraz (vstup, 1–10,
 predvolene 4), každú na vlastnom runneri: runner *i* vezme *i*-tu bunku, ktorá
 na Drive chýba. Spadnutý runner nezastaví ostatné; opakovanie behu postaví len
 to, čo na Drive stále chýba. Ďalší beh spustí až posledný job, keď skončia všetky.
+
+Letecké snímky (`… (aerial)`) idú tiež na `parallel` runneroch: runner *i* vezme
+každý *n*-tý chýbajúci súbor a *n*-tinu toho, čo účty dnes ešte zoberú. ČÚZK
+dáva jednému spojeniu len ~0,5 MB/s (namerané 18. 12. 2026), ale veľa spojení naraz
+zvládne, preto český zdroj prúdi 16 súborov naraz na runner; so 4 prúdmi na
+jednom runneri by 975 GB trvalo asi týždeň. Reťaz tu skončí až beh, ktorý
+nenájde nič chýbajúce, lebo runner nevie, čo ostatným ostalo za limitom bajtov.
 
 Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto. Beh
 vezme súbory, ktoré Drive nemá práve raz, stiahne ich s nadväzovaním, nahrá a
