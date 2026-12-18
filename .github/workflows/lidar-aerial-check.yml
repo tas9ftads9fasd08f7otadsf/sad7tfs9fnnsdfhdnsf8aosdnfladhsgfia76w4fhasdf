@@ -7,6 +7,7 @@ name: Data · Check LiDAR and aerial on Drive
 # per source and the log every faulty name. `fix` deletes empty and
 # wrong-sized copies so the import's next run copies them again; missing files
 # and twins need only the import run again (workers/drive/complete.py).
+# "All sources" skips a source nothing reads from Drive (the raw Polish sheets).
 
 on:
   workflow_dispatch:
