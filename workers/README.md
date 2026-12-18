@@ -1766,7 +1766,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Poland · GUGiK NMT 1 m → grid | 161 buniek 50 km v EPSG:3035, `PL_NMT_CRS3035RES50000mN…E….tif` | `<koreň>/Poland/NMT 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Italy · Trentino and South Tyrol → 1 m grid | 13 buniek 50 km v EPSG:3035, `IT_DTM_CRS3035RES50000mN…E….tif`; Trentino 0,5 m (CC BY 4.0), Južné Tirolsko 2,5 m a 0,5 m v obciach (CC0) | `<koreň>/Italy/DTM 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Austria · BEV orthophoto 20 cm (aerial) | 32 mozaík RGB (GeoTIFF, JPEG v dlaždiciach) po 4–27 GB, najnovší let každého bloku 2021–2024, EPSG:31254–31256, CC BY 4.0, ~490 GB | `<koreň snímok>/Austria/BEV DOP 20 cm/` | ≤ 80 GB, prúdom |
-| Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 500 súborov, ≤ 40 GB, prúdom |
+| Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 6 GB (~100 listov) na runner, 16 prúdov, `parallel` runnerov |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1813,6 +1813,15 @@ predvolene 4), každú na vlastnom runneri: runner *i* vezme *i*-tu bunku, ktor�
 na Drive chýba. Spadnutý runner nezastaví ostatné; opakovanie behu postaví len
 to, čo na Drive stále chýba. Ďalší beh spustí až posledný job, keď skončia všetky.
 
+Letecké snímky (`… (aerial)`) idú tiež na `parallel` runneroch: runner *i* vezme
+každý *n*-tý chýbajúci súbor a *n*-tinu toho, čo účty dnes ešte zoberú. ČÚZK
+dáva jednému spojeniu len ~0,5 MB/s (namerané 18. 12. 2026), ale veľa spojení naraz
+zvládne, preto český zdroj prúdi 16 súborov naraz na runner; so 4 prúdmi na
+jednom runneri by 975 GB trvalo asi týždeň. Beh berie len ~100 listov (6 GB),
+aby skončil do pol hodiny a spadnutý beh stál málo; veľkosť zo zdroja (HEAD)
+sa pýta len pre súbory, ktoré sa do behu zmestia. Reťaz tu skončí až beh, ktorý
+nenájde nič chýbajúce, lebo runner nevie, čo ostatným ostalo za limitom bajtov.
+
 Prvý krok overí prihlásenie, právo zapisovať do priečinka a voľné miesto. Beh
 vezme súbory, ktoré Drive nemá práve raz, stiahne ich s nadväzovaním, nahrá a
 každý overí veľkosťou zo zdroja a md5 stiahnutého súboru; kópiu, ktorá
@@ -1847,7 +1856,8 @@ sú v logu behu (súhrn ukáže prvých 20). Voľba `sizes` porovná veľkosť k
 (HEAD na súbor, pri tisícoch listov pomalé), `fix` zmaže prázdne kópie a kópie
 inej veľkosti, aby ich import skopíroval znova. Chýbajúce súbory a dvojičky
 doplní nové spustenie importu. Priečinok, ktorý import ešte nevytvoril, kontrola
-nevytvára.
+nevytvára. „All sources“ vynechá surové poľské listy (`wanted=False`): mriežka
+Poľska si ich sťahuje sama, z Drive ich nič nečíta.
 
 #### Ako to dopadlo: z GitHub runnera sa k ÚGKK dostať nedá
 

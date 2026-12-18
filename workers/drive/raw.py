@@ -63,6 +63,10 @@ class Source:
     kind: str = "lidar"
     # bytes one run copies of a source streamed straight to Drive; 0 copies through the disk
     stream_bytes: int = 0
+    # files streamed at once; a source serving each connection slowly needs many
+    streams: int = 4
+    # in "All sources" of the completeness check; a source nobody reads leaves it out
+    wanted: bool = True
 
 
 # a new country is an adapter listing `(name, url)` and an entry here
@@ -98,6 +102,8 @@ SOURCES = (
         200_000_000,
         1_900_000_000_000,
         "GUGiK NMT 1 m from laser scanning, free to use",
+        # the Polish grid downloads these sheets itself, so nothing reads them from Drive
+        wanted=False,
     ),
     Source(
         "czechia-grid",
@@ -155,7 +161,10 @@ SOURCES = (
         1_000_000_000_000,
         "ČÚZK Ortofoto ČR, JPEG map sheets in S-JTSK, CC BY 4.0 (© ČÚZK)",
         kind="aerial",
-        stream_bytes=40_000_000_000,
+        # a run of ~100 sheets ends in under half an hour, so a failure costs little
+        stream_bytes=6_000_000_000,
+        # ČÚZK serves a connection at ~0.5 MB/s, but many of them at once
+        streams=16,
     ),
 )
 
@@ -165,8 +174,6 @@ MAX_BYTES = 12_000_000_000
 CHUNK = 8 * 1024 * 1024
 TRIES = 6
 JOBS = 8
-# a stream holds one 32 MiB upload block in memory
-STREAMS = 4
 
 
 def log(msg):
@@ -357,6 +364,21 @@ def copies_in(files):
     return out
 
 
+def sized(names, urls, budget):
+    """`(name, url, size)` of the head of `names` past `budget`, sizes asked a few at a time."""
+    # a HEAD to a slow source takes seconds, so files beyond the batch aren't asked
+    out, total, step = [], 0, JOBS * 4
+    with ThreadPoolExecutor(JOBS) as heads:
+        for i in range(0, len(names), step):
+            part = names[i : i + step]
+            for name, size in zip(part, heads.map(lambda n: remote_size(urls[n]), part)):
+                out.append((name, urls[name], size))
+                total += size
+            if total > budget:
+                break
+    return out
+
+
 def plan(names, copies, max_files):
     """The next names Drive lacks (or holds twice), and how many it lacks in all."""
     missing = [n for n in names if len(copies.get(n, [])) != 1]
@@ -496,8 +518,8 @@ def folder_writable(account, fid):
 
 def do_next(args):
     src = source_or_die(args.source)
-    if args.shards > 1 and not src.build:
-        raise SystemExit(f"::error::{src.label} is copied by one runner; only a grid builds on several.")
+    if args.shards > 1 and not (src.build or src.stream_bytes):
+        raise SystemExit(f"::error::{src.label} is copied by one runner; a grid or a stream runs on several.")
     pool = pool_or_die()
     creds = pool.accounts[0].creds
     fid = target(creds, src, root_of(src, args))
@@ -506,7 +528,7 @@ def do_next(args):
         log(line)
     files = src.files()
     urls = dict(files)
-    todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files)
+    todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files * args.shards)
     covered, mine = None, todo
     if src.build:
         # a built file has no size until it is built; each runner of the run takes its own cells
@@ -516,10 +538,12 @@ def do_next(args):
         batch = [(n, "", 0) for n in mine] if room >= src.largest else []
         covered = args.shards * src.per_run
     else:
-        with ThreadPoolExecutor(JOBS) as pool:
-            sizes = list(pool.map(lambda n: remote_size(urls[n]), todo))
+        # streaming runners split the files and today's room; what a byte cut leaves, the next run takes
+        mine = todo[args.shard :: args.shards]
+        if args.shards > 1:
+            covered, room = 0, room // args.shards
         budget = min(src.stream_bytes or args.max_bytes, room)
-        batch = [b for b in cut([(n, urls[n], s) for n, s in zip(todo, sizes)], budget) if b[2] <= room]
+        batch = [b for b in cut(sized(mine, urls, budget), budget) if b[2] <= room]
     runner = f", runner {args.shard + 1} of {args.shards}" if args.shards > 1 else ""
     log(
         f"{src.label}: {len(files)} files, {left} not on Drive{runner}, this run copies {len(batch)} "
@@ -545,7 +569,7 @@ def do_copy(args):
     t0, sent = time.time(), []
     if src.stream_bytes:
         failed, full = 0, 0
-        with ThreadPoolExecutor(STREAMS) as streams:
+        with ThreadPoolExecutor(src.streams) as streams:
             jobs = [(item[0], streams.submit(stream, pool, src, fid, item)) for item in batch]
             for i, (name, job) in enumerate(jobs, 1):
                 # a file that fails leaves the others to finish and be checked
@@ -633,7 +657,7 @@ def main(argv=None):
     ap.add_argument("--output", default="", help="the file key=value lines for the workflow go to")
     ap.add_argument("--out", default="dl")
     ap.add_argument("--shard", type=int, default=0, help="with --next, this runner's place in the run, from 0")
-    ap.add_argument("--shards", type=int, default=1, help="with --next, how many runners build at once")
+    ap.add_argument("--shards", type=int, default=1, help="with --next, how many runners build or stream at once")
     args = ap.parse_args(argv)
     if args.max_files < 1 or args.max_bytes < 1:
         raise SystemExit("::error::--max-files and --max-bytes must be at least 1.")

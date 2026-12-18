@@ -14,7 +14,8 @@ name: Data · LiDAR and aerial import to Drive
 # next run. Running it again carries on where Drive ends. A `… grid` source
 # builds 50 km EPSG:3035 cells from Czech points, Polish or Italian sheets, laid
 # out like Austria's tiles, so builds read every country the same way; a run
-# builds `parallel` of them at once, each on a runner of its own.
+# builds `parallel` of them at once, each on a runner of its own; aerial photos
+# stream on `parallel` runners too, each taking its share of the files.
 
 on:
   workflow_dispatch:
@@ -39,7 +40,7 @@ on:
         default: true
         type: boolean
       parallel:
-        description: "Grid cells built at once, each on its own runner (1–10)"
+        description: "Runners at once for a grid or aerial photos (1–10)"
         required: false
         default: "4"
         type: string
@@ -62,7 +63,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # a grid's cells are built on several runners at once, one each; a copied source keeps one
+  # a grid's cells and aerial photos go on several runners at once; a copied source keeps one
   plan:
     name: Runners
     if: ${{ vars.DEM_DRIVE_STOP != 'true' }}
@@ -76,11 +77,11 @@ jobs:
         id: n
         env:
           PARALLEL: ${{ inputs.parallel }}
-          GRID: ${{ endsWith(inputs.source, 'grid') }}
+          SPLIT: ${{ endsWith(inputs.source, 'grid') || endsWith(inputs.source, '(aerial)') }}
         run: |
           set -euo pipefail
           N=1
-          if [ "$GRID" = true ]; then
+          if [ "$SPLIT" = true ]; then
             N="${PARALLEL:-4}"
             case "$N" in
               [1-9]|10) ;;

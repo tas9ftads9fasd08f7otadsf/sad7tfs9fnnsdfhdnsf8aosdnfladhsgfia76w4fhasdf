@@ -174,7 +174,7 @@ def main(argv=None):
     ap.add_argument("--summary", default="", help="the Markdown file the table is added to")
     args = ap.parse_args(argv)
     every = args.source.strip().lower() in ("all", "all sources")
-    sources = raw.SOURCES if every else (raw.source_or_die(args.source),)
+    sources = [s for s in raw.SOURCES if s.wanted] if every else (raw.source_or_die(args.source),)
     pool = raw.pool_or_die()
     reports = []
     for src in sources:
