@@ -147,6 +147,58 @@ class Outline(unittest.TestCase):
         with self.assertRaises(SystemExit):
             outline.microregions(["SK-01", "SK-99"])
 
+    def test_a_range_is_cut_to_its_own_model(self):
+        # 734 karwendel ends where BEV does, the tatras where DMR 5.0 does
+        settings = {
+            "defaults": {"shading_source": "dmr5"},
+            "maps": {
+                "mountains": {
+                    "settings": {"shading_source": "sonny"},
+                    "ranges": {
+                        "own": {"settings": {"shading_source": "bev"}},
+                        "category": {"settings": {}},
+                        "bare": {},
+                    },
+                }
+            },
+        }
+        cases = [("its own", "own", settings, "bev"), ("its category's", "category", settings, "sonny")]
+        bare = {"defaults": {"shading_source": "dmr35"}, "maps": {"mountains": {"ranges": {"bare": {}}}}}
+        cases += [("the defaults'", "bare", bare, "dmr35"), ("none anywhere", "bare", {}, outline.MODEL)]
+        for name, key, given, want in cases:
+            with self.subTest(name):
+                self.assertEqual(outline.model_of(key, given), want)
+        self.assertEqual((outline.model_of("karwendel-west"), outline.model_of("pieniny")), ("bev", "dmr5"))
+
+    def test_each_model_is_fetched_once_and_none_without_coverage(self):
+        # 734 two ranges of one model fetch its border once; a model naming none has none
+        settings = {"sources": {"dem": {"bev": {"coverage_osm": 16239}, "sonny": {}}}}
+        cache = {}
+        with mock.patch.object(outline, "fetch", return_value={"type": "Polygon"}) as fetch:
+            for model in ("bev", "bev", "sonny", "unknown"):
+                outline.coverage_of(model, cache, settings)
+        fetch.assert_called_once_with(16239)
+        self.assertEqual(cache, {"bev": {"type": "Polygon"}, "sonny": None, "unknown": None})
+
+    def test_main_cuts_each_range_to_its_model(self):
+        # 734 a run over both countries writes each edge with the model it was cut to
+        written = {}
+        with (
+            mock.patch.object(outline, "coverage_of", side_effect=lambda model, cache: model),
+            mock.patch.object(outline, "shaped", side_effect=lambda key, m, a, cov, model: (cov, model)),
+            mock.patch.object(outline, "write", side_effect=lambda key, data, model: written.update({key: data})),
+            mock.patch("sys.argv", ["outline.py", "--mountain=karwendel-ost"]),
+        ):
+            outline.main()
+        self.assertEqual(written, {"karwendel-ost": ("bev", "bev")})
+
+    def test_a_box_kept_names_its_model(self):
+        # 734 the line says which model holds the box
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(outline, "OUTLINES", tmp):
+            with redirect_stdout(io.StringIO()) as out:
+                outline.write("r", None, "bev")
+        self.assertIn("r: its box, wholly inside bev", out.getvalue())
+
     def test_old_ranges_lose_their_outlines(self):
         # 665 belianske tatry, pieniny and the whole ranges are no longer built
         with tempfile.TemporaryDirectory() as tmp:
@@ -188,6 +240,9 @@ class Microregions(unittest.TestCase):
                 "lucanska-mala-fatra": "SK-08",
                 "slovensky-raj": None,
                 "pieniny": None,
+                # 734 tirol's two halves of the karwendel
+                "karwendel-west": "AT-07-04-01",
+                "karwendel-ost": "AT-07-04-02",
             },
         )
         for key, named in ids.items():
@@ -215,26 +270,32 @@ class Microregions(unittest.TestCase):
     @needs("shapely")
     def test_the_outlines_are_the_vendored_regions(self):
         # 679 each EAWS range's edge is its vendored micro-region, cut to its box and the model
+        # 734 on a national border it loses slivers, up to ~400 m where EAWS and OSM draw it apart
         from shapely.geometry import shape  # noqa: PLC0415
 
         shapes = {
             f["properties"]["id"]: shape(f["geometry"])
-            for f in outline.read(outline.MICROREGIONS.format(country="SK"))["features"]
+            for country in ("SK", "AT")
+            for f in outline.read(outline.MICROREGIONS.format(country=country))["features"]
         }
         for key, entry in self.ranges.items():
             if not entry.get("eaws"):
                 continue
             with self.subTest(key):
                 edge, eaws = shape(self.outline(key)["geometry"]), shapes[entry["eaws"]]
+                lost = eaws.difference(edge)
                 self.assertLess(edge.difference(eaws).area, 1e-6, "nothing outside the micro-region")
-                self.assertLess(eaws.difference(edge).area, 1e-4 * eaws.area, "all but the model's coverage")
+                self.assertLess(lost.area, 2e-3 * eaws.area, "all but the model's coverage")
+                self.assertTrue(edge.boundary.buffer(0.005).contains(lost), "lost only along its edge")
 
     def test_the_names_are_the_eaws_names(self):
         # 679 a range is named as the EAWS names its micro-region (its dash typeset as ours)
-        with open(os.path.join(outline.EAWS, "sk-names.json"), encoding="utf-8") as f:
-            names = json.load(f)
+        # 734 in its country's names file, tirol's in german
         for key, entry in self.ranges.items():
             if entry.get("eaws"):
+                country = entry["eaws"].split("-")[0].lower()
+                with open(os.path.join(outline.EAWS, f"{country}-names.json"), encoding="utf-8") as f:
+                    names = json.load(f)
                 with self.subTest(key):
                     self.assertEqual(self.areas[entry["area"]]["name"], names[entry["eaws"]].replace(" - ", " – "))
 
@@ -244,11 +305,13 @@ class Microregions(unittest.TestCase):
             source = json.load(f)
         self.assertEqual(source["license"], "CC0 1.0")
         self.assertEqual(source["license_url"], "https://creativecommons.org/publicdomain/zero/1.0/")
-        path = os.path.join(outline.EAWS, "SK_micro-regions.geojson.json")
         import hashlib  # noqa: PLC0415
 
-        with open(path, "rb") as f:
-            self.assertEqual(hashlib.sha256(f.read()).hexdigest(), source["sha256"]["SK_micro-regions.geojson.json"])
+        # 734 tirol's file beside slovakia's, each with its digest
+        for name in ("SK_micro-regions.geojson.json", "AT_micro-regions.geojson.json"):
+            with open(os.path.join(outline.EAWS, name), "rb") as f:
+                self.assertEqual(hashlib.sha256(f.read()).hexdigest(), source["sha256"][name], name)
+        self.assertTrue(source["AT"]["source"].endswith("/AT-07_micro-regions.geojson.json"))
         credit = worker("lib/map_settings.py").credits()["eaws"]
         self.assertEqual((credit["license"], credit["license_url"]), (source["license"], source["license_url"]))
         self.assertIn(source["fetched"], credit["work"])

@@ -156,6 +156,17 @@ class Vendored(unittest.TestCase):
         self.assertEqual(source["sha256"]["SK_micro-regions_elevation.geojson.json"], digest)
         self.assertTrue(source["elevation"].endswith("/SK_micro-regions_elevation.geojson.json"))
 
+    def test_tirols_bands_are_what_source_json_says(self):
+        # 734 karwendel's bands come from tirol's file, vendored under austria's code
+        with open(os.path.join(EAWS, "source.json"), encoding="utf-8") as f:
+            source = json.load(f)
+        name = "AT_micro-regions_elevation.geojson.json"
+        with open(os.path.join(EAWS, name), "rb") as f:
+            self.assertEqual(source["sha256"][name], hashlib.sha256(f.read()).hexdigest())
+        self.assertTrue(source["AT"]["elevation"].endswith("/AT-07_micro-regions_elevation.geojson.json"))
+        bands = avalanche.bands("AT-07-04-02")["features"]
+        self.assertEqual(sorted(b["properties"]["elevation"] for b in bands), ["high", "low"])
+
 
 class Manifest(unittest.TestCase):
     def site(self, bands):

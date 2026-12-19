@@ -47,6 +47,9 @@ class RangeKeyTests(unittest.TestCase):
         cases = [
             ("a micro-region", "SK-01", 0),
             ("a sub-region", "AT-07-12", 0),
+            # 734 karwendel west is a micro-region's half
+            ("a sub-region's half", "AT-07-04-01", 0),
+            ("four levels", "AT-07-04-01-01", 1),
             ("lower case", "sk-01", 1),
             ("no number", "SK", 1),
             ("three digits", "SK-001", 1),

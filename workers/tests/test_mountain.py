@@ -126,7 +126,9 @@ class Registry(unittest.TestCase):
             if key.startswith("_"):
                 continue
             got, _ = opts.resolve(settings, regions, mountain=key)
-            self.assertEqual((got["contour_interval"], got["contour_source"]), ("5", "dmr5"), key)
+            # 734 from its country's LiDAR: DMR 5.0 in slovakia, BEV in austria
+            model = {"SK": "dmr5", "AT": "bev"}[registry("mountains")[key]["countries"][0]]
+            self.assertEqual((got["contour_interval"], got["contour_source"]), ("5", model), key)
 
     def test_only_the_high_tatras_take_photos_to_z18(self):
         opts = worker("plan/options.py")
@@ -272,10 +274,12 @@ class Plan(unittest.TestCase):
         )
 
     def test_every_range_names_its_countries_and_extracts(self):
+        # 734 the country it is mostly made of is among them, austria's as slovakia's
+        regions = registry("regions")
         for key, entry in registry("mountains").items():
             if key.startswith("_"):
                 continue
-            self.assertIn("SK", entry["countries"], key)
+            self.assertIn(regions[entry["country"]]["iso"], entry["countries"], key)
             self.assertEqual(len(entry["osm"]), len(entry["countries"]), key)
 
 
