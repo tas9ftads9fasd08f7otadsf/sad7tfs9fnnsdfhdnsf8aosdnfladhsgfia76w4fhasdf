@@ -514,10 +514,16 @@ jobs:
           KEY: ${{ needs.plan.outputs.key }}
           SOURCE: ${{ fromJSON(needs.plan.outputs.opt_aerial_sources)[matrix.season] }}
           MAXZOOM: ${{ needs.plan.outputs.opt_aerial_maxzoom }}
+          # a source with `drive` is warped from its mosaics in this folder (aerial-drive.py)
+          AERIAL_DRIVE_ROOT: ${{ vars.AERIAL_DRIVE_ROOT || '1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam' }}
         run: |
           set -euo pipefail
           python3 -c 'import pmtiles, PIL' 2>/dev/null \
             || python3 -m pip install --quiet --break-system-packages pmtiles pillow
+          if python3 workers/mountain/aerial.py --season="$SEASON" --source="$SOURCE" --bbox="$BBOX" \
+              --out=- --on-drive; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin >/dev/null
+          fi
           python3 workers/mountain/aerial.py --season="$SEASON" --source="$SOURCE" --bbox="$BBOX" \
             --maxzoom="$MAXZOOM" --cache=aerial-cache --poly=data/region.geojson \
             --out="_site/tiles/${KEY}-aerial_${SEASON}.pmtiles"

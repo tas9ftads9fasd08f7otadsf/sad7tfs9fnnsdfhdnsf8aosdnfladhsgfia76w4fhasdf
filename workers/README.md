@@ -1269,6 +1269,15 @@ dlaždice chýbajú a mapa pod nimi ostane. Zima zatiaľ zdroj nemá, takže sa 
 balík nerobí. freemap.sk
 je dobrovoľnícky server: sťahujú 4 spojenia a dlaždice ostávajú v cache na Drive.
 
+**Snímky z Drive.** Zdroj s `drive` namiesto `url` sa nesťahuje zo servera:
+`workers/mountain/aerial-drive.py` otvorí jeho GeoTIFF mozaiky v priečinku
+`drive` pod `AERIAL_DRIVE_ROOT` cez shim (`drive/serve.py`), vyberie tie nad
+boxom pohoria, `gdalwarp` z nich urobí dlaždice najhlbšieho zoomu a plytšie
+zložia zo štyroch detí. Ďalej ide všetko ako pri stiahnutých dlaždiciach.
+Karwendel takto berie `bev_dop`, ortofoto BEV 20 cm, ktoré na Drive nakopíroval
+*Data · LiDAR and aerial import to Drive*. Ak bod obrysu nepokrýva žiadna
+mozaika (blok na Drive chýba), beh skončí chybou, aby snímky neostali čierne.
+
 **Autori snímok idú so zdrojom.** Balík má v `packages.json` len
 `aerial:summer`; manifest pohoria zapíše `aerial_summer_source` a katalóg dá
 k balíku `credits` toho zdroja. Rovnako `dem:contours` vezme autorov modelu,
