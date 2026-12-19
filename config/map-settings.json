@@ -503,6 +503,27 @@
         "credits": [
           "basemap_at"
         ]
+      },
+      "bev_dop": {
+        "label": "BEV Orthophoto 20 cm (Austria, on Drive)",
+        "season": "summer",
+        "_comment": [
+          "BEV's DOP mosaics, copied to Drive by Data · LiDAR and aerial import to Drive",
+          "(`Austria · BEV orthophoto 20 cm (aerial)`), under AERIAL_DRIVE_ROOT at `drive`.",
+          "`mountain/aerial-drive.py` warps them into tiles of the range's box; no server is asked."
+        ],
+        "drive": [
+          "Austria",
+          "BEV DOP 20 cm"
+        ],
+        "minzoom": 8,
+        "maxzoom": 18,
+        "covers": [
+          "AT"
+        ],
+        "credits": [
+          "bev_dop"
+        ]
       }
     }
   },
@@ -699,7 +720,7 @@
             "rock_source": "bev",
             "shading_source": "bev",
             "dem_fill": "none",
-            "aerial_summer": "basemap_at"
+            "aerial_summer": "bev_dop"
           }
         },
         "karwendel-ost": {
@@ -717,7 +738,7 @@
             "rock_source": "bev",
             "shading_source": "bev",
             "dem_fill": "none",
-            "aerial_summer": "basemap_at"
+            "aerial_summer": "bev_dop"
           }
         }
       }
@@ -804,6 +825,14 @@
     "bev": {
       "holder": "BEV – Bundesamt für Eich- und Vermessungswesen",
       "work": "ALS DTM Österreich 1 m (LiDAR)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://data.bev.gv.at",
+      "copyright": false
+    },
+    "bev_dop": {
+      "holder": "BEV – Bundesamt für Eich- und Vermessungswesen",
+      "work": "Digitales Orthophoto Österreich 20 cm (DOP)",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://data.bev.gv.at",

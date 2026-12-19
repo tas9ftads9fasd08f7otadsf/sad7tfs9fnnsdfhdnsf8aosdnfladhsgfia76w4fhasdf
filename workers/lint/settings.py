@@ -110,8 +110,11 @@ allowed = {
 for key, src in aerial.items():
     if src.get("season") not in SEASONS:
         error(SETTINGS, f"Aerial source `{key}` has season {src.get('season')!r}, not one of {SEASONS}.")
-    if not src.get("url"):
-        error(SETTINGS, f"Aerial source `{key}` has no `url`.")
+    drive = src.get("drive")
+    if bool(src.get("url")) == bool(drive):
+        error(SETTINGS, f"Aerial source `{key}` needs a `url` or a `drive` path, one of them.")
+    if drive and not (isinstance(drive, list) and all(isinstance(p, str) and p for p in drive)):
+        error(SETTINGS, f"Aerial source `{key}` has `drive` {drive!r}, not a list of folder names.")
     if not src.get("credits"):
         error(SETTINGS, f"Aerial source `{key}` names no `credits` – the photos' authors.")
     for c in src.get("credits") or []:
