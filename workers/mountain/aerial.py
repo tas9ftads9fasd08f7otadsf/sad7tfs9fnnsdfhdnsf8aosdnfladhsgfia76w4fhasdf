@@ -26,6 +26,7 @@ _tiles = _load("shading_tiles", os.path.join(_WORKERS, "rocks-shading", "tiles.p
 Fetcher, tile_range, lonlat_to_tile = _tiles.Fetcher, _tiles.tile_range, _tiles.lonlat_to_tile
 _mask = _load("region_mask", os.path.join(_WORKERS, "lib", "region-mask.py"))
 _settings = _load("map_settings", os.path.join(_WORKERS, "lib", "map_settings.py"))
+_drive = _load("aerial_drive", os.path.join(_HERE, "aerial-drive.py"))
 
 
 def source(key, season, path=None):
@@ -240,13 +241,17 @@ def main():
     ap.add_argument("--format", default="jpeg", choices=tuple(TILE_TYPES), help="tiles in the archive")
     # a volunteer server: few connections, and the cache spares it the next run
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--on-drive", action="store_true", help="only say by the exit code whether it reads Drive")
     ap.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT", ""))
     args = ap.parse_args()
 
     conf = source(args.source, args.season)
     url = args.url or conf.get("url") or ""
+    on_drive = bool(conf.get("drive")) and not args.url
+    if args.on_drive:
+        return 0 if on_drive else 1
     out = {"enabled": "false"}
-    if url:
+    if url or on_drive:
         bbox = [float(v) for v in args.bbox.split(",")]
         minzoom = int(conf.get("minzoom", 8))
         maxzoom = zoom(args.maxzoom, conf.get("maxzoom", 17))
@@ -259,11 +264,15 @@ def main():
         def keep(z, x, y):
             return needed(bbox, z, x, y, rings)
 
-        for z in range(minzoom, maxzoom + 1):
-            x0, y0, x1, y1 = tile_range(bbox, z)
-            again = ask_again(fetcher, z, x0, y0, x1, y1, keep)
-            print(f"z{z}: {(x1 - x0) * (y1 - y0)} tiles, {again} asked again", flush=True)
-            fetcher.fetch_all(z, x0, y0, x1, y1)
+        if on_drive:
+            needs = [t for t in wanted(bbox, minzoom, maxzoom) if keep(*t)]
+            _drive.render(conf, bbox, minzoom, maxzoom, fetcher.cache, needs, rings, tile_range)
+        else:
+            for z in range(minzoom, maxzoom + 1):
+                x0, y0, x1, y1 = tile_range(bbox, z)
+                again = ask_again(fetcher, z, x0, y0, x1, y1, keep)
+                print(f"z{z}: {(x1 - x0) * (y1 - y0)} tiles, {again} asked again", flush=True)
+                fetcher.fetch_all(z, x0, y0, x1, y1)
         filled, holes = 0, []
         for z, x, y in wanted(bbox, minzoom, maxzoom):
             path = fetcher.path(z, x, y)
@@ -299,7 +308,7 @@ def main():
             print(f"{args.out}: {len(tiles)} tiles, z{minzoom}–z{maxzoom}, {size / 1048576:.0f} MB")
             out = {"enabled": "true", "maxzoom": str(maxzoom)}
         else:
-            print(f"::warning::{url} gave no tile over {args.bbox} – no {args.season} photos.")
+            print(f"::warning::{url or args.source} gave no tile over {args.bbox} – no {args.season} photos.")
     else:
         print(
             f"::notice::No {args.season} aerial photos: the range's `aerial_{args.season}` "
