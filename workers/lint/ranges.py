@@ -8,7 +8,8 @@ import sys
 SETTINGS = "config/map-settings.json"
 CATALOGS = ("maps.json", "maps-test.json")
 RANGE_KEY = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-EAWS_ID = re.compile(r"^[A-Z]{2}(-[0-9]{2}){1,2}$")
+# tirol splits its micro-regions once more: AT-07-04-01
+EAWS_ID = re.compile(r"^[A-Z]{2}(-[0-9]{2}){1,3}$")
 
 
 def countries(data):

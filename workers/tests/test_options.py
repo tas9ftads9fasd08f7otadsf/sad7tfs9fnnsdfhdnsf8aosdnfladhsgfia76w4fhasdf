@@ -106,6 +106,27 @@ class Options(unittest.TestCase):
         self.assertEqual(json.loads(v["aerial_sources"]), {"summer": "ofmozaika_sk", "winter": ""})
         self.assertIn("isn't in `maps.mountains.ranges`", self.fails("--mountain=alps"))
 
+    def test_karwendel_takes_bev_and_basemap_at_without_a_fill(self):
+        # 734 karwendel is read from BEV's LiDAR, its photos from basemap.at; sonny covers no alps
+        for key in ("karwendel-west", "karwendel-ost"):
+            v, _ = self.ok(f"--mountain={key}", **FROM_SETTINGS)
+            self.assertEqual((v["contour_source"], v["rock_source"], v["shading_source"]), ("bev", "bev", "bev"), key)
+            self.assertEqual((v["dem_fill"], v["aerial_summer"]), ("", "basemap_at"), key)
+            self.assertIn("basemap", v["aerial_summer_url"])
+
+    def test_the_fill_beyond_a_range_is_checked(self):
+        # 734 a slovak range keeps sonny past the border; none is empty; an unknown model stops
+        cases = [
+            ("a slovak range", ["--mountain=vysoke-tatry-zapad"], "sonny"),
+            ("a region", ["--region=presovsky"], ""),
+            ("none by hand", ["--mountain=vysoke-tatry-zapad", "--options=dem_fill=none"], ""),
+            ("a model by hand", ["--mountain=karwendel-west", "--options=dem_fill=dmr35"], "dmr35"),
+        ]
+        for name, args, want in cases:
+            with self.subTest(name):
+                self.assertEqual(self.ok(*args, **FROM_SETTINGS)[0]["dem_fill"], want)
+        self.assertIn("dem_fill", self.fails("--options=dem_fill=srtm"))
+
     def test_rock_slope_checked(self):
         self.assertEqual(self.ok("--options=rock_slope=45")[0]["rock_slope"], "45")
         self.assertIn("whole number from 1 to 89", self.fails("--options=rock_slope=95"))

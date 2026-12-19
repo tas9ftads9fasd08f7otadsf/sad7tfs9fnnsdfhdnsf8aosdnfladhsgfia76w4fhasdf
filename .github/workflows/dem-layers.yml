@@ -93,6 +93,11 @@ on:
         description: "Terrain model for hillshading and 3D"
         required: true
         type: string
+      dem_fill:
+        description: "A range's model beyond its own model's coverage (empty = none)"
+        required: false
+        default: ""
+        type: string
       opt_ugkk_fallback:
         description: "May a missing DMR 5.0 fall back to another model?"
         required: false
@@ -406,7 +411,7 @@ jobs:
           SRC_ROCKS: ${{ inputs.opt_rock_dem }}
           SRC_TERRAIN: ${{ inputs.opt_shading_source }}
           TERRAIN_CUTOUT: ${{ inputs.mountain }}
-          DEM_FILL: ${{ inputs.mountain == 'true' && 'sonny' || '' }}
+          DEM_FILL: ${{ inputs.mountain == 'true' && inputs.dem_fill || '' }}
         run: workers/dem/check.sh
 
   # refilling height data: one workflow, a job per layer; they start themselves
@@ -568,8 +573,8 @@ jobs:
           OPT_TERRAIN_FRAC_BITS: ${{ inputs.opt_terrain_frac_bits }}
           OPT_TERRAIN_FORMAT: ${{ inputs.opt_terrain_format }}
           TERRAIN_CUTOUT: ${{ inputs.mountain }}
-          # a range across a border: Sonny goes on where DMR 5.0 stops
-          DEM_FILL: ${{ inputs.mountain == 'true' && 'sonny' || '' }}
+          # a range across a border: its `dem_fill` goes on where its model stops
+          DEM_FILL: ${{ inputs.mountain == 'true' && inputs.dem_fill || '' }}
           OPT_CONTOUR_MAXZOOM_CAP: ${{ inputs.opt_contour_maxzoom_cap }}
           OPT_CONTOUR_LOWLAND_M: ${{ inputs.opt_contour_lowland_m }}
           ROCK_SLOPE: ${{ inputs.rock_slope }}
@@ -711,8 +716,8 @@ jobs:
           # a test run mustn't touch the store; `rocks_rebuild` must skip it
           OPT_TEST_KM2: ${{ inputs.test_km2 }}
           MOUNTAIN: ${{ inputs.mountain }}
-          # a range across a border: Sonny goes on where DMR 5.0 stops
-          DEM_FILL: ${{ inputs.mountain == 'true' && 'sonny' || '' }}
+          # a range across a border: its `dem_fill` goes on where its model stops
+          DEM_FILL: ${{ inputs.mountain == 'true' && inputs.dem_fill || '' }}
           SLOPE_DIR: slope-chunks
           # Drive is latent, not narrow; past ~16 threads it answers 403
           SLOPE_JOBS: "6"
@@ -888,8 +893,8 @@ jobs:
           OPT_UGKK_FALLBACK: ${{ inputs.opt_ugkk_fallback }}
           OPT_TEST_KM2: ${{ inputs.test_km2 }}
           MOUNTAIN: ${{ inputs.mountain }}
-          # a range across a border: Sonny goes on where DMR 5.0 stops
-          DEM_FILL: ${{ inputs.mountain == 'true' && 'sonny' || '' }}
+          # a range across a border: its `dem_fill` goes on where its model stops
+          DEM_FILL: ${{ inputs.mountain == 'true' && inputs.dem_fill || '' }}
           SLOPE_DIR: slope-chunks
           SLOPE_JOBS: "6"
           # this step reads Drive the most: slope in parts of a 145 GB raster
@@ -1017,8 +1022,8 @@ jobs:
           TERRAIN_FRAC_BITS: ${{ inputs.opt_terrain_frac_bits }}
           TERRAIN_FORMAT: ${{ inputs.opt_terrain_format }}
           TERRAIN_CUTOUT: ${{ inputs.mountain }}
-          # a range across a border: Sonny goes on where DMR 5.0 stops
-          DEM_FILL: ${{ inputs.mountain == 'true' && 'sonny' || '' }}
+          # a range across a border: its `dem_fill` goes on where its model stops
+          DEM_FILL: ${{ inputs.mountain == 'true' && inputs.dem_fill || '' }}
           AREA_KEY: ${{ inputs.area_key }}
           TERRAIN_REBUILD: ${{ inputs.opt_terrain_rebuild }}
           # the hillshading budget is decided while computing tiles, not at the check

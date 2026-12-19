@@ -19,6 +19,7 @@
     "contour_source": "dmr5",
     "rock_source": "dmr5",
     "shading_source": "dmr5",
+    "dem_fill": "none",
     "rock_slope": 50,
     "crop_bbox": "",
     "area_bbox": "",
@@ -367,6 +368,8 @@
         ],
         "cell_m": 5,
         "cell_m_area": 1,
+        "_comment_coverage": "Mountain packages only (`mountain/outline.py`): a range ends where this OSM relation (Austria) does.",
+        "coverage_osm": 16239,
         "_comment": [
           "Austria's LiDAR: BEV's ALS DTM, 1 m, 55 COG tiles of 50 km in EPSG:3035,",
           "copied to Drive by Data · LiDAR and aerial import to Drive. `Data · DMR 5.0` reads them",
@@ -486,6 +489,20 @@
         "credits": [
           "ortofoto"
         ]
+      },
+      "basemap_at": {
+        "label": "basemap.at Orthofoto (Austria)",
+        "season": "summer",
+        "url": "https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg",
+        "minzoom": 8,
+        "maxzoom": 18,
+        "online_maxzoom": 19,
+        "covers": [
+          "AT"
+        ],
+        "credits": [
+          "basemap_at"
+        ]
       }
     }
   },
@@ -513,22 +530,23 @@
     "mountains": {
       "_comment": [
         "Mountain packages: one range in more detail than its regions carry – 2 m",
-        "contours, rocks and a height model from DMR 5.0 at 1 m, roads, paths, water,",
-        "points and aerial photos. Published under `mountains.ranges` in `maps.json`, a",
-        "category of its own, built by “Map · Build mountain package”. A range ends where",
-        "its height model does: its outline is cut to DMR 5.0's coverage (Slovakia), so",
-        "no part of it is drawn from Sonny's 20 m model.",
+        "contours, rocks and a height model from its country's LiDAR at 1 m (DMR 5.0,",
+        "BEV), roads, paths, water, points and aerial photos. Published under",
+        "`mountains.ranges` in `maps.json`, a category of its own, built by “Map · Build",
+        "mountain package”. A range ends where its height model does: its outline is cut",
+        "to that model's coverage (DMR 5.0: Slovakia, BEV: Austria), so no part of it is",
+        "drawn from another; `dem_fill` goes on past it, under the box's edges.",
         "The key is the range's own id, dashed (`^[a-z0-9]+(-[a-z0-9]+)*$`) and used by no",
         "region, subregion or range twice; it names its folder and packages.",
         "  country    key in `regions` whose data it is mostly made of",
-        "  area       the cut-out in `areas` – its name, bbox and DMR 5.0 at 1 m",
+        "  area       the cut-out in `areas` – its name, bbox and its model at 1 m",
         "  countries  ISO codes of every country it lies in",
         "  osm        osm.fr extracts below `/extracts/`, cut to the bbox and merged",
         "  eaws       the EAWS micro-region it is (lavíny.sk SK-01 …) and its edge, from",
         "             `config/eaws/`; its `area` box must hold it. Data beside the key,",
         "             absent where the EAWS draws no region",
         "  outline    else OSM relations whose areas inside the bbox are its edge; without",
-        "             either the edge is the box within DMR 5.0's coverage",
+        "             either the edge is the box within its model's coverage",
         "             `workers/mountain/outline.py --all` writes every range's edge to",
         "             `workers/data/outlines/<range>.geojson`",
         "  settings   what it is built with, over `maps.mountains.settings` and `defaults`"
@@ -540,7 +558,8 @@
         "contour_lowland_m": 0,
         "terrain_maxzoom": 17,
         "size_limit_mb": 2000,
-        "aerial_summer": "ofmozaika_sk"
+        "aerial_summer": "ofmozaika_sk",
+        "dem_fill": "sonny"
       },
       "ranges": {
         "vysoke-tatry-vychod": {
@@ -664,6 +683,42 @@
             "europe/slovakia-latest"
           ],
           "settings": {}
+        },
+        "karwendel-west": {
+          "country": "rakusko",
+          "area": "karwendel_west",
+          "countries": [
+            "AT"
+          ],
+          "osm": [
+            "europe/austria/tirol-latest"
+          ],
+          "eaws": "AT-07-04-01",
+          "settings": {
+            "contour_source": "bev",
+            "rock_source": "bev",
+            "shading_source": "bev",
+            "dem_fill": "none",
+            "aerial_summer": "basemap_at"
+          }
+        },
+        "karwendel-ost": {
+          "country": "rakusko",
+          "area": "karwendel_ost",
+          "countries": [
+            "AT"
+          ],
+          "osm": [
+            "europe/austria/tirol-latest"
+          ],
+          "eaws": "AT-07-04-02",
+          "settings": {
+            "contour_source": "bev",
+            "rock_source": "bev",
+            "shading_source": "bev",
+            "dem_fill": "none",
+            "aerial_summer": "basemap_at"
+          }
         }
       }
     }
@@ -784,6 +839,14 @@
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://geoservices9.civis.bz.it/geoserver/ows",
+      "copyright": false
+    },
+    "basemap_at": {
+      "holder": "basemap.at",
+      "work": "Orthofoto",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://basemap.at",
       "copyright": false
     }
   },
@@ -1766,6 +1829,24 @@
         48.15,
         17.75,
         48.72
+      ]
+    },
+    "karwendel_west": {
+      "name": "Karwendel West",
+      "bbox": [
+        11.18,
+        47.25,
+        11.78,
+        47.52
+      ]
+    },
+    "karwendel_ost": {
+      "name": "Karwendel Ost",
+      "bbox": [
+        11.44,
+        47.38,
+        11.78,
+        47.59
       ]
     }
   }

@@ -105,6 +105,7 @@ allowed = {
     "contour_source": [opts.NONE] + [k for k, f in dem.items() if "contours" in f],
     "rock_source": [opts.NONE, opts.ROCK_FROM_SHADING] + [k for k, f in dem.items() if "rocks" in f],
     "shading_source": [opts.NONE] + [k for k, f in dem.items() if "shading" in f],
+    "dem_fill": [opts.NONE, *dem],
 }
 for key, src in aerial.items():
     if src.get("season") not in SEASONS:

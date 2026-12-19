@@ -127,6 +127,8 @@ DESCRIPTIONS = {
     "contour_source": "height model of contours (none = don't make)",
     "rock_source": "rocks from a height model's slope, `shading` = from hillshading, or none",
     "shading_source": "height model of hillshading and 3D terrain (none = don't make)",
+    # a range ends where its model does; this one goes on past it, under the box's edges
+    "dem_fill": "a range's height model beyond its own model's coverage (none = no fill)",
     "rock_slope": "from which slope (°) terrain is rock (50 = faces, 40 = steep slopes too)",
     "aerial_summer": "summer aerial photo source, a key of `sources.aerial` (empty = none)",
     "aerial_winter": "winter aerial photo source, a key of `sources.aerial` (empty = none)",
@@ -458,6 +460,12 @@ def main():
     values["contour_source"] = contour_src
     values["rock_source"] = rock_src
     values["shading_source"] = shading_src
+
+    fill_src = pick_source("the fill beyond the model (dem_fill)", values["dem_fill"], [NONE, *srcs])
+    if fill_src is None:
+        return 1
+    # the jobs read an empty `DEM_FILL` as no fill
+    values["dem_fill"] = "" if fill_src == NONE else fill_src
 
     if not check_int(values, "rock_slope", 1, 89):
         return 1

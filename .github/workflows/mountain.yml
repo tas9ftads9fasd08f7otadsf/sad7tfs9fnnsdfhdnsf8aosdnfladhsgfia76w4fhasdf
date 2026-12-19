@@ -2,7 +2,7 @@ name: Map · Build mountain package
 run-name: "${{ github.workflow }} · ${{ inputs.mountain || 'all' }}"
 
 # ONE MOUNTAIN RANGE IN DETAIL – 5 m contours, rocks and a height model
-# from DMR 5.0 at 1 m (Sonny's 20 m beyond the Slovak border), roads, paths, waymarked trails,
+# from its country's LiDAR at 1 m (`dem_fill` beyond its edge), roads, paths, waymarked trails,
 # water, settlements and points of interest from OSM, and aerial photos of summer and winter,
 # over the range alone (`maps.mountains.ranges` of map-settings.json) – across borders where it
 # runs on. The trails are a package of their own: a range has no base map to carry them.
@@ -38,6 +38,8 @@ on:
           - lucanska-mala-fatra
           - slovensky-raj
           - pieniny
+          - karwendel-west
+          - karwendel-ost
           - all
       rebuild:
         description: "Compute a layer anew even when it is cached"
@@ -155,6 +157,7 @@ jobs:
       opt_rock_source: ${{ steps.opts.outputs.opt_rock_source }}
       opt_rock_dem: ${{ steps.opts.outputs.opt_rock_dem }}
       opt_shading_source: ${{ steps.opts.outputs.opt_shading_source }}
+      opt_dem_fill: ${{ steps.opts.outputs.opt_dem_fill }}
       opt_ugkk_fallback: ${{ steps.opts.outputs.opt_ugkk_fallback }}
       opt_ugkk_urls: ${{ steps.opts.outputs.opt_ugkk_urls }}
       opt_contour_interval: ${{ steps.opts.outputs.opt_contour_interval }}
@@ -563,6 +566,8 @@ jobs:
       opt_rock_source: ${{ needs.plan.outputs.opt_rock_source }}
       opt_rock_dem: ${{ needs.plan.outputs.opt_rock_dem }}
       opt_shading_source: ${{ needs.plan.outputs.opt_shading_source }}
+      # past the range's model: Sonny beyond the Slovak border, none where it ends at the outline
+      dem_fill: ${{ needs.plan.outputs.opt_dem_fill }}
       # a mountain from Sonny would be no finer than its region
       opt_ugkk_fallback: ${{ 'false' }}
       opt_ugkk_urls: ${{ needs.plan.outputs.opt_ugkk_urls }}

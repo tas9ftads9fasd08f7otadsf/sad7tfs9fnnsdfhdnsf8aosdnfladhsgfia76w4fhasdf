@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A range's outline: its EAWS micro-region or OSM areas, in its box and its model's coverage.
+"""A range's outline: its EAWS micro-region or OSM areas, in its box and its own model's coverage.
 
     python3 workers/mountain/outline.py --mountain=vysoke-tatry-zapad
     python3 workers/mountain/outline.py --all
@@ -25,7 +25,7 @@ LOOKUP = "https://nominatim.openstreetmap.org/lookup"
 # the EAWS regions as regions.avalanches.org publishes them, vendored with their licence (CC0 1.0)
 EAWS = os.path.join(os.path.dirname(os.path.dirname(_HERE)), "config", "eaws")
 MICROREGIONS = os.path.join(EAWS, "{country}_micro-regions.geojson.json")
-# a range is built from DMR 5.0, as `mountain.yml` asks for it
+# the model of a range whose settings name none
 MODEL = "dmr5"
 # a park's scattered plots are no part of the range
 MIN_KM2 = 1.0
@@ -136,13 +136,29 @@ def outline(areas, bbox, relations, coverage=None, model=MODEL, eaws=""):
     }
 
 
-def write(key, data):
+def model_of(key, settings=None):
+    """The height model a range's terrain is read from: its `shading_source`, else its category's."""
+    settings = map_settings.load() if settings is None else settings
+    cat = (settings.get("maps") or {}).get("mountains") or {}
+    levels = (((cat.get("ranges") or {}).get(key) or {}).get("settings"), cat.get("settings"), settings.get("defaults"))
+    return next((lv["shading_source"] for lv in levels if lv and lv.get("shading_source")), MODEL)
+
+
+def coverage_of(model, cache, settings=None):
+    """The model's coverage as GeoJSON, fetched once a run; None where it names none."""
+    if model not in cache:
+        covered = (map_settings.dem_sources(settings=settings).get(model) or {}).get("coverage_osm")
+        cache[model] = fetch(covered) if covered else None
+    return cache[model]
+
+
+def write(key, data, model=MODEL):
     """The outline file, or none for a range that keeps its box."""
     path = path_for(key)
     if data is None:
         if os.path.exists(path):
             os.remove(path)
-        print(f"{key}: its box, wholly inside {MODEL}")
+        print(f"{key}: its box, wholly inside {model}")
         return
     os.makedirs(OUTLINES, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -162,10 +178,10 @@ def main():
     keys = sorted(mountains) if args.all else [args.mountain]
     if not all(k in mountains for k in keys):
         raise SystemExit(f"::error::Name a range of `maps.mountains.ranges`, or --all: {', '.join(sorted(mountains))}.")
-    covered = map_settings.dem_sources()[MODEL].get("coverage_osm")
-    coverage = fetch(covered) if covered else None
+    coverages = {}
     for key in keys:
-        write(key, shaped(key, mountains, areas, coverage))
+        model = model_of(key)
+        write(key, shaped(key, mountains, areas, coverage_of(model, coverages), model), model)
     if args.all:
         retire(mountains)
     return 0
@@ -180,7 +196,7 @@ def retire(mountains):
             print(f"{key}: no longer a range, its outline deleted")
 
 
-def shaped(key, mountains, areas, coverage):
+def shaped(key, mountains, areas, coverage, model=MODEL):
     """A range's outline from its settings: its EAWS micro-region over OSM relations."""
     entry = mountains[key]
     bbox = [float(v) for v in areas[entry["area"]]["bbox"]]
@@ -192,7 +208,7 @@ def shaped(key, mountains, areas, coverage):
             print(f"::warning::{key}: micro-region {i} reaches past its box {bbox}; the box cuts it.")
     else:
         found = [fetch(r) for r in relations]
-    return outline(found, bbox, relations, coverage, eaws=eaws)
+    return outline(found, bbox, relations, coverage, model, eaws=eaws)
 
 
 if __name__ == "__main__":
