@@ -104,6 +104,7 @@ class AerialDrive(unittest.TestCase):
                 self.assertTrue(all(abs(a - c) < 30 for a, c in zip(got, (r, g, b))), (x, y, got))
             self.assertTrue(all(v < 30 for v in px.getpixel((192, 192))))
         self.assertTrue(os.path.isfile(drive.tile_path(cache, 1, 1, 1)))
+        self.assertEqual(drive.pyramid(cache, 3, 1, []), 0)
 
     @needs("PIL")
     def test_a_full_cache_reads_no_drive(self):
@@ -122,7 +123,7 @@ class AerialDrive(unittest.TestCase):
         self.assertTrue(os.path.isfile(drive.tile_path(cache, 2, 1, 1)))
 
     def test_a_missing_deep_tile_reads_drive(self):
-        # 735 one deepest tile short and the box is warped again
+        # 735 one deepest tile short and the box is warped again; with nothing shallower, PIL isn't needed
         cache = os.path.join(self.tmp, "c")
         with mock.patch.object(drive, "warp") as warp, redirect_stdout(io.StringIO()):
             drive.render({"drive": ["Austria"]}, BOX, 2, 3, cache, [(3, 2, 2)], None, aerial.tile_range)

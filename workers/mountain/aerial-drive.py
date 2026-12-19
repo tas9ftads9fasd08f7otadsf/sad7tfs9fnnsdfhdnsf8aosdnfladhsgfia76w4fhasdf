@@ -97,6 +97,8 @@ def unpack(mbtiles, cache):
 
 def pyramid(cache, maxzoom, minzoom, wanted, quality=85):
     """Each wanted tile below `maxzoom` from its four children, deepest first; none of them, none."""
+    if not wanted:
+        return 0
     from PIL import Image  # noqa: PLC0415
 
     made = 0
