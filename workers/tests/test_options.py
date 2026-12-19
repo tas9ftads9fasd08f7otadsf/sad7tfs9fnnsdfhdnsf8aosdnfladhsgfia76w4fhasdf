@@ -110,9 +110,7 @@ class Options(unittest.TestCase):
         # 734 karwendel is read from BEV's LiDAR, its photos from basemap.at; sonny covers no alps
         for key in ("karwendel-west", "karwendel-ost"):
             v, _ = self.ok(f"--mountain={key}", **FROM_SETTINGS)
-            self.assertEqual(
-                (v["contour_source"], v["rock_source"], v["shading_source"]), ("bev", "bev", "bev"), key
-            )
+            self.assertEqual((v["contour_source"], v["rock_source"], v["shading_source"]), ("bev", "bev", "bev"), key)
             self.assertEqual((v["dem_fill"], v["aerial_summer"]), ("", "basemap_at"), key)
             self.assertIn("basemap", v["aerial_summer_url"])
 
