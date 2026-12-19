@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "IT-21-VB-02",
  "languages": [
   "de",
@@ -34,40 +34,40 @@
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "edfd61dd-f1f6-42a9-a685-61beb3898b6d",
+   "bulletinID": "f38bc05b-8e40-4a21-a02c-4c863506bcae",
    "lang": "it",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T23:00:00Z",
-    "endTime": "2026-12-19T23:00:00Z"
+    "startTime": "2026-12-19T23:00:00Z",
+    "endTime": "2026-12-20T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -90,32 +90,18 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
-     "elevation": {
-      "upperBound": "2200"
-     },
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "considerable",
-     "elevation": {
-      "lowerBound": "2200"
-     },
-     "validTimePeriod": "earlier"
-    },
-    {
      "mainValue": "considerable",
      "elevation": {
       "upperBound": "2600"
      },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     },
     {
      "mainValue": "high",
      "elevation": {
       "lowerBound": "2600"
      },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
@@ -123,51 +109,16 @@
      "problemType": "wind_slab",
      "aspects": [
       "W",
-      "E",
       "NE",
-      "N",
+      "SE",
       "NW",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "2200"
-     },
-     "validTimePeriod": "earlier",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 3
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "W",
-      "E",
-      "NE",
-      "S",
-      "SW",
       "N",
-      "NW",
-      "SE"
-     ],
-     "validTimePeriod": "earlier",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "W",
-      "E",
-      "NE",
-      "N",
-      "NW",
-      "SE"
+      "E"
      ],
      "elevation": {
       "lowerBound": "2600"
      },
-     "validTimePeriod": "later",
+     "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
      "frequency": "many",
      "avalancheSize": 3
@@ -175,40 +126,41 @@
     {
      "problemType": "new_snow",
      "aspects": [
-      "W",
-      "E",
-      "NE",
       "S",
-      "SW",
-      "N",
+      "W",
+      "NE",
+      "SE",
       "NW",
-      "SE"
+      "N",
+      "SW",
+      "E"
      ],
-     "validTimePeriod": "later",
-     "snowpackStability": "very_poor",
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
      "frequency": "some",
-     "avalancheSize": 2
+     "avalancheSize": 3
     }
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-19T23:00:00Z",
-      "endTime": "2026-12-20T23:00:00Z"
-     }
+      "startTime": "2026-12-20T23:00:00Z",
+      "endTime": "2026-12-21T23:00:00Z"
+     },
+     "highlights": "Le condizioni meteo consentiranno nel corso della giornata un graduale consolidamento del manto nevoso."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Durante la sera aumento del pericolo di valanghe.",
-    "comment": "A partire dal pomeriggio cadranno da 20 a 30 cm di neve al di sopra dei 1100 m circa, localmente anche di più.\nCon neve fresca e vento forte proveniente da sud verso sera soprattutto nelle zone in prossimità delle creste e dei passi così come in quota si formeranno accumuli di neve ventata instabili. La neve fresca e soprattutto gli accumuli di neve ventata possono facilmente subire un distacco provocato o spontaneo ad alta quota e in alta montagna.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere in parte dimensioni molto grandi.\nI punti pericolosi sono innevati e difficili da individuare. Sono necessarie esperienza e prudenza."
+    "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo.",
+    "comment": "Il pericolo si riferisce principalmente alle zone alpine frequentate dagli appassionati di sport invernali. A mezzogiorno cadrà neve al di sopra dei 1100 m circa. Con neve fresca e vento da moderato a forte proveniente da sud soprattutto nelle zone in prossimità delle creste, nelle conche e nei canaloni così come in quota si sono formati accumuli di neve ventata di grandi dimensioni. La neve fresca e soprattutto gli accumuli di neve ventata possono facilmente subire un distacco provocato o spontaneo ad alta quota e in alta montagna.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere in parte dimensioni molto grandi.\nI punti pericolosi sono innevati e difficili da individuare. Sono necessarie esperienza e prudenza."
    },
    "snowpackStructure": {
-    "comment": "Negli ultimi due giorni sono caduti diffusamente da 40 a 50 cm di neve al di sopra dei 1300 m circa, localmente anche di più.\nSpecialmente ad alta quota l'innevamento è estremamente variabile su piccola scala. Il vento provenente da sud ha rimaneggiato intensamente la neve fresca.\nIl legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\n\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati.\nSui pendii ripidi esposti al sole alle quote medie e alte: In molti punti la neve fresca poggia su una crosta dura."
+    "comment": "Negli ultimi tre giorni sono caduti diffusamente da 50 a 70 cm di neve al di sopra dei 1500 m circa, localmente anche di più.\nSpecialmente ad alta quota l'innevamento è estremamente variabile su piccola scala. Il vento provenente da sud ha rimaneggiato intensamente la neve fresca.\nIl legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati.\nSui pendii ripidi esposti al sole alle quote medie e alte: In molti punti la neve fresca poggia su una crosta dura."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -228,12 +180,17 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Anstieg der Lawinengefahr am Abend.",
-      "comment": "Ab dem Nachmittag fallen oberhalb von rund 1100 m 20 bis 30 cm Schnee, lokal auch mehr.\nMit Neuschnee und starkem Südwind entstehen gegen Abend vor allem in Kamm- und Passlagen sowie in der Höhe störanfällige Triebschneeansammlungen. Der Neuschnee und insbesondere die Triebschneeansammlungen können in hohen Lagen und im Hochgebirge leicht ausgelöst werden oder spontan abgleiten.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden und teils sehr groß werden.\nDie Gefahrenstellen sind überschneit und schwer zu erkennen. Erfahrung und Zurückhaltung sind nötig."
+      "highlights": "Neu- und Triebschnee sind die Hauptgefahr.",
+      "comment": "Die Gefährdung bezieht sich hauptsächlich auf alpines Schneesportgelände. Am Mittag fällt Schnee oberhalb von rund 1100 m. Mit Neuschnee und mäßigem bis starkem Südwind entstanden vor allem in Kammlagen, Rinnen und Mulden sowie in der Höhe große Triebschneeansammlungen. Der Neuschnee und insbesondere die Triebschneeansammlungen können in hohen Lagen und im Hochgebirge leicht ausgelöst werden oder spontan abgleiten.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden und teils sehr groß werden.\nDie Gefahrenstellen sind überschneit und schwer zu erkennen. Erfahrung und Zurückhaltung sind nötig."
      },
      "snowpackStructure": {
-      "comment": "In den letzten zwei Tagen fielen oberhalb von rund 1300 m verbreitet 40 bis 50 cm Schnee, lokal auch mehr.\nV.a. in hohen Lagen liegen kleinräumig stark unterschiedliche Schneehöhen. Der Südwind hat den Neuschnee intensiv verfrachtet.\nDie Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\n\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen.\nSteile Sonnenhänge mittlere und hohe Lagen: Der Neuschnee liegt verbreitet auf einer harten Kruste."
+      "comment": "In den letzten drei Tagen fielen oberhalb von rund 1500 m verbreitet 50 bis 70 cm Schnee, lokal auch mehr.\nV.a. in hohen Lagen liegen kleinräumig stark unterschiedliche Schneehöhen. Der Südwind hat den Neuschnee intensiv verfrachtet.\nDie Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen.\nSteile Sonnenhänge mittlere und hohe Lagen: Der Neuschnee liegt verbreitet auf einer harten Kruste."
      },
+     "tendency": [
+      {
+       "highlights": "Die Wetterbedingungen erlauben im Tagesverlauf eine allmähliche Verfestigung der Schneedecke."
+      }
+     ],
      "regions": {
       "IT-21-VB-03": "Alpi Lepontine Sud",
       "IT-21-VC-01": "Alpi Pennine",
@@ -243,12 +200,17 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Increase in avalanche danger in the evening.",
-      "comment": "20 to 30 cm of snow, and even more in some localities, will fall from the afternoon above approximately 1100 m.\nAs a consequence of new snow and a strong southerly wind, avalanche prone wind slabs will form towards the evening in particular adjacent to ridgelines and in pass areas as well as at elevated altitudes. The fresh snow and in particular the wind slabs can be released easily or naturally at high altitudes and in high Alpine regions.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow and reach very large size in some cases.\nThe avalanche prone locations are covered with new snow and are difficult to recognise. Experience and restraint are required."
+      "highlights": "New snow and wind slabs represent the main danger.",
+      "comment": "The danger exists primarily in alpine snow sports terrain. Above approximately 1100 m snow will fall in the middle of the day. As a consequence of new snow and a moderate to strong southerly wind, large wind slabs formed in particular adjacent to ridgelines and in gullies and bowls as well as at elevated altitudes. The fresh snow and in particular the wind slabs can be released easily or naturally at high altitudes and in high Alpine regions.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow and reach very large size in some cases.\nThe avalanche prone locations are covered with new snow and are difficult to recognise. Experience and restraint are required."
      },
      "snowpackStructure": {
-      "comment": "Over a wide area 40 to 50 cm of snow, and even more in some localities, fell in the last two days above approximately 1300 m.\nIn particular at high altitude the amount of snow is subject to significant local variations. The southerly wind has transported the new snow significantly.\nThe wind slabs have bonded poorly with the old snowpack.\n\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nSteep sunny slopes intermediate and high altitudes: Over a wide area new snow is lying on a hard crust."
+      "comment": "Over a wide area 50 to 70 cm of snow, and even more in some localities, fell in the last three days above approximately 1500 m.\nIn particular at high altitude the amount of snow is subject to significant local variations. The southerly wind has transported the new snow significantly.\nThe wind slabs have bonded poorly with the old snowpack.\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nSteep sunny slopes intermediate and high altitudes: Over a wide area new snow is lying on a hard crust."
      },
+     "tendency": [
+      {
+       "highlights": "The weather conditions will facilitate a gradual strengthening of the snowpack as the day progresses."
+      }
+     ],
      "regions": {
       "IT-21-VB-03": "Alpi Lepontine Sud",
       "IT-21-VC-01": "Alpi Pennine",
@@ -258,12 +220,17 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Augmentation du danger d'avalanches le soir.",
-      "comment": "À partir de l'après-midi il tombera au-dessus d'environ 1100 m de 20 à 30 cm de neige, localement plus.\nDes accumulations de neige soufflée susceptibles d'être déclenchées se forment avec la neige fraîche et le vent de sud fort en soirée surtout à proximité des crêtes et des cols ainsi qu'en altitude. La neige fraîche et en particulier les accumulations de neige soufflée peuvent être déclenchées facilement ou glisser spontanément à haute altitude et en haute montagne.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales et parfois atteindre une très grande taille.\nLes endroits dangereux sont recouverts de neige fraîche et difficilement identifiables. Expérience et retenue sont nécessaires."
+      "highlights": "Neige fraîche et soufflée constituant le danger principal.",
+      "comment": "Le danger concerne principalement les terrains alpins de sports d'hiver. À midi il tombera de la neige au-dessus d'environ 1100 m. De grandes accumulations de neige soufflée se sont formées avec la neige fraîche et le vent de sud modéré à fort surtout à proximité des crêtes, dans les combes et couloirs ainsi qu'en altitude. La neige fraîche et en particulier les accumulations de neige soufflée peuvent être déclenchées facilement ou glisser spontanément à haute altitude et en haute montagne.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales et parfois atteindre une très grande taille.\nLes endroits dangereux sont recouverts de neige fraîche et difficilement identifiables. Expérience et retenue sont nécessaires."
      },
      "snowpackStructure": {
-      "comment": "Dans les derniers deux jours il est tombé au-dessus d'environ 1300 m en général de 40 à 50 cm de neige, localement plus.\nSurtout à haute altitude on trouve des hauteurs de neige très différentes à petite échelle. Le vent du sud a transporté intensivement la neige fraîche.\nLes accumulations de neige soufflée sont mal liées avec la neige ancienne.\n\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées: La neige fraîche repose en général sur une croûte dure."
+      "comment": "Dans les derniers trois jours il est tombé au-dessus d'environ 1500 m en général de 50 à 70 cm de neige, localement plus.\nSurtout à haute altitude on trouve des hauteurs de neige très différentes à petite échelle. Le vent du sud a transporté intensivement la neige fraîche.\nLes accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées: La neige fraîche repose en général sur une croûte dure."
      },
+     "tendency": [
+      {
+       "highlights": "Les conditions météorologiques permettent en cours de journée une progressive solidification du manteau neigeux."
+      }
+     ],
      "regions": {
       "IT-21-VB-03": "Alpi Lepontine Sud",
       "IT-21-VC-01": "Alpi Pennine",

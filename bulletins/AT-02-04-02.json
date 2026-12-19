@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "AT-02-04-02",
  "languages": [
   "ca",
@@ -42,75 +42,71 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "7075587c-bae1-4fac-8c48-31dbe50e3663",
+   "bulletinID": "2661a572-9578-4a99-a610-66e913f6fef6",
    "lang": "de",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T16:00:00Z",
-    "endTime": "2026-12-19T16:00:00Z"
+    "startTime": "2026-12-19T16:00:00Z",
+    "endTime": "2026-12-20T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
-    {
-     "regionID": "AT-02-04-01",
-     "name": "Nockberge Mitte"
-    },
     {
      "regionID": "AT-02-04-02",
      "name": "Nockberge Süd"
@@ -134,17 +130,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "1800"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
      "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "1800"
-     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -157,7 +143,7 @@
       "N"
      ],
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "1900"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
@@ -169,32 +155,54 @@
        "avalancheType": "slab"
       }
      }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "NE",
+      "NW",
+      "N"
+     ],
+     "elevation": {
+      "upperBound": "1900"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "many",
+     "avalancheSize": 1,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-19T16:00:00Z",
-      "endTime": "2026-12-20T16:00:00Z"
+      "startTime": "2026-12-20T16:00:00Z",
+      "endTime": "2026-12-21T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee."
+     "highlights": "Schwachschichten im Altschnee können weiterhin durch Personen ausgelöst werden."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Schwacher Altschnee.",
-    "comment": "Lawinen können im Altschnee ausgelöst werden und vor allem in schattigen, windgeschützten Lagen vereinzelt mittlere Größe erreichen. Dies bereits mit kleiner Belastung. Fernauslösungen sind vereinzelt möglich. Einzelne spontane Lawinen sind nicht ausgeschlossen. Dies vor allem in den Nockbergen Mitte."
+    "highlights": "Mit Neuschnee ungünstige Lawinensituation.",
+    "comment": "Lawinen können im Altschnee ausgelöst werden und vor allem in schattigen, windgeschützten Lagen mittlere Größe erreichen. Dies bereits mit kleiner Belastung. Fernauslösungen sind vereinzelt möglich. Einzelne spontane Lawinen sind nicht ausgeschlossen. Mit der Intensivierung der Schneefälle nehmen Anzahl und Größe der Gefahrenstellen im Tagesverlauf zu.\n\nMit der Intensivierung der Niederschläge sind nasse Rutsche und Lawinen möglich. Dies vor allem an sehr steilen Nordwest-, Nord- und Nordosthängen in den Gebieten mit Regen."
    },
    "snowpackStructure": {
-    "comment": "Bisher fielen in den Hauptniederschlagsgebieten mit teils starkem Südwestwind 10 cm. Am Samstag kommen weitere 10 cm Schnee dazu. Der Wind bläst teils stürmisch.\n\nDie Schneedecke ist ungünstig geschichtet. Unter den Triebschneeansammlungen enthält die Altschneedecke kantig aufgebaute Kristalle und darunter Tiefenreif."
+    "comment": "Seit Freitag fielen insgesamt 10 bis 20 cm Schnee. Dies vor allem oberhalb von rund 1900 m. Bis zum Niederschlagsende am Sonntagnachmittag fallen mit starkem Wind aus südlichen Richtungen oberhalb von rund 2000 m weitere 25 bis 40 cm Schnee, lokal auch mehr.\n\nDie Altschneedecke ist ungünstig geschichtet. Unter den alten Triebschneeansammlungen befinden sich Schwachschichten aus großen, kantig aufgebauten Kristallen. Dies vor allem an Schattenhängen oberhalb von rund 1900 m.\n\nDer Regen führt am Vormittag unterhalb von rund 1900 m zu einer Durchnässung der Schneedecke."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP1"
+      "DP1",
+      "DP3"
      ]
     },
     "RIKI": {
@@ -210,19 +218,18 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Capes febles persistents.",
-      "comment": "Les allaus poden desprendre's per la neu vella i atènyer mides mitjanes de manera aïllada sobretot a les zones obagues i protegides del vent. Això es dona fins i tot per una feble sobrecàrrega. De manera aïllada són possibles desencadenaments a distància. No es descarten de manera aïllada allaus naturals. Això es dona especialment als Nockberge centrals."
+      "highlights": "Amb la neu recent la situació d'allaus és desfavorable.",
+      "comment": "Les allaus poden desprendre's per la neu vella i atènyer mides mitjanes sobretot a les zones obagues i protegides del vent. Això es dona fins i tot per una feble sobrecàrrega. De manera aïllada són possibles desencadenaments a distància. No es descarten de manera aïllada allaus naturals. Amb la intensificació de la nevada, en el transcurs de la jornada el nombre i l'extensió dels indrets perillosos augmentarà.\n\nAmb la intensificació de les precipitacions, són possibles purgues i allaus de neu molt humida. Això es dona especialment en vessants molt inclinats orientats a nord-oest, nord i nord-est als sectors afectats per la pluja."
      },
      "snowpackStructure": {
-      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con el vent amb ratxes fortes el vent del sud-oest, 10 cm. Il sabalto si aggiungeranno ulteriori 10 cm di neve. El vent serà en alguns casos molt fort.\n\nEl mantell de neu té una estructura desfavorable. Nel manto di neve vecchia sono presenti cristalli sfaccettati e al di sotto brina di profondità sota acumulacions de neu ventada."
+      "comment": "Da venerdì sono caduti complessivamente 10-20 cm di neve. Això es dona especialment per sobre dels 1900 m aproximadament. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con el vent fort el vent del quadrant sud, ulteriori 25-40 cm di neve, localmente anche di più.\n\nLa neu vella presenta una estratificació desfavorable. Sono presenti strati deboli di grandi cristalli sfaccettati sota antigues acumulacions de neu ventada. Això es dona especialment en vessants obacs per sobre dels 1900 m aproximadament.\n\nDurant la matinada la pluja causarà un amarament del mantell de neu per sota dels 1900 m aproximadament."
      },
      "tendency": [
       {
-       "highlights": "Amb la neu recent, augment del perill d'allaus."
+       "highlights": "Les capes febles a la neu vella poden ser desencadenades fins i tot al pas de persones."
       }
      ],
      "regions": {
-      "AT-02-04-01": "Nockberge central",
       "AT-02-04-02": "Nockberge meridional",
       "AT-02-12-02": "Grup de Goldeck",
       "AT-02-12-01": "Alps orientals de Gailtal",
@@ -232,19 +239,18 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Weakly bonded old snow.",
-      "comment": "Avalanches can be released in the old snowpack and reach medium size in isolated cases in particular in shady places that are protected from the wind. This applies even in case of a small load. Remotely triggered avalanches are possible in isolated cases. Individual natural avalanches are not ruled out. This applies in particular in the Nockberge Central."
+      "highlights": "As a consequence of new snow an unfavourable avalanche situation will prevail.",
+      "comment": "Avalanches can be released in the old snowpack and reach medium size in particular in shady places that are protected from the wind. This applies even in case of a small load. Remotely triggered avalanches are possible in isolated cases. Individual natural avalanches are not ruled out. As the snowfall becomes more intense the prevalence and size of the avalanche prone locations will increase as the day progresses.\n\nAs the precipitation becomes more intense wet snow slides and avalanches are possible. In the regions exposed to rain this applies in particular on very steep northwest, north and northeast facing slopes."
      },
      "snowpackStructure": {
-      "comment": "10 cm has fallen in the main precipitation regions so far, with occasionally strong southwesterly winds. On Saturday, a further 10 cm of snow will fall. The wind will be storm force in some cases.\n\nThe snowpack is unfavourably layered. Under the wind slabs the snowpack is characterised by faceted crystals and below that depth hoar."
+      "comment": "A total of 10 to 20 cm of snow has fallen since Friday,. This applies in particular above approximately 1900 m. Above approximately 2000 m, a further 25 to 40 cm of snow will fall until the end of the precipitation on Sunday afternoon, with strong southerly winds, and locally even larger amounts.\n\nThe old snowpack is unfavourably layered. Under the old wind slabs you find weak layers consisting of large facets. This applies in particular on shady slopes above approximately 1900 m.\n\nThe rain will give rise in the late morning to thorough wetting of the snowpack below approximately 1900 m."
      },
      "tendency": [
       {
-       "highlights": "Increase in avalanche danger as a consequence of the new snow."
+       "highlights": "Weak layers in the old snowpack can still be released by people."
       }
      ],
      "regions": {
-      "AT-02-04-01": "Nockberge Central",
       "AT-02-04-02": "Nockberge South",
       "AT-02-12-02": "Goldeck Group",
       "AT-02-12-01": "Gailtal Alps East",
@@ -254,19 +260,18 @@
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Capas débiles persistentes.",
-      "comment": "Los aludes pueden desprenderse por la nieve antigua y alcanzar tamaños medianos de manera aislada sobre todo en las zonas umbrías y protegidas del viento. Esto se da incluso por una débil sobrecarga. De manera aislada son posibles desencadenamientos a distancia. No se descartan de manera aislada aludes naturales. Esto se da especialmente en los Nockberge centrales."
+      "highlights": "Con la nieve reciente la situación de aludes es desfavorable.",
+      "comment": "Los aludes pueden desprenderse por la nieve antigua y alcanzar tamaños medianos sobre todo en las zonas umbrías y protegidas del viento. Esto se da incluso por una débil sobrecarga. De manera aislada son posibles desencadenamientos a distancia. No se descartan de manera aislada aludes naturales. Con la intensificación de la nevada, en el transcurso de la jornada el número y la extensión de los lugares peligrosos aumentará.\n\nCon la intensificación de las precipitaciones, son posibles purgas y avalanchas de nieve muy húmeda. Esto se da especialmente en las laderas muy inclinadas orientadas a noroeste, norte y nordeste en los sectores afectados por la lluvia."
      },
      "snowpackStructure": {
-      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con el viento con rachas fuertes del sudoeste, 10 cm. Il sabalto si aggiungeranno ulteriori 10 cm di neve. El viento soplará en algunos casos muy fuerte.\n\nEl manto de nieve presenta una estratificación desfavorable. Nel manto di neve vecchia sono presenti cristalli sfaccettati e al di sotto brina di profondità debajo acumulaciones de nieve venteada."
+      "comment": "Da venerdì sono caduti complessivamente 10-20 cm di neve. Esto se da especialmente por encima de los 1900 m aproximadamente. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con el viento fuerte del cuadrante sur, ulteriori 25-40 cm di neve, localmente anche di più.\n\nLa nieve antigua presenta una estratificación desfavorable. Sono presenti strati deboli di grandi cristalli sfaccettati debajo antiguas acumulaciones de nieve venteada. Esto se da especialmente en las laderas umbrías por encima de los 1900 m aproximadamente.\n\nDurante la madrugada la lluvia causará por debajo de los 1900 m aproximadamente un empapamiento del manto de nieve."
      },
      "tendency": [
       {
-       "highlights": "Con la nieve reciente, aumento del peligro de aludes."
+       "highlights": "Las capas débiles en la nieve antigua pueden ser desencadenadas incluso al paso de una persona."
       }
      ],
      "regions": {
-      "AT-02-04-01": "Nockberge centrales",
       "AT-02-04-02": "Nockberge meridionales",
       "AT-02-12-02": "Grupo del Goldeck",
       "AT-02-12-01": "Alpes de la Gailtal orientales",
@@ -276,19 +281,18 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige ancienne fragile.",
-      "comment": "Des avalanches peuvent être déclenchées dans la neige ancienne et surtout aux endroits à l'ombre et abrités du vent atteindre une taille moyenne de manière isolée. Ceci dès une faible surcharge. Des déclenchements à distance sont possibles de manière isolée. Des avalanches spontanées isolées sont envisageables. Ceci surtout dans les Nockberge centraux."
+      "highlights": "Avec la neige fraîche situation avalancheuse défavorable.",
+      "comment": "Des avalanches peuvent être déclenchées dans la neige ancienne et surtout aux endroits à l'ombre et abrités du vent atteindre une taille moyenne. Ceci dès une faible surcharge. Des déclenchements à distance sont possibles de manière isolée. Des avalanches spontanées isolées sont envisageables. Avec l'intensification des chutes de neige le nombre et l'étendue des endroits dangereux augmentent en cours de journée.\n\nAvec l'intensification des précipitations des avalanches et coulées mouillées sont possibles. Ceci surtout sur les pentes très raides exposées au nord-ouest, au nord et au nord-est dans les régions où il pleut."
      },
      "snowpackStructure": {
-      "comment": "Jusqu'ici il est tombé dans les régions concernées par les précipitations principales, sous un vent de sud-ouest partiellement fort, 10 cm. Samedi il s'ajoutera encore 10 cm de neige. Le vent souffle partiellement tempétueusement.\n\nLe manteau neigeux présente une structure défavorable. Sous Les accumulations de neige soufflée,, la neige ancienne est caractérisée par des cristaux facettés et en-dessous du givre de profondeur."
+      "comment": "Depuis vendredi il est tombé au total entre 10 et 20 cm de neige. Ceci surtout au-dessus d'environ 1900 m. Jusqu'à la fin des précipitations dimanche après-midi il tombera, sous un vent de secteur sud fort, encore entre 25 et 40 cm de neige au-dessus d'environ 2000 m, localement aussi plus.\n\nLe manteau neigeux ancien présente une structure défavorable. Sous les accumulations de neige soufflée anciennes il y a des couches fragiles de grands cristaux anguleux. Ceci surtout sur les pentes à l'ombre au-dessus d'environ 1900 m.\n\nLa pluie entraîne en matinée en dessous d'environ 1900 m une saturation d'eau du manteau neigeux."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche."
+       "highlights": "Des couches fragiles dans la neige ancienne peuvent encore être déclenchées par des personnes."
       }
      ],
      "regions": {
-      "AT-02-04-01": "Nockberge centraux",
       "AT-02-04-02": "Nockberge méridionaux",
       "AT-02-12-02": "Groupe du Goldeck",
       "AT-02-12-01": "Alpes de la Gailtal orientales",
@@ -298,19 +302,18 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Debole manto di neve vecchia.",
-      "comment": "Le valanghe possono subire un distacco nella neve vecchia e, soprattutto nelle zone ombreggiate e riparate dal vento, raggiungere dimensioni medie a livello isolato. Ciò già in seguito a un debole sovraccarico. A livello isolato sono possibili distacchi a distanza. Non sono escluse isolate valanghe spontanee. Ciò soprattutto sulle Nockberge centrali."
+      "highlights": "Con la neve fresca, la situazione valanghiva è sfavorevole.",
+      "comment": "Le valanghe possono subire un distacco nella neve vecchia e, soprattutto nelle zone ombreggiate e riparate dal vento, raggiungere dimensioni medie. Ciò già in seguito a un debole sovraccarico. A livello isolato sono possibili distacchi a distanza. Non sono escluse isolate valanghe spontanee. Con l'intensificarsi delle nevicate, nel corso della giornata il numero e le dimensioni dei punti pericolosi aumenteranno.\n\nCon l'intensificarsi delle precipitazioni, sono possibili colate di neve bagnata e valanghe di neve bagnata. Ciò soprattutto sui pendii molto ripidi esposti a nord-ovest, nord e nord-est nelle aree interessate dalle piogge."
      },
      "snowpackStructure": {
-      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con vento a tratti forte proveniente da sud-ovest, 10 cm. Il sabalto si aggiungeranno ulteriori 10 cm di neve. Il vento sarà in parte tempestoso.\n\nIl manto nevoso ha una stratificazione instabile. Nel manto di neve vecchia sono presenti cristalli sfaccettati e al di sotto brina di profondità sotto gli accumuli di neve ventata."
+      "comment": "Da venerdì sono caduti complessivamente 10-20 cm di neve. Ciò soprattutto al di sopra dei 1900 m circa. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con vento forte proveniente dai quadranti meridionali, ulteriori 25-40 cm di neve, localmente anche di più.\n\nLa neve vecchia ha una stratificazione instabile. Sono presenti strati deboli di grandi cristalli sfaccettati sotto gli accumuli di neve ventata di più vecchia formazione. Ciò soprattutto sui pendii ombreggiati al di sopra dei 1900 m circa.\n\nDurante la mattinata la pioggia causerà al di sotto dei 1900 m circa un impregnamento del manto nevoso."
      },
      "tendency": [
       {
-       "highlights": "Con la neve fresca, aumento del pericolo di valanghe."
+       "highlights": "Gli strati deboli presenti nella neve vecchia possono distaccarsi ancora in seguito al passaggio di alcune persone."
       }
      ],
      "regions": {
-      "AT-02-04-01": "Nockberge centrali",
       "AT-02-04-02": "Nockberge meridionali",
       "AT-02-12-02": "Gruppo del Goldeck",
       "AT-02-12-01": "Alpi della Gailtal orientali",
@@ -320,19 +323,18 @@
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "Coches febles persistentes.",
-      "comment": "Es lauegi pòden produsir un desencadenament ena nhèu vielha e, arténher mides mejanes de manèra isolada sustot enes zònes ombrères e emparades deth vent. Açò se da tanben per ua subrecarga febla. De manèra isolada son possibles desencadenaments a distància. Non se descarten pas de manèra isolada lauegi naturaus. Açò se da especiaument enes Nockberge deth Miei."
+      "highlights": "Damb era nhèu recenta era situacion de lauegi qu'ei desfavorabla.",
+      "comment": "Es lauegi pòden produsir un desencadenament ena nhèu vielha e, arténher mides mejanes sustot enes zònes ombrères e emparades deth vent. Açò se da tanben per ua subrecarga febla. De manèra isolada son possibles desencadenaments a distància. Non se descarten pas de manèra isolada lauegi naturaus. Damb era intensificacion dera nheuada, ath long dera jornada eth nombre e era extension des endrets perilhosi aumentarà.\n\nDamb era intensificacion des precipitacions, son possibles purgues e lauegi de nhèu fòrça umida. Açò se da especiaument enes pales fòrça arribentes orientades a nòrd-oèst, nòrd e nord-èst enes sectors afectadi pera ploja."
      },
      "snowpackStructure": {
-      "comment": "Finora sono caduti nelle principali aree di precipitazioni, con eth vent damb bohades fòrtes deth sud-oèst, 10 cm. Il sabalto si aggiungeranno ulteriori 10 cm di neve. Eth vent serà en quauqui casi plan fòrt.\n\nEth mantèth de nhèu a ua estructura desfavorabla. Nel manto di neve vecchia sono presenti cristalli sfaccettati e al di sotto brina di profondità dejós acumulacions de nhèu ventada."
+      "comment": "Da venerdì sono caduti complessivamente 10-20 cm di neve. Açò se da especiaument per dessús des 1900 m aproximativament. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con eth vent fòrt deth quadrant sud, ulteriori 25-40 cm di neve, localmente anche di più.\n\nEra nhèu vielha presente ua estratificacion desfavorabla. Sono presenti strati deboli di grandi cristalli sfaccettati dejós antigues acumulacions de nhèu ventada. Açò se da especiaument enes pales ombrères per dessús des 1900 m aproximativament.\n\nPendent era maitiada era ploja causarà per dejós des 1900 m aproximativament un amarament deth mantèth de nhèu."
      },
      "tendency": [
       {
-       "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi."
+       "highlights": "Es coches febles ena nhèu vielha pòden desencadenar-se e tanben ath pas d'ua persona."
       }
      ],
      "regions": {
-      "AT-02-04-01": "Nockberge central",
       "AT-02-04-02": "Nockberge meridional",
       "AT-02-12-02": "Grup de Goldeck",
       "AT-02-12-01": "Alps orientals de Gailtal",
@@ -342,19 +344,18 @@
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "Šibka stara snežna odeja.",
-      "comment": "Plazovi se lahko so sproženi v stari snežni odeji in posamično dosežejo srednjo velikost predvsem na osojnih, pred vetrom zaščitenih legah. To že ob majhni obremenitvi. Sprožitve na daljavo so posamično možno. Posamezni spontani snežni plazovi so niso izključeni. To predvsem v osrednjih Nockberskih gorah."
+      "highlights": "Z novim snegom neugodne plazovne razmere plazovne razmere.",
+      "comment": "Plazovi se lahko so sproženi v stari snežni odeji in dosežejo srednjo velikost predvsem na osojnih, pred vetrom zaščitenih legah. To že ob majhni obremenitvi. Sprožitve na daljavo so posamično možno. Posamezni spontani snežni plazovi so niso izključeni. Z okrepitvijo sneženja pogostost in obseg ta nevarnih mest se bosta povečala tekom dneva.\n\nZ okrepitvijo padavin mokri zdrsi in plazovi so možno. V območjih z dežjem to predvsem na zelo strmih severozahodnih, severnih in severovzhodnih pobočjih."
      },
      "snowpackStructure": {
-      "comment": "{⚠ Območje} 5 cm. doslej so v območjih z največ padavinami padale ob deloma močnim jugozahodnik {⚠ nad višino}. Veter piha viharen deloma.\n\nSnežna odeja je neugodno plasten. Pod snežnimi zameti vsebuje stara snežna odeja oglato preoblikovani kristali in pod tem globinski srež."
+      "comment": "{⚠ Območje} skupno 5 do 20 cm sneg. od petka so padale {⚠ nad višino}. To predvsem nad približno 1900 m. {⚠ Območje} dodatnih 25 do 40 cm sneg, krajevno tudi več. do konca padavin v nedeljo popoldne padajo ob močnim veter iz južnih smeri {⚠ nad višino}.\n\nStara snežna odeja je neugodno plastena. Pod starih snežnimi zameti se nahajajo šibke plasti iz velikih, oglato preoblikovanih kristalov. To predvsem na osojnih pobočjih nad približno 1900 m.\n\nDež vodi dopoldne k temeljitemu vlaženju snežne odeje pod približno 1900 m."
      },
      "tendency": [
       {
-       "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom."
+       "highlights": "Šibke plasti v stari snežni odeji lahko sprožimo še naprej po osebah."
       }
      ],
      "regions": {
-      "AT-02-04-01": "Nockberge Central",
       "AT-02-04-02": "Nockberge South",
       "AT-02-12-02": "Goldeck Group",
       "AT-02-12-01": "Vzhodne Ziljske Alpe",

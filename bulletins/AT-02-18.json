@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "AT-02-18",
  "languages": [
   "ca",
@@ -42,71 +42,75 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 10
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "f45a5b89-168b-4a02-8979-85f9bf42ac82",
+   "bulletinID": "68d7c5fe-5321-435f-b986-aba075f5c1f1",
    "lang": "de",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T16:00:00Z",
-    "endTime": "2026-12-19T16:00:00Z"
+    "startTime": "2026-12-19T16:00:00Z",
+    "endTime": "2026-12-20T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "AT-02-16",
+     "name": "Karnische Alpen – Oisternig"
+    },
     {
      "regionID": "AT-02-17",
      "name": "Karawanken West"
@@ -153,24 +157,24 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-19T16:00:00Z",
-      "endTime": "2026-12-20T16:00:00Z"
+      "startTime": "2026-12-20T16:00:00Z",
+      "endTime": "2026-12-21T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr."
+     "highlights": "Rückgang der Gefahr von nassen Rutschen mit dem Niederschlagsende."
     }
    ],
    "avalancheActivity": {
     "highlights": "Mit dem Regen sind nasse Rutsche möglich.",
-    "comment": "Mit dem intensiven Regen sind jederzeit nasse Lockerschneerutsche möglich, aber meist nur kleine. Zudem sind in Kamm- und Passlagen sehr vereinzelt kleine Schneebrettlawinen möglich. Dies vor allem an extrem steilen Schattenhängen in den Hauptniederschlagsgebieten. Die Auslaufbereiche sollten beachtet werden."
+    "comment": "Mit dem intensiven Regen sind jederzeit nasse Lockerschneerutsche möglich, aber meist nur kleine. Zudem sind an kammnahen Nordwest-, Nord- und Nordosthängen sehr vereinzelt kleine und vereinzelt mittlere Schneebrettlawinen möglich. Dies in Gipfellagen. Die Auslaufbereiche sollten beachtet werden."
    },
    "snowpackStructure": {
-    "comment": "Es fallen in hohen Lagen teils 30 bis 40 cm Schnee, darunter vor allem Regen. Schattenhänge unterhalb von rund 1800 m: Der Regen führte zu einer Durchnässung der Schneedecke.\n\nWest- und Osthänge oberhalb von rund 1800 m: Der Neuschnee wird auf eine recht günstige Altschneedecke abgelagert.\n\nNordhänge oberhalb von rund 1800 m: Der Neuschnee wird auf eine ungünstige Altschneeoberfläche abgelagert. Der Neuschnee ist gebunden."
+    "comment": "Seit Freitag fielen oberhalb von rund 1900 m insgesamt 20 bis 50 cm Schnee, darunter viel Regen. Bis zum Niederschlagsende am Sonntagnachmittag fallen in Gipfellagen lokal 15 bis 20 cm Schnee, darunter vor allem Regen. Unterhalb von rund 2000 m: Der Regen führt zu einer zunehmenden Durchnässung der Schneedecke."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -191,134 +195,141 @@
     "ca": {
      "avalancheActivity": {
       "highlights": "Amb la pluja, són possibles purgues de neu molt humida.",
-      "comment": "A conseqüència de la pluja intensa, en qualsevol moment són possibles purgues de neu molt humida sense cohesió, però majoritàriament petites. A més, prop de colls i carenes, són possibles de manera molt aïllada allaus de placa de mida petita. Això es dona especialment en vessants obacs extremadament inclinats als sectors més afectats per les precipitacions. Cal tenir precaució a les zones d'arribada."
+      "comment": "A conseqüència de la pluja intensa, en qualsevol moment són possibles purgues de neu molt humida sense cohesió, però majoritàriament petites. A més, als vessants prop de les carenes orientats a nord-oest, nord i nord-est, són possibles de manera molt aïllada allaus de placa de mida petita i, localment, mitjana. Això es dona prop dels cims. Cal tenir precaució a les zones d'arribada."
      },
      "snowpackStructure": {
-      "comment": "Ad alta quota cadranno in parte 30-40 cm di neve, a quote più basse soprattutto come pioggia. Als vessants obacs per sota dels 1800 m aproximadament: La pluja ha causat un amarament del mantell de neu.\n\nAls vessants orientats a oest i est per sobre dels 1800 m aproximadament: La neu recent es dipositarà a sobre d'un mantell de neu vella bastant favorable.\n\nAls vessants orientats a nord per sobre dels 1800 m aproximadament: La neu recent es dipositarà a sobre d'una superfície desfavorable del mantell de neu vella. La neu recent s’ha consolidat."
+      "comment": "Al di sopra dei 1900 m circa da venerdì sono caduti complessivamente 20-50 cm di neve, a quote più basse molta pioggia. Nella zona delle creste fino alla fine delle precipitazioni la domenica pomeriggio cadranno localmente 15-20 cm di neve, a quote più basse soprattutto come pioggia. Per sota dels 2000 m aproximadament: La pluja causarà un progressiu amarament del mantell de neu."
      },
      "tendency": [
       {
-       "highlights": "Augment del perill d'allaus."
+       "highlights": "Amb la fi de les precipitacions, afebliment del perill de purgues."
       }
      ],
      "regions": {
       "AT-02-19": "Karawanken oriental",
       "AT-02-18": "Karawanken central",
-      "AT-02-17": "Karawanken occidental"
+      "AT-02-17": "Karawanken occidental",
+      "AT-02-16": "Alps càrnics d'Oisternig"
      }
     },
     "en": {
      "avalancheActivity": {
       "highlights": "As a consequence of the rain wet snow slides are possible.",
-      "comment": "As a consequence of the heavy rain wet loose snow slides are possible at any time, but they will be mostly small. In addition adjacent to ridgelines and in pass areas, very occasional small slab avalanches are possible. This applies in particular on extremely steep shady slopes in the regions exposed to heavier precipitation. The runout zones are to be treated with caution."
+      "comment": "As a consequence of the heavy rain wet loose snow slides are possible at any time, but they will be mostly small. In addition adjacent to ridgelines on northwest, north and northeast facing slopes, very occasional small and, in isolated cases, medium-sized slab avalanches are possible. This applies in the vicinity of peaks. The runout zones are to be treated with caution."
      },
      "snowpackStructure": {
-      "comment": "At high altitudes, in places 30 to 40 cm of snow will fall, and mainly rain below that. Shady slopes below approximately 1800 m: The rain gave rise to thorough wetting of the snowpack.\n\nWest and east facing slopes above approximately 1800 m: The new snow will be deposited on a quite favourable old snowpack.\n\nNorth facing slopes above approximately 1800 m: The new snow will be deposited on the unfavourable surface of an old snowpack. The new snow has bonded."
+      "comment": "Above approximately 1900 m, a total of 20 to 50 cm of snow has fallen since Friday,, and a lot of rain below that. At summit level, locally 15 to 20 cm of snow will fall until the end of the precipitation on Sunday afternoon,, and mainly rain below that. Below approximately 2000 m: The rain will give rise to increasing and thorough wetting of the snowpack."
      },
      "tendency": [
       {
-       "highlights": "Increase in avalanche danger."
+       "highlights": "Decrease in danger of wet snow slides as a consequence of the ceasing of precipitation."
       }
      ],
      "regions": {
       "AT-02-19": "Karawanks East",
       "AT-02-18": "Karawanks Central",
-      "AT-02-17": "Karawanks West"
+      "AT-02-17": "Karawanks West",
+      "AT-02-16": "Carnic Alps Oisternig"
      }
     },
     "es": {
      "avalancheActivity": {
       "highlights": "Con la lluvia, son posibles purgas de nieve muy húmeda.",
-      "comment": "A consecuencia de la lluvia intensa, en cualquier momento son posibles purgas de nieve muy húmeda sin cohesión, pero en su mayoría pequeñas. Además, cerca de collados y cordales, son posibles de manera muy aislada avalanchas de placa de tamaño pequeño. Esto se da especialmente en las laderas umbrías extremadamente inclinadas en los sectores más afectados por las precipitaciones. Hay que tener precaución en las zonas de llegada."
+      "comment": "A consecuencia de la lluvia intensa, en cualquier momento son posibles purgas de nieve muy húmeda sin cohesión, pero en su mayoría pequeñas. Además, en las laderas cercanas a los cordales orientadas a noroeste, norte y nordeste, son posibles de manera muy aislada avalanchas de placa de tamaño pequeño y, localmente, mediano. Esto se da cerca de las cumbres. Hay que tener precaución en las zonas de llegada."
      },
      "snowpackStructure": {
-      "comment": "Ad alta quota cadranno in parte 30-40 cm di neve, a quote più basse soprattutto come pioggia. En las laderas umbrías por debajo de los 1800 m aproximadamente: La lluvia ha causado un empapamiento del manto de nieve.\n\nEn las laderas orientadas a oeste y este por encima de los 1800 m aproximadamente: La nieve reciente se depositará encima de un manto de nieve antigua bastante favorable.\n\nEn las laderas orientadas a norte por encima de los 1800 m aproximadamente: La nieve reciente se depositará encima de una superficie desfavorable del manto de nieve antigua. La nieve reciente se ha consolidado."
+      "comment": "Al di sopra dei 1900 m circa da venerdì sono caduti complessivamente 20-50 cm di neve, a quote più basse molta pioggia. Nella zona delle creste fino alla fine delle precipitazioni la domenica pomeriggio cadranno localmente 15-20 cm di neve, a quote più basse soprattutto come pioggia. Por debajo de los 2000 m aproximadamente: La lluvia causará un progresivo empapamiento del manto de nieve."
      },
      "tendency": [
       {
-       "highlights": "Aumento del peligro de aludes."
+       "highlights": "Con el fin de las precipitaciones, descenso del peligro de purgas."
       }
      ],
      "regions": {
       "AT-02-19": "Karawanken orientales",
       "AT-02-18": "Karawanken centrales",
-      "AT-02-17": "Karawanken occidentales"
+      "AT-02-17": "Karawanken occidentales",
+      "AT-02-16": "Carnic Alps Oisternig"
      }
     },
     "fr": {
      "avalancheActivity": {
       "highlights": "Des coulées mouillées sont possibles avec la pluie.",
-      "comment": "Avec la pluie intensive à tout moment des coulées de neige meuble mouillée sont possibles, mais en général uniquement de petite taille. En outre à proximité des crêtes et des cols, de très rares avalanches de plaque de neige de petite taille sont possibles. Ceci surtout sur les pentes extrêmement raides à l'ombre dans les régions concernées par les précipitations principales. Les zones de dépôt doivent être prises en considération."
+      "comment": "Avec la pluie intensive à tout moment des coulées de neige meuble mouillée sont possibles, mais en général uniquement de petite taille. En outre sur les pentes exposées au nord-ouest, au nord et au nord-est proches des crêtes, de très rares avalanches de plaque de neige de petite et rarement moyenne taille sont possibles. Ceci à proximité des sommets. Les zones de dépôt doivent être prises en considération."
      },
      "snowpackStructure": {
-      "comment": "Il tombera parfois entre 30 et 40 cm de neige à haute altitude, en dessous surtout de la pluie. Sur les pentes à l'ombre en dessous d'environ 1800 m: La pluie a entraîné une saturation d'eau du manteau neigeux.\n\nSur les pentes exposées à l'ouest et à l'est au-dessus d'environ 1800 m: La neige fraîche se déposera sur une couche assez favorable de neige ancienne.\n\nSur les pentes exposées au nord au-dessus d'environ 1800 m: La neige fraîche se déposera sur une surface de neige ancienne défavorable. La neige fraîche est liée."
+      "comment": "Depuis vendredi il est tombé au total entre 20 et 50 cm de neige au-dessus d'environ 1900 m, en dessous beaucoup de pluie. Jusqu'à la fin des précipitations dimanche après-midi il tombera localement entre 15 et 20 cm de neige à proximité des sommets, en dessous surtout de la pluie. En dessous d'environ 2000 m: La pluie entraîne une saturation d'eau croissante du manteau neigeux."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches."
+       "highlights": "Diminution du danger de coulées mouillées avec la fin des précipitations."
       }
      ],
      "regions": {
       "AT-02-19": "Karawanken orientaux",
       "AT-02-18": "Karawanken centraux",
-      "AT-02-17": "Karawanken occidentaux"
+      "AT-02-17": "Karawanken occidentaux",
+      "AT-02-16": "Alpes carniques d'Oisternig"
      }
     },
     "it": {
      "avalancheActivity": {
       "highlights": "Con la pioggia, sono possibili colate di neve bagnata.",
-      "comment": "Con le intense piogge, in qualunque momento sono possibili colate di neve bagnata a debole coesione, ma per lo più solo di piccole dimensioni. Inoltre, nelle zone in prossimità delle creste e dei passi, sono possibili a livello molto isolato valanghe a lastroni di piccole dimensioni. Ciò soprattutto sui pendii ombreggiati ripidi estremi nelle aree più colpite dalle precipitazioni. Fare attenzione alle zone di deposito."
+      "comment": "Con le intense piogge, in qualunque momento sono possibili colate di neve bagnata a debole coesione, ma per lo più solo di piccole dimensioni. Inoltre, sui pendii vicino alle creste esposti a nord-ovest, nord e nord-est, sono possibili a livello molto isolato valanghe a lastroni di piccole e, a livello isolato, di medie dimensioni. Ciò in prossimità delle cime. Fare attenzione alle zone di deposito."
      },
      "snowpackStructure": {
-      "comment": "Ad alta quota cadranno in parte 30-40 cm di neve, a quote più basse soprattutto come pioggia. Sui pendii ombreggiati al di sotto dei 1800 m circa: La pioggia ha causato un impregnamento del manto nevoso.\n\nSui pendii esposti a ovest ed est al di sopra dei 1800 m circa: La neve fresca verrà depositata su un manto di neve vecchia per lo più favorevole.\n\nSui pendii esposti a nord al di sopra dei 1800 m circa: La neve fresca verrà depositata su una sfavorevole superficie del manto di neve vecchia. La neve fresca si è legata."
+      "comment": "Al di sopra dei 1900 m circa da venerdì sono caduti complessivamente 20-50 cm di neve, a quote più basse molta pioggia. Nella zona delle creste fino alla fine delle precipitazioni la domenica pomeriggio cadranno localmente 15-20 cm di neve, a quote più basse soprattutto come pioggia. Al di sotto dei 2000 m circa: La pioggia causerà un progressivo impregnamento del manto nevoso."
      },
      "tendency": [
       {
-       "highlights": "Aumento del pericolo di valanghe."
+       "highlights": "Con il cessare delle precipitazioni, calo del pericolo di colate di neve bagnata."
       }
      ],
      "regions": {
       "AT-02-19": "Karawanken orientali",
       "AT-02-18": "Karawanken centrali",
-      "AT-02-17": "Karawanken occidentali"
+      "AT-02-17": "Karawanken occidentali",
+      "AT-02-16": "Carnic Alps Oisternig"
      }
     },
     "oc": {
      "avalancheActivity": {
       "highlights": "Damb era ploja, son possibles purgues de nhèu fòrça umida.",
-      "comment": "A conseqüéncia dera ploja intensa, en tot moment son possibles purgues de nhèu fòrça umida sense coesion, mès majoritariament petiti. Ath delà, apròp de còths e crestes, son possibles de manèra fòrça isolada lauegi de placa de mida petita. Açò se da especiaument enes pales ombrères extrèmament arribentes enes sectors mès afectadi pes precipitacions. Cau auer precaucion enes zònes d'arribada."
+      "comment": "A conseqüéncia dera ploja intensa, en tot moment son possibles purgues de nhèu fòrça umida sense coesion, mès majoritariament petiti. Ath delà, enes pales apròp des crestes orientadi a nòrd-oèst, nòrd e nord-èst, son possibles de manèra fòrça isolada lauegi de placa de mida petita e, locaument, mejana. Açò se da apròp des soms. Cau auer precaucion enes zònes d'arribada."
      },
      "snowpackStructure": {
-      "comment": "Ad alta quota cadranno in parte 30-40 cm di neve, a quote più basse soprattutto come pioggia. Enes pales ombrères per dejós des 1800 m aproximativament: Era ploja a causat un amarament deth mantèth de nhèu.\n\nEnes pales orientades a oèst e èst per dessús des 1800 m aproximativament: Era nhèu recenta se depositarà ath dessús d'un mantèth de nhèu vielha pro favorable.\n\nEnes pales orientades a nòrd per dessús des 1800 m aproximativament: Era nhèu recenta se depositarà ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha. Era nhèu recenta s’a consolidat."
+      "comment": "Al di sopra dei 1900 m circa da venerdì sono caduti complessivamente 20-50 cm di neve, a quote più basse molta pioggia. Nella zona delle creste fino alla fine delle precipitazioni la domenica pomeriggio cadranno localmente 15-20 cm di neve, a quote più basse soprattutto come pioggia. Per dejós des 2000 m aproximativament: Era ploja causarà un progressiu amarament deth mantèth de nhèu."
      },
      "tendency": [
       {
-       "highlights": "Aument deth perilh de lauegi."
+       "highlights": "Damb era fin des precipitacions, afebliment deth perilh de purgues."
       }
      ],
      "regions": {
       "AT-02-19": "Karawanken oriental",
       "AT-02-18": "Karawanken central",
-      "AT-02-17": "Karawanken occidental"
+      "AT-02-17": "Karawanken occidental",
+      "AT-02-16": "Alps càrnics d'Oisternig"
      }
     },
     "sl": {
      "avalancheActivity": {
       "highlights": "Z dežjem mokri zdrsi so možni.",
-      "comment": "Z intenzivnim dežjem mokri zdrsi nesprijetega snega so možno kadar koli, toda večinoma le majhni. Poleg tega v bližini grebenov in v območju prelazov, zelo posamično majhni kložasti plazovi so možno. To predvsem na izjemno strmih osojnih pobočjih v glavnih območjih padavin. Območja splazitve je treba obravnavati previdno."
+      "comment": "Z intenzivnim dežjem mokri zdrsi nesprijetega snega so možno kadar koli, toda večinoma le majhni. Poleg tega na grebenskih severozahodnih, severnih in severovzhodnih pobočjih, zelo posamično majhni in posamično srednji kložasti plazovi so možno. To na vrhovih. Območja splazitve je treba obravnavati previdno."
      },
      "snowpackStructure": {
-      "comment": "{⚠ Območje} deloma 30 do 40 cm sneg, pod tem predvsem dež. padajo {⚠ nad višino}. Osojna pobočja pod približno 1800 m: Dež je vodilo k temeljitemu vlaženju snežne odeje.\n\nZahodnih in vzhodnih pobočja nad približno 1800 m: Nov sneg se bo odložil na precej ugodno staro snežno odejo.\n\nSevernih pobočja nad približno 1800 m: Nov sneg se bo odložil na neugodno površino stare snežne odeje. Nov sneg se je povezal."
+      "comment": "{⚠ Območje} skupno 20 do 50 cm sneg, pod tem veliko dežja. od petka so padale {⚠ nad višino}. {⚠ Območje} krajevno 15 do 20 cm sneg, pod tem predvsem dež. do konca padavin v nedeljo popoldne padajo {⚠ nad višino}. Pod približno 2000 m: Dež vodi k naraščajočega temeljitemu vlaženju snežne odeje."
      },
      "tendency": [
       {
-       "highlights": "⚠ TypeError: Reduce of empty array with no initial value"
+       "highlights": "Upad se nevarnost mokrih zdrsov ob koncu padavin."
       }
      ],
      "regions": {
       "AT-02-19": "Vzhodne Karavanke",
       "AT-02-18": "Osrednje Karavanke",
-      "AT-02-17": "Zahodne Karavanke"
+      "AT-02-17": "Zahodne Karavanke",
+      "AT-02-16": "Carnic Alps Oisternig"
      }
     }
    }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "ES-AR-02",
  "languages": [
   "en",
@@ -53,22 +53,18 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "cc4bb6c9-a24d-4a75-a0b8-538afa57bc4b",
+   "bulletinID": "f479fd3f-cf09-45ea-8dc2-417ec8d20273",
    "lang": "es",
-   "publicationTime": "2026-12-18T16:04:49Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T16:00:00Z",
-    "endTime": "2026-12-19T16:00:00Z"
+    "startTime": "2026-12-19T16:00:00Z",
+    "endTime": "2026-12-20T16:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
      "regionID": "ES-AR-02",
      "name": "Franja sur de los Valles Occidentales"
-    },
-    {
-     "regionID": "ES-AR-03",
-     "name": "Aspe-Somport"
     },
     {
      "regionID": "ES-AR-05",
@@ -81,41 +77,31 @@
     {
      "regionID": "ES-AR-09",
      "name": "Tendeñera-Cotefablo"
+    },
+    {
+     "regionID": "ES-AR-11",
+     "name": "Valle de Ordesa - Góriz"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "2100"
-     },
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "2100"
-     },
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "upperBound": "2100"
-     },
-     "validTimePeriod": "later"
-    },
-    {
      "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "2100"
+      "upperBound": "2300"
      },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "high",
+     "elevation": {
+      "lowerBound": "2300"
+     },
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "new_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
       "E",
@@ -127,13 +113,13 @@
       "W"
      ],
      "elevation": {
-      "lowerBound": "2100"
+      "lowerBound": "2300"
      },
-     "validTimePeriod": "earlier",
+     "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
-     "frequency": "few",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
+     "frequency": "many",
+     "avalancheSize": 3,
+     "dangerRatingValue": "high",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -141,32 +127,6 @@
      }
     },
     {
-     "problemType": "wet_snow",
-     "aspects": [
-      "N",
-      "E",
-      "NW",
-      "SE",
-      "SW",
-      "NE",
-      "S",
-      "W"
-     ],
-     "elevation": {
-      "upperBound": "2100"
-     },
-     "validTimePeriod": "earlier",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
-     "avalancheSize": 1,
-     "dangerRatingValue": "low",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "loose"
-      }
-     }
-    },
-    {
      "problemType": "new_snow",
      "aspects": [
       "N",
@@ -178,10 +138,7 @@
       "S",
       "W"
      ],
-     "elevation": {
-      "lowerBound": "2100"
-     },
-     "validTimePeriod": "later",
+     "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
      "frequency": "some",
      "avalancheSize": 2,
@@ -191,60 +148,34 @@
        "avalancheType": "slab"
       }
      }
-    },
-    {
-     "problemType": "wet_snow",
-     "aspects": [
-      "N",
-      "E",
-      "NW",
-      "SE",
-      "SW",
-      "NE",
-      "S",
-      "W"
-     ],
-     "elevation": {
-      "upperBound": "2100"
-     },
-     "validTimePeriod": "later",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
-     "avalancheSize": 1,
-     "dangerRatingValue": "low",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "loose"
-      }
-     }
     }
    ],
    "tendency": [
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-19T16:00:00Z",
-      "endTime": "2026-12-20T16:00:00Z"
+      "startTime": "2026-12-20T16:00:00Z",
+      "endTime": "2026-12-21T16:00:00Z"
      },
-     "highlights": "Con la intensificación de las nevadas, claro aumento del peligro de aludes de nieve seca."
+     "highlights": "A consecuencia de la nieve reciente y el viento fuerte, adicional aumento del peligro de aludes de nieve seca."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Con la intensificación de la precipitación, el peligro de aludes de nieve seca y de nieve húmeda aumentará progresivamente.",
-    "comment": "Con la intensificación de la precipitación, son probables cada vez más numerosas avalanchas de nieve seca y húmeda de tamaño pequeño y mediano. En particular al norte y al este, los lugares peligrosos son más frecuentes y el peligro es mayor. En estos sectores, en zonas de salida a cota alta los aludes de nieve seca pueden alcanzar un tamaño mediano. Por debajo de los 2100 m aproximadamente son posibles avalanchas de nieve húmeda de tamaño pequeño. Los lugares peligrosos y la probabilidad de desencadenamiento aumentarán a partir de mediodía."
+    "highlights": "La gran cantidad de nieve reciente y la nieve venteada pueden desencadenarse de manera natural.",
+    "comment": "La nieve reciente y la nieve venteada representan la principal fuente de peligro. Esta nieve puede fácilmente desencadenarse de manera natural o accidental en todas las orientaciones y en todas las cotas. Con la nieve reciente y el viento fuerte, especialmente por encima de los 2300 m aproximadamente son probables numerosas avalanchas de placa de tamaño mediano y, locamente, grande.\nLas condiciones para los deportes de invierno fuera de las pistas abiertas son críticas."
    },
    "snowpackStructure": {
-    "comment": "Por encima de los 2000, sobre el manto viejo de estructura muy variable se acumulan a esta hora unos 30 cm de nieve reciente. Esta nieve reciente está formando estructuras de placa y localmente, especialmente en terrenos umbríos de base lisa, tiene mala cohesión con la nieve antigua.\nEsta nieve antigua es muy variable, en general está formadas por diferentes costras y acumulaciones de nieve venteada. Bajo las costras, que pueden ser muy delgadas, el manto está facetado.\nEn laderas solanas, el manto previo era discontinuo hasta cotas altas."
+    "comment": "Por encima de los 2300, sobre el manto viejo de estructura muy variable, se acumulan a esta hora unos 50 cm de nieve reciente de los últimos días. Por debajo de 2100 la precipitación ha sido de agua las últimas 24 h y el manto se ha humedecido y reducido.\nEl viento del S y W ha redistribuido esta nieve reciente y ha formado nuevas placas de viento.\nEn laderas solanas, el manto previo era discontinuo hasta cotas altas.\nSobre este manto previo se espera que se acumule la gran cantidad de nieve prevista para las próximas horas."
    },
    "travelAdvisory": {
-    "comment": "Las condiciones son desfavorables para las actividades de montaña. Limita la elección de terreno si estás viendo más de 30 cm de nieve nueva.\nCon visibilidad limitada, el peligro de aludes es difícil de reconocer."
+    "comment": "Evita todo terreno de aludes durante periodos de nevada intensa.\nEvita exponerte a terreno con peligro de aludes desde laderas superiores. Se esperan aludes naturales."
    },
    "weatherForecast": {
-    "comment": "Muy nuboso o cubierto, con visibilidad localmente reducida, abriéndose algunos claros al anochecer. Precipitaciones moderadas la primera mitad del día, perdiendo intensidad por la tarde. 20-40 mm, sin descartar localmente 60 mm. Cota de nieve subiendo de 1600 m a 2000, bajando por la tarde hasta situarse al final del día en los 1000- 1200. Acumulados de 20-30 cm en cotas medias y altas, sin descartar localmente 40 cm. Viento del oeste y sudoeste fuerte en cotas altas, con probables rachas muy fuertes en la divisoria con Francia, sin descartar que superen los 80 Km/h. Flojo del sur en cotas bajas. Temperatura en ligero ascenso. Isocero subiendo de 1800 metros a 2200, bajando por la tarde hasta situarse al final del día en 1400 metros.\nFondo de valle (1200 m). Entre 2ºC y 5ºC. Viento S 5-10 km/h. Cotas medias (2200 m). Entre -6ºC y 0ºC. Viento SW-W 40-60 km/h.\nCotas altas (3000 m). Entre -12ºC y -4ºC. Viento SW-W 70-90 km/h."
+    "comment": "Estado del cielo: Muy nuboso o cubierto, con visibilidad localmente reducida, abriéndose algunos claros al final del día.\nPrecipitaciones: Persistentes, generalmente moderadas, sin descartar que puedan ser localmente fuertes, 30-50 mm, sin descartar localmente 60 mm. Cota de nieve en torno a 1100-1300 metros, bajando al final del día hasta los 1000-900 metros. Acumulados de 30-50 cm en cotas medias y altas, sin descartar localmente 60 cm. No se descartan tormentas.\nViento: Del oeste-sudoeste girando a noroeste, fuerte en cotas altas con rachas muy fuertes superiores a 80 Km/h en collados y crestas en la segunda mitad del día, sin descartar que puedan superar los 90 km/h. Flojo o moderado en cotas bajas.\nTemperatura: Mínimas sin cambios o en ligero descenso, localmente moderado. Máximas en ligero o moderado descenso. Isocero en torno a unos 1400-1700 metros aproximadamente.\nFondo de valle (1200 m). Entre 0ºC y 5ºC. Viento SW-W-NW 10-25 km/h.\nCotas medias (2200 m). Entre -6ºC y -3ºC. Viento W-NW 40-70 km/h.\nCotas altas (3000 m). Entre -15ºC y -11ºC. Viento W-NW 70-90 km/h."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -262,46 +193,46 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "As the precipitation becomes more intense there will be a gradual increase in the danger of dry and moist avalanches.",
-      "comment": "As the precipitation becomes more intense more frequent small and medium-sized dry and moist avalanches are to be expected. In particular in the north and in the east the avalanche prone locations are more prevalent and the danger is greater. From high-altitude starting zones in these regions the dry avalanches can reach medium size. Below approximately 2100 m small moist avalanches are possible. The prevalence of avalanche prone locations and likelihood of triggering will increase from midday."
+      "highlights": "Large quantities of fresh snow and the wind-drifted snow can be released naturally.",
+      "comment": "The new snow and wind slabs represent the main danger. This snow can be released easily or naturally in all aspects and at all altitudes. Especially above approximately 2300 m numerous medium-sized and, in isolated cases, large slab avalanches are to be expected as a consequence of new snow and strong wind.\nThe snow sport conditions outside marked and open pistes are critical."
      },
      "snowpackStructure": {
-      "comment": "Above 2,000, about 30 cm of fresh snow has accumulated at this time on top of the old snowpack, which has a highly variable structure. This fresh snow is forming slab structures and, locally—especially on shaded slopes with a smooth base—it has poor cohesion with the old snow.\nThis old snow is highly variable; in general, it consists of various crusts and accumulations of wind-blown snow. Beneath the crusts—which can be very thin—the snowpack is faceted.\nOn sun-facing slopes, the previous snowpack was discontinuous up to high elevations."
+      "comment": "Above 2,300 metres, on top of the old snowpack with a highly variable structure, around 50 cm of fresh snow from the last few days has accumulated at this time. Below 2,100 metres, precipitation has been in the form of rain over the last 24 hours and the snowpack has become damp and thinned.\nWinds from the south and west have redistributed this fresh snow and formed new wind slabs.\nOn south-facing slopes, the previous snowpack was patchy up to high altitudes.\nThe large amount of snow forecast for the coming hours is expected to accumulate on top of this previous snowpack."
      },
      "travelAdvisory": {
-      "comment": "Conditions are unfavorable for backcountry activities. The choice of terrain is limited if there is more than 30 cm of fresh snow.\nWith limited visibility, it is difficult to assess the risk of avalanches."
+      "comment": "Avoid all avalanche-prone terrain during periods of heavy snowfall.\nAvoid exposing yourself to terrain at risk of avalanches from higher slopes. Natural avalanches are expected."
      },
      "weatherForecast": {
-      "comment": "Mostly cloudy or overcast, with locally reduced visibility, clearing up somewhat at dusk. Moderate precipitation during the first half of the day, easing off in the afternoon. 20–40 mm, with the possibility of up to 60 mm in some areas. The snow line will rise from 1,600 m to 2,000 m, then drop in the afternoon to settle at 1,000–1,200 m by the end of the day. Accumulations of 20–30 cm at mid- and high elevations, with up to 40 cm possible locally. Strong west and southwest winds at high elevations, with likely very strong gusts along the border with France; gusts may exceed 80 km/h. Light southerly winds at low elevations. Temperatures rising slightly. The isocero will rise from 1,800 meters to 2,200 meters, dropping in the afternoon to settle at 1,400 meters by the end of the day.\nValley floor (1,200 m). Between 2°C and 5°C. South wind 5–10 km/h. Mid-elevations (2,200 m). Between –6°C and 0°C. SW–W wind 40–60 km/h.\nHigh elevations (3,000 m). Between -12°C and -4°C. Wind from the SW-W at 70–90 km/h."
+      "comment": "Sky conditions: Very cloudy or overcast, with locally reduced visibility, clearing to some extent towards the end of the day.\nPrecipitation: Persistent, generally moderate, though locally heavy showers cannot be ruled out; 30–50 mm, with the possibility of up to 60 mm in some areas. Snow line around 1,100–1,300 metres, dropping towards the end of the day to 1,000–900 metres. Accumulations of 30–50 cm at medium and high altitudes, with the possibility of up to 60 cm in some areas. Thunderstorms cannot be ruled out.\nWind: From the west-south-west veering north-west, strong at high altitudes with very strong gusts exceeding 80 km/h on passes and ridges in the second half of the day; gusts may exceed 90 km/h. Light or moderate at low altitudes.\nTemperature: Lows unchanged or falling slightly, locally by a moderate amount. Highs falling slightly or moderately. Isocero at around 1,400–1,700 metres.\nValley floor (1,200 m). Between 0°C and 5°C. SW–W–NW wind 10–25 km/h.\nMid-altitudes (2,200 m). Between -6°C and -3°C. Wind W-NW 40–70 km/h.\nHigh altitudes (3,000 m). Between -15°C and -11°C. Wind W-NW 70–90 km/h."
      },
      "tendency": [
       {
-       "highlights": "Significant increase in danger of dry avalanches as the snowfall becomes more intense."
+       "highlights": "Further increase in danger of dry avalanches as a consequence of new snow and strong wind."
       }
      ],
      "regions": {
       "ES-AR-02": "Valles Occidentales South",
+      "ES-AR-11": "Ordesa Valley-Góriz",
       "ES-AR-05": "Canfranc-Formigal",
       "ES-AR-06": "Collarada-Telera",
-      "ES-AR-03": "Aspe-Somport",
       "ES-AR-09": "Tendeñera-Cotefablo"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Avec l'intensification des précipitations le danger d'avalanches sèches et humides augmente progressivement.",
-      "comment": "Des avalanches sèches et humides de plus en plus nombreuses de petite et moyenne taille sont à attendre avec l'intensification des précipitations. Surtout au nord et à l'est les endroits dangereux sont plus fréquents et le danger plus élevé. Les avalanches sèches peuvent atteindre une taille moyenne dans ces régions à partir des zones de départ d'altitude. En dessous d'environ 2100 m des avalanches humides de petite taille sont possibles. Les endroits dangereux et la probabilité de déclenchement augmentent à partir de midi."
+      "highlights": "La neige fraîche abondante et la neige soufflée peuvent glisser spontanément.",
+      "comment": "La neige fraîche et la neige soufflée constituent le danger principal. Elle peut facilement être déclenchée, ou glisser spontanément à toutes les expositions et à toutes les altitudes. Avec la neige fraîche et le vent fort de très nombreuses avalanches de plaque de neige de moyenne et rarement grande taille sont à attendre spécialement au-dessus d'environ 2300 m.\nLes conditions pour les sports de neige en dehors des pistes sécurisées sont critiques."
      },
      "tendency": [
       {
-       "highlights": "Augmentation marquée du danger d'avalanches sèches avec l'intensification des chutes de neige."
+       "highlights": "Augmentation étendue du danger d'avalanches sèches avec la neige fraîche et le vent fort."
       }
      ],
      "regions": {
       "ES-AR-02": "Valles Occidentales - Sud",
+      "ES-AR-11": "Vallée d'Ordesa - Góriz",
       "ES-AR-05": "Canfranc-Formigal",
       "ES-AR-06": "Collarada-Telera",
-      "ES-AR-03": "Aspe-Somport",
       "ES-AR-09": "Tendeñera-Cotefablo"
      }
     }

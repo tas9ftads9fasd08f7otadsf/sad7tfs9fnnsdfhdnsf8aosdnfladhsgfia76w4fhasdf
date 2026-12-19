@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "CH-1122",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "1705125f-8e55-4cd3-8bfd-8b61c9fabc45",
+   "bulletinID": "e9c63fe9-ff60-4656-91c3-e35e81cffc54",
    "lang": "de",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T16:00:00Z",
-    "endTime": "2026-12-19T16:00:00Z"
+    "startTime": "2026-12-19T16:00:00Z",
+    "endTime": "2026-12-20T16:00:00Z"
    },
-   "nextUpdate": "2026-12-19T07:00:00Z",
+   "nextUpdate": "2026-12-20T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -79,23 +79,74 @@
      "name": "Gruyère"
     }
    ],
-   "tendency": [
+   "dangerRatings": [
     {
-     "comment": "Einzelne Gefahrenstellen für trockene Lawinen liegen vor allem an sehr steilen Hängen. Nebst der Verschüttungsgefahr sollte auch die Mitreiss- und Absturzgefahr beachtet werden."
+     "mainValue": "low",
+     "validTimePeriod": "all_day"
     }
    ],
+   "avalancheProblems": [
+    {
+     "problemType": "no_distinct_avalanche_problem",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1400"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "low",
+     "comment": "Einzelne Gefahrenstellen liegen vor allem im extremen Steilgelände. Nebst der Verschüttungsgefahr sollte vor allem die Mitreiss- und Absturzgefahr beachtet werden.",
+     "customData": {
+      "CH": {
+       "coreZoneText": "Gefahrenstufe \"gering\" (1) an Nordwest- über Nordost- bis Osthängen über 1400m.",
+       "problemID": "28"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "Einzelne Gefahrenstellen für trockene Lawinen liegen vor allem im extremen Steilgelände. Die Mitreiss- und Absturzgefahr sollte beachtet werden."
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Der Schneedeckenaufbau ist günstig. Die Triebschneeansammlungen werden bis in hohe Lagen auf eine Schmelzharschkruste abgelagert. Unterhalb von 1300 m liegt kein oder nur sehr wenig Schnee."
+   },
+   "weatherForecast": {
+    "comment": "19.12. 17:00 – 20.12. 17:00Schneefallgrenze: Unter 600 m bis 1550 mMaximale Temperatur auf 2000 m: 1.4 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 15 km/hWindrichtung: SW"
+   },
+   "weatherReview": {
+    "comment": "17.12. 17:00 – 18.12. 17:00Schneefallgrenze: 1450 bis 1720 mMaximale Temperatur auf 2000 m: 2.6 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 17 km/hWindrichtung: S18.12. 17:00 – 19.12. 17:00Schneefallgrenze: 1230 bis 1670 mMaximale Temperatur auf 2000 m: 0.9 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 25 km/hWindrichtung: SW"
+   },
    "customData": {
     "CH": {
+     "aggregation": [
+      {
+       "category": "dry",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "no_distinct_avalanche_problem"
+       ],
+       "problemIDs": [
+        "28"
+       ]
+      }
+     ],
      "dangerRatingEvolution": [
       {
        "date": "2026-12-20",
        "dangerRating": {
-        "mainValue": "moderate",
-        "customData": {
-         "CH": {
-          "subdivision": "minus"
-         }
-        }
+        "mainValue": "low"
+       }
+      },
+      {
+       "date": "2026-12-21",
+       "dangerRating": {
+        "mainValue": "low"
        }
       },
       {
@@ -108,17 +159,6 @@
        "date": "2026-12-16",
        "dangerRating": {
         "mainValue": "low"
-       }
-      },
-      {
-       "date": "2026-12-15",
-       "dangerRating": {
-        "mainValue": "moderate",
-        "customData": {
-         "CH": {
-          "subdivision": "minus"
-         }
-        }
        }
       }
      ]
@@ -135,34 +175,76 @@
    },
    "translations": {
     "en": {
+     "snowpackStructure": {
+      "comment": "The snow layering is favourable. The wind slabs are being deposited on a melt-freeze crust up to high altitude. Below 1300 m there is no snow or only very little snow."
+     },
+     "weatherForecast": {
+      "comment": "19.12. 17:00 – 20.12. 17:00Snowfall limit: Below 600 m to 1550 mMaximum temperature at 2000 m: 1.4 °CFresh snow at 1000 m: SleetFresh snow at 1500 m: SleetWind speed: 15 km/hWind direction: SW"
+     },
+     "weatherReview": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Snowfall limit: 1450 to 1720 mMaximum temperature at 2000 m: 2.6 °CFresh snow at 1000 m: RainFresh snow at 1500 m: SleetWind speed: 17 km/hWind direction: S18.12. 17:00 – 19.12. 17:00Snowfall limit: 1230 to 1670 mMaximum temperature at 2000 m: 0.9 °CFresh snow at 1000 m: RainFresh snow at 1500 m: SleetWind speed: 25 km/hWind direction: SW"
+     },
      "tendency": [
       {
-       "comment": "Individual avalanche prone locations for dry avalanches are to be found in particular on very steep slopes. Apart from the danger of being buried, restraint should be exercised as well in view of the danger of avalanches sweeping people along and giving rise to falls."
+       "comment": "Individual avalanche prone locations for dry avalanches are to be found in particular in extremely steep terrain. Restraint should be exercised because avalanches can sweep people along and give rise to falls."
       }
      ],
      "regions": {
       "CH-1122": "Gruyère"
-     }
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Individual avalanche prone locations are to be found in particular in extremely steep terrain. Apart from the danger of being buried, restraint should be exercised in particular in view of the danger of avalanches sweeping people along and giving rise to falls."
+      }
+     ]
     },
     "fr": {
+     "snowpackStructure": {
+      "comment": "La structure du manteau neigeux est favorable. Les accumulations de neige soufflée se déposent jusqu'à haute altitude sur une croûte de regel. En dessous de 1300 m, il n'y a pas de neige ou seulement très peu de neige."
+     },
+     "weatherForecast": {
+      "comment": "19.12. 17:00 – 20.12. 17:00Limite des chutes de neige: De moins de 600 m à 1550 mTempérature maximale à 2000 m: 1.4 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 1500 m: Neige fondueVitesse du vent: 15 km/hDirection du vent: SW"
+     },
+     "weatherReview": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite des chutes de neige: De 1450 à 1720 mTempérature maximale à 2000 m: 2.6 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: Neige fondueVitesse du vent: 17 km/hDirection du vent: S18.12. 17:00 – 19.12. 17:00Limite des chutes de neige: De 1230 à 1670 mTempérature maximale à 2000 m: 0.9 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: Neige fondueVitesse du vent: 25 km/hDirection du vent: SW"
+     },
      "tendency": [
       {
-       "comment": "Quelques endroits dangereux pour les avalanches sèches se situent surtout sur les pentes très raides. A côté du danger d'ensevelissement, il faut aussi penser au danger d'être emporté et de chuter."
+       "comment": "Des endroits dangereux isolés pour les avalanches sèches se situent surtout sur les pentes extrêmement raides. Il convient de tenir compte du danger d'être emporté et entraîné dans une chute."
       }
      ],
      "regions": {
       "CH-1122": "Gruyère"
-     }
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Quelques endroits dangereux se situent surtout sur les pentes extrêmement raides. A côté du danger d'ensevelissement, il faut surtout penser au danger d'être emporté et de chuter."
+      }
+     ]
     },
     "it": {
+     "snowpackStructure": {
+      "comment": "La struttura del manto nevoso è favorevole. Gli accumuli di neve ventata vengono depositati fino ad alta quota su una crosta da rigelo. Al di sotto dei 1300 m non c’è neve o ce n’è solo molto poca."
+     },
+     "weatherForecast": {
+      "comment": "19.12. 17:00 – 20.12. 17:00Limite delle nevicate: Da meno di 600 m a 1550 mTemperatura massima a 2000 m: 1.4 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 15 km/hDirezione del vento: SW"
+     },
+     "weatherReview": {
+      "comment": "17.12. 17:00 – 18.12. 17:00Limite delle nevicate: Da 1450 a 1720 mTemperatura massima a 2000 m: 2.6 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 17 km/hDirezione del vento: S18.12. 17:00 – 19.12. 17:00Limite delle nevicate: Da 1230 a 1670 mTemperatura massima a 2000 m: 0.9 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 25 km/hDirezione del vento: SW"
+     },
      "tendency": [
       {
-       "comment": "Isolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii molto ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione anche al pericolo di trascinamento e caduta."
+       "comment": "Isolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii estremamente ripidi. Attenzione al pericolo di trascinamento e di caduta."
       }
      ],
      "regions": {
       "CH-1122": "Gruyère"
-     }
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Isolati punti pericolosi si trovano soprattutto sui pendii estremamente ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione soprattutto al pericolo di trascinamento e caduta."
+      }
+     ]
     }
    }
   }

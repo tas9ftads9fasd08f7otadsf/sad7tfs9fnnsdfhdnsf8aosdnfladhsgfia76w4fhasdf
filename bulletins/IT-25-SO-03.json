@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "IT-25-SO-03",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "0ca88fb9-4a16-4cbf-a754-02956d832a80",
+   "bulletinID": "56865947-e2d7-4b69-9814-5a135a84036a",
    "lang": "it",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T23:00:00Z",
-    "endTime": "2026-12-19T23:00:00Z"
+    "startTime": "2026-12-19T23:00:00Z",
+    "endTime": "2026-12-20T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -78,6 +78,10 @@
     {
      "regionID": "IT-25-BS-01",
      "name": "ADAMELLO"
+    },
+    {
+     "regionID": "IT-25-LC-01",
+     "name": "OROBIE OCCIDENTALI"
     },
     {
      "regionID": "IT-25-SO-01",
@@ -116,11 +120,11 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "E",
       "NE",
-      "N",
+      "SE",
       "NW",
-      "SE"
+      "N",
+      "E"
      ],
      "elevation": {
       "lowerBound": "2200"
@@ -133,14 +137,14 @@
     {
      "problemType": "new_snow",
      "aspects": [
-      "W",
-      "E",
-      "NE",
       "S",
+      "W",
+      "NE",
+      "SE",
+      "NW",
       "SW",
       "N",
-      "NW",
-      "SE"
+      "E"
      ],
      "elevation": {
       "lowerBound": "1600"
@@ -155,21 +159,21 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-19T23:00:00Z",
-      "endTime": "2026-12-20T23:00:00Z"
+      "startTime": "2026-12-20T23:00:00Z",
+      "endTime": "2026-12-21T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
     "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo. Gli strati deboli presenti nella neve vecchia sono insidiosi.",
-    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sopra dei 1000 m circa. In queste regioni si prevedono valanghe spontanee di grandi dimensioni. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\nSui versanti soleggiati, la maggiore coesione e portanza del manto nevoso preesistente potrebbero inizialmente limitare l'attività valanghiva spontanea. Tuttavia, in presenza di accumuli significativi, il progressivo sovraccarico potrà determinare condizioni di instabilità anche su queste esposizioni, con possibili distacchi spontanei e provocati."
+    "comment": "I punti pericolosi sono numerosi e difficili da individuare. Particolarmente rischiosi sono specialmente i punti d'ingresso nelle conche e canaloni, dove nel manto di neve vecchia sono presenti strati deboli. Soprattutto nelle regioni con tanta neve si prevedono in molti punti valanghe spontanee di grandi dimensioni."
    },
    "snowpackStructure": {
-    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili instabili."
+    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sopra dei 1600 m circa. In queste regioni si prevedono valanghe spontanee di grandi dimensioni. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -191,10 +195,10 @@
     "de": {
      "avalancheActivity": {
       "highlights": "Neu- und Triebschnee sind die Hauptgefahr. Schwachschichten im Altschnee sind heimtückisch.",
-      "comment": "⚠ Error: Incomplete joker sentence"
+      "comment": "Die Gefahrenstellen sind zahlreich und schwer zu erkennen. Besonders heimtückisch sind v.a. Einfahrten in Rinnen und Mulden, wo Schwachstellen im Altschnee vorhanden sind. Vor allem in den schneereichen Gebieten muss vielerorts mit spontanen großen Lawinen gerechnet werden."
      },
      "snowpackStructure": {
-      "comment": "Neu- und Triebschnee werden auf eine schwache Altschneedecke abgelagert.\nIn der Altschneedecke sind vor allem an Schattenhängen störanfällige Schwachschichten vorhanden."
+      "comment": "Neu- und Triebschnee werden vor allem an den Expositionen Nordwest über Nord bis Nordost oberhalb von rund 1600 m auf eine schwache Altschneedecke abgelagert. In diesen Gebieten muss mit spontanen großen Lawinen gerechnet werden. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung."
      },
      "regions": {
       "IT-25-SO-03": "RETICHE ORIENTALI",
@@ -202,16 +206,17 @@
       "IT-25-SO-01": "RETICHE OCCIDENTALI",
       "IT-25-SO-02": "RETICHE CENTRALI",
       "IT-25-BG-01": "OROBIE CENTRALI",
-      "IT-25-BS-01": "ADAMELLO"
+      "IT-25-BS-01": "ADAMELLO",
+      "IT-25-LC-01": "OROBIE OCCIDENTALI"
      }
     },
     "en": {
      "avalancheActivity": {
       "highlights": "New snow and wind slabs represent the main danger. Weak layers in the old snowpack are treacherous.",
-      "comment": "⚠ Error: Incomplete joker sentence"
+      "comment": "The avalanche prone locations are numerous and are difficult to recognise. In particular transitions into gullies and bowls where weaknesses exist in the old snowpack are especially treacherous. In particular in the regions with a lot of snow large natural avalanches must be expected in many places."
      },
      "snowpackStructure": {
-      "comment": "The new snow and wind slabs will be deposited on a weakly bonded old snowpack.\nAvalanche prone weak layers exist in the old snowpack in particular on shady slopes."
+      "comment": "The new snow and wind slabs will be deposited on a weakly bonded old snowpack in particular on northwest to north to northeast facing aspects above approximately 1600 m. In these regions large natural avalanches must be expected. Weak layers in the old snowpack necessitate caution and restraint."
      },
      "regions": {
       "IT-25-SO-03": "RETICHE ORIENTALI",
@@ -219,16 +224,17 @@
       "IT-25-SO-01": "RETICHE OCCIDENTALI",
       "IT-25-SO-02": "RETICHE CENTRALI",
       "IT-25-BG-01": "OROBIE CENTRALI",
-      "IT-25-BS-01": "ADAMELLO"
+      "IT-25-BS-01": "ADAMELLO",
+      "IT-25-LC-01": "OROBIE OCCIDENTALI"
      }
     },
     "fr": {
      "avalancheActivity": {
       "highlights": "Neige fraîche et soufflée constituant le danger principal. Des couches fragiles dans la neige ancienne sont traîtres.",
-      "comment": "⚠ Error: Incomplete joker sentence"
+      "comment": "Les endroits dangereux sont nombreux et difficilement identifiables. Ce sont surtout les transitions vers les combes et couloirs où des endroits fragiles sont présents dans la neige ancienne qui sont particulièrement traîtres. Surtout dans les régions bien enneigées il faut compter avec des avalanches spontanées en de nombreux endroits de grande taille."
      },
      "snowpackStructure": {
-      "comment": "La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne.\nDans le manteau neigeux ancien des couches fragiles susceptibles d'être déclenchées sont présentes, surtout sur les pentes à l'ombre."
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne surtout sur les pentes exposées au nord-ouest à nord-est en passant par le nord au-dessus d'environ 1600 m. Dans ces régions il faut compter avec des avalanches spontanées de grande taille. Des couches fragiles dans la neige ancienne demandent prudence et retenue."
      },
      "regions": {
       "IT-25-SO-03": "RETICHE ORIENTALI",
@@ -236,7 +242,8 @@
       "IT-25-SO-01": "RETICHE OCCIDENTALI",
       "IT-25-SO-02": "RETICHE CENTRALI",
       "IT-25-BG-01": "OROBIE CENTRALI",
-      "IT-25-BS-01": "ADAMELLO"
+      "IT-25-BS-01": "ADAMELLO",
+      "IT-25-LC-01": "OROBIE OCCIDENTALI"
      }
     }
    }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "IT-32-BZ-16",
  "languages": [
   "ca",
@@ -84,12 +84,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "fc6c3297-fb27-45c4-8b00-c6f6a3214b37",
+   "bulletinID": "b6898fbe-07a4-4474-a3ae-dbbad203f177",
    "lang": "en",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T16:00:00Z",
-    "endTime": "2026-12-19T16:00:00Z"
+    "startTime": "2026-12-19T16:00:00Z",
+    "endTime": "2026-12-20T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -113,6 +113,16 @@
    "dangerRatings": [
     {
      "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -132,8 +142,8 @@
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
-     "avalancheSize": 1,
-     "dangerRatingValue": "low",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -143,24 +153,24 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-19T16:00:00Z",
-      "endTime": "2026-12-20T16:00:00Z"
+      "startTime": "2026-12-20T16:00:00Z",
+      "endTime": "2026-12-21T16:00:00Z"
      },
-     "highlights": "Further increase in avalanche danger as the snowfall level rises."
+     "highlights": "Fresh wind slabs represent the main danger."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Slight increase in avalanche danger as a consequence of the new snow.",
-    "comment": "Avalanches can in some cases be released, even by a single winter sport participant, caution is to be exercised in particular on very steep shady slopes at higher altitudes. Avalanches are rather small."
+    "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind.",
+    "comment": "Avalanches can in some cases be released easily. Remotely triggered and natural avalanches are possible in isolated cases. This applies in particular on steep west, north and east facing slopes above approximately 1800 m. The avalanche prone locations are to be found in particular in gullies and bowls, and behind abrupt changes in the terrain and in places that are protected from the wind. Avalanches can in very isolated cases reach medium size.\n\nAs a consequence of the rain small gliding avalanches and wet snow slides are possible below approximately 2000 m."
    },
    "snowpackStructure": {
-    "comment": "Above approximately 1800 m, 10 to 20 cm of snow has fallen, and locally even larger amounts; until the afternoon, a further 10 to 15 cm of snow will fall. As a consequence of new snow and moderate to strong southerly winds, soft wind slabs will form in particular on north facing slopes. The wind slabs are lying on the unfavourable surface of an old snowpack. It is faceted and its surface has a breakable crust."
+    "comment": "Above approximately 1800 m, 10 to 20 cm of snow has fallen in total so far,, and locally even larger amounts. 15 to 25 cm of snow will fall until Sunday afternoon, with strong southerly winds.\nAs a consequence of new snow and strong to storm force southerly winds, easily released wind slabs will form. Towards its base, the snowpack is faceted and weak. This applies in particular on west, north and east facing slopes above approximately 1800 m. Field observations and stability tests confirm the existence of a weak snowack."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19",
+     "mainDate": "2026-12-20",
      "bulletinPhotos": [
       {
        "url": "https://avalanche.report/media_files/IT-32-BZ/b30c93b5-0532-4485-9b6f-58ebbecd58bd.webp",
@@ -189,15 +199,15 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Amb la neu recent, lleuger augment del perill d'allaus.",
-      "comment": "Les allaus poden en alguns casos ser desencadenades fins i tot al pas d'un sol muntanyenc, precaució sobretot en vessants obacs molt inclinats en altitud. Les allaus són de mida en general petita."
+      "highlights": "A conseqüència de la neu recent i el vent fort, augment del perill d'allaus.",
+      "comment": "Les allaus poden en alguns casos ser desencadenades fàcilment. De manera aïllada són possibles desencadenaments a distància i allaus naturals. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 1800 m aproximadament. Els indrets perillosos es troben en particular en cubetes, canals i darrere de canvis abruptes de pendent i també als indrets protegits del vent. Les allaus poden de manera molt aïllada atènyer mida mitjana.\n\nAmb la pluja, són possibles allaus de lliscament basal i purgues de neu molt humida de mida petita per sota dels 2000 m aproximadament."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa sono caduti 10-20 cm di neve, localmente anche di più, e fino al pomeriggio si aggiungeranno ulteriori 10-15 cm di neve. Amb la neu recent i el vent del quadrant sud de moderat a fort , es formaran plaques de vent toves sobretot als vessants orientats a nord. Les acumulacions de neu ventada descansen a sobre d'una superfície desfavorable del mantell de neu vella. Aquest s'ha facetat, amb una crosta no portant a la superfície."
+      "comment": "Al di sopra dei 1800 m circa in totale sono caduti fins ara 10-20 cm di neve, localmente anche di più. Fino a domenica pomeriggio cadranno, con el vent fort el vent del quadrant sud, 15-25 cm di neve.\nAmb la neu recent i el vent del quadrant sud de fort a molt fort , es formaran plaques de vent fàcilment desencadenables. La part inferior del mantell s'ha facetat i és feble. Això es dona especialment en vessants orientats a oest, nord i est per sobre dels 1800 m aproximadament. Les observacions sobre el terreny i els tests d'estabilitat confirmen l'estructura feble del mantell de neu."
      },
      "tendency": [
       {
-       "highlights": "Amb la pujada de la cota de neu, addicional augment del perill d'allaus."
+       "highlights": "El problema de neu ventada recent és la principal font de perill."
       }
      ],
      "regions": {
@@ -209,15 +219,15 @@
     },
     "de": {
      "avalancheActivity": {
-      "highlights": "Leichter Anstieg der Lawinengefahr mit dem Neuschnee.",
-      "comment": "Lawinen können teilweise schon von einzelnen Wintersportlern ausgelöst werden, Vorsicht vor allem an sehr steilen Schattenhängen in der Höhe. Lawinen sind eher klein."
+      "highlights": "Anstieg der Lawinengefahr mit Neuschnee und starkem Wind.",
+      "comment": "Lawinen können teilweise leicht ausgelöst werden. Fernauslösungen und spontane Lawinen sind vereinzelt möglich. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 1800 m. Die Gefahrenstellen liegen v.a. in Rinnen, Mulden und hinter Geländekanten sowie in windgeschützten Lagen. Lawinen können sehr vereinzelt mittlere Größe erreichen.\n\nMit dem Regen sind unterhalb von rund 2000 m kleine Gleitschneelawinen und nasse Rutsche möglich."
      },
      "snowpackStructure": {
-      "comment": "Es fielen oberhalb von rund 1800 m 10 bis 20 cm Schnee, lokal auch mehr, und bis am Nachmittag kommen weitere 10 bis 15 cm Schnee dazu. Mit Neuschnee und mäßigem bis starkem Wind aus südlichen Richtungen entstehen vor allem an Nordhängen weiche Triebschneeansammlungen. Die Triebschneeansammlungen liegen auf einer ungünstigen Altschneeoberfläche. Sie ist kantig aufgebaut, mit einer nicht tragfähigen Kruste an der Oberfläche."
+      "comment": "Insgesamt fielen bisher oberhalb von rund 1800 m 10 bis 20 cm Schnee, lokal auch mehr. Bis am Sonntagnachmittag fallen mit starkem Wind aus südlichen Richtungen 15 bis 25 cm Schnee.\nMit Neuschnee und starkem bis stürmischem Wind aus südlichen Richtungen entstehen leicht auslösbare Triebschneeansammlungen. Der untere Teil der Schneedecke ist kantig aufgebaut und schwach. Dies vor allem an West-, Nord- und Osthängen oberhalb von rund 1800 m. Beobachtungen im Gelände und Stabilitätstests bestätigen den schwachen Schneedeckenaufbau."
      },
      "tendency": [
       {
-       "highlights": "Weiterer Anstieg der Lawinengefahr mit dem Anstieg der Schneefallgrenze."
+       "highlights": "Frischer Triebschnee ist die Hauptgefahr."
       }
      ],
      "regions": {
@@ -229,15 +239,15 @@
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Con la nieve reciente, ligero aumento del peligro de aludes.",
-      "comment": "Los aludes pueden en algunos casos ser desencadenadas incluso al paso de un solo montañero, precaución sobre todo en las laderas umbrías muy inclinadas en altitud. Los aludes son de tamaño en general pequeño."
+      "highlights": "A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes.",
+      "comment": "Los aludes pueden en algunos casos ser desencadenadas fácilmente. De manera aislada son posibles desencadenamientos a distancia y aludes naturales. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente. Los lugares peligrosos se encuentran en particular en cubetas, canales y detrás de los cambios abruptos de pendiente y en los lugares protegidos del viento. Los aludes pueden de manera muy aislada alcanzar un tamaño mediano.\n\nCon la lluvia, son posibles avalanchas de deslizamiento basal y purgas de nieve muy húmeda de tamaño pequeño por debajo de los 2000 m aproximadamente."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa sono caduti 10-20 cm di neve, localmente anche di più, e fino al pomeriggio si aggiungeranno ulteriori 10-15 cm di neve. Con la nieve reciente y el viento de moderado a fuerte del cuadrante sur , se formarán placas de viento blandas sobre todo en las laderas orientadas a norte. Las acumulaciones de nieve venteada descansan encima de una superficie desfavorable del manto de nieve antigua. Este se ha facetado, con una costra no portante en superficie."
+      "comment": "Al di sopra dei 1800 m circa in totale sono caduti hasta ahora 10-20 cm di neve, localmente anche di più. Fino a domenica pomeriggio cadranno, con el viento fuerte del cuadrante sur, 15-25 cm di neve.\nCon la nieve reciente y el viento de fuerte a muy fuerte del cuadrante sur , se formarán placas de viento fácilmente desencadenables. La parte inferior del manto se ha facetado y es débil. Esto se da especialmente en las laderas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente. Las observaciones sobre el terreno y los tests de estabilidad confirman la estructura débil del manto de nieve."
      },
      "tendency": [
       {
-       "highlights": "Con la subida de la cota de nieve, adicional aumento del peligro de aludes."
+       "highlights": "El problema de nieve venteada reciente es la principal fuente de peligro."
       }
      ],
      "regions": {
@@ -249,15 +259,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Augmentation légère du danger d'avalanches avec la neige fraîche.",
-      "comment": "Des avalanches peuvent partiellement être déjà déclenchées par un seul amateur de sports d'hiver, prudence surtout sur les pentes très raides à l'ombre en altitude. Des avalanches sont plutôt petites."
+      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche et le vent fort.",
+      "comment": "Des avalanches peuvent partiellement être déclenchées facilement. Des déclenchements à distance et des avalanches spontanées sont possibles de manière isolée. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m. Les endroits dangereux se situent surtout dans les combes, couloirs et derrière les ruptures de terrain ainsi qu'aux endroits protégés du vent. Des avalanches peuvent de manière très isolée atteindre une taille moyenne.\n\nDes avalanches de glissement et coulées mouillées de petite taille sont possibles avec la pluie en dessous d'environ 2000 m."
      },
      "snowpackStructure": {
-      "comment": "Il est tombé entre 10 et 20 cm de neige au-dessus d'environ 1800 m, localement aussi plus, et jusqu'à l'après-midi il s'ajoutera encore 10 bis 15 cm de neige. Des accumulations de neige soufflée meubles se forment avec la neige fraîche et vent de secteur sud modéré à fort sur les pentes exposées au nord principalement. Les accumulations de neige soufflée reposent sur une surface de neige ancienne défavorable. Il a subi une métamorphose constructive à grains anguleux, avec une croûte non porteuse à la surface."
+      "comment": "Au total il est tombé jusqu'ici entre 10 et 20 cm de neige au-dessus d'environ 1800 m, localement aussi plus. Jusqu'à dimanche après-midi il tombera, sous un vent de secteur sud fort, entre 15 et 25 cm de neige.\nDes accumulations de neige soufflée facilement déclenchables se forment avec la neige fraîche et vent de secteur sud fort à tempétueux. La partie inférieure du manteau neigeux a subi une métamorphose constructive à grains anguleux et est fragile. Ceci surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m. Les observations sur le terrain et les tests de stabilité confirment la structure fragile du manteau neigeux."
      },
      "tendency": [
       {
-       "highlights": "Augmentation étendue du danger d'avalanches avec la remontée de la limite des chutes de neige."
+       "highlights": "Neige récemment soufflée constituant le danger principal."
       }
      ],
      "regions": {
@@ -269,15 +279,15 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Con la neve fresca, leggero aumento del pericolo di valanghe.",
-      "comment": "Le valanghe possono in parte distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali, attenzione soprattutto sui pendii ombreggiati molto ripidi in quota. Le valanghe sono di dimensioni piuttosto piccole."
+      "highlights": "Con neve fresca e forte vento, aumento del pericolo di valanghe.",
+      "comment": "Le valanghe possono in parte distaccarsi facilmente. A livello isolato sono possibili distacchi a distanza e valanghe spontanee. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 1800 m circa. I punti pericolosi si trovano soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza come pure nei punti riparati dal vento. Le valanghe possono a livello molto isolato raggiungere dimensioni medie.\n\nCon la pioggia, sono possibili valanghe di slittamento e colate di neve bagnata di piccole dimensioni al di sotto dei 2000 m circa."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa sono caduti 10-20 cm di neve, localmente anche di più, e fino al pomeriggio si aggiungeranno ulteriori 10-15 cm di neve. Con neve fresca e vento da moderato a forte proveniente dai quadranti meridionali soprattutto sui pendii esposti a nord si formeranno accumuli di neve ventata soffici. Gli accumuli di neve ventata poggiano su una sfavorevole superficie del manto di neve vecchia. Esso ha subito un metamorfismo costruttivo a cristalli sfaccettati, con una crosta non portante in superficie."
+      "comment": "Al di sopra dei 1800 m circa in totale sono caduti finora 10-20 cm di neve, localmente anche di più. Fino a domenica pomeriggio cadranno, con vento forte proveniente dai quadranti meridionali, 15-25 cm di neve.\nCon neve fresca e vento da forte a tempestoso proveniente dai quadranti meridionali si formeranno accumuli di neve ventata facilmente distaccabili. La parte basale del manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole. Ciò soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 1800 m circa. Le osservazioni sul territorio e i test di stabilità confermano la debole struttura del manto nevoso."
      },
      "tendency": [
       {
-       "highlights": "Con l'innalzamento del limite delle nevicate, ulteriore aumento del pericolo di valanghe."
+       "highlights": "La neve ventata recente è la principale fonte di pericolo."
       }
      ],
      "regions": {

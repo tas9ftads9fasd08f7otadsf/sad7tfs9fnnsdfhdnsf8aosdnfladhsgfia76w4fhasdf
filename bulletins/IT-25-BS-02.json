@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "IT-25-BS-02",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "26765917-e68a-448f-bbc1-ccbb43a06786",
+   "bulletinID": "e2e6d275-3dfc-4653-a96a-151507d8cda6",
    "lang": "it",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T23:00:00Z",
-    "endTime": "2026-12-19T23:00:00Z"
+    "startTime": "2026-12-19T23:00:00Z",
+    "endTime": "2026-12-20T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -82,10 +82,6 @@
     {
      "regionID": "IT-25-CO-01",
      "name": "IT-25-CO-01"
-    },
-    {
-     "regionID": "IT-25-LC-01",
-     "name": "OROBIE OCCIDENTALI"
     },
     {
      "regionID": "IT-25-PV-01",
@@ -112,11 +108,11 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "E",
       "NE",
-      "N",
+      "SE",
       "NW",
-      "SE"
+      "N",
+      "E"
      ],
      "elevation": {
       "lowerBound": "1500"
@@ -129,14 +125,14 @@
     {
      "problemType": "new_snow",
      "aspects": [
-      "W",
-      "E",
-      "NE",
       "S",
+      "W",
+      "NE",
+      "SE",
+      "NW",
       "SW",
       "N",
-      "NW",
-      "SE"
+      "E"
      ],
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -148,21 +144,21 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-19T23:00:00Z",
-      "endTime": "2026-12-20T23:00:00Z"
+      "startTime": "2026-12-20T23:00:00Z",
+      "endTime": "2026-12-21T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neve fresca e neve vecchia a debole coesione sono la principale fonte di pericolo. Con la neve fresca, locale aumento del pericolo.",
-    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sopra dei 1200 m circa. In queste regioni si prevedono valanghe spontanee di medie dimensioni. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\nSui versanti soleggiati, la maggiore coesione e portanza del manto nevoso preesistente potrebbero inizialmente limitare l'attività valanghiva spontanea. Tuttavia, in presenza di accumuli significativi, il progressivo sovraccarico potrà determinare condizioni di instabilità anche su queste esposizioni, con possibili distacchi spontanei e provocati."
+    "highlights": "Con la neve fresca, progressivo aumento del pericolo.",
+    "comment": "I punti pericolosi sono difficili da individuare. Particolarmente rischiosi sono specialmente i punti d'ingresso nelle conche e canaloni, dove nel manto di neve vecchia sono presenti strati deboli."
    },
    "snowpackStructure": {
-    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili instabili."
+    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sopra dei 1600 m circa. In queste regioni si prevedono valanghe spontanee di medie dimensioni. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -183,49 +179,46 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Neuschnee und schwacher Altschnee sind die Hauptgefahr. Lokaler Anstieg der Gefahr mit dem Neuschnee.",
-      "comment": "⚠ Error: Incomplete joker sentence"
+      "highlights": "Allmählicher Anstieg der Gefahr mit dem Neuschnee.",
+      "comment": "Die Gefahrenstellen sind schwer zu erkennen. Besonders heimtückisch sind v.a. Einfahrten in Rinnen und Mulden, wo Schwachstellen im Altschnee vorhanden sind."
      },
      "snowpackStructure": {
-      "comment": "Neu- und Triebschnee werden auf eine schwache Altschneedecke abgelagert.\nIn der Altschneedecke sind vor allem an Schattenhängen störanfällige Schwachschichten vorhanden."
+      "comment": "Neu- und Triebschnee werden vor allem an den Expositionen Nordwest über Nord bis Nordost oberhalb von rund 1600 m auf eine schwache Altschneedecke abgelagert. In diesen Gebieten muss mit spontanen mittelgroßen Lawinen gerechnet werden. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung."
      },
      "regions": {
       "IT-25-CO-01": "IT-25-CO-01",
       "IT-25-PV-01": "IT-25-PV-01",
       "IT-25-BS-02": "PREALPI BRESCIANE",
-      "IT-25-LC-01": "OROBIE OCCIDENTALI",
       "IT-25-BG-02": "PREALPI BERGAMASCHE"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "New snow and weakly bonded old snow represent the main danger. In some localities increase in danger as a consequence of the new snow.",
-      "comment": "⚠ Error: Incomplete joker sentence"
+      "highlights": "Gradual increase in danger as a consequence of the new snow.",
+      "comment": "The avalanche prone locations are difficult to recognise. In particular transitions into gullies and bowls where weaknesses exist in the old snowpack are especially treacherous."
      },
      "snowpackStructure": {
-      "comment": "The new snow and wind slabs will be deposited on a weakly bonded old snowpack.\nAvalanche prone weak layers exist in the old snowpack in particular on shady slopes."
+      "comment": "The new snow and wind slabs will be deposited on a weakly bonded old snowpack in particular on northwest to north to northeast facing aspects above approximately 1600 m. In these regions medium-sized natural avalanches must be expected. Weak layers in the old snowpack necessitate caution and restraint."
      },
      "regions": {
       "IT-25-CO-01": "IT-25-CO-01",
       "IT-25-PV-01": "IT-25-PV-01",
       "IT-25-BS-02": "PREALPI BRESCIANE",
-      "IT-25-LC-01": "OROBIE OCCIDENTALI",
       "IT-25-BG-02": "PREALPI BERGAMASCHE"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige fraîche et neige ancienne fragile constituant le danger principal. Augmentation locale du danger avec la neige fraîche.",
-      "comment": "⚠ Error: Incomplete joker sentence"
+      "highlights": "Augmentation progressive du danger avec la neige fraîche.",
+      "comment": "Les endroits dangereux sont difficilement identifiables. Ce sont surtout les transitions vers les combes et couloirs où des endroits fragiles sont présents dans la neige ancienne qui sont particulièrement traîtres."
      },
      "snowpackStructure": {
-      "comment": "La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne.\nDans le manteau neigeux ancien des couches fragiles susceptibles d'être déclenchées sont présentes, surtout sur les pentes à l'ombre."
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne surtout sur les pentes exposées au nord-ouest à nord-est en passant par le nord au-dessus d'environ 1600 m. Dans ces régions il faut compter avec des avalanches spontanées de taille moyenne. Des couches fragiles dans la neige ancienne demandent prudence et retenue."
      },
      "regions": {
       "IT-25-CO-01": "IT-25-CO-01",
       "IT-25-PV-01": "IT-25-PV-01",
       "IT-25-BS-02": "PREALPI BRESCIANE",
-      "IT-25-LC-01": "OROBIE OCCIDENTALI",
       "IT-25-BG-02": "PREALPI BERGAMASCHE"
      }
     }

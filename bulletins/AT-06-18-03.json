@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "AT-06-18-03",
  "languages": [
   "de",
@@ -32,75 +32,39 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "001fb3a0-089c-46fc-adb5-a6e49b2360fb",
+   "bulletinID": "0a082b8c-6e40-464f-abc9-f3116ed8c1ee",
    "lang": "de",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T16:00:00Z",
-    "endTime": "2026-12-19T16:00:00Z"
+    "startTime": "2026-12-19T16:00:00Z",
+    "endTime": "2026-12-20T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "AT-06-07-02",
-     "name": "Murberge Ost"
-    },
-    {
-     "regionID": "AT-06-12",
-     "name": "Mürztaler Alpen"
-    },
-    {
-     "regionID": "AT-06-13-01",
-     "name": "Fischbacher Alpen Ost"
-    },
-    {
-     "regionID": "AT-06-13-02",
-     "name": "Steirisches Wechselgebiet"
-    },
-    {
-     "regionID": "AT-06-13-03",
-     "name": "Jogelland"
-    },
-    {
-     "regionID": "AT-06-14-01",
-     "name": " Fischbacher Alpen West"
-    },
-    {
-     "regionID": "AT-06-15-01",
-     "name": "Stub- und Gleinalpe"
-    },
-    {
-     "regionID": "AT-06-16",
-     "name": "Koralpe Ost"
-    },
-    {
      "regionID": "AT-06-17",
      "name": "Seetaler Alpen"
-    },
-    {
-     "regionID": "AT-06-18-01",
-     "name": "Murberge West"
     },
     {
      "regionID": "AT-06-18-02",
@@ -114,21 +78,32 @@
    "dangerRatings": [
     {
      "mainValue": "low",
+     "elevation": {
+      "upperBound": "1900"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1900"
+     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wet_snow",
+     "problemType": "wind_slab",
      "aspects": [
-      "SW",
-      "W",
-      "S",
-      "SE",
-      "E"
+      "NW",
+      "NE",
+      "N"
      ],
+     "elevation": {
+      "lowerBound": "1900"
+     },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "low",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -138,27 +113,27 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-19T16:00:00Z",
-      "endTime": "2026-12-20T16:00:00Z"
+      "startTime": "2026-12-20T16:00:00Z",
+      "endTime": "2026-12-21T16:00:00Z"
      },
-     "highlights": "Die Lawinengefahr steigt zwischen der Turrach und der Koralpe etwas an. Neuschnee und stürmischer Südwestwind führen am Sonntag zu einer Zunahme der Schneebrettgefahr."
+     "highlights": "Keine wesentliche Änderung der Lawinengefahr wird erwartet. Die Schneebrettgefahr im Nordsektor bleibt bestehen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Wenig Schnee - vereinzelte Gefahrenstellen beachten.",
-    "comment": "Die Lawinengefahr ist gering, trotzdem besteht die Gefahr von kleinen Schneebrettlawinen. Dies vor allem in steilen Bereichen mit mehr Schnee sowie in steilen Rinnen und Mulden. Mit dem geringfügigen Neuschnee zwischen der Turrach und dem Zirbitzkogel bilden sich frische Triebschneelinsen im Nordsektor, die durch einen Tourengeher ausgelöst werden können."
+    "highlights": "Frischer Triebschnee!",
+    "comment": "Die Lawinengefahr steigt während des Tages oberhalb von 1900 m auf mäßig an. Neuschnee und starker bis stürmischer Wind verfrachten den Schnee in die Nordhänge. Hier liegen auch die Gefahrenstellen. Eine geringe Zusatzbelastung kann ausreichen um mittlere Lawinen auslösen zu können."
    },
    "snowpackStructure": {
-    "comment": "Es liegt wenig Schnee. Vereinzelt ist in schattigen nord- und ostexponierten Lagen ein instabiles Altschneefundament erhalten Mit der Erwärmung wurde der Schnee angefeuchtet. Teilweise hat sich auch ein Harschdeckel gebildet."
+    "comment": "Auf einer Harschschicht bzw. auf einer feuchten Altschneedecke wird oberhalb von 1900 m frischer Triebschnee abgelagert. Die Verbindung der beiden Schichten ist nicht ausreichend. Die Altschneedecke ist meist feucht."
    },
    "weatherForecast": {
-    "comment": "Mit der südwestlichen Höhenströmung ziehen am Samstag dichte Wolken zwischen der Turrach und der Koralpe herein. In den Niederen Tauern und zwischen dem Dachstein und dem Hochschwab ist es aufgelockert. Schnee fällt von der Turracher Höhe bis zur Koralpe. Die Schneefallgrenze liegt zwischen 1500 m und 1800 m. Große Niederschlagsmengen werden jedoch nicht erwartet. Zwischen 5 bis 10 cm Neuschnee sind möglich. Der kräftige Südwind weht alpennordseitig teils stürmisch. In 2000 m hat es -1 Grad."
+    "comment": "Die südwestliche Höhenströmung bleibt bestehen. Zwischen der Turracher Höhe und der Koralpe schneit es. Die größten Niederschlagsmengen werden auf der Turrach erwartet. Hier können 20 bis 30 cm Neuschnee fallen. Die Schneefallgrenze liegt zwischen 1700 und 2000 m. Unergiebige Schnee- und Regenschauer können auch auf den Norden und Osten des Landes übergreifen. Der Wind weht stark bis stürmisch aus Süd. In 2000 m bei +2 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -176,64 +151,46 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Little snow – be aware of isolated hazardous areas.",
-      "comment": "The avalanche risk is low, but there is still a risk of small slab avalanches. This is particularly the case in steep areas with deeper snow, as well as in steep gullies and hollows. With the light fall of fresh snow between the Turrach and the Zirbitzkogel, fresh drifts are forming in the northern sector, which could be triggered by a ski tourer."
+      "highlights": "Fresh powder snow!",
+      "comment": "The avalanche risk will rise to moderate during the day at altitudes above 1,900 metres. Fresh snow and strong to gale-force winds are drifting snow onto the north-facing slopes. This is also where the danger zones are located. Even a small additional load may be enough to trigger medium-sized avalanches."
      },
      "snowpackStructure": {
-      "comment": "There is little snow. In isolated cases, an unstable base of old snow remains in shaded north- and east-facing slopes. As temperatures have risen, the snow has become damp. In some places, a crust has also formed."
+      "comment": "Above 1,900 metres, fresh drift snow is accumulating on top of a layer of crusted snow or a damp layer of old snow. The bond between the two layers is insufficient. The layer of old snow is usually damp."
      },
      "weatherForecast": {
-      "comment": "Driven by the south-westerly upper-level flow, thick clouds will move in on Saturday between the Turrach and the Koralpe. Skies will be partly cloudy in the Niedere Tauern and between the Dachstein and the Hochschwab. Snow will fall from the Turracher Höhe to the Koralpe. The snow line will be between 1,500 m and 1,800 m. However, significant amounts of precipitation are not expected. Between 5 and 10 cm of fresh snow is possible. A strong southerly wind will blow, at times reaching gale force, on the northern side of the Alps. The temperature at 2,000 m will be -1 degree."
+      "comment": "The south-westerly upper-level flow is set to continue. Snow is falling between the Turracher Höhe and the Koralpe. The heaviest snowfall is expected on the Turrach, where 20 to 30 cm of fresh snow may fall. The snow line is between 1,700 and 2,000 metres. Light snow and rain showers may also spread to the north and east of the country. The wind is blowing strongly to gale-force from the south. At 2,000 metres, the temperature is +2 degrees."
      },
      "tendency": [
       {
-       "highlights": "The risk of avalanches is rising slightly between Turrach and the Koralpe. Fresh snow and a stormy south-westerly wind will lead to an increased risk of snow slab avalanches on Sunday."
+       "highlights": "No significant change in the avalanche risk is expected. The risk of snow slab avalanches in the northern sector remains."
       }
      ],
      "regions": {
-      "AT-06-13-01": "Eastern Fischbach Alps",
-      "AT-06-14-01": "Western Fischbach Alps",
-      "AT-06-12": "Mürztal Alps",
-      "AT-06-07-02": "Eastern Mur Mountains",
       "AT-06-18-02": "Eastern Gurktal Alps",
-      "AT-06-18-01": "Western Mur Mountains",
       "AT-06-17": "Seetaler Alps",
-      "AT-06-16": "Koralpe East",
-      "AT-06-15-01": "Stub and Gleinalpe",
-      "AT-06-18-03": "Western Gurktal Alps",
-      "AT-06-13-03": "Jogelland",
-      "AT-06-13-02": "Styrian Wechsel Area"
+      "AT-06-18-03": "Western Gurktal Alps"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Neve scarsa – prestare attenzione ai punti di pericolo isolati.",
-      "comment": "Il pericolo di valanghe è basso, ma sussiste comunque il rischio di piccole valanghe da lastra di neve. Ciò vale soprattutto nei tratti ripidi con maggiore accumulo di neve, nonché nei canaloni e nelle conche ripide. A causa della leggera nevicata tra il Turrach e lo Zirbitzkogel, nel versante nord si stanno formando lenti di neve fresca che potrebbero essere innescate da uno sciatore alpinista."
+      "highlights": "Neve fresca appena caduta!",
+      "comment": "Nel corso della giornata, il pericolo di valanghe sale a moderato al di sopra dei 1900 m. La neve fresca e il vento forte o burrascoso spostano la neve sui versanti esposti a nord. È proprio qui che si trovano i punti a rischio. Un leggero carico aggiuntivo può essere sufficiente a provocare valanghe di media entità."
      },
      "snowpackStructure": {
-      "comment": "C'è poca neve. In alcuni punti, nei versanti ombreggiati esposti a nord e a est, persiste uno strato instabile di neve vecchia. Con l'innalzamento della temperatura, la neve si è inumidita. In alcuni casi si è formata anche una crosta dura."
+      "comment": "Al di sopra dei 1900 m, su uno strato di neve crostosa o su un manto di neve vecchia umida si deposita neve fresca trasportata dal vento. Il legame tra i due strati non è sufficiente. Il manto di neve vecchia è per lo più umido."
      },
      "weatherForecast": {
-      "comment": "Sabato, con la corrente d’alta quota proveniente da sud-ovest, nuvole dense si addenseranno tra il Turrach e la Koralpe. Nei Bassi Tauri e tra il Dachstein e l’Hochschwab il cielo sarà parzialmente sereno. Nevicherà dalla Turracher Höhe fino alla Koralpe. Il limite delle nevicate si attesta tra i 1500 m e i 1800 m. Non sono tuttavia previste precipitazioni abbondanti. Sono possibili da 5 a 10 cm di neve fresca. Il forte vento da sud soffia sul versante nord delle Alpi, a tratti con intensità tempestosa. A 2000 m la temperatura è di -1 grado."
+      "comment": "La corrente in quota da sud-ovest persiste. Tra la Turracher Höhe e la Koralpe nevica. Le precipitazioni più intense sono previste sulla Turrach, dove potrebbero cadere dai 20 ai 30 cm di neve fresca. Il limite delle nevicate si attesta tra i 1700 e i 2000 m. Raffiche di neve e pioggia di scarsa intensità potrebbero estendersi anche al nord e all’est del Paese. Il vento soffia forte o burrascoso da sud. A 2000 m la temperatura è di +2 gradi."
      },
      "tendency": [
       {
-       "highlights": "Il pericolo di valanghe aumenta leggermente nella zona compresa tra Turrach e Koralpe. La neve fresca e il vento forte da sud-ovest determineranno domenica un aumento del pericolo di valanghe a lastra."
+       "highlights": "Non si prevedono variazioni significative del pericolo di valanghe. Il pericolo di valanghe da lastroni di neve nel settore nord persiste."
       }
      ],
      "regions": {
-      "AT-06-13-01": "Eastern Fischbach Alps",
-      "AT-06-14-01": "Western Fischbach Alps",
-      "AT-06-12": "Alpi di Mürztal",
-      "AT-06-07-02": "Eastern Mur Mountains",
       "AT-06-18-02": "Eastern Gurktal Alps",
-      "AT-06-18-01": "Western Mur Mountains",
       "AT-06-17": "Alpi di Seetal",
-      "AT-06-16": "Koralpe orientale",
-      "AT-06-15-01": "Stub- e Gleinalpe",
-      "AT-06-18-03": "Western Gurktal Alps",
-      "AT-06-13-03": "Jogelland",
-      "AT-06-13-02": "Styrian Wechsel Area"
+      "AT-06-18-03": "Western Gurktal Alps"
      }
     }
    }

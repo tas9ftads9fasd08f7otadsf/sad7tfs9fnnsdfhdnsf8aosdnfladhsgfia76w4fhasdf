@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "IT-34-BL-03",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "a863b767-c900-423a-baa9-e3cb886ba9d3",
+   "bulletinID": "14c63f5c-f646-4f5c-83e4-de55ef644261",
    "lang": "it",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T23:00:00Z",
-    "endTime": "2026-12-19T23:00:00Z"
+    "startTime": "2026-12-19T23:00:00Z",
+    "endTime": "2026-12-20T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -90,32 +90,18 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "treeline"
-     },
-     "validTimePeriod": "earlier"
-    },
-    {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "treeline"
+      "upperBound": "2500"
      },
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "treeline"
-     },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     },
     {
      "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "2500"
      },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
@@ -123,103 +109,64 @@
      "problemType": "wind_slab",
      "aspects": [
       "W",
-      "E",
       "NE",
+      "NW",
       "N",
-      "NW"
+      "E"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "2500"
      },
-     "validTimePeriod": "earlier",
-     "snowpackStability": "poor",
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
      "frequency": "some",
      "avalancheSize": 2
     },
     {
      "problemType": "new_snow",
      "aspects": [
-      "W",
-      "E",
-      "NE",
       "S",
-      "SW",
-      "N",
-      "NW",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "validTimePeriod": "earlier",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
       "W",
-      "E",
       "NE",
-      "S",
+      "NW",
+      "SE",
+      "N",
       "SW",
-      "N",
-      "NW",
-      "SE"
+      "E"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "upperBound": "2500"
      },
-     "validTimePeriod": "later",
+     "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
-     "frequency": "some",
-     "avalancheSize": 2
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "W",
-      "E",
-      "NE",
-      "N",
-      "NW",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "validTimePeriod": "later",
-     "snowpackStability": "very_poor",
-     "frequency": "some",
+     "frequency": "few",
      "avalancheSize": 2
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-19T23:00:00Z",
-      "endTime": "2026-12-20T23:00:00Z"
+      "startTime": "2026-12-20T23:00:00Z",
+      "endTime": "2026-12-21T23:00:00Z"
      },
-     "highlights": "Con neve fresca e vento, il pericolo di valanghe aumenterà ulteriormente. Con l'innalzamento del limite delle nevicate, domenica sono possibili sempre più numerose valanghe spontanee."
+     "highlights": "Vento di forte intensità ad alta quota: Le escursioni richiedono esperienza nella valutazione del pericolo di valanghe."
     }
    ],
    "avalancheActivity": {
     "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo. Gli strati deboli presenti nella neve vecchia sono insidiosi.",
-    "comment": "Con neve fresca e vento da moderato a forte proveniente dai quadranti meridionali si formeranno accumuli di neve ventata instabili. Essi possono in alcuni punti distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali. La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sotto del limite del bosco. Con l'intensificarsi delle nevicate, a partire dal mattino le dimensioni dei punti pericolosi aumenteranno.\nSono possibili valanghe spontanee di medie dimensioni, principalmente sui pendii molto ripidi.\nGli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\n\nSpecialmente sui pendii erbosi ripidi estremi e al di sotto dei 2600 m circa sono possibili isolate valanghe per scivolamento di neve di piccole e, a livello isolato, di medie dimensioni. Evitare le zone con rotture da scivolamento."
+    "comment": "Nel corso della giornata gli accumuli di neve ventata cresceranno ulteriormente. Ciò sui pendii ombreggiati ripidi al di sopra dei 2500 m circa. Le valanghe sono per lo più di dimensioni medie ma già distaccabili da un singolo appassionato di sport invernali.\nSono possibili alcune valanghe spontanee di piccole e medie dimensioni, principalmente sui pendii molto ripidi. Con la pioggia, sono possibili valanghe umide e bagnate per lo più di piccole dimensioni al di sotto dei 2000 m circa.\n\nSpecialmente sui pendii erbosi ripidi estremi sono possibili isolate valanghe per scivolamento di neve.\nGli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo."
    },
    "snowpackStructure": {
-    "comment": "Sono caduti diffusamente da 5 a 30 cm di neve al di sopra dei 1000 m circa, localmente anche di più. Sabato cadranno da 10 a 30 cm di neve al di sopra dei 1200 m circa, localmente anche di più.\nIl vento provenente da sud ha causato il trasporto della neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nAlle quote di bassa e media montagna è presente poca neve.\nSui pendii ripidi esposti al sole alle quote medie e alte: In molti punti la neve fresca poggia su una crosta dura."
+    "comment": "Sono caduti diffusamente da 15 a 30 cm di neve al di sopra dei 1200 m circa, localmente anche di più. Sabato cadranno da 10 a 40 cm di neve al di sopra dei 2000 m circa. Cadrà pioggia sino ai 1800 m.\nIl vento provenente da sud ha causato il trasporto della neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nSui pendii ripidi esposti al sole alle quote medie e alte: In molti punti la neve fresca poggia su una crosta dura."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19"
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP6",
-      "DP5"
+      "DP6"
      ]
     },
     "RIKI": {
@@ -236,14 +183,14 @@
     "de": {
      "avalancheActivity": {
       "highlights": "Neu- und Triebschnee sind die Hauptgefahr. Schwachschichten im Altschnee sind heimtückisch.",
-      "comment": "Mit Neuschnee und mäßigem bis starkem Wind aus südlichen Richtungen entstehen störanfällige Triebschneeansammlungen. Sie können stellenweise schon von einzelnen Wintersportlern ausgelöst werden. Neu- und Triebschnee werden vor allem an den Expositionen Nordwest über Nord bis Nordost unterhalb der Waldgrenze auf eine schwache Altschneedecke abgelagert. Mit der Intensivierung der Schneefälle nimmt die Größe der Gefahrenstellen ab dem Morgen zu.\nMittlere spontane Lawinen sind möglich, v.a. an sehr steilen Hängen.\nSchwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.\n\nV.a. an extrem steilen Grashängen und unterhalb von rund 2600 m sind einzelne kleine und vereinzelt mittlere Gleitschneelawinen möglich. Zonen mit Gleitschneerissen sollten gemieden werden."
+      "comment": "Im Tagesverlauf wachsen die Triebschneeansammlungen weiter an. Dies an steilen Schattenhängen oberhalb von rund 2500 m. Die Lawinen sind meist mittelgroß aber schon von einzelnen Wintersportlern auslösbar.\nEinige kleine und mittlere spontane Lawinen sind möglich, v.a. an sehr steilen Hängen. Mit dem Regen sind unterhalb von rund 2000 m meist kleine feuchte und nasse Lawinen möglich.\n\nV.a. an extrem steilen Grashängen sind einzelne Gleitschneelawinen möglich.\nSchwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin."
      },
      "snowpackStructure": {
-      "comment": "Es fielen oberhalb von rund 1000 m verbreitet 5 bis 30 cm Schnee, lokal auch mehr. Am Samstag fallen oberhalb von rund 1200 m 10 bis 30 cm Schnee, lokal auch mehr.\nDer Südwind hat den Neuschnee verfrachtet. Die Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden.\nIn tiefen und mittleren Lagen liegt wenig Schnee.\nSteile Sonnenhänge mittlere und hohe Lagen: Der Neuschnee liegt verbreitet auf einer harten Kruste."
+      "comment": "Es fielen oberhalb von rund 1200 m verbreitet 15 bis 30 cm Schnee, lokal auch mehr. Am Samstag fallen oberhalb von rund 2000 m 10 bis 40 cm Schnee. Es fällt Regen bis auf 1800 m.\nDer Südwind hat den Neuschnee verfrachtet. Die Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden.\nSteile Sonnenhänge mittlere und hohe Lagen: Der Neuschnee liegt verbreitet auf einer harten Kruste."
      },
      "tendency": [
       {
-       "highlights": "Mit Neuschnee und Wind steigt die Lawinengefahr weiter an. Mit dem Anstieg der Schneefallgrenze sind am Sonntag vermehrt spontane Lawinen möglich."
+       "highlights": "Starker Wind in hohen Lagen: Touren erfordern Erfahrung in der Beurteilung der Lawinengefahr."
       }
      ],
      "regions": {
@@ -256,14 +203,14 @@
     "en": {
      "avalancheActivity": {
       "highlights": "New snow and wind slabs represent the main danger. Weak layers in the old snowpack are treacherous.",
-      "comment": "As a consequence of new snow and a moderate to strong wind from southerly directions, avalanche prone wind slabs will form. They can in some places be released, even by a single winter sport participant. The new snow and wind slabs will be deposited on a weakly bonded old snowpack in particular on northwest to north to northeast facing aspects below the tree line. As the snowfall becomes more intense the size of the avalanche prone locations will increase from the early morning.\nMedium-sized natural avalanches are possible, in particular on very steep slopes.\nWeak layers in the old snowpack necessitate caution and restraint.\n\nIn particular on extremely steep grassy slopes and below approximately 2600 m individual small and, in isolated cases, medium-sized gliding avalanches are possible. Areas with glide cracks are to be avoided."
+      "comment": "In the course of the day the wind slabs will increase in size additionally. This applies on steep shady slopes above approximately 2500 m. Mostly the avalanches are medium-sized but can be released even by a single winter sport participant.\nSome small and medium-sized natural avalanches are possible, in particular on very steep slopes. As a consequence of the rain mostly small moist and wet avalanches are possible below approximately 2000 m.\n\nIn particular on extremely steep grassy slopes individual gliding avalanches are possible.\nWeak layers in the old snowpack necessitate caution and restraint. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger."
      },
      "snowpackStructure": {
-      "comment": "Over a wide area 5 to 30 cm of snow, and even more in some localities, has fallen above approximately 1000 m. 10 to 30 cm of snow, and even more in some localities, will fall on Saturday above approximately 1200 m.\nThe southerly wind has transported the new snow. The wind slabs have bonded poorly with the old snowpack.\nWeak layers exist in the old snowpack in particular on shady slopes.\nAt low and intermediate altitudes a little snow is lying.\nSteep sunny slopes intermediate and high altitudes: Over a wide area new snow is lying on a hard crust."
+      "comment": "Over a wide area 15 to 30 cm of snow, and even more in some localities, has fallen above approximately 1200 m. 10 to 40 cm of snow will fall on Saturday above approximately 2000 m. Up to 1800 m rain will fall.\nThe southerly wind has transported the new snow. The wind slabs have bonded poorly with the old snowpack.\nWeak layers exist in the old snowpack in particular on shady slopes.\nSteep sunny slopes intermediate and high altitudes: Over a wide area new snow is lying on a hard crust."
      },
      "tendency": [
       {
-       "highlights": "As a consequence of new snow and wind there will be an additional increase in the avalanche danger. As the snowfall level rises more frequent natural avalanches are possible on Sunday."
+       "highlights": "Strong wind at high altitude: Backcountry touring calls for experience in the assessment of avalanche danger."
       }
      ],
      "regions": {
@@ -276,14 +223,14 @@
     "fr": {
      "avalancheActivity": {
       "highlights": "Neige fraîche et soufflée constituant le danger principal. Des couches fragiles dans la neige ancienne sont traîtres.",
-      "comment": "Des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec la neige fraîche et le vent de secteur sud modéré à fort. Elles peuvent par endroits être déjà déclenchées par un seul amateur de sports d'hiver. La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne surtout sur les pentes exposées au nord-ouest à nord-est en passant par le nord sous la limite de la forêt. Avec l'intensification des chutes de neige l'étendue des endroits dangereux augmente à partir du matin.\nDes avalanches spontanées de moyenne taille sont possibles, surtout sur les pentes très raides.\nDes couches fragiles dans la neige ancienne demandent prudence et retenue.\n\nDe rares avalanches de glissement de petite et rarement moyenne taille sont possibles surtout sur les pentes extrêmement raides herbeuses et en dessous d'environ 2600 m. Les zones présentant des fissures de glissement doivent être évitées."
+      "comment": "En cours de journée les accumulations de neige soufflée se développent encore. Ceci sur les pentes raides à l'ombre au-dessus d'environ 2500 m. Les avalanches sont généralement de taille moyenne mais déjà déclenchables par un seul amateur de sports d'hiver.\nDes avalanches spontanées peu nombreuses de petite et moyenne taille sont possibles, surtout sur les pentes très raides. Des avalanches humides et mouillées en général de petite taille sont possibles avec la pluie en dessous d'environ 2000 m.\n\nDe rares avalanches de glissement sont possibles surtout sur les pentes extrêmement raides herbeuses.\nDes couches fragiles dans la neige ancienne demandent prudence et retenue. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger."
      },
      "snowpackStructure": {
-      "comment": "Il est tombé au-dessus d'environ 1000 m en général de 5 à 30 cm de neige, localement plus. Samedi il tombera au-dessus d'environ 1200 m de 10 à 30 cm de neige, localement plus.\nLe vent du sud a transporté la neige fraîche. Les accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a peu de neige.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées: La neige fraîche repose en général sur une croûte dure."
+      "comment": "Il est tombé au-dessus d'environ 1200 m en général de 15 à 30 cm de neige, localement plus. Samedi il tombera au-dessus d'environ 2000 m de 10 à 40 cm de neige. Il tombe de la pluie jusqu'à 1800 m.\nLe vent du sud a transporté la neige fraîche. Les accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées: La neige fraîche repose en général sur une croûte dure."
      },
      "tendency": [
       {
-       "highlights": "Avec la neige fraîche et le vent le danger d'avalanches augmente encore. Avec la remontée de la limite des chutes de neige dimanche des avalanches spontanées de plus en plus nombreuses sont possibles."
+       "highlights": "Vent fort à haute altitude: Les randonnées demandent une expérience dans l'évaluation du danger d'avalanche."
       }
      ],
      "regions": {

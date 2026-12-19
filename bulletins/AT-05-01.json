@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "AT-05-01",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "c6a5b99e-e944-4318-89e7-a03e55ddda47",
+   "bulletinID": "99f77ffd-4b7e-458d-937a-762b7e5db2ed",
    "lang": "de",
-   "publicationTime": "2026-12-18T16:00:00Z",
+   "publicationTime": "2026-12-19T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-18T16:00:00Z",
-    "endTime": "2026-12-19T16:00:00Z"
+    "startTime": "2026-12-19T16:00:00Z",
+    "endTime": "2026-12-20T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -97,40 +97,54 @@
        "avalancheType": "slab"
       }
      }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "NE",
+      "N",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-19T16:00:00Z",
-      "endTime": "2026-12-20T16:00:00Z"
+      "startTime": "2026-12-20T16:00:00Z",
+      "endTime": "2026-12-21T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit Föhn und Neuschnee."
+     "highlights": "Mit Nachlassen von Wind und Schneefall sinkt die Triebschneegefahr. Die Altschneeproblematik bleibt bestehen."
     }
    ],
    "avalancheActivity": {
     "highlights": "Ungünstiger Schneedeckenaufbau in der Höhe",
-    "comment": "Oberhalb von 2000 m können Schneebrettlawinen an wenigen Stellen von einzelnen Personen ausgelöst werden. Gefahrenstellen befinden sich im Steilgelände an West- über Nord- bis Osthängen. Lawinen können vereinzelt mittlere Größe erreichen. Vorsicht vor allem am Übergang von wenig zu viel Schnee, die Gefahrenstellen sind schwer zu erkennen."
+    "comment": "Mit Neuschnee und Wind entstehen vor allem ab der Waldgrenze aufwärts an steilen West- über Nord- bis Osthängen umfangreiche Triebschneeansammlungen, welche durch einzelne Personen gestört werden können. An schneereicheren Orten können Lawinen in tiefere Schwachschichten durchschlagen und mittelgroß werden.\n\nOberhalb von 1800 m können Schneebrettlawinen an wenigen Stellen auch im Altschnee ausgelöst werden. Gefahrenstellen befinden sich im Steilgelände an West- über Nord- bis Osthängen. Vorsicht vor allem am Übergang von wenig zu viel Schnee, die Gefahrenstellen sind schwer zu erkennen.\n\nDort, wo es stärker regnet, können sich kleine Nassschneelawinen lösen."
    },
    "snowpackStructure": {
-    "comment": "Anhaltender Südwind bildet frische Triebschneeansammlungen. Im unteren Teil der Schneedecke befindet sich verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen und Reif. Die Verbindung zwischen dem Neu- bzw. Triebschnee und der Altschneeoberfläche ist schlecht."
+    "comment": "Auf den Bergen fallen bis zu 25 cm Neuschnee, welcher durch starken Südwind umfangreich verfrachtet wird. Tiefer in der Schneedecke befinden sich Schwachschichten aus kantigen Kristallen und Reif, vor allem schattseitig. Die Verbindung zwischen dem Neu- bzw. Triebschnee und der Altschneeoberfläche ist schlecht."
    },
    "weatherForecast": {
-    "comment": "Am Samstag stecken die Berge im Lungau meist in Wolken und es regnet und schneit zeitweise ein wenig. Die Schneefallgrenze liegt bei 1200 bis 1500 m. Die Temperatur beträgt in 2000 m 0 bis 3 Grad."
+    "comment": "In der Nacht auf Sonntag weht weiter stürmischer Südwind. Ab Mitternacht regnet und schneit es ein wenig. Am Nachmittag lässt der Wind langsam nach. Die Berge im Lungau stecken oft in Wolken und es regnet und schneit länger anhaltend und in den Mittagsstunden mäßig stark. Die Schneefallgrenze liegt bei etwa 1700 bis 2000 m. Im Bereich der Lungauer Nockberge schneit es bis zum Abend 15 bis 25 cm."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-19",
-     "bulletinPhotos": [
-      {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/18ab6ca5-5392-473b-a8b6-c116abb7693f.webp",
-       "copyright": "Thomas Eckerstorfer",
-       "date": "2026-12-12",
-       "microRegionId": "AT-05-01",
-       "locationName": "Schönfeld"
-      }
-     ]
+     "mainDate": "2026-12-20"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -149,17 +163,17 @@
     "en": {
      "avalancheActivity": {
       "highlights": "Unfavourable snowpack structure at high altitudes",
-      "comment": "Above 2,000 metres, snow slab avalanches may be triggered by individual people in a few places. Hazardous areas are located on steep terrain on west, north and east-facing slopes. Avalanches may occasionally reach medium size. Take particular care where there is a transition from little to a lot of snow, as the hazardous areas are difficult to spot."
+      "comment": "Fresh snow and wind are causing extensive drifts, particularly from the tree line upwards on steep west-facing, north-facing and east-facing slopes, which can be triggered by a single person. In areas with deeper snow, avalanches may penetrate deeper weak layers and reach medium size.\n\nAbove 1,800 m, snow slab avalanches may also be triggered in a few places in old snow. Hazardous areas are found on steep terrain on west, north and east-facing slopes. Exercise particular caution at the transition from thin to deep snow, as these hazardous areas are difficult to spot.\n\nWhere there is heavier rain, small wet-snow avalanches may occur."
      },
      "snowpackStructure": {
-      "comment": "A persistent southerly wind is causing fresh drifts to form. A pronounced weak layer consisting of angular crystals and hoar frost is present across much of the lower part of the snowpack. The bond between the new snow or drifts and the surface of the old snow is poor."
+      "comment": "Up to 25 cm of fresh snow is falling in the mountains, which is being extensively drifted by a strong southerly wind. Deeper within the snowpack, there are weak layers consisting of angular crystals and hoar frost, particularly on the shaded side. The bond between the fresh or drifted snow and the surface of the old snow is poor."
      },
      "weatherForecast": {
-      "comment": "On Saturday, the mountains in the Lungau region will mostly be shrouded in cloud, with occasional light rain and snow. The snow line will be between 1,200 and 1,500 metres. The temperature at 2,000 metres will be between 0 and 3 degrees."
+      "comment": "A stormy southerly wind will continue to blow during the night leading into Sunday. From midnight, there will be light rain and snow. In the afternoon, the wind will gradually ease. The mountains in the Lungau region will often be shrouded in cloud, with rain and snow falling persistently and, around midday, moderately heavily. The snow line is at around 1,700 to 2,000 metres. In the Lungau Nockberge region, 15 to 25 cm of snow will fall by the evening."
      },
      "tendency": [
       {
-       "highlights": "Increased avalanche risk due to the Föhn and fresh snow."
+       "highlights": "As the wind and snowfall ease off, the risk of drift snow decreases. The problem of old snow remains."
       }
      ],
      "regions": {

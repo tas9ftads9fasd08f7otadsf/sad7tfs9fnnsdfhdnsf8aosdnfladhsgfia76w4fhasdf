@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-18T17:40:56Z",
+ "generatedAt": "2026-12-19T16:57:31Z",
  "region": "PL-12",
  "languages": [
   "en",
@@ -44,11 +44,11 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "topr-2026-12-18-0",
-   "publicationTime": "2026-12-18T17:14:00Z",
+   "bulletinID": "topr-2026-12-19-0",
+   "publicationTime": "2026-12-19T16:42:00Z",
    "validTime": {
-    "startTime": "2026-12-18T17:14:00Z",
-    "endTime": "2026-12-19T19:00:00Z"
+    "startTime": "2026-12-19T16:42:00Z",
+    "endTime": "2026-12-20T19:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -64,7 +64,20 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ]
+    },
+    {
+     "problemType": "gliding_snow",
      "aspects": [
       "N",
       "NE",
@@ -90,13 +103,8 @@
      ]
     }
    ],
-   "tendency": [
-    {
-     "tendencyType": "steady"
-    }
-   ],
    "avalancheActivity": {
-    "comment": "Uwaga na silny wiatr! W dolnych partiach śnieg mokry, przepadający. W wysokich partiach, w okolicach grani mogą występować miejsca wydarte do bardzo twardych śniegów/lodu, lub nawet skały i trawy. Jeżeli prognozowany opad zmieni się z deszczu w śnieg na dość długo, zaczną pojawiać się depozyty śniegu nawianego"
+    "comment": "Uwaga na silny wiatr! Niżej śniegi mokre, przepadające. W wyższych i najwyższych partiach miejsca kompletnie wywiane mogą sąsiadować z depozytami śniegu odłożonego przez wiatr. Depozyty te mogą, zwłaszcza niżej, bardzo szybko przemakać od mokrej pokrywy, ale miejscami mogą pozostawać typowymi \"deskami\". Dalsze przemoczenie pokrywy deszczem może pogorszyć zagrożenie lawinami z mokrego śniegu."
    },
    "travelAdvisory": {
     "comment": "Stabilność pokrywy śnieżnej: Pokrywa śnieżna jest na ogół związana dobrze, ale na niektórych stromych stokach jest związana umiarkowanie.\nPrawdopodobieństwo wyzwolenia lawiny: Wyzwolenie lawiny jest możliwe przeważnie przy dużym obciążeniu dodatkowym, szczególnie na stromych stokach wskazanych w komunikacie lawinowym. Samoistne zejście bardzo dużych lawin jest mało prawdopodobne.\nZalecenia dla ruchu osób: Częściowo niekorzystne warunki. Poruszanie się wymaga umiejętności oceny lokalnego zagrożenia lawinowego, odpowiedniego wyboru trasy oraz zachowania elementarnych środków bezpieczeństwa na wszystkich stromych stokach, a szczególnie na wskazanych w komunikacie lawinowym, jako niekorzystnych pod względem wystawy lub wysokości."
@@ -116,7 +124,7 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "comment": "Watch out for strong winds! In the lower elevations, the snow is wet and melting. In the higher elevations, near the ridgeline, there may be areas where the snow has been blown away, exposing very hard snow or ice, or even rock and grass. If the forecast changes from rain to snow for a fairly long period, drifts of wind-blown snow will begin to form. [ATTENTION: The translation is automatic]"
+      "comment": "Watch out for strong winds! At lower elevations, the snow is wet and melting away. In higher and highest elevations, areas that have been completely blown away may be adjacent to snow drifts deposited by the wind. These deposits can, especially at lower elevations, become saturated very quickly from the wet snowpack, but in some places they may remain as typical “snow slabs.” Further saturation of the snowpack by rain may increase the risk of wet-snow avalanches. [ATTENTION: The translation is automatic]"
      },
      "travelAdvisory": {
       "comment": "Snowpack stability: The snowpack is only moderately well bonded on some steep slopes; otherwise well bonded in general.\nAvalanche triggering: Triggering is possible, primarily from high additional loads, particularly on the indicated steep slopes. Very large natural avalanches are unlikely.\nTravel recommendations: Partially unfavourable conditions. Acitvity in the mountains requires ability to adequately assess local avalanche danger, appropriate selection of itinerary, as well as following the elementary principles of avalanche safety on all steep slopes, particularly those indicated in avalanche bulletin as unfavourable in regard of aspect or altitude."
