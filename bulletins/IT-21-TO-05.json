@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "IT-21-TO-05",
  "languages": [
   "de",
@@ -62,15 +62,19 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "d362b362-0de3-43b4-a8c4-f72e3496c18c",
+   "bulletinID": "cfa65d30-c669-45a4-9897-23454d9d54e2",
    "lang": "it",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T23:00:00Z",
-    "endTime": "2026-12-20T23:00:00Z"
+    "startTime": "2026-12-20T23:00:00Z",
+    "endTime": "2026-12-21T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "IT-21-TO-01",
+     "name": "Alpi Graie di confine"
+    },
     {
      "regionID": "IT-21-TO-03",
      "name": "Alpi Graie"
@@ -84,14 +88,14 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "2100"
+      "upperBound": "2200"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "2100"
+      "lowerBound": "2200"
      },
      "validTimePeriod": "all_day"
     }
@@ -100,58 +104,43 @@
     {
      "problemType": "wind_slab",
      "aspects": [
+      "NW",
+      "SE",
       "W",
       "NE",
-      "SE",
-      "NW",
-      "N",
-      "E"
+      "E",
+      "SW",
+      "S",
+      "N"
      ],
      "elevation": {
-      "lowerBound": "2100"
+      "lowerBound": "2200"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
      "frequency": "some",
      "avalancheSize": 2
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "S",
-      "W",
-      "NE",
-      "SE",
-      "NW",
-      "N",
-      "SW",
-      "E"
-     ],
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
-     "avalancheSize": 1
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-20T23:00:00Z",
-      "endTime": "2026-12-21T23:00:00Z"
+      "startTime": "2026-12-21T23:00:00Z",
+      "endTime": "2026-12-22T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo.",
-    "comment": "La neve fresca e soprattutto gli accumuli di neve ventata si legheranno solo lentamente con la neve vecchia ad alta quota e in alta montagna. Le valanghe possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali e, a livello isolato, raggiungere grandi dimensioni.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari. Lungo il confine con la Francia, i punti pericolosi sono più frequenti.\nI punti pericolosi sono innevati e quindi difficili da individuare."
+    "highlights": "La neve ventata è la principale fonte di pericolo.",
+    "comment": "La neve fresca e soprattutto gli accumuli di neve ventata si legheranno solo lentamente con la neve vecchia ad alta quota e in alta montagna. Le valanghe possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali e, a livello isolato, raggiungere grandi dimensioni.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari. Lungo il confine con la Francia, i punti pericolosi sono più frequenti."
    },
    "snowpackStructure": {
-    "comment": "Negli ultimi tre giorni sono caduti da 20 a 30 cm di neve al di sopra dei 1500 m circa, localmente anche di più.\nIl vento provenente da sud ha causato il trasporto della neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nAlle quote medie e alte, all'interno del manto nevoso si trovano isolati strati fragili, principalmente sui pendii ombreggiati.\nSui pendii ripidi esposti al sole alle quote medie e alte: In molti punti la neve fresca poggia su una crosta dura."
+    "comment": "Negli ultimi giorni sono caduti da 30 a 40 cm di neve al di sopra dei 1500 m circa, localmente anche di più.\nIl vento ha causato il trasporto della neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nAlle quote medie e alte, all'interno del manto nevoso si trovano isolati strati fragili, principalmente sui pendii ombreggiati.\nSui pendii ripidi esposti al sole alle quote medie e alte: In molti punti la neve fresca poggia su una crosta dura."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20"
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -171,39 +160,42 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Neu- und Triebschnee sind die Hauptgefahr.",
-      "comment": "Der Neuschnee und insbesondere die Triebschneeansammlungen verbinden sich in hohen Lagen und im Hochgebirge nur langsam mit dem Altschnee. Lawinen können schon von einzelnen Wintersportlern ausgelöst werden und vereinzelt groß werden.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden. Entlang der Grenze zu Frankreich sind die Gefahrenstellen häufiger.\nDie Gefahrenstellen sind überschneit und damit schwer zu erkennen."
+      "highlights": "Triebschnee ist die Hauptgefahr.",
+      "comment": "Der Neuschnee und insbesondere die Triebschneeansammlungen verbinden sich in hohen Lagen und im Hochgebirge nur langsam mit dem Altschnee. Lawinen können schon von einzelnen Wintersportlern ausgelöst werden und vereinzelt groß werden.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden. Entlang der Grenze zu Frankreich sind die Gefahrenstellen häufiger."
      },
      "snowpackStructure": {
-      "comment": "In den letzten drei Tagen fielen oberhalb von rund 1500 m 20 bis 30 cm Schnee, lokal auch mehr.\nDer Südwind hat den Neuschnee verfrachtet. Die Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen einzelne Schwachschichten vorhanden, v.a. an Schattenhängen.\nSteile Sonnenhänge mittlere und hohe Lagen: Der Neuschnee liegt verbreitet auf einer harten Kruste."
+      "comment": "In den letzten Tagen fielen oberhalb von rund 1500 m 30 bis 40 cm Schnee, lokal auch mehr.\nDer Wind hat den Neuschnee verfrachtet. Die Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen einzelne Schwachschichten vorhanden, v.a. an Schattenhängen.\nSteile Sonnenhänge mittlere und hohe Lagen: Der Neuschnee liegt verbreitet auf einer harten Kruste."
      },
      "regions": {
+      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-TO-05": "IT-21-TO-05",
       "IT-21-TO-03": "Alpi Graie"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "New snow and wind slabs represent the main danger.",
-      "comment": "The fresh snow and in particular the wind slabs are bonding only slowly with the old snowpack at high altitudes and in high Alpine regions. Avalanches can be released, even by a single winter sport participant and reach large size in isolated cases.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow. Along the border with France the avalanche prone locations are more prevalent.\nThe avalanche prone locations are covered with new snow and are therefore difficult to recognise."
+      "highlights": "Wind slabs represent the main danger.",
+      "comment": "The fresh snow and in particular the wind slabs are bonding only slowly with the old snowpack at high altitudes and in high Alpine regions. Avalanches can be released, even by a single winter sport participant and reach large size in isolated cases.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow. Along the border with France the avalanche prone locations are more prevalent."
      },
      "snowpackStructure": {
-      "comment": "20 to 30 cm of snow, and even more in some localities, fell in the last three days above approximately 1500 m.\nThe southerly wind has transported the new snow. The wind slabs have bonded poorly with the old snowpack.\nIndividual weak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nSteep sunny slopes intermediate and high altitudes: Over a wide area new snow is lying on a hard crust."
+      "comment": "30 to 40 cm of snow, and even more in some localities, fell in the last few days above approximately 1500 m.\nThe wind has transported the new snow. The wind slabs have bonded poorly with the old snowpack.\nIndividual weak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nSteep sunny slopes intermediate and high altitudes: Over a wide area new snow is lying on a hard crust."
      },
      "regions": {
+      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-TO-05": "IT-21-TO-05",
       "IT-21-TO-03": "Alpi Graie"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige fraîche et soufflée constituant le danger principal.",
-      "comment": "La neige fraîche et en particulier les accumulations de neige soufflée ne se lient que lentement avec la neige ancienne à haute altitude et en haute montagne. Des avalanches peuvent être déjà déclenchées par un seul amateur de sports d'hiver et atteindre une grande taille de manière isolée.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales. Le long de la frontière française les endroits dangereux sont plus fréquents.\nLes endroits dangereux sont recouverts de neige fraîche et ainsi difficilement identifiables."
+      "highlights": "Neige soufflée constituant le danger principal.",
+      "comment": "La neige fraîche et en particulier les accumulations de neige soufflée ne se lient que lentement avec la neige ancienne à haute altitude et en haute montagne. Des avalanches peuvent être déjà déclenchées par un seul amateur de sports d'hiver et atteindre une grande taille de manière isolée.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales. Le long de la frontière française les endroits dangereux sont plus fréquents."
      },
      "snowpackStructure": {
-      "comment": "Dans les derniers trois jours il est tombé au-dessus d'environ 1500 m de 20 à 30 cm de neige, localement plus.\nLe vent du sud a transporté la neige fraîche. Les accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles isolées sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées: La neige fraîche repose en général sur une croûte dure."
+      "comment": "Dans les derniers jours il est tombé au-dessus d'environ 1500 m de 30 à 40 cm de neige, localement plus.\nLe vent a transporté la neige fraîche. Les accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles isolées sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées: La neige fraîche repose en général sur une croûte dure."
      },
      "regions": {
+      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-TO-05": "IT-21-TO-05",
       "IT-21-TO-03": "Alpi Graie"
      }

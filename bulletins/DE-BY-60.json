@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "DE-BY-60",
  "languages": [
   "de",
@@ -30,40 +30,32 @@
      "format": "caaml6-json",
      "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "26dee460-2b06-497d-9eaf-f440cb20b9f2",
+   "bulletinID": "8c6c641c-4311-4358-a9fd-3a9ffdeffea2",
    "lang": "de",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T16:00:00Z",
-    "endTime": "2026-12-20T16:00:00Z"
+    "startTime": "2026-12-20T16:00:00Z",
+    "endTime": "2026-12-21T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "DE-BY-11",
-     "name": "Allgäuer Voralpen"
-    },
-    {
      "regionID": "DE-BY-12",
      "name": "Allgäuer Alpen Mitte"
-    },
-    {
-     "regionID": "DE-BY-20",
-     "name": "Ammergauer Alpen Nord"
     },
     {
      "regionID": "DE-BY-30",
@@ -115,12 +107,10 @@
      }
     },
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
       "NW",
-      "E",
-      "W",
       "NE"
      ],
      "elevation": {
@@ -138,36 +128,43 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-20T16:00:00Z",
-      "endTime": "2026-12-21T16:00:00Z"
+      "startTime": "2026-12-21T16:00:00Z",
+      "endTime": "2026-12-22T16:00:00Z"
      },
-     "highlights": "Die Gefahrenstellen für trockene Lawinen können mit etwas Schnee mehr werden."
+     "highlights": "Die Lawinengefahr ändert sich kaum."
     }
    ],
    "avalancheActivity": {
-    "highlights": "In den hohen Gipfel- und Kammlagen auf Triebschnee achten.",
-    "comment": "Die Lawinengefahr ist oberhalb 1400 m mäßig.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an steilen Hängen mit glattem Untergrund von selbst. Sie können mittlere Größe erreichen.\nStellenweise können an schattseitigen Steilhängen der Hochlagen im Altschnee Schneebrettlawinen ausgelöst werden. Dies insbesondere durch große Zusatzbelastung.\nZudem können in der Höhe Wintersportler vereinzelt Triebschnee als kleine Schneebrettlawine leicht auslösen."
+    "highlights": "Triebschnee ist meist von lockerem Schnee überdeckt und schwer zu erkennen.",
+    "comment": "Die Lawinengefahr ist oberhalb 1400 m mäßig.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an steilen Hängen mit glattem Untergrund von selbst. Sie können mittlere Größe erreichen.\nEinzelne Wintersportler können im kammnahen Steilgelände sowie in Rinnen und Mulden Triebschnee als Schneebrettlawine auslösen.\nZudem können an schattseitigen Steilhängen im Altschnee mittelgroße Schneebrettlawinen ausgelöst werden. Dies insbesondere durch große Zusatzbelastung."
    },
    "snowpackStructure": {
-    "comment": "Die Schneedeckenbasis ist bis in hohe Lagen nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie mächtig ist. Die Schneedecke der mittleren Lagen ist auch nordseitig allgemein schwach feucht bis feucht. In den Schattseiten der höheren Lagen ist der Schnee noch pulvrig. Mit Südföhn sind dort in Gipfel- und Kammlagen frische Triebschneeansammlungen entstanden. Bodennah sind in der Höhe Schichten aus großen, kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen verbreitet eine mittlere bis gute Stabilität."
+    "comment": "Die Schneedeckenbasis ist bis in hohe Lagen nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie mächtig ist. Durch den Südföhn sind in den Gipfel- und Kammlagen frische, störanfällige Triebschneeansammlungen entstanden, die vielerorts von lockerem Neuschnee überdeckt sind. Die Schneedecke der mittleren Lagen ist allgemein schwach feucht bis feucht. Bodennah sind in der Höhe Schichten aus kantigen Kristallen erhalten geblieben. Schneedeckentests zeigen verbreitet eine mittlere bis gute Stabilität."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20",
+     "mainDate": "2026-12-21",
      "bulletinPhotos": [
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-19-laDokDetailedObservations-512a501c-8b79-41ad-892a-39f3b122d6d2.jpg",
-       "copyright": "H. Molzberger",
-       "date": "2026-12-19",
-       "microRegionId": "DE-BY-20",
-       "locationName": "KBT mäßig+rau @85↓, 1800 m, O"
+       "url": "https://static.de-by.lawinen-warnung.eu/media_files/DE-BY/e0961f22-eec1-46c2-9134-fd5030a726ee.webp",
+       "copyright": "B. Friedrich",
+       "date": "2026-12-20",
+       "microRegionId": "DE-BY-60",
+       "locationName": "Schneeprofil Jenner, 35°, 1800 m, nordseitig"
       },
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-19-laDokDetailedObservations-1f40395f-74a2-4e3d-b86a-af66bd81d225.jpeg",
-       "copyright": "T. Hafenmair",
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-19-laDokDetailedObservations-af715213-75d3-46de-aea3-8a18811a7cfb.jpg",
+       "copyright": "K. Rath",
        "date": "2026-12-19",
        "microRegionId": "DE-BY-12",
-       "locationName": "Blick nach Süden, Kuhgehrenspitze, 1860 m"
+       "locationName": "windbeeinflusste Schneedecke vor dem Schneefall, Schneck, 2180 m"
+      },
+      {
+       "url": "https://www.lola-kronos.info/api/lolaImages/image/thumb/3000/SNOBS-2026-12-20-lolaSimpleObservation-6cb1137b-80ea-416f-957d-1f3149de8dbf.jpg",
+       "copyright": "H. Eichholzer",
+       "date": "2026-12-19",
+       "microRegionId": "DE-BY-60",
+       "locationName": "variable Schneedecke, Alpeltal, 1900 m"
       }
      ]
     },
@@ -221,23 +218,21 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Watch out for drift snow in high-altitude summit and ridge areas.",
-      "comment": "The avalanche risk is moderate above 1,400 metres.\nSnow slippage is the main concern. Snow slippage avalanches occur spontaneously on steep slopes with a smooth surface. They can reach medium size.\nIn places, snow slab avalanches may be triggered in old snow on steep, north-facing slopes at high altitudes. This is particularly likely due to heavy additional loads.\nFurthermore, at higher altitudes, winter sports enthusiasts may occasionally trigger small snow slab avalanches from drifted snow."
+      "highlights": "Drift snow is usually covered by loose snow and difficult to spot.",
+      "comment": "The avalanche risk is moderate above 1,400 metres.\nSnow slides are the main concern. Snow slides occur spontaneously on steep slopes with a smooth surface. They can reach medium size.\nIndividual winter sports enthusiasts may trigger drift snow as a snow slab avalanche on steep terrain close to ridges, as well as in gullies and hollows.\nIn addition, medium-sized snow slab avalanches may be triggered on steep, shaded slopes in old snow. This is particularly likely due to heavy additional loads."
      },
      "snowpackStructure": {
-      "comment": "The base of the snowpack is wet right up to high altitudes. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is deep. The snowpack at medium altitudes is generally slightly damp to damp, even on north-facing slopes. On the shaded sides at higher altitudes, the snow is still powdery. A southerly foehn has led to the formation of fresh drifts of wind-blown snow on summits and ridges. Close to the ground at higher altitudes, layers of large, angular crystals have remained intact. Snowpack tests indicate moderate to good stability across a wide area."
+      "comment": "The base of the snowpack is wet right up to high altitudes. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is deep. The southerly foehn wind has caused fresh, unstable drifts of wind-blown snow to form at summit and ridge levels, which in many places are covered by loose fresh snow. The snowpack at medium altitudes is generally slightly damp to damp. Near the ground at higher altitudes, layers of angular crystals have remained intact. Snowpack tests indicate moderate to good stability across a wide area."
      },
      "tendency": [
       {
-       "highlights": "The areas at risk of dry avalanches may increase if there is a little more snow."
+       "highlights": "The avalanche risk remains largely unchanged."
       }
      ],
      "regions": {
       "DE-BY-30": "Werdenfels Alps",
       "DE-BY-60": "Berchtesgaden Alps",
-      "DE-BY-12": "Allgäu Alps Central",
-      "DE-BY-11": "Allgäu Prealps",
-      "DE-BY-20": "Ammergau Alps North"
+      "DE-BY-12": "Allgäu Alps Central"
      }
     }
    }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "SK-06",
  "languages": [
   "en",
@@ -30,48 +30,32 @@
      "format": "caaml5-xml",
      "url": "https://static.laviny.sk/bulletins/latest/sk.xml",
      "status": "ok",
-     "bulletins": 1
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml5-xml",
      "url": "https://static.laviny.sk/bulletins/latest/en.xml",
      "status": "ok",
-     "bulletins": 1
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "fb61a8b9-90c4-4b95-bc76-924acbd13bcc",
+   "bulletinID": "cf5df504-c5c1-42f9-ad44-961d65dd401c",
    "lang": "sk",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T23:00:00Z",
-    "endTime": "2026-12-20T23:00:00Z"
+    "startTime": "2026-12-20T23:00:00Z",
+    "endTime": "2026-12-21T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "SK-01",
-     "name": "Vysoké Tatry - východ"
-    },
-    {
-     "regionID": "SK-02",
-     "name": "Vysoké Tatry - západ"
-    },
-    {
-     "regionID": "SK-03",
-     "name": "Západné Tatry"
-    },
-    {
      "regionID": "SK-04",
      "name": "Nízke Tatry - východ"
-    },
-    {
-     "regionID": "SK-05",
-     "name": "Nízke Tatry - západ"
     },
     {
      "regionID": "SK-06",
@@ -90,13 +74,13 @@
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "low",
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "treeline"
      }
     }
    ],
@@ -106,22 +90,6 @@
      "aspects": [
       "NE",
       "E",
-      "W",
-      "SW",
-      "SE",
-      "N",
-      "NW",
-      "S"
-     ],
-     "elevation": {
-      "upperBound": "2000"
-     }
-    },
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "NE",
-      "E",
       "SW",
       "W",
       "SE",
@@ -130,32 +98,21 @@
       "S"
      ],
      "elevation": {
-      "upperBound": "2000"
-     }
-    },
-    {
-     "problemType": "drifting_snow",
-     "aspects": [
-      "NE",
-      "N",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "treeline"
      }
     }
    ],
    "tendency": [
     {
-     "comment": "Kombinácia dažďa, veľmi silného vetra a sneženia bude lavínovú situáciu zhoršovať."
+     "comment": "zotrvalá\n\nfk"
     }
    ],
    "avalancheActivity": {
-    "highlights": "Oteplenie s dažďom do 2000m n.m., v najvyšších polohách slabé sneženie s veľmi silným vetrom.",
-    "comment": "Do výšky 2000m n.m. sa očakáva dážď a hlavným lavínovým problémom bude mokrý sneh a teda možná tvorba mokrých lavín a splazy. V kombinácii s dažďom, najmä v Nízkych Tatrách a Veľkej Fatre, sa na trávnatých svahoch môžu objaviť základové lavíny a nátrže. V polohách nad 2200m n.m. sa v severnom sektore, vplyvom sneženia a veľmi silného vetra, budú tvoriť snehové dosky a vankúše, ktoré nebudú previazané s tvrdým podkladom. Pravdepodobnosť uvoľnenia lavíny je hlavne pri veľkom dodatočnom zaťažení."
+    "highlights": "Pozor na mokrý, premočený sneh na strmých svahoch!",
+    "comment": "Hlavným lavínovým problémom bude mokrý sneh a teda možný vznik mokrých lavín a splazov, predovšetkým pri veľkom dodatočnom zaťažení. Na strmých trávnatých svahoch sa môžu objaviť aj kĺzavé (základové) lavíny."
    },
    "snowpackStructure": {
-    "comment": "V polohách nad 1500m n.m. sa snehová pokrývka vplyvom oteplenia premočila a následným miernym ochladením v kombinácii so silným vetrom stuhla. Povrch tvorí tvrdý sneh, ktorý sa pri pešom pohybe lokálne prebára do nižších mäkších vrstiev. Vplyvom prichádzajúceho dažďa sa do výšky zhruba 2000m n.m. bude sneh premáčať. V tejto nadmorskej výške sa očakáva nulová izoterma. Naopak v najvyšších polohách na tvrdý sneh naveje veľmi silný vietor snehové dosky a vankúše. Najmä na sever orientovaných svahoch."
+    "comment": "Vplyvom oteplenia a pretrvávajúceho dažďa je snehová pokrývka v polohách do 1800 m prevažne mokrá. Za posledné dni sa jej výška znížila v priemere o 20 až 40 cm a celková výška snehovej pokrývky tak opäť klesla pod dlhodobý priemer. Súvislá snehová pokrývka sa vyskytuje približne od 900 – 1000 m n. m."
    },
    "source": {
     "provider": {
@@ -171,25 +128,21 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Warmer weather with rain up to 2,000 meters above sea level; light snowfall with very strong winds at the highest elevations.",
-      "comment": "Rain is expected up to an elevation of 2,000 meters above sea level, and the main avalanche hazard will be wet snow, which may lead to wet avalanches and snow slides. In combination with rain, especially in the Low Tatras and the Great Fatra, base avalanches and snow slides may occur on grassy slopes. At elevations above 2,200 meters above sea level in the northern sector, due to snowfall and very strong winds, snow slabs and pillows will form that are not bonded to the hard base. The likelihood of an avalanche is highest when there is a significant additional load."
+      "highlights": "Watch out for wet snow on steep slopes!",
+      "comment": "The main avalanche concern will be wet snow and, consequently, the potential for wet avalanches and snow slides, especially under heavy additional loads. Sliding (base) avalanches may also occur on steep grassy slopes."
      },
      "snowpackStructure": {
-      "comment": "At elevations above 1,500 meters above sea level, the snowpack became saturated due to warming and then hardened as a result of a subsequent slight cooling combined with strong winds. The surface consists of hard snow, which, when walked on, locally breaks through into lower, softer layers. Due to the approaching rain, the snow will become saturated up to an elevation of roughly 2,000 meters above sea level. A zero isotherm is expected at this elevation. Conversely, at the highest elevations, very strong winds will drift snow slabs and pillows onto the hard snow, particularly on north-facing slopes."
+      "comment": "Due to warming temperatures and persistent rain, the snowpack at elevations up to 1,800 m is mostly wet. Over the past few days, the snow depth has decreased by an average of 20 to 40 cm, and the total snow depth has thus fallen below the long-term average once again. Continuous snow cover is present at elevations of approximately 900–1,000 meters above sea level."
      },
      "tendency": [
       {
-       "comment": "A combination of rain, very strong winds, and snowfall will worsen the avalanche conditions."
+       "comment": "persistent\n\nfk"
       }
      ],
      "regions": {
-      "SK-01": "Vysoké Tatry - východ",
-      "SK-02": "Vysoké Tatry - západ",
       "SK-07": "Krivánska Malá Fatra",
       "SK-08": "Lúčanská Malá Fatra",
-      "SK-03": "Západné Tatry",
       "SK-04": "Nízke Tatry - východ",
-      "SK-05": "Nízke Tatry - západ",
       "SK-06": "Veľká Fatra"
      }
     }

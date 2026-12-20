@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "AT-06-07-02",
  "languages": [
   "de",
@@ -53,100 +53,151 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "0e427e12-becb-42f1-9c19-344aa2a54ef9",
+   "bulletinID": "c700bf45-c960-468c-9510-f33705e470c5",
    "lang": "de",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T16:00:00Z",
-    "endTime": "2026-12-20T16:00:00Z"
+    "startTime": "2026-12-20T16:00:00Z",
+    "endTime": "2026-12-21T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "AT-06-01",
+     "name": "Dachsteingebiet"
+    },
+    {
+     "regionID": "AT-06-02",
+     "name": "Totes Gebirge Süd"
+    },
+    {
+     "regionID": "AT-06-03",
+     "name": "Ennstaler Alpen"
+    },
+    {
+     "regionID": "AT-06-04-01",
+     "name": "Schladminger Tauern Nord"
+    },
+    {
+     "regionID": "AT-06-05",
+     "name": "Wölzer Tauern Nord"
+    },
+    {
+     "regionID": "AT-06-06",
+     "name": "Rottenmanner Tauern"
+    },
+    {
+     "regionID": "AT-06-07-01",
+     "name": " Wölzer Tauern Süd"
+    },
     {
      "regionID": "AT-06-07-02",
      "name": "Murberge Ost"
     },
     {
-     "regionID": "AT-06-12",
-     "name": "Mürztaler Alpen"
+     "regionID": "AT-06-08-01",
+     "name": "Triebener Tauern"
     },
     {
-     "regionID": "AT-06-13-01",
-     "name": "Fischbacher Alpen Ost"
+     "regionID": "AT-06-08-02",
+     "name": "Gaaler Alpen"
     },
     {
-     "regionID": "AT-06-13-02",
-     "name": "Steirisches Wechselgebiet"
+     "regionID": "AT-06-09",
+     "name": "Eisenerzer Alpen"
     },
     {
-     "regionID": "AT-06-13-03",
-     "name": "Jogelland"
+     "regionID": "AT-06-10-01",
+     "name": "Steirische Ybbstaler Alpen"
     },
     {
-     "regionID": "AT-06-14-01",
-     "name": " Fischbacher Alpen West"
+     "regionID": "AT-06-10-02",
+     "name": "Hochschwabgebiet"
     },
     {
-     "regionID": "AT-06-15-01",
-     "name": "Stub- und Gleinalpe"
+     "regionID": "AT-06-11",
+     "name": "Mürzsteger Alpen"
     },
     {
-     "regionID": "AT-06-16",
-     "name": "Koralpe Ost"
+     "regionID": "AT-06-17",
+     "name": "Seetaler Alpen"
     },
     {
-     "regionID": "AT-06-18-01",
-     "name": "Murberge West"
+     "regionID": "AT-06-18-02",
+     "name": "Gurktaler Alpen Ost"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "NW",
+      "NE",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
      "aspects": [
       "SW",
       "W",
       "S",
       "SE",
-      "E"
+      "E",
+      "NW",
+      "NE",
+      "N"
      ],
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "low",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "slab"
+       "avalancheType": "glide"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-20T16:00:00Z",
-      "endTime": "2026-12-21T16:00:00Z"
+      "startTime": "2026-12-21T16:00:00Z",
+      "endTime": "2026-12-22T16:00:00Z"
      },
-     "highlights": "Die Lawinengefahr steigt zwischen der Turrach und der Koralpe etwas an. Neuschnee und stürmischer Südwestwind führen am Sonntag zu einer Zunahme der Schneebrettgefahr."
+     "highlights": "Das Triebschneeproblem bleibt vorerst das Hauptproblem!"
     }
    ],
    "avalancheActivity": {
-    "highlights": "Wenig Schnee - vereinzelte Gefahrenstellen beachten.",
-    "comment": "Die Lawinengefahr ist gering, trotzdem besteht die Gefahr von kleinen Schneebrettlawinen. Dies vor allem in steilen Bereichen mit mehr Schnee sowie in steilen Rinnen und Mulden."
+    "highlights": "Triebschnee im Nordsektor!",
+    "comment": "In den Hochlagen können im Nordsektor Schneebrettlawinen bei geringer Zusatzbelastung ausgelöst werden. Die Gefahrenstellen sind im erweiterten Nordsektor oberhalb der der Baumgrenze zu finden.\nIn steilen Hängen mit glattem Untergrund können sich Gleitschneelawinen jederzeit spontan lösen."
    },
    "snowpackStructure": {
-    "comment": "Es liegt wenig Schnee. Vereinzelt ist in schattigen nord- und ostexponierten Lagen ein instabiles Altschneefundament erhalten Mit der Erwärmung wurde der Schnee angefeuchtet. Teilweise hat sich auch ein Harschdeckel gebildet."
+    "comment": "Der frische Triebschnee, welcher durch den stürmischen Südwind im Nordsektor eingeblasen wurde, konnte sich noch nicht setzen. Die Verbindung des Triebschnees zur Altschneedecke hat nur wenig Verbindung zueinander. Im Bereich einer vorhandenen Altschneedecke existieren weiterhin Schwachschichten aus kantigen Kristallen."
    },
    "weatherForecast": {
-    "comment": "Die südwestliche Höhenströmung bleibt bestehen. Zwischen der Turracher Höhe und der Koralpe schneit es. Die Schneefallgrenze liegt zwischen 1700 und 2000 m. Unergiebige Schnee- und Regenschauer können auch auf den Norden und Osten des Landes übergreifen. Der Wind weht stark bis stürmisch aus Süd. In 2000 m bei +2 Grad."
+    "comment": "Die Berge sind am Montag meist in Wolken gehüllt. Am Nachmittag beginnt es zwischen den Gaaler Alpen und der Rax etwas zu schneien, wobei gr0ßen Niederschlagsmengen nicht erreicht werden. Die Temperaturen gehen etwas zurück. Die Schneefallgrenze sinkt auf 1400m und in 2000m werden -2 Grad erwartet. Der Wind lässt nach."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20"
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -164,58 +215,72 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Little snow – be aware of isolated hazardous areas.",
-      "comment": "The risk of avalanches is low, but there is still a risk of small snow slab avalanches. This is particularly the case in steep areas with deeper snow, as well as in steep gullies and hollows."
+      "highlights": "Drift snow in the northern sector!",
+      "comment": "At higher altitudes, snow slab avalanches may be triggered in the northern sector by even a slight additional load. The hazardous areas are located in the wider northern sector above the tree line.\nOn steep slopes with a smooth surface, snow slides may occur spontaneously at any time."
      },
      "snowpackStructure": {
-      "comment": "There is little snow. In isolated cases, an unstable base of old snow remains in shaded north- and east-facing slopes. As temperatures have risen, the snow has become damp. In some places, a crust has also formed."
+      "comment": "The fresh drift snow, which was blown in by the stormy southerly wind in the northern sector, has not yet had time to settle. There is very little bonding between the drift snow and the existing snowpack. Within the existing old snowpack, weak layers consisting of angular crystals are still present."
      },
      "weatherForecast": {
-      "comment": "The south-westerly upper-level flow persists. It is snowing between the Turracher Höhe and the Koralpe. The snow line lies between 1,700 and 2,000 metres. Light snow and rain showers may also spread to the north and east of the country. The wind is blowing strongly to gale-force from the south. At 2,000 metres, the temperature is +2 degrees."
+      "comment": "The mountains will mostly be shrouded in cloud on Monday. In the afternoon, it will start to snow a little between the Gaal Alps and the Rax, although there won’t be significant amounts of precipitation. Temperatures will drop slightly. The snow line will fall to 1,400 metres, and temperatures of -2 degrees are expected at 2,000 metres. The wind will ease off."
      },
      "tendency": [
       {
-       "highlights": "The risk of avalanches is rising slightly between Turrach and the Koralpe. Fresh snow and a stormy south-westerly wind will lead to an increased risk of snow slab avalanches on Sunday."
+       "highlights": "The problem of drifting snow remains the main issue for the time being!"
       }
      ],
      "regions": {
-      "AT-06-13-01": "Eastern Fischbach Alps",
-      "AT-06-14-01": "Western Fischbach Alps",
-      "AT-06-12": "Mürztal Alps",
+      "AT-06-09": "Eisenerzer Alps",
+      "AT-06-18-02": "Eastern Gurktal Alps",
+      "AT-06-06": "Rottenmann Tauern",
+      "AT-06-10-01": "Styrian Ybbstaler Alps",
+      "AT-06-17": "Seetaler Alps",
+      "AT-06-10-02": "Hochschwab Mountains",
+      "AT-06-05": "Wölz Tauern North",
+      "AT-06-03": "Ennstal Alps",
+      "AT-06-02": "Totes Gebirge South",
+      "AT-06-01": "Dachstein Mountains",
+      "AT-06-11": "Mürzsteg Alps",
       "AT-06-07-02": "Eastern Mur Mountains",
-      "AT-06-18-01": "Western Mur Mountains",
-      "AT-06-16": "Koralpe East",
-      "AT-06-15-01": "Stub and Gleinalpe",
-      "AT-06-13-03": "Jogelland",
-      "AT-06-13-02": "Styrian Wechsel Area"
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-08-02": "Gaal Alps",
+      "AT-06-08-01": "Triebener Tauern",
+      "AT-06-04-01": "Schladming Tauern North"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Neve scarsa – prestare attenzione ai punti di pericolo isolati.",
-      "comment": "Il pericolo di valanghe è basso, ma sussiste comunque il rischio di piccole valanghe da lastra di neve. Ciò vale soprattutto nei tratti ripidi con maggiore accumulo di neve, nonché nei canaloni e nelle conche ripide."
+      "highlights": "Neve trasportata dal vento nel settore nord!",
+      "comment": "Alle quote elevate, nel settore nord, possono verificarsi valanghe da lastra di neve anche con un carico aggiuntivo minimo. I punti a rischio si trovano nel settore nord esteso, al di sopra del limite della vegetazione arborea.\nSui pendii ripidi con fondo liscio, le valanghe da neve scivolante possono staccarsi spontaneamente in qualsiasi momento."
      },
      "snowpackStructure": {
-      "comment": "C'è poca neve. In alcuni punti, nei versanti ombreggiati esposti a nord e a est, persiste uno strato instabile di neve vecchia. Con l'innalzamento della temperatura, la neve si è inumidita. In alcuni casi si è formata anche una crosta dura."
+      "comment": "La neve fresca trasportata dal vento tempestoso da sud nel settore nord non ha ancora avuto il tempo di assestarsi. Il legame tra la neve fresca e il manto nevoso preesistente è molto debole. Nell’area in cui è presente un manto di neve pregressa permangono ancora strati deboli costituiti da cristalli angolari."
      },
      "weatherForecast": {
-      "comment": "La corrente d’alta quota da sud-ovest persiste. Tra la Turracher Höhe e la Koralpe nevica. Il limite delle nevicate si attesta tra i 1700 e i 2000 m. Raffiche di neve e pioggia di scarsa intensità potrebbero estendersi anche al nord e all’est del Paese. Il vento soffia forte o burrascoso da sud. A 2000 m la temperatura è di +2 gradi."
+      "comment": "Lunedì le montagne saranno per lo più avvolte dalle nuvole. Nel pomeriggio inizierà a nevicare leggermente tra le Alpi di Gaal e il Rax, senza però raggiungere grandi quantità di precipitazioni. Le temperature scenderanno leggermente. Il limite delle nevicate scenderà a 1400 m e a 2000 m sono previsti -2 gradi. Il vento si attenuerà."
      },
      "tendency": [
       {
-       "highlights": "Il pericolo di valanghe aumenta leggermente nella zona compresa tra Turrach e Koralpe. La neve fresca e il vento forte da sud-ovest determineranno domenica un aumento del pericolo di valanghe a lastra."
+       "highlights": "Il problema della neve compattata rimane, per il momento, il problema principale!"
       }
      ],
      "regions": {
-      "AT-06-13-01": "Eastern Fischbach Alps",
-      "AT-06-14-01": "Western Fischbach Alps",
-      "AT-06-12": "Alpi di Mürztal",
+      "AT-06-09": "Alpi dell'Eisenerz",
+      "AT-06-18-02": "Eastern Gurktal Alps",
+      "AT-06-06": "Tauri di Rottenmann",
+      "AT-06-10-01": "Styrian Ybbstaler Alps",
+      "AT-06-17": "Alpi di Seetal",
+      "AT-06-10-02": "Monti del Hochschwab",
+      "AT-06-05": "Tauri di Wölz settentrionali",
+      "AT-06-03": "Alpi dell'Ennstal",
+      "AT-06-02": "Totes Gebirge meridionali",
+      "AT-06-01": "Monti del Dachstein",
+      "AT-06-11": "Alpi di Mürzsteg",
       "AT-06-07-02": "Eastern Mur Mountains",
-      "AT-06-18-01": "Western Mur Mountains",
-      "AT-06-16": "Koralpe orientale",
-      "AT-06-15-01": "Stub- e Gleinalpe",
-      "AT-06-13-03": "Jogelland",
-      "AT-06-13-02": "Styrian Wechsel Area"
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-08-02": "Alpi di Gaal",
+      "AT-06-08-01": "Tauri di Trieben",
+      "AT-06-04-01": "Tauri di Schladming settentrionali"
      }
     }
    }

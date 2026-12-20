@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "AT-02-04-01",
  "languages": [
   "ca",
@@ -42,70 +42,70 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "3a8d644d-4fff-477b-8d2e-6e1ac29faa1c",
+   "bulletinID": "8008a0f3-a44e-4413-bfb0-2927e5a64ea2",
    "lang": "de",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T17:09:11Z",
    "validTime": {
-    "startTime": "2026-12-19T16:00:00Z",
-    "endTime": "2026-12-20T16:00:00Z"
+    "startTime": "2026-12-20T16:00:00Z",
+    "endTime": "2026-12-21T16:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
    "regions": [
     {
      "regionID": "AT-02-04-01",
@@ -142,31 +142,10 @@
       "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
+     "snowpackStability": "poor",
      "frequency": "some",
      "avalancheSize": 2,
      "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "wet_snow",
-     "aspects": [
-      "NE",
-      "NW",
-      "N"
-     ],
-     "elevation": {
-      "upperBound": "1800"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "many",
-     "avalancheSize": 1,
-     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -176,29 +155,28 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-20T16:00:00Z",
-      "endTime": "2026-12-21T16:00:00Z"
+      "startTime": "2026-12-21T16:00:00Z",
+      "endTime": "2026-12-22T16:00:00Z"
      },
-     "highlights": "Rückgang der Gefahr von nassen Rutschen mit dem Niederschlagsende."
+     "highlights": "Schwachschichten im Altschnee können weiterhin von einzelnen Wintersportlern leicht ausgelöst werden."
     }
    ],
    "avalancheActivity": {
     "highlights": "Ungünstige Lawinensituation.",
-    "comment": "Lawinen können im Altschnee anbrechen und vor allem in schattigen, windgeschützten Lagen mittlere Größe erreichen. Schon einzelne Personen können leicht Lawinen auslösen. Einzelne spontane Lawinen sind nicht ausgeschlossen. Fernauslösungen sind vereinzelt möglich. Mit der Intensivierung der Schneefälle nehmen Anzahl und Größe der Gefahrenstellen im Tagesverlauf zu.\n\nMit dem intensiven Niederschlag sind nasse Rutsche und Lawinen möglich. Dies besonders an sehr steilen Nordwest-, Nord- und Nordosthängen bei Regen, vor allem unterhalb von rund 1800 m."
+    "comment": "Lawinen können im Altschnee anbrechen und vor allem in schattigen, windgeschützten Lagen mittlere Größe erreichen. Schon einzelne Personen können leicht Lawinen auslösen. Fernauslösungen sind möglich. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen."
    },
    "snowpackStructure": {
-    "comment": "Seit Freitag fielen insgesamt 5 bis 15 cm Schnee. Dies vor allem oberhalb von rund 1800 m. Bis zum Niederschlagsende am Sonntagnachmittag fallen mit starkem Wind aus südlichen Richtungen oberhalb von rund 2000 m weitere 25 bis 40 cm Schnee, lokal auch mehr.\n\nDie Altschneedecke ist ungünstig geschichtet. Unter den alten Triebschneeansammlungen befinden sich Schwachschichten aus großen, kantig aufgebauten Kristallen. Dies vor allem an Schattenhängen oberhalb von rund 1800 m.\n\nDer Regen führt am Vormittag unterhalb von rund 1800 m zu einer Durchnässung der Schneedecke."
+    "comment": "Seit Freitag fielen oberhalb von rund 1800 m insgesamt 30 bis 50 cm Schnee.\n\nDer Neuschnee überlagert vor allem an Schattenhängen oberhalb von rund 1800 m eine schwache Altschneedecke. Unter den alten Triebschneeansammlungen befinden sich Schwachschichten aus großen, kantig aufgebauten Kristallen.\n\nDer Regen führte unterhalb von rund 1800 m zu einer massiven Durchnässung der Schneedecke. Die nächtliche Abstrahlung ist reduziert.\n\nAm Montag fällt etwas Schnee."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20"
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP1",
-      "DP3"
+      "DP1"
      ]
     },
     "RIKI": {
@@ -215,14 +193,14 @@
     "ca": {
      "avalancheActivity": {
       "highlights": "La situació d'allaus és desfavorable.",
-      "comment": "Les allaus poden desencadenar-se per la neu vella i atènyer mides mitjanes sobretot a les zones obagues i protegides del vent. Fins i tot un únic individu pot fàcilment desencadenar allaus. No es descarten de manera aïllada allaus naturals. De manera aïllada són possibles desencadenaments a distància. Amb la intensificació de la nevada, en el transcurs de la jornada el nombre i l'extensió dels indrets perillosos augmentarà.\n\nAmb les precipitacions intenses, són possibles purgues i allaus de neu molt humida. Això es dona especialment en vessants molt inclinats orientats a nord-oest, nord i nord-est en cas de pluja, especialment per sota dels 1800 m aproximadament."
+      "comment": "Les allaus poden desencadenar-se per la neu vella i atènyer mides mitjanes sobretot a les zones obagues i protegides del vent. Fins i tot un únic individu pot fàcilment desencadenar allaus. Són possibles desencadenaments a distància. Els \"whumpfs\" i les fissures que propaguen al passar són possibles senyals de perill"
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 5-15 cm di neve. Això es dona especialment per sobre dels 1800 m aproximadament. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con el vent fort el vent del quadrant sud, ulteriori 25-40 cm di neve, localmente anche di più.\n\nLa neu vella presenta una estratificació desfavorable. Sono presenti strati deboli di grandi cristalli sfaccettati sota antigues acumulacions de neu ventada. Això es dona especialment en vessants obacs per sobre dels 1800 m aproximadament.\n\nDurant la matinada la pluja causarà un amarament del mantell de neu per sota dels 1800 m aproximadament."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti complessivamente 30-50 cm di neve.\n\nLa neu recent cobreix un mantell feble de neu vella sobretot en vessants obacs per sobre dels 1800 m aproximadament. Sono presenti strati deboli di grandi cristalli sfaccettati sota antigues acumulacions de neu ventada.\n\nLa pluja ha causat un extrem amarament del mantell de neu per sota dels 1800 m aproximadament. El refredament nocturn serà reduït.\n\nEl dilluns cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Amb la fi de les precipitacions, afebliment del perill de purgues."
+       "highlights": "Les capes febles a la neu vella poden ser desencadenades fàcilment encara al pas d'un sol muntanyenc."
       }
      ],
      "regions": {
@@ -232,14 +210,14 @@
     "en": {
      "avalancheActivity": {
       "highlights": "An unfavourable avalanche situation will prevail.",
-      "comment": "Avalanches can be triggered in the old snowpack and reach medium size in particular in shady places that are protected from the wind. Even single persons can release avalanches easily. Individual natural avalanches are not ruled out. Remotely triggered avalanches are possible in isolated cases. As the snowfall becomes more intense the prevalence and size of the avalanche prone locations will increase as the day progresses.\n\nAs a consequence of the heavy precipitation wet snow slides and avalanches are possible. In the event of rain this applies especially on very steep northwest, north and northeast facing slopes, in particular below approximately 1800 m."
+      "comment": "Avalanches can be triggered in the old snowpack and reach medium size in particular in shady places that are protected from the wind. Even single persons can release avalanches easily. Remotely triggered avalanches are possible. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger."
      },
      "snowpackStructure": {
-      "comment": "A total of 5 to 15 cm of snow has fallen since Friday,. This applies in particular above approximately 1800 m. Above approximately 2000 m, a further 25 to 40 cm of snow will fall until the end of the precipitation on Sunday afternoon, with strong southerly winds, and locally even larger amounts.\n\nThe old snowpack is unfavourably layered. Under the old wind slabs you find weak layers consisting of large facets. This applies in particular on shady slopes above approximately 1800 m.\n\nThe rain will give rise in the late morning to thorough wetting of the snowpack below approximately 1800 m."
+      "comment": "Above approximately 1800 m, a total of 30 to 50 cm of snow has fallen since Friday,.\n\nThe new snow is lying on top of a weakly bonded old snowpack in particular on shady slopes above approximately 1800 m. Under the old wind slabs you find weak layers consisting of large facets.\n\nThe rain gave rise to extreme and thorough wetting of the snowpack below approximately 1800 m. Outgoing longwave radiation during the night will be reduced.\n\nSome snow will fall on Monday,."
      },
      "tendency": [
       {
-       "highlights": "Decrease in danger of wet snow slides as a consequence of the ceasing of precipitation."
+       "highlights": "Weak layers in the old snowpack can still be released easily by individual winter sport participants."
       }
      ],
      "regions": {
@@ -249,14 +227,14 @@
     "es": {
      "avalancheActivity": {
       "highlights": "La situación de aludes es desfavorable.",
-      "comment": "Los aludes pueden desencadenarse por la nieve antigua y alcanzar tamaños medianos sobre todo en las zonas umbrías y protegidas del viento. Incluso un solo montañero puede fácilmente desencadenar aludes. No se descartan de manera aislada aludes naturales. De manera aislada son posibles desencadenamientos a distancia. Con la intensificación de la nevada, en el transcurso de la jornada el número y la extensión de los lugares peligrosos aumentará.\n\nCon las precipitaciones intensas, son posibles purgas y avalanchas de nieve muy húmeda. Esto se da especialmente en las laderas muy inclinadas orientadas a noroeste, norte y nordeste en caso de lluvia, especialmente por debajo de los 1800 m aproximadamente."
+      "comment": "Los aludes pueden desencadenarse por la nieve antigua y alcanzar tamaños medianos sobre todo en las zonas umbrías y protegidas del viento. Incluso un solo montañero puede fácilmente desencadenar aludes. Son posibles desencadenamientos a distancia. Los \"whumpfs\" y las fisuras que propagan al pasar son posibles señales de peligro"
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 5-15 cm di neve. Esto se da especialmente por encima de los 1800 m aproximadamente. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con el viento fuerte del cuadrante sur, ulteriori 25-40 cm di neve, localmente anche di più.\n\nLa nieve antigua presenta una estratificación desfavorable. Sono presenti strati deboli di grandi cristalli sfaccettati debajo antiguas acumulaciones de nieve venteada. Esto se da especialmente en las laderas umbrías por encima de los 1800 m aproximadamente.\n\nDurante la madrugada la lluvia causará por debajo de los 1800 m aproximadamente un empapamiento del manto de nieve."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti complessivamente 30-50 cm di neve.\n\nLa nieve reciente cubre un manto débil de nieve antigua sobre todo en laderas umbrías por encima de los 1800 m aproximadamente. Sono presenti strati deboli di grandi cristalli sfaccettati debajo antiguas acumulaciones de nieve venteada.\n\nLa lluvia ha causado por debajo de los 1800 m aproximadamente un extremo empapamiento del manto de nieve. El enfriamiento nocturno será reducido.\n\nEl lunes cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Con el fin de las precipitaciones, descenso del peligro de purgas."
+       "highlights": "Las capas débiles en la nieve antigua pueden ser desencadenadas fácilmente aún al paso de un solo montañero."
       }
      ],
      "regions": {
@@ -266,14 +244,14 @@
     "fr": {
      "avalancheActivity": {
       "highlights": "Situation avalancheuse défavorable.",
-      "comment": "Des avalanches peuvent se déclencher dans la neige ancienne et surtout aux endroits à l'ombre et abrités du vent atteindre une taille moyenne. Des amateurs de sports d'hiver même seuls peuvent facilement déclencher des avalanches. Des avalanches spontanées isolées sont envisageables. Des déclenchements à distance sont possibles de manière isolée. Avec l'intensification des chutes de neige le nombre et l'étendue des endroits dangereux augmentent en cours de journée.\n\nAvec les précipitations intensives des avalanches et coulées mouillées sont possibles. Ceci particulièrement sur les pentes très raides exposées au nord-ouest, au nord et au nord-est en cas de pluie, surtout en dessous d'environ 1800 m."
+      "comment": "Des avalanches peuvent se déclencher dans la neige ancienne et surtout aux endroits à l'ombre et abrités du vent atteindre une taille moyenne. Des amateurs de sports d'hiver même seuls peuvent facilement déclencher des avalanches. Des déclenchements à distance sont possibles. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger."
      },
      "snowpackStructure": {
-      "comment": "Depuis vendredi il est tombé au total entre 5 et 15 cm de neige. Ceci surtout au-dessus d'environ 1800 m. Jusqu'à la fin des précipitations dimanche après-midi il tombera, sous un vent de secteur sud fort, encore entre 25 et 40 cm de neige au-dessus d'environ 2000 m, localement aussi plus.\n\nLe manteau neigeux ancien présente une structure défavorable. Sous les accumulations de neige soufflée anciennes il y a des couches fragiles de grands cristaux anguleux. Ceci surtout sur les pentes à l'ombre au-dessus d'environ 1800 m.\n\nLa pluie entraîne en matinée en dessous d'environ 1800 m une saturation d'eau du manteau neigeux."
+      "comment": "Depuis vendredi il est tombé au total entre 30 et 50 cm de neige au-dessus d'environ 1800 m.\n\nLa neige fraîche repose sur une couche fragile de neige ancienne surtout sur les pentes à l'ombre au-dessus d'environ 1800 m. Sous les accumulations de neige soufflée anciennes il y a des couches fragiles de grands cristaux anguleux.\n\nLa pluie a entraîné en dessous d'environ 1800 m une saturation d'eau massive du manteau neigeux. Le rayonnement nocturne est réduit.\n\nLundi il tombera un peu de neige."
      },
      "tendency": [
       {
-       "highlights": "Diminution du danger de coulées mouillées avec la fin des précipitations."
+       "highlights": "Des couches fragiles dans la neige ancienne peuvent encore être déclenchées facilement par des amateurs de sports d'hiver isolés."
       }
      ],
      "regions": {
@@ -283,14 +261,14 @@
     "it": {
      "avalancheActivity": {
       "highlights": "La situazione valanghiva è sfavorevole.",
-      "comment": "Le valanghe possono coinvolgere il manto di neve vecchia e, soprattutto nelle zone ombreggiate e riparate dal vento, raggiungere dimensioni medie. Già un singolo individuo può facilmente provocare il distacco di valanghe. Non sono escluse isolate valanghe spontanee. A livello isolato sono possibili distacchi a distanza. Con l'intensificarsi delle nevicate, nel corso della giornata il numero e le dimensioni dei punti pericolosi aumenteranno.\n\nCon le intense precipitazioni, sono possibili colate di neve bagnata e valanghe di neve bagnata. Ciò specialmente sui pendii molto ripidi esposti a nord-ovest, nord e nord-est in caso di pioggia, specialmente al di sotto dei 1800 m circa."
+      "comment": "Le valanghe possono coinvolgere il manto di neve vecchia e, soprattutto nelle zone ombreggiate e riparate dal vento, raggiungere dimensioni medie. Già un singolo individuo può facilmente provocare il distacco di valanghe. Sono possibili distacchi a distanza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 5-15 cm di neve. Ciò soprattutto al di sopra dei 1800 m circa. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con vento forte proveniente dai quadranti meridionali, ulteriori 25-40 cm di neve, localmente anche di più.\n\nLa neve vecchia ha una stratificazione instabile. Sono presenti strati deboli di grandi cristalli sfaccettati sotto gli accumuli di neve ventata di più vecchia formazione. Ciò soprattutto sui pendii ombreggiati al di sopra dei 1800 m circa.\n\nDurante la mattinata la pioggia causerà al di sotto dei 1800 m circa un impregnamento del manto nevoso."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti complessivamente 30-50 cm di neve.\n\nLa neve fresca ricopre un debole manto di neve vecchia soprattutto sui pendii ombreggiati al di sopra dei 1800 m circa. Sono presenti strati deboli di grandi cristalli sfaccettati sotto gli accumuli di neve ventata di più vecchia formazione.\n\nLa pioggia ha causato al di sotto dei 1800 m circa un massiccio impregnamento del manto nevoso. L'irraggiamento notturno sarà ridotto.\n\nLunedì cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Con il cessare delle precipitazioni, calo del pericolo di colate di neve bagnata."
+       "highlights": "Gli strati deboli presenti nella neve vecchia possono distaccarsi facilmente ancora in seguito al passaggio di un singolo appassionato di sport invernali."
       }
      ],
      "regions": {
@@ -300,14 +278,14 @@
     "oc": {
      "avalancheActivity": {
       "highlights": "Era situacion de lauegi qu'ei desfavorabla.",
-      "comment": "Es lauegi pòden implicar era nhèu vielha e, arténher mides mejanes sustot enes zònes ombrères e emparades deth vent. Ja un solet individu pòt damb facilitat desencadenar lauegi. Non se descarten pas de manèra isolada lauegi naturaus. De manèra isolada son possibles desencadenaments a distància. Damb era intensificacion dera nheuada, ath long dera jornada eth nombre e era extension des endrets perilhosi aumentarà.\n\nDamb es precipitacions intenses, son possibles purgues e lauegi de nhèu fòrça umida. Açò se da especiaument enes pales fòrça arribentes orientades a nòrd-oèst, nòrd e nord-èst en cas de ploja, especiaument per dejós des 1800 m aproximativament."
+      "comment": "Es lauegi pòden implicar era nhèu vielha e, arténher mides mejanes sustot enes zònes ombrères e emparades deth vent. Ja un solet individu pòt damb facilitat desencadenar lauegi. Son possibles desencadenaments a distància. Es \"whumpfs\" e es henerècles que propaguen son possibles senhaus de perilh"
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 5-15 cm di neve. Açò se da especiaument per dessús des 1800 m aproximativament. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con eth vent fòrt deth quadrant sud, ulteriori 25-40 cm di neve, localmente anche di più.\n\nEra nhèu vielha presente ua estratificacion desfavorabla. Sono presenti strati deboli di grandi cristalli sfaccettati dejós antigues acumulacions de nhèu ventada. Açò se da especiaument enes pales ombrères per dessús des 1800 m aproximativament.\n\nPendent era maitiada era ploja causarà per dejós des 1800 m aproximativament un amarament deth mantèth de nhèu."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti complessivamente 30-50 cm di neve.\n\nEra nhèu recenta capère un mantèth feble de nhèu vielha sustot en pales ombrères per dessús des 1800 m aproximativament. Sono presenti strati deboli di grandi cristalli sfaccettati dejós antigues acumulacions de nhèu ventada.\n\nEra ploja a causat per dejós des 1800 m aproximativament un extrem amarament deth mantèth de nhèu. Eth heiredament nocturn serà redusit.\n\nEth deluns cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Damb era fin des precipitacions, afebliment deth perilh de purgues."
+       "highlights": "Es coches febles ena nhèu vielha pòden desencadenar-se facilament encara ath pas d'un solet montanhaire."
       }
      ],
      "regions": {
@@ -317,14 +295,14 @@
     "sl": {
      "avalancheActivity": {
       "highlights": "Neugodne plazovne razmere plazovne razmere.",
-      "comment": "Plazovi se lahko se sprožijo v stari snežni odeji in dosežejo srednjo velikost predvsem na osojnih, pred vetrom zaščitenih legah. Že posamezni osebe lahko prožiti snežne plazove lahko.. Posamezni spontani snežni plazovi so niso izključeni. Sprožitve na daljavo so posamično možno. Z okrepitvijo sneženja pogostost in obseg ta nevarnih mest se bosta povečala tekom dneva.\n\nZ intenzivnimi padavinami mokri zdrsi in plazovi so možno. Ob dežju to še posebej na zelo strmih severozahodnih, severnih in severovzhodnih pobočjih, predvsem pod približno 1800 m."
+      "comment": "Plazovi se lahko se sprožijo v stari snežni odeji in dosežejo srednjo velikost predvsem na osojnih, pred vetrom zaščitenih legah. Že posamezni osebe lahko prožiti snežne plazove lahko.. Sprožitve na daljavo so možno. Zvoki rušenja »vuuuf« in razpoke ob obremenitvi snežne odeje lahko opozarjajo na nevarnost."
      },
      "snowpackStructure": {
-      "comment": "{⚠ Območje} skupno 5 do 15 cm sneg. od petka so padale {⚠ nad višino}. To predvsem nad približno 1800 m. {⚠ Območje} dodatnih 25 do 40 cm sneg, krajevno tudi več. do konca padavin v nedeljo popoldne padajo ob močnim veter iz južnih smeri {⚠ nad višino}.\n\nStara snežna odeja je neugodno plastena. Pod starih snežnimi zameti se nahajajo šibke plasti iz velikih, oglato preoblikovanih kristalov. To predvsem na osojnih pobočjih nad približno 1800 m.\n\nDež vodi dopoldne k temeljitemu vlaženju snežne odeje pod približno 1800 m."
+      "comment": "{⚠ Območje} skupno 30 do 50 cm sneg. od petka so padale {⚠ nad višino}.\n\nNov sneg leži na slabo povezani stari snežni odeji predvsem na osojnih pobočjih nad približno 1800 m. Pod starih snežnimi zameti se nahajajo šibke plasti iz velikih, oglato preoblikovanih kristalov.\n\nDež je vodilo k obsežnega temeljitemu vlaženju snežne odeje pod približno 1800 m. Nočno izsevanje je zmanjšana.\n\nNekaj snega v ponedeljek pada {⚠ Območje}."
      },
      "tendency": [
       {
-       "highlights": "Upad se nevarnost mokrih zdrsov ob koncu padavin."
+       "highlights": "Šibke plasti v stari snežni odeji lahko sprožimo še vedno lahko po posameznih zimskih športnikih."
       }
      ],
      "regions": {

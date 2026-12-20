@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "AT-02-14",
  "languages": [
   "ca",
@@ -42,71 +42,70 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 8
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "be7ca59e-a075-4e39-bdf7-7f73130ab143",
+   "bulletinID": "6c6aabf8-0323-43d9-89de-31c66d498eb1",
    "lang": "de",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T17:09:11Z",
    "validTime": {
-    "startTime": "2026-12-19T16:00:00Z",
-    "endTime": "2026-12-20T16:00:00Z"
+    "startTime": "2026-12-20T16:00:00Z",
+    "endTime": "2026-12-21T16:00:00Z"
    },
-   "unscheduled": false,
-   "highlights": "Mit Neuschnee und starkem Wind sind mittlere und vereinzelt große spontane Lawinen zu erwarten.",
+   "unscheduled": true,
    "regions": [
     {
      "regionID": "AT-02-14",
@@ -127,14 +126,14 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "high",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "1800"
      },
@@ -156,9 +155,9 @@
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
-     "frequency": "many",
+     "frequency": "some",
      "avalancheSize": 3,
-     "dangerRatingValue": "high",
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -170,11 +169,8 @@
      "aspects": [
       "SE",
       "W",
-      "NE",
       "SW",
       "S",
-      "NW",
-      "N",
       "E"
      ],
      "elevation": {
@@ -182,50 +178,40 @@
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
-     "frequency": "some",
+     "frequency": "few",
      "avalancheSize": 2,
-     "dangerRatingValue": "considerable",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "slab"
+       "avalancheType": "loose"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-20T16:00:00Z",
-      "endTime": "2026-12-21T16:00:00Z"
+      "startTime": "2026-12-21T16:00:00Z",
+      "endTime": "2026-12-22T16:00:00Z"
      },
-     "highlights": "Die spontane Lawinenaktivität nimmt nach dem Ende der Schneefälle ab. Für Touren sind die Verhältnisse ungünstig. Schwachschichten im Altschnee können weiterhin von einzelnen Wintersportlern leicht ausgelöst werden. Die Gefahrenstellen sind zahlreich und schwer zu erkennen."
+     "highlights": "Für Touren sind die Verhältnisse ungünstig. Schwachschichten im Altschnee können weiterhin von einzelnen Wintersportlern leicht ausgelöst werden. Die Gefahrenstellen sind häufig und schwer zu erkennen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Gefährliche Lawinensituation.",
-    "comment": "Die Gefährdung bezieht sich hauptsächlich auf alpines Schneesportgelände.\n\nLawinen können verbreitet sehr leicht ausgelöst werden oder spontan abgehen. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 1800 m. Sie können in bodennahen Schichten anreißen und vor allem in windgeschützten Lagen vereinzelt groß werden. Fernauslösungen sind wahrscheinlich. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nMit dem Regen sind unterhalb von rund 1800 m kleine und vereinzelt mittlere Nass- und Gleitschneelawinen zu erwarten."
+    "highlights": "Lawinen können sehr leicht im schwachen Altschnee ausgelöst werden. Die Lawinengefahr liegt im obersten Bereich der Gefahrenstufe 3, \"erheblich\".",
+    "comment": "Die spontane Lawinenaktivität nimmt nach dem Ende der intensiven Niederschläge ab. Einzelne spontane Lawinen sind trotzdem noch nicht ganz ausgeschlossen. Dies vor allem bei Sonneneinstrahlung.\n\nEinzelne Wintersportler können sehr leicht Lawinen auslösen. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 1800 m. Lawinen können in bodennahen Schichten anreißen und vor allem in windgeschützten Lagen vereinzelt groß werden. Fernauslösungen sind wahrscheinlich. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nEs sind unterhalb von rund 1800 m einzelne Gleitschneelawinen möglich. Zudem sind kleine und vereinzelt mittlere Lockerschneelawinen zu erwarten. Dies vor allem an extrem steilen Sonnenhängen bei größeren Aufhellungen."
    },
    "snowpackStructure": {
-    "comment": "Seit Freitag fielen insgesamt 15 bis 30 cm. Bis zum Niederschlagsende am Sonntagnachmittag fallen mit starkem Wind aus südlichen Richtungen oberhalb von rund 2000 m weitere 25 bis 40 cm.\n\nDer Neuschnee wird vor allem an den Expositionen West über Nord bis Ost oberhalb von rund 1800 m auf eine ungünstige Altschneeoberfläche abgelagert. Die Altschneedecke ist kantig aufgebaut und schwach."
+    "comment": "Seit Freitag fielen mit starkem Wind aus südlichen Richtungen oberhalb von rund 1800 m insgesamt 40 bis 60 cm Schnee, in hohen Lagen deutlich mehr.\n\nDer Neuschnee liegt vor allem an den Expositionen West über Nord bis Ost oberhalb von rund 1800 m auf einer ungünstigen Altschneeoberfläche. Die Altschneedecke ist kantig aufgebaut und schwach.\n\nDer Regen führte an Schattenhängen unterhalb von rund 1800 m zu einer massiven Durchnässung der Schneedecke. Die nächtliche Abstrahlung ist reduziert.\n\nAm Montag fällt etwas Schnee."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20",
-     "bulletinPhotos": [
-      {
-       "url": "https://avalanche.report/media_files/AT-07/cd3605c6-2d4d-4bd2-aca9-2b61d6fe87a8.webp",
-       "copyright": "Gerhard Figl",
-       "date": "2026-12-19",
-       "microRegionId": "AT-07-29-01",
-       "locationName": "Obertilliach"
-      }
-     ]
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP1",
-      "DP6"
+      "DP1"
      ]
     },
     "RIKI": {
@@ -240,17 +226,16 @@
    },
    "translations": {
     "ca": {
-     "highlights": "Amb la neu recent i el fort vent, són probables allaus naturals de mida mitjana i, locament, gran.",
      "avalancheActivity": {
-      "highlights": "La situació d'allaus és perillosa.",
-      "comment": "El perill existeix principalment a les zones d'alta muntanya freqüentades pels muntanyencs.\n\nLes allaus poden en molts indrets ser desencadenades molt fàcilment o de manera natural. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 1800 m aproximadament. Aquestes poden desencadenar-se per les capes basals del mantell i atènyer mides grans de manera aïllada sobretot a les zones protegides del vent. Són probables desencadenaments a distància. Els \"whumpfs\" i les fissures que propaguen al passar són senyals d'alarma que indiquen aquest perill\n\nAmb la pluja, són probables allaus de neu molt humida i de lliscament basal de mida petita i, localment, mitjana per sota dels 1800 m aproximadament."
+      "highlights": "Les allaus poden desencadenar-se molt fàcilment al mantell feble de neu vella. El perill d'allaus es troba en el rang més alt del grau de perill 3 (marcat).",
+      "comment": "Després del final de la precipitació intensa , l'activitat d'allaus naturals ha disminuït. No obstant això encara no es descarten completament de manera aïllada allaus naturals. Això es dona especialment en cas de radiació solar.\n\nUn sol practicant d'esports d'hivern pot molt fàcilment desencadenar allaus. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 1800 m aproximadament. Les allaus poden desencadenar-se per les capes basals del mantell i atènyer mides grans de manera aïllada sobretot a les zones protegides del vent. Són probables desencadenaments a distància. Els \"whumpfs\" i les fissures que propaguen al passar són senyals d'alarma que indiquen aquest perill\n\nSón possibles de manera aïllada allaus de lliscament basal per sota dels 1800 m aproximadament. A més són d'esperar allaus de neu sense cohesió de mida petita i, localment, mitjana. Això es dona especialment en vessants assolellats extremadament inclinats en cas de clarianes més importants."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 15-30 cm. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con el vent fort el vent del quadrant sud, ulteriori 25-40 cm.\n\nLa neu recent es dipositarà a sobre d'una superfície desfavorable del mantell de neu vella sobretot en orientacions oest a fins a l'est pel nord per sobre dels 1800 m aproximadament. La neu vella s'ha facetat i és feble."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti, con el vent fort el vent del quadrant sud, complessivamente 40-60 cm di neve, en cotes altes notevolmente di più.\n\nLa neu recent descansa a sobre d'una superfície desfavorable del mantell de neu vella sobretot en orientacions oest a fins a l'est pel nord per sobre dels 1800 m aproximadament. La neu vella s'ha facetat i és feble.\n\nLa pluja ha causat un extrem amarament del mantell de neu als vessants obacs per sota dels 1800 m aproximadament. El refredament nocturn serà reduït.\n\nEl dilluns cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Després del final de la nevada , l'activitat d'allaus naturals ha disminuït. Les condicions són desfavorables per les excursions de muntanya. Les capes febles a la neu vella poden ser desencadenades fàcilment encara al pas d'un sol muntanyenc. Els indrets perillosos són nombrosos i difícils de reconèixer."
+       "highlights": "Les condicions són desfavorables per les excursions de muntanya. Les capes febles a la neu vella poden ser desencadenades fàcilment encara al pas d'un sol muntanyenc. Els indrets perillosos són freqüents i difícils de reconèixer."
       }
      ],
      "regions": {
@@ -261,17 +246,16 @@
      }
     },
     "en": {
-     "highlights": "As a consequence of new snow and strong wind medium-sized and, in isolated cases, large natural avalanches are to be expected.",
      "avalancheActivity": {
-      "highlights": "A dangerous avalanche situation will prevail.",
-      "comment": "The danger exists primarily in alpine snow sports terrain.\n\nAvalanches can over a wide area be released very easily or triggered naturally. This applies in particular on steep west, north and east facing slopes above approximately 1800 m. They can be triggered in near-ground layers and reach large size in isolated cases in particular in places that are protected from the wind. Remotely triggered avalanches are probable. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nAs a consequence of the rain small and, in isolated cases, medium-sized wet and gliding avalanches are to be expected below approximately 1800 m."
+      "highlights": "Avalanches can be released in the weakly bonded old snow very easily. The avalanche danger is within the uppermost range of danger level 3 (considerable).",
+      "comment": "Once the intense precipitation has ended, the natural avalanche activity will decrease. Individual natural avalanches are nonetheless still not entirely ruled out. In the event of solar radiation this applies in particular.\n\nSingle winter sport participants can release avalanches very easily. This applies in particular on steep west, north and east facing slopes above approximately 1800 m. Avalanches can be triggered in near-ground layers and reach large size in isolated cases in particular in places that are protected from the wind. Remotely triggered avalanches are probable. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nIndividual gliding avalanches are possible below approximately 1800 m. In addition small and, in isolated cases, medium-sized loose snow avalanches are to be expected. In the event of prolonged bright spells this applies in particular on extremely steep sunny slopes."
      },
      "snowpackStructure": {
-      "comment": "A total of 15 to 30 cm has fallen since Friday,. Above approximately 2000 m, a further 25 to 40 cm will fall until the end of the precipitation on Sunday afternoon, with strong southerly winds.\n\nThe new snow will be deposited on the unfavourable surface of an old snowpack in particular on west to north to east facing aspects above approximately 1800 m. The old snowpack is faceted and weak."
+      "comment": "Above approximately 1800 m, a total of 40 to 60 cm of snow has fallen since Friday, with strong southerly winds, and considerably larger amounts at high altitudes.\n\nThe new snow is lying on the unfavourable surface of an old snowpack in particular on west to north to east facing aspects above approximately 1800 m. The old snowpack is faceted and weak.\n\nThe rain gave rise to extreme and thorough wetting of the snowpack on shady slopes below approximately 1800 m. Outgoing longwave radiation during the night will be reduced.\n\nSome snow will fall on Monday,."
      },
      "tendency": [
       {
-       "highlights": "Once the snowfall has ended, the natural avalanche activity will decrease. The conditions are unfavourable for backcountry touring. Weak layers in the old snowpack can still be released easily by individual winter sport participants. The avalanche prone locations are numerous and are difficult to recognise."
+       "highlights": "The conditions are unfavourable for backcountry touring. Weak layers in the old snowpack can still be released easily by individual winter sport participants. The avalanche prone locations are prevalent and are difficult to recognise."
       }
      ],
      "regions": {
@@ -282,17 +266,16 @@
      }
     },
     "es": {
-     "highlights": "Con la nieve reciente y el fuerte viento, son probables avalanchas naturales de tamaño mediano y, locamente, grande.",
      "avalancheActivity": {
-      "highlights": "La situación de aludes es peligrosa.",
-      "comment": "El peligro existe principalmente en las zonas de alta montaña frecuentadas por los montañeros.\n\nLos aludes pueden en muchos lugares ser desencadenadas muy fácilmente o de forma natural. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente. Estos pueden desencadenarse en las capas basales del manto y alcanzar tamaños grandes de manera aislada sobre todo en las zonas protegidas del viento. Son probables desencadenamientos a distancia. Los \"whumpfs\" y las fisuras que propagan al pasar son señales de alarma que indican este peligro\n\nCon la lluvia, son probables avalanchas de nieve muy húmeda y de deslizamiento basal de tamaño pequeño y, localmente, mediano por debajo de los 1800 m aproximadamente."
+      "highlights": "Los aludes pueden desencadenarse muy fácilmente en el manto débil de nieve antigua. El peligro de aludes se encuentra en el rango más alto del grado de peligro 3 (notable).",
+      "comment": "Después del final de la precipitación intensa , la actividad de aludes naturales ha disminuido. Sin embargo aún no se descartan completamente de manera aislada aludes naturales. Esto se da especialmente en caso de radiación solar.\n\nUn solo practicante de deportes de invierno puede muy fácilmente desencadenar aludes. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 1800 m aproximadamente. Los aludes pueden desencadenarse en las capas basales del manto y alcanzar tamaños grandes de manera aislada sobre todo en las zonas protegidas del viento. Son probables desencadenamientos a distancia. Los \"whumpfs\" y las fisuras que propagan al pasar son señales de alarma que indican este peligro\n\nSon posibles de manera aislada avalanchas de deslizamiento basal por debajo de los 1800 m aproximadamente. Además son probables avalanchas de nieve sin cohesión de tamaño pequeño y, localmente, mediano. Esto se da especialmente en las laderas solanas extremadamente inclinadas en caso de claros más importantees."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 15-30 cm. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con el viento fuerte del cuadrante sur, ulteriori 25-40 cm.\n\nLa nieve reciente se depositará encima de una superficie desfavorable del manto de nieve antigua sobre todo en orientaciones oeste a este por el norte por encima de los 1800 m aproximadamente. La nieve antigua se ha facetado y es débil."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti, con el viento fuerte del cuadrante sur, complessivamente 40-60 cm di neve, en cotas altas notevolmente di più.\n\nLa nieve reciente descansa encima de una superficie desfavorable del manto de nieve antigua sobre todo en orientaciones oeste a este por el norte por encima de los 1800 m aproximadamente. La nieve antigua se ha facetado y es débil.\n\nLa lluvia ha causado por debajo de los 1800 m aproximadamente un extremo empapamiento del manto de nieve en las laderas umbrías. El enfriamiento nocturno será reducido.\n\nEl lunes cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Después del final de la nevada , la actividad de aludes naturales ha disminuido. Las condiciones son desfavorables para las excursiones de montaña. Las capas débiles en la nieve antigua pueden ser desencadenadas fácilmente aún al paso de un solo montañero. Los lugares peligrosos son numerosos y resultan difíciles de reconocer."
+       "highlights": "Las condiciones son desfavorables para las excursiones de montaña. Las capas débiles en la nieve antigua pueden ser desencadenadas fácilmente aún al paso de un solo montañero. Los lugares peligrosos son frecuentes y resultan difíciles de reconocer."
       }
      ],
      "regions": {
@@ -303,17 +286,16 @@
      }
     },
     "fr": {
-     "highlights": "Des avalanches spontanées de moyenne et rarement grande taille sont à attendre avec la neige fraîche et le vent fort.",
      "avalancheActivity": {
-      "highlights": "Situation avalancheuse dangereuse.",
-      "comment": "Le danger concerne principalement les terrains alpins de sports d'hiver.\n\nDes avalanches peuvent en général être déclenchées très facilement ou se déclencher spontanément. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m. Elles peuvent se déclencher dans les couches proches du sol et surtout aux endroits abrités du vent atteindre une grande taille de manière isolée. Des déclenchements à distance sont vraisemblables. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nDes avalanches de neige mouillée et de glissement de petite et rarement moyenne taille sont à attendre avec la pluie en dessous d'environ 1800 m."
+      "highlights": "Des avalanches peuvent être déclenchées très facilement dans la neige ancienne fragile. Le danger d'avalanches se situe dans la plage supérieure du degré de danger 3, \"marqué\".",
+      "comment": "Après la fin des précipitations intensives l'activité des avalanches spontanées diminue. Des avalanches spontanées isolées sont quoi qu'il en soit encore éventuellement envisageables. Ceci surtout en cas de rayonnement solaire.\n\nDes amateurs de sports d'hiver seuls peuvent très facilement déclencher des avalanches. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 1800 m. Des avalanches peuvent se déclencher dans les couches proches du sol et surtout aux endroits abrités du vent atteindre une grande taille de manière isolée. Des déclenchements à distance sont vraisemblables. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nDes avalanches de glissement isolées sont possibles en dessous d'environ 1800 m. En outre, des avalanches de neige meuble de petite et rarement moyenne taille sont à attendre. Ceci surtout sur les pentes extrêmement raides ensoleillées lors d'éclaircies plus importantes."
      },
      "snowpackStructure": {
-      "comment": "Depuis vendredi il est tombé au total entre 15 et 30 cm. Jusqu'à la fin des précipitations dimanche après-midi il tombera, sous un vent de secteur sud fort, encore entre 25 et 40 cm au-dessus d'environ 2000 m.\n\nLa neige fraîche se déposera sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest à est en passant par le nord au-dessus d'environ 1800 m. Le manteau neigeux ancien a subi une métamorphose constructive à grains anguleux et est fragile."
+      "comment": "Depuis vendredi il est tombé, sous un vent de secteur sud fort, au total entre 40 et 60 cm de neige au-dessus d'environ 1800 m, à haute altitude nettement plus.\n\nLa neige fraîche repose sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest à est en passant par le nord au-dessus d'environ 1800 m. Le manteau neigeux ancien a subi une métamorphose constructive à grains anguleux et est fragile.\n\nLa pluie a entraîné sur les pentes à l'ombre en dessous d'environ 1800 m une saturation d'eau massive du manteau neigeux. Le rayonnement nocturne est réduit.\n\nLundi il tombera un peu de neige."
      },
      "tendency": [
       {
-       "highlights": "Après la fin des chutes de neige l'activité des avalanches spontanées diminue. Pour des randonnées les conditions sont défavorables. Des couches fragiles dans la neige ancienne peuvent encore être déclenchées facilement par des amateurs de sports d'hiver isolés. Les endroits dangereux sont nombreux et difficilement identifiables."
+       "highlights": "Pour des randonnées les conditions sont défavorables. Des couches fragiles dans la neige ancienne peuvent encore être déclenchées facilement par des amateurs de sports d'hiver isolés. Les endroits dangereux sont fréquents et difficilement identifiables."
       }
      ],
      "regions": {
@@ -324,17 +306,16 @@
      }
     },
     "it": {
-     "highlights": "Con neve fresca e forte vento, sono previste valanghe spontanee di medie e, a livello isolato, di grandi dimensioni.",
      "avalancheActivity": {
-      "highlights": "La situazione valanghiva è pericolosa.",
-      "comment": "Il pericolo si riferisce principalmente alle zone alpine frequentate dagli appassionati di sport invernali.\n\nLe valanghe possono in molti punti distaccarsi molto facilmente oppure spontaneamente. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 1800 m circa. Esse possono staccarsi negli strati basali del manto e, soprattutto nelle zone al riparo dal vento, raggiungere grandi dimensioni a livello isolato. Sono probabili distacchi a distanza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nCon la pioggia, sono previste valanghe di neve bagnata e di slittamento di piccole e, a livello isolato, di medie dimensioni al di sotto dei 1800 m circa."
+      "highlights": "Le valanghe possono subire un distacco molto facilmente nel debole manto di neve vecchia. Il pericolo di valanghe si trova nella fascia più alta del grado di pericolo 3 \"marcato\".",
+      "comment": "Dopo il cessare delle intense precipitazioni, l'attività di valanghe spontanee diminuirà. Ciononostante, ancora non sono del tutto escluse isolate valanghe spontanee. Ciò soprattutto in seguito all'irradiazione solare.\n\nUn singolo appassionato di sport invernali può molto facilmente provocare il distacco di valanghe. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 1800 m circa. Le valanghe possono staccarsi negli strati basali del manto e, soprattutto nelle zone al riparo dal vento, raggiungere grandi dimensioni a livello isolato. Sono probabili distacchi a distanza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nSono possibili isolate valanghe di slittamento al di sotto dei 1800 m circa. Inoltre sono previste valanghe di neve a debole coesione di piccole e, a livello isolato, di medie dimensioni. Ciò soprattutto sui pendii soleggiati ripidi estremi in caso di riduzione della copertura nuvolosa."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 15-30 cm. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con vento forte proveniente dai quadranti meridionali, ulteriori 25-40 cm.\n\nLa neve fresca verrà depositata su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti da ovest a nord sino a est al di sopra dei 1800 m circa. La neve vecchia ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti, con vento forte proveniente dai quadranti meridionali, complessivamente 40-60 cm di neve, ad alta quota notevolmente di più.\n\nLa neve fresca poggia su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti da ovest a nord sino a est al di sopra dei 1800 m circa. La neve vecchia ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole.\n\nLa pioggia ha causato sui pendii ombreggiati al di sotto dei 1800 m circa un massiccio impregnamento del manto nevoso. L'irraggiamento notturno sarà ridotto.\n\nLunedì cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Dopo il cessare delle nevicate, l'attività di valanghe spontanee diminuirà. Per le escursioni, le condizioni sono sfavorevoli. Gli strati deboli presenti nella neve vecchia possono distaccarsi facilmente ancora in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi sono numerosi e difficili da individuare."
+       "highlights": "Per le escursioni, le condizioni sono sfavorevoli. Gli strati deboli presenti nella neve vecchia possono distaccarsi facilmente ancora in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi sono frequenti e difficili da individuare."
       }
      ],
      "regions": {
@@ -345,17 +326,16 @@
      }
     },
     "oc": {
-     "highlights": "Damb era nhèu recenta e eth fòrt vent, son probables lauegi naturaus de mida mejana e, locaument, grana.",
      "avalancheActivity": {
-      "highlights": "Era situacion de lauegi qu'ei perilhosa.",
-      "comment": "Eth perilh existís principaument enes zònes de nauta montanha freqüentades pes montanhaires.\n\nEs lauegi pòden en fòrça endrets desencadenar-se plan facilament o naturaument. Açò se da especiaument enes pales arribentes orientades a oèst, nòrd e èst per dessús des 1800 m aproximativament. Aguestes pòden començar enes coches basaus deth mantèth e, arténher mides granes de manèra isolada sustot enes zònes emparades deth vent. Son probables desencadenaments a distància. Es \"whumpfs\" e es henerècles que propaguen son senhaus d'alarma qu'indiquen aguest perilh\n\nDamb era ploja, son probables lauegi de nhèu fòrça umida e d'esguitlament basau de mida petita e, locaument, mejana per dejós des 1800 m aproximativament."
+      "highlights": "Es lauegi pòden desencadenar-se plan facilament en mantèth feble de nhèu vielha. Eth perilh de lauegi se tròbe en rang mès naut deth grad de perilh 3 (mercat).",
+      "comment": "Dempús deth era fin dera precipitacion intensa era activitat de lauegi naturaus a diminuït. Totun açò encara non se descarten completament de manèra isolada lauegi naturaus. Açò se da especiaument en cas de radiacion solara.\n\nUn solet practicant d'espòrts d'iuèrn pòt damb fòrça facilitat desencadenar lauegi. Açò se da especiaument enes pales arribentes orientades a oèst, nòrd e èst per dessús des 1800 m aproximativament. Es lauegi pòden començar enes coches basaus deth mantèth e, arténher mides granes de manèra isolada sustot enes zònes emparades deth vent. Son probables desencadenaments a distància. Es \"whumpfs\" e es henerècles que propaguen son senhaus d'alarma qu'indiquen aguest perilh\n\nSon possibles de manèra isolada lauegi d'esguitlament basau per dejós des 1800 m aproximativament. Ath delà son probables lauegi de nhèu sense coesion de mida petita e, locaument, mejana. Açò se da especiaument enes pales soleienques extrèmament arribentes en cas de lucades mès importantes."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti complessivamente 15-30 cm. Al di sopra dei 2000 m circa fino alla fine delle precipitazioni la domenica pomeriggio cadranno, con eth vent fòrt deth quadrant sud, ulteriori 25-40 cm.\n\nEra nhèu recenta se depositarà ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en orientacions oèst enquiar èst peth nòrd per dessús des 1800 m aproximativament. Era nhèu vielha s'a facetat e ei febla."
+      "comment": "Al di sopra dei 1800 m circa da venerdì sono caduti, con eth vent fòrt deth quadrant sud, complessivamente 40-60 cm di neve, en còtes nautes notevolmente di più.\n\nEra nhèu recenta arrepòse ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en orientacions oèst enquiar èst peth nòrd per dessús des 1800 m aproximativament. Era nhèu vielha s'a facetat e ei febla.\n\nEra ploja a causat enes pales ombrères per dejós des 1800 m aproximativament un extrem amarament deth mantèth de nhèu. Eth heiredament nocturn serà redusit.\n\nEth deluns cade un po' di neve."
      },
      "tendency": [
       {
-       "highlights": "Dempús deth era fin dera nheuada era activitat de lauegi naturaus a diminuït. Entà es excursions de montanha, es condicions son desfavorables. Es coches febles ena nhèu vielha pòden desencadenar-se facilament encara ath pas d'un solet montanhaire. Es endrets perilhosi son nombrosi e de mau reconéisher."
+       "highlights": "Entà es excursions de montanha, es condicions son desfavorables. Es coches febles ena nhèu vielha pòden desencadenar-se facilament encara ath pas d'un solet montanhaire. Es endrets perilhosi son freqüenti e de mau reconéisher."
       }
      ],
      "regions": {
@@ -366,17 +346,16 @@
      }
     },
     "sl": {
-     "highlights": "Z novozapadlim snegom in močnim vetrom srednji in posamično veliki spontano proženi plazovi so pričakujemo.",
      "avalancheActivity": {
-      "highlights": "Nevarne plazovne razmere plazovne razmere.",
-      "comment": "Ogroženost se nanaša predvsem na alpski smučarski teren.\n\nSnežni plazovi se lahko razširjeno se lahko sprožijo zelo lahko ali spontano oditi. To predvsem na strmih zahodnih, severnih in vzhodnih pobočjih nad približno 1800 m. Ta se lahko se sprožijo v prizemnih plasteh in posamično postanejo veliki predvsem na pred vetrom zaščitenih legah. Sprožitve na daljavo so verjetno. Zvoki rušenja »vuuuf« in razpoke ob obremenitvi snežne odeje so opozorilni znaki in opozarjajo na nevarnost.\n\nZ dežjem majhni in posamično srednji plazovi mokrega in polzečega snega so pričakujemo pod približno 1800 m."
+      "highlights": "Plazovi lahko sprožiti v šibki stari snežni odeji zelo lahko. Nevarnost plazov je v najzgornjih območju 3. stopnja nevarnosti, \"znatna\".",
+      "comment": "Po koncem intenzivnih padavine spontana plazovna aktivnost bo upada se zmanjša. Posamezni spontani snežni plazovi so vseeno še vedno niso povsem izključeni. Ob sončnem obsevanju to predvsem.\n\nPosamezni zimski športniki lahko prožiti snežne plazove zelo lahko.. To predvsem na strmih zahodnih, severnih in vzhodnih pobočjih nad približno 1800 m. Plazovi se lahko se sprožijo v prizemnih plasteh in posamično postanejo veliki predvsem na pred vetrom zaščitenih legah. Sprožitve na daljavo so verjetno. Zvoki rušenja »vuuuf« in razpoke ob obremenitvi snežne odeje so opozorilni znaki in opozarjajo na nevarnost.\n\nTo posamezni zdrsni plazovi so možni pod približno 1800 m. Poleg tega majhni in posamično srednji plazovi nesprijetega snega so pričakovati. Ob večjih razjasnitvah to predvsem na izjemno strmih prisojnih pobočjih."
      },
      "snowpackStructure": {
-      "comment": "{⚠ Območje} skupno 15 do 30 cm. od petka so padale {⚠ nad višino}. {⚠ Območje} dodatnih 25 do 40 cm. do konca padavin v nedeljo popoldne padajo ob močnim veter iz južnih smeri {⚠ nad višino}.\n\nNov sneg se bo odložil na neugodno površino stare snežne odeje predvsem na zahodnih prek Severa do vzhod ekspozicijah nad približno 1800 m. Stara snežna odeja je oglato preoblikovana in šibka."
+      "comment": "{⚠ Območje} skupno 10 do 60 cm sneg, v visokih legah občutno več. od petka so padale ob močnim veter iz južnih smeri {⚠ nad višino}.\n\nNov sneg leži na neugodni površini stare snežne odeje predvsem na zahodnih prek Severa do vzhod ekspozicijah nad približno 1800 m. Stara snežna odeja je oglato preoblikovana in šibka.\n\nDež je vodilo k obsežnega temeljitemu vlaženju snežne odeje na osojnih pobočjih pod približno 1800 m. Nočno izsevanje je zmanjšana.\n\nNekaj snega v ponedeljek pada {⚠ Območje}."
      },
      "tendency": [
       {
-       "highlights": "Po koncem sneženje spontana plazovna aktivnost bo upada se zmanjša. So razmere neugodno za ture. Šibke plasti v stari snežni odeji lahko sprožimo še vedno lahko po posameznih zimskih športnikih. Nevarna mesta so številna in jih je težko prepoznati."
+       "highlights": "So razmere neugodno za ture. Šibke plasti v stari snežni odeji lahko sprožimo še vedno lahko po posameznih zimskih športnikih. Nevarna mesta so pogosta in jih je težko prepoznati."
       }
      ],
      "regions": {

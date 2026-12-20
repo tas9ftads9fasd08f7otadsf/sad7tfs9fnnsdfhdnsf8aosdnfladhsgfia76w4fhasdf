@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "SI-8",
  "languages": [
   "de",
@@ -34,50 +34,46 @@
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 5
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 5
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 5
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 5
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "6237a70f-b116-48c3-a6ff-f725291507d2",
+   "bulletinID": "0e2c0005-7810-4ee5-8d73-29bca4074f87",
    "lang": "sl",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T16:00:00Z",
-    "endTime": "2026-12-20T16:00:00Z"
+    "startTime": "2026-12-20T16:00:00Z",
+    "endTime": "2026-12-21T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "SI-3",
-     "name": "Kamniške Alpe"
-    },
-    {
-     "regionID": "SI-4",
-     "name": "Savinjske Alpe in Koroška"
+     "regionID": "SI-10",
+     "name": "Južne Julijske Alpe"
     },
     {
      "regionID": "SI-8",
@@ -86,17 +82,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "high",
-     "elevation": {
-      "upperBound": "2200"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
      "mainValue": "considerable",
-     "elevation": {
-      "lowerBound": "2200"
-     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -113,60 +99,11 @@
       "SW",
       "N"
      ],
-     "elevation": {
-      "upperBound": "2200"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "high",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "loose"
-      }
-     }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "SE",
-      "NE",
-      "S",
-      "E",
-      "NW",
-      "W",
-      "SW",
-      "N"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
-     },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "SE",
-      "NE",
-      "S",
-      "E",
-      "NW",
-      "W",
-      "SW",
-      "N"
-     ],
-     "elevation": {
-      "lowerBound": "2200"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "loose"
       }
      }
     }
@@ -175,25 +112,25 @@
     {
      "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-20T16:00:00Z",
-      "endTime": "2026-12-21T16:00:00Z"
+      "startTime": "2026-12-21T16:00:00Z",
+      "endTime": "2026-12-22T16:00:00Z"
      },
-     "highlights": "V nedeljo zvečer se bo ob ohladitvi ter umiritvi padavin in vetra nevarnost nekoliko zmanjšala, a bo še vedno velika."
+     "highlights": "Nevarnost plazov se bo le počasi zmanjšala."
     }
    ],
    "avalancheActivity": {
-    "highlights": "V visokogorju je nevarnost plazov velika!",
-    "comment": "Nevarnost se bo zaradi padavin, močnega vetra in odjuge v noči na nedeljo povečevala. Največja bo predvidoma v nedeljo od zgodnjega jutra do popoldneva.\nMeja sneženja se bo ponoči dvigala in bo celo dopoldne na okoli 2200 m.\nPod to višino se bo ob obilnih padavinah snežna odeja navlažila in se ponekod povsem premočila. Prožili se bodo plazovi mokrega snega.\nNad mejo sneženja se bodo predvsem na območjih z napihanim snegom naravno prožili plazovi suhega sprijetega in nesprijetega snega. Ti plazovi bodo ob drsenju proti dolini zajeli tudi zaradi dežja moker sneg in bodo zato mokri, SEGLI BODO LAHKO POD SNEŽNO MEJO, TOREJ NA OBMOČJA, KJER NI SNEŽNE ODEJE."
+    "highlights": "Deževalo je do vrhov",
+    "comment": "Snežna odeja je mokra, z majhno obremenitvijo lahko sprožimo velik plaz mokrega sprijetega snega."
    },
    "snowpackStructure": {
-    "comment": "Nad 1800 m je padlo okoli 40 cm snega. Snežilo je do približno 1600 m, ponekod v zatišnih dolinah še niže. V snegu je pomešano babje pšeno, ki ponekod lahko tvori svojo plast. Od začetka poslabšanja piha okrepljen jugozahodnik-jugo, ki sneg prenaša, gradi snežne zamete in opasti. Nov sneg se v osojah visokogorja odlaga na tanko staro snežno odejo, v kateri so stare šibke plasti. V nedeljo bo nad 2200 m padlo še okoli 80 cm novega snega, niže bo večinoma deževalo, zato se bo sneg navlažil in nižje tudi povsem prepojil z vodo."
+    "comment": "Do najvišjih vrhov je večina padavin od sobote popoldne do nedelje popoldne padla v obliki dežja, zato je snežna odeja mokra. Ob večerni ohladitvi bo nekoliko pomrznila.\n\nV starem snegu pod njo je pomešano babje pšeno, ki ponekod lahko tvori svojo plast. Globlje se v osojah še lahko skrivajo stare šibke plasti."
    },
    "weatherForecast": {
-    "comment": "Ponoči se bodo spet pričele padavine, meja sneženja se bo s približno 1800 m po polnoči dvignila nad 2000 m. Hkrati se bo krepil jugo, z njim tudi padavine. Močne padavine, pod 2000 m večinoma kot dež, se bodo pričele v 2. polovici noči in bodo vztrajale do popoldneva, nato postopno ponehale. Večino dneva bo pihal močan, v sunkih orkanski jugo."
+    "comment": "Glavnina padavin je mimo, do jutra lahko nad 1800 m pade še do 30 cm snega. V ponedeljek bo oblačno in megleno, predvsem popoldne so možne občasne padavine, ki bodo v obliki snega do okoli 1200 m."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20"
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -211,68 +148,65 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Im Hochgebirge besteht große Lawinengefahr!",
-      "comment": "Die Gefahr wird sich in der Nacht auf Sonntag aufgrund von Niederschlägen, starkem Wind und Tauwetter weiter erhöhen. Am größten wird sie voraussichtlich am Sonntag vom frühen Morgen bis zum Nachmittag sein.\nDie Schneefallgrenze wird in der Nacht ansteigen und den ganzen Vormittag über bei etwa 2200 m liegen.\nUnterhalb dieser Höhe wird die Schneedecke bei starken Niederschlägen feucht und stellenweise völlig durchnässt sein. Es kommt zu Nassschneelawinen.\nOberhalb der Schneefallgrenze werden vor allem in Gebieten mit aufgewehtem Schnee natürliche Lawinen aus trockenem, festem und lockerem Schnee abgehen. Diese Lawinen werden beim Abgleiten ins Tal auch den durch Regen aufgeweichten Schnee mitreißen und daher nass sein; SIE KÖNNEN BIS UNTER DIE SCHNEEGRENZE REICHEN, ALSO IN GEBIETE, IN DENEN KEINE SCHNEEDECKE VORHANDEN IST."
+      "highlights": "Es regnete bis zu den Gipfeln",
+      "comment": "Die Schneedecke ist nass; schon eine geringe Belastung kann eine große Lawine aus nassem, zusammengeklebten Schnee auslösen."
      },
      "snowpackStructure": {
-      "comment": "Oberhalb von 1800 m sind etwa 40 cm Schnee gefallen. Es hat bis auf etwa 1600 m geschneit, stellenweise in windgeschützten Tälern sogar noch tiefer. Im Schnee ist Schneegras eingemischt, das stellenweise eine eigene Schicht bilden kann. Seit Beginn der Wetterverschlechterung weht ein verstärkter Südwest- bis Südwind, der den Schnee verweht und Schneeverwehungen sowie Schneewälle bildet. Der Neuschnee lagert sich in den Windschattenlagen des Hochgebirges auf einer dünnen alten Schneedecke ab, in der sich alte, schwache Schichten befinden. Am Sonntag werden oberhalb von 2200 m noch etwa 80 cm Neuschnee fallen, in tieferen Lagen wird es überwiegend regnen, wodurch der Schnee feucht wird und in tieferen Lagen sogar vollständig mit Wasser durchtränkt wird."
+      "comment": "Auf den höchsten Gipfeln fiel der Großteil der Niederschläge von Samstagnachmittag bis Sonntagnachmittag in Form von Regen, weshalb die Schneedecke nass ist. Bei der abendlichen Abkühlung wird sie etwas gefrieren.\n\nIm Altschnee darunter befindet sich eine Mischung aus „Babje pšeno“, das stellenweise eine eigene Schicht bilden kann. Tiefer in den Windrinnen können sich noch alte, schwache Schichten verbergen."
      },
      "weatherForecast": {
-      "comment": "In der Nacht werden die Niederschläge wieder einsetzen, die Schneefallgrenze wird sich nach Mitternacht von etwa 1800 m auf über 2000 m erhöhen. Gleichzeitig wird der Südwind zunehmen, und mit ihm auch die Niederschläge. Starke Niederschläge, unterhalb von 2000 m überwiegend als Regen, setzen in der zweiten Hälfte der Nacht ein und halten bis zum Nachmittag an, bevor sie allmählich nachlassen. Den größten Teil des Tages weht ein starker, in Böen orkanartiger Südwind."
+      "comment": "Der Großteil der Niederschläge ist vorbei, bis zum Morgen können oberhalb von 1800 m noch bis zu 30 cm Schnee fallen. Am Montag wird es bewölkt und neblig sein; vor allem am Nachmittag sind zeitweise Niederschläge möglich, die bis auf etwa 1200 m Höhe als Schnee fallen werden."
      },
      "tendency": [
       {
-       "highlights": "Am Sonntagabend wird die Gefahr aufgrund der Abkühlung und der nachlassenden Niederschläge und Windböen etwas abnehmen, bleibt aber weiterhin hoch."
+       "highlights": "Die Lawinengefahr wird sich nur langsam verringern."
       }
      ],
      "regions": {
-      "SI-8": "Östliche Julische Alpen",
-      "SI-3": "Steiner Alpen",
-      "SI-4": "Kamnik-Savinja-Alpen"
+      "SI-10": "Südliche Julische Alpen",
+      "SI-8": "Östliche Julische Alpen"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "There is a high risk of avalanches in the high mountains!",
-      "comment": "The risk will increase overnight on Sunday due to rainfall, strong winds and a thaw. It is expected to be at its highest on Sunday from early morning until the afternoon.\nThe snow line will rise overnight and remain at around 2,200 metres throughout the morning.\nBelow this altitude, heavy precipitation will cause the snowpack to become saturated and, in some places, completely waterlogged. Wet snow avalanches will occur.\nAbove the snow line, particularly in areas with wind-drifted snow, natural avalanches of dry, compacted and uncompacted snow will occur. As these avalanches slide down towards the valley, they will also pick up wet snow due to the rain and will therefore be wet; THEY MAY REACH BELOW THE SNOW LINE, I.E. INTO AREAS WHERE THERE IS NO SNOW COVER."
+      "highlights": "It rained all the way up to the peaks",
+      "comment": "The snowpack is wet; even a small load can trigger a large avalanche of wet, compacted snow."
      },
      "snowpackStructure": {
-      "comment": "Around 40 cm of snow has fallen above 1,800 m. It snowed down to around 1,600 m, and in some sheltered valleys even lower. The snow is mixed with wind-blown snow, which in some places may form its own layer. Since the weather began to deteriorate, a strong south-westerly to southerly wind has been blowing, drifting the snow and forming snowdrifts and cornices. In the high-altitude ridges, the new snow is settling on a thin layer of old snow, which contains old, weak layers. On Sunday, around 80 cm of fresh snow will fall above 2,200 m; lower down, it will mostly rain, so the snow will become wet and, at lower altitudes, completely saturated with water."
+      "comment": "On the highest peaks, most of the precipitation from Saturday afternoon to Sunday afternoon fell as rain, so the snow cover is wet. It will freeze slightly as temperatures drop in the evening.\n\nThe old snow beneath it contains a mixture of loose snow, which may form its own layer in places. Deeper down, in the gullies, old, weak layers may still be hidden."
      },
      "weatherForecast": {
-      "comment": "Precipitation will resume overnight, with the snow line rising from around 1,800 m to above 2,000 m after midnight. At the same time, the southerly wind will strengthen, bringing with it heavier precipitation. Heavy precipitation, mostly as rain below 2,000 metres, will begin in the second half of the night and persist until the afternoon, before gradually easing off. A strong southerly wind, with gale-force gusts, will blow for most of the day."
+      "comment": "The bulk of the precipitation has passed; by tomorrow morning, up to 30 cm of snow may fall above 1,800 m. On Monday it will be cloudy and foggy, with occasional showers likely, particularly in the afternoon; these will fall as snow up to around 1,200 metres."
      },
      "tendency": [
       {
-       "highlights": "On Sunday evening, as temperatures drop and the rain and wind ease off, the danger will decrease slightly, but will remain high."
+       "highlights": "The risk of avalanches will only decrease gradually."
       }
      ],
      "regions": {
-      "SI-8": "Eastern Julian Alps",
-      "SI-3": "Kamnik Alps",
-      "SI-4": "Savinja Alps and Carinthia"
+      "SI-10": "Southern Julian Alps",
+      "SI-8": "Eastern Julian Alps"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "In alta montagna il rischio di valanghe è elevato!",
-      "comment": "Il pericolo aumenterà nella notte tra sabato e domenica a causa delle precipitazioni, del vento forte e del disgelo. Si prevede che raggiunga il picco domenica, dalle prime ore del mattino fino al pomeriggio.\nIl limite della neve si alzerà durante la notte e rimarrà per tutta la mattinata intorno ai 2200 m.\nAl di sotto di questa quota, a causa delle abbondanti precipitazioni, il manto nevoso si inumidirà e in alcuni punti si bagnerà completamente. Si verificheranno valanghe di neve bagnata.\nAl di sopra del limite della neve, soprattutto nelle zone con neve gonfiata dal vento, si verificheranno naturalmente valanghe di neve secca compatta e non compatta. Queste valanghe, scendendo verso valle, coinvolgeranno anche la neve bagnata a causa della pioggia e saranno quindi umide; POTREBBERO ARRIVARE AL DI SOTTO DEL LIMITE DELLA NEVE, QUINDI IN ZONE DOVE NON C'È MANTELLO NEVOSO."
+      "highlights": "Ha piovuto fino alle cime",
+      "comment": "Il manto nevoso è bagnato; basta un leggero carico per provocare una grande valanga di neve bagnata e compatta."
      },
      "snowpackStructure": {
-      "comment": "Sopra i 1800 m sono caduti circa 40 cm di neve. Ha nevicato fino a circa 1600 m, in alcuni punti nelle valli riparate anche più in basso. Nella neve è mescolato del grano selvatico, che in alcuni punti può formare uno strato a sé stante. Dall’inizio del peggioramento soffia un forte vento da sud-ovest-sud che trasporta la neve, formando cumuli e cumuli di neve. La neve fresca si deposita nei versanti dell’alta montagna su un sottile manto nevoso preesistente, in cui sono presenti vecchi strati fragili. Domenica, sopra i 2200 m cadranno ancora circa 80 cm di neve fresca; a quote inferiori pioverà prevalentemente, pertanto la neve si inumidirà e, a quote più basse, si impregnerà completamente d’acqua."
+      "comment": "Sulle vette più alte, la maggior parte delle precipitazioni registrate da sabato pomeriggio a domenica pomeriggio è caduta sotto forma di pioggia, pertanto il manto nevoso è bagnato. Con il raffreddamento serale, si congelerà leggermente.\n\nNella neve vecchia sottostante è presente del «grano di strega», che in alcuni punti può formare uno strato proprio. Più in profondità, nei canaloni, potrebbero ancora nascondersi vecchi strati fragili."
      },
      "weatherForecast": {
-      "comment": "Durante la notte riprenderanno le precipitazioni; il limite della neve, che dopo mezzanotte si troverà a circa 1800 m, salirà oltre i 2000 m. Contemporaneamente si intensificherà il vento da sud, e con esso anche le precipitazioni. Forti precipitazioni, sotto i 2000 m prevalentemente sotto forma di pioggia, inizieranno nella seconda metà della notte e persisteranno fino al pomeriggio, per poi attenuarsi gradualmente. Per gran parte della giornata soffierà un forte vento da sud, con raffiche di intensità orcanica."
+      "comment": "Il grosso delle precipitazioni è ormai passato, ma entro domani mattina potrebbero cadere fino a 30 cm di neve sopra i 1800 m. Lunedì il cielo sarà nuvoloso e nebbioso; soprattutto nel pomeriggio sono possibili precipitazioni sporadiche, che assumeranno la forma di neve fino a circa 1200 m."
      },
      "tendency": [
       {
-       "highlights": "Domenica sera, con l’abbassarsi delle temperature e il diminuire delle precipitazioni e del vento, il pericolo diminuirà leggermente, ma rimarrà comunque elevato."
+       "highlights": "Il rischio di frane diminuirà solo gradualmente."
       }
      ],
      "regions": {
-      "SI-8": "Alpi Giulie orientali",
-      "SI-3": "Alpi di Kamnik",
-      "SI-4": "Alpi di Savinja e Carinzia"
+      "SI-10": "Alpi Giulie meridionali",
+      "SI-8": "Alpi Giulie orientali"
      }
     }
    }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "IT-21-CN-01",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "9be98e0e-cc99-4560-b4c7-252c69fe9c69",
+   "bulletinID": "4b89b72f-6b4d-48be-90cf-3ccd2c9c33fd",
    "lang": "it",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T23:00:00Z",
-    "endTime": "2026-12-20T23:00:00Z"
+    "startTime": "2026-12-20T23:00:00Z",
+    "endTime": "2026-12-21T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -82,10 +82,6 @@
     {
      "regionID": "IT-21-CN-05",
      "name": "Alpi Liguri"
-    },
-    {
-     "regionID": "IT-21-TO-01",
-     "name": "Alpi Graie di confine"
     },
     {
      "regionID": "IT-21-TO-02",
@@ -116,11 +112,11 @@
     {
      "problemType": "wind_slab",
      "aspects": [
+      "NW",
       "W",
       "NE",
-      "NW",
-      "N",
-      "E"
+      "E",
+      "N"
      ],
      "elevation": {
       "lowerBound": "2200"
@@ -129,44 +125,27 @@
      "snowpackStability": "poor",
      "frequency": "some",
      "avalancheSize": 2
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "S",
-      "W",
-      "NE",
-      "SE",
-      "NW",
-      "N",
-      "SW",
-      "E"
-     ],
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
-     "avalancheSize": 1
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-20T23:00:00Z",
-      "endTime": "2026-12-21T23:00:00Z"
+      "startTime": "2026-12-21T23:00:00Z",
+      "endTime": "2026-12-22T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neve fresca e neve ventata ad alta quota.",
-    "comment": "La poca neve fresca e soprattutto gli accumuli di neve ventata per lo più di piccole dimensioni possono in parte subire un distacco in seguito al passaggio di un singolo appassionato di sport invernali sui pendii molto ripidi ombreggiati al di sopra del limite del bosco.\nLungo il confine con la Francia le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere dimensioni medie."
+    "highlights": "Neve ventata in alta montagna.",
+    "comment": "La poca neve fresca e soprattutto gli accumuli di neve ventata per lo più di piccole dimensioni possono in parte subire un distacco in seguito al passaggio di un singolo appassionato di sport invernali sui pendii molto ripidi ombreggiati ad alta quota.\nLungo il confine con la Francia le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere dimensioni medie."
    },
    "snowpackStructure": {
-    "comment": "Negli ultimi tre giorni sono caduti da 15 a 30 cm di neve al di sopra dei 1500 m circa.\nIl vento provenente da sud ha causato il trasporto della neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte sfavorevole.\n\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati.\nSpecialmente ad alta quota l'innevamento è estremamente variabile a seconda dell'azione del vento.\nSoprattutto sulle Prealpi è presente solo poca neve."
+    "comment": "Negli ultimi giorni sono caduti da 15 a 30 cm di neve al di sopra dei 1500 m circa.\nIl vento provenente da sud ha causato il trasporto della neve fresca. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte sfavorevole.\n\nAlle quote medie e alte, all'interno del manto nevoso si trovano isolati strati fragili, principalmente sui pendii ombreggiati.\nSpecialmente ad alta quota l'innevamento è estremamente variabile a seconda dell'azione del vento.\nSoprattutto sulle Prealpi è presente solo poca neve."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20"
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -187,15 +166,14 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Neu- und Triebschnee in hohen Lagen.",
-      "comment": "Der wenige Neuschnee und insbesondere die meist kleinen Triebschneeansammlungen können an sehr steilen Schattenhängen oberhalb der Waldgrenze teilweise von einzelnen Wintersportlern ausgelöst werden.\nDie Lawinen können entlang der Grenze zu Frankreich im kantig aufgebauten Altschnee ausgelöst werden und mittlere Größe erreichen."
+      "highlights": "Triebschnee im Hochgebirge.",
+      "comment": "Der wenige Neuschnee und insbesondere die meist kleinen Triebschneeansammlungen können an sehr steilen Schattenhängen in hohen Lagen teilweise von einzelnen Wintersportlern ausgelöst werden.\nDie Lawinen können entlang der Grenze zu Frankreich im kantig aufgebauten Altschnee ausgelöst werden und mittlere Größe erreichen."
      },
      "snowpackStructure": {
-      "comment": "In den letzten drei Tagen fielen oberhalb von rund 1500 m 15 bis 30 cm Schnee.\nDer Südwind hat den Neuschnee verfrachtet. Die Triebschneeansammlungen sind teilweise schlecht mit dem Altschnee verbunden.\n\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen.\nV.a. in hohen Lagen liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen.\nVor allem in den Voralpen liegt nur wenig Schnee."
+      "comment": "In den letzten Tagen fielen oberhalb von rund 1500 m 15 bis 30 cm Schnee.\nDer Südwind hat den Neuschnee verfrachtet. Die Triebschneeansammlungen sind teilweise schlecht mit dem Altschnee verbunden.\n\nIn der Schneedecke sind in mittleren und hohen Lagen einzelne Schwachschichten vorhanden, v.a. an Schattenhängen.\nV.a. in hohen Lagen liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen.\nVor allem in den Voralpen liegt nur wenig Schnee."
      },
      "regions": {
       "IT-21-CN-01": "Alpi Cozie Sud di confine",
-      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-CN-04": "Alpi Marittime Orientali",
       "IT-21-TO-04": "Alpi Cozie",
       "IT-21-CN-05": "Alpi Liguri",
@@ -204,15 +182,14 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "New snow and wind slabs at high altitude.",
-      "comment": "The small quantity of fresh snow and in particular the mostly small wind slabs can be released by a single winter sport participant in some cases on very steep shady slopes above the tree line.\nAlong the border with France the avalanches can be triggered in the faceted old snow and reach medium size."
+      "highlights": "Wind slabs in the high Alpine regions.",
+      "comment": "The small quantity of fresh snow and in particular the mostly small wind slabs can be released by a single winter sport participant in some cases on very steep shady slopes at high altitude.\nAlong the border with France the avalanches can be triggered in the faceted old snow and reach medium size."
      },
      "snowpackStructure": {
-      "comment": "15 to 30 cm of snow fell in the last three days above approximately 1500 m.\nThe southerly wind has transported the new snow. In some cases the wind slabs have bonded poorly with the old snowpack.\n\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nIn particular at high altitude snow depths vary greatly, depending on the infuence of the wind.\nIn particular in the Prealps only a little snow is lying."
+      "comment": "15 to 30 cm of snow fell in the last few days above approximately 1500 m.\nThe southerly wind has transported the new snow. In some cases the wind slabs have bonded poorly with the old snowpack.\n\nIndividual weak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nIn particular at high altitude snow depths vary greatly, depending on the infuence of the wind.\nIn particular in the Prealps only a little snow is lying."
      },
      "regions": {
       "IT-21-CN-01": "Alpi Cozie Sud di confine",
-      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-CN-04": "Alpi Marittime Orientali",
       "IT-21-TO-04": "Alpi Cozie",
       "IT-21-CN-05": "Alpi Liguri",
@@ -221,15 +198,14 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige fraîche et soufflée à haute altitude.",
-      "comment": "La neige fraîche peu abondante et en particulier les accumulations de neige soufflée généralement petites peuvent être parfois déclenchées par un seul amateur de sports d'hiver sur les pentes très raides à l'ombre au-dessus de la limite de la forêt.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux le long de la frontière française et atteindre une taille moyenne."
+      "highlights": "Neige soufflée en haute montagne.",
+      "comment": "La neige fraîche peu abondante et en particulier les accumulations de neige soufflée généralement petites peuvent être parfois déclenchées par un seul amateur de sports d'hiver sur les pentes très raides à l'ombre à haute altitude.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux le long de la frontière française et atteindre une taille moyenne."
      },
      "snowpackStructure": {
-      "comment": "Dans les derniers trois jours il est tombé au-dessus d'environ 1500 m de 15 à 30 cm de neige.\nLe vent du sud a transporté la neige fraîche. Les accumulations de neige soufflée sont parfois mal liées avec la neige ancienne.\n\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSurtout à haute altitude on trouve suivant l'influence du vent des hauteurs de neiges très différentes.\nSurtout dans les Préalpes il n'y a que peu de neige."
+      "comment": "Dans les derniers jours il est tombé au-dessus d'environ 1500 m de 15 à 30 cm de neige.\nLe vent du sud a transporté la neige fraîche. Les accumulations de neige soufflée sont parfois mal liées avec la neige ancienne.\n\nDans le manteau neigeux des couches fragiles isolées sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSurtout à haute altitude on trouve suivant l'influence du vent des hauteurs de neiges très différentes.\nSurtout dans les Préalpes il n'y a que peu de neige."
      },
      "regions": {
       "IT-21-CN-01": "Alpi Cozie Sud di confine",
-      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-CN-04": "Alpi Marittime Orientali",
       "IT-21-TO-04": "Alpi Cozie",
       "IT-21-CN-05": "Alpi Liguri",

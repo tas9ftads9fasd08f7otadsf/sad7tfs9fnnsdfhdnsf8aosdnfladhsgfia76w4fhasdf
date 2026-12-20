@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "AT-08-03-01",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "20e705a5-5b62-4948-8852-324ea42f209d",
+   "bulletinID": "3537f46f-2da9-4206-9fdd-26fe9ef9dc9b",
    "lang": "de",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T16:00:00Z",
-    "endTime": "2026-12-20T16:00:00Z"
+    "startTime": "2026-12-20T16:00:00Z",
+    "endTime": "2026-12-21T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -68,6 +68,14 @@
     {
      "regionID": "AT-08-04",
      "name": "Verwallgruppe West"
+    },
+    {
+     "regionID": "AT-08-05-01",
+     "name": "Rätikon Ost"
+    },
+    {
+     "regionID": "AT-08-05-02",
+     "name": "Rätikon West"
     }
    ],
    "dangerRatings": [
@@ -77,25 +85,6 @@
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "N"
-     ],
-     "elevation": {
-      "upperBound": "2200"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "glide"
-      }
-     }
-    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -118,46 +107,57 @@
        "avalancheType": "slab"
       }
      }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "NW",
+      "NE",
+      "SW",
+      "W",
+      "E",
+      "SE",
+      "N",
+      "S"
+     ],
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
+      }
+     }
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-20T16:00:00Z",
-      "endTime": "2026-12-21T16:00:00Z"
+      "startTime": "2026-12-21T16:00:00Z",
+      "endTime": "2026-12-22T16:00:00Z"
      },
-     "highlights": "Trotz etwas Neuschnee ändert sich die Lawinengefahr nicht wesentlich. Mit der Abkühlung nimmt die Gefahr durch Gleitschneelawinen leicht ab."
+     "highlights": "Es bleibt kalt und wird recht sonnig. Die Lawinengefahr ändert sich nicht wesentlich."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Bereiche unter Gleitschneerissen meiden",
-    "comment": "An sehr steilen Hängen mit glattem Untergrund sind weiterhin Gleitschneelawinen möglich. Bereiche unter Gleitschneerissen sollten gemieden werden.\nGefahrenstellen für Schneebrettauslösungen durch Wintersportler befinden sich insbesondere schattseitig oberhalb 2200 m aber auch sonnseitig oberhalb rund 2500 m und sind kaum zu erkennen. In den vergangenen Tagen wurden - mit Ausnahme von Gleitschnee - keine Lawinenauslösungen mehr bekannt. Mit zunehmender Seehöhe sind frische Triebschneeansammlungen zu beachten."
+    "highlights": "Kleinräumig Triebschnee beachten - Bereiche unter Gleitschneerissen meiden",
+    "comment": "Gefahrenstellen für Schneebrettauslösungen durch Wintersportler befinden sich vor allem schattseitig oberhalb 2000 m. In den vergangenen Tagen wurden - mit Ausnahme von Gleitschnee - keine Lawinenauslösungen mehr bekannt. Mit zunehmender Seehöhe sind frische Triebschneeansammlungen zu beachten.\nAn sehr steilen Hängen mit glattem Untergrund sind weiterhin Gleitschneelawinen möglich. Bereiche unter Gleitschneerissen sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "Es fällt nur wenig Neuschnee. Neu- und Triebschnee der letzten Niedeschlagsperiode liegen oft auf einer kantig aufgebauten Altschneedecke. Die Verbindung dazu ist teilweise nur mäßig bis schwach. Oberhalb 2400 m befinden sich zusätzliche Schwachschichten aus kantigen Kristallen im unteren Teil der Schneedecke. Abhängig von Höhenlage und Exposition hat sich ein Harschdeckel ausgebildet. Exponierte Bereiche sind oft abgeweht. Dafür liegen hinter Geländekanten oft kompakte Triebschneeansammlungen."
+    "comment": "10 bis 15 cm Neuschnee liegen auf einer meist kompakten, in höheren Lagen vom Wind der vergangenen Tage gezeichneten Altschneedecke. Im unteren Teil der Schneedecke befinden sich oft noch kantige Kristalle. Solche können Schwachschichten darstellen. Kleinräumig sind mit zunehmender Seehöhe frische, meist aber nur kleine Triebschneeansammlungen entstanden."
    },
    "weatherForecast": {
-    "comment": "Aus der Nacht heraus sind Wolken und Nebel vorübergehend dicht, und es fällt etwas Schnee oder Regen. Tagsüber sorgt Südföhn für einige freundliche Stunden mit zeitweiliger Sonne. Temperatur in 2000 m: 0 bis +2 Grad, in 3000 m: um -5 Grad. Höhenwind: mäßig bis lebhaft aus Süd, in Föhnlagen stürmische Böen"
+    "comment": "Es ist dicht bewölkt und schneit zeitweise leicht. Am Nachmittag gibt es längere Niederschlagspausen mit ersten Aufhellungen. Temperatur in 2000 m: um -5 Grad, in 3000 m: um -11 Grad. Höhenwind: mäßig aus West bis Nord."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20",
-     "bulletinPhotos": [
-      {
-       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/22d62eb8-9952-4945-8f69-28e258b7d809.webp",
-       "copyright": "AP",
-       "date": "2026-12-18",
-       "locationName": "Windeinfluss"
-      },
-      {
-       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/833cf852-ad88-428a-84df-f2e83751aace.webp",
-       "copyright": "AP",
-       "date": "2026-12-19",
-       "microRegionId": "AT-08-04",
-       "locationName": "Hochjoch"
-      }
-     ]
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -175,21 +175,23 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Avoid areas beneath avalanches",
-      "comment": "Sliding snow avalanches remain possible on very steep slopes with a smooth surface. Areas beneath sliding snow cracks should be avoided.\nAreas at risk of snow slab avalanches triggered by winter sports enthusiasts are found in particular on the shaded side above 2,200 m, but also on the sunny side above around 2,500 m, and are almost impossible to spot. In recent days, no further avalanche releases – with the exception of gliding snow – have been reported. With increasing altitude, fresh drifts of wind-blown snow should be watched out for."
+      "highlights": "Be aware of wind-driven snow in small areas – avoid areas beneath snow slides",
+      "comment": "Areas at risk of snow slab avalanches triggered by winter sports enthusiasts are mainly on the shaded side above 2,000 m. In recent days, no further avalanche releases have been reported – with the exception of sliding snow. As altitude increases, fresh drifts of wind-blown snow should be taken into account.\nSliding snow avalanches remain possible on very steep slopes with a smooth surface. Areas beneath sliding snow cracks should be avoided."
      },
      "snowpackStructure": {
-      "comment": "There is very little fresh snow. Fresh snow and drift snow from the last period of precipitation often lie on top of an old snowpack with an angular structure. The bonding to this layer is in some places only moderate to weak. Above 2,400 m, there are additional weak layers consisting of angular crystals in the lower part of the snowpack. Depending on altitude and aspect, a crust has formed. Exposed areas are often blown clear. In contrast, compact drifts of wind-blown snow are often found behind terrain edges."
+      "comment": "There is 10 to 15 cm of fresh snow lying on a mostly compact layer of old snow, which has been scarred by the wind of the past few days at higher altitudes. The lower part of the snowpack often still contains angular crystals. These can form weak layers. On a small scale, fresh drifts – though mostly only small ones – have formed as altitude increases."
      },
      "weatherForecast": {
-      "comment": "Overnight, clouds and fog will be temporarily thick, and there will be some snow or rain. During the day, a southerly foehn will bring a few pleasant hours with occasional sunshine. Temperature at 2,000 m: 0 to +2 degrees; at 3,000 m: around -5 degrees. High-altitude wind: moderate to brisk from the south, with stormy gusts in foehn areas"
+      "comment": "It is heavily overcast with light snowfall at times. In the afternoon, there will be longer breaks in the precipitation with the first signs of clearer skies. Temperature at 2,000 m: around -5 degrees; at 3,000 m: around -11 degrees. High-altitude wind: moderate, from the west to the north."
      },
      "tendency": [
       {
-       "highlights": "Despite some fresh snow, the avalanche risk has not changed significantly. As temperatures drop, the risk of snow slide avalanches is decreasing slightly."
+       "highlights": "It will remain cold and become quite sunny. The avalanche risk will not change significantly."
       }
      ],
      "regions": {
+      "AT-08-05-01": "Rätikon East",
+      "AT-08-05-02": "Rätikon West",
       "AT-08-03-02": "Lechquellen Mountains",
       "AT-08-02": "Allgäu Alps West",
       "AT-08-03-01": "Lechtal Alps Vorarlberg",

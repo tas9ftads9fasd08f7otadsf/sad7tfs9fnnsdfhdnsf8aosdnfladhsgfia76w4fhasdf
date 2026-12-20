@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "IT-34-VI-01",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "c664cbc6-4ca4-455b-a817-145d838da1f8",
+   "bulletinID": "0980d9c3-e8ed-4d71-b8f3-dd7822fc516d",
    "lang": "it",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-19T23:00:00Z",
-    "endTime": "2026-12-20T23:00:00Z"
+    "startTime": "2026-12-20T23:00:00Z",
+    "endTime": "2026-12-21T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -106,16 +106,16 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wet_snow",
+     "problemType": "new_snow",
      "aspects": [
-      "S",
-      "W",
-      "NE",
       "NW",
       "SE",
-      "N",
+      "W",
+      "NE",
+      "E",
       "SW",
-      "E"
+      "S",
+      "N"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -128,17 +128,17 @@
     {
      "problemType": "wind_slab",
      "aspects": [
+      "NW",
       "W",
       "NE",
-      "NW",
-      "N",
-      "E"
+      "E",
+      "N"
      ],
      "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "very_poor",
      "frequency": "some",
      "avalancheSize": 2
     }
@@ -147,26 +147,25 @@
     {
      "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-20T23:00:00Z",
-      "endTime": "2026-12-21T23:00:00Z"
-     }
+      "startTime": "2026-12-21T23:00:00Z",
+      "endTime": "2026-12-22T23:00:00Z"
+     },
+     "highlights": "Le condizioni meteo consentiranno una graduale stabilizzazione del manto nevoso."
     }
    ],
    "avalancheActivity": {
-    "highlights": "La neve bagnata è la principale fonte di pericolo.",
-    "comment": "Con la pioggia, il pericolo di valanghe bagnate aumenterà. Con l'intensificarsi delle precipitazioni, durante la notte i punti pericolosi aumenteranno. Sono possibili alcune valanghe spontanee di medie dimensioni.\n\nGli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\n\nSpecialmente sui pendii erbosi ripidi estremi sono possibili isolate valanghe per scivolamento di neve."
+    "highlights": "Attenzione alla neve fresca e a quella ventata.",
+    "comment": "Con le precipitazioni, sono possibili alcune valanghe spontanee di piccole e medie dimensioni.\nGli accumuli di neve ventata possono distaccarsi facilmente e raggiungere grandi dimensioni. Ciò soprattutto in prossimità delle cime. Sui pendii ombreggiati ripidi i punti pericolosi sono più numerosi.\nGli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nCon le precipitazioni, specialmente sui pendii erbosi ripidi estremi sono possibili isolate valanghe per scivolamento di neve."
    },
    "snowpackStructure": {
-    "comment": "Sono caduti da 5 a 25 cm di neve al di sopra dei 1600 m circa, localmente anche di più. Domenica cadranno da 10 a 20 cm di neve al di sopra dei 2000 m circa. Cadrà pioggia sino ai 1800 m.\n\nAlle quote di bassa e media montagna è presente poca neve.\nLa pioggia causerà al di sotto dei 1800 m circa diffusamente un rapido impregnamento del manto nevoso."
+    "comment": "Sono caduti da 5 a 25 cm di neve al di sopra dei 1600 m circa, localmente anche di più. Lunedì cadranno da 5 a 10 cm di neve al di sopra dei 1500 m circa.\nLa pioggia ha causato al di sotto dei 2000 m circa diffusamente un rapido impregnamento del manto nevoso.\n\nSui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò in quota.\nAlle quote di bassa e media montagna è presente poca neve."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20"
+     "mainDate": "2026-12-21"
     },
     "LWD_Tyrol": {
-     "dangerPatterns": [
-      "DP3"
-     ]
+     "dangerPatterns": []
     },
     "RIKI": {
      "sourceID": "it-34-aineva-veneto"
@@ -181,12 +180,17 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Nassschnee ist die Hauptgefahr.",
-      "comment": "Mit dem Regen steigt die Gefahr von nassen Lawinen an. Mit der Intensivierung der Niederschläge nehmen die Gefahrenstellen in der Nacht zu. Einige mittlere spontane Lawinen sind möglich.\n\nSchwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.\n\nV.a. an extrem steilen Grashängen sind einzelne Gleitschneelawinen möglich."
+      "highlights": "Vorsicht vor Neu- und Triebschnee.",
+      "comment": "Mit dem Niederschlag sind einige kleine und mittlere spontane Lawinen möglich.\nTriebschneeansammlungen können leicht ausgelöst werden und groß werden. Dies vor allem in Gipfellagen. An steilen Schattenhängen sind die Gefahrenstellen häufiger.\nSchwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nV.a. an extrem steilen Grashängen sind mit dem Niederschlag einzelne Gleitschneelawinen möglich."
      },
      "snowpackStructure": {
-      "comment": "Es fielen oberhalb von rund 1600 m 5 bis 25 cm Schnee, lokal auch mehr. Am Sonntag fallen oberhalb von rund 2000 m 10 bis 20 cm Schnee. Es fällt Regen bis auf 1800 m.\n\nIn tiefen und mittleren Lagen liegt wenig Schnee.\nDer Regen führt unterhalb von rund 1800 m verbreitet zu einer raschen Durchnässung der Schneedecke."
+      "comment": "Es fielen oberhalb von rund 1600 m 5 bis 25 cm Schnee, lokal auch mehr. Am Montag fallen oberhalb von rund 1500 m 5 bis 10 cm Schnee.\nDer Regen führte unterhalb von rund 2000 m verbreitet zu einer raschen Durchnässung der Schneedecke.\n\nIn der Altschneedecke sind an Schattenhängen Schwachschichten vorhanden. Dies in der Höhe.\nIn tiefen und mittleren Lagen liegt wenig Schnee."
      },
+     "tendency": [
+      {
+       "highlights": "Die Wetterbedingungen erlauben eine allmähliche Stabilisierung der Schneedecke."
+      }
+     ],
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
       "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",
@@ -196,12 +200,17 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Wet snow represents the main danger.",
-      "comment": "As a consequence of the rain there will be an increase in the danger of wet avalanches. As the precipitation becomes more intense the avalanche prone locations will become more prevalent during the night. Some medium-sized natural avalanches are possible.\n\nWeak layers in the old snowpack necessitate caution and restraint.\n\nIn particular on extremely steep grassy slopes individual gliding avalanches are possible."
+      "highlights": "New snow and wind slabs require caution.",
+      "comment": "Some small and medium-sized natural avalanches are possible as a consequence of the precipitation.\nWind slabs can be released easily and reach large size. This applies in particular in the vicinity of peaks. On steep shady slopes the avalanche prone locations are more prevalent.\nWeak layers in the old snowpack necessitate caution and restraint. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nIn particular on extremely steep grassy slopes individual gliding avalanches are possible as a consequence of the precipitation."
      },
      "snowpackStructure": {
-      "comment": "5 to 25 cm of snow, and even more in some localities, has fallen above approximately 1600 m. 10 to 20 cm of snow will fall on Sunday above approximately 2000 m. Up to 1800 m rain will fall.\n\nAt low and intermediate altitudes a little snow is lying.\nThe rain will give rise to rapid and thorough wetting of the snowpack over a wide area below approximately 1800 m."
+      "comment": "5 to 25 cm of snow, and even more in some localities, has fallen above approximately 1600 m. 5 to 10 cm of snow will fall on Monday above approximately 1500 m.\nThe rain gave rise to rapid and thorough wetting of the snowpack over a wide area below approximately 2000 m.\n\nWeak layers exist in the old snowpack on shady slopes. This applies at elevated altitudes.\nAt low and intermediate altitudes a little snow is lying."
      },
+     "tendency": [
+      {
+       "highlights": "The weather conditions will facilitate a gradual stabilisation of the snowpack."
+      }
+     ],
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
       "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",
@@ -211,12 +220,17 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige mouillée constituant le danger principal.",
-      "comment": "Avec la pluie le danger d'avalanches mouillées augmente. Avec l'intensification des précipitations les endroits dangereux se multiplient pendant la nuit. Des avalanches spontanées peu nombreuses de moyenne taille sont possibles.\n\nDes couches fragiles dans la neige ancienne demandent prudence et retenue.\n\nDe rares avalanches de glissement sont possibles surtout sur les pentes extrêmement raides herbeuses."
+      "highlights": "Attention à la neige fraîche et soufflée.",
+      "comment": "Quelques avalanches spontanées de petite et moyenne taille sont possibles avec les précipitations.\nLes accumulations de neige soufflée peuvent être déclenchées facilement et atteindre une grande taille. Ceci surtout à proximité des sommets. Sur les pentes raides à l'ombre les endroits dangereux sont plus fréquents.\nDes couches fragiles dans la neige ancienne demandent prudence et retenue. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nAvec les précipitations de rares avalanches de glissement sont possibles surtout sur les pentes extrêmement raides herbeuses."
      },
      "snowpackStructure": {
-      "comment": "Il est tombé au-dessus d'environ 1600 m de 5 à 25 cm de neige, localement plus. Dimanche il tombera au-dessus d'environ 2000 m de 10 à 20 cm de neige. Il tombe de la pluie jusqu'à 1800 m.\n\nÀ basse et moyenne altitude il y a peu de neige.\nLa pluie entraîne en dessous d'environ 1800 m généralement une saturation d'eau rapide du manteau neigeux."
+      "comment": "Il est tombé au-dessus d'environ 1600 m de 5 à 25 cm de neige, localement plus. Lundi il tombera au-dessus d'environ 1500 m de 5 à 10 cm de neige.\nLa pluie a entraîné en dessous d'environ 2000 m généralement une saturation d'eau rapide du manteau neigeux.\n\nDans le manteau neigeux ancien des couches fragiles sont présentes sur les pentes à l'ombre. Ceci en altitude.\nÀ basse et moyenne altitude il y a peu de neige."
      },
+     "tendency": [
+      {
+       "highlights": "Les conditions météorologiques permettent une progressive stabilisation du manteau neigeux."
+      }
+     ],
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
       "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",

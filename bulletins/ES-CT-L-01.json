@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-19T16:57:31Z",
+ "generatedAt": "2026-12-20T17:15:43Z",
  "region": "ES-CT-L-01",
  "languages": [
   "ca",
@@ -89,14 +89,15 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "0be8ebbc-328f-4348-8df7-9102ad3ca85e",
+   "bulletinID": "6532b059-8546-4ef2-b46c-71c76459611a",
    "lang": "oc",
-   "publicationTime": "2026-12-19T16:00:00Z",
+   "publicationTime": "2026-12-20T16:04:53Z",
    "validTime": {
-    "startTime": "2026-12-19T16:00:00Z",
-    "endTime": "2026-12-20T16:00:00Z"
+    "startTime": "2026-12-20T16:00:00Z",
+    "endTime": "2026-12-21T16:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
+   "highlights": "Per dessús deth limit deth bòsc es condicions de lauegi son desfavorables.",
    "regions": [
     {
      "regionID": "ES-CT-L-01",
@@ -113,29 +114,56 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
+      "SW",
       "E",
       "W",
       "NW",
       "N",
-      "NE"
+      "SE",
+      "NE",
+      "S"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "many",
+     "avalancheSize": 2,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "SW",
+      "E",
+      "N",
+      "SE",
+      "NE",
+      "S"
      ],
      "elevation": {
       "lowerBound": "2000"
@@ -143,8 +171,8 @@
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
      "frequency": "some",
-     "avalancheSize": 1,
-     "dangerRatingValue": "moderate",
+     "avalancheSize": 2,
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -155,7 +183,6 @@
      "problemType": "persistent_weak_layers",
      "aspects": [
       "E",
-      "W",
       "NW",
       "N",
       "NE"
@@ -166,8 +193,8 @@
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
-     "avalancheSize": 1,
-     "dangerRatingValue": "low",
+     "avalancheSize": 3,
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -179,42 +206,42 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-20T16:00:00Z",
-      "endTime": "2026-12-21T16:00:00Z"
+      "startTime": "2026-12-21T16:00:00Z",
+      "endTime": "2026-12-22T16:00:00Z"
      },
-     "highlights": "Damb era intensificacion des nheuades, fòrt aument deth perilh de lauegi de nhèu seca."
+     "highlights": "Damb era intensificacion des nheuades, adicionau aument deth perilh de lauegi de nhèu seca."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Era situacion de lauegi ei leugèrament mès perilhosa enes limits sud e èst d’Aran. Nhèu ventada en còtes mejanes e nautes. Coches febles persistentes enes pales ombrères emparades deth vent.",
-    "comment": "Es naues e es mens recentes acumulacions de nhèu ventada son en generau facilament identificables e favorables ath desencadenament. Es endrets perilhosi se tròben en particular enes zònes emparades deth vent e tanben apròp des crestes, en canaus e conques per dessús des 2000 m aproximativament. Es lauegi son en generau de mida petita.\nEnes sectors mès afectadi pes precipitacions era probabilitat de desencadenament ei major. Ací en casi fòrça isoladi es lauegi son en casi fòrça isoladi de mida mejana.\nEs observacions sus eth terren e es desencadenaments de lauegi confirmen aguesta situacion. Tanben, en quauqui endrets, es lauegi pòden desencadenar-se enes coches basaus deth mantèth de nhèu.\nEn còtes baishes: Damb era pujada de còta dera nheuada, en particular enes pales ombrères son possibles quauqu'uns purgues."
+    "highlights": "Era nhèu recenta e plaques de vent a viatges grossudes se pòden desencadenar damb facilitat de manèra naturau o accidentau.",
+    "comment": "A conseqüéncia dera nhèu recenta e eth vent, ath long dera jornada son possibles lauegi de nhèu seca, sustot de mida mejana. Damb eth vent de moderat a fòrt deth nòrd- oèst , sustot en còtes mejanes e nautes s'an format plaques de vent abondiues. Es naues acumulacions de nhèu ventada son en generau facilament identificables e favorables ath desencadenament. Es endrets perilhosi se tròben en particular apròp de crestes, en canaus e conques e tanben apròp des crestes, en canaus e conques per dessús des 2000 m aproximativament. Es lauegi son soent de mida mejana.\n\nDe manèra isolada, es lauegi sequi pòden desencadenar-se enes coches mès pregones deth mantèth de nhèu en particular en zònes ombrères e emparades deth vent.\nEs excursions de montanha e es activitats dehòra de pista requerissen fòrça experiéncia e era maxima prudéncia."
    },
    "snowpackStructure": {
-    "comment": "Enes pales ombrères: Era nhèu recenta e era ventada arrepòsen ath dessús d'un mantèth feble de nhèu vielha. Naues acumulacions de nhèu ventada se formaràn enes pales apròp des crestes orientades ath nòrd, nòrd-èst e èst e generaument en còtes nautes. Ena part basau deth mantèth de nhèu se tròben coches febles de cristalhs angulosi. En còtes mejanes e nautes son presenti de 20 a 30 cm de nhèu, locaument encara mès.\nEnes pales soleienques: Non i a qu'un shinhau de nhèu en altitud."
+    "comment": "Enes pales ombrères: Era nhèu recenta e era ventada arrepòsen ath dessús d'un mantèth feble de nhèu vielha. Naues acumulacions de nhèu ventada se formaràn sustot apròp des crestes e generaument en còtes nautes. Ena part basau deth mantèth de nhèu se tròben coches febles de cristalhs angulosi."
    },
    "travelAdvisory": {
     "highlights": "Actuaument, eth servici de prediccion de lauegi a informacion limitada. Atau donc, cau avalorar atentiuament eth perilh de lauegi locau."
    },
    "weatherForecast": {
-    "comment": "Eth dimenge serà embromat Eth vent serà de moderat a fòrt. Fino a lunedì mattina cadranno in molte aree, con eth vent damb bohades fòrtes deth nòrd- oèst, 40-50 cm di neve. Eth vent deth sud-oèst transportarà intensament era nhèu recenta."
+    "comment": "Eth deluns serà embromat Eth vent serà de moderat a fòrt. Fino a lunedì mattina cadranno in molte aree, con eth vent damb bohades fòrtes deth nòrd- oèst, 30-40 cm di neve. Eth vent deth nòrd-oèst transportarà intensament era nhèu recenta."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-20",
+     "mainDate": "2026-12-21",
      "bulletinPhotos": [
       {
-       "url": "file:///mnt/media_files_local/ES-CT-L/ce17bd9c-c990-4a99-ad12-9b75647f1bc2.webp",
+       "url": "file:///mnt/media_files_local/ES-CT-L/0a1a47b7-c497-47bf-8704-ae6e7358e68b.webp",
        "copyright": "CLA",
-       "date": "2026-12-19",
-       "microRegionId": "ES-CT-L-01",
-       "locationName": "Portilhon de Marimanha"
+       "date": "2026-12-20",
+       "microRegionId": "ES-CT-L-02",
+       "locationName": "Bonaigua"
       },
       {
-       "url": "file:///mnt/media_files_local/ES-CT-L/86ca1c25-9337-4711-885f-a71619bc53c3.webp",
+       "url": "file:///mnt/media_files_local/ES-CT-L/639c28c4-18e9-4a79-92c2-ecf984499457.webp",
        "copyright": "CLA",
-       "date": "2026-12-19",
-       "microRegionId": "ES-CT-L-01",
-       "locationName": "Portilhon de Marimanha"
+       "date": "2026-12-20",
+       "microRegionId": "ES-CT-L-02",
+       "locationName": "Bonaigua"
       }
      ]
     },
@@ -233,22 +260,23 @@
    },
    "translations": {
     "ca": {
+     "highlights": "Per sobre del límit del bosc les condicions d'allaus són desfavorables.",
      "avalancheActivity": {
-      "highlights": "La situació d'allaus és lleugerament més perillosa als límits sud i est de l’Aran. Neu ventada en cotes mitges i altes. Capes febles persistents als vessants obacs protegits del vent.",
-      "comment": "Les noves i les menys recents acumulacions de neu ventada són en general fàcilment identificables i propenses al desencadenament. Els indrets perillosos es troben en particular en zones protegides del vent i també prop de les carenes, en canals i cubetes per sobre dels 2000 m aproximadament. Les allaus són de mida en general petita.\nAls sectors més afectats per les precipitacions la probabilitat de desencadenament és major. Aquí les allaus són en casos molt aïllats de mida mitjana.\nLes observacions sobre el terreny i els desencadenaments d'allaus confirmen aquesta situació. També, en alguns indrets, les allaus poden desencadenar-se a les capes basals del mantell de neu.\nA cotes baixes: Amb la pujada de cota de la nevada, en particular als vessants obacs són possibles algunes purgues."
+      "highlights": "La neu recent i les plaques de vent a vegades gruixudes poden fàcilment desencadenar-se de manera natural o accidental.",
+      "comment": "A conseqüència de la neu recent i el vent, en el transcurs de la jornada són possibles allaus de neu seca, sobretot de mida mitjana. Amb el vent del nord- oest de moderat a fort , s'han format plaques de vent abundants sobretot en cotes mitges i altes. Les noves acumulacions de neu ventada són en general fàcilment identificables i propenses al desencadenament. Els indrets perillosos es troben en particular prop de carenes, en canals i cubetes i també prop de les carenes, en canals i cubetes per sobre dels 2000 m aproximadament. Les allaus són sovint de mida mitjana.\n\nDe manera aïllada, les allaus de neu seca poden desencadenar-se a les capes més profundes del mantell de neu en particular en zones obagues i protegides del vent.\nLes excursions de muntanya i les activitats forapista requereixen molta experiència i la màxima prudència."
      },
      "snowpackStructure": {
-      "comment": "Als vessants obacs: La neu recent i la ventada reposen a sobre d'un mantell feble de neu vella. Noves acumulacions de neu ventada es formaran als vessants propers a les carenes orientats a nord, nord-est i est i generalment en cotes altes. A la part basal del mantell de neu hi ha capes febles de cristalls facetats. En cotes mitges i altes són presents de 20 a 30 cm de neu, localment més.\nAls vessants assolellats: Només hi ha una mica de neu en altitud."
+      "comment": "Als vessants obacs: La neu recent i la ventada reposen a sobre d'un mantell feble de neu vella. Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i generalment en cotes altes. A la part basal del mantell de neu hi ha capes febles de cristalls facetats."
      },
      "travelAdvisory": {
       "highlights": "Actualment, el servei de predicció d’allaus té informació limitada. Per tant, s'ha d'avaluar detingudament el perill d'allaus local."
      },
      "weatherForecast": {
-      "comment": "El diumenge serà ennuvolat. El vent serà de moderat a fort. Fino a lunedì mattina cadranno in molte aree, con el vent amb ratxes fortes el vent del nord- oest, 40-50 cm di neve. El vent del sud-oest transportarà intensament la neu recent."
+      "comment": "El dilluns serà ennuvolat. El vent serà de moderat a fort. Fino a lunedì mattina cadranno in molte aree, con el vent amb ratxes fortes el vent del nord- oest, 30-40 cm di neve. El vent del nord-oest transportarà intensament la neu recent."
      },
      "tendency": [
       {
-       "highlights": "Amb la intensificació de les nevades, fort augment del perill d'allaus de neu seca."
+       "highlights": "Amb la intensificació de les nevades, addicional augment del perill d'allaus de neu seca."
       }
      ],
      "regions": {
@@ -258,22 +286,23 @@
      }
     },
     "de": {
+     "highlights": "Die Lawinenverhältnisse sind oberhalb der Waldgrenze ungünstig.",
      "avalancheActivity": {
-      "highlights": "An der Südostgrenze Arans ist die Lawinensituation etwas gefährlicher. Triebschnee in mittleren und hohen Lagen. Schwacher Altschnee an windgeschützten Schattenhängen.",
-      "comment": "Frische und schon etwas ältere Triebschneeansammlungen sind meist gut erkennbar und störanfällig. Die Gefahrenstellen liegen v.a. in windgeschützten Lagen sowie in Kammlagen, Rinnen und Mulden oberhalb von rund 2000 m. Die Lawinen sind eher klein.\nIn den Hauptniederschlagsgebieten ist die Auslösebereitschaft höher. Dort sind die Lawinen sehr vereinzelt mittelgroß.\nBeobachtungen im Gelände und Lawinenabgänge bestätigen diese Situation. Zudem können stellenweise Lawinen in bodennahen Schichten ausgelöst werden.\nTiefe Lagen: V.a. an Schattenhängen sind mit dem Anstieg der Schneefallgrenze einzelne Rutsche möglich."
+      "highlights": "Der Neuschnee und die teils mächtigen Triebschneeansammlungen können leicht ausgelöst werden oder spontan abgleiten.",
+      "comment": "Mit Neuschnee und Wind sind im Tagesverlauf trockene Lawinen möglich, vor allem solche mittlerer Größe. Mit mäßigem bis starkem Nordwestwind entstanden vor allem in mittleren und hohen Lagen umfangreiche Triebschneeansammlungen. Die frischen Triebschneeansammlungen sind meist gut erkennbar und störanfällig. Die Gefahrenstellen liegen v.a. in Kammlagen, Rinnen und Mulden sowie in Kammlagen, Rinnen und Mulden oberhalb von rund 2000 m. Die Lawinen sind oft mittelgroß.\n\nVereinzelt können trockene Lawinen v.a. in schattigen, windgeschützten Lagen in tieferen Schichten ausgelöst werden.\nTouren und Variantenabfahrten erfordern viel Erfahrung und große Zurückhaltung."
      },
      "snowpackStructure": {
-      "comment": "Schattenhänge: Neu- und Triebschnee liegen auf einer schwachen Altschneedecke. Frische Triebschneeansammlungen entstehen an kammnahen Nord-, Nordost- und Osthängen und allgemein in hohen Lagen. Im unteren Teil der Schneedecke sind kantig aufgebaute Schwachschichten vorhanden. In mittleren und hohen Lagen liegen 20 bis 30 cm Schnee, lokal auch mehr.\nSonnenhänge: Es liegt in der Höhe nur wenig Schnee."
+      "comment": "Schattenhänge: Neu- und Triebschnee liegen auf einer schwachen Altschneedecke. Frische Triebschneeansammlungen entstehen vor allem in Kammlagen und allgemein in hohen Lagen. Im unteren Teil der Schneedecke sind kantig aufgebaute Schwachschichten vorhanden."
      },
      "travelAdvisory": {
       "highlights": "Der Lawinenwarndienst hat derzeit wenig Informationen, weshalb die Lawinengefahr vor Ort besonders gründlich überprüft werden sollte."
      },
      "weatherForecast": {
-      "comment": "Am Sonntag ist es bewölkt. Der Wind bläst mäßig bis stark. Bis am Montagmorgen fallen verbreitet mit teils starkem Nordwestwind 40 bis 50 cm Schnee. Der Südwestwind verfrachtet den Neuschnee intensiv."
+      "comment": "Am Montag ist es bewölkt. Der Wind bläst mäßig bis stark. Bis am Montagmorgen fallen verbreitet mit teils starkem Nordwestwind 30 bis 40 cm Schnee. Der Nordwestwind verfrachtet den Neuschnee intensiv."
      },
      "tendency": [
       {
-       "highlights": "Starker Anstieg der Gefahr von trockenen Lawinen mit der Intensivierung der Schneefälle."
+       "highlights": "Weiterer Anstieg der Gefahr von trockenen Lawinen mit der Intensivierung der Schneefälle."
       }
      ],
      "regions": {
@@ -283,22 +312,23 @@
      }
     },
     "en": {
+     "highlights": "The avalanche conditions above the tree line are unfavourable.",
      "avalancheActivity": {
-      "highlights": "On the southern and eastern borders of Aran the avalanche situation is a little more dangerous. Wind slabs at mid and high altitudes. Weakly bonded old snow on wind-protected shady slopes.",
-      "comment": "Fresh and somewhat older wind slabs are mostly easy to recognise and prone to triggering. The avalanche prone locations are to be found in particular in places that are protected from the wind and adjacent to ridgelines and in gullies and bowls above approximately 2000 m. The avalanches are rather small.\nIn the regions exposed to heavier precipitation the likelihood of avalanches being released is greater. Here the avalanches are in very isolated cases medium-sized.\nField observations and released avalanches confirm this situation. Avalanches can additionally in some places be released in near-ground layers.\nLow altitudes: In particular on shady slopes individual snow slides are possible as the snowfall level rises."
+      "highlights": "The fresh snow and the sometimes deep wind slabs can be released easily or naturally.",
+      "comment": "As a consequence of new snow and wind dry avalanches are possible as the day progresses, in particular medium-sized ones. As a consequence of moderate to strong northwesterly winds, extensive wind slabs formed in particular at mid and high altitudes. The fresh wind slabs are mostly easy to recognise and prone to triggering. The avalanche prone locations are to be found in particular adjacent to ridgelines and in gullies and bowls and adjacent to ridgelines and in gullies and bowls above approximately 2000 m. In many cases the avalanches are medium-sized.\n\nDry avalanches can in isolated cases be released in deeper layers in particular in shady places that are protected from the wind.\nBackcountry touring and other off-piste activities call for extensive experience and great restraint."
      },
      "snowpackStructure": {
-      "comment": "Shady slopes: New snow and wind slabs are lying on a weakly bonded old snowpack. Fresh wind slabs will form adjacent to ridgelines on north, northeast and east facing slopes and generally at high altitudes. Faceted weak layers exist in the bottom section of the snowpack. At mid and high altitudes there are 20 to 30 cm of snow, and even more in some localities.\nSunny slopes: Only a little snow is lying at higher altitudes."
+      "comment": "Shady slopes: New snow and wind slabs are lying on a weakly bonded old snowpack. Fresh wind slabs will form in particular adjacent to ridgelines and generally at high altitudes. Faceted weak layers exist in the bottom section of the snowpack."
      },
      "travelAdvisory": {
       "highlights": "The Avalanche Warning Service currently has only a small amount of information, so that the avalanche danger should be investigated especially thoroughly in the relevant locality."
      },
      "weatherForecast": {
-      "comment": "On Sunday it will be cloudy. The wind will be moderate to strong. 40 to 50 cm of snow will fall in many areas until Monday morning, with occasionally strong northwesterly winds. The southwesterly wind will transport the new snow significantly."
+      "comment": "On Monday it will be cloudy. The wind will be moderate to strong. 30 to 40 cm of snow will fall in many areas until Monday morning, with occasionally strong northwesterly winds. The northwesterly wind will transport the new snow significantly."
      },
      "tendency": [
       {
-       "highlights": "Sharp increase in danger of dry avalanches as the snowfall becomes more intense."
+       "highlights": "Further increase in danger of dry avalanches as the snowfall becomes more intense."
       }
      ],
      "regions": {
@@ -308,22 +338,23 @@
      }
     },
     "es": {
+     "highlights": "Por encima del límite del bosque las condiciones de aludes son desfavorables.",
      "avalancheActivity": {
-      "highlights": "La situación de aludes es ligeramente més peligrosa en los límites sur y este del Arán. Nieve venteada en cotas medias y altas. Capas débiles persistentes en las laderas umbrías protegidas del viento.",
-      "comment": "Las nuevas y las menos recientes acumulaciones de nieve venteada en general son fácilmente identificables y propensas al desencadenamiento. Los lugares peligrosos se encuentran en particular en las zonas protegidas del viento y cerca de los cordales, en canales y cubetas por encima de los 2000 m aproximadamente. Los aludes son de tamaño en general pequeño.\nEn los sectores más afectados por las precipitaciones la probabilidad de desencadenamiento es mayor. Los aludes son en casos muy aislados de tamaño mediano aquí.\nLas observaciones sobre el terreno y los desencadenamientos de aludes confirman esta situación. En algunos lugares, los aludes pueden desencadenarse en las capas basales del manto de nieve.\nEn cotas bajas: Con la subida de cota de la nevada, en particular en las laderas umbrías son posibles algunas purgas."
+      "highlights": "La nieve reciente y las placas de viento a veces gruesas pueden fácilmente desencadenarse de manera natural o accidental.",
+      "comment": "A consecuencia de la nieve reciente y el viento, en el transcurso de la jornada son posibles avalanchas de nieve seca, sobre todo de tamaño mediano. Con el viento de moderado a fuerte del noroeste , se han formado abundantes placas de viento sobre todo en cotas medias y altas. Las nuevas acumulaciones de nieve venteada en general son fácilmente identificables y propensas al desencadenamiento. Los lugares peligrosos se encuentran en particular cerca de cordales, en canales y cubetas y cerca de los cordales, en canales y cubetas por encima de los 2000 m aproximadamente. Los aludes son a menudo de tamaño mediano.\n\nDe manera aislada, los aludes de nieve seca pueden desencadenarse en las capas más profundas del manto de nieve en particular en zonas umbrías y protegidasdel viento.\nLas excursiones de montaña y las actividades fuera pista requieren mucha experiencia i y la máxima prudencia."
      },
      "snowpackStructure": {
-      "comment": "En las laderas umbrías: La nieve reciente y la nieve venteada descansan encima de un manto débil de nieve antigua. Nuevas acumulaciones de nieve venteada se formarán en las laderas cercanas a los cordales orientadas a norte, nordeste y este y generalmente en cotas altas. En la parte basal del manto de nieve hay capas débiles de cristales facetados. En cotas medias y altas están presentes de 20 a 30 cm de nieve, localmente aún más.\nEn las laderas solanas: Solo hay un poco de nieve en altitud."
+      "comment": "En las laderas umbrías: La nieve reciente y la nieve venteada descansan encima de un manto débil de nieve antigua. Nuevas acumulaciones de nieve venteada se formarán sobre todo cerca de los cordales y generalmente en cotas altas. En la parte basal del manto de nieve hay capas débiles de cristales facetados."
      },
      "travelAdvisory": {
       "highlights": "Actualmente, el servicio de predicción de aludes tiene información limitada. Por lo tanto, debe evaluarse detenidamente el peligro de aludes local."
      },
      "weatherForecast": {
-      "comment": "El domingo será nublado. El viento soplará de moderado a fuerte. Fino a lunedì mattina cadranno in molte aree, con el viento con rachas fuertes del noroeste, 40-50 cm di neve. El viento del sudoeste transportará intensamente la nieve reciente."
+      "comment": "El lunes será nublado. El viento soplará de moderado a fuerte. Fino a lunedì mattina cadranno in molte aree, con el viento con rachas fuertes del noroeste, 30-40 cm di neve. El viento del noroeste transportará intensamente la nieve reciente."
      },
      "tendency": [
       {
-       "highlights": "Con la intensificación de las nevadas, fuerte aumento del peligro de aludes de nieve seca."
+       "highlights": "Con la intensificación de las nevadas, adicional aumento del peligro de aludes de nieve seca."
       }
      ],
      "regions": {
@@ -333,22 +364,23 @@
      }
     },
     "fr": {
+     "highlights": "Les conditions avalancheuses sont défavorables au-dessus de la limite de la forêt.",
      "avalancheActivity": {
-      "highlights": "Aux limites sud et est de l'Aran la situation avalancheuse est un peu plus dangereuse. Neige soufflée à moyenne et haute altitude. Neige ancienne fragile sur les pentes protégées du vent à l'ombre.",
-      "comment": "Des accumulations récentes et déjà plus anciennes de neige soufflée sont détectables en général facilement et fragiles. Les endroits dangereux se situent surtout aux endroits abrités du vent ainsi que près des crêtes, combes et couloirs au-dessus d'environ 2000 m. Les avalanches sont plutôt petites.\nDans les régions concernées par les précipitations principales la probabilité de déclenchement est plus importante. Ici les avalanches sont de manière très isolée de taille moyenne.\nLes observations sur le terrain et les départs d'avalanches confirment cette situation. Des avalanches peuvent aussi par endroits être déclenchées dans les couches proches du sol.\nÀ basse altitude: Avec la remontée de la limite des chutes de neige de rares coulées sont possibles surtout sur les pentes à l'ombre."
+      "highlights": "La neige fraîche et les accumulations de neige soufflée parfois épaisses peuvent être déclenchées facilement ou glisser spontanément.",
+      "comment": "Avec la neige fraîche et le vent en cours de journée des avalanches sèches sont possibles, surtout de taille moyenne. Des accumulations de neige soufflée étendues se sont formées avec vent de nord-ouest modéré à fort surtout à moyenne et haute altitude. Les accumulations récentes de neige soufflée sont détectables en général facilement et fragiles. Les endroits dangereux se situent surtout à proximité des crêtes, dans les combes et couloirs ainsi que près des crêtes, combes et couloirs au-dessus d'environ 2000 m. Les avalanches sont souvent de taille moyenne.\n\nDes avalanches sèches peuvent de manière isolée être déclenchées surtout dans les endroits à l'ombre et abrités du vent dans les couches plus profondes du manteau neigeux.\nLes randonnées et descentes hors-piste demandent beaucoup d' expérience et une grande retenue."
      },
      "snowpackStructure": {
-      "comment": "Sur les pentes à l'ombre: La neige fraîche et soufflée reposent sur un manteau neigeux ancien fragile. Des accumulations récentes de neige soufflée se forment sur les pentes proches des crêtes exposées au nord, au nord-est et à l'est et en général à haute altitude. Dans la partie inférieure du manteau neigeux des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes. À moyenne et haute altitude on trouve 20 à 30 cm de neige, localement plus.\nSur les pentes ensoleillées: Il n'y a que peu de neige en altitude."
+      "comment": "Sur les pentes à l'ombre: La neige fraîche et soufflée reposent sur un manteau neigeux ancien fragile. Des accumulations récentes de neige soufflée se forment surtout à proximité des crêtes et en général à haute altitude. Dans la partie inférieure du manteau neigeux des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes."
      },
      "travelAdvisory": {
       "highlights": "Le service de prévisions d'avalanches n'a pas beaucoup d'informations actuellement, c'est pourquoi le danger d'avalanche devrait être étudié avec une attention particulière sur le terrain."
      },
      "weatherForecast": {
-      "comment": "Dimanche il fait un temps nuageux. Le vent souffle modérément à fortement. Jusqu'à lundi matin il tombera en général, sous un vent de nord-ouest partiellement fort, entre 40 et 50 cm de neige. Le vent du sud-ouest transporte intensivement la neige fraîche."
+      "comment": "Lundi il fait un temps nuageux. Le vent souffle modérément à fortement. Jusqu'à lundi matin il tombera en général, sous un vent de nord-ouest partiellement fort, entre 30 et 40 cm de neige. Le vent du nord-ouest transporte intensivement la neige fraîche."
      },
      "tendency": [
       {
-       "highlights": "Augmentation forte du danger d'avalanches sèches avec l'intensification des chutes de neige."
+       "highlights": "Augmentation étendue du danger d'avalanches sèches avec l'intensification des chutes de neige."
       }
      ],
      "regions": {
@@ -358,22 +390,23 @@
      }
     },
     "it": {
+     "highlights": "Al di sopra del limite del bosco le condizioni valanghive sono sfavorevoli.",
      "avalancheActivity": {
-      "highlights": "Ai confini sud e est di Aran la situazione valanghiva è leggermente più pericolosa. Neve ventata alle quote medie e alte. Debole manto di neve vecchia sui pendii ombreggiati riparati dal vento.",
-      "comment": "I nuovi accumuli di neve ventata e quelli meno recenti sono per lo più ben individuabili e instabili. I punti pericolosi si trovano soprattutto nelle zone riparate dal vento come pure nelle zone in prossimità delle creste, nei canaloni e nelle conche al di sopra dei 2000 m circa. Le valanghe sono di dimensioni piuttosto piccole.\nNelle aree più colpite dalle precipitazioni la probabilità di distacco è maggiore. Qui a livello molto isolato le valanghe sono di dimensioni medie.\nLe osservazioni sul territorio e i distacchi di valanghe confermano questa situazione. Inoltre, in alcuni punti le valanghe possono subire un distacco negli strati basali del manto nevoso.\nA bassa quota: Con l'innalzamento del limite delle nevicate, soprattutto sui pendii ombreggiati sono possibili isolate colate di neve."
+      "highlights": "La neve fresca e gli accumuli di neve ventata che in alcuni punti hanno raggiunto un certo spessore possono facilmente subire un distacco provocato o spontaneo.",
+      "comment": "Con neve fresca e vento, nel corso della giornata sono possibili valanghe di neve asciutta, soprattutto di medie dimensioni. Con vento da moderato a forte proveniente da nord-ovest soprattutto alle quote medie e alte si sono formati abbondanti accumuli di neve ventata. I nuovi accumuli di neve ventata sono per lo più ben individuabili e instabili. I punti pericolosi si trovano soprattutto nelle zone in prossimità delle creste, nelle conche e nei canaloni come pure nelle zone in prossimità delle creste, nei canaloni e nelle conche al di sopra dei 2000 m circa. Le valanghe sono sovente di dimensioni medie.\n\nIsolate valanghe di neve asciutta possono subire un distacco negli strati più profondi del manto nevoso soprattutto nelle zone ombreggiate e riparate dal vento.\nLe escursioni e le discese fuori pista richiedono molta esperienza e la massima prudenza."
      },
      "snowpackStructure": {
-      "comment": "Sui pendii ombreggiati: La neve fresca e quella ventata poggiano su un debole manto di neve vecchia. I nuovi accumuli di neve ventata si formeranno sui pendii vicino alle creste esposti a nord, nord-est ed est e generalmente ad alta quota. Nella parte basale del manto nevoso si trovano strati fragili a cristalli sfaccettati. Alle quote medie e alte sono presenti dai 20 ai 30 cm di neve, localmente anche di più.\nSui pendii esposti al sole: È presente solo poca neve in quota."
+      "comment": "Sui pendii ombreggiati: La neve fresca e quella ventata poggiano su un debole manto di neve vecchia. I nuovi accumuli di neve ventata si formeranno soprattutto nelle zone in prossimità delle creste e generalmente ad alta quota. Nella parte basale del manto nevoso si trovano strati fragili a cristalli sfaccettati."
      },
      "travelAdvisory": {
       "highlights": "Attualmente il servizio di previsione valanghe dispone di informazioni limitate. Il pericolo di valanghe dovrebbe quindi essere valutato con particolare attenzione sul posto."
      },
      "weatherForecast": {
-      "comment": "Domenica il tempo sarà nuvoloso. Il vento sarà da moderato a forte. Fino a lunedì mattina cadranno in molte aree, con vento a tratti forte proveniente da nord-ovest, 40-50 cm di neve. Il vento proveniente da sud-ovest rimaneggerà intensamente la neve fresca."
+      "comment": "Lunedì il tempo sarà nuvoloso. Il vento sarà da moderato a forte. Fino a lunedì mattina cadranno in molte aree, con vento a tratti forte proveniente da nord-ovest, 30-40 cm di neve. Il vento proveniente da nord-ovest rimaneggerà intensamente la neve fresca."
      },
      "tendency": [
       {
-       "highlights": "Con l'intensificarsi delle nevicate, forte aumento del pericolo di valanghe di neve asciutta."
+       "highlights": "Con l'intensificarsi delle nevicate, ulteriore aumento del pericolo di valanghe di neve asciutta."
       }
      ],
      "regions": {
