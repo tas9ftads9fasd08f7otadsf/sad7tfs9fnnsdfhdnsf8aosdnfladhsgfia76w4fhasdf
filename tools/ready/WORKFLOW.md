@@ -1,8 +1,9 @@
+<!-- Generated from nakedearth-maps/configs: edit there. -->
 # Workflow
 
-The detail behind CLAUDE.md's shared rules, the same in all nine repos (rikimaps, maptiles,
-ferrostar, maplibre-native, mapicons, schemas, traffic-signs, mapeditor-fe, maps-core) and held to
-the hash CLAUDE.md names, like the rest of `tools/ready/` but `custom/`.
+The detail behind CLAUDE.md's shared rules, the same in all ten repos (rikimaps, maptiles,
+ferrostar, maplibre-native, mapicons, schemas, traffic-signs, mapeditor-fe, maps-core, mapsons) and
+rendered from configs with the rest of `tools/ready/` but `custom/`: edit it there.
 
 ## Booking
 
@@ -71,7 +72,7 @@ warns while one is on.
 
 Agents work side by side, so each keeps an eye on the others' PRs: when it starts, before each
 ready run, while it waits or is blocked, and at least every half hour of a long task.
-`tools/ready/ready.py --others` lists the open PRs of the nine repos and configs with their state,
+`tools/ready/ready.py --others` lists the open PRs of the ten repos and configs with their state,
 and for this repo how many of the branch's files each changes too. Look for:
 
 - a PR that fixes what fails or blocks yours (a broken test, a check, a pin): wait for it, or build
@@ -160,7 +161,7 @@ A rule with many inputs gets a table of cases, one row each, so a missing edge s
 
 ## Plans
 
-- A plan's code is three letters from its name (a routing update `RTU`), unique across the nine
+- A plan's code is three letters from its name (a routing update `RTU`), unique across the ten
   repos: it writes `Code: RTU` under its title, taken only when no plan in any repo has it.
 - Steps are `<code>-<NNN><runner>`, numbered from `001`, runner `C` for a cloud session or `M` for
   a Mac: `RTU-123C`. A step a cloud session can do, leaving a Mac only to check it, is `C`.
