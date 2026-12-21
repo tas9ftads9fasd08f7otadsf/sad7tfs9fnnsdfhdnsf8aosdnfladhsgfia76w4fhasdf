@@ -51,3 +51,16 @@ test("the night colours are untouched", () => {
   assert.equal(colour(night, "landuse-industrial", 15), "#2b2822");
   assert.equal(colour(night, "landcover-wood", 14), "#17251a");
 });
+
+// 736 Mapy draws scrub as its forest; ours was a strong green that vanished at zoom 12
+test("far out scrub takes the forest's colour and does not snap to a pale one", () => {
+  for (const z of [0, 7, 10, 11]) {
+    assert.equal(colour(day, "landcover-scrub", z), colour(day, "landcover-wood", z), `z${z}`);
+  }
+  const light = (z) => {
+    const hex = colour(day, "landcover-scrub", z);
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (let z = 1; z <= 20; z++) assert.ok(Math.abs(light(z) - light(z - 1)) < 12, `z${z - 1} to z${z}`);
+});
