@@ -1,3 +1,4 @@
+# Generated from nakedearth-maps/configs: edit there.
 """The branch, its commits and the pull request's words: the rules every repo shares."""
 
 import hashlib

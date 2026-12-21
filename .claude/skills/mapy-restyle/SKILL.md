@@ -2,6 +2,7 @@
 name: mapy-restyle
 description: "Restyling our map after Mapy.com outdoor, element by element and zoom by zoom — the Mapy key, comparing a place side by side (coloring.mjs compare), finding the layer that draws a thing, changing the style or the pipeline, checking a pipeline change on local tiles before deploy, tests, and docs/mapy-style.md as the record of what already follows Mapy"
 ---
+<!-- Generated from nakedearth-maps/configs: edit there. -->
 
 # Restyling after Mapy.com
 

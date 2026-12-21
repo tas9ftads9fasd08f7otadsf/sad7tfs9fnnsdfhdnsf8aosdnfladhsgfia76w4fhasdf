@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for ready's shared files, the same in all nine repos as the files they test.
+# Generated from nakedearth-maps/configs: edit there.
+"""Tests for ready's shared files, the same in all ten repos as the files they test.
 
 python3 tools/ready/test/test_ready.py
 """
@@ -566,22 +567,20 @@ class LockTests(unittest.TestCase):
 
 
 class SharedTests(unittest.TestCase):
-    """3728 the shared files are the same in all nine repos."""
+    """3728 the shared files are the same in all ten repos."""
 
-    # 3843 every file of tools/ready/ but custom/, read in name order
-    def test_the_shared_files_match_the_hash_claude_md_names(self):
-        digest = hashlib.sha256()
-        for path in shared_files():
-            with open(path, "rb") as file:
-                digest.update(file.read())
+    # 47 the sync's lock, not a hash kept by hand in CLAUDE.md, holds every shared file
+    def test_the_lock_holds_the_shared_files(self):
         with open(os.path.join(core.ROOT, "CLAUDE.md")) as file:
-            named = re.search(r"sha256 `([0-9a-f]{64})`", file.read())
-        self.assertIsNotNone(named, "CLAUDE.md names no sha256 of tools/ready/'s shared files")
-        self.assertEqual(
-            named.group(1),
-            digest.hexdigest(),
-            "a shared file in tools/ready/ changed: change all nine repos, then the hash in their CLAUDE.md",
-        )
+            self.assertIsNone(re.search(r"sha256 `[0-9a-f]{64}`", file.read()), "the lock replaced it")
+        path = os.path.join(core.ROOT, branch.LOCK)
+        if not os.path.isfile(path):
+            return  # configs, the source, keeps no lock of its own
+        with open(path) as file:
+            locked = json.load(file)["files"]
+        for shared in shared_files():
+            self.assertIn(os.path.relpath(shared, core.ROOT).replace(os.sep, "/"), locked)
+        self.assertEqual(branch.lock_faults(core.ROOT), [])
 
     # 3843 the shared files are the core, the parts and these tests; a repo's own go in custom/
     def test_the_shared_files_are_these(self):
@@ -765,7 +764,7 @@ UNBLOCKING = {
 
 
 class OthersTests(unittest.TestCase):
-    """4217 the open PRs of the nine repos and configs, and a PR that unblocks them merged by an agent."""
+    """4217 the open PRs of the ten repos and configs, and a PR that unblocks them merged by an agent."""
 
     def setUp(self):
         self.asked = []
@@ -783,11 +782,12 @@ class OthersTests(unittest.TestCase):
     def tearDown(self):
         core.run, others.shutil.which = self.saved
 
-    # 13 configs is the tenth, and the repos go by the names they carry now
-    def test_13_the_nine_repos_and_configs_are_listed(self):
-        self.assertEqual(len(others.REPOS), 10)
+    # 13 configs follows the ten, and the repos go by the names they carry now
+    def test_13_the_ten_repos_and_configs_are_listed(self):
+        self.assertEqual(len(others.REPOS), 11)
         self.assertIn("configs", others.REPOS)
         self.assertIn("app-core", others.REPOS)
+        self.assertIn("mapsons", others.REPOS)
         self.assertEqual(others.short(others.REPOS[1]), "maptiles")
         self.assertEqual(others.short("someone/" + others.REPOS[1]), "maptiles")
         self.assertEqual(others.short("nakedearth-maps/app-rikimaps"), "rikimaps")

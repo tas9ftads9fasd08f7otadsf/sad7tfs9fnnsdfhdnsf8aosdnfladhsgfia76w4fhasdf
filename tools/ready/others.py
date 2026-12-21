@@ -1,4 +1,5 @@
-"""The open pull requests of the nine repos and configs, and merging one that unblocks the others."""
+# Generated from nakedearth-maps/configs: edit there.
+"""The open pull requests of the ten repos and configs, and merging one that unblocks the others."""
 
 import json
 import shutil
@@ -17,6 +18,7 @@ REPOS = (
     "traffic-signs",
     "si7yfb9sadytvds7yoado87fndosirnfaosdvadnoiaydnsghb",
     "app-core",
+    "mapsons",
     "configs",
 )
 NAMES = {
