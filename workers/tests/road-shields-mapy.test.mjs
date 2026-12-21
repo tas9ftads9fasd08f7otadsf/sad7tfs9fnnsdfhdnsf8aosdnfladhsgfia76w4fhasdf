@@ -26,7 +26,9 @@ test("the shield sits tight around the number", () => {
     theme: "svetla", mapType: "turisticka", tilesUrl: "https://x/t.pmtiles",
     spriteUrl: "https://x/sprite", glyphsUrl: "https://x/f/{fontstack}/{range}.pbf"
   });
-  const shields = style.layers.filter((l) => l.id.startsWith("road-shield-") && l.layout["icon-image"]);
+  // 740 an exit's pill is no road shield and has its own padding
+  const shields = style.layers.filter((l) => l.id.startsWith("road-shield-") && l.id !== "road-shield-exit"
+    && l.layout["icon-image"]);
   assert.ok(shields.length > 0);
   for (const l of shields) assert.deepEqual(l.layout["icon-text-fit-padding"], SHIELD_PADDING, l.id);
 });
