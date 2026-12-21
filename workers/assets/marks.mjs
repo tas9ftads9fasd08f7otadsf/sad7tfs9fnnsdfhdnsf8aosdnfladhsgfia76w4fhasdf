@@ -6,7 +6,7 @@
  */
 import { bakeIntoSprite } from "../lib/sprite-bake.mjs";
 import {
-  MARK_COLOURS, MARK_PREFIX, markImages, pathSignImages, renderMark
+  MARK_COLOURS, MARK_PREFIX, cycleSignImages, markImages, pathSignImages, renderCycleSign, renderMark
 } from "../../poc/web/marks.js";
 
 const args = Object.fromEntries(
@@ -37,6 +37,9 @@ const ok = bakeIntoSprite({
     })).concat(pathSignImages().map(({ name, bg, fg, shape, side, corner }) => ({
       name,
       image: renderMark(shape, bg, fg, pixelRatio, { side, corner })
+    }))).concat(cycleSignImages().map(({ name, colour }) => ({
+      name,
+      image: renderCycleSign(colour && MARK_COLOURS[colour], pixelRatio)
     })))
 });
 

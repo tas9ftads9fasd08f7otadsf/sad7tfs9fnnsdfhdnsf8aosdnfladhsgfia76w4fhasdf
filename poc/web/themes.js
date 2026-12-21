@@ -38,6 +38,7 @@ import {
   DEFAULT_MARK_SHAPE,
   MARK_BOX,
   MARK_MINZOOM,
+  CYCLE_SIGN_IMAGE,
   markImage,
   LADDER_SIGN
 } from "./marks.js";
@@ -5994,6 +5995,8 @@ export function buildStyle({
     for (const t of trailTypes) {
       if (!drawsMark(t)) continue;
       const { id, label, markPick } = t;
+      // Mapy signs a cycle route its own way
+      const cycle = TRAIL_KIND_COLOURED.includes(id) && !markPick;
       add(
         {
           id: `trail-${id}-mark`,
@@ -6011,7 +6014,7 @@ export function buildStyle({
             // značky dvoch trás sa stavajú nad seba, inak ich kolízia zahodí
             "icon-offset": markOffset,
             // meno obrázka je z dát; `markPick` je „vždy tento tvar"
-            "icon-image": [
+            "icon-image": cycle ? CYCLE_SIGN_IMAGE : [
               "concat",
               "mark-",
               ["get", "mark_bg"],
@@ -6020,7 +6023,7 @@ export function buildStyle({
               "-",
               markPick || ["get", "mark"]
             ],
-            "icon-size": markSize,
+            "icon-size": cycle ? zl([[13, 0.85], [16, 1], [20, 1.3]]) : markSize,
             // značka stojí narovno – natočená podľa cesty by na serpentíne
             // stála na hlave
             "icon-rotation-alignment": "viewport",
