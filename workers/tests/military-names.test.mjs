@@ -36,7 +36,8 @@ test("a military range is labelled by its letter", { skip: !spec && NEEDS_SPEC }
   assert.equal(range.source, "features");
   assert.equal(shown("military-range-name", { class: "military_range", ref: "B", name: "B" }), true);
   assert.equal(shown("military-range-name", { class: "parking" }), false);
-  assert.deepEqual(range.layout["text-field"].slice(0, 2), ["coalesce", ["get", "ref"]]);
+  // 744 only a short ref is a letter, so the text is chosen by its length
+  assert.deepEqual(range.layout["text-field"][2], ["get", "ref"]);
 });
 
 // 568 the peaks inside range B took its place; Mapy shows the letter, not them
