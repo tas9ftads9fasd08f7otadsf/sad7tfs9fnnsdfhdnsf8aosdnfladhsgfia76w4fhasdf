@@ -79,6 +79,11 @@ const SKI_TRAILS = /^trail-ski(-icon|-mark|-label)?$/;
 const ALL_TRAILS = /^trail-/;
 /** Style zoom (Mapy's z16) from which the hiking map draws fences. */
 export const FENCE_MIN_Z = 15;
+/** Style zooms, one below Mapy's, from which the default map names these. */
+export const CAVE_NAME_Z = 13;
+export const SPRING_NAME_Z = 14;
+export const AIRPORT_NAME_Z = 12;
+export const AIRSTRIP_NAME_Z = 14;
 /** Past the deepest zoom any map draws: a class gated from here never shows. */
 const NEVER_Z = 25;
 /** Style zoom (Mapy's z12) where the default map adds paths, local trails and minor peaks. */
@@ -159,6 +164,12 @@ export const MAP_TYPES = [
       // a town centre held 76 memorials and 18 graves at Mapy's z15, which shows none
       { match: { id: "feature-point" },
         classesFrom: { minzoom: 16, classes: ["memorial", "tomb", "wayside_cross", "wayside_shrine"] } },
+      // Mapy names a cave from its z14 and a spring closer still
+      { match: { id: "feature-point" }, classesFrom: { minzoom: CAVE_NAME_Z, classes: ["cave_entrance"] } },
+      { match: { id: "water-pkg-point-name" }, minzoomFloor: SPRING_NAME_Z },
+      // an airport is named from Mapy's z13, an airstrip hardly ever
+      { match: { id: "aerodrome-label" }, minzoomFloor: AIRPORT_NAME_Z },
+      { match: { id: "aerodrome-label" }, classesFrom: { minzoom: AIRSTRIP_NAME_Z, classes: ["other", "private"] } },
       // Vrcholy, chaty a studničky sú tu to hlavné.
       { match: { id: "poi-major" }, minzoom: 13 },
       { match: { id: "mountain-peak" }, minzoom: 9 },

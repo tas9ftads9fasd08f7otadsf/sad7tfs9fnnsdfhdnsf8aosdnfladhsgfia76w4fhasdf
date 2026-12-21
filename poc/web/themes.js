@@ -1290,6 +1290,11 @@ const PEAK_LINE_CLASSES = ["ridge", "arete", "cliff"];
 
 /** Triedy `place`, ktoré nie sú sídlom, ale geografickou oblasťou. */
 const GEO_PLACE_CLASSES = ["island", "archipelago", "peninsula", "region", "sea", "bay"];
+/** OpenMapTiles ranks an island by its area; from this rank Mapy names it like a locality. */
+export const ISLET_RANK = 5;
+export const ISLET_NAME_MIN_Z = 11;
+const SMALL_ISLAND = ["all", ["==", ["get", "class"], "island"],
+  [">=", ["coalesce", ["get", "rank"], ISLET_RANK], ISLET_RANK]];
 
 /**
  * Farby značiek, ako ich nesú dlaždice (workers/trails/routes.py normalizuje
@@ -1418,6 +1423,9 @@ export const VINEYARD_ICON_PX = 20;
 export const MILITARY_NAME_MIN_Z = 10;
 export const MILITARY_NAME_SIZE = [[10, 13], [11, 15], [13, 15], [14, 13]];
 export const MILITARY_RANGE_SIZE = [[10, 17], [11, 22]];
+// a range's ref is its letter (B); a longer one is a register number (992003) nobody reads
+const RANGE_LETTER = (name) => ["case",
+  ["all", ["has", "ref"], ["<=", ["length", ["to-string", ["get", "ref"]]], 2]], ["get", "ref"], name];
 
 /** Mapy.com's state border: an opaque light grey band and a dark dash-dot line on it. */
 export const STATE_BORDER_BAND = [[4, 2], [8, 4], [11, 8], [13, 12], [16, 15], [20, 20]];
@@ -1815,7 +1823,7 @@ export const GENERIC_WATER_NAMES = ["pond", "lake", "reservoir", "water", "rybn�
 const WATER_REAL_NAME = ["!", ["in", ["downcase", ["coalesce", ["get", "name"], ""]],
   ["literal", GENERIC_WATER_NAMES]]];
 /** Hectares from which a water area is named, per style zoom; Mapy names village ponds only close up. */
-export const WATER_NAME_HA = [[0, 300], [9, 80], [10, 20], [11, 5], [12, 1], [13, 0]];
+export const WATER_NAME_HA = [[0, 300], [9, 80], [10, 20], [11, 5], [12, 1], [13, 0.5], [15, 0]];
 // tiles built without `area_ha` keep every name
 const WATER_BIG_ENOUGH = [">=", ["coalesce", ["get", "area_ha"], 1e9],
   ["step", ["zoom"], WATER_NAME_HA[0][1], ...WATER_NAME_HA.slice(1).flat()]];
@@ -6240,9 +6248,15 @@ export function buildStyle({
       layout: {
         "text-field": parkName,
         "text-font": ITAL,
-        "text-size": zl([[11, 10], [14, 12], [16, 14]]),
+        // Mapy sets a CHKO's name far out half again as large as a reserve's
+        "text-size": ["interpolate", ["linear"], ["zoom"],
+          11, ["case", PARK_ALONG_BAND, 14, 10], 14, ["case", PARK_ALONG_BAND, 14.5, 12], 16, 14],
         "text-max-width": 8,
-        "text-padding": 24
+        // far out one point stands for the whole area, so its name moves aside for a peak
+        ...(geometry === "Point"
+          ? { "text-padding": 4, "text-radial-offset": 2,
+              "text-variable-anchor": ["center", "left", "bottom", "top", "right"] }
+          : { "text-padding": 24 })
       },
       paint: {
         "text-color": c.parkText,
@@ -6255,7 +6269,7 @@ export function buildStyle({
   );
   // one label point per area from afar; close up the area names itself, as on Mapy.com
   // 602 placed after stream names: Mapy keeps a stream's name where the reserve's would sit
-  parkLabel("park-name", 11, 13, "Point");
+  parkLabel("park-name", 10, 13, "Point", ["any", PARK_ALONG_BAND, [">=", ["zoom"], 11]]);
   parkLabel("park-area-name", 13, null, "Polygon", ["!", PARK_ALONG_BAND]);
   // 711 Mapy writes a CHKO's name along its band; a label in its middle is rarely on screen
   add(
@@ -7245,11 +7259,31 @@ export function buildStyle({
       type: "symbol",
       "source-layer": "place",
       minzoom: 4,
-      filter: ["in", str("class"), ["literal", GEO_PLACE_CLASSES]],
+      filter: ["all", ["in", str("class"), ["literal", GEO_PLACE_CLASSES]], ["!", SMALL_ISLAND]],
       layout: geoLayout([[4, 11], [7, 15], [11, 19], [16, 22]]),
       paint: geoPaint
     },
     ["geo", "Geografické oblasti a ostrovy", "text", geoPalette]
+  );
+
+  // a river island is a spot, not a region: small and in plain letters
+  add(
+    {
+      id: "place-islet",
+      type: "symbol",
+      "source-layer": "place",
+      minzoom: ISLET_NAME_MIN_Z,
+      filter: SMALL_ISLAND,
+      layout: {
+        "text-field": nameExpr,
+        "text-font": ITAL,
+        "text-size": zl([[11, 12], [16, 15]]),
+        "text-max-width": 8,
+        "symbol-sort-key": num("rank", 100)
+      },
+      paint: geoPaint
+    },
+    ["geo", "Ostrovčeky", "text", geoPalette]
   );
 
   // OpenMapTiles has no mountain ranges, valleys or basins; the names package does
@@ -7420,7 +7454,7 @@ export function buildStyle({
   }
   if (featuresUrl) {
     militaryLabel("military-range-name", "Písmená vojenských priestorov", "features", "feature_area",
-      ["==", str("class"), "military_range"], ["coalesce", ["get", "ref"], nameExpr], MILITARY_RANGE_SIZE);
+      ["==", str("class"), "military_range"], RANGE_LETTER(nameExpr), MILITARY_RANGE_SIZE);
   }
 
   // MapLibre places the last layer's labels first: a street name must come after the points
