@@ -82,7 +82,7 @@ export function normalizePackage(id, region) {
   return packagesOf(region).some((p) => p.id === id) ? id : BASE_PACKAGE;
 }
 
-const BASE_RAIL = new Set(["rail-bg", "rail-hatch"]);
+const BASE_RAIL = new Set(["rail-bg", "rail-hatch", "tram", "tram-ties"]);
 const BASE_PATHS = new Set([
   "road-path", "road-footway", "road-cycleway", "road-steps", "pedestrian-area", "road-sign-paths"
 ]);
