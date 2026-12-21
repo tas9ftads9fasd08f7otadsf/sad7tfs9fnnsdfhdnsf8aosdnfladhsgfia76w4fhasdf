@@ -1230,15 +1230,22 @@ const widen = (stops, extra) => stops.map(([z, w]) => [z, w + extra]);
 export const ROAD_CASING_EDGE = { primary: 1.6, secondary: 1.6, tertiary: 1.6, minor: 1.25, service: 1.25, pedestrian: 1.75 };
 export const ROAD_CASING_FROM_Z = 13;
 /** Classes Mapy already edges further out, from this zoom, with a thinner edge per side. */
-export const ROAD_CASING_FAR = { secondary: 11, tertiary: 11, minor: 12 };
+export const ROAD_CASING_FAR = { secondary: 9, tertiary: 11, minor: 12 };
 export const ROAD_CASING_EDGE_FAR = 1.1;
+/** The main roads' edge per side on the overview, from the zoom Mapy (its z8) edges them. */
+export const ROAD_OVERVIEW_EDGE = { motorway: 1.9, trunk: 1.9, primary: 1.3 };
+export const ROAD_OVERVIEW_ZOOMS = [7, 11];
 /** The zoom a class's casing turns from paper colour to an edge. */
 export const roadCasingFromZ = (id) => ROAD_CASING_FAR[id] ?? ROAD_CASING_FROM_Z;
 // below it the casing is the paper's colour, so a wider one would rub out what lies beside
-const casingStops = (id, stops, extra) => (ROAD_CASING_EDGE[id] === undefined
-  ? widen(stops, extra)
-  : stops.map(([z, w]) => [z, w + (z >= ROAD_CASING_FROM_Z ? 2 * ROAD_CASING_EDGE[id]
-    : z >= roadCasingFromZ(id) ? 2 * ROAD_CASING_EDGE_FAR : extra)]));
+const casingEdge = (id, z, extra) => {
+  const [from, to] = ROAD_OVERVIEW_ZOOMS;
+  if (ROAD_OVERVIEW_EDGE[id] && z >= from && z <= to) return 2 * ROAD_OVERVIEW_EDGE[id];
+  if (!ROAD_CASING_EDGE[id]) return extra;
+  if (z >= ROAD_CASING_FROM_Z) return 2 * ROAD_CASING_EDGE[id];
+  return z >= roadCasingFromZ(id) ? 2 * ROAD_CASING_EDGE_FAR : extra;
+};
+const casingStops = (id, stops, extra) => stops.map(([z, w]) => [z, w + casingEdge(id, z, extra)]);
 
 /** Bezpečné čítanie atribútu pre `in`/porovnania (chýbajúci atribút = ""). */
 const str = (prop) => ["coalesce", ["get", prop], ""];
@@ -3645,13 +3652,13 @@ export function applyLayerOrder(style, order) {
 // tertiary, minor and service fills are Mapy's white run across a road, one zoom on
 export const ROAD_DEFS = [
   ["motorway", "Diaľnice", ["motorway"], "motorway", "motorwayCasing",
-    [[4, 0.5], [6, 0.9], [10, 3], [14, 8], [16, 18], [20, 162]], 3, 4],
+    [[4, 0.5], [6, 0.9], [7, 1.3], [8, 1.7], [10, 2], [11, 3.4], [12, 5.5], [14, 8], [16, 18], [20, 162]], 3, 4],
   ["trunk", "Rýchlostné cesty", ["trunk"], "trunk", "roadCasing",
-    [[5, 0.45], [7, 0.8], [10, 2.6], [14, 7], [16, 16], [20, 144]], 2.6, 5],
+    [[5, 0.45], [7, 1.2], [8, 1.6], [10, 1.9], [11, 3.1], [12, 4.8], [14, 7], [16, 16], [20, 144]], 2.6, 5],
   ["primary", "Cesty I. triedy", ["primary"], "primary", "roadCasing",
-    [[6, 0.36], [8, 0.65], [10, 1.9], [14, 5.2], [16, 12.5], [20, 112]], 2.4, 6],
+    [[6, 0.5], [7, 0.9], [8, 1.8], [10, 2.7], [11, 3.1], [12, 4.3], [14, 5.2], [16, 12.5], [20, 112]], 2.4, 6],
   ["secondary", "Cesty II. triedy", ["secondary"], "secondary", "roadCasing",
-    [[8, 0.4], [10, 0.7], [11, 1.6], [12, 3], [14, 5], [16, 12], [20, 108]], 2, 8],
+    [[8, 0.4], [9, 1.4], [10, 2.3], [11, 2.7], [12, 3], [14, 5], [16, 12], [20, 108]], 2, 8],
   ["tertiary", "Cesty III. triedy", ["tertiary"], "secondary", "roadCasing",
     [[9, 0.35], [11, 2.4], [12, 2.75], [13, 3.5], [14, 4.75], [15, 7.5], [16, 12.5], [20, 90]], 1.8, 9],
   // `living_street` schéma nevydáva – `highway=living_street` mapuje na
@@ -4892,6 +4899,9 @@ export function buildStyle({
    * pri malých mierkach je čitateľnejšia tenká čiara bez obrysu.
    */
   const CASING_MIN_Z = 10;
+  // Mapy edges its main roads from its z8 and second-class ones from its z10
+  const casingMinZ = (id) => Math.min(CASING_MIN_Z, roadCasingFromZ(id),
+    ROAD_OVERVIEW_EDGE[id] ? ROAD_OVERVIEW_ZOOMS[0] : CASING_MIN_Z);
 
   /**
    * Cesty sa kreslia v troch priechodoch: tunely → povrch → mosty.
@@ -4963,7 +4973,7 @@ export function buildStyle({
           id: `road-${id}-casing${suffix}`,
           type: "line",
           "source-layer": "transportation",
-          minzoom: Math.max(mz, CASING_MIN_Z),
+          minzoom: Math.max(mz, casingMinZ(id)),
           filter: filterFor(classes, id),
           layout,
           paint: {

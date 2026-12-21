@@ -29,12 +29,13 @@ test("contours fade from z14 and orchards are a plain variant", () => {
 });
 
 // 455 a secondary road had no dark edge at Mapy's z13
-// 599 Mapy now edges it in olive from its z12: 2 px of #ccbf35 a side at z13 near Pezinok
-test("a secondary road's casing is its own colour far out, olive from z11", () => {
+// 599 Mapy edges it in olive: 2 px of #ccbf35 a side at z13 near Pezinok
+// 739 the edge starts at Mapy's z10, two zooms before the smaller roads'
+test("a secondary road's casing is its own colour far out, olive from z9", () => {
   const casing = byId("road-secondary-casing").paint["line-color"];
   const fill = byId("road-secondary").paint["line-color"];
-  assert.equal(valueAtZoom(casing, 10), valueAtZoom(fill, 10));
-  for (const z of [11, 12, 14]) assert.notEqual(valueAtZoom(casing, z), valueAtZoom(fill, z), `z${z}`);
+  assert.equal(valueAtZoom(casing, 8), valueAtZoom(fill, 8));
+  for (const z of [9, 11, 12, 14]) assert.notEqual(valueAtZoom(casing, z), valueAtZoom(fill, z), `z${z}`);
 });
 
 // 455 power lines wait for z13 on the default map
