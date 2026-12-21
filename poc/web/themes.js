@@ -1809,6 +1809,14 @@ const NO_FILL_PROPS = new Set(["fill-color", "fill-extrusion-color"]);
 export const MAX_PAINT_STOPS = 8;
 
 const RIVER_NAME_MINZOOM = 9;
+/** Zooms the names package names a town's quarters at, until the base tiles do. */
+export const QUARTER_NAME_ZOOMS = [12, 14];
+/** From this zoom (Mapy's z15) a city's name is no longer bold. */
+export const CITY_LIGHT_Z = 14;
+// a quarter reads as part of the town, a lone farm stays small
+const TOWN_PART = ["in", ["coalesce", ["get", "class"], ""], ["literal", ["quarter", "neighbourhood"]]];
+const QUARTER_TEXT_SIZE = ["interpolate", ["linear"], ["zoom"],
+  13, ["case", TOWN_PART, 12, 9], 18, ["case", TOWN_PART, 15, 13]];
 /** Words that say what water it is, not what it is called; OSM has a pond named "pond". */
 export const GENERIC_WATER_NAMES = ["pond", "lake", "reservoir", "water", "rybník", "jazero", "nádrž",
   "vodná nádrž", "jazierko", "rybníček"];
@@ -7347,11 +7355,35 @@ export function buildStyle({
     );
   }
 
+  // the base tiles carry quarters only from z14; Mapy names them from its z13
+  if (namesUrl) {
+    add(
+      {
+        id: "names-quarter",
+        type: "symbol",
+        source: "names",
+        "source-layer": "settlement",
+        minzoom: QUARTER_NAME_ZOOMS[0],
+        maxzoom: QUARTER_NAME_ZOOMS[1],
+        filter: ["==", str("class"), "quarter"],
+        layout: {
+          "text-field": nameExpr,
+          "text-font": REG,
+          "text-size": zl([[12, 11.5], [14, 13]]),
+          "text-max-width": 8,
+          "text-padding": 4
+        },
+        paint: { "text-color": c.placeText, "text-halo-color": c.textHalo, "text-halo-width": 1.6 }
+      },
+      ["sidla", "Štvrte (balík názvy)", "text", { "text-color": "placeText", "text-halo-color": "textHalo" }]
+    );
+  }
+
   // ---- sídla ----
   const places = [
-    ["neighbourhood", "Štvrte a samoty", ["neighbourhood", "isolated_dwelling", "farm", "quarter"], 13, REG, zl([[13, 9], [18, 13]])],
+    ["neighbourhood", "Štvrte a samoty", ["neighbourhood", "isolated_dwelling", "farm", "quarter"], 13, REG, QUARTER_TEXT_SIZE],
     ["hamlet", "Osady", ["hamlet"], 12, REG, zl([[12, 10], [18, 14]])],
-    ["suburb", "Mestské časti", ["suburb"], 11, REG, zl([[11, 11], [12, 13.5], [13, 15.5], [14, 18], [18, 20]])],
+    ["suburb", "Mestské časti", ["suburb"], 12, REG, zl([[12, 13.5], [13, 15.5], [14, 18], [18, 20]])],
     ["village", "Obce", ["village"], 9, REG, zl([[9, 11], [10, 14], [12, 17], [13, 19.5], [14, 22], [16, 24]])],
     // sizes from the width of Mapy's labels beside ours, 1.2 to 1.5 times ours before
     // bold capitals tell towns from villages close up and cities at every zoom, as on Mapy.com
@@ -7374,7 +7406,7 @@ export function buildStyle({
         filter: ["in", str("class"), ["literal", classes]],
         layout: {
           "text-field": nameExpr,
-          "text-font": font,
+          "text-font": id === "city" ? ["step", ["zoom"], ["literal", font], CITY_LIGHT_Z, ["literal", REG]] : font,
           "text-size": size,
           "text-max-width": 9,
           ...caps,

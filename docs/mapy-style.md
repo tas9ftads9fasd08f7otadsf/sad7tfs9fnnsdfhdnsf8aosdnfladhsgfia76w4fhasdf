@@ -43,6 +43,8 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Fences | from z16 a grey `#858585` line, ~1.4 px, with a 3.4 px tick on its left every 17 px, leaning forward | `feature-fence`, `feature-fence-ticks` from z15 | follows; our ticks stand square, and we draw every garden fence OSM has | 591, 657 |
 | Intermittent streams | dashed blue, dashes twice their gaps | `waterway-minor-intermittent` | follows | 594 |
 | Locality names | from z15 in plain grey `#585858` (Hubalová, Šingráben) | `names-locality` from z14, names package layer `area`, class `locality`, from z13 | follows once the names package is rebuilt | 595 |
+| Town quarters | from z13 a town's quarters (Koliba, Nivy, Dvory) in regular dark letters ~12 px, larger at z14; suburbs from z13 too, none before | `names-quarter` from the names package at z12–z13, `place-neighbourhood` from the base tiles after; `place-suburb` from z12 | follows; at z14 Mapy sets quarters larger | 741 |
+| City name close up | bold capitals to z14, regular from z15 | `place-city`, `CITY_LIGHT_Z` | follows | 741 |
 | State border | opaque light grey `#d1d4c3` band ~11 px at z14 with a dark `#64655b` dash-dot line ~1.5 px | `boundary-country`, `boundary-country-line` | follows | 596 |
 | Road edges far out | from z12 secondary roads edged olive `#ccbf35`, tertiary roads grey-brown `#b5ab92`, from z13 town streets `#c2b79b`, ~1 px a side; a secondary road 3.5 px of yellow at z13 | `ROAD_CASING_FAR`, `ROAD_CASING_EDGE_FAR`, `road-*-casing` colours | follows | 599 |
 | Paths, tracks, local trails | from z12 | road and trail layers | follows | |
