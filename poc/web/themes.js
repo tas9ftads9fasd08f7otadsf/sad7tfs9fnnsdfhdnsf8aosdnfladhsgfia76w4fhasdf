@@ -244,6 +244,7 @@ export const THEMES = {
     track: "#b09060",
     rail: "#454545",
     railHatch: "#ffffff",
+    tram: "#5b5b5b",
     ferry: "#8aa8c8",
     aerialway: "#8a8a8a",
     aerialwayCabin: "#ffffff",
@@ -394,6 +395,7 @@ export const THEMES = {
     rail: "#26263a",
     // v svetlej téme sú priečky biele; tmavý variant sa počíta od podkladu
     railHatch: "#65656f",
+    tram: "#8a8a94",
     ferry: "#3a4a66",
     aerialway: "#55556a",
     aerialwayCabin: "#1a1a22",
@@ -538,6 +540,7 @@ export const THEMES = {
     track: "#96703c",
     rail: "#42423a",
     railHatch: "#f4f1e4",
+    tram: "#5b5b52",
     ferry: "#5f93b5",
     aerialway: "#5a5a5a",
     aerialwayCabin: "#ffffff",
@@ -681,6 +684,7 @@ export const THEMES = {
     track: "#b58e6a",
     rail: "#5e5348",
     railHatch: "#fdf6ec",
+    tram: "#6e6358",
     ferry: "#8fb8a8",
     aerialway: "#a89c90",
     aerialwayCabin: "#f6efe4",
@@ -929,6 +933,7 @@ export const PALETTE_GROUPS = [
     keys: [
       ["rail", "Železnica"],
       ["railHatch", "Čiarkovanie železnice (svetlý diel)"],
+      ["tram", "Električka"],
       ["ferry", "Kompa"],
       ["aerialway", "Lanovka / vlek"],
       ["aerialwayCabin", "Čiarky v kabínkovej lanovke"],
@@ -1177,6 +1182,11 @@ const zwRoad = (stops) => [
   ["zoom"],
   ...stops.flatMap(([z, w]) => [z, ["*", w, RAMP_FACTOR]])
 ];
+
+/** Style zoom (Mapy's z16) trams show from, and the px between their two rails. */
+export const TRAM_MIN_Z = 15;
+export const TRAM_GAUGE = [[15, 1.4], [17, 1.8], [20, 6]];
+const IS_TRAM = ["==", ["coalesce", ["get", "subclass"], ""], "tram"];
 
 /** Lineárna interpolácia podľa zoomu. */
 const zl = (stops) => ["interpolate", ["linear"], ["zoom"], ...stops.flat()];
@@ -5120,7 +5130,7 @@ export function buildStyle({
       type: "line",
       "source-layer": "transportation",
       minzoom: 7,
-      filter: ["in", str("class"), ["literal", ["rail", "transit"]]],
+      filter: ["all", ["in", str("class"), ["literal", ["rail", "transit"]]], ["!", IS_TRAM]],
       paint: {
         "line-color": c.rail,
         "line-width": zw(railWidth)
@@ -5135,7 +5145,7 @@ export function buildStyle({
       "source-layer": "transportation",
       // až od z13: pod ním je čiara užšia než pixel
       minzoom: 13,
-      filter: ["in", str("class"), ["literal", ["rail", "transit"]]],
+      filter: ["all", ["in", str("class"), ["literal", ["rail", "transit"]]], ["!", IS_TRAM]],
       layout: { "line-cap": "butt" },
       paint: {
         "line-color": c.railHatch,
@@ -5147,6 +5157,15 @@ export function buildStyle({
     ["doprava", "Železnica – čiarkovanie", "line", { "line-color": "railHatch" }]
   );
   spolu("rail-bg");
+  // a tram runs in the street: two thin rails and faint ties, none before the houses show
+  const tram = (id, label, paint) => add(
+    { id, type: "line", "source-layer": "transportation", minzoom: TRAM_MIN_Z, filter: IS_TRAM,
+      layout: { "line-cap": "butt" }, paint: { "line-color": c.tram, ...paint } },
+    ["doprava", label, "line", { "line-color": "tram" }]
+  );
+  tram("tram", "Električka", { "line-width": 0.7, "line-gap-width": zw(TRAM_GAUGE) });
+  tram("tram-ties", "Električka – podvaly",
+    { "line-width": zw(TRAM_GAUGE.map(([z, w]) => [z, w + 2.4])), "line-dasharray": [0.14, 2.2], "line-opacity": 0.7 });
 
   // --- mosty (nad všetkým ostatným) ---
   roadPass("-bridge", " (most)", isBridge, { cap: "butt", casingKey: "bridgeCasing", shadow: true });
