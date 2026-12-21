@@ -21,7 +21,9 @@ def item(year, tile, *assets):
 
 
 def alti(year, tile):
-    return item(year, tile, f"swissalti3d_{year}_{tile}_0.5_2056_5728.tif", f"swissalti3d_{year}_{tile}_2_2056_5728.tif")
+    return item(
+        year, tile, f"swissalti3d_{year}_{tile}_0.5_2056_5728.tif", f"swissalti3d_{year}_{tile}_2_2056_5728.tif"
+    )
 
 
 class Api:
@@ -64,14 +66,20 @@ class Newest(unittest.TestCase):
 
     def test_only_the_finest_grid_is_taken(self):
         # 747 the 2 m twin and the xyz zips are left out
-        found = [(alti("2023", "2700-1100")["id"], {k: v["href"] for k, v in alti("2023", "2700-1100")["assets"].items()})]
-        self.assertEqual([n for n, _ in swiss.newest(found, "_0.5_2056_5728.tif")], ["swissalti3d_2023_2700-1100_0.5_2056_5728.tif"])
+        found = [
+            (alti("2023", "2700-1100")["id"], {k: v["href"] for k, v in alti("2023", "2700-1100")["assets"].items()})
+        ]
+        self.assertEqual(
+            [n for n, _ in swiss.newest(found, "_0.5_2056_5728.tif")], ["swissalti3d_2023_2700-1100_0.5_2056_5728.tif"]
+        )
 
     def test_a_newer_year_without_the_asset_keeps_the_older(self):
         # 747 a year published only at 2 m doesn't hide the tile's 0.5 m of an earlier year
         newer = item("2026", "2600-1200", "swissalti3d_2026_2600-1200_2_2056_5728.tif")
         found = [(i["id"], {k: v["href"] for k, v in i["assets"].items()}) for i in (alti("2022", "2600-1200"), newer)]
-        self.assertEqual([n for n, _ in swiss.newest(found, "_0.5_2056_5728.tif")], ["swissalti3d_2022_2600-1200_0.5_2056_5728.tif"])
+        self.assertEqual(
+            [n for n, _ in swiss.newest(found, "_0.5_2056_5728.tif")], ["swissalti3d_2022_2600-1200_0.5_2056_5728.tif"]
+        )
 
     def test_listed_twice_on_a_seam_is_kept_once(self):
         # 747 an item crossing two strips comes back from both
@@ -86,7 +94,10 @@ class Newest(unittest.TestCase):
 
     def test_sorted_by_name(self):
         # 747 the same listing always gives the same order, so runners share files alike
-        found = [(i["id"], {k: v["href"] for k, v in i["assets"].items()}) for i in (alti("2023", "2700-1100"), alti("2021", "2500-1100"))]
+        found = [
+            (i["id"], {k: v["href"] for k, v in i["assets"].items()})
+            for i in (alti("2023", "2700-1100"), alti("2021", "2500-1100"))
+        ]
         names = [n for n, _ in swiss.newest(found, "_0.5_2056_5728.tif")]
         self.assertEqual(names, sorted(names))
 
@@ -96,7 +107,10 @@ class Items(unittest.TestCase):
         # 747 the api gives 100 items a page and a next link until the last
         api = Api([[alti("2020", "2600-1200")], [alti("2021", "2601-1200")], [alti("2022", "2602-1200")]])
         got = swiss.items(COLL, (1, 2, 3, 4), api, sleep=lambda s: None)
-        self.assertEqual([i for i, _ in got], ["swissalti3d_2020_2600-1200", "swissalti3d_2021_2601-1200", "swissalti3d_2022_2602-1200"])
+        self.assertEqual(
+            [i for i, _ in got],
+            ["swissalti3d_2020_2600-1200", "swissalti3d_2021_2601-1200", "swissalti3d_2022_2602-1200"],
+        )
         self.assertIn("bbox=1%2C2%2C3%2C4", api.asked[0])
         self.assertIn("limit=100", api.asked[0])
 
