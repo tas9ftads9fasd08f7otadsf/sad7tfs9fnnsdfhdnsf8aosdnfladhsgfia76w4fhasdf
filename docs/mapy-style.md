@@ -5,6 +5,8 @@ The reference is the outdoor map's `256@2x` tile at Mapy zoom `z`; our style dra
 area at style zoom `z − 1` (the app shows style zoom). Zooms below are **Mapy's**; the style
 column is ours.
 
+What Mapy shows on each zoom, from the overview to the street: [mapy-zooms.md](mapy-zooms.md).
+
 How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring.md](coloring.md).
 
 ## Places to compare
