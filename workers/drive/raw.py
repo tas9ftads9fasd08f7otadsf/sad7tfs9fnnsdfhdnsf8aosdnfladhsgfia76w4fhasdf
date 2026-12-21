@@ -39,6 +39,7 @@ austria = load("drive_austria", "austria.py")
 czech = load("drive_czech", "czech.py")
 poland = load("drive_poland", "poland.py")
 italy = load("drive_italy", "italy.py")
+swiss = load("drive_swiss", "swiss.py")
 
 
 @dataclass(frozen=True)
@@ -164,6 +165,33 @@ SOURCES = (
         # a run of ~100 sheets ends in under half an hour, so a failure costs little
         stream_bytes=6_000_000_000,
         # ČÚZK serves a connection at ~0.5 MB/s, but many of them at once
+        streams=16,
+    ),
+    Source(
+        "switzerland",
+        "Switzerland · swisstopo swissALTI3D 0.5 m",
+        "Switzerland",
+        ("swissALTI3D 0.5 m",),
+        lambda: swiss.files(swiss.ALTI),
+        25_000_000,
+        800_000_000_000,
+        "swisstopo swissALTI3D 0.5 m, the newest year of each 1 km tile, EPSG:2056, free (© swisstopo)",
+        # one runner (not "(aerial)" nor a grid); swisstopo's cdn is fast, so a run takes ~2 300 tiles
+        stream_bytes=40_000_000_000,
+        streams=16,
+    ),
+    Source(
+        "switzerland-aerial",
+        "Switzerland · swisstopo SWISSIMAGE 10 cm (aerial)",
+        "Switzerland",
+        ("SWISSIMAGE 10 cm",),
+        lambda: swiss.files(swiss.IMAGE),
+        100_000_000,
+        2_800_000_000_000,
+        "swisstopo SWISSIMAGE 10 cm, the newest flight of each 1 km tile, EPSG:2056, free (© swisstopo)",
+        kind="aerial",
+        # ~62 MB tiles, ~320 a runner, `parallel` runners
+        stream_bytes=20_000_000_000,
         streams=16,
     ),
 )
