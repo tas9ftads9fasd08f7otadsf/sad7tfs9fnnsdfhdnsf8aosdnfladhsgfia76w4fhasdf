@@ -40,6 +40,8 @@ booking. Each repo's own rules follow.
 - Synced files (`CLAUDE.md`, `.claude/`, `tools/ready/` but `custom/`) change only in configs,
   never riding along: book a configs PR and name it in your PR's `Before ready:`. Its sync PR
   (`chore/sync-configs`) brings the change and merges itself once its ready passes.
+  When GitHub's billing stops the sync workflow, run it by hand for the repos you reach:
+  `tools/sync.py <repo> --apply --ready` in configs.
 - Watch the open PRs (`ready.py --others`): on starting, before ready, when blocked, half-hourly.
 - A plan's steps are `<ABC>-<NNN><C|M>`, its code unique across the ten repos (`WORKFLOW.md`).
 
