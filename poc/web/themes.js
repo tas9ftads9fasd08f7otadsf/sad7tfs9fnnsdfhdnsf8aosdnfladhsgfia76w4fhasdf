@@ -3707,6 +3707,12 @@ export function ferrataGrade(scale) {
 // top, right, bottom, left around the number: Mapy's box is 25 × 16 px around "503"
 export const SHIELD_PADDING = [1, 3, 1, 3];
 
+/** OSM joins two numbers of one road as "2;61"; a shield holds the first. */
+export const FIRST_REF = ["let", "ref", ["to-string", ["get", "ref"]],
+  ["case", ["in", ";", ["var", "ref"]],
+    ["slice", ["var", "ref"], 0, ["index-of", ";", ["var", "ref"]]],
+    ["var", "ref"]]];
+
 /** Spacing of national road numbers along a road, by zoom. */
 export const SHIELD_SPACING = [[7, 260], [12, 290], [16, 350]];
 /** E-road numbers: far enough apart to fall between the national ones. */
@@ -6616,7 +6622,7 @@ export function buildStyle({
           // číslo cesty je značka – má sa dať prečítať kdekoľvek na nej
           // 605 a wider spacing puts the E-road number between the national ones, as on Mapy
           "symbol-spacing": network ? zl(EURO_SHIELD_SPACING) : zl(SHIELD_SPACING),
-          "text-field": network ? routeRef(network) : ["get", "ref"],
+          "text-field": network ? routeRef(network) : FIRST_REF,
           "text-font": BOLD,
           "text-size": zl([[7, 9], [12, 10], [16, 12]]),
           "text-rotation-alignment": "viewport",
