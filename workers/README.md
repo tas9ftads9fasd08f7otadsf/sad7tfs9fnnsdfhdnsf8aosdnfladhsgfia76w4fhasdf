@@ -1776,11 +1776,17 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Italy · Trentino and South Tyrol → 1 m grid | 13 buniek 50 km v EPSG:3035, `IT_DTM_CRS3035RES50000mN…E….tif`; Trentino 0,5 m (CC BY 4.0), Južné Tirolsko 2,5 m a 0,5 m v obciach (CC0) | `<koreň>/Italy/DTM 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Austria · BEV orthophoto 20 cm (aerial) | 32 mozaík RGB (GeoTIFF, JPEG v dlaždiciach) po 4–27 GB, najnovší let každého bloku 2021–2024, EPSG:31254–31256, CC BY 4.0, ~490 GB | `<koreň snímok>/Austria/BEV DOP 20 cm/` | ≤ 80 GB, prúdom |
 | Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 6 GB (~100 listov) na runner, 16 prúdov, `parallel` runnerov |
+| Switzerland · swisstopo swissALTI3D 0.5 m | ~43 600 dlaždíc 1 km (COG), z každej najnovší rok 2019–2026, EPSG:2056, voľne (© swisstopo), ~760 GB | `<koreň>/Switzerland/swissALTI3D 0.5 m/` | ≤ 40 GB, 16 prúdov, jeden runner |
+| Switzerland · swisstopo SWISSIMAGE 10 cm (aerial) | ~42 700 dlaždíc 1 km (COG), z každej najnovší let 2017–2026, EPSG:2056, voľne (© swisstopo), ~2,7 TB | `<koreň snímok>/Switzerland/SWISSIMAGE 10 cm/` | ≤ 20 GB (~320 dlaždíc) na runner, 16 prúdov, `parallel` runnerov |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
 0,5 m), z každého najnovšia verzia; zoznam dáva WFS skorowidz GUGiK, každý
 rok vlastná vrstva.
+
+Zo Švajčiarska najjemnejšie mriežky swisstopo zo STAC API (`data.geo.admin.ch`):
+swissALTI3D 0,5 m a SWISSIMAGE 10 cm; každá dlaždica má položku za každý rok, berie sa
+najnovší, ktorý ten súbor má. Zoznam ide po 24 pásoch naraz, ~2,5 min.
 
 Z Talianska len dve provincie, ktoré dávajú celé územie na stiahnutie
 skriptom (rozbor: `docs/italy-lidar.md`). Trentino: 25 201 listov ASCII
