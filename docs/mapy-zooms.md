@@ -26,7 +26,7 @@ What is new on each zoom; what a zoom shows stays on the next unless said.
 | z13 | contours; every street; quarters and suburbs; airports; exits with a sign; cycle route numbers | one or two quarters; caves named, one zoom early; `2;61` in one shield | 740, 741, 743, 744 |
 | z14 | paths and tracks dashed; heights on contours; valleys; caves; CHKO name along the band; reserves ticked | springs named; paths follow | 744 |
 | z15 | localities; every track of a rail yard; galleries, palaces and churches named; the city's name no longer bold; closed paths | fountains named, one zoom early; city bold; one line for a rail yard | 741, 744, to do |
-| z16 | trams as two thin rails; street and square names; fences; fountains; one-way arrows; memorials as small dark icons | trams as a wide railway band from z14; one-way arrows from z17 | 742, to do |
+| z16 | trams as two thin rails; street and square names; fences; fountains; one-way arrows; memorials as small dark icons | trams as a wide railway band from z15; one-way arrows from z17 | 742, to do |
 | z17 | traffic lights; schools and faculties named | no traffic lights | to do |
 | z18 | house numbers; shops and restaurants | the same | |
 
