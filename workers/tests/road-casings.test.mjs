@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  buildStyle, normalizeOverrides, ROAD_DEFS, ROAD_CASING_FROM_Z, ROAD_CASING_EDGE_FAR, roadCasingFromZ
+  buildStyle, normalizeOverrides, ROAD_DEFS, ROAD_CASING_FROM_Z, ROAD_CASING_EDGE_FAR, roadCasingFromZ,
+  ROAD_OVERVIEW_EDGE, ROAD_OVERVIEW_ZOOMS
 } from "../../poc/web/themes.js";
 
 const saved = JSON.parse(readFileSync(new URL("../../poc/web/style-overrides.json", import.meta.url)));
@@ -51,19 +52,23 @@ test("road borders are Mapy's width from z13 up", () => {
 
 // 519 below its edge zoom the casing is paper-coloured; wider, it would rub out what lies beside
 // 599 the zoom is per class now: Mapy edges secondary and tertiary roads from z12, streets from z13
+// 739 the main roads have an edge of their own on the overview
 test("below a class's edge zoom the border keeps its former width", () => {
   for (const [id, , , , , widths, extra] of ROAD_DEFS) {
     if (!MAPY[id]) continue;
     const casing = stops(byId(`road-${id}-casing`).paint["line-width"]);
-    for (const [z, w] of widths.filter(([z]) => z < roadCasingFromZ(id))) {
+    const [from, to] = ROAD_OVERVIEW_ZOOMS;
+    const overview = (z) => ROAD_OVERVIEW_EDGE[id] && z >= from && z <= to;
+    for (const [z, w] of widths.filter(([z]) => z < roadCasingFromZ(id) && !overview(z))) {
       assert.ok(Math.abs(casing[z] - (w + extra)) < 1e-9, `${id} z${z}`);
     }
   }
 });
 
+// 739 secondary roads have their edge from z9 on, two zooms before the others
 // 599 far out our casings were paper-coloured, so roads lost Mapy's thin grey and olive edges
 test("far out secondary, tertiary and minor roads have Mapy's thin coloured edge", () => {
-  const want = { secondary: [11, "#cbbf36"], tertiary: [11, "#b5ab92"], minor: [12, "#c2b79b"] };
+  const want = { secondary: [9, "#cbbf36"], tertiary: [11, "#b5ab92"], minor: [12, "#c2b79b"] };
   for (const [id, [from, colour]] of Object.entries(want)) {
     assert.equal(roadCasingFromZ(id), from, id);
     const line = byId(`road-${id}-casing`);

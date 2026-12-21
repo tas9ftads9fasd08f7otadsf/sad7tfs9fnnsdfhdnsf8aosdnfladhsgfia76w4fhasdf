@@ -83,6 +83,8 @@ export const FENCE_MIN_Z = 15;
 const NEVER_Z = 25;
 /** Style zoom (Mapy's z12) where the default map adds paths, local trails and minor peaks. */
 export const OVERVIEW_DETAIL_Z = 11;
+/** Style zoom (Mapy's z11) from which the default map draws railways. */
+export const RAIL_MIN_Z = 10;
 /**
  * Značky trás (biely či žltý štvorec s farebným pásom). Vlastný vzor preto,
  * že pravidlá, ktoré púšťajú PÁSIKY nižšie („trasy vidieť už z prehľadu"),
@@ -140,6 +142,8 @@ export const MAP_TYPES = [
       // v themes.js a v contours-rocks/rocks.yml, a tie dve sa musia rovnať.
       // the overview stays as light as Mapy's: paths, tracks and local trails from its z12
       { match: { id: "road-path" }, minzoom: OVERVIEW_DETAIL_Z },
+      // Mapy draws no railway below its z11, where only roads lead the eye
+      { match: { id: ["rail-bg", "rail-hatch"] }, minzoomFloor: RAIL_MIN_Z },
       { match: { id: "road-track" }, minzoom: OVERVIEW_DETAIL_Z },
       { match: { id: "road-cycleway" }, minzoom: 11 },
       { match: { id: "road-footway" }, minzoom: 12 },
