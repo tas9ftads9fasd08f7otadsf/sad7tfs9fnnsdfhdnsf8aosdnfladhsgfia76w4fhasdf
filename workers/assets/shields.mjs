@@ -6,7 +6,7 @@
  */
 import { bakeIntoSprite } from "../lib/sprite-bake.mjs";
 import { SHIELD_SHAPES, renderShield } from "../../poc/web/shields.js";
-import { THEMES, SHIELD_DEFS } from "../../poc/web/themes.js";
+import { THEMES, SHIELD_DEFS, EXIT_SHIELD } from "../../poc/web/themes.js";
 
 /**
  * Shield names baked here: shape × road class × theme – coloured images, not SDF.
@@ -24,6 +24,15 @@ function shields() {
         });
       }
     }
+  }
+  const exit = SHIELD_SHAPES.find((s) => s.id === EXIT_SHIELD.shape);
+  for (const [themeKey, theme] of Object.entries(THEMES)) {
+    const color = theme[EXIT_SHIELD.colorKey];
+    out.push({
+      name: `${exit.id}-${EXIT_SHIELD.id}-${themeKey}`,
+      shape: exit,
+      colors: { field: color, ring: color }
+    });
   }
   return out;
 }

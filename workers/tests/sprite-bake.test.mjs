@@ -11,7 +11,7 @@ import { makeSdfSprite } from "./fixtures.mjs";
 import { ARROW_PREFIX } from "../../poc/web/arrows.js";
 import { MARK_PREFIX, markImages } from "../../poc/web/marks.js";
 import { routeShieldRecipes } from "../../poc/web/route-shields.js";
-import { CUSTOM_ICON_PREFIX, THEMES, SHIELD_DEFS } from "../../poc/web/themes.js";
+import { CUSTOM_ICON_PREFIX, THEMES, SHIELD_DEFS, EXIT_SHIELD } from "../../poc/web/themes.js";
 import { SHIELD_SHAPES } from "../../poc/web/shields.js";
 
 const ASSETS = fileURLToPath(new URL("../assets/", import.meta.url));
@@ -101,6 +101,8 @@ test("arrows.mjs bakes SDF arrows, at both ratios", () => {
 test("shields.mjs bakes stretchable coloured shields", () => {
   const want = new Set(SHIELD_SHAPES.flatMap((shape) => SHIELD_DEFS.flatMap(([id]) =>
     Object.keys(THEMES).map((theme) => `${shape.id}-${id}-${theme}`))));
+  // 740 the pill under a motorway exit's number
+  for (const theme of Object.keys(THEMES)) want.add(`${EXIT_SHIELD.shape}-${EXIT_SHIELD.id}-${theme}`);
   checkBaker("shields.mjs", (n) => want.has(n));
   withSprite((base, names) => {
     run("shields.mjs", `--sprite=${base}`);

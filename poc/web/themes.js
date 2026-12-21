@@ -289,6 +289,7 @@ export const THEMES = {
     roadProposed: "#b0a48c",
     shieldMotorway: "#ba1e10",
     shieldEuro: "#008c27",
+    shieldExit: "#585858",
     shieldPrimary: "#4a7fc1",
     shieldSecondary: "#4a7fc1",
     shieldText: "#ffffff",
@@ -438,6 +439,7 @@ export const THEMES = {
     roadProposed: "#585044",
     shieldMotorway: "#d63a2a",
     shieldEuro: "#1fa544",
+    shieldExit: "#55545a",
     shieldPrimary: "#3a6fb5",
     shieldSecondary: "#e9e9f2",
     shieldText: "#f2f2f8",
@@ -583,6 +585,7 @@ export const THEMES = {
     roadProposed: "#a89878",
     shieldMotorway: "#b31d10",
     shieldEuro: "#00821f",
+    shieldExit: "#585858",
     shieldPrimary: "#1a56a0",
     shieldSecondary: "#fffaf0",
     shieldText: "#fffaf0",
@@ -727,6 +730,7 @@ export const THEMES = {
     roadProposed: "#b4a488",
     shieldMotorway: "#a83428",
     shieldEuro: "#3f7a48",
+    shieldExit: "#5e5850",
     shieldPrimary: "#4a6fa0",
     shieldSecondary: "#fffdf8",
     shieldText: "#fffdf8",
@@ -885,6 +889,7 @@ export const PALETTE_GROUPS = [
       // výplne ciest sú svetlé, takže farba čiary sa použiť nedá
       ["shieldMotorway", "Štítok D a R"],
       ["shieldEuro", "Štítok E-cesty (E75)"],
+      ["shieldExit", "Číslo výjazdu z diaľnice"],
       ["shieldPrimary", "Štítok cesty I. triedy"],
       ["shieldSecondary", "Štítok cesty II./III. triedy"],
       ["shieldText", "Číslo na farebnom štítku"],
@@ -3759,6 +3764,9 @@ export const ALPINE_PATH_HALO = [[14, 3], [16, 4], [20, 9.5]];
 /** Light on 3D buildings: walls come out Mapy's soft `#bfb8a9` edge, not a dark band. */
 export const BUILDING_LIGHT = 0.15;
 
+/** A motorway exit's number: a pill of one colour, from Mapy's z11. */
+export const EXIT_SHIELD = { id: "exit", shape: "shield-round", colorKey: "shieldExit", minzoom: 10 };
+
 export const SHIELD_DEFS = [
   // 605 first in the list, so placed last: an E 575 shield took R7's place, Mapy shows both
   // európska cesta je iné číslo než národné, nie jeho náhrada – kreslia sa
@@ -6615,6 +6623,37 @@ export function buildStyle({
     for (const [v, siete] of skupiny) vetvy.push(siete, v);
     return ["let", "net", networkExpr(euro), ["match", ["var", "net"], ...vetvy, fallback]];
   };
+
+  // before the road numbers in the list, so those are placed first where the two meet
+  {
+    const image = `${EXIT_SHIELD.shape}-${EXIT_SHIELD.id}-${theme}`;
+    const icon = hasIcon(image);
+    add(
+      {
+        id: `road-shield-${EXIT_SHIELD.id}`,
+        type: "symbol",
+        "source-layer": "transportation_name",
+        minzoom: EXIT_SHIELD.minzoom,
+        filter: ["all", ["==", ["geometry-type"], "Point"],
+          ["==", ["get", "subclass"], "junction"], ["has", "ref"]],
+        layout: {
+          "text-field": ["get", "ref"],
+          "text-font": BOLD,
+          "text-size": zl([[10, 9.5], [16, 11]]),
+          // each direction has its own junction point; one number is enough
+          "text-padding": 4,
+          "icon-padding": 4,
+          ...(icon ? { "icon-image": image, "icon-text-fit": "both", "icon-text-fit-padding": [-1, 1, -1, 1] } : {})
+        },
+        paint: {
+          "text-color": c.shieldText,
+          ...(icon ? {} : { "text-halo-color": c[EXIT_SHIELD.colorKey], "text-halo-width": 2.5 })
+        }
+      },
+      ["popisky", "Čísla výjazdov z diaľnice", "text",
+        { "text-color": "shieldText", ...(icon ? {} : { "text-halo-color": EXIT_SHIELD.colorKey }) }]
+    );
+  }
 
   for (const [id, label, classes, colorKey, mz, shapeId, textKey, borderKey, network]
        of SHIELD_DEFS) {
