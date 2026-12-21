@@ -162,6 +162,13 @@ def render(conf, bbox, minzoom, maxzoom, cache, wanted, rings, tile_range, env=N
     log(f"z{minzoom}–z{maxzoom - 1}: {made} tiles from their children")
 
 
+def scratch(cache):
+    """A temporary folder beside the cache, whose parent a fresh runner has yet to make."""
+    parent = os.path.dirname(os.path.abspath(cache))
+    os.makedirs(parent, exist_ok=True)
+    return tempfile.TemporaryDirectory(dir=parent)
+
+
 def warp(conf, bbox, maxzoom, cache, rings, tile_range, env=None):
     """The box at `maxzoom` warped from the mosaics on Drive, through the shim, into the cache."""
     serve = _load("drive_serve", os.path.join(_DRIVE, "serve.py"))
@@ -199,7 +206,7 @@ def warp(conf, bbox, maxzoom, cache, rings, tile_range, env=None):
     x0, y0, x1, y1 = tile_range(bbox, maxzoom)
     res = resolution(maxzoom)
     t0 = time.time()
-    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(cache)) or ".") as tmp:
+    with scratch(cache) as tmp:
         out = os.path.join(tmp, "warp.mbtiles")
         run(
             [

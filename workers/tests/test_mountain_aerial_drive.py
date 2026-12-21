@@ -129,6 +129,27 @@ class AerialDrive(unittest.TestCase):
             drive.render({"drive": ["Austria"]}, BOX, 2, 3, cache, [(3, 2, 2)], None, aerial.tile_range)
         warp.assert_called_once()
 
+    def test_a_fresh_runner_has_no_cache_folder(self):
+        # 738 karwendel-west crashed: mkdtemp beside aerial-cache/summer before aerial-cache existed
+        cache = os.path.join(self.tmp, "aerial-cache", "summer")
+        with drive.scratch(cache) as tmp:
+            self.assertEqual(os.path.dirname(tmp), os.path.join(self.tmp, "aerial-cache"))
+        self.assertFalse(os.path.exists(tmp))
+        self.assertFalse(os.path.exists(cache))
+
+    def test_an_existing_cache_folder_is_kept(self):
+        # 738 a second run finds the folder and its tiles there
+        cache = os.path.join(self.tmp, "aerial-cache", "summer")
+        os.makedirs(cache)
+        with drive.scratch(cache):
+            pass
+        self.assertTrue(os.path.isdir(cache))
+
+    def test_a_bare_cache_name_sits_in_the_working_folder(self):
+        # 738 a cache given without a folder still has a parent to make the scratch in
+        with mock.patch("os.getcwd", return_value=self.tmp), drive.scratch("cache") as tmp:
+            self.assertEqual(os.path.dirname(tmp), self.tmp)
+
     def test_without_the_root_folder_it_stops(self):
         # 735 the drive folder of aerial photos is a variable of the job
         with mock.patch.dict(os.environ, {drive.ROOT_ENV: ""}), self.assertRaises(SystemExit) as cm:
