@@ -84,6 +84,6 @@ test("a CHKO's name is large far out and makes way for a peak", { skip: !spec &&
     .value.evaluate({ zoom: 10 }, { type: 1, properties: { class: "conservation", name } });
   assert.equal(size("Chránená krajinná oblasť Malé Karpaty"), 14);
   assert.equal(size("Abrod"), 10);
-  assert.ok(layout["text-variable-anchor"].length > 1);
+  assert.equal(layout["text-variable-anchor"].length, 9, "the diagonals too: peaks took all five straight places");
   assert.equal(byId("park-area-name").layout["text-variable-anchor"], undefined);
 });

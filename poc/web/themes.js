@@ -6255,7 +6255,8 @@ export function buildStyle({
         // far out one point stands for the whole area, so its name moves aside for a peak
         ...(geometry === "Point"
           ? { "text-padding": 4, "text-radial-offset": 2,
-              "text-variable-anchor": ["center", "left", "bottom", "top", "right"] }
+              "text-variable-anchor": ["center", "left", "bottom", "top", "right",
+                "top-left", "bottom-left", "top-right", "bottom-right"] }
           : { "text-padding": 24 })
       },
       paint: {
