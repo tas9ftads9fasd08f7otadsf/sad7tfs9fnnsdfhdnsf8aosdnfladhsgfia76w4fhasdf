@@ -49,10 +49,22 @@ class RangeKeyTests(unittest.TestCase):
             ("a sub-region", "AT-07-12", 0),
             # 734 karwendel west is a micro-region's half
             ("a sub-region's half", "AT-07-04-01", 0),
-            ("four levels", "AT-07-04-01-01", 1),
+            # 755 every shape on the EAWS list
+            ("four levels", "AT-02-01-02-01", 0),
+            ("one digit", "RO-1", 0),
+            ("three digits", "UA-001", 0),
+            ("four digits", "CH-1111", 0),
+            ("letters", "ES-CT-L-04", 0),
+            ("letters between numbers", "IT-32-BZ-01-01", 0),
+            ("mixed case", "IT-MeteoMont-01-1", 0),
+            ("a digit on the country", "SI2", 0),
+            ("a whole country", "LI", 0),
             ("lower case", "sk-01", 1),
-            ("no number", "SK", 1),
-            ("three digits", "SK-001", 1),
+            ("a lower case group", "AT-ty", 1),
+            ("an empty group", "AT--07", 1),
+            ("a dash at the end", "AT-07-", 1),
+            ("an underscore", "AT_07", 1),
+            ("a three-letter country", "AUT-07", 1),
             ("none", None, 0),
         ]
         for name, eaws, want in cases:
