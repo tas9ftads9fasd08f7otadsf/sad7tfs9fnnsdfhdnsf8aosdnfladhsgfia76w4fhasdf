@@ -3767,6 +3767,9 @@ export const FIRST_REF = ["let", "ref", ["to-string", ["get", "ref"]],
   ["case", ["in", ";", ["var", "ref"]],
     ["slice", ["var", "ref"], 0, ["index-of", ";", ["var", "ref"]]],
     ["var", "ref"]]];
+// a slip road drawn as a trunk carries the number of the ordinary road it leads to
+const PLAIN_TRUNK = ["all", ["==", str("class"), "trunk"], ["!", ["has", "route_1_network"]],
+  ["in", ["slice", ["to-string", ["coalesce", ["get", "ref"], ""]], 0, 1], ["literal", [..."0123456789"]]]];
 
 /** Spacing of national road numbers along a road, by zoom. */
 export const SHIELD_SPACING = [[7, 260], [12, 290], [16, 350]];
@@ -6723,7 +6726,9 @@ export function buildStyle({
           : [
               "all",
               ["has", "ref"],
-              ["in", str("class"), ["literal", classes]],
+              id === "motorway" ? ["all", ["in", str("class"), ["literal", classes]], ["!", PLAIN_TRUNK]]
+                : id === "primary" ? ["any", ["in", str("class"), ["literal", classes]], PLAIN_TRUNK]
+                  : ["in", str("class"), ["literal", classes]],
               // `subclass: junction` je mimoúrovňová križovatka a jej `ref` je
               // číslo výjazdu, nie cesty
               ["!=", ["get", "subclass"], "junction"]
