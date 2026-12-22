@@ -3243,6 +3243,21 @@ pridania: plán `AWW` v configs
 po kontinentoch plán `AVK`
 ([`plans/maptiles/AVK-avalanche-continents.md`](https://github.com/nakedearth-maps/configs/blob/master/plans/maptiles/AVK-avalanche-continents.md)).
 
+Obrysy po kontinentoch (`regions.py --continents`, týždenný beh `avalanche-regions.yml`):
+jedna požiadavka na archív `public/micro-regions` z GitLabu EAWS a všetky súbory
+`avalanche-regions/*_micro-regions.geojson.json` (služby aj ručne nakreslené); pri rovnakom
+`id` vyhrá vlastný obrys služby a beh vypíše `::warning::`. Vynechá prvky ukončené pred viac
+ako rokom, zriedi na 0,0002° so zachovaním topológie (`shapely`), súradnice na 5 miest. Kontinent
+regiónu dá jeho krajina (prvé dve písmená `id`) podľa
+[`config/continents.json`](../config/continents.json) cez `continent_of()` v
+[`continents.py`](avalanche/continents.py); neznáma krajina je `::error::` a nezapíše sa nič.
+Výsledok je `avalanche/<kontinent>/regions.geojson.json` (prvok na riadok, podľa `id` a
+`start_date`) a `avalanche/index.json` pre kontinenty so službou v
+`config/avalanche-bulletins.json`: `version`, `generatedAt` a v `continents` `key`, `countries`,
+`providers` (`name`, `website`, `licence`), `regions` (počet platných) a `outlines` (`path` od
+`avalanche/`, `size`, `sha256`). Kontinent, ktorému ubudne viac ako 10 % platných regiónov,
+ostane, ako bol, a beh skončí chybou. Zmena len času súbor neprepíše.
+
 USA číta zdroj `us-avalanche-org` (`nac-json`) z jediného opísaného API avalanche.org,
 `api.avalanche.org/v2/public/products/map-layer`: GeoJSON so zónami 29 centier, pri
 každej najvyšší stupeň dňa (`danger_level` 1–5, −1 „no rating“ je `no_rating`), vydanie
@@ -3300,6 +3315,13 @@ s `generatedAt`, `languages`, `sources` (čo každé stiahnutie urobilo) a `dupl
 sú – aplikácia si berie EAWS obrysy sama. Commit sa urobí, len keď sa zmenilo viac
 než `generatedAt`. Beh vypíše každé stiahnutie (veľkosť, čas, pokusy) a súhrn
 s tabuľkou zdrojov a bulletinov.
+
+Po kontinentoch píše `collect.py` aj `avalanche/<kontinent>/bulletin.json`: tá istá schéma v1
+s `continent`, len zdroje, duplicity a bulletiny kontinentu (krajina regiónu podľa
+[`config/continents.json`](../config/continents.json); bulletin s regiónmi na dvoch ide do
+oboch). Súbor má každý kontinent z `avalanche/index.json` a každý, kde je zdroj, aj mimo
+sezóny s prázdnym zoznamom. Región s neznámou krajinou je `::error::` v behu; do súboru
+kontinentu nejde, v `bulletin.json` ostáva. Súhrn behu má tabuľku po kontinentoch.
 
 ### Základná mapa sveta (`Mapa · Build svet`)
 

@@ -7,22 +7,43 @@ each service in OUTLINES
   → a region redrawn or gone ends on the day, a new drawing starts on it
   → written only when an outline changed
 
-python3 workers/avalanche/regions.py [--out=avalanche-regions] [--today=YYYY-MM-DD]
+--continents: then every provider's outlines, one file a continent
+  → the EAWS repository's archive and the files above     an own outline beats EAWS on an id
+  → ended over a year ago left out, thinned to ~20 m
+  → avalanche/<continent>/regions.geojson.json and avalanche/index.json, for continents
+    with a bulletin service; one losing over 10 % of its regions is left as it was
+
+python3 workers/avalanche/regions.py [--continents] [--out=…] [--avalanche=…] [--today=YYYY-MM-DD]
 """
 
 import argparse
 import datetime
+import glob
+import hashlib
+import io
 import json
 import os
+import re
 import sys
+import tarfile
 
 from collect import Fetcher, log
+from continents import UnknownCountry, continent_of, continents
 from mapped import NZAA_REGIONS, nac_region, nzaa_region
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # a region seen for the first time was drawn on a day we cannot know
 FIRST = "2000-01-01"
 DIGITS = 6
+# one request for the whole folder: GitLab limits file by file after about thirty
+EAWS_ARCHIVE = (
+    "https://gitlab.com/eaws/eaws-regions/-/archive/master/eaws-regions-master.tar.gz?path=public/micro-regions"
+)
+EAWS_MEMBER = re.compile(r"/public/micro-regions/[^/]+_micro-regions\.geojson\.json$")
+# degrees, about 20 m: the app thins to that anyway
+TOLERANCE = 0.0002
+PLACES = 5
+MOST_LOST = 0.1
 
 
 class RegionsError(Exception):
@@ -177,17 +198,243 @@ def update(file, service, out, fetch, today):
     return True
 
 
+def eaws_features(data):
+    """Every feature of the EAWS archive's outline files."""
+    found = []
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+            for member in sorted(archive.getmembers(), key=lambda m: m.name):
+                if member.isfile() and EAWS_MEMBER.search(member.name):
+                    found += json.load(archive.extractfile(member))["features"]
+    except (tarfile.TarError, EOFError, KeyError, TypeError) as exc:
+        raise RegionsError(f"not the EAWS archive: {exc!r}") from exc
+    if not found:
+        raise RegionsError("the archive holds no outline")
+    return found
+
+
+def own_features(folder):
+    """Every feature of the outlines kept in the repo, written by a service or drawn by hand."""
+    paths = sorted(glob.glob(path_of(folder, "*")))
+    return [feature for path in paths for feature in existing(path)]
+
+
+def combined(eaws, own):
+    """Both sets; where they share an id, the service's own outline is the only one."""
+    mine = {f["properties"]["id"] for f in own}
+    for rid in sorted(mine & {f["properties"].get("id") for f in eaws}):
+        log(f"::warning::avalanche region {rid}: in EAWS and drawn by its service, the service's kept")
+    return own + [f for f in eaws if f["properties"].get("id") not in mine]
+
+
+def year_before(today):
+    day = datetime.date.fromisoformat(today)
+    try:
+        return day.replace(year=day.year - 1).isoformat()
+    except ValueError:
+        return day.replace(year=day.year - 1, day=28).isoformat()
+
+
+def recent(features, today):
+    """Without the features that ended over a year ago, whose bulletins the app no longer gets."""
+    cut = year_before(today)
+    return [f for f in features if not f["properties"].get("end_date") or f["properties"]["end_date"] >= cut]
+
+
+def current_ids(features, today):
+    return {
+        f["properties"]["id"]
+        for f in features
+        if not f["properties"].get("end_date") or f["properties"]["end_date"] > today
+    }
+
+
+def _ring(points):
+    out = []
+    for x, y in points:
+        point = [round(x, PLACES), round(y, PLACES)]
+        if not out or out[-1] != point:
+            out.append(point)
+    return out
+
+
+def _rounded(polygons):
+    out = []
+    for polygon in polygons:
+        rings = [_ring(ring) for ring in polygon]
+        if rings and len(rings[0]) >= 4:
+            out.append([rings[0]] + [ring for ring in rings[1:] if len(ring) >= 4])
+    return out
+
+
+def thinned(geometry):
+    """A MultiPolygon thinned without breaking a ring or losing a hole, to PLACES decimals; else None."""
+    # only the weekly run installs it
+    from shapely.geometry import mapping, shape  # noqa: PLC0415
+
+    whole = multipolygon(geometry)
+    if not whole:
+        return None
+    thin = multipolygon(mapping(shape(whole).simplify(TOLERANCE, preserve_topology=True)))
+    polygons = _rounded((thin or whole)["coordinates"]) or _rounded(whole["coordinates"])
+    return {"type": "MultiPolygon", "coordinates": polygons} if polygons else None
+
+
+def published(feature):
+    """The feature as the continent's file holds it, or None without an id and a polygon."""
+    props = feature.get("properties") or {}
+    geometry = thinned(feature.get("geometry"))
+    if not isinstance(props.get("id"), str) or not geometry:
+        log(f"::warning::avalanche region {props.get('id')}: no id or no polygon, left out")
+        return None
+    kept = {key: props.get(key) for key in ("id", "start_date", "end_date")}
+    return {"type": "Feature", "properties": kept, "geometry": geometry}
+
+
+def by_continent(features):
+    found = {}
+    for feature in features:
+        found.setdefault(continent_of(feature["properties"]["id"]), []).append(feature)
+    for held in found.values():
+        held.sort(key=lambda f: (f["properties"]["id"], f["properties"]["start_date"] or ""))
+    return found
+
+
+def served(sources):
+    """Each continent with a bulletin service: its countries and providers."""
+    found = {}
+    for source in sources:
+        provider = {
+            "name": source["provider"],
+            "website": source.get("website"),
+            "licence": source.get("licence"),
+        }
+        for country in source["countries"]:
+            held = found.setdefault(continent_of(country), {"countries": set(), "providers": []})
+            held["countries"].add(country)
+            if provider not in held["providers"]:
+                held["providers"].append(provider)
+    return {
+        key: {
+            "countries": sorted(found[key]["countries"]),
+            "providers": sorted(found[key]["providers"], key=lambda p: p["name"]),
+        }
+        for key in continents()
+        if key in found
+    }
+
+
+def write_if_changed(path, text):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
+
+
+def continent_file(folder, key):
+    return os.path.join(folder, key, "regions.geojson.json")
+
+
+def write_index(folder, services, today, now):
+    """`index.json` from the files on disk, so a continent left as it was keeps its sha256."""
+    entries = []
+    for key, service in services.items():
+        path = continent_file(folder, key)
+        if not os.path.exists(path):
+            continue
+        with open(path, "rb") as f:
+            data = f.read()
+        entries.append(
+            {
+                "key": key,
+                **service,
+                "regions": len(current_ids(json.loads(data)["features"], today)),
+                "outlines": {
+                    "path": f"{key}/regions.geojson.json",
+                    "size": len(data),
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                },
+            }
+        )
+    path = os.path.join(folder, "index.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            before = json.load(f)
+        if before.get("continents") == entries:
+            return False
+    index = {"version": 1, "generatedAt": now, "continents": entries}
+    return write_if_changed(path, json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+
+
+def publish(features, sources, folder, today, now):
+    """Write each served continent's outlines and the index; its rows, and whether all were written."""
+    services = served(sources)
+    found = by_continent([p for p in map(published, recent(features, today)) if p])
+    rows, sound = [], True
+    for key in services:
+        path = continent_file(folder, key)
+        before = current_ids(existing(path), today)
+        after = current_ids(found.get(key, []), today)
+        if before and len(before) - len(after) > MOST_LOST * len(before):
+            log(f"::error::avalanche regions {key}: {len(before)} → {len(after)} regions, file left as it was")
+            sound = False
+            after = before
+        else:
+            write_if_changed(path, dumps(found.get(key, [])))
+        rows.append(
+            {
+                "continent": key,
+                "regions": len(after),
+                "added": len(after - before),
+                "ended": len(before - after),
+                "size": os.path.getsize(path) if os.path.exists(path) else 0,
+            }
+        )
+    write_index(folder, services, today, now)
+    return rows, sound
+
+
+def summary(rows):
+    lines = ["| continent | regions | added | ended | bytes |", "|---|---:|---:|---:|---:|"]
+    lines += [f"| {r['continent']} | {r['regions']} | {r['added']} | {r['ended']} | {r['size']} |" for r in rows]
+    return "\n".join(lines)
+
+
+def continents_run(config, fetch, args):
+    """0 when every continent was written; an unreadable source or unknown country writes none."""
+    try:
+        features = combined(eaws_features(fetch(EAWS_ARCHIVE)), own_features(args.out))
+        now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rows, sound = publish(features, config["sources"], args.avalanche, args.today, now)
+    except (OSError, ValueError, RegionsError, UnknownCountry) as exc:
+        log(f"::error::avalanche regions by continent: {str(exc)[:300]}")
+        return 1
+    table = summary(rows)
+    log(table)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write("### Avalanche regions by continent\n\n" + table + "\n")
+    return 0 if sound else 1
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--out", default=os.path.join(_ROOT, "avalanche-regions"))
+    p.add_argument("--continents", action="store_true")
+    p.add_argument("--avalanche", default=os.path.join(_ROOT, "avalanche"))
     p.add_argument("--today", default=datetime.datetime.now(datetime.timezone.utc).date().isoformat())
     p.add_argument("--config", default=os.path.join(_ROOT, "config", "avalanche-bulletins.json"))
     args = p.parse_args(argv)
     with open(args.config, encoding="utf-8") as f:
-        fetch = Fetcher(json.load(f).get("settings", {}))
+        config = json.load(f)
+    fetch = Fetcher(config.get("settings", {}))
     changed = [file for file, service in OUTLINES.items() if update(file, service, args.out, fetch, args.today)]
     log(f"{len(changed)} of {len(OUTLINES)} outline files changed")
-    return 0
+    return continents_run(config, fetch, args) if args.continents else 0
 
 
 if __name__ == "__main__":

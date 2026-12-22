@@ -10,6 +10,7 @@ config/avalanche-bulletins.json
   → each source's state      out of season, or stale since its newest bulletin in season
   → bulletin.json            a CAAML v6 collection any v6 reader takes, with the run's sources
   → bulletins/<region>.json  the same, cut to the bulletins of one micro-region (a range's own)
+  → avalanche/<continent>/bulletin.json  the same, cut to one continent (the app's choice)
 
 python3 workers/avalanche/collect.py [--config=config/avalanche-bulletins.json] [--out=bulletin.json]
 """
@@ -24,6 +25,7 @@ import urllib.error
 import urllib.request
 
 import caaml
+from continents import UnknownCountry, continent_of, continents
 
 VERSION = 1
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -32,6 +34,8 @@ SCHEMA = "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/a
 STALE_DAYS = 7
 # beside the output, one file per micro-region, so a range downloads its bulletin alone
 REGIONS_DIR = "bulletins"
+# beside the output too, one folder per continent with the outlines regions.py writes
+CONTINENTS_DIR = "avalanche"
 NOTHING = "no bulletins in the document"
 
 
@@ -418,6 +422,90 @@ def write_regional(doc, folder):
     return files
 
 
+def placed(code, unknown):
+    """The continent of a region or country code, or None with the code noted in `unknown`."""
+    try:
+        return continent_of(code)
+    except UnknownCountry:
+        unknown.add(code)
+        return None
+
+
+def by_continent(doc, served=()):
+    """Each continent's own collection, and the region and country codes no continent holds.
+
+    A continent in `served` or with a source gets a collection even without a bulletin.
+    """
+    unknown = set()
+    sources = {}
+    for s in doc["sources"]:
+        for country in s.get("countries", []):
+            sources.setdefault(placed(country, unknown), set()).add(s["id"])
+    held = {}
+    for b in doc["bulletins"]:
+        keys = {placed(r["regionID"], unknown) for r in b["regions"]}
+        for key in keys:
+            held.setdefault(key, []).append(b)
+    out = {}
+    for key in continents():
+        if key not in served and key not in sources and key not in held:
+            continue
+        bulletins = held.get(key, [])
+        ids = sources.get(key, set()) | {source_of(b) for b in bulletins}
+        told = {b["bulletinID"] for b in bulletins}
+        languages = {lang for b in bulletins for lang in [b.get("lang"), *b.get("translations", {})] if lang}
+        out[key] = {
+            "$schema": doc["$schema"],
+            "version": doc["version"],
+            "generatedAt": doc["generatedAt"],
+            "continent": key,
+            "languages": sorted(languages),
+            "sources": [s for s in doc["sources"] if s["id"] in ids],
+            "duplicates": [
+                d
+                for d in doc.get("duplicates", [])
+                if (placed(d["regionID"], unknown) == key if "regionID" in d else d["bulletinID"] in told)
+            ],
+            "bulletins": bulletins,
+        }
+    return out, sorted(unknown)
+
+
+def served_continents(folder):
+    """The continents the outlines' index offers, and those already given a bulletin.json."""
+    index = previous_of(os.path.join(folder, "index.json"))
+    entries = index.get("continents") if isinstance(index, dict) else None
+    keys = {e.get("key") for e in entries or [] if isinstance(e, dict)}
+    return keys | {k for k in continents() if os.path.exists(os.path.join(folder, k, "bulletin.json"))}
+
+
+def write_continents(doc, folder):
+    """`<folder>/<continent>/bulletin.json` for every continent; the files and the unplaced codes."""
+    files, unknown = by_continent(doc, served_continents(folder))
+    for code in unknown:
+        log(f"::error::avalanche bulletin: no continent holds `{code}`, add its country to config/continents.json")
+    for key, part in files.items():
+        os.makedirs(os.path.join(folder, key), exist_ok=True)
+        text = json.dumps(part, ensure_ascii=False, indent=1) + "\n"
+        with open(os.path.join(folder, key, "bulletin.json"), "w", encoding="utf-8") as f:
+            f.write(text)
+        log(f"  {key}: {len(part['bulletins'])} bulletins, {len(text.encode()):,} B")
+    return files, unknown
+
+
+def continent_summary(files, unknown):
+    """Markdown rows of what each continent's file holds."""
+    lines = ["", "### By continent", "", "| Continent | Bulletins | Regions | Sources |", "|---|---|---|---|"]
+    for key, part in files.items():
+        regions = set()
+        for b in part["bulletins"]:
+            regions |= {r["regionID"] for r in b["regions"] if placed(r["regionID"], set()) == key}
+        lines.append(f"| {key} | {len(part['bulletins'])} | {len(regions)} | {len(part['sources'])} |")
+    if unknown:
+        lines += ["", f"On no continent, only in bulletin.json: {', '.join(f'`{c}`' for c in unknown)}."]
+    return "\n".join(lines) + "\n"
+
+
 def max_danger(b):
     rated = [r["mainValue"] for r in b.get("dangerRatings", []) if caaml.danger_level(r.get("mainValue"))]
     return max(rated, key=caaml.danger_level) if rated else "–"
@@ -498,9 +586,12 @@ def main(argv=None):
     files = write_regional(doc, folder)
     empty = sum(1 for part in files.values() if not part["bulletins"])
     log(f"Wrote {len(files)} regions' bulletins to {folder}/, {empty} of them without a valid one")
+    folder = os.path.join(os.path.dirname(os.path.abspath(out)), CONTINENTS_DIR)
+    by_key, unknown = write_continents(doc, folder)
+    log(f"Wrote {len(by_key)} continents' bulletins to {folder}/")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write(summary(doc))
+            f.write(summary(doc) + continent_summary(by_key, unknown))
     return 0
 
 
