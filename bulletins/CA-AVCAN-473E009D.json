@@ -1,0 +1,183 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-473E009D",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-99742879-f5a5-458d-87f7-7b887b1d2de2-76677f8b",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Avalanche conditions are manageable right now and cool temperatures are preserving the powder. Check steep lines for wind slab and be mindful of early season hazards at lower elevations.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-4408DC28",
+     "name": "East Island"
+    },
+    {
+     "regionID": "CA-AVCAN-473E009D",
+     "name": "South Island"
+    },
+    {
+     "regionID": "CA-AVCAN-4AFD92BD",
+     "name": "West Island"
+    },
+    {
+     "regionID": "CA-AVCAN-F9CD9A3D",
+     "name": "North Island"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 1,
+     "comment": "Strong northerly winds drove our most recent wind slab formation. Previous wind-redistribution means older, more stubborn slabs may exist on a variety of aspects.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible_unlikely",
+       "size": {
+        "min": "1.0",
+        "max": "1.5"
+       },
+       "elevations": [
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "On Friday, with very limited visibility, our field team reported a couple of small, size 1 slabs that failed in steep, north-facing terrain.\nObservations were limited throughout the storm and into the weekend, but we suspect natural avalanches occurred with loading from the fresh snow and wind.\n\nLingering wind slabs on south-facing slopes are the main concern before the next storm."
+   },
+   "snowpackStructure": {
+    "comment": "Cold temps have been forming new surface hoar and surface facets on 15 to 40 cm of snow from the storm at the end of last week. This snow covers a 1 - 10 cm crust originally buried on December 14. Strong southerly winds scoured down to the crust in exposed areas before more recent northerly winds created some atypical new loading patterns.\nThe VI field team has begun to see moderate, propagating test results on Danother crust (December 10) buried 30 to 50 cm deep. At lower elevations this is bridged by the December 14 crust above it. This bridging may be less effective at high elevations and make this layer a concern heading into our next storm.\nThe snowpack is creeping toward threshold depth for avalanches below 1300 m."
+   },
+   "travelAdvisory": {
+    "comment": "Recent wind has varied in direction, so watch for wind slabs on all aspects.\nCarefully evaluate steep lines for wind slabs."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nClear skies. 10 to 20 km/h northwest ridgetop wind, easing. Treeline temperature -4 °C. Freezing level 400 m.\n\nTuesday\nBecoming cloudy with initial light flurries. 10 to 25 km/h southwest ridgetop wind. Treeline temperature -3 °C. Freezing level 400 m.\n\nWednesday\nCloudy with increasing snowfall bringing 15 to 30 total cm of new snow, increasing overnight. 70 to 80 km/h south ridgetop wind. Treeline temperature rising to 0 °C with freezing level to 1300 m.\n\nThursday\nDiminishing cloud and isolated flurries after heavy overnight snowfall brings 40 to 60 cm of new snow, with rain below 1000 to 1200 m. 10 to 30 km/h southwest ridgetop wind. Treeline temperature 0 °C. Freezing level 1300 m.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "moderate",
+      "tln": "low",
+      "btl": "low"
+     },
+     "confidence": "high",
+     "owner": "avalanche-canada",
+     "title": "East Island-North Island-South Island-West Island",
+     "forecast": "https://avalanche.ca/forecasts/99742879-f5a5-458d-87f7-7b887b1d2de2_76677f8b456f0efafa1e5d686775434cdc162b64d79f557880b8eefa6ed09891"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Les conditions d'avalanche sont actuellement maîtrisables et les températures fraîches permettent de préserver la poudreuse. Vérifiez la présence éventuelle de plaques de vent sur les pentes raides et soyez attentifs aux dangers propres au début de saison à basse altitude.",
+     "avalancheActivity": {
+      "comment": "Vendredi, dans des conditions de visibilité très réduite, notre équipe de terrain a signalé la formation de deux petites plaques de neige de taille 1 qui se sont détachées sur un terrain escarpé exposé au nord.\nLes observations ont été limitées pendant toute la durée de la tempête et jusqu'au week-end, mais nous soupçonnons que des avalanches naturelles se sont produites sous l'effet de la neige fraîche et du vent.\n\nLa présence persistante de plaques de vent sur les pentes exposées au sud constitue la principale source de préoccupation avant la prochaine tempête."
+     },
+     "snowpackStructure": {
+      "comment": "Les températures froides ont favorisé la formation d'un nouveau givre de surface et de facettes de surface sur une couche de neige de 15 à 40 cm issue de la tempête de la fin de la semaine dernière. Cette neige recouvre une croûte de 1 à 10 cm initialement enfouie le 14 décembre. De forts vents du sud ont érodé la neige jusqu’à la croûte dans les zones exposées, avant que des vents du nord plus récents ne créent de nouveaux schémas de chargement atypiques.\nL'équipe de terrain de VI a commencé à observer des résultats de tests modérés et propagatifs sur la croûte de Danother (10 décembre) enfouie à une profondeur de 30 à 50 cm. À basse altitude, cette couche est reliée par la croûte du 14 décembre qui la recouvre. Ce lien pourrait s’avérer moins efficace en haute altitude et rendre cette couche préoccupante à l’approche de notre prochaine tempête.\nLe manteau neigeux se rapproche progressivement de la profondeur seuil d’avalanche en dessous de 1 300 m."
+     },
+     "travelAdvisory": {
+      "comment": "Le vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants.\nÉvaluez attentivement les pentes raides pour répérer les plaques à vent."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel dégagé. Vent de nord-ouest de 10 à 20 km/h au sommet des crêtes, s'atténuant. Température à la limite forestière : -4 °C. Niveau de gel : 400 m.\n\nMardi\nCiel devenant nuageux avec, au début, de légères averses de neige. Vent de sud-ouest de 10 à 25 km/h au sommet des crêtes. Température à la limite forestière : -3 °C. Niveau de gel : 400 m.\n\nMercredi\nCiel nuageux avec des chutes de neige de plus en plus abondantes, apportant au total 15 à 30 cm de neige fraîche, s'intensifiant pendant la nuit. Vent de sud soufflant de 70 à 80 km/h au sommet des crêtes. Température à la limite forestière remontant à 0 °C, avec une limite du gel à 1 300 m.\n\nJeudi\nDiminution de la nébulosité et averses isolées après de fortes chutes de neige nocturnes apportant 40 à 60 cm de neige fraîche, avec de la pluie en dessous de 1 000 à 1 200 m. Vent de sud-ouest de 10 à 30 km/h au sommet des crêtes. Température à la limite forestière : 0 °C. Niveau de gel : 1 300 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-4408DC28": "East Island",
+      "CA-AVCAN-F9CD9A3D": "North Island",
+      "CA-AVCAN-473E009D": "South Island",
+      "CA-AVCAN-4AFD92BD": "West Island"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "De forts vents du nord ont été à l'origine de la formation de notre dernière plaque de neige soufflée. En raison des redistributions de neige dues au vent survenues précédemment, des plaques plus anciennes et plus tenaces peuvent être présentes sur différentes expositions."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

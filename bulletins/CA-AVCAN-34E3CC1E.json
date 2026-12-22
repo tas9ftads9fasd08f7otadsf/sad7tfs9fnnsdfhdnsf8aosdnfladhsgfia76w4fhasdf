@@ -1,0 +1,114 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-34E3CC1E",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-1314deb9-5c12-4c95-81b9-650af26250c2-ff27f89a",
+   "publicationTime": "2026-12-09T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-09T23:00:00Z",
+    "endTime": "2027-03-01T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Avalanche Canada will resume forecasting for Haines Pass on March 1, 2026. Until then, check the Haines Avalanche Center for information.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-34E3CC1E",
+     "name": "Haines Pass"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "no_rating",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "weatherForecast": {
+    "comment": "More details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "no_rating",
+      "tln": "no_rating",
+      "btl": "no_rating"
+     },
+     "owner": "avalanche-canada",
+     "title": "Haines Pass",
+     "forecast": "https://avalanche.ca/forecasts/1314deb9-5c12-4c95-81b9-650af26250c2_ff27f89a78600ce8622e02e807bc89b31d7f1876832b9dc0ceab5b43cab072e5"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Avalanche Canada reprendra ses prévisions pour le col de Haines le 1er mars 2026. D'ici là, consultez le site du Centre des avalanches de Haines pour obtenirdes informations.",
+     "weatherForecast": {
+      "comment": "Vous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-34E3CC1E": "Haines Pass"
+     }
+    }
+   }
+  }
+ ]
+}

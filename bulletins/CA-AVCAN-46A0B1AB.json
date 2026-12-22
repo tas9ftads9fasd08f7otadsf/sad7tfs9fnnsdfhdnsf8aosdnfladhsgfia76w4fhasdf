@@ -1,0 +1,222 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-46A0B1AB",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-bebf09a3-4222-426c-96a4-f59399048c6b-a6eaa6fc",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Sticking to sheltered powder has been the ticket to excellent, safe riding conditions in recent reports. Forecast cool temperatures promise the powder harvest will continue.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-21A45ACD",
+     "name": "Manning"
+    },
+    {
+     "regionID": "CA-AVCAN-3B2E64A0",
+     "name": "Harrison-Fraser"
+    },
+    {
+     "regionID": "CA-AVCAN-46A0B1AB",
+     "name": "Skagit"
+    },
+    {
+     "regionID": "CA-AVCAN-67D20657",
+     "name": "Coquihalla"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Recent elevated northerly winds have likely formed enough of a reverse-loaded wind slab problem to keep you on your toes near exposed ridgecrests and leeward features.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Deep powder snow accumulations may shed easily with skier or rider traffic in steep, sheltered terrain.",
+     "customData": {
+      "AVCAN": {
+       "name": "Dry Loose",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Only one small wind slab release was noted among several MIN reports in the Coquihalla on Sunday. Savvy terrain selection may have been a factor in the limited observations of reactivity, but it's nonetheless an encouraging tally of recent conditions."
+   },
+   "snowpackStructure": {
+    "comment": "Light new snow amounts have been adding to the 50 to 60 cm that fell recently, mostly from December 17 - 19. A more recent shift to northerly winds likely led to some fresh and atypical wind-loading in exposed areas. The recent snow overlies old, wind-affected snow.\nA weak layer of facets around a crust buried in November should be found near the base of the snowpack. It isn't known to have produced any recent avalanches, but observations through and since the storm have been limited.\nThe snowpack height ranges from about 100 cm below treeline to 150 to 200 cm at treeline and above. This tapers rapidly below 1600 m."
+   },
+   "travelAdvisory": {
+    "comment": "Seek out wind sheltered terrain below treeline where you can avoid wind slabs and find great riding.\nBe careful with wind-loaded pockets, especially near ridge crests and rollovers.\nLoose avalanches may start small, but they can grow and push you into dangerous terrain."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nClearing skies. 30 km/h northwest ridgetop wind. Treeline temperature falling to -11 °C.\n\nTuesday\nSunny. 30 km/h northwest ridgetop wind shifting west. Treeline high temperature around -9 °C.\n\nWednesday\nPartly cloudy with isolated flurries. 40 to 60 km/h southwest ridgetop wind. Treeline temperature rising to -4 °C.\n\nThursday\nCloudy with continuing flurries bringing 10 to 15 cm of new snow. 40 to 80 km/h southwest ridgetop wind, easing. Treeline temperature -3 °C. Freezing level 800 m.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "moderate",
+      "tln": "moderate",
+      "btl": "low"
+     },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are uncertain about alpine conditions due to limited field observations."
+     ],
+     "owner": "avalanche-canada",
+     "title": "Coquihalla-Harrison-Fraser-Manning-Skagit",
+     "forecast": "https://avalanche.ca/forecasts/bebf09a3-4222-426c-96a4-f59399048c6b_a6eaa6fc749af511729c647e3225934acf3cc711efdc09d2e673515f4fa2ca62"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "D'après les derniers bulletins, le fait de privilégier la poudreuse à l'abri du vent a permis de bénéficier d'excellentes conditions de glisse en toute sécurité. Les températures fraîches prévues laissent présager que la poudreuse continuera d'affluer.",
+     "avalancheActivity": {
+      "comment": "Un seul petit détachement de plaque de vent a été signalé parmi les différents rapports MIN enregistrés dimanche dans le massif de Coquihalla. Le choix judicieux des terrains a peut-être contribué au nombre limité d'observations de réactivité, mais il s'agit néanmoins d'un bilan encourageant au regard des conditions récentes."
+     },
+     "snowpackStructure": {
+      "comment": "De légères chutes de neige fraîche sont venues s'ajouter aux 50 à 60 cm tombés récemment, principalement entre le 17 et le 19 décembre. Un changement récent vers des vents du nord a probablement entraîné une accumulation de neige fraîche et atypique due au vent dans les zones exposées. La neige récente recouvre de la neige ancienne, altérée par le vent.\nUne couche fragile de facettes, formée autour d’une croûte enfouie en novembre, devrait se trouver près de la base du manteau neigeux. On ne sait pas si elle a provoqué des avalanches récemment, mais les observations pendant et depuis la tempête ont été limitées.\nL’épaisseur du manteau neigeux varie d’environ 100 cm en dessous de la limite forestière à 150-200 cm à la limite forestière et au-dessus. Elle diminue rapidement en dessous de 1 600 m."
+     },
+     "travelAdvisory": {
+      "comment": "Recherchez un terrain abrité du vent sous la limite forestière où il est possible d'éviter les plaques à vent et trouver de superbes conditions de neige.\nFaites attention aux zones chargeés de neige transportée par le vent, en particulier près des crêtes et des convexités.\nLes avalanches de neige sans cohésion peuvent être de petite taille au départ, mais peuvent ganger en volume et vous entraînez en terrain dangereux."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel dégagé. Vent de nord-ouest de 30 km/h au sommet de la crête. Température à la limite forestière descendant jusqu'à -11 °C.\n\nMardi\nEnsoleillé. Vent de nord-ouest de 30 km/h au sommet des crêtes, tournant à l'ouest. Température maximale à la limite forestière d'environ -9 °C.\n\nMercredi\nCiel partiellement nuageux avec des averses de neige isolées. Vent de sud-ouest de 40 à 60 km/h au sommet des crêtes. Température à la limite forestière remontant jusqu'à -4 °C.\n\nJeudi\nCiel couvert avec des averses de neige persistantes apportant 10 à 15 cm de neige fraîche. Vent de sud-ouest de 40 à 80 km/h au sommet des crêtes, s'atténuant. Température à la limite forestière : -3 °C. Niveau de gel : 800 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-67D20657": "Coquihalla",
+      "CA-AVCAN-3B2E64A0": "Harrison-Fraser",
+      "CA-AVCAN-21A45ACD": "Manning",
+      "CA-AVCAN-46A0B1AB": "Skagit"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Les vents du nord récemment soufflés avec une forte intensité ont probablement entraîné la formation d'une couche de neige soufflée suffisamment importante pour vous obliger à rester vigilant à proximité des crêtes exposées et des reliefs situés sous le vent."
+      },
+      {
+       "comment": "Les accumulations de neige poudreuse profonde peuvent se décrocher facilement sous l'effet du passage des skieurs ou des snowboardeurs sur des pentes raides et abritées."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

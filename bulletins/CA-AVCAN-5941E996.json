@@ -1,0 +1,226 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-5941E996",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-b0d477bc-a60f-41a5-abf3-72db24f0e625-2e2d70ec",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Seek out wind-sheltered terrain where you can avoid wind slabs and find great riding.\nBe mindful that a buried weak layer lurks in the snowpack, creating larger-than-expected avalanches.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-06F81A0B",
+     "name": "White Pass West"
+    },
+    {
+     "regionID": "CA-AVCAN-2D7F546D",
+     "name": "Wheaton"
+    },
+    {
+     "regionID": "CA-AVCAN-5941E996",
+     "name": "Tutshi"
+    },
+    {
+     "regionID": "CA-AVCAN-F33BC258",
+     "name": "White Pass East"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Reactive wind slabs will remain a concern in lee slopes and cross-loaded features. Human-triggered avalanches are possible, especially near ridge crests, rollovers, and in steep terrain.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 3,
+     "comment": "A persistent weak layer buried 60 to 100 cm deep in the mid-snowpack. Smaller avalanches could potentially step down to these layers, resulting in very large, destructive avalanches.",
+     "customData": {
+      "AVCAN": {
+       "name": "Persistent Slab",
+       "likelihood": "possible_unlikely",
+       "size": {
+        "min": "1.5",
+        "max": "3.0"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Evidence of past avalanche activity continues to be reported in the region, with natural wind slabs (size 1 to 3) reported on a variety of aspects of alpine slopes above 1700 m (see photos).\nWhumpfing observed at lower elevations indicates that the persistent weak layer remains a concern.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
+   },
+   "snowpackStructure": {
+    "comment": "Sheltered areas around White Pass hold 30 to 60 cm of recent snow with smaller amounts farther inland. Exposed areas feature scoured ridgelines and wind-affected surfaces.\nA persistent weak layer of facets or surface hoar overlying a crust is buried 60 to 100 cm. It has been most reactive on south aspects where the crust is most intact, and in sheltered alpine areas or forest openings where surface hoar overlies the crust.\nWeak, faceted snow at the base of the snowpack is generally a concern only in shallower snowpack areas inland from White Pass, like the Wheaton Valley."
+   },
+   "travelAdvisory": {
+    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nRecent wind has varied in direction, so watch for wind slabs on all aspects.\nBe aware of the potential for large avalanches due to buried weak layers."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nMostly cloudy. 20 km/h southwest ridgetop wind. Treeline temperature -14 °C.\n\nTuesday\nMostly cloudy with 1 to 3 cm of new snow. 40 km/h southwest ridgetop wind. Treeline temperature -12 °C.\n\nWednesday\nCloudy with 5 to 15 cm of new snow. 40 km/h southeast ridgetop wind. Treeline temperature -11 °C.\nThursday\nCloudy with 5 to 10 cm of new snow. 50 km/h south ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "moderate",
+      "tln": "moderate",
+      "btl": "no_rating"
+     },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are uncertain due to the variability of wind effect on the snowpack.",
+      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
+     ],
+     "owner": "avalanche-canada",
+     "title": "Tutshi-Wheaton-White Pass East-White Pass West",
+     "forecast": "https://avalanche.ca/forecasts/b0d477bc-a60f-41a5-abf3-72db24f0e625_2e2d70ec8c53844ea6a0c0d527884ad3d7f76cb269418a8df28a77bd8bc982b4"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Recherchez des terrains à l'abri du vent où vous pourrez éviter les plaques de vent et profiter de superbes descentes.\nSachez qu'une couche fragile enfouie se cache dans le manteau neigeux, ce qui peut provoquer des avalanches plus importantes que prévu.",
+     "avalancheActivity": {
+      "comment": "Des signes d'activité avalancheuse passée continuent d'être signalés dans la région, avec la présence de plaques de neige naturelles formées par le vent (taille 1 à 3) sur diverses expositions des pentes alpines au-dessus de 1 700 m (voir photos).\nLes bruits de « whumpf » observés à des altitudes plus basses indiquent que la couche fragile persistante reste préoccupante.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
+     },
+     "snowpackStructure": {
+      "comment": "Les zones abritées autour du col de White Pass présentent une épaisseur de neige fraîche comprise entre 30 et 60 cm, avec des quantités plus faibles plus à l'intérieur des terres. Les zones exposées se caractérisent par des crêtes érodées et des surfaces marquées par le vent.\nUne couche fragile persistante, composée de facettes ou de givre de surface recouvrant une croûte, est enfouie à une profondeur de 60 à 100 cm. Elle s’est révélée particulièrement instable sur les versants exposés au sud, où la croûte est la plus intacte, ainsi que dans les zones alpines abritées ou les clairières forestières où le givre de surface recouvre la croûte.\nLa neige fragile et facettée à la base du manteau neigeux ne constitue généralement un sujet de préoccupation que dans les zones où le manteau est moins épais, à l’intérieur des terres depuis White Pass, comme dans la vallée de Wheaton."
+     },
+     "travelAdvisory": {
+      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nLe vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel principalement couvert. Vent de sud-ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -14 °C.\n\nMardi\nCiel principalement nuageux avec 1 à 3 cm de neige fraîche. Vent de sud-ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -12 °C.\n\nMercredi\nCiel couvert avec 5 à 15 cm de neige fraîche. Vent de sud-est de 40 km/h au sommet des crêtes. Température à la limite forestière : -11 °C.\nJeudi\nCiel couvert avec 5 à 10 cm de neige fraîche. Vent de sud soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-5941E996": "Tutshi",
+      "CA-AVCAN-2D7F546D": "Wheaton",
+      "CA-AVCAN-F33BC258": "White Pass East",
+      "CA-AVCAN-06F81A0B": "White Pass West"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Les plaques de neige réactives resteront un sujet de préoccupation sur les versants sous le vent et les reliefs soumis à des charges transversales. Des avalanches déclenchées par l'homme sont possibles, en particulier près des crêtes, des rebords et sur les terrains escarpés."
+      },
+      {
+       "comment": "Une couche fragile persistante se trouve à une profondeur de 60 à 100 cm au milieu du manteau neigeux. Des avalanches de faible ampleur pourraient se propager jusqu'à ces couches, provoquant ainsi des avalanches de très grande ampleur et destructrices."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

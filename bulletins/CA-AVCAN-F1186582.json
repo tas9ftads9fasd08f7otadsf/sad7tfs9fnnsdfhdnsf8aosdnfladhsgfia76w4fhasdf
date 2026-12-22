@@ -1,0 +1,244 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-F1186582",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-ede1d5bb-c9c0-4f58-9141-3ff536f0a5ab-0111ecaa",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Avoid thin, rocky start zones where buried weak layers are most triggerable\nYour safety margin is your terrain choice: stick to simple terrain and avoid the runouts of large slopes above you",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-2177E6E8",
+     "name": "Robson"
+    },
+    {
+     "regionID": "CA-AVCAN-2805F4EC",
+     "name": "Premier"
+    },
+    {
+     "regionID": "CA-AVCAN-29C957BC",
+     "name": "Renshaw"
+    },
+    {
+     "regionID": "CA-AVCAN-34D72B27",
+     "name": "Sugarbowl"
+    },
+    {
+     "regionID": "CA-AVCAN-9C8757D5",
+     "name": "Blue River"
+    },
+    {
+     "regionID": "CA-AVCAN-B717AF76",
+     "name": "North Monashee"
+    },
+    {
+     "regionID": "CA-AVCAN-F1186582",
+     "name": "Clemina"
+    },
+    {
+     "regionID": "CA-AVCAN-F40AE9D0",
+     "name": "Quesnel"
+    },
+    {
+     "regionID": "CA-AVCAN-FA041512",
+     "name": "McBride"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 3,
+     "comment": "Persistent slabs remain sensitive to rider triggers. Steer clear of large open slopes and avoid traveling beneath avalanche paths.\nThis layer may be easily triggered in thin, rocky areas, but propagate into deeper areas.",
+     "customData": {
+      "AVCAN": {
+       "name": "Deep Persistent Slab",
+       "likelihood": "likely",
+       "size": {
+        "min": "2.0",
+        "max": "3.5"
+       },
+       "elevations": [
+        "tln",
+        "alp",
+        "btl"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Winds have varied - make observations as you travel. Wind slabs are most reactive during formation and may step down to deeper layers.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Large natural avalanches continue to be observed to size 3.5. While this is not widespread, it does support the need for conservative terrain choices.\nWe expect buried weak layers to remain reactive to riders, with potential for remote triggering."
+   },
+   "snowpackStructure": {
+    "comment": "Recent storm snow of up to 30 cm has likely been redistributed by variable winds throughout this region at ridgeline elevations.\nNear the base of the snowpack, a persistent weak layer of facets and a crust remain the primary concern.\nSnowpack depths range from 80 to 150 cm at treeline and taper rapidly with elevation."
+   },
+   "travelAdvisory": {
+    "comment": "Make conservative terrain choices and avoid overhead hazard.\nBe aware of the potential for large, destructive avalanches due to deeply buried weak layers.\nRecent wind has varied in direction, so watch for wind slabs on all aspects."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nMostly clear skies with 0 to 1 cm of snow. 10 km/h east ridgetop wind. Treeline temperature -14 °C.\n\nTuesday\nMostly sunny. 20 km/h west ridgetop wind. Treeline temperature -14 °C.\n\nWednesday\nPartly cloudy with 0 to 1 cm of snow. 40 km/h west ridgetop wind. Treeline temperature -9 °C.\n\nThursday\nMostly cloudy with 2 to 5 cm of snow. 60 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "considerable",
+      "tln": "considerable",
+      "btl": "moderate"
+     },
+     "owner": "avalanche-canada",
+     "title": "Blue River-Clemina-McBride-North Monashee-Premier-Quesnel-Renshaw-Robson-Sugarbowl",
+     "forecast": "https://avalanche.ca/forecasts/ede1d5bb-c9c0-4f58-9141-3ff536f0a5ab_0111ecaa037d522611579abd9b780f15a911023d45bda01475b387208cce6197"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Évitez les zones de départ étroites et rocheuses, où les couches fragiles enfouies sont les plus susceptibles de se déclencher\nVotre marge de sécurité réside dans le choix du terrain : privilégiez les terrains simples et évitez les zones de glissement des grandes pentes situées au-dessus de vous",
+     "avalancheActivity": {
+      "comment": "On continue d'observer d'importantes avalanches naturelles d'une magnitude de 3,5. Bien que ce phénomène ne soit pas généralisé, il souligne la nécessité de faire preuve de prudence dans le choix des terrains.\nNous prévoyons que les couches fragiles enfouies resteront réactives au passage des skieurs, avec un risque de déclenchement à distance."
+     },
+     "snowpackStructure": {
+      "comment": "Les chutes de neige récentes, pouvant atteindre 30 cm, ont probablement été redistribuées par des vents variables dans toute cette région, à l'altitude des crêtes.\nPrès de la base du manteau neigeux, une couche fragile persistante composée de facettes et d’une croûte reste la principale source de préoccupation.\nL'épaisseur du manteau neigeux varie entre 80 et 150 cm à la limite forestière et diminue rapidement avec l'altitude."
+     },
+     "travelAdvisory": {
+      "comment": "Faites des choix de terrain sûrs et évitez les dangers en surplomb.\nSoyez conscient de la possibilité d'avalanches de grande taille et destructrices en raison des couches fragiles profodémment enfouies.\nLe vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel généralement dégagé avec 0 à 1 cm de neige. Vent d'est de 10 km/h au sommet de la crête. Température à la limite forestière : -14 °C.\n\nMardi\nTemps généralement ensoleillé. Vent d'ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -14 °C.\n\nMercredi\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent d'ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\n\nJeudi\nCiel principalement nuageux avec 2 à 5 cm de neige. Vent de sud-ouest de 60 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-9C8757D5": "Blue River",
+      "CA-AVCAN-FA041512": "McBride",
+      "CA-AVCAN-2805F4EC": "Premier",
+      "CA-AVCAN-F40AE9D0": "Quesnel",
+      "CA-AVCAN-34D72B27": "Sugarbowl",
+      "CA-AVCAN-F1186582": "Clemina",
+      "CA-AVCAN-B717AF76": "North Monashee",
+      "CA-AVCAN-29C957BC": "Renshaw",
+      "CA-AVCAN-2177E6E8": "Robson"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Les plaques persistantes restent sensibles aux déclenchements provoqués par les skieurs. Évitez les grandes pentes dégagées et ne passez pas sous les couloirs d'avalanche.\nCette couche peut se déclencher facilement dans les zones minces et rocheuses, mais se propager vers des zones plus profondes."
+      },
+      {
+       "comment": "Les vents ont été variables : observez-les au fur et à mesure de votre progression. Les plaques de vent sont particulièrement instables au moment de leur formation et peuvent s'étendre jusqu'aux couches plus profondes."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

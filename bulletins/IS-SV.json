@@ -1,0 +1,180 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "IS-SV",
+ "languages": [
+  "en",
+  "is"
+ ],
+ "sources": [
+  {
+   "id": "is-imo",
+   "name": "IMO",
+   "provider": "Veðurstofa Íslands",
+   "website": "https://www.vedur.is/snjoflod/en/",
+   "licence": "IMO terms: free use, IMO named",
+   "countries": [
+    "IS"
+   ],
+   "regions": [
+    "IS"
+   ],
+   "status": "ok",
+   "languages": [
+    "is",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "is",
+     "format": "imo-json",
+     "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=is",
+     "status": "ok",
+     "bulletins": 15
+    },
+    {
+     "language": "en",
+     "format": "imo-json",
+     "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=en",
+     "status": "ok",
+     "bulletins": 15
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "imo-SV-2026-12-22",
+   "validTime": {
+    "startTime": "2026-12-22T00:00:00Z",
+    "endTime": "2026-12-23T00:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IS-SV",
+     "name": "Suðvesturhornið"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Nýr snjór sem kom aðfarnótt mánudags féll á hjarnlag og hefur líklega ekki góða bindingu eldri snjó sem fyrir var. Gæta skal varúðar í gyljum og undir fjalsbrúnum þar sem hengjur gætu hafa myndast."
+   },
+   "lang": "is",
+   "source": {
+    "provider": {
+     "name": "Veðurstofa Íslands",
+     "website": "https://www.vedur.is/snjoflod/en/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "is-imo"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "The snow that fell Monday is expected to initially have poor bonding with the underlying snowpack. Caution should be exercised in gullies and beneath ridges where cornices may have formed."
+     },
+     "regions": {
+      "IS-SV": "Suðvesturhornið"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "imo-SV-2026-12-23",
+   "validTime": {
+    "startTime": "2026-12-23T00:00:00Z",
+    "endTime": "2026-12-24T00:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IS-SV",
+     "name": "Suðvesturhornið"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Nýr snjór sem kom aðfarnótt mánudags féll á hjarnlag og hefur líklega ekki góða bindingu eldri snjó sem fyrir var. Gæta skal varúðar í gyljum og undir fjalsbrúnum þar sem hengjur gætu hafa myndast."
+   },
+   "lang": "is",
+   "source": {
+    "provider": {
+     "name": "Veðurstofa Íslands",
+     "website": "https://www.vedur.is/snjoflod/en/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "is-imo"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "The snow that fell Monday is expected to initially have poor bonding with the underlying snowpack. Caution should be exercised in gullies and beneath ridges where cornices may have formed."
+     },
+     "regions": {
+      "IS-SV": "Suðvesturhornið"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "imo-SV-2026-12-24",
+   "validTime": {
+    "startTime": "2026-12-24T00:00:00Z",
+    "endTime": "2026-12-25T00:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IS-SV",
+     "name": "Suðvesturhornið"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Nýr snjór sem kom aðfarnótt mánudags féll á hjarnlag og hefur líklega ekki góða bindingu eldri snjó sem fyrir var. Gæta skal varúðar í gyljum og undir fjalsbrúnum þar sem hengjur gætu hafa myndast."
+   },
+   "lang": "is",
+   "source": {
+    "provider": {
+     "name": "Veðurstofa Íslands",
+     "website": "https://www.vedur.is/snjoflod/en/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "is-imo"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "The snow that fell Monday is expected to initially have poor bonding with the underlying snowpack. Caution should be exercised in gullies and beneath ridges where cornices may have formed."
+     },
+     "regions": {
+      "IS-SV": "Suðvesturhornið"
+     }
+    }
+   }
+  }
+ ]
+}

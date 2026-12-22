@@ -1,0 +1,223 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-3755143B",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-6a818552-c036-4d6b-b396-391a796aca4f-c1b40250",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Look for signs of active wind transport and wind loaded features where you travel\nFresh and reactive slabs may form in the south where storm snow is available for wind transport.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-25870AC5",
+     "name": "North Okanagan"
+    },
+    {
+     "regionID": "CA-AVCAN-3755143B",
+     "name": "Shuswap"
+    },
+    {
+     "regionID": "CA-AVCAN-43145651",
+     "name": "South Okanagan"
+    },
+    {
+     "regionID": "CA-AVCAN-8F87BCF7",
+     "name": "Clearwater"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 1,
+     "comment": "Watch for fresh and reactive wind slabs primarily on south and east facing slopes near ridgelines.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.0",
+        "max": "1.5"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Persistent weak layers exist in the snowpack. We are uncertain about whether riders can trigger this layer. Avoid steep, rocky, and wind-affected areas where triggering slabs is more likely.",
+     "customData": {
+      "AVCAN": {
+       "name": "Persistent Slab",
+       "likelihood": "possible_unlikely",
+       "size": {
+        "min": "1.0",
+        "max": "2.5"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "On Sunday, explosive control produced slabs within the recent storm snow to size 1.5. Persistent weak layers also produced slabs wi explosive triggers, but reports noted limited propagation."
+   },
+   "snowpackStructure": {
+    "comment": "Up to 20 cm of storm snow may be found, likely redistributed into deeper deposits by wind at treeline and above.\nA persistent weak layer of crust and/or facets sits 40 to 60 cm deep.\nSnowpack depths range from 50 to 90 cm at treeline and taper rapidly with elevation."
+   },
+   "travelAdvisory": {
+    "comment": "Wind slabs are most reactive during their formation.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nWatch for signs of instability like whumpfing, hollow sounds, shooting cracks, or recent avalanches."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nPartly cloudy with 0 to 1 cm of snow. 20 km/h northwest ridgetop wind. Treeline temperature -14 °C.\n\nTuesday\nMostly sunny. 20 km/h northwest ridgetop wind. Treeline temperature -13 °C.\n\nWednesday\nMostly sunny. 30 km/h southwest ridgetop wind. Treeline temperature -9 °C.\n\nThursday\nMostly cloudy with 4 to 5 cm of snow. 60 km/h south ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "moderate",
+      "tln": "moderate",
+      "btl": "low"
+     },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are uncertain due to the variability of wind effect on the snowpack.",
+      "We are uncertain about how quickly persistent slabs are gaining strength."
+     ],
+     "owner": "avalanche-canada",
+     "title": "Clearwater-North Okanagan-Shuswap-South Okanagan",
+     "forecast": "https://avalanche.ca/forecasts/6a818552-c036-4d6b-b396-391a796aca4f_c1b40250bd08bc9fe63cf78672b43b86d26444c4b701f52ceb2984d201d62ecc"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Recherchez les signes d'un transport éolien actif et les formations façonnées par le vent sur votre parcours\nDes plaques de neige fraîches et instables peuvent se former dans le sud, là où la neige tombée lors de la tempête est susceptible d'être transportée par le vent.",
+     "avalancheActivity": {
+      "comment": "Dimanche, des déclenchements explosifs ont donné lieu à la formation de plaques dans la neige fraîche tombée lors de la récente tempête, d'une taille de 1,5. Des couches fragiles persistantes ont également entraîné la formation de plaques avec des déclenchements explosifs, mais les rapports ont fait état d'une propagation limitée."
+     },
+     "snowpackStructure": {
+      "comment": "On peut observer jusqu'à 20 cm de neige de tempête, probablement redistribuée par le vent en dépôts plus épais à la limite forestière et au-dessus.\nUne couche fragile persistante, constituée de croûte et/ou de facettes, se trouve à une profondeur de 40 à 60 cm.\nL'épaisseur du manteau neigeux varie de 50 à 90 cm à la limite forestière et diminue rapidement avec l'altitude."
+     },
+     "travelAdvisory": {
+      "comment": "Les plaques à vent sont plus réactives pendant leur formation.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nSoyez attentif aux signes d'instabilité comme les whoumfs, les bruits sourds, les fissures qui se propagent dans la neige ou les avalanches récentes."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent de nord-ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -14 °C.\n\nMardi\nPrincipalement ensoleillé. Vent de nord-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -13 °C.\n\nMercredi\nPrincipalement ensoleillé. Vent de sud-ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\n\nJeudi\nCiel principalement nuageux avec 4 à 5 cm de neige. Vent de sud soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-8F87BCF7": "Clearwater",
+      "CA-AVCAN-43145651": "South Okanagan",
+      "CA-AVCAN-3755143B": "Shuswap",
+      "CA-AVCAN-25870AC5": "North Okanagan"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Faites attention aux plaques de neige fraîches et instables formées par le vent, principalement sur les pentes exposées au sud et à l'est, à proximité des crêtes."
+      },
+      {
+       "comment": "Le manteau neigeux comporte des couches fragiles persistantes. Nous ne savons pas avec certitude si les skieurs peuvent déclencher ces couches. Évitez les zones escarpées, rocheuses et exposées au vent, où le risque de déclenchement de plaques de neige est plus élevé."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

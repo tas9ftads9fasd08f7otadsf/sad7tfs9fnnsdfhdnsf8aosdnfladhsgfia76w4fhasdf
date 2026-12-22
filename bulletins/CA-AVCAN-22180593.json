@@ -1,0 +1,240 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-22180593",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-afdb497d-a716-41ba-a842-07f478514684-010016cb",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-24T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Up to 60 cm of snow fell during the upslope event.\nGive the storm slabs time to settle and watch for wind slab development as the wind increases later during the forecast period.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-22180593",
+     "name": "Waterton"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "high",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 2,
+     "comment": "As the upslope storm leaves the area, and the snow has time to settle, this problem will begin to decrease in sensitivity to triggering.",
+     "customData": {
+      "AVCAN": {
+       "name": "Storm Slab",
+       "likelihood": "veryLikely_likely",
+       "size": {
+        "min": "1.5",
+        "max": "2.5"
+       },
+       "elevations": [
+        "btl",
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Over the forecast period the winds will shift directions. Be on the lookout for signs of wind effect, as the storm snow is transported into reverse and standard lee features.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "veryLikely_likely",
+       "size": {
+        "min": "1.5",
+        "max": "2.5"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 2,
+     "comment": "Dry loose activity is expected in steep terrain features.",
+     "customData": {
+      "AVCAN": {
+       "name": "Dry Loose",
+       "likelihood": "likely",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "tln",
+        "alp",
+        "btl"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Numerous storm slab and dry loose avalanches have been observed during the storm cycle. These avalanches have been up to size 3."
+   },
+   "snowpackStructure": {
+    "comment": "Upper snowpack: Up to 90 cm of snow has fallen over the past 4 days which is being redistributed into wind slabs in lee features near ridgeline.\nMiddle snowpack: Well consolidated snow.\nLower snowpack: Several melt-freeze crusts over faceted layers to ground.\nSnowpack depths: 90-160 cm at alpine and treeline, 65-110 cm below treeline"
+   },
+   "travelAdvisory": {
+    "comment": "Continue to make conservative terrain choices while the storm snow settles and stabilizes.\nAvoid freshly wind-loaded features, especially near ridge crests, rollovers, and in steep terrain.\nLoose avalanches may start small, but they can grow and push you into dangerous terrain."
+   },
+   "weatherForecast": {
+    "comment": "Tuesday\nCloudy with sunny periods. High of -16 °C, Low of -18 °C. NW wind at 25 km/h.\nWednesday A mix of sun and cloud. High of -11 °C, Low of -16 °C. W wind at 50 km/h.\nThursday Cloudy with up to 5cm new snow. High of -7 °C, Low of -11 °C. SW wind at 50 km/h.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "high",
+      "tln": "considerable",
+      "btl": "considerable"
+     },
+     "confidence": "low",
+     "confidenceStatements": [
+      "We are uncertain about alpine conditions due to limited field observations."
+     ],
+     "owner": "parks-waterton",
+     "title": "Waterton",
+     "forecast": "https://avalanche.ca/forecasts/afdb497d-a716-41ba-a842-07f478514684_010016cb778a7962e0174e68d5a278372db93924e19e450052de07b95eb72c85"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Parks Canada"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Jusqu’à 60 cm de neige sont tombés pendant cet épisode de précipitations ascendantes.\nLaissez le temps aux plaques de tempête de se stabiliser et surveillez la formation de plaques de vent à mesure que le vent se renforce plus tard au cours de la période de prévision.",
+     "avalancheActivity": {
+      "comment": "De nombreuses avalanches de plaque de neige et avalanches de neige sèche en vrac ont été observées au cours de ce cycle de tempête. Ces avalanches ont atteint une taille allant jusqu'au niveau 3."
+     },
+     "snowpackStructure": {
+      "comment": "Couche de neige supérieure : jusqu’à 90 cm de neige sont tombés au cours des 4 derniers jours ; cette neige se redistribue actuellement sous forme de plaques de vent dans les zones sous le vent, près de la ligne de crête.\nCouche de neige intermédiaire : neige bien consolidée.\nCouche inférieure : plusieurs croûtes de fonte-gel recouvrant des couches facettées jusqu'au sol.\nÉpaisseur du manteau neigeux : 90 à 160 cm en zone alpine et à la limite forestière, 65 à 110 cm en dessous de la limite forestière"
+     },
+     "travelAdvisory": {
+      "comment": "Continuez d'opter pour du terrain sûr pendant que la neige de tempête se tasse et de stabilise.\nÉvitez les secteurs récemment chargés par le vent, surtout près des crêtes, des convexités et en terrain abrupte.\nLes avalanches de neige sans cohésion peuvent être de petite taille au départ, mais peuvent ganger en volume et vous entraînez en terrain dangereux."
+     },
+     "weatherForecast": {
+      "comment": "Mardi\nCiel nuageux avec des éclaircies. Température maximale de -16 °C, minimale de -18 °C. Vent du nord-ouest à 25 km/h.\nmercredi Temps partiellement ensoleillé. Température maximale de -11 °C, minimale de -16 °C. Vent d'ouest soufflant à 50 km/h.\njeudi Ciel couvert avec jusqu'à 5 cm de neige fraîche. Température maximale de -7 °C, minimale de -11 °C. Vent du sud-ouest à 50 km/h.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-22180593": "Waterton"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "À mesure que la tempête ascendante s'éloigne de la région et que la neige a le temps de se tasser, ce problème deviendra de moins en moins sensible aux facteurs déclencheurs."
+      },
+      {
+       "comment": "Au cours de la période de prévision, les vents changeront de direction. Soyez attentifs aux signes d'influence du vent, car la neige apportée par la tempête sera transportée vers des formations sous le vent, tant classiques qu'inversées."
+      },
+      {
+       "comment": "On prévoit la formation de neige sèche en vrac sur les reliefs escarpés."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

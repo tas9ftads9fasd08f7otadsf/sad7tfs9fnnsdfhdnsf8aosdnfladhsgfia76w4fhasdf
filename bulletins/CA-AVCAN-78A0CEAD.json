@@ -1,0 +1,187 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-78A0CEAD",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-9d328381-1287-4146-bfe5-e77f8b2a9013-2c9088bd",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Check Sunday's reports from the Sky Pilot and Deeks Peak areas. They illustrate the exact avalanche problem you need to avoid right now. Seek out sheltered powder for the safest conditions!",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-31784FF8",
+     "name": "North Shore"
+    },
+    {
+     "regionID": "CA-AVCAN-60D92BAD",
+     "name": "Tetrahedron"
+    },
+    {
+     "regionID": "CA-AVCAN-78A0CEAD",
+     "name": "Sky Pilot"
+    },
+    {
+     "regionID": "CA-AVCAN-F69123DB",
+     "name": "Sasquatch"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 1,
+     "comment": "Strong northerly winds drove our most recent wind slab formation, leading to reports of human-triggered wind slabs on Sunday. This problem will take some time to stabilize.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.0",
+        "max": "1.5"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Sunday's trip reports detail the wind slab problem affecting the region exceptionally well. Check them out HERE and HERE. We're in a tricky period where wind slabs ought to be becoming less reactive, but it would be a mistake to use that notion to commit to wind-loaded, consequential terrain."
+   },
+   "snowpackStructure": {
+    "comment": "40 to 60 cm of storm snow from December 17 to 20 has been redistributed by alternating southerly and more recent northerly winds, leading to some atypical wind-loading patterns. Ongoing cool temperatures will promote surface hoar growth and faceting of surface snow.\nThis recent snow overlies a supportive crust buried December 14. This may have been the failure plane noted in a spooky report from Deeks Peak on Sunday. With few other observations, this interface is certainly worth investigating during your travels.\nSnowpack depths at treeline range from 50 to 100 cm and 0 to 50 cm below treeline. Most areas below treeline are still below the threshold for avalanches."
+   },
+   "travelAdvisory": {
+    "comment": "Carefully evaluate steep lines for wind slabs.\nRecent wind has varied in direction, so watch for wind slabs on all aspects.\nUse caution above cliffs and terrain traps where even small avalanches may have severe consequences.\nBe cautious of buried obstacles where the snowpack is shallow."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nClear skies. 10 km/h northwest ridgetop wind. Treeline temperature -7 °C. Freezing level falling to 200 m.\n\nTuesday\nSunny. 10 km/h west ridgetop wind. Treeline temperature -7 °C. Freezing level 300 m.\n\nWednesday\nCloudy with initial flurries bringing about 5 cm of new snow, increasing overnigh. 30 to 50 km/h south ridgetop wind, increasing. Treeline temperature rising to -3 °C and freezing level to 700 m.\n\nThursday\nCloudy with continuing, eventually easing snowfall bringing 40 to 60 total cm of new snow. 25 to 60 km/h south ridgetop wind, easing. Treeline temperature -1 °C. Freezing level 1000 m.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "moderate",
+      "tln": "moderate",
+      "btl": "low"
+     },
+     "confidence": "high",
+     "owner": "avalanche-canada",
+     "title": "North Shore-Sasquatch-Sky Pilot-Tetrahedron",
+     "forecast": "https://avalanche.ca/forecasts/9d328381-1287-4146-bfe5-e77f8b2a9013_2c9088bd3656cc50dde613e8988aa032bb054cfb3c2601e1a9e050b8dc2169b1"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Consultez les bulletins de dimanche concernant les secteurs de Sky Pilot et Deeks Peak. Ils illustrent précisément le risque d'avalanche que vous devez éviter en ce moment. Privilégiez la poudreuse à l'abri pour bénéficier des conditions les plus sûres !",
+     "avalancheActivity": {
+      "comment": "Les comptes rendus d'excursion de dimanche décrivent particulièrement bien le problème des plaques de neige soufflée qui touche la région. Vous pouvez les consulter ICI et ICI. Nous traversons une période délicate où les plaques de neige soufflée devraient devenir moins instables, mais ce serait une erreur de se baser sur cette hypothèse pour s'aventurer sur des terrains chargés par le vent et présentant un risque élevé."
+     },
+     "snowpackStructure": {
+      "comment": "Les 40 à 60 cm de neige tombée lors de la tempête du 17 au 20 décembre ont été redistribués par l'alternance de vents du sud et, plus récemment, de vents du nord, ce qui a donné lieu à des configurations atypiques de tassement par le vent. Le maintien de températures fraîches favorisera la formation de givre de surface et la facettisation de la neige en surface.\nCette neige récente recouvre une croûte porteuse enfouie le 14 décembre. Il pourrait s’agir du plan de rupture mentionné dans un rapport inquiétant provenant de Deeks Peak dimanche dernier. En l’absence d’autres observations, cette interface mérite certainement d’être examinée au cours de vos déplacements.\nL'épaisseur du manteau neigeux à la limite forestière varie entre 50 et 100 cm, et entre 0 et 50 cm en dessous de cette limite. La plupart des zones situées en dessous de la limite forestière se trouvent encore en dessous du seuil de déclenchement des avalanches."
+     },
+     "travelAdvisory": {
+      "comment": "Évaluez attentivement les pentes raides pour répérer les plaques à vent.\nLe vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants.\nSoyez prudent au-dessus des barres rocheuses et des pièges naturels où même de petites avalanches peuvent avoir de graves conséquences.\nMéfiez-vous des obstacles enfouis où le manteau neigeux est peu profond."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel dégagé. Vent de nord-ouest de 10 km/h au sommet de la crête. Température à la limite forestière : -7 °C. Niveau de gel descendant à 200 m.\n\nMardi\nEnsoleillé. Vent d'ouest de 10 km/h au sommet des crêtes. Température à la limite forestière : -7 °C. Niveau de gel : 300 m.\n\nMercredi\nCiel couvert avec des averses de neige initiales apportant environ 5 cm de neige fraîche, s'intensifiant pendant la nuit. Vent de sud soufflant à 30 à 50 km/h au sommet des crêtes, s'intensifiant. Température à la limite forestière remontant à -3 °C et niveau de gel à 700 m.\n\nJeudi\nCiel couvert avec des chutes de neige persistantes, s'atténuant progressivement, apportant au total 40 à 60 cm de neige fraîche. Vent du sud de 25 à 60 km/h au sommet des crêtes, s'atténuant. Température à la limite forestière : -1 °C. Niveau de gel : 1 000 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-31784FF8": "North Shore",
+      "CA-AVCAN-F69123DB": "Sasquatch",
+      "CA-AVCAN-78A0CEAD": "Sky Pilot",
+      "CA-AVCAN-60D92BAD": "Tetrahedron"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "De forts vents du nord ont favorisé la formation récente de plaques de neige soufflée, ce qui a donné lieu dimanche à des signalements de plaques de neige soufflée déclenchées par des personnes. Il faudra un certain temps avant que la situation ne se stabilise."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

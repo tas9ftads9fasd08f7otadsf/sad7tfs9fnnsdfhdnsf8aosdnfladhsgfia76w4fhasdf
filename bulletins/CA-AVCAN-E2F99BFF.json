@@ -1,0 +1,235 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-E2F99BFF",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-ce0e597f-6ee0-4913-abef-544771aca05c-6832021c",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Reverse loading, slabs failing on surface hoar, and deeper weak layers lurking in range of a heavy trigger. Quite the puzzle! Let lower-angled, sheltered powder be the solution.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-12D0F0DC",
+     "name": "Tantalus"
+    },
+    {
+     "regionID": "CA-AVCAN-569ED16F",
+     "name": "Homathko"
+    },
+    {
+     "regionID": "CA-AVCAN-5B051A11",
+     "name": "Garibaldi"
+    },
+    {
+     "regionID": "CA-AVCAN-8347A1DC",
+     "name": "Powell River"
+    },
+    {
+     "regionID": "CA-AVCAN-B3E7B2CA",
+     "name": "Spearhead"
+    },
+    {
+     "regionID": "CA-AVCAN-E2F99BFF",
+     "name": "Brandywine"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Strong northerly winds drove our most recent wind slab formation. Previous wind-redistribution means older, more stubborn slabs may exist on a variety of aspects.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.5"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Human-triggered avalanches of storm snow failing on buried surface hoar were a theme of recent days, especially at treeline.\nIn the alpine, a large wind slab could be enough to trigger an older, deeper persistent weak layer.",
+     "customData": {
+      "AVCAN": {
+       "name": "Persistent Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.5",
+        "max": "2.5"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Explosives control in the Whistler area this weekend gave a range of size 1.5 storm slab, wind slab, and cornice results while local MIN reports detailed touchy triggering of our ~50 cm of recent snow, mostly at treeline. A few reports indicate surface hoar at the failure plane, including the near miss on the Spearhead. Together, they emphasize the importance of continued conservative terrain selection, especially around terrain known for surface hoar growth."
+   },
+   "snowpackStructure": {
+    "comment": "Northerly winds have been redistributing snow still available for transport from the roughly 50 cm that fell late last week.\nNow likely also developing surface hoar and surface facets, this snow sits on old, wind-affected surfaces or a thin crust, both exposed by the wind in some open terrain. Several MIN reports from the weekend also showed touchy surface hoar at this interface producing human-triggered avalanches.\nProfessionals continue to track a sandwich of older layers of surface hoar, facets, and crust from November and early December in the mid and lower snowpack. No recent avalanches from these.\nSnowpack height above 1500 m ranges from 140 to 200 cm. It decreases rapidly below this elevation."
+   },
+   "travelAdvisory": {
+    "comment": "Approach steep and open slopes at and below treeline cautiously, as buried surface hoar may exist.\nRecent wind has varied in direction, so watch for wind slabs on all aspects.\nBack off if you encounter whumpfing, hollow sounds, or shooting cracks.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nClear skies. 25 km/h north ridgetop wind. Treeline temperature -9 °C.\n\nTuesday\nSunny. 25 km/h west ridgetop wind. Treeline temperature -7 °C.\n\nWednesday\nCloudy with increasing flurries bringing about 5 cm of new snow, continuing overnight. 40 to 70 km/h southwest ridgetop wind, increasing. Treeline temperature rising to -4 °C with freezing level to 600 m.\n\nThursday\nCloudy with continuing, easing snowfall bringing 30 to 70 total cm of new snow. 25 to 70 km/h south ridgetop wind, easing. Treeline temperature -3 °C. Freezing level 1000 m.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "moderate",
+      "tln": "moderate",
+      "btl": "low"
+     },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
+     ],
+     "owner": "avalanche-canada",
+     "title": "Brandywine-Garibaldi-Homathko-Powell River-Spearhead-Tantalus",
+     "forecast": "https://avalanche.ca/forecasts/ce0e597f-6ee0-4913-abef-544771aca05c_6832021ccd53924459d6723ac8ec1fb45577deff7f5fef50b2c8ebd0b66e671d"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Charge inversée, plaques se rompant sur du givre de surface et couches fragiles plus profondes susceptibles de se déclencher en cas de forte pression. Un véritable casse-tête ! La solution : privilégier la poudreuse à faible pente et à l'abri.",
+     "avalancheActivity": {
+      "comment": "Les opérations de contrôle des risques d'explosion menées ce week-end dans la région de Whistler ont révélé la présence de plaques de tempête, de plaques de vent et de corniches de taille 1,5, tandis que les rapports MIN locaux ont fait état d'un déclenchement précoce de notre couche de neige récente d'environ 50 cm, principalement à la limite forestière. Quelques rapports font état de givre de surface au niveau du plan de rupture, notamment lors de l'accident évité de justesse sur le Spearhead. Dans l'ensemble, ces observations soulignent l'importance de continuer à choisir ses itinéraires avec prudence, en particulier dans les zones connues pour la formation de givre de surface."
+     },
+     "snowpackStructure": {
+      "comment": "Les vents du nord ont redistribué la neige encore susceptible d'être déplacée parmi les quelque 50 cm tombés en fin de semaine dernière.\nCette neige, sur laquelle se forment probablement désormais du givre de surface et des facettes de surface, repose sur d’anciennes surfaces altérées par le vent ou sur une fine croûte, toutes deux exposées au vent dans certains terrains dégagés. Plusieurs rapports MIN du week-end ont également fait état de givre de surface instable à cette interface, provoquant des avalanches déclenchées par des personnes.\nLes professionnels continuent de suivre la présence, dans les couches intermédiaires et inférieures du manteau neigeux, d’un « sandwich » composé de couches plus anciennes de givre de surface, de facettes et de croûte datant de novembre et du début décembre. Aucune avalanche récente n’a été signalée à partir de ces couches.\nL'épaisseur du manteau neigeux au-dessus de 1 500 m varie entre 140 et 200 cm. Elle diminue rapidement en dessous de cette altitude."
+     },
+     "travelAdvisory": {
+      "comment": "Faire preuve de prudence en approchant les pentes raides et dégagées à la limite forestière et sous la limite forestière, car du givre de profondeur peut y être enfoui.\nLe vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants.\nFaites marche arrière si vous observez des whoumfs, des bruits sourds ou des fissures qui se propagent dans la neige.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel dégagé. Vent du nord de 25 km/h au sommet de la crête. Température à la limite forestière : -9 °C.\n\nMardi\nEnsoleillé. Vent d'ouest de 25 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\n\nMercredi\nCiel couvert avec des averses de neige de plus en plus fréquentes apportant environ 5 cm de neige fraîche, se prolongeant pendant la nuit. Vent de sud-ouest soufflant entre 40 et 70 km/h au sommet des crêtes, s'intensifiant. Température à la limite forestière remontant à -4 °C, avec une limite du gel à 600 m.\n\nJeudi\nCiel couvert avec des chutes de neige persistantes mais s'atténuant, apportant au total 30 à 70 cm de neige fraîche. Vent de sud soufflant entre 25 et 70 km/h au sommet des crêtes, s'atténuant. Température à la limite forestière : -3 °C. Niveau de gel : 1 000 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-E2F99BFF": "Brandywine",
+      "CA-AVCAN-5B051A11": "Garibaldi",
+      "CA-AVCAN-569ED16F": "Homathko",
+      "CA-AVCAN-8347A1DC": "Powell River",
+      "CA-AVCAN-B3E7B2CA": "Spearhead",
+      "CA-AVCAN-12D0F0DC": "Tantalus"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "De forts vents du nord ont été à l'origine de la formation de notre dernière plaque de neige soufflée. En raison des redistributions de neige dues au vent survenues précédemment, des plaques plus anciennes et plus tenaces peuvent être présentes sur différentes expositions."
+      },
+      {
+       "comment": "Ces derniers jours, on a notamment observé des avalanches déclenchées par l'homme, provoquées par la chute de neige de tempête sur une couche de givre de surface enfouie, en particulier à la limite forestière.\nEn haute montagne, une importante plaque de neige soufflée pourrait suffire à déclencher une couche fragile plus ancienne et plus profonde."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

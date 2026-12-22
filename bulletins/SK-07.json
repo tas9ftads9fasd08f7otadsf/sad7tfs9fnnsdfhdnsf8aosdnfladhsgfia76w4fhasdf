@@ -1,9 +1,152 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T09:10:23Z",
+ "generatedAt": "2026-12-22T12:17:32Z",
  "region": "SK-07",
- "languages": [],
- "sources": [],
- "bulletins": []
+ "languages": [
+  "en",
+  "sk"
+ ],
+ "sources": [
+  {
+   "id": "laviny-sk",
+   "name": "Lavíny.sk",
+   "provider": "Stredisko lavínovej prevencie HZS",
+   "website": "https://www.laviny.sk",
+   "countries": [
+    "SK"
+   ],
+   "regions": [
+    "SK"
+   ],
+   "status": "ok",
+   "languages": [
+    "sk",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sk",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/sk.xml",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/en.xml",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "dee69fa3-cc03-4ba9-b282-f027db93e61b",
+   "lang": "sk",
+   "publicationTime": "2026-12-21T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "SK-04",
+     "name": "Nízke Tatry - východ"
+    },
+    {
+     "regionID": "SK-06",
+     "name": "Veľká Fatra"
+    },
+    {
+     "regionID": "SK-07",
+     "name": "Krivánska Malá Fatra"
+    },
+    {
+     "regionID": "SK-08",
+     "name": "Lúčanská Malá Fatra"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "NE",
+      "E",
+      "SW",
+      "W",
+      "SE",
+      "N",
+      "NW",
+      "S"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "zotrvalá\n\nfk"
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Pozor na mokrý až premočený sneh na strmých svahoch!",
+    "comment": "Hlavným lavínovým problémom ostáva mokrý sneh a teda možný vznik lavín a splazov z mokrého snehu, predovšetkým pri veľkom dodatočnom zaťažení. Na strmých trávnatých svahoch sa môžu objaviť aj kĺzavé (základové) lavíny."
+   },
+   "snowpackStructure": {
+    "comment": "Vplyvom oteplenia a pretrvávajúceho dažďa je snehová pokrývka v polohách do 1600 m prevažne mokrá. Nad touto hranicou sneh vplyvom slabého ochladenia zmrzne a vytvorí sa kôra na ktorú pripadne niekoľko cm nového snehu. Celkovo sa však výška snehovej pokrývky znížila v priemere o 25 až 45 cm a tým klesla pod dlhodobý priemer. Súvislá snehová pokrývka sa vyskytuje približne od 1000 – 1100 m n. m."
+   },
+   "source": {
+    "provider": {
+     "name": "Stredisko lavínovej prevencie HZS",
+     "website": "https://www.laviny.sk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "laviny-sk"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Watch out for wet snow on steep slopes!",
+      "comment": "The main avalanche concern remains wet snow and, consequently, the potential for wet-snow avalanches and snow slides, especially under heavy additional loads. Sliding (base) avalanches may also occur on steep grassy slopes."
+     },
+     "snowpackStructure": {
+      "comment": "Due to warming temperatures and persistent rain, the snowpack at elevations up to 1,600 m is mostly wet. Above this elevation, the snow freezes due to a slight cooling, forming a crust on which several centimeters of new snow accumulates. Overall, however, the average snow depth has decreased by 25 to 45 cm, falling below the long-term average. Continuous snow cover is present at elevations of approximately 1,000–1,100 meters above sea level."
+     },
+     "tendency": [
+      {
+       "comment": "persistent\n\nfk"
+      }
+     ],
+     "regions": {
+      "SK-07": "Krivánska Malá Fatra",
+      "SK-08": "Lúčanská Malá Fatra",
+      "SK-04": "Nízke Tatry - východ",
+      "SK-06": "Veľká Fatra"
+     }
+    }
+   }
+  }
+ ]
 }

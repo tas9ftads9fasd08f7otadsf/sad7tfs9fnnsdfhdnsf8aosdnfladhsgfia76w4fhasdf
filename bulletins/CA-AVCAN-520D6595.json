@@ -1,0 +1,226 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-520D6595",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-dafb07a4-1631-466b-a402-78259e20653a-14cb3ee8",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Seek sheltered terrain with uniform snow coverage for the best, safest conditions. Triggering a destructive persistent slab is most likely in a thin spot or with a smaller wind slab release.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-520D6595",
+     "name": "Stein"
+    },
+    {
+     "regionID": "CA-AVCAN-58C4F467",
+     "name": "South Chilcotin"
+    },
+    {
+     "regionID": "CA-AVCAN-924CE588",
+     "name": "Taseko"
+    },
+    {
+     "regionID": "CA-AVCAN-9B76C9B8",
+     "name": "Duffey"
+    },
+    {
+     "regionID": "CA-AVCAN-B756CBC5",
+     "name": "Birkenhead"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Strong northerly winds drove our most recent wind slab formation. Previous southerly wind-redistribution means older, more stubborn slabs may exist on a variety of aspects.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.5"
+       },
+       "elevations": [
+        "alp"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Weak layers in the mid or lower snowpack could remain reactive. These layers are most likely to be triggered by a step-down from a wind slab release or in terrain with a shallow snowpack.",
+     "customData": {
+      "AVCAN": {
+       "name": "Persistent Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.5",
+        "max": "2.5"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "No new avalanches were reported Sunday but wumphing was observed in steeper terrain at 2200 m on Cayoosh Mountain.\nA skier triggered a size 1 storm slab involving 60 cm of recent snow on a small, steep feature in the Hurley area Saturday.\nOn Thursday, there was a report of a natural avalanche size 1.5 at treeline on Darkside Peak, a helpful indicator of our persistent slab problem. Check out the MIN report."
+   },
+   "snowpackStructure": {
+    "comment": "Northerly winds have been redistributing snow still available for transport from the roughly 40 cm that fell late last week.\nNow likely also developing surface hoar and surface facets, this snow mainly sits on a wind-affected previous surface.\nAbove approximately 1600 m, local professionals continue to track a layer of surface hoar, or a crust and facets combo found 80 to 140 cm deep. This report from Darkside peak appears to show a recent failure on this layer.\nBelow this elevation, the snowpack depth decreases quickly and a thick crust is just below the recent snow.\nSome features below treeline are still below the threshold for avalanches."
+   },
+   "travelAdvisory": {
+    "comment": "Shooting cracks, whumpfs, and recent avalanches are strong indicators of an unstable snowpack.\nRecent wind has varied in direction, so watch for wind slabs on all aspects.\nAvoid shallow, rocky areas where the snowpack transitions from thick to thin."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nMostly clear skies. 30 km/h north ridgetop wind. Treeline temperature -12 °C.\n\nTuesday\nSunny. 20 km/h west ridgetop wind. Treeline temperature -11 °C.\n\nWednesday\nMostly cloudy with isolated flurries. 70 to 80 km/h southwest ridgetop wind, increasing. Treeline temperature -7 °C.\n\nThursday\nPartly cloudy with continuing flurries bringing 5 to 10 total cm of new snow. 25 to 60 km/h southwest ridgetop wind, easing. Treeline temperature -4 °C. Freezing level 700 m.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "moderate",
+      "tln": "moderate",
+      "btl": "low"
+     },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are uncertain due to a limited number of field observations."
+     ],
+     "owner": "avalanche-canada",
+     "title": "Birkenhead-Duffey-South Chilcotin-Stein-Taseko",
+     "forecast": "https://avalanche.ca/forecasts/dafb07a4-1631-466b-a402-78259e20653a_14cb3ee8b3d2e2aa8f879077e43aaa6dd865c462104e7f5d161cfc9ba24927da"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Recherchez un terrain abrité présentant un enneigement uniforme pour bénéficier des meilleures conditions et de la plus grande sécurité. Le déclenchement d'une plaque persistante destructrice est plus probable dans une zone où la couche de neige est mince ou lors d'un détachement de plaque de vent de faible ampleur.",
+     "avalancheActivity": {
+      "comment": "Aucune nouvelle avalanche n'a été signalée dimanche, mais des bruits de « wumphing » ont été observés sur des pentes plus raides à 2 200 m d'altitude sur le mont Cayoosh.\nSamedi, un skieur a déclenché une plaque de neige de tempête de niveau 1, composée de 60 cm de neige fraîche, sur un petit relief escarpé dans la région de Hurley.\nJeudi, une avalanche naturelle de niveau 1,5 a été signalée à la limite forestière du pic Darkside, ce qui constitue un indicateur utile de notre problème persistant de plaques de neige. Consultez le rapport du MIN."
+     },
+     "snowpackStructure": {
+      "comment": "Les vents du nord ont redistribué la neige encore susceptible d'être déplacée parmi les quelque 40 cm tombés à la fin de la semaine dernière.\nCette neige, sur laquelle se forment désormais probablement du givre de surface et des facettes de surface, repose principalement sur une ancienne surface altérée par le vent.\nAu-dessus de 1 600 m environ, les professionnels locaux continuent de repérer une couche de givre de surface, ou une combinaison de croûte et de facettes, située entre 80 et 140 cm de profondeur. Ce rapport provenant du pic Darkside semble indiquer une rupture récente au niveau de cette couche.\nEn dessous de cette altitude, l’épaisseur du manteau neigeux diminue rapidement et une croûte épaisse se trouve juste sous la neige fraîche.\nCertaines formations situées en dessous de la limite forestière se situent encore en dessous du seuil de déclenchement des avalanches."
+     },
+     "travelAdvisory": {
+      "comment": "Des fissures qui se propagent dans la neige, des bruits sourds et des avalanches récentes sont des indicateurs clés d'un manteau neigeux instable.\nLe vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants.\nÉvitez les secteurs peu enneigés avec des affleurements rocheux où le manteau neigeux progresse d'épais à mince."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel généralement dégagé. Vent du nord de 30 km/h au sommet de la crête. Température à la limite forestière : -12 °C.\n\nMardi\nEnsoleillé. Vent d'ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -11 °C.\n\nMercredi\nCiel principalement nuageux avec quelques averses isolées. Vent de sud-ouest soufflant à 70 à 80 km/h au sommet des crêtes, s'intensifiant. Température à la limite forestière : -7 °C.\n\nJeudi\nCiel partiellement nuageux avec des averses de neige persistantes apportant au total 5 à 10 cm de neige fraîche. Vent de sud-ouest de 25 à 60 km/h au sommet des crêtes, faiblissant. Température à la limite forestière : -4 °C. Niveau de gel : 700 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-B756CBC5": "Birkenhead",
+      "CA-AVCAN-9B76C9B8": "Duffey",
+      "CA-AVCAN-58C4F467": "South Chilcotin",
+      "CA-AVCAN-520D6595": "Stein",
+      "CA-AVCAN-924CE588": "Taseko"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Ce sont de forts vents du nord qui ont provoqué la formation de nos dernières plaques de neige soufflée. La redistribution antérieure de la neige par les vents du sud signifie que des plaques plus anciennes et plus tenaces peuvent être présentes sur diverses expositions."
+      },
+      {
+       "comment": "Les couches fragiles situées au milieu ou dans la partie inférieure du manteau neigeux pourraient rester réactives. Ces couches sont particulièrement susceptibles d'être déclenchées par un effet de « step-down » suite à la rupture d'une plaque de vent ou sur des terrains où le manteau neigeux est peu épais."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-41683C88",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-7548a687-0c42-45d3-90a4-8269f367ec05-22352302",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Don't let clear skies drop your guard, buried weak layers remain active and dangerous\nYour safety margin is your terrain choice: stick to simple terrain and avoid runouts of large slopes",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-044068A8",
+     "name": "Gold"
+    },
+    {
+     "regionID": "CA-AVCAN-1C363D55",
+     "name": "Badshot-Battle"
+    },
+    {
+     "regionID": "CA-AVCAN-38D8FD51",
+     "name": "Retallack"
+    },
+    {
+     "regionID": "CA-AVCAN-41683C88",
+     "name": "Central Selkirk"
+    },
+    {
+     "regionID": "CA-AVCAN-45E880C0",
+     "name": "North Selkirk"
+    },
+    {
+     "regionID": "CA-AVCAN-4D963178",
+     "name": "Esplanade"
+    },
+    {
+     "regionID": "CA-AVCAN-5712A317",
+     "name": "Goat"
+    },
+    {
+     "regionID": "CA-AVCAN-5A08EE97",
+     "name": "Jordan"
+    },
+    {
+     "regionID": "CA-AVCAN-83CD88F9",
+     "name": "West Purcell"
+    },
+    {
+     "regionID": "CA-AVCAN-860485DB",
+     "name": "Valhalla"
+    },
+    {
+     "regionID": "CA-AVCAN-AB7CAA96",
+     "name": "Whatshan"
+    },
+    {
+     "regionID": "CA-AVCAN-E06F5748",
+     "name": "Norns"
+    },
+    {
+     "regionID": "CA-AVCAN-F7A06706",
+     "name": "Kokanee"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 3,
+     "comment": "Persistent slabs remain sensitive to rider triggers, producing widely propagating avalanches. With multiple weak layers buried in the snowpack, conservative terrain choice is key.",
+     "customData": {
+      "AVCAN": {
+       "name": "Persistent Slab",
+       "likelihood": "likely",
+       "size": {
+        "min": "1.5",
+        "max": "3.5"
+       },
+       "elevations": [
+        "alp",
+        "tln",
+        "btl"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Storm snow came in with north/east winds, as wind direction returns to west - watch for loading on all aspects near ridgelines.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.5"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "On Sunday, human, natural, explosive, and vehicle triggers continued (including remotes). Slabs varied from the wind loading to deeply buried weak layers up to size 3.\nMany operators note that previous bed surfaces are reloading and failing again."
+   },
+   "snowpackStructure": {
+    "comment": "Storm snow of up to 35 cm has likely been redistributed by variable winds throughout this region at ridgeline elevations. This sits over a spotty surface hoar layer, which may increase reactivity in some areas.\nTwo notable weak layers exist in the snowpack:\nSurface hoar from early December sits 60 to 100 cm deep.\n\nA widespread layer of facets, depth hoar and a crust sits near the base of the snowpack.\n\nThe basal facets continue to produce large, destructive avalanches. Smaller avalanches may step down to this layer, triggering slabs that may involve the full depth of the snowpack."
+   },
+   "travelAdvisory": {
+    "comment": "Remote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nIn times of uncertainty, conservative terrain choices are our best defense.\nRecent wind has varied in direction, so watch for wind slabs on all aspects."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nPartly cloudy with 0 to 2 cm of snow. 10 km/h north ridgetop wind. Treeline temperature -14 °C.\n\nTuesday\nMix of sun and clouds. 10 km/h northwest ridgetop wind. Treeline temperature -14 °C.\n\nWednesday\nMostly sunny. 30 km/h west ridgetop wind. Treeline temperature -11 °C.\n\nThursday\nMostly cloudy with 2 to 10 cm of snow. 40 km/h southwest ridgetop wind. Treeline temperature -10 °C.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "considerable",
+      "tln": "considerable",
+      "btl": "moderate"
+     },
+     "confidence": "high",
+     "confidenceStatements": [
+      "We have a good understanding of the snowpack structure and confidence in the weather forecast.",
+      "We are uncertain due to the variability of wind effect on the snowpack."
+     ],
+     "owner": "avalanche-canada",
+     "title": "Badshot-Battle-Central Selkirk-Esplanade-Goat-Gold-Jordan-Kokanee-Norns-North Selkirk-Retallack-Valhalla-West Purcell-Whatshan",
+     "forecast": "https://avalanche.ca/forecasts/7548a687-0c42-45d3-90a4-8269f367ec05_22352302e8a96d26af9e759eb2c4bf32b0c41ac74bd3462cec81025f9abbf6a0"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Ne vous laissez pas tromper par le ciel dégagé : les couches fragiles enfouies restent actives et dangereuses\nVotre marge de sécurité réside dans le choix du terrain : privilégiez les terrains simples et évitez les zones de glissement des grandes pentes",
+     "avalancheActivity": {
+      "comment": "Dimanche, les déclenchements d’origine humaine, naturelle, par explosion et par véhicule se sont poursuivis (y compris à distance). Les glissements variaient entre ceux provoqués par la charge éolienne et ceux dus à des couches fragiles profondément enfouies, pouvant atteindre la taille 3.\nDe nombreux opérateurs constatent que les surfaces de lit antérieures se rechargent et cèdent à nouveau."
+     },
+     "snowpackStructure": {
+      "comment": "La neige tombée lors de la tempête, dont l'épaisseur peut atteindre 35 cm, a probablement été redistribuée par des vents variables dans toute cette région, à l'altitude des crêtes. Elle repose sur une couche de givre de surface irrégulière, ce qui pourrait accroître la réactivité dans certaines zones.\nLe manteau neigeux comporte deux couches fragiles notables :\nDu givre de surface datant du début décembre, situé à une profondeur de 60 à 100 cm.\n\nUne couche étendue composée de facettes, de givre de profondeur et d’une croûte se trouve près de la base du manteau neigeux.\n\nLes facettes basales continuent de provoquer de grandes avalanches destructrices. Des avalanchesde moindre ampleur peuvent se propager jusqu’à cette couche, déclenchant des avalanches de plaque pouvant impliquer toute l’épaisseur du manteau neigeux."
+     },
+     "travelAdvisory": {
+      "comment": "Le déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nEn période d'incertitude, la meilleure stratégie est d'opter pour du terrain sûr.\nLe vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent du nord de 10 km/h au sommet de la crête. Température à la limite forestière : -14 °C.\n\nMardi\nAlternance de soleil et de nuages. Vent de nord-ouest de 10 km/h au sommet des crêtes. Température à la limite forestière : -14 °C.\n\nMercredi\nPrincipalement ensoleillé. Vent d'ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -11 °C.\n\nJeudi\nCiel principalement nuageux avec 2 à 10 cm de neige. Vent de sud-ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -10 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-E06F5748": "Norns",
+      "CA-AVCAN-4D963178": "Esplanade",
+      "CA-AVCAN-5A08EE97": "Jordan",
+      "CA-AVCAN-45E880C0": "North Selkirk",
+      "CA-AVCAN-83CD88F9": "West Purcell",
+      "CA-AVCAN-1C363D55": "Badshot-Battle",
+      "CA-AVCAN-41683C88": "Central Selkirk",
+      "CA-AVCAN-5712A317": "Goat",
+      "CA-AVCAN-044068A8": "Gold",
+      "CA-AVCAN-F7A06706": "Kokanee",
+      "CA-AVCAN-38D8FD51": "Retallack",
+      "CA-AVCAN-860485DB": "Valhalla",
+      "CA-AVCAN-AB7CAA96": "Whatshan"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Les plaques persistantes restent sensibles aux déclencheurs provoqués par les skieurs, provoquant des avalanches qui se propagent sur de grandes distances. Compte tenu de la présence de plusieurs couches fragiles enfouies dans le manteau neigeux, il est essentiel de choisir son terrain avec prudence."
+      },
+      {
+       "comment": "La neige de tempête s'est abattue sous l'effet de vents du nord-est, alors que la direction du vent revient à l'ouest : soyez vigilants quant à l'accumulation de neige sur toutes les expositions à proximité des crêtes."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

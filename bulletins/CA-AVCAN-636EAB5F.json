@@ -1,0 +1,213 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-636EAB5F",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-ddb7ab90-4618-438a-9459-84a267444656-7a5cd88a",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Very large avalanches have occurred in the region.\nConservative terrain selection is critical; choose gentle, low-consequence lines with no overhead hazard.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-636EAB5F",
+     "name": "Dogtooth"
+    },
+    {
+     "regionID": "CA-AVCAN-CF5DA199",
+     "name": "East Purcell"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 2,
+     "comment": "30 to 50 cm of accumulated storm snow has formed reactive storm slabs. If triggered, these slabs could step down to weak layers near the base of the snowpack.",
+     "customData": {
+      "AVCAN": {
+       "name": "Storm Slab",
+       "likelihood": "likely",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "alp",
+        "tln",
+        "btl"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 3,
+     "comment": "The base of the snowpack is very weak, with unconsolidated facets and depth hoar. Very large avalanches have recently failed on this layer. Weak layers of surface hoar in the mid snowpack also remain a concern.",
+     "customData": {
+      "AVCAN": {
+       "name": "Deep Persistent Slab",
+       "likelihood": "likely",
+       "size": {
+        "min": "1.5",
+        "max": "3.0"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "On Sunday, several size 1–2 natural and rider-triggered slabs were observed, including some on the deep persistent layer.\nOn Saturday, several very large natural avalanches (up to size 4) occurred northwest of Golden, along with numerous size 2 explosive-triggered slabs. Sadly, there was also a fatal avalanche incident near Quartz Creek. In a separate nearby incident, riders triggered a deep persistent slab that resulted in a near-complete burial (see photo)."
+   },
+   "snowpackStructure": {
+    "comment": "10 to 15 cm of new snow from Monday added to previous storm snow totals, which varied between 20 to 40 cm in the region. This combined snow has built reactive storm slabs that could overload deeper weak layers.\nAt treeline, one or two layers of surface hoar are currently buried around 40 cm to 90 cm deep in sheltered areas.\nThe mid and lower snowpack is faceted and weak, with large depth hoar crystals at the base.\nTreeline snow depths range from 70 to 100 cm."
+   },
+   "travelAdvisory": {
+    "comment": "It's critical to stay disciplined and stick to gentle, low consequence terrain.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nBe mindful that deep instabilities are still present and have produced recent large avalanches.\nStorm slabs in motion may step down to deeply buried weak layers and result in very large avalanches."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\n\nPartly cloudy. 0 to 3 cm of snow. 10 km/h east ridgetop wind. Treeline temperature -14 °C.\n\nTuesday\n\nMix of sun and clouds. 10 km/h northwest ridgetop wind. Treeline temperature -15 °C.\n\nWednesday\n\nMostly sunny. 30 km/h west ridgetop wind. Treeline temperature -15 °C.\n\nThursday\n\nMix of sun and clouds. 1 to 5 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -11 °C.\n\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "considerable",
+      "tln": "considerable",
+      "btl": "moderate"
+     },
+     "confidence": "high",
+     "confidenceStatements": [
+      "We have a good understanding of the snowpack structure and confidence in the weather forecast."
+     ],
+     "owner": "avalanche-canada",
+     "title": "Dogtooth-East Purcell",
+     "forecast": "https://avalanche.ca/forecasts/ddb7ab90-4618-438a-9459-84a267444656_7a5cd88aefa046aa332fbc830fcb5f3f7e422f620aa12e41f176b4b28b7f2767"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "MISE À JOUR À 6 H :\nDe très grosses avalanches se sont produites dans la région.\nIl est essentiel de choisir son terrain avec prudence ; privilégiez des lignes douces, à faible risque, sans danger en hauteur.",
+     "avalancheActivity": {
+      "comment": "Samedi, plusieurs très grosses avalanches naturelles (de magnitude 2,5 à 4) se sont produites au nord-ouest de Golden, ainsi que de nombreuses avalanches de plaque de magnitude 2 déclenchées par des explosifs. Malheureusement, un accident mortel lié à une avalanche s'est également produit dans la région de Quartz Creek. Lors d’un autre incident survenu à proximité, des skieurs ont déclenché une très grande avalanche de plaque profonde et persistante qui a entraîné l’ensevelissement d’une personne (voir la photo pour plus de détails).\nDes avalanches de très grande ampleur et dangereuses sont attendues tout au long de la période de tempête à venir."
+     },
+     "snowpackStructure": {
+      "comment": "On prévoit entre 15 et 25 cm de neige fraîche dans la région cette nuit et tout au long de la journée de lundi, avec des vents modérés soufflant de l'est. Cette neige viendra s'ajouter aux 10 cm (région d'Invermere) à 40 cm (région de Golden) de neige déjà tombée lors de la tempête précédente. Nous nous attendons à ce que cela forme des plaques de neige fraîches et réactives, susceptibles de surcharger les couches fragiles plus profondes.\nÀ la limite forestière, une ou deux couches de givre de surface sont actuellement enfouies à une profondeur comprise entre 30 et 80 cm dans les zones abritées.\nLes couches intermédiaires et inférieures du manteau neigeux sont facettées et fragiles, avec de gros cristaux de givre de profondeur à la base.\nL'épaisseur de neige à la limite forestière varie entre 60 et 100 cm. De nombreuses zones situées en dessous de la limite forestière se trouvent encore en dessous du seuil d'avalanche."
+     },
+     "travelAdvisory": {
+      "comment": "Il est essentiel de rester discipliné et de s'en tenir à un terrain peu incliné sans conséquence.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nRappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille.\nLes plaques de neige de tempête en mouvement peuvent déclencher des couches fragiles profondément enfouies et provoquer des avalanches de très grande taille."
+     },
+     "weatherForecast": {
+      "comment": "Dimanche soir\n\nCiel principalement nuageux. 5 à 15 cm de neige. Vent d'est de 30 km/h au sommet des crêtes. Température à la limite forestière : -12 °C.\n\nLundi\n\nCiel principalement nuageux. 2 à 10 cm de neige. Vent de sud soufflant à 20 km/h au sommet des crêtes. Température à la limite forestière : -13 °C.\n\nMardi\n\nTemps partiellement ensoleillé. 0 à 3 cm de neige. Vent de nord-est soufflant à 10 km/h au sommet des crêtes. Température à la limite forestière : -14 °C.\n\nMercredi\n\nEnsoleillé. Vent de nord-ouest soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -16 °C.\n\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-636EAB5F": "Dogtooth",
+      "CA-AVCAN-CF5DA199": "East Purcell"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Entre 15 et 25 cm de neige devraient tomber, venant s'ajouter à une couche de neige récente de 40 cm, formant ainsi de nouvelles plaques de neige réactives pendant la nuit et tout au long de la journée de lundi. Si elles sont déclenchées, ces plaques pourraient se propager jusqu'aux couches fragiles situées près de la base du manteau neigeux."
+      },
+      {
+       "comment": "La base du manteau neigeux est très fragile, avec des facettes non consolidées et du givre de profondeur. La présence de couches fragiles de givre de surface au milieu du manteau neigeux est également préoccupante. Ces couches risquent d'être surchargées à mesure que la neige fraîche s'accumule par-dessus."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

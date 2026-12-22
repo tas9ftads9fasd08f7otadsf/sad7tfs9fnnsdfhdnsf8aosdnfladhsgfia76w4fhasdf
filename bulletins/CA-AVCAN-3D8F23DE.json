@@ -1,0 +1,118 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-3D8F23DE",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-4464334b-791f-45e9-aef0-b17a74368874-2b27cc57",
+   "publicationTime": "2026-11-25T19:30:00Z",
+   "validTime": {
+    "startTime": "2026-11-25T19:30:00Z",
+    "endTime": "2027-01-29T19:30:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Factor avalanches into your trip plan and carry avalanche safety gear. Learn about early season conditions. Avalanche forecasts begin January 29",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-10C744B7",
+     "name": "Gros Morne"
+    },
+    {
+     "regionID": "CA-AVCAN-385A4CFE",
+     "name": "Corner Brook"
+    },
+    {
+     "regionID": "CA-AVCAN-3D8F23DE",
+     "name": "Northern Peninsula"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "no_rating",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "no_rating",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "no_rating",
+      "tln": "no_rating",
+      "btl": "no_rating"
+     },
+     "owner": "avalanche-canada",
+     "title": "Corner Brook-Gros Morne-Northern Peninsula",
+     "forecast": "https://avalanche.ca/forecasts/4464334b-791f-45e9-aef0-b17a74368874_2b27cc579bf40b0d3360a5ffe527102213d07f32526775c4e2f0af58e02f8d3d"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Prévoyez le risque d'avalanche dans votre programme de randonnée et emportez du matériel de sécurité en cas d'avalanche. Renseignez-vous sur les conditions en début de saison. Les prévisions d'avalanches débuteront le 29 janvier.",
+     "regions": {
+      "CA-AVCAN-385A4CFE": "Corner Brook",
+      "CA-AVCAN-10C744B7": "Gros Morne",
+      "CA-AVCAN-3D8F23DE": "Northern Peninsula"
+     }
+    }
+   }
+  }
+ ]
+}

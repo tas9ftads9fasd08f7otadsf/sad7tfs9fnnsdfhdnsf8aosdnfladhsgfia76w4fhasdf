@@ -1,0 +1,229 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-756B1981",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-b6a2912e-56fa-4f16-9f79-14fb34124e0a-4f7ffd3f",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Steer clear of large open slopes, or travelling through their runouts.\nPersistent weak layers still demand a conservative approach.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-458F2AE7",
+     "name": "Tumbler"
+    },
+    {
+     "regionID": "CA-AVCAN-756B1981",
+     "name": "Pine Pass"
+    },
+    {
+     "regionID": "CA-AVCAN-75D4BC1D",
+     "name": "East Kakwa"
+    },
+    {
+     "regionID": "CA-AVCAN-AB8CF4EC",
+     "name": "McGregor"
+    },
+    {
+     "regionID": "CA-AVCAN-B4DE20B1",
+     "name": "Kakwa"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 3,
+     "comment": "A weak layer near the bottom of the snowpack is most likely to be triggered on wind loaded slopes at treeline and above.",
+     "customData": {
+      "AVCAN": {
+       "name": "Deep Persistent Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.0",
+        "max": "3.0"
+       },
+       "elevations": [
+        "alp",
+        "btl",
+        "tln"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Recent variable winds may have formed wind slabs on all aspects - look for signs of wind transport where you travel. Wind slabs may step down to deeper weak layers.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely",
+       "size": {
+        "min": "1.0",
+        "max": "2.5"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "No new avalanches were reported over the weekend.\nA snowmobile-triggered size 2-2.5 persistent slab occurred near Pine Pass on Dec 19th, indicating the persistent weakness is still active in this region."
+   },
+   "snowpackStructure": {
+    "comment": "Up to 30 cm of recent snow has been redistributed by variable winds. Wind-affected deposits are likely found on all aspects in exposed terrain features at treeline and above.\nA persistent weak layer of crust and/or facets sits near the base of the snowpack.\nSnowpack depths range from 80 to 160 cm at treeline and tapers rapidly with elevation."
+   },
+   "travelAdvisory": {
+    "comment": "Be aware of the potential for large avalanches due to buried weak layers.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain."
+   },
+   "weatherForecast": {
+    "comment": "Monday Night\nMostly clear skies. 20 km/h southeast ridgetop wind. Treeline temperature -13 °C.\n\nTuesday\nMix of sun and clouds. 40 km/h west ridgetop wind. Treeline temperature -14 °C.\n\nWednesday\nPartly cloudy with 0 to 1 cm of snow. 50 km/h west ridgetop wind. Treeline temperature -6 °C.\n\nThursday\nPartly cloudy with 0 to 5 cm of snow. 70 km/h southwest ridgetop wind. Treeline temperature -4 °C.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "considerable",
+      "tln": "considerable",
+      "btl": "moderate"
+     },
+     "confidence": "low",
+     "confidenceStatements": [
+      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger.",
+      "We are uncertain due to the variability of wind effect on the snowpack."
+     ],
+     "owner": "avalanche-canada",
+     "title": "East Kakwa-Kakwa-McGregor-Pine Pass-Tumbler",
+     "forecast": "https://avalanche.ca/forecasts/b6a2912e-56fa-4f16-9f79-14fb34124e0a_4f7ffd3f8198e429fd0721eace28eb70696e560f9058fd387c3ffcf332d02c46"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Canada",
+     "website": "https://avalanche.ca/en"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Évitez les grandes pentes dégagées ou de vous aventurer dans leur zone de dévalement.\nLa persistance de couches fragiles impose toujours une approche prudente.",
+     "avalancheActivity": {
+      "comment": "Aucune nouvelle avalanche n'a été signalée ce week-end.\nUne avalanche de plaque persistante de taille 2 à 2,5, déclenchée par une motoneige, s'est produite près de Pine Pass le 19 décembre, ce qui indique que la faiblesse persistante est toujours active dans cette région."
+     },
+     "snowpackStructure": {
+      "comment": "Jusqu’à 30 cm de neige fraîche ont été redistribués par des vents variables. On trouve probablement des dépôts influencés par le vent sur toutes les expositions, au niveau de la limite forestière et au-dessus, sur les reliefs exposés.\nUne couche fragile persistante, constituée d’une croûte et/ou de facettes, se trouve près de la base du manteau neigeux.\nL'épaisseur du manteau neigeux varie entre 80 et 160 cm à la limite forestière et diminue rapidement avec l'altitude."
+     },
+     "travelAdvisory": {
+      "comment": "Soyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent."
+     },
+     "weatherForecast": {
+      "comment": "Lundi soir\nCiel généralement dégagé. Vent de sud-est de 20 km/h au sommet de la crête. Température à la limite forestière : -13 °C.\n\nMardi\nTemps partiellement ensoleillé. Vent d'ouest soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -14 °C.\n\nMercredi\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent d'ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\n\nJeudi\nCiel partiellement nuageux avec 0 à 5 cm de neige. Vent de sud-ouest soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-75D4BC1D": "East Kakwa",
+      "CA-AVCAN-B4DE20B1": "Kakwa",
+      "CA-AVCAN-AB8CF4EC": "McGregor",
+      "CA-AVCAN-756B1981": "Pine Pass",
+      "CA-AVCAN-458F2AE7": "Tumbler"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Une couche fragile située près de la base du manteau neigeux risque surtout de se décrocher sur les pentes chargées par le vent, à la limite forestière et au-dessus."
+      },
+      {
+       "comment": "Les vents variables de ces derniers temps ont pu former des plaques de vent sur toutes les expositions ; soyez attentifs aux signes de transport éolien sur votre parcours. Les plaques de vent peuvent s'étendre jusqu'à des couches fragiles plus profondes."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

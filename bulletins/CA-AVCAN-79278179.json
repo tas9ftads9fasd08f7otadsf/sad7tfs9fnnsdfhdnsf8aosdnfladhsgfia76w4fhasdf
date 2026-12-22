@@ -1,0 +1,220 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-79278179",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-10e5aec6-809e-4037-8ee1-a4c8149390a8-d15dff29",
+   "publicationTime": "2026-12-21T22:30:51Z",
+   "validTime": {
+    "startTime": "2026-12-21T22:30:51Z",
+    "endTime": "2026-12-22T23:30:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "10cm of recent snow did little to change our snowpack, but the basal facets still need time heal. The potential for full depth avalanches continues to exists at alpine and tree line elevations, especially where wind loaded.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-57F3AA3D",
+     "name": "Bow Valley"
+    },
+    {
+     "regionID": "CA-AVCAN-5C43B2A8",
+     "name": "Highwood Pass"
+    },
+    {
+     "regionID": "CA-AVCAN-79278179",
+     "name": "North 40"
+    },
+    {
+     "regionID": "CA-AVCAN-82871C6D",
+     "name": "Spray - KLakes"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 3,
+     "comment": "This layer will take time to heal and remains our primary concern. The potential for full depth avalanches exists at alpine and tree line elevations, especially where wind loaded.",
+     "customData": {
+      "AVCAN": {
+       "name": "Deep Persistent Slab",
+       "likelihood": "veryLikely_likely",
+       "size": {
+        "min": "1.5",
+        "max": "3.0"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Northerly winds and new snow have given us a fresh wind slab problem on SW through SE aspects at tree line and alpine elevations.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "No new avalanches observed on Monday"
+   },
+   "snowpackStructure": {
+    "comment": "~10cm of new snow on Monday did little to change the snowpack. Some new wind slabs have formed on southerly aspects from ongoing north winds. The mid-pack is starting to stiffen up, and travel at tree line is improving slightly. The basal facets have not yet shown signs of healing, and the possibility of triggering full depth avalanches is still front of mind for forecasters."
+   },
+   "travelAdvisory": {
+    "comment": "Be aware of the possibility for full depth avalanches due to deeply buried weak layers.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain."
+   },
+   "weatherForecast": {
+    "comment": "Light snow ending Monday night. Tuesday will be overcast in the morning and clearing throughout the day. Temps at tree line will be steady around -15°C and winds are forecasted to be light from the NW.\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "considerable",
+      "tln": "considerable",
+      "btl": "low"
+     },
+     "confidence": "high",
+     "owner": "kananaskis",
+     "title": "Bow Valley-Highwood Pass-North 40-Spray - KLakes",
+     "forecast": "https://avalanche.ca/forecasts/10e5aec6-809e-4037-8ee1-a4c8149390a8_d15dff296f550c29a26e3203191d60ed0a36eeda9361320a324047b0850d77ea"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Kananaskis",
+     "website": "https://avalanche.ca/en/forecasts/kananaskis"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "10cm of recent snow did little to change our snowpack, but the basal facets still need time heal. The potential for full depth avalanches continues to exists at alpine and tree line elevations, especially where wind loaded.",
+     "avalancheActivity": {
+      "comment": "No new avalanches observed on Monday"
+     },
+     "snowpackStructure": {
+      "comment": "~10cm of new snow on Monday did little to change the snowpack. Some new wind slabs have formed on southerly aspects from ongoing north winds. The mid-pack is starting to stiffen up, and travel at tree line is improving slightly. The basal facets have not yet shown signs of healing, and the possibility of triggering full depth avalanches is still front of mind for forecasters."
+     },
+     "travelAdvisory": {
+      "comment": "Soyez conscient de la possibilité d'avalanche de fond en raison des couches fragiles profondément enfouies.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent."
+     },
+     "weatherForecast": {
+      "comment": "Light snow ending Monday night. Tuesday will be overcast in the morning and clearing throughout the day. Temps at tree line will be steady around -15°C and winds are forecasted to be light from the NW.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-57F3AA3D": "Bow Valley",
+      "CA-AVCAN-5C43B2A8": "Highwood Pass",
+      "CA-AVCAN-79278179": "North 40",
+      "CA-AVCAN-82871C6D": "Spray - KLakes"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "This layer will take time to heal and remains our primary concern. The potential for full depth avalanches exists at alpine and tree line elevations, especially where wind loaded."
+      },
+      {
+       "comment": "Northerly winds and new snow have given us a fresh wind slab problem on SW through SE aspects at tree line and alpine elevations."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

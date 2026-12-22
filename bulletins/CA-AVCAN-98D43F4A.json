@@ -1,0 +1,130 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-98D43F4A",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-62b65350-8b13-4a84-9e50-d6795721e593-03eb3e06",
+   "publicationTime": "2026-12-21T19:15:02Z",
+   "validTime": {
+    "startTime": "2026-12-21T19:15:02Z",
+    "endTime": "2026-12-23T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Snow conditions in the mountains remain minimal. Small isolated wind slabs may be present in the start zones of alpine couloirs. A small avalanche could have serious consequences due to the many obstacles that are still exposed.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-98D43F4A",
+     "name": "Chic-Chocs"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "no_rating",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "No new avalanches were observed or reported.\nIf you head into the backcountry, thanks for sharing your observations on the Mountain Information Network (MIN)."
+   },
+   "snowpackStructure": {
+    "comment": "About 10 cm of fresh snow lies on top of the crust from December 16. Beneath the crust is a mixture of fecetted grains all the way down to the ground.\nAlpine couloirs have received more fresh snow carried by the wind, but snow cover remains minimal.\nThe snowpack is approximately 35 cm deep at an elevation of 600 m. At and below the tree line, snow cover remains mostly below the avalanche-triggering threshold."
+   },
+   "weatherForecast": {
+    "comment": "As long as we are still in early-season conditions with minimal snow depth, we encourage you to consult the recommended public weather resources for planning a mountain outing, available here, as well as the Alpine weather forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "low",
+      "tln": "no_rating",
+      "btl": "no_rating"
+     },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are uncertain due to a limited number of field observations."
+     ],
+     "owner": "avalanche-quebec",
+     "title": "Chic-Chocs",
+     "forecast": "https://avalanche.ca/forecasts/62b65350-8b13-4a84-9e50-d6795721e593_03eb3e06c31ffda095ce133e8c6974197efdccd29c7723d078ef27742ff6a762"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Avalanche Québec",
+     "website": "https://avalanchequebec.ca"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Les conditions d'enneigement en montagne demeurent minimales. De petites plaques à vent isolées pourraient être présentes dans le haut des couloirs alpins. Une petite avalanche pourrait avoir de lourdes conséquences en raison des nombreux obstacles encore exposés.",
+     "avalancheActivity": {
+      "comment": "Aucune nouvelle avalanche observée ou rapportée.\nSi vous sortez dans l'arrière-pays, merci de partager vos observations sur le Réseau d'Information en Montagne (MIN)."
+     },
+     "snowpackStructure": {
+      "comment": "Environ 10 cm de neige récente repose sur la croute de regel du 16 décembre. Sous la croute on retrouve un mélange de grains à faces planes de densité variable jusqu'au sol.\nLes couloirs alpins ont reçu davantage de neige fraîche transportée par le vent, mais l'enneigement demeure minimal.\nLe manteau neigeux mesure environ 35 cm à 600 m d'altitude. À la limite forestière et sous la limite forestière, l'enneigement demeure majoritairement sous le seuil de déclenchement des avalanches."
+     },
+     "weatherForecast": {
+      "comment": "Tant que nous serons dans des conditions de début de saison avec un enneigement minimal, nous vous invitons à consulter les ressources météo publiques recommandées pour la préparation d'une sortie en montagne, accessibles ici, ainsi que dans la prévision météo alpine."
+     },
+     "regions": {
+      "CA-AVCAN-98D43F4A": "Chic-Chocs"
+     }
+    }
+   }
+  }
+ ]
+}

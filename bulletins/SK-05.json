@@ -1,9 +1,165 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T09:10:23Z",
+ "generatedAt": "2026-12-22T12:17:32Z",
  "region": "SK-05",
- "languages": [],
- "sources": [],
- "bulletins": []
+ "languages": [
+  "en",
+  "sk"
+ ],
+ "sources": [
+  {
+   "id": "laviny-sk",
+   "name": "Lavíny.sk",
+   "provider": "Stredisko lavínovej prevencie HZS",
+   "website": "https://www.laviny.sk",
+   "countries": [
+    "SK"
+   ],
+   "regions": [
+    "SK"
+   ],
+   "status": "ok",
+   "languages": [
+    "sk",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sk",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/sk.xml",
+     "status": "ok",
+     "bulletins": 2
+    },
+    {
+     "language": "en",
+     "format": "caaml5-xml",
+     "url": "https://static.laviny.sk/bulletins/latest/en.xml",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "4ab8f7cf-208c-4fef-8178-08a5f4de94af",
+   "lang": "sk",
+   "publicationTime": "2026-12-21T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "SK-01",
+     "name": "Vysoké Tatry - východ"
+    },
+    {
+     "regionID": "SK-02",
+     "name": "Vysoké Tatry - západ"
+    },
+    {
+     "regionID": "SK-03",
+     "name": "Západné Tatry"
+    },
+    {
+     "regionID": "SK-05",
+     "name": "Nízke Tatry - západ"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1700"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "1700"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "NE",
+      "E",
+      "SW",
+      "W",
+      "SE",
+      "N",
+      "NW",
+      "S"
+     ],
+     "elevation": {
+      "upperBound": "1700"
+     }
+    },
+    {
+     "problemType": "drifting_snow",
+     "aspects": [
+      "NE",
+      "E",
+      "W",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "comment": "zotrvalá\n\nfk"
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "V najvyšších polohách sneženie, v polohách do 1700 m dážď.",
+    "comment": "Lavínová situácia sa vplyvom trvajúceho oteplenia významne líši v závislosti od nadmorskej výšky. V polohách do 1800 prevládajú kladné teploty, v dôsledku ktorých je snehová pokrývka mokrá a ťažká. Hrozí tu uvoľnenie mokrých lavín, na trávnatých svahoch lokálne aj kĺzavých (základových) lavín. K ich uvoľneniu môže dojsť najmä pri väčšom dodatočnom zaťažení, no ojedinele sa môžu vyskytnúť aj samovoľné lavíny, predovšetkým na veľmi strmých svahoch.\nV najvyšších polohách sú naopak teploty záporné a snehová pokrývka zostáva suchá. Vplyvom sneženia a vetra dochádza k previevaniu snehu na záveterné svahy, najmä so severnou orientáciou. Vytvárajú sa tu menej stabilné snehové dosky, vankúše a preveje, ktoré predstavujú potenciálne lavínové nebezpečenstvo."
+   },
+   "snowpackStructure": {
+    "comment": "Vplyvom výrazného oteplenia snehová pokrývka v polohách do 1800 m postupne ubúda, najvýraznejšie v nižších a stredných polohách. Súvislá snehová pokrývka sa vyskytuje približne od 1000 - 1200 m n. m. Sneh je okrem najvyšších polôh prevažne mokrý. Miestami sa na jeho povrchu nachádza tvrdšia snehová kôra, ktorá vznikla striedaním teplôt v posledných dňoch.\nV polohách nad 1800 m sa očakáva sneženie sprevádzané južným vetrom. Nový, suchý sneh, 10 - 20 cm, bude previevaný na záveterné svahy, kde sa bude ukladať do nestabilných snehových dosiek a vankúšov."
+   },
+   "source": {
+    "provider": {
+     "name": "Stredisko lavínovej prevencie HZS",
+     "website": "https://www.laviny.sk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "laviny-sk"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Snowfall at the highest elevations; rain at elevations up to 1,700 meters.",
+      "comment": "Due to the ongoing warming, the avalanche situation varies significantly depending on elevation. At elevations up to 1,800, above-freezing temperatures prevail, resulting in a wet and heavy snowpack. There is a risk of wet avalanches here, and locally, sliding (base) avalanches may also occur on grassy slopes. These can be triggered primarily by significant additional loading, though spontaneous avalanches may occur in isolated cases, especially on very steep slopes.\nIn the highest elevations, however, temperatures are below freezing and the snowpack remains dry. Due to snowfall and wind, snow is being blown onto leeward slopes, particularly those facing north. Less stable snow slabs, pillows, and drifts are forming there, posing a potential avalanche hazard."
+     },
+     "snowpackStructure": {
+      "comment": "Due to a significant warming trend, the snow cover at elevations up to 1,800 m is gradually decreasing, most noticeably at lower and mid-elevations. Continuous snow cover is present at elevations of approximately 1,000–1,200 meters above sea level. Except at the highest elevations, the snow is mostly wet. In some places, a harder snow crust has formed on the surface due to fluctuating temperatures in recent days.\nAt elevations above 1,800 m, snowfall accompanied by a southerly wind is expected. Fresh, dry snow, 10–20 cm deep, will be blown onto leeward slopes, where it will accumulate into unstable snow slabs and pillows."
+     },
+     "tendency": [
+      {
+       "comment": "persistent\n\nfk"
+      }
+     ],
+     "regions": {
+      "SK-01": "Vysoké Tatry - východ",
+      "SK-02": "Vysoké Tatry - západ",
+      "SK-03": "Západné Tatry",
+      "SK-05": "Nízke Tatry - západ"
+     }
+    }
+   }
+  }
+ ]
 }

@@ -1,0 +1,247 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "CA-AVCAN-43172D1A",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "sources": [
+  {
+   "id": "ca-avalanche-canada",
+   "name": "Avalanche Canada",
+   "provider": "Avalanche Canada",
+   "website": "https://avalanche.ca",
+   "licence": "Avalanche Canada, with written consent",
+   "countries": [
+    "CA"
+   ],
+   "regions": [
+    "CA"
+   ],
+   "status": "ok",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
+     "status": "ok",
+     "bulletins": 24
+    },
+    {
+     "language": "fr",
+     "format": "avcan-json",
+     "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
+     "status": "ok",
+     "bulletins": 24
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "avcan-fc08a9c3-f521-48cf-b31e-a3d7579ab2cd-426b4bc4",
+   "publicationTime": "2026-12-21T23:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Deep persistent slabs remain sensitive to human triggering. Avoid large open slopes, exposure to overhead hazard and terrain where you could remotely trigger an avalanche.",
+   "regions": [
+    {
+     "regionID": "CA-AVCAN-2CB9FDD5",
+     "name": "Cirrus-Wilson"
+    },
+    {
+     "regionID": "CA-AVCAN-43172D1A",
+     "name": "Marmot"
+    },
+    {
+     "regionID": "CA-AVCAN-76F1935D",
+     "name": "Pyramid"
+    },
+    {
+     "regionID": "CA-AVCAN-8D7ECE91",
+     "name": "Brazeau"
+    },
+    {
+     "regionID": "CA-AVCAN-A348DBC4",
+     "name": "Maligne"
+    },
+    {
+     "regionID": "CA-AVCAN-F098C21A",
+     "name": "Miette Lake"
+    },
+    {
+     "regionID": "CA-AVCAN-F4399FD9",
+     "name": "Fryatt"
+    },
+    {
+     "regionID": "CA-AVCAN-F7005E34",
+     "name": "Churchill"
+    },
+    {
+     "regionID": "CA-AVCAN-FE6B5DE8",
+     "name": "Icefields"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 3,
+     "comment": "The base of the snowpack is very weak, with unconsolidated facets, depth hoar and buried surface hoar.\nDeep persistent slabs remain sensitive to human triggering.\nTreat whumpfing as a warning sign of instability, and stay clear of large open slopes and anywhere that has not previously avalanched",
+     "customData": {
+      "AVCAN": {
+       "name": "Deep Persistent Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.5",
+        "max": "3.5"
+       },
+       "elevations": [
+        "tln",
+        "alp",
+        "btl"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Winds shifted from SW to NE Sunday night, resulting in reverse loading. Watch for wind slabs on both sides of terrain features.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.5",
+        "max": "2.5"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "We continue to see natural avalanche activity on the deep persistent layer, up to size 3, along the Icefields Parkway. Avalanche control operations also produced wind slab and deep persistent slab avalanches up to size 2.5 on Saturday."
+   },
+   "snowpackStructure": {
+    "comment": "Approximately 35cm of new snow fell Thursday with strong winds. These have combined to create wind slabs in exposed terrain.\nUp to 80cm of snow now overlies a weak layer of surface hoar (up to 10 mm) and 30 cm of weak facets on the ground."
+   },
+   "travelAdvisory": {
+    "comment": "Shooting cracks, whumpfs, and recent avalanches are strong indicators of an unstable snowpack.\nBe aware of the possibility for full depth avalanches due to deeply buried weak layers."
+   },
+   "weatherForecast": {
+    "comment": "Tuesday\nSunny with cloudy periods. Alpine temperature high of -17 °C. Ridge wind northwest, 15 km/h.\nWednesday A mix of sun and cloud. Alpine temperature low of -17 °C and high of -13 °C. Ridge wind west, 15 km/h.\nThursday Cloudy with scattered flurries, 5 cm. Alpine temperature of low -16 °C and high of -9 °C. Ridge wind south, 15-30 km/h.\n\nMore details can be found in the Mountain Weather Forecast."
+   },
+   "customData": {
+    "AVCAN": {
+     "bands": {
+      "alp": "considerable",
+      "tln": "moderate",
+      "btl": "low"
+     },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are confident that there are deep persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
+     ],
+     "owner": "parks-jasper",
+     "title": "Brazeau-Churchill-Cirrus-Wilson-Fryatt-Icefields-Maligne-Marmot-Miette Lake-Pyramid",
+     "forecast": "https://avalanche.ca/forecasts/fc08a9c3-f521-48cf-b31e-a3d7579ab2cd_426b4bc4f761f2890921214b32ed3bf9f5de086f39b6f755296daf3a3048587e"
+    },
+    "RIKI": {
+     "sourceID": "ca-avalanche-canada"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Parks Canada"
+    }
+   },
+   "translations": {
+    "fr": {
+     "highlights": "Les plaques profondes et persistantes restent sensibles aux déclenchements d'origine humaine. Évitez les grandes pentes dégagées, les expositions aux dangers en hauteur et les terrains où vous pourriez déclencher une avalanche à distance.",
+     "avalancheActivity": {
+      "comment": "Nous continuons d'observer une activité avalancheuse naturelle sur la couche profonde persistante, avec des avalanches pouvant atteindre le niveau 3, le long de l'Icefields Parkway. Les opérations de contrôle des avalanches ont également provoqué samedi des avalanches de plaque de vent et de plaque profonde persistante pouvant atteindre le niveau 2,5."
+     },
+     "snowpackStructure": {
+      "comment": "Environ 35 cm de neige fraîche sont tombés jeudi, accompagnés de vents violents. Ces deux facteurs ont contribué à la formation de plaques de vent sur les terrains exposés.\nJusqu’à 80 cm de neige recouvrent désormais une couche fragile de givre de surface (jusqu’à 10 mm) et 30 cm de facettes fragiles au sol."
+     },
+     "travelAdvisory": {
+      "comment": "Des fissures qui se propagent dans la neige, des bruits sourds et des avalanches récentes sont des indicateurs clés d'un manteau neigeux instable.\nSoyez conscient de la possibilité d'avalanche de fond en raison des couches fragiles profondément enfouies."
+     },
+     "weatherForecast": {
+      "comment": "Mardi\nTemps ensoleillé avec des passages nuageux. Température maximale en haute montagne de -17 °C. Vent de crête de nord-ouest, 15 km/h.\nmercredi Temps partiellement ensoleillé. Températures en altitude comprises entre -17 °C (minimum) et -13 °C (maximum). Vent d'ouest soufflant sur la crête à 15 km/h.\njeudi Ciel couvert avec des averses de neige éparses, 5 cm. Températures en montagne comprises entre -16 °C au minimum et -9 °C au maximum. Vent de crête soufflant du sud, de 15 à 30 km/h.\n\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+     },
+     "regions": {
+      "CA-AVCAN-8D7ECE91": "Brazeau",
+      "CA-AVCAN-F7005E34": "Churchill",
+      "CA-AVCAN-2CB9FDD5": "Cirrus-Wilson",
+      "CA-AVCAN-F4399FD9": "Fryatt",
+      "CA-AVCAN-FE6B5DE8": "Icefields",
+      "CA-AVCAN-A348DBC4": "Maligne",
+      "CA-AVCAN-43172D1A": "Marmot",
+      "CA-AVCAN-F098C21A": "Miette Lake",
+      "CA-AVCAN-76F1935D": "Pyramid"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "La base du manteau neigeux est très fragile, avec des facettes non consolidées, du givre de profondeur et du givre de surface enfoui.\nLes plaques profondes et persistantes restent sensibles au déclenchement par l'homme.\nConsidérez le « whumpf » comme un signe avant-coureur d’instabilité et évitez les grandes pentes ouvertes ainsi que tout endroit n’ayant pas encore connu d’avalanche."
+      },
+      {
+       "comment": "Dimanche soir, les vents ont tourné du sud-ouest vers le nord-est, entraînant un phénomène de « reverse loading ». Méfiez-vous des plaques de vent des deux côtés des reliefs."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

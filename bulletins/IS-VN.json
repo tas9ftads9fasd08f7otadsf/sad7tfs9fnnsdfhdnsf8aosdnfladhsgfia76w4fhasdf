@@ -1,0 +1,180 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T12:17:32Z",
+ "region": "IS-VN",
+ "languages": [
+  "en",
+  "is"
+ ],
+ "sources": [
+  {
+   "id": "is-imo",
+   "name": "IMO",
+   "provider": "Veðurstofa Íslands",
+   "website": "https://www.vedur.is/snjoflod/en/",
+   "licence": "IMO terms: free use, IMO named",
+   "countries": [
+    "IS"
+   ],
+   "regions": [
+    "IS"
+   ],
+   "status": "ok",
+   "languages": [
+    "is",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "is",
+     "format": "imo-json",
+     "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=is",
+     "status": "ok",
+     "bulletins": 15
+    },
+    {
+     "language": "en",
+     "format": "imo-json",
+     "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=en",
+     "status": "ok",
+     "bulletins": 15
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "imo-VN-2026-12-22",
+   "validTime": {
+    "startTime": "2026-12-22T00:00:00Z",
+    "endTime": "2026-12-23T00:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IS-VN",
+     "name": "Vestfirðir, norðanverðir"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Vindflekar hafa byggst upp í nýjum snjó undanfarið. Spáð er talsverðri snjókomu í hvassri NA-átt og búast má við að þykkir, óstöðugir vindflekar myndist."
+   },
+   "lang": "is",
+   "source": {
+    "provider": {
+     "name": "Veðurstofa Íslands",
+     "website": "https://www.vedur.is/snjoflod/en/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "is-imo"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "Wind slabs have built up in new snow over the past week. Considerable snow is forecast in strong NE-winds. Thick unstable windslabs are expected to develop."
+     },
+     "regions": {
+      "IS-VN": "Vestfirðir, norðanverðir"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "imo-VN-2026-12-23",
+   "validTime": {
+    "startTime": "2026-12-23T00:00:00Z",
+    "endTime": "2026-12-24T00:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IS-VN",
+     "name": "Vestfirðir, norðanverðir"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Vindflekar hafa byggst upp í nýjum snjó undanfarið. Spáð er talsverðri snjókomu í hvassri NA-átt og búast má við að þykkir, óstöðugir vindflekar myndist."
+   },
+   "lang": "is",
+   "source": {
+    "provider": {
+     "name": "Veðurstofa Íslands",
+     "website": "https://www.vedur.is/snjoflod/en/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "is-imo"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "Wind slabs have built up in new snow over the past week. Considerable snow is forecast in strong NE-winds. Thick unstable windslabs are expected to develop."
+     },
+     "regions": {
+      "IS-VN": "Vestfirðir, norðanverðir"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "imo-VN-2026-12-24",
+   "validTime": {
+    "startTime": "2026-12-24T00:00:00Z",
+    "endTime": "2026-12-25T00:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IS-VN",
+     "name": "Vestfirðir, norðanverðir"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Vindflekar hafa byggst upp í nýjum snjó undanfarið. Spáð er talsverðri snjókomu í hvassri NA-átt og búast má við að þykkir, óstöðugir vindflekar myndist."
+   },
+   "lang": "is",
+   "source": {
+    "provider": {
+     "name": "Veðurstofa Íslands",
+     "website": "https://www.vedur.is/snjoflod/en/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "is-imo"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "Wind slabs have built up in new snow over the past week. Considerable snow is forecast in strong NE-winds. Thick unstable windslabs are expected to develop."
+     },
+     "regions": {
+      "IS-VN": "Vestfirðir, norðanverðir"
+     }
+    }
+   }
+  }
+ ]
+}
