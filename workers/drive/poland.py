@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """GUGiK's 1 m terrain sheets of Poland measured by laser scanning, as `(name, url)` for `raw.py`."""
 
+import http.client
 import importlib.util
 import os
 import re
@@ -33,7 +34,7 @@ def read(url, opener=urllib.request.urlopen, sleep=time.sleep):
         try:
             with opener(urllib.request.Request(url), timeout=300) as resp:
                 return resp.read().decode("utf-8")
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             print(f"  index read {attempt} broke off: {exc}", flush=True)
             sleep(min(2**attempt, 60))
     raise SystemExit(f"::error::GUGiK's sheet index could not be read in {TRIES} attempts: {url}")

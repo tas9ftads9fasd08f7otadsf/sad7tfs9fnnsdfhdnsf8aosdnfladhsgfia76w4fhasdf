@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ČÚZK's LiDAR terrain (DMR 5G) and aerial photos (Ortofoto ČR) of Czechia as `(name, url)` for `raw.py`."""
 
+import http.client
 import importlib.util
 import json
 import os
@@ -41,7 +42,7 @@ def read_feed(product, opener=urllib.request.urlopen, sleep=time.sleep, url=""):
         try:
             with opener(urllib.request.Request(url or feed_url(product)), timeout=300) as resp:
                 return resp.read().decode("utf-8")
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             print(f"  feed read {attempt} broke off: {exc}", flush=True)
             sleep(min(2**attempt, 60))
     raise SystemExit(f"::error::ČÚZK's {product} feed could not be read in {TRIES} attempts.")

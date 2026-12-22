@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """swisstopo's terrain (swissALTI3D), as files and as 1 m cells, and its photos at 20 cm for `raw.py`."""
 
+import http.client
 import importlib.util
 import json
 import os
@@ -69,7 +70,7 @@ def get(url, opener=urllib.request.urlopen, sleep=time.sleep):
         try:
             with opener(urllib.request.Request(url), timeout=120) as resp:
                 return json.load(resp)
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, http.client.HTTPException) as exc:
             print(f"  {url}: attempt {attempt} broke off: {exc}", flush=True)
             sleep(min(2**attempt, 60))
     raise SystemExit(f"::error::swisstopo's STAC API gave no answer for {url} in {TRIES} tries.")

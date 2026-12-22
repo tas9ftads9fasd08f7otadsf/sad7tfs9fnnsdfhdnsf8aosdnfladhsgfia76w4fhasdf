@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Trentino's and South Tyrol's LiDAR terrain built into 50 km EPSG:3035 cells for `raw.py`."""
 
+import http.client
 import importlib.util
 import os
 import re
@@ -62,7 +63,7 @@ def read(url, opener=urllib.request.urlopen, sleep=time.sleep):
         try:
             with opener(urllib.request.Request(url), timeout=300) as resp:
                 return resp.read().decode("utf-8")
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             print(f"  read {attempt} broke off: {exc}", flush=True)
             sleep(min(2**attempt, 60))
     raise SystemExit(f"::error::{url} could not be read in {TRIES} attempts.")
@@ -121,7 +122,7 @@ def wcs_get(url, dest, opener=urllib.request.urlopen, sleep=time.sleep):
                 os.replace(part, dest)
                 return dest
             print(f"  tile {attempt} came as {kind or '?'}: {body[:160]!r}", flush=True)
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             print(f"  tile {attempt} broke off: {exc}", flush=True)
         sleep(min(2**attempt, 60))
     raise SystemExit(f"::error::South Tyrol's WCS gave no GeoTIFF in {TRIES} attempts: {url}")

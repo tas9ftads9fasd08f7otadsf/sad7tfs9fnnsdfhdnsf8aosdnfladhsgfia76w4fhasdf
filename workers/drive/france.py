@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """IGN's LiDAR HD terrain in 50 km EPSG:3035 cells and BD ORTHO photos in 20 km blocks for `raw.py`."""
 
+import http.client
 import importlib.util
 import json
 import os
@@ -21,7 +22,8 @@ TERRAIN = "IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93"
 PHOTOS = "HR.ORTHOIMAGERY.ORTHOPHOTOS"
 SRC_EPSG = 2154
 PAGE = 5000
-TRIES = 6
+# its map service times out for minutes at a time when busy
+TRIES = 10
 JOBS = 8
 
 
@@ -128,7 +130,7 @@ def read(url, good=lambda body: True, opener=urllib.request.urlopen, sleep=time.
             if good(body):
                 return body
             why = f"unexpected answer {body[:160]!r}"
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             why = str(exc)
         print(f"  {url[:200]}: attempt {attempt} broke off: {why}", flush=True)
         sleep(min(2**attempt, 60))

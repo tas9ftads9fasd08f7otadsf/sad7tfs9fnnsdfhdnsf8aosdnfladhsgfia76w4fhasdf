@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """South Tyrol's 2023 orthophoto at 20 cm, built into 20 km blocks from the province's WMS for `raw.py`."""
 
+import http.client
 import os
 import re
 import time
@@ -89,7 +90,7 @@ def fetch(url, dest, opener=urllib.request.urlopen, sleep=time.sleep):
                 os.replace(part, dest)
                 return dest
             print(f"  tile {attempt} came as {kind or '?'}: {body[:160]!r}", flush=True)
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             print(f"  tile {attempt} broke off: {exc}", flush=True)
         sleep(min(2**attempt, 60))
     raise SystemExit(f"::error::South Tyrol's WMS gave no image in {TRIES} attempts: {url}")
