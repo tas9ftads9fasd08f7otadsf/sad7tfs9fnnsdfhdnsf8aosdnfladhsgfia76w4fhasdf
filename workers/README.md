@@ -3199,8 +3199,9 @@ prečítať nedajú, a tak ich skúša naostro.
 
 `avalanche-bulletin.yml` beží v zime každý deň každú hodinu od 15:15 do 19:15
 slovenského času (laviny.sk a avalanche.report vydávajú bulletin na ďalší deň o 17:00
-a večer ho aktualizujú), v lete raz denne o 18:15, a dá sa spustiť ručne. Cron je v UTC
-(13–18), job `when` podľa letného či zimného času preskočí hodiny, ktoré sezóna vynecháva.
+a večer ho aktualizujú), v lete o 18:15 a pre zimu juhu o 12:15 a 20:15 UTC, od decembra do
+apríla aj o 22:15 a 23:15 UTC (Japonsko vydáva do 7:00 svojho času a jeho stupne platia do 22:00),
+a dá sa spustiť ručne. Cron je v UTC, job `when` podľa letného či zimného času preskočí hodiny, ktoré sezóna vynecháva.
 [`workers/avalanche/collect.py`](avalanche/collect.py) prečíta
 [`config/avalanche-bulletins.json`](../config/avalanche-bulletins.json): zdroje,
 pri každom jazyku jeho URL a formát (`caaml6-json`, `caaml6-xml`, `caaml5-xml`)
