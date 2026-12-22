@@ -316,7 +316,9 @@ class Collected(unittest.TestCase):
         config, ca = source()
         self.assertEqual([d["url"] for d in ca["bulletins"]], [f"{API}/en/products", f"{API}/fr/products"])
         self.assertEqual(ca["regions"], ["CA"])
-        others = [s["id"] for s in config["sources"] if s is not ca and collect.covers("CA-AVCAN-9C8757D5", s["regions"])]
+        others = [
+            s["id"] for s in config["sources"] if s is not ca and collect.covers("CA-AVCAN-9C8757D5", s["regions"])
+        ]
         self.assertEqual(others, [])
 
 
