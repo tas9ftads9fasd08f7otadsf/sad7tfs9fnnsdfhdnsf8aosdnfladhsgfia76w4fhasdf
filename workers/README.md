@@ -3238,7 +3238,10 @@ alebo nedá žiadny polygón, súbor nechá, ako bol. Ďalšia služba mimo EAWS
 `OUTLINES` s vlastnou funkciou na čítanie. Arménsko a Azerbajdžan lavínový bulletin nevydávajú (hľadané
 v decembri 2026): ich hydrometeorologické služby dávajú len všeobecné výstrahy pred počasím,
 v ktorých lavíny spomenú slovom, bez stupňa a regiónov. Služby vo svete a plán ich
-pridania: [`docs/avalanche-worldwide.md`](../docs/avalanche-worldwide.md).
+pridania: plán `AWW` v configs
+([`plans/maptiles/AWW-avalanche-worldwide.md`](https://github.com/nakedearth-maps/configs/blob/master/plans/maptiles/AWW-avalanche-worldwide.md)),
+po kontinentoch plán `AVK`
+([`plans/maptiles/AVK-avalanche-continents.md`](https://github.com/nakedearth-maps/configs/blob/master/plans/maptiles/AVK-avalanche-continents.md)).
 
 USA číta zdroj `us-avalanche-org` (`nac-json`) z jediného opísaného API avalanche.org,
 `api.avalanche.org/v2/public/products/map-layer`: GeoJSON so zónami 29 centier, pri
