@@ -182,17 +182,16 @@ SOURCES = (
     ),
     Source(
         "switzerland-aerial",
-        "Switzerland · swisstopo SWISSIMAGE 10 cm (aerial)",
+        "Switzerland · swisstopo SWISSIMAGE → 20 cm grid",
         "Switzerland",
-        ("SWISSIMAGE 10 cm",),
-        lambda: swiss.files(swiss.IMAGE),
-        100_000_000,
-        2_800_000_000_000,
-        "swisstopo SWISSIMAGE 10 cm, the newest flight of each 1 km tile, EPSG:2056, free (© swisstopo)",
+        ("SWISSIMAGE 20 cm",),
+        swiss.block_files,
+        5_000_000_000,
+        450_000_000_000,
+        "swisstopo SWISSIMAGE at 20 cm, the newest flight of each 1 km tile, 20 km blocks, EPSG:2056, "
+        "free (© swisstopo)",
+        build=swiss.build_block,
         kind="aerial",
-        # ~62 MB tiles, ~320 a runner, `parallel` runners
-        stream_bytes=20_000_000_000,
-        streams=16,
     ),
 )
 

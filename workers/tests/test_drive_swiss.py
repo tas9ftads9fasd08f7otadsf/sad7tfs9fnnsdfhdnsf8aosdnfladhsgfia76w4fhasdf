@@ -1,10 +1,13 @@
 import io
 import json
 import os
+import shutil
+import subprocess
+import tempfile
 import unittest
 import urllib.parse
 
-from load import worker
+from load import needs_cmd, worker
 
 swiss = worker("drive/swiss.py", name="drive_swiss")
 raw = worker("drive/raw.py", name="drive_raw")
@@ -148,19 +151,160 @@ class Files(unittest.TestCase):
         self.assertEqual(len(got), swiss.STRIPS)
 
 
+def image(year, e, n):
+    return f"swissimage-dop10_{year}_{e}-{n}_0.1_2056.tif"
+
+
+def listed(*tiles):
+    return [(image(y, e, n), f"https://data.geo.admin.ch/x/{image(y, e, n)}") for y, e, n in tiles]
+
+
+class Blocks(unittest.TestCase):
+    def test_a_tile_lies_in_its_20_km_block(self):
+        # 749 blocks by the south-west corner in lv95 km, edges included
+        for (e, n), want in (
+            ((2600, 1200), "SWISSIMAGE_20cm_E2600_N1200.tif"),
+            ((2619, 1219), "SWISSIMAGE_20cm_E2600_N1200.tif"),
+            ((2620, 1200), "SWISSIMAGE_20cm_E2620_N1200.tif"),
+            ((2485, 1075), "SWISSIMAGE_20cm_E2480_N1060.tif"),
+            ((2833, 1295), "SWISSIMAGE_20cm_E2820_N1280.tif"),
+        ):
+            with self.subTest(e=e, n=n):
+                self.assertEqual(swiss.block_of(image("2024", e, n)), want)
+
+    def test_a_name_without_a_tile_stops(self):
+        # 749 a file that isn't a swisstopo tile can't be placed in a block
+        for name in ("", "swissimage.tif", "swissimage-dop10_2024_260-120_0.1_2056.tif"):
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                swiss.block_of(name)
+
+    def test_blocks_are_listed_once_and_sorted(self):
+        # 749 many tiles of a block give one block, in a stable order for the runners
+        got = swiss.block_files(listed(("2024", 2621, 1200), ("2023", 2600, 1200), ("2025", 2601, 1201)))
+        self.assertEqual(got, [("SWISSIMAGE_20cm_E2600_N1200.tif", ""), ("SWISSIMAGE_20cm_E2620_N1200.tif", "")])
+        self.assertEqual(swiss.block_files([]), [])
+
+    def test_the_tiles_of_a_block(self):
+        # 749 only the block's own tiles go into its mosaic
+        listing = listed(("2024", 2600, 1200), ("2024", 2620, 1200), ("2023", 2619, 1219))
+        got = swiss.tiles_in(listing, "SWISSIMAGE_20cm_E2600_N1200.tif")
+        self.assertEqual(got, [listing[0][1], listing[2][1]])
+        self.assertEqual(swiss.tiles_in(listing, "SWISSIMAGE_20cm_E2700_N1100.tif"), [])
+
+    def test_a_wrong_block_name_stops(self):
+        # 749 a name off the block pattern is an error, not an empty mosaic
+        for name in ("SWISSIMAGE_10cm_E2600_N1200.tif", "SWISSIMAGE_20cm_E2600_N1200", "x.tif"):
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                swiss.tiles_in([], name)
+
+
+class Net:
+    def __init__(self):
+        self.cmds, self.lines = [], []
+
+    def log(self, line):
+        self.lines.append(line)
+
+    def run(self, cmd):
+        self.cmds.append(cmd)
+        if cmd[0] == "gdalbuildvrt":
+            with open(cmd[cmd.index("-input_file_list") + 1], encoding="utf-8") as f:
+                self.inputs = f.read().split()
+        with open(cmd[-1], "w", encoding="utf-8"):
+            pass
+        return ""
+
+
+class Build(unittest.TestCase):
+    def setUp(self):
+        self.work = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.work)
+
+    def test_a_block_is_warped_to_20_cm_from_its_tiles(self):
+        # 749 the vrt holds the block's tiles over http, the cog is 20 cm jpeg with a mask
+        net, name = Net(), "SWISSIMAGE_20cm_E2600_N1200.tif"
+        listing = listed(("2024", 2600, 1200), ("2024", 2601, 1200), ("2024", 2640, 1200))
+        dest = swiss.build_block(name, self.work, net, listing)
+        self.assertEqual(dest, os.path.join(self.work, name))
+        self.assertEqual(net.inputs, ["/vsicurl/" + listing[0][1], "/vsicurl/" + listing[1][1]])
+        vrt, cog = net.cmds
+        self.assertIn("-addalpha", vrt)
+        self.assertEqual(cog[cog.index("-tr") + 1 : cog.index("-tr") + 3], ["0.2", "0.2"])
+        self.assertIn("COMPRESS=JPEG", cog)
+        self.assertEqual(cog[-1], dest)
+        self.assertEqual(os.listdir(self.work), [name])
+        self.assertIn("2 tiles", net.lines[0])
+
+    def test_a_block_without_tiles_stops(self):
+        # 749 a block the listing no longer has is an error before gdal runs
+        net = Net()
+        with self.assertRaises(SystemExit):
+            swiss.build_block("SWISSIMAGE_20cm_E2700_N1100.tif", self.work, net, listed(("2024", 2600, 1200)))
+        self.assertEqual(net.cmds, [])
+
+    @needs_cmd("gdalbuildvrt", "gdal_translate", "gdal_create")
+    def test_gdal_builds_a_masked_cog_at_20_cm(self):
+        # 749 two 10 m squares of 10 cm pixels, diagonal, become one 20 cm cog masked off the other two
+        tiles = []
+        for i, (e, n) in enumerate(((2600, 1200), (2601, 1201))):
+            path = os.path.join(self.work, image("2024", e, n))
+            x, y = 2_600_000 + 10 * i, 1_200_000 + 10 * i
+            subprocess.run(
+                ["gdal_create", "-of", "GTiff", "-outsize", "100", "100", "-bands", "3", "-burn", str(50 + 100 * i),
+                 "-a_srs", "EPSG:2056", "-a_ullr", str(x), str(y + 10), str(x + 10), str(y), path],
+                check=True, capture_output=True,
+            )  # fmt: skip
+            tiles.append((os.path.basename(path), path))
+        out = os.path.join(self.work, "out")
+        os.makedirs(out)
+        dest = swiss.build_block("SWISSIMAGE_20cm_E2600_N1200.tif", out, VsiLocal(Net()), tiles)
+        info = json.loads(
+            subprocess.run(["gdalinfo", "-json", dest], check=True, capture_output=True, text=True).stdout
+        )
+        self.assertEqual(info["geoTransform"][1], 0.2)
+        self.assertEqual(info["size"], [100, 100])
+        self.assertEqual(info["bands"][0]["mask"]["flags"], ["PER_DATASET"])
+
+
+class VsiLocal:
+    """The builder's net with /vsicurl/ taken off, so gdal reads the local test tiles."""
+
+    def __init__(self, net):
+        self.net = net
+
+    def log(self, line):
+        self.net.log(line)
+
+    def run(self, cmd):
+        if cmd[0] == "gdalbuildvrt":
+            path = cmd[cmd.index("-input_file_list") + 1]
+            with open(path, encoding="utf-8") as f:
+                text = f.read().replace("/vsicurl/", "")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+        return raw.run(cmd)
+
+
 class Sources(unittest.TestCase):
     def test_terrain_and_photos_are_sources(self):
-        # 747 swissALTI3D under the LiDAR root, SWISSIMAGE under the aerial one, both in Switzerland/
+        # 747 749 swissALTI3D under the LiDAR root, SWISSIMAGE at 20 cm under the aerial one
         alt, img = raw.source_or_die("switzerland"), raw.source_or_die("switzerland-aerial")
         self.assertEqual((alt.kind, alt.country, alt.path), ("lidar", "Switzerland", ("swissALTI3D 0.5 m",)))
-        self.assertEqual((img.kind, img.country, img.path), ("aerial", "Switzerland", ("SWISSIMAGE 10 cm",)))
+        self.assertEqual((img.kind, img.country, img.path), ("aerial", "Switzerland", ("SWISSIMAGE 20 cm",)))
 
-    def test_both_stream_past_the_disk(self):
+    def test_terrain_streams_past_the_disk(self):
         # 747 a run's share is far over its largest tile, so every run copies files
-        for key in ("switzerland", "switzerland-aerial"):
-            src = raw.source_or_die(key)
-            self.assertGreater(src.stream_bytes, 100 * src.largest)
-            self.assertEqual(src.streams, 16)
+        src = raw.source_or_die("switzerland")
+        self.assertGreater(src.stream_bytes, 100 * src.largest)
+        self.assertEqual(src.streams, 16)
+
+    def test_photos_are_built_on_split_runners(self):
+        # 749 a block is built with gdal, so the workflow's label ends in grid: gdal, disk, runners
+        img = raw.source_or_die("switzerland-aerial")
+        self.assertIs(img.build, swiss.build_block)
+        self.assertEqual(img.stream_bytes, 0)
+        self.assertTrue(img.label.endswith("grid"))
+        self.assertNotIn("10 cm", img.label)
 
     def test_the_check_offers_them(self):
         # 747 the completeness check can be asked about Switzerland alone
