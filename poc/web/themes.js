@@ -1853,8 +1853,8 @@ export const GENERIC_WATER_NAMES = ["pond", "lake", "reservoir", "water", "rybn�
   "vodná nádrž", "jazierko", "rybníček"];
 const WATER_REAL_NAME = ["!", ["in", ["downcase", ["coalesce", ["get", "name"], ""]],
   ["literal", GENERIC_WATER_NAMES]]];
-/** Hectares from which a water area is named, per style zoom; Mapy names village ponds only close up. */
-export const WATER_NAME_HA = [[0, 300], [9, 80], [10, 20], [11, 5], [12, 1], [13, 0.5], [15, 0]];
+/** Hectares from which a water area is named, per style zoom: Mapy names Zlaté piesky from its z13. */
+export const WATER_NAME_HA = [[0, 10000], [10, 300], [12, 40], [13, 0.5], [15, 0]];
 // tiles built without `area_ha` keep every name
 const WATER_BIG_ENOUGH = [">=", ["coalesce", ["get", "area_ha"], 1e9],
   ["step", ["zoom"], WATER_NAME_HA[0][1], ...WATER_NAME_HA.slice(1).flat()]];

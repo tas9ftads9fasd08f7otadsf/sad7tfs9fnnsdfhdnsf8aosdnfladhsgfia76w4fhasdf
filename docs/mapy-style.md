@@ -36,6 +36,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Airports | named from z13, airstrips never | `aerodrome-label` from z12, `other` and `private` from z14 | follows | 744 |
 | Islands | river islands from z12 in small dark italics (Kopáč, Starohájsky ostrov) | `place-islet` for rank 5 and up, larger ones in `place-geo` | follows | 744 |
 | Fountains | named from z16 | `WATER_NAME_HA`: under 0.5 ha from z15 | follows | 744 |
+| Lake names | far fewer than lakes: a reservoir from z11 (Oravská priehrada), Zlaté piesky (52 ha) from z13, Rovinka (36 ha) and ponds from z14 | `WATER_NAME_HA`: 300 ha from z10, 40 ha from z12, 0.5 ha from z13 | follows; Czech ponds Mapy names a zoom earlier | 751 |
 | Shooting ranges | the letter, or the name where the range has none (Turecký vrch) | `military-range-name`; a `ref` over two characters is a register number | follows | 744 |
 | CHKO name far out | from z11 in green italics ~14 px in the middle of the area | `park-name` from z10 | follows, regular weight; moves aside for a peak | 744 |
 | Military district | no fill: the land shows; a light grey wash to z13; a grey translucent band inside the border, 7 px at z12, 20 px at z14, 30 px at z16 (2×); shooting ranges paler grey with a letter | `landuse-military` to z12, `military-band` | follows; the district's name and the range letters too (568) | 567 |

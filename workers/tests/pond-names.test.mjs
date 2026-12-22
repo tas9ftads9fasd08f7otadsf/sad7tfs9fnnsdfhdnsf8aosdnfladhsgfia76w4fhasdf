@@ -24,8 +24,11 @@ test("a pond is named only close up, a big lake from afar", { skip: !spec && NEE
   const domasa = { name: "Veľká Domaša", area_ha: 1400 };
   assert.equal(named(9, pond), false);
   assert.equal(named(11, pond), false);
-  assert.equal(named(12, pond), true);
-  assert.equal(named(8, domasa), true);
+  // 751 Mapy names no pond before its z14 and no reservoir before its z11
+  assert.equal(named(12, pond), false);
+  assert.equal(named(13, pond), true);
+  assert.equal(named(9, domasa), false);
+  assert.equal(named(10, domasa), true);
   assert.equal(named(12, { name: "Malý rybník", area_ha: 0.6 }), false);
   assert.equal(named(13, { name: "Malý rybník", area_ha: 0.6 }), true);
   assert.equal(named(9, { name: "Stará nádrž" }), true, "tiles without area_ha keep the name");
