@@ -42,6 +42,7 @@ import {
   TRAIL_MARK_STACK_MAX,
   TRAIL_MARK_PADDING,
   TRAIL_KIND_COLOURED,
+  TRAIL_UNSIGNED,
   buildStyle
 } from "../../poc/web/themes.js";
 
@@ -152,6 +153,7 @@ const style = buildStyle({
 const order = new Map(style.layers.map((l, i) => [l.id, i]));
 const spacings = new Map();
 for (const t of TRAIL_TYPES) {
+  if (TRAIL_UNSIGNED.includes(t.id)) continue;
   const mark = style.layers.find((l) => l.id === `trail-${t.id}-mark`);
   if (!mark) {
     error(

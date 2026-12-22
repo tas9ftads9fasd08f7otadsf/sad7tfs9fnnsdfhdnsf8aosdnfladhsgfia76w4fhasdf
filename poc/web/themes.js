@@ -1702,7 +1702,16 @@ export const TRAIL_REF_WITH_NAME = ["bicycle", "mtb"];
 export const TRAIL_SOLID_ON_CYCLEWAY = ["bicycle"];
 
 /** Route kinds drawn in their kind's colour, whatever `colour` says: Mapy's cycle magenta. */
-export const TRAIL_KIND_COLOURED = ["bicycle", "mtb"];
+export const TRAIL_KIND_COLOURED = ["bicycle"];
+
+/** Kinds Mapy puts no sign on: a trail shows its bicycle in its own colour. */
+export const TRAIL_UNSIGNED = ["mtb"];
+
+/** Kinds whose one-way ways get arrows, and how far apart in px. */
+export const TRAIL_ARROWED = ["bicycle", "mtb"];
+export const TRAIL_ARROW_SPACING = 110;
+export const TRAIL_MTB_LABEL_SPACING = 40;
+export const TRAIL_MTB_LABEL_MAX_ANGLE = 110;
 const TRAIL_KIND_COLOURED_KEYS = TRAIL_KIND_COLOURED.map((id) => TRAIL_TYPES.find((t) => t.id === id).palette);
 
 /** An educational trail's dash, gap, dot, gap in stripe widths by zoom band `[from, dash]`. */
@@ -5989,7 +5998,8 @@ export function buildStyle({
       markScale(TRAIL_MARK_SIZE, TRAIL_MARK_DEFAULTS.size, markPx.size)
     );
     /** Kreslí sa tomuto druhu značka? („žiadna" z developer módu ju vypne.) */
-    const drawsMark = (t) => marksBaked && t.markPick !== "";
+    const drawsMark = (t) => marksBaked && t.markPick !== "" &&
+      !(t.markPick === null && TRAIL_UNSIGNED.includes(t.id));
 
     // hiking marks hang just below the path, the other side's stand above it
     // Vymenované preto, že `icon-offset` je pole a výrazy MapLibre pole
@@ -6060,6 +6070,43 @@ export function buildStyle({
       );
     }
 
+    for (const { id, label, palette: paletteKey } of trailTypes) {
+      if (!TRAIL_ARROWED.includes(id) || !hasIcon(SPECIAL.arrow)) continue;
+      add(
+        {
+          id: `trail-${id}-arrow`,
+          type: "symbol",
+          source: "trails",
+          "source-layer": "trail",
+          minzoom: 13,
+          filter: ["all", ["==", str("route"), id], ["has", "oneway"]],
+          layout: {
+            "symbol-placement": "line",
+            "symbol-spacing": TRAIL_ARROW_SPACING,
+            "icon-image": SPECIAL.arrow,
+            "icon-size": zl([[13, 0.7], [16, 1], [20, 1.4]]),
+            "icon-rotate": ["case", ["==", num("oneway", 0), -1], 180, 0],
+            "icon-rotation-alignment": "map",
+            "icon-padding": 2
+          },
+          paint: sdfIcons
+            ? {
+                "icon-color": trailColour(paletteKey),
+                "icon-halo-color": c.trailHalo,
+                "icon-halo-width": 1.5
+              }
+            : {}
+        },
+        [
+          "trasy",
+          `${label} – šípky`,
+          "point",
+          sdfIcons ? { "icon-halo-color": "trailHalo" } : {},
+          sdfIcons ? [...MARK_KEYS, paletteKey] : []
+        ]
+      );
+    }
+
     // ikony a popisky až za pásikmi, nech sa čiara nekreslí cez popisok
     for (const t of trailTypes) {
       const { id, label, palette: paletteKey, iconPick } = t;
@@ -6080,7 +6127,9 @@ export function buildStyle({
             "symbol-placement": "line",
             "symbol-spacing": 390,
             "icon-image": icon,
-            "icon-size": zl([[13, 0.5], [16, 0.75], [20, 1]]),
+            "icon-size": TRAIL_UNSIGNED.includes(id)
+              ? zl([[13, 0.8], [16, 1], [20, 1.3]])
+              : zl([[13, 0.5], [16, 0.75], [20, 1]]),
             "icon-rotation-alignment": "viewport",
             // ten istý stĺpik ako pri značkách; `off` a `side` sú spoločné,
             // takže si trasa so značkou a bez nej priečku neberú
@@ -6133,7 +6182,9 @@ export function buildStyle({
             "text-padding": 6,
             // popisok sa odsunie nabok, nech neleží na pásikoch
             "text-offset": labelOffset,
-            "symbol-sort-key": trailSort
+            "symbol-sort-key": trailSort,
+            // a downhill trail zigzags: more places to try, none where letters would break
+            ...(id === "mtb" ? { "symbol-spacing": TRAIL_MTB_LABEL_SPACING, "text-max-angle": TRAIL_MTB_LABEL_MAX_ANGLE, "text-padding": 2 } : {})
           },
           paint: {
             // názov trasy je vo farbe trasy

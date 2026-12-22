@@ -46,7 +46,9 @@ ROUTE_ORDER = {"hiking": 0, "ferrata": 1, "bicycle": 2, "mtb": 3, "ski": 4,
                "horse": 5}
 
 # kinds drawn in their own colour, not the route's (`TRAIL_KIND_COLOURED` in the style)
-KIND_COLOURED = {"bicycle", "mtb"}
+KIND_COLOURED = {"bicycle"}
+# kinds whose one-way ways get direction arrows, as on Mapy
+ARROWED = {"bicycle", "mtb"}
 
 # wheeled routes on the other side than walking ones; +1 right of the line, −1 left
 SIDE_BY_ROUTE = {"hiking": 1, "ferrata": 1, "ski": 1, "horse": 1,
@@ -77,6 +79,14 @@ def on_cycleway(tags):
     if surface in UNPAVED:
         return False
     return highway == "cycleway" or (highway in {"path", "footway"} and bicycle == "designated")
+
+def one_way(tags):
+    """1 where bikes ride the way as drawn, -1 against it, 0 where both ways."""
+    value = (tags.get("oneway:bicycle") or tags.get("oneway") or "").strip().lower()
+    if value in ("yes", "true", "1"):
+        return 1
+    return -1 if value == "-1" else 0
+
 
 # MapLibre can't stitch a `miter` above 120°, so such a turn becomes 60° steps
 EASE_ABOVE_DEG = 120.0
@@ -336,6 +346,8 @@ class Ways(osmium.SimpleHandler):
         tags = {t.k: t.v for t in w.tags}
         way = way_class(tags)
         cycleway = on_cycleway(tags)
+        # the arrow follows the geometry, which a lane may have turned round
+        oneway = one_way(tags) * (-1 if w.id in self.flipped else 1)
         self.ways += 1
         self.lanes[len(lanes)] += 1
         self.by_way_class[way] += 1
@@ -364,6 +376,8 @@ class Ways(osmium.SimpleHandler):
                 props["edu"] = 1
             if cycleway:
                 props["cycleway"] = 1
+            if oneway and info["route"] in ARROWED:
+                props["oneway"] = oneway
             for key in ("colour", "hex", "network", "name", "ref",
                         "mark", "mark_bg", "mark_fg"):
                 if info[key]:
