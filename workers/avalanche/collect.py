@@ -184,10 +184,12 @@ def primary(source, b, names):
     out = dict(b)
     lang = b.get("lang")
     out["regions"] = [r if r.get("name") else _named(r, names.get(lang, {})) for r in b.get("regions", [])]
+    custom = dict(b.get("customData") or {})
     provider = {k: v for k, v in (("name", source.get("provider")), ("website", source.get("website"))) if v}
+    # a service publishing for others names whose forecast it is
+    provider = (custom.get("RIKI") or {}).get("provider") or provider
     if provider:
         out["source"] = {"provider": provider}
-    custom = dict(b.get("customData") or {})
     custom["RIKI"] = {"sourceID": source["id"]}
     out["customData"] = custom
     return out

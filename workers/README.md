@@ -3231,7 +3231,7 @@ naraz (prekrývajúca sa platnosť) zostane v bulletine služby, ktorej `regions
 ho pokrývajú, inak v novšom. Čo vypadlo, je v `duplicates` aj v súhrne behu.
 Bulletiny sú zoradené podľa prvého mikroregiónu, regióny v nich tiež.
 
-Služby bez CAAML číta [`mapped.py`](avalanche/mapped.py): každej jej vlastný
+Služby bez CAAML číta [`mapped.py`](avalanche/mapped.py) (Kanadu [`avcan.py`](avalanche/avcan.py)): každej jej vlastný
 `format` v configu, ktorý ich odpoveď prevedie do tvaru CAAML v6 a ich regióny na
 EAWS mikroregióny. HS ČR (`hscr-json`, číslo regiónu), SAIS (`sais-json`, stupeň
 z textu o stabilite), IMO (`imo-json`), ICGC (`icgc-json`, zóny 2–7; zóna 1 je
@@ -3305,6 +3305,17 @@ veľkosť a trend v `customData.NZAA`, texty z `additionalInformation`. Mená re
 všetky regióny zavreté a zdroj je `out-of-season`. Obrysy číta `regions.py` z `/api/region`
 (`geometry` je text GeoJSON s `layers`) do `avalanche-regions/NZ_micro-regions.geojson.json`,
 región `NZ-MSC-<číslo>` (`NZ-MSC-07`).
+
+Kanadu číta zdroj `ca-avalanche-canada` (`avcan-json`, so písomným súhlasom Avalanche Canada)
+z `avcan-services-api.prod.avalanche.ca/forecasts/{en,fr}/products`. Oblasti predpovede
+prognostici každý deň nanovo skladajú z pevných podoblastí, a tak regiónmi bulletinu sú
+podoblasti ležiace v polygóne jeho oblasti (`…/areas`; podoblasti z GitHubu
+`avalanche-canada/forecast-polygons`, ktoré `regions.py` zapíše do
+`avalanche-regions/CA_micro-regions.geojson.json`), región `CA-AVCAN-<8 znakov id podoblasti>`.
+Vydavateľom bulletinu je `owner` (Avalanche Canada, Parks Canada, Kananaskis, Avalanche
+Québec). Platí stupeň prvého dňa: nad hranicou lesa `alp`, pod ňou vyšší z `tln` a `btl`, všetky
+tri v `customData.AVCAN.bands` s istotou predpovede (`confidence`); `norating` a `earlyseason`
+sú `no_rating`.
 
 Japonsko má zdroj `jp-jan` (`jan-html`, Japan Avalanche Network), **vypnutý**: `awaits` v
 configu znamená, že `collect.py` zdroj nesťahuje ani nezverejní, kým JAN nedá písomný súhlas
