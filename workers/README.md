@@ -1783,7 +1783,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Switzerland · swisstopo swissALTI3D 0.5 m | ~43 600 dlaždíc 1 km (COG), z každej najnovší rok 2019–2026, EPSG:2056, voľne (© swisstopo), ~760 GB | `<koreň>/Switzerland/swissALTI3D 0.5 m/` | ≤ 40 GB, 16 prúdov, jeden runner |
 | Switzerland · swisstopo SWISSIMAGE → 20 cm grid | ~140 blokov 20 km (COG, JPEG, maska mimo dlaždíc) v 20 cm ako Rakúsko, z 20 cm prehľadu dlaždíc 10 cm, najnovší let 2017–2026, EPSG:2056, voľne (© swisstopo), ~375 GB | `<koreň snímok>/Switzerland/SWISSIMAGE 20 cm/` | 1 blok (~50 min) na runner, `parallel` naraz |
 | France · IGN LiDAR HD → 1 m grid | 279 buniek 50 km v EPSG:3035, `FR_LIDARHD_CRS3035RES50000mN…E….tif`, z 0,5 m, Licence Ouverte 2.0, do ~1,1 TB | `<koreň>/France/LiDAR HD 1 m grid/` | 1 bunka na runner, `parallel` naraz |
-| France · IGN BD ORTHO → 20 cm grid | 1 543 blokov 20 km (COG, JPEG, maska za hranicou) v 20 cm, EPSG:2154, Licence Ouverte 2.0, do ~3,7 TB | `<koreň snímok>/France/BD ORTHO 20 cm/` | 1 blok na runner, `parallel` naraz |
+| France · IGN BD ORTHO → 20 cm grid | 1 543 blokov 20 km (COG, JPEG, maska za hranicou) v 20 cm, EPSG:2154, Licence Ouverte 2.0, do ~4,2 TB | `<koreň snímok>/France/BD ORTHO 20 cm/` | 1 blok na runner, `parallel` naraz |
 | Norway · Kartverket DTM1 → 1 m grid | 246 buniek 50 km v EPSG:3035, `NO_DTM1_CRS3035RES50000mN…E….tif`, CC BY 4.0, ~1 TB | `<koreň>/Norway/DTM1 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy

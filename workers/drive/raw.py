@@ -213,7 +213,7 @@ SOURCES = (
         ("BD ORTHO 20 cm",),
         france.block_files,
         5_000_000_000,
-        3_700_000_000_000,
+        4_200_000_000_000,
         "IGN BD ORTHO RGB 20 cm, 20 km blocks, EPSG:2154, Licence Ouverte 2.0 (© IGN)",
         build=france.build_block,
         kind="aerial",
