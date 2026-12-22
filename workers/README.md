@@ -3240,6 +3240,21 @@ v decembri 2026): ich hydrometeorologické služby dávajú len všeobecné výs
 v ktorých lavíny spomenú slovom, bez stupňa a regiónov. Služby vo svete a plán ich
 pridania: [`docs/avalanche-worldwide.md`](../docs/avalanche-worldwide.md).
 
+Obrysy po kontinentoch (`regions.py --continents`, týždenný beh `avalanche-regions.yml`):
+jedna požiadavka na archív `public/micro-regions` z GitLabu EAWS a všetky súbory
+`avalanche-regions/*_micro-regions.geojson.json` (služby aj ručne nakreslené); pri rovnakom
+`id` vyhrá vlastný obrys služby a beh vypíše `::warning::`. Vynechá prvky ukončené pred viac
+ako rokom, zriedi na 0,0002° so zachovaním topológie (`shapely`), súradnice na 5 miest. Kontinent
+regiónu dá jeho krajina (prvé dve písmená `id`) podľa
+[`config/continents.json`](../config/continents.json) cez `continent_of()` v
+[`continents.py`](avalanche/continents.py); neznáma krajina je `::error::` a nezapíše sa nič.
+Výsledok je `avalanche/<kontinent>/regions.geojson.json` (prvok na riadok, podľa `id` a
+`start_date`) a `avalanche/index.json` pre kontinenty so službou v
+`config/avalanche-bulletins.json`: `version`, `generatedAt` a v `continents` `key`, `countries`,
+`providers` (`name`, `website`, `licence`), `regions` (počet platných) a `outlines` (`path` od
+`avalanche/`, `size`, `sha256`). Kontinent, ktorému ubudne viac ako 10 % platných regiónov,
+ostane, ako bol, a beh skončí chybou. Zmena len času súbor neprepíše.
+
 USA číta zdroj `us-avalanche-org` (`nac-json`) z jediného opísaného API avalanche.org,
 `api.avalanche.org/v2/public/products/map-layer`: GeoJSON so zónami 29 centier, pri
 každej najvyšší stupeň dňa (`danger_level` 1–5, −1 „no rating“ je `no_rating`), vydanie
