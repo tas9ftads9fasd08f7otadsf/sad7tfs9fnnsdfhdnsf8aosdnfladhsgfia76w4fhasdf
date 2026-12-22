@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "AT-07-02-02",
  "languages": [
   "ca",
@@ -42,54 +42,54 @@
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 11
+     "bulletins": 10
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 11
+     "bulletins": 10
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 11
+     "bulletins": 10
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 11
+     "bulletins": 10
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 11
+     "bulletins": 10
     },
     {
      "language": "ca",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 11
+     "bulletins": 10
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "9fd917a5-a596-4492-9b3e-df6cbc6dc7be",
+   "bulletinID": "9dcf39b2-8e18-49ac-83ff-cd6aa8802da4",
    "lang": "en",
-   "publicationTime": "2026-12-21T16:00:00Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T16:00:00Z",
-    "endTime": "2026-12-22T16:00:00Z"
+    "startTime": "2026-12-22T16:00:00Z",
+    "endTime": "2026-12-23T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -124,11 +124,29 @@
     {
      "regionID": "AT-07-11",
      "name": "Verwall Mountains East"
+    },
+    {
+     "regionID": "AT-07-12",
+     "name": "Silvretta East"
+    },
+    {
+     "regionID": "AT-07-13",
+     "name": "Samnaun Mountains"
     }
    ],
    "dangerRatings": [
     {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2000"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -137,10 +155,10 @@
      "problemType": "persistent_weak_layers",
      "aspects": [
       "W",
-      "NE",
+      "E",
       "NW",
-      "N",
-      "E"
+      "NE",
+      "N"
      ],
      "elevation": {
       "lowerBound": "2000"
@@ -155,61 +173,35 @@
        "avalancheType": "slab"
       }
      }
-    },
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "SE",
-      "W",
-      "NE",
-      "SW",
-      "S",
-      "NW",
-      "N",
-      "E"
-     ],
-     "elevation": {
-      "upperBound": "2400"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "glide"
-      }
-     }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-22T16:00:00Z",
-      "endTime": "2026-12-23T16:00:00Z"
+      "startTime": "2026-12-23T16:00:00Z",
+      "endTime": "2026-12-24T16:00:00Z"
      },
-     "highlights": "Moderate avalanche danger will persist."
+     "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Weakly bonded old snow and gliding snow require caution.",
-    "comment": "Avalanches can in isolated cases be released in the old snowpack. Such avalanche prone locations are to be found in particular on west, north and east facing slopes above approximately 2000 m. Individual avalanche prone locations are to be found on very steep south facing slopes above approximately 2400 m. Caution is to be exercised in particular at transitions from a shallow to a deep snowpack. Avalanches can reach medium size.\n\nGliding avalanches can also occur. This applies on very steep grassy slopes. Areas with glide cracks are to be avoided."
+    "highlights": "Weakly bonded old snow requires caution. The fresh wind slabs are in isolated cases prone to triggering at higher altitudes.",
+    "comment": "Avalanches can in isolated cases be released in the old snowpack. Such avalanche prone locations are to be found in particular on west, north and east facing slopes above approximately 2000 m. Individual avalanche prone locations are to be found on very steep south facing slopes above approximately 2400 m. Caution is to be exercised in particular at transitions from a shallow to a deep snowpack. Avalanches can reach medium size.\nIn addition the mostly small wind slabs are capable of being triggered in isolated cases, especially adjacent to ridgelines and in pass areas at higher altitudes.\n\nOn very steep grassy slopes individual gliding avalanches are possible. Areas with glide cracks are to be avoided."
    },
    "snowpackStructure": {
-    "comment": "5 to 15 cm of snow has fallen since Sunday, with light to moderate winds. The wind has transported only a little snow.\nUnder the fresh snow the snowpack is characterised close to the surface and deeper down by stubborn weak layers. Faceted weak layers exist in the bottom section of the old snowpack in particular on west, north and east facing slopes."
+    "comment": "Some snow will fall on Wednesday, with intensifying northwesterly winds. Fresh wind slabs will form in particular adjacent to ridgelines.\nUnder the fresh snow the snowpack is characterised close to the surface and deeper down by stubborn weak layers. Faceted weak layers exist in the bottom section of the old snowpack in particular on west, north and east facing slopes."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22",
+     "mainDate": "2026-12-23",
      "bulletinPhotos": [
       {
-       "url": "https://avalanche.report/media_files/AT-07/7988efb9-0979-4147-9178-df77f64e2127.webp",
-       "copyright": "Holger Molzberger",
-       "date": "2026-12-16",
+       "url": "https://avalanche.report/media_files/AT-07/e92dcdd2-cda4-4ad2-bd97-1368bc75ce37.webp",
+       "copyright": "Fabian Altmann",
+       "date": "2026-12-19",
        "microRegionId": "AT-07-07",
-       "locationName": "Namlos"
+       "locationName": "Rappenspitze"
       },
       {
        "url": "https://avalanche.report/media_files/AT-07/1a30e291-ecb6-44c5-bf67-667c5d933f2f.webp",
@@ -224,25 +216,13 @@
        "date": "2026-12-17",
        "microRegionId": "AT-07-04-01",
        "locationName": "Seegrube"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/e92dcdd2-cda4-4ad2-bd97-1368bc75ce37.webp",
-       "copyright": "Fabian Altmann",
-       "microRegionId": "AT-07-07",
-       "locationName": "Rappenspitze"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/5bc9b13d-a96c-4faa-bc1d-aa07707aa9af.webp",
-       "copyright": "Barbara Fink",
-       "microRegionId": "AT-07-04-01",
-       "locationName": "Seefelder Spitze"
       }
      ]
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
       "DP1",
-      "DP2"
+      "DP6"
      ]
     },
     "RIKI": {
@@ -258,15 +238,15 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Les capes febles persistents i les allaus de lliscament requereixen atenció.",
-      "comment": "Les allaus poden, de manera aïllada, desprendre's per la neu vella. Tals indrets perillosos es troben sobretot als vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament. Els indrets perillosos aïllats es troben en vessants molt inclinats orientats a sud per sobre dels 2400 m aproximadament. Precaució sobretot en zones de transició de mantell prim a gruixut. Les allaus poden atènyer mides mitjanes.\n\nA més, són possibles allaus de lliscament basal. Això es dona en vessants herbosos molt inclinats. Evitar les zones amb esquerdes de lliscament basal."
+      "highlights": "El problema de capes febles persistents requereix atenció. Les plaques de vent més recents són, de manera aïllada, inestables en altitud.",
+      "comment": "Les allaus poden, de manera aïllada, desprendre's per la neu vella. Tals indrets perillosos es troben sobretot als vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament. Els indrets perillosos aïllats es troben en vessants molt inclinats orientats a sud per sobre dels 2400 m aproximadament. Precaució sobretot en zones de transició de mantell prim a gruixut. Les allaus poden atènyer mides mitjanes.\nA més les plaques de vent majoritàriament de mida petita poden de manera aïllada desencadenar-se, sobretot prop de colls i carenes en altitud.\n\nAls vessants herbosos molt inclinats són possibles algunes allaus de llicament basal. Evitar les zones amb esquerdes de lliscament basal."
      },
      "snowpackStructure": {
-      "comment": "Da domenica sono caduti, con el vent de feble a moderat el vent, 5-15 cm di neve. El vent només ha transportat poca neu.\nNella parte superiore e centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli sota la neu recent. A la part basal del mantell de neu vella hi ha capes febles de cristalls facetats especialment als vessants orientats a oest, nord i est."
+      "comment": "El dimecres cade, con el vent en intensificació el vent del nord- oest, un po' di neve. Noves acumulacions de neu ventada es formaran en particular prop de les carenes.\nNella parte superiore e centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli sota la neu recent. A la part basal del mantell de neu vella hi ha capes febles de cristalls facetats especialment als vessants orientats a oest, nord i est."
      },
      "tendency": [
       {
-       "highlights": "Es manté perill moderat (2) d'allaus."
+       "highlights": "A conseqüència de la neu recent i el vent fort, augment del perill d'allaus."
       }
      ],
      "regions": {
@@ -277,20 +257,22 @@
       "AT-07-10": "Grup del Verwall central",
       "AT-07-11": "Grup del Verwall oriental",
       "AT-07-01": "Alps de l’Allgäu orientals",
+      "AT-07-12": "Grup de la Silvretta oriental",
+      "AT-07-13": "Grup del Samnaun",
       "AT-07-03": "Monts de Mieming"
      }
     },
     "de": {
      "avalancheActivity": {
-      "highlights": "Schwachen Altschnee und Gleitschnee beachten.",
-      "comment": "Lawinen können vereinzelt im Altschnee ausgelöst werden. Solche Gefahrenstellen liegen vor allem an West-, Nord- und Osthängen oberhalb von rund 2000 m. Einzelne Gefahrenstellen liegen an sehr steilen Südhängen oberhalb von rund 2400 m. Vorsicht vor allem an Übergängen von wenig zu viel Schnee. Lawinen können mittlere Größe erreichen.\n\nZudem sind Gleitschneelawinen möglich. Dies an sehr steilen Grashängen. Zonen mit Gleitschneerissen sollten gemieden werden."
+      "highlights": "Schwachen Altschnee beachten. Die frischen Triebschneeansammlungen sind in der Höhe vereinzelt störanfällig.",
+      "comment": "Lawinen können vereinzelt im Altschnee ausgelöst werden. Solche Gefahrenstellen liegen vor allem an West-, Nord- und Osthängen oberhalb von rund 2000 m. Einzelne Gefahrenstellen liegen an sehr steilen Südhängen oberhalb von rund 2400 m. Vorsicht vor allem an Übergängen von wenig zu viel Schnee. Lawinen können mittlere Größe erreichen.\nZudem sind die meist kleinen Triebschneeansammlungen vereinzelt auslösbar, besonders in Kamm- und Passlagen in der Höhe.\n\nAn sehr steilen Grashängen sind einzelne Gleitschneelawinen möglich. Zonen mit Gleitschneerissen sollten gemieden werden."
      },
      "snowpackStructure": {
-      "comment": "Seit Sonntag fielen mit schwachem bis mäßigem Wind 5 bis 15 cm Schnee. Der Wind hat nur wenig Schnee verfrachtet.\nUnter dem Neuschnee enthält die Altschneedecke in ihrem oberen und mittleren Teil kaum störanfällige Schwachschichten. Im unteren Teil der Altschneedecke sind v.a. an West-, Nord- und Osthängen kantig aufgebaute Schwachschichten vorhanden."
+      "comment": "Am Mittwoch fällt mit auffrischendem Nordwestwind etwas Schnee. Frische Triebschneeansammlungen entstehen v.a. in Kammlagen.\nUnter dem Neuschnee enthält die Altschneedecke in ihrem oberen und mittleren Teil kaum störanfällige Schwachschichten. Im unteren Teil der Altschneedecke sind v.a. an West-, Nord- und Osthängen kantig aufgebaute Schwachschichten vorhanden."
      },
      "tendency": [
       {
-       "highlights": "Weiterhin mäßige Lawinengefahr."
+       "highlights": "Anstieg der Lawinengefahr mit Neuschnee und starkem Wind."
       }
      ],
      "regions": {
@@ -301,20 +283,22 @@
       "AT-07-10": "Verwallgruppe Mitte",
       "AT-07-11": "Verwallgruppe Ost",
       "AT-07-01": "Allgäuer Alpen Ost",
+      "AT-07-12": "Silvretta Ost",
+      "AT-07-13": "Samnaungruppe",
       "AT-07-03": "Mieminger Gebirge"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Las capas débiles persistentes y los aludes de deslizamiento requieren atención.",
-      "comment": "Los aludes pueden, de manera aislada, desprenderse por la nieve antigua. Tales lugares peligrosos se encuentran sobre todo en las laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. Los lugares peligrosos aislados se encuentran en laderas muy inclinadas orientadas a sur por encima de los 2400 m aproximadamente. Precaución sobre todo en las zonas de transición de manto delgado a grueso. Los aludes pueden alcanzar tamaños medianos.\n\nAdemás son posibles aludes de deslizamiento basal. Esto se da en las laderas herbosas muy inclinadas. Evitar las zonas con grietas de deslizamiento basal."
+      "highlights": "El problema de capas débiles persistentes requiere atención. Las placas de viento más recientes son, de manera aislada, inestables en altitud.",
+      "comment": "Los aludes pueden, de manera aislada, desprenderse por la nieve antigua. Tales lugares peligrosos se encuentran sobre todo en las laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. Los lugares peligrosos aislados se encuentran en laderas muy inclinadas orientadas a sur por encima de los 2400 m aproximadamente. Precaución sobre todo en las zonas de transición de manto delgado a grueso. Los aludes pueden alcanzar tamaños medianos.\nAdemás las placas de viento, en su mayoría de tamaño pequeño, pueden de manera aislada desencadenarse, sobre todo cerca de collados y cordales en altitud.\n\nEn las laderas herbosas muy inclinadas son posibles algunas avalanchas de deslizamiento basal. Evitar las zonas con grietas de deslizamiento basal."
      },
      "snowpackStructure": {
-      "comment": "Da domenica sono caduti, con el viento de débil a moderado, 5-15 cm di neve. El viento solo ha transportado poca nieve.\nNella parte superiore e centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli debajo Neuschnee. En la parte basal del manto de nieve antigua hay capas débiles de cristales facetados especialmente en las laderas orientadas a oeste, norte y este."
+      "comment": "El miércoles cade, con el viento en intensificación del noroeste, un po' di neve. Nuevas acumulaciones de nieve venteada se formarán en particular cerca de los cordales.\nNella parte superiore e centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli debajo Neuschnee. En la parte basal del manto de nieve antigua hay capas débiles de cristales facetados especialmente en las laderas orientadas a oeste, norte y este."
      },
      "tendency": [
       {
-       "highlights": "Se mantiene peligro limitado (2) de aludes."
+       "highlights": "A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes."
       }
      ],
      "regions": {
@@ -325,20 +309,22 @@
       "AT-07-10": "Grupo del Verwall central",
       "AT-07-11": "Grupo del Verwall oriental",
       "AT-07-01": "Alpes de Allgäu orientales",
+      "AT-07-12": "Silvretta oriental",
+      "AT-07-13": "Grupo del Samnaun",
       "AT-07-03": "Montes de Mieming"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige ancienne fragile et neige glissante à surveiller.",
-      "comment": "Des avalanches peuvent de manière isolée être déclenchées dans la neige ancienne. De tels endroits dangereux se situent surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Quelques endroits dangereux se situent sur les pentes très raides exposées au sud au-dessus d'environ 2400 m. Prudence surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés. Des avalanches peuvent atteindre une taille moyenne.\n\nEn outre, des avalanches de glissement sont possibles. Ceci sur les pentes très raides herbeuses. Les zones présentant des fissures de glissement doivent être évitées."
+      "highlights": "Neige ancienne fragile à surveiller. Les accumulations de neige soufflée fraîches sont de manière isolée fragiles en altitude.",
+      "comment": "Des avalanches peuvent de manière isolée être déclenchées dans la neige ancienne. De tels endroits dangereux se situent surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Quelques endroits dangereux se situent sur les pentes très raides exposées au sud au-dessus d'environ 2400 m. Prudence surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés. Des avalanches peuvent atteindre une taille moyenne.\nEn outre les accumulations de neige soufflée généralement petites sont de manière isolée déclenchables, notamment à proximité des crêtes et des cols en altitude.\n\nDe rares avalanches de glissement sont possibles sur les pentes très raides herbeuses. Les zones présentant des fissures de glissement doivent être évitées."
      },
      "snowpackStructure": {
-      "comment": "Depuis dimanche il est tombé, sous un vent faible à modéré, entre 5 et 15 cm de neige. Le vent n'a transporté que peu de neige.\nSous la neige fraîche,, la neige ancienne est caractérisée par des couches fragiles peu susceptibles d'être déclenchées, dans sa partie supérieure et centrale. Dans la partie inférieure du manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout sur les pentes exposées à l'ouest, au nord et à l'est."
+      "comment": "Mercredi il tombera, sous un vent de nord-ouest fraîchissant, un peu de neige. Des accumulations récentes de neige soufflée se forment surtout à proximité des crêtes.\nSous la neige fraîche,, la neige ancienne est caractérisée par des couches fragiles peu susceptibles d'être déclenchées, dans sa partie supérieure et centrale. Dans la partie inférieure du manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout sur les pentes exposées à l'ouest, au nord et à l'est."
      },
      "tendency": [
       {
-       "highlights": "Danger d'avalanches toujours limité."
+       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche et le vent fort."
       }
      ],
      "regions": {
@@ -349,20 +335,22 @@
       "AT-07-10": "Groupe du Verwall central",
       "AT-07-11": "Groupe du Verwall oriental",
       "AT-07-01": "Alpes de l’Allgäu orientales",
+      "AT-07-12": "Silvretta orientale",
+      "AT-07-13": "Groupe du Samnaun",
       "AT-07-03": "Monts de Mieming"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "La neve vecchia con strati deboli persistenti e le valanghe di slittamento richiedono attenzione.",
-      "comment": "Le valanghe possono a livello isolato subire un distacco nella neve vecchia. Tali punti pericolosi si trovano soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa. Isolati punti pericolosi si trovano sui pendii molto ripidi esposti a sud al di sopra dei 2400 m circa. Attenzione soprattutto nelle zone di passaggio da poca a molta neve. Le valanghe possono raggiungere dimensioni medie.\n\nInoltre sono possibili valanghe per di slittamento. Ciò sui pendii erbosi molto ripidi. Evitare le zone con bocche di balena."
+      "highlights": "La neve vecchia con strati deboli persistenti richiede attenzione. Gli accumuli di neve ventata di più recente formazione sono, a livello isolato, instabili in quota.",
+      "comment": "Le valanghe possono a livello isolato subire un distacco nella neve vecchia. Tali punti pericolosi si trovano soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa. Isolati punti pericolosi si trovano sui pendii molto ripidi esposti a sud al di sopra dei 2400 m circa. Attenzione soprattutto nelle zone di passaggio da poca a molta neve. Le valanghe possono raggiungere dimensioni medie.\nInoltre gli accumuli di neve ventata per lo più di piccole dimensioni possono a livello isolato subire un distacco, soprattutto nelle zone in prossimità delle creste e dei passi in quota.\n\nSui pendii erbosi molto ripidi sono possibili isolate valanghe di slittamento. Evitare le zone con bocche di balena."
      },
      "snowpackStructure": {
-      "comment": "Da domenica sono caduti, con vento da debole a moderato, 5-15 cm di neve. Il vento ha causato solo il trasporto di poca neve.\nNella parte superiore e centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli sotto la neve fresca. Specialmente sui pendii esposti a ovest, nord ed est, nella parte basale del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati."
+      "comment": "Mercoledì cade, con vento in intensificazione proveniente da nord-ovest, un po' di neve. I nuovi accumuli di neve ventata si formeranno soprattutto nelle zone in prossimità delle creste.\nNella parte superiore e centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli sotto la neve fresca. Specialmente sui pendii esposti a ovest, nord ed est, nella parte basale del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati."
      },
      "tendency": [
       {
-       "highlights": "Ancora moderato pericolo di valanghe."
+       "highlights": "Con neve fresca e forte vento, aumento del pericolo di valanghe."
       }
      ],
      "regions": {
@@ -373,6 +361,8 @@
       "AT-07-10": "Gruppo del Verwall centrale",
       "AT-07-11": "Gruppo del Verwall orientale",
       "AT-07-01": "Alpi dell'Allgäu orientali",
+      "AT-07-12": "Silvretta orientale",
+      "AT-07-13": "Gruppo del Samnaun",
       "AT-07-03": "Monti di Mieming"
      }
     }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "IT-25-VA-01",
  "languages": [
   "de",
@@ -34,43 +34,47 @@
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-25_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "525d0e90-c3cb-4e80-b918-2ce4667d96a8",
+   "bulletinID": "66780e1a-22a5-433e-8e2d-7f6bb2c37099",
    "lang": "it",
-   "publicationTime": "2026-12-21T16:23:13Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T23:00:00Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T23:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
+    {
+     "regionID": "IT-25-PV-01",
+     "name": "IT-25-PV-01"
+    },
     {
      "regionID": "IT-25-VA-01",
      "name": "PREALPI OCCIDENTALI"
@@ -86,14 +90,14 @@
     {
      "problemType": "gliding_snow",
      "aspects": [
-      "NW",
-      "NE",
-      "SW",
-      "N",
-      "W",
       "S",
+      "NW",
+      "SW",
+      "W",
+      "N",
       "E",
-      "SE"
+      "SE",
+      "NE"
      ],
      "elevation": {
       "lowerBound": "1400"
@@ -108,8 +112,8 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-22T23:00:00Z",
-      "endTime": "2026-12-23T23:00:00Z"
+      "startTime": "2026-12-23T23:00:00Z",
+      "endTime": "2026-12-24T23:00:00Z"
      }
     }
    ],
@@ -119,7 +123,7 @@
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22"
+     "mainDate": "2026-12-23"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -143,6 +147,7 @@
       "comment": "⚠ Error: Incomplete joker sentence"
      },
      "regions": {
+      "IT-25-PV-01": "IT-25-PV-01",
       "IT-25-VA-01": "PREALPI OCCIDENTALI"
      }
     },
@@ -152,6 +157,7 @@
       "comment": "⚠ Error: Incomplete joker sentence"
      },
      "regions": {
+      "IT-25-PV-01": "IT-25-PV-01",
       "IT-25-VA-01": "PREALPI OCCIDENTALI"
      }
     },
@@ -161,6 +167,7 @@
       "comment": "⚠ Error: Incomplete joker sentence"
      },
      "regions": {
+      "IT-25-PV-01": "IT-25-PV-01",
       "IT-25-VA-01": "PREALPI OCCIDENTALI"
      }
     }

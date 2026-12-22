@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "DE-BY-20",
  "languages": [
   "de",
@@ -44,14 +44,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "2e80988e-c3ed-46b6-afd9-99f41755a92b",
+   "bulletinID": "d2c027c2-e386-4278-86ac-d679b7324ff8",
    "lang": "de",
-   "publicationTime": "2026-12-21T16:00:00Z",
+   "publicationTime": "2026-12-22T17:05:28Z",
    "validTime": {
-    "startTime": "2026-12-21T16:00:00Z",
-    "endTime": "2026-12-22T16:00:00Z"
+    "startTime": "2026-12-22T16:00:00Z",
+    "endTime": "2026-12-23T16:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
    "regions": [
     {
      "regionID": "DE-BY-11",
@@ -90,22 +90,22 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "gliding_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
-      "SW",
       "SE",
       "NW",
-      "S",
       "E",
-      "W",
       "NE"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "low",
      "customData": {
       "ALBINA": {
-       "avalancheType": "glide"
+       "avalancheType": "slab"
       }
      }
     }
@@ -113,38 +113,22 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-22T16:00:00Z",
-      "endTime": "2026-12-23T16:00:00Z"
+      "startTime": "2026-12-23T16:00:00Z",
+      "endTime": "2026-12-24T16:00:00Z"
      },
-     "highlights": "Die Lawinengefahr ändert sich nicht."
+     "highlights": "Die Lawinengefahr steigt mit den angekündigten Neuschneefällen an."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Im Westen können Gleitschneelawinen häufiger vorkommen.",
-    "comment": "Die Lawinengefahr ist gering.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an steilen Hängen mit glattem Untergrund von selbst. Sie bleiben meist klein."
+    "highlights": "Kleinräumig ist Triebschnee zu beachten.",
+    "comment": "Die Lawinengefahr ist gering.\nTriebschnee oberhalb der Waldgrenze ist problematisch. Einzelne Wintersportler können im kammnahen Steilgelände sowie in Rinnen und Mulden Triebschnee als Schneebrettlawine auslösen. Schneebrettlawinen bleiben meist klein.\nVereinzelt können sich kleine Gleitschneelawinen an steilen Hängen mit glattem Untergrund von selbst lösen."
    },
    "snowpackStructure": {
-    "comment": "Die Schneedeckenbasis ist verbreitet nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie noch ausreichend mächtig ist. An der Oberfläche liegen verbreitet bis zu 10 cm Neuschnee. Dieser ist weitgehend ohne Wind gefallen und schwach feucht. In den höchsten nordseitigen Gipfel- und Kammlagen kann dieser ältere Triebschneeansammlungen überdecken. Die Schneedecke ist allgemein schwach bis stark durchfeuchtet. Bodennahe Schichten aus kantigen Kristallen gibt es noch an einzelnen Stellen."
+    "comment": "In höheren Lagen wird lockerer Schnee von Wind aus westlichen Richtungen verfrachtet. Kleinräumig entsteht frischer Triebschnee und ist störanfällig. Oberflächennah gibt es je nach Exposition und Höhe einen unterschiedlich stark ausgeprägten Harschdeckel. Die Schneedecke ist allgemein schwach bis stark durchfeuchtet. Bodennahe Schichten aus kantigen Kristallen gibt es noch an einzelnen Stellen. Die Schneedeckenbasis ist verbreitet nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie noch ausreichend mächtig ist."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22",
-     "bulletinPhotos": [
-      {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/AllgaeuerHauptkamm-2026-12-21-lolaSimpleObservation-7e6d1a0f-9c2f-41c2-8d0f-7e6022573086.jpeg",
-       "copyright": "F. Schäfer",
-       "date": "2026-12-21",
-       "microRegionId": "DE-BY-11",
-       "locationName": "Schneefallgrenze um 1000 m, Blick Richtung Oberjoch"
-      },
-      {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-20-lolaSimpleObservation-5bfa5efe-006e-452f-b228-807a6dae58b4.jpeg",
-       "copyright": "F. Neuhauser",
-       "date": "2026-12-20",
-       "microRegionId": "DE-BY-11",
-       "locationName": "Situation vor dem Schneefall, Winterwanderweg Schwabenhaus, 1525 m, S"
-      }
-     ]
+     "mainDate": "2026-12-23"
     },
     "GEOSPHERE": {
      "mountainExpositions": [
@@ -176,7 +160,7 @@
       }
      ],
      "additionalSnowlines": {
-      "south": 1200
+      "south": 1300
      }
     },
     "LWD_Tyrol": {
@@ -195,15 +179,15 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "In the west, gliding snow avalanches may occur more frequently.",
-      "comment": "The risk of avalanches is low.\nSnow slippage is the main problem. Snow slippage avalanches occur spontaneously on steep slopes with a smooth surface. They usually remain small."
+      "highlights": "Drift snow may occur in localised areas.",
+      "comment": "The avalanche risk is low.\nDrift snow above the tree line is a problem. Individual winter sports enthusiasts may trigger drift snow as a slab avalanche on steep terrain near ridges, as well as in gullies and hollows. Slab avalanches usually remain small.\nIn isolated cases, small sliding snow avalanches may start spontaneously on steep slopes with a smooth surface."
      },
      "snowpackStructure": {
-      "comment": "The base of the snowpack is generally wet. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is still sufficiently deep. There is up to 10 cm of fresh snow on the surface in many places. This has fallen largely in calm conditions and is slightly damp. At the highest north-facing summits and ridges, this may cover older drifts of wind-blown snow. The snowpack is generally moderately to heavily saturated. Layers of angular crystals close to the ground are still present in isolated places."
+      "comment": "At higher altitudes, loose snow is being blown by westerly winds. Fresh drift snow is forming in small areas and is prone to instability. Near the surface, there is a crust of hardened snow, the thickness of which varies depending on aspect and altitude. The snowpack is generally moderately to heavily saturated. Layers of angular crystals close to the ground are still present in isolated places. The base of the snowpack is widely wet. On slopes with a smooth surface, the snowpack slides, particularly where it is still sufficiently deep."
      },
      "tendency": [
       {
-       "highlights": "The avalanche risk remains unchanged."
+       "highlights": "The risk of avalanches is increasing as more fresh snow is forecast."
       }
      ],
      "regions": {

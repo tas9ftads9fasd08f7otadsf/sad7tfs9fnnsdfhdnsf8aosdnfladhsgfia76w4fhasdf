@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "AT-08-03-02",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "e24c331d-3dfe-4bff-a565-c5ac48889be7",
+   "bulletinID": "942e52cc-5dab-4cdf-b846-2bd11bb6ffe1",
    "lang": "de",
-   "publicationTime": "2026-12-21T16:00:00Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T16:00:00Z",
-    "endTime": "2026-12-22T16:00:00Z"
+    "startTime": "2026-12-22T16:00:00Z",
+    "endTime": "2026-12-23T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -89,6 +89,28 @@
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NW",
+      "NE",
+      "E",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -141,46 +163,47 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-22T16:00:00Z",
-      "endTime": "2026-12-23T16:00:00Z"
+      "startTime": "2026-12-23T16:00:00Z",
+      "endTime": "2026-12-24T16:00:00Z"
      },
-     "highlights": "Trotz etwas Schneefall ändert sich die Lawinengefahr auf Mittwoch nicht wesentlich."
+     "highlights": "Mit Neuschnee und starkem bis stürmischem Wind steigt die Lawinengefahr am Donnerstag im Tagesverlauf an."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Kleinräumig Triebschnee beachten - Bereiche unter Gleitschneerissen meiden",
-    "comment": "Gefahrenstellen für Schneebrettauslösungen durch Wintersportler befinden sich vor allem in sehr steilen Schattenhängen oberhalb ca. 2000 m. Mit zunehmender Seehöhe sind frische Triebschneeansammlungen zu beachten. In den vergangenen Tagen wurden - mit Ausnahme von Gleitschnee - keine Lawinenauslösungen mehr bekannt.\nAn sehr steilen Hängen mit glattem Untergrund sind weiterhin Gleitschneelawinen möglich. Bereiche unter Gleitschneerissen sollten gemieden werden."
+    "highlights": "frischen Triebschnee beachten und Bereiche unter Gleitschneerissen meiden",
+    "comment": "Mit zunehmender Seehöhe sind frische Triebschneeansammlungen zu beachten. Solche befinden sich vor allem in kammnahen Bereichen sowie hinter Geländeknicken. Wintersportler können kleine bis mittlere Schneebrettlawinen auslösen. In sehr steilen Schattenhängen sind Lawinenauslösungen in tieferen Schichten am ehesten noch an Übergängen von wenig zu viel Schnee denkbar.\nAn sehr steilen Hängen mit glattem Untergrund sind weiterhin Gleitschneelawinen möglich. Bereiche unter Gleitschneerissen sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "15 bis 20 cm Neuschnee ohne viel Windeinfluss liegen auf einer meist kompakten, in höheren Lagen vom Wind der vergangenen Tage gezeichneten Altschneedecke. Im unteren Teil der Schneedecke befinden sich oft noch kantige Kristalle. Solche können Schwachschichten darstellen. Kleinräumig sind mit zunehmender Seehöhe frische, meist aber nur kleine Triebschneeansammlungen entstanden."
+    "comment": "Der jüngste, meist locker gefallene Neuschnee wurde am Dienstag vor allem in hohen Kamm- und Passlagen verfrachtet. Mit zunehmender Seehöhe sind frische, meist kleine bis mittlere Triebschneeansammlungen entstanden. Diese liegen meist auf einer kompakten Altschneedecke. Im unteren Teil der Schneedecke befinden sich teilweise noch kantige Kristalle. Solche können bei geringer Überdeckung Schwachschichten darstellen. Vereinzelt wurden Gleitschneelawinen beobachtet."
    },
    "weatherForecast": {
-    "comment": "Mit einem Zwischenhoch scheint oft die Sonne, auch wenn ein paar Wolkenfelder durchziehen können. Temperatur in 2000 m: -7 bis -3 Grad, in 3000m: um -10 Grad. Höhenwind: schwach aus Südwest, nachmittags aus unterschiedlicher Richtung"
+    "comment": "Meist stecken die Berggipfel im Nebel. Zwischen Lechtaler, Allgäuer Alpen und dem Bregenzerwaldgebirge schneit es leicht und unergiebig. Die Sicht bleibt ganztags eingeschränkt. Temperatur in 2000m: um -6 Grad, in 3000m um -10 Grad. Höhenwind: mäßig aus West bis Nordwest."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22",
+     "mainDate": "2026-12-23",
      "bulletinPhotos": [
       {
-       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/41de022b-7c14-4f4c-a17c-359bcafb1065.webp",
-       "copyright": "LWD Vlbg",
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/c7c83be8-2495-41cd-9667-3ce65c3f84fb.webp",
+       "copyright": "LWD Vorarlberg",
+       "date": "2026-12-22",
        "microRegionId": "AT-08-05-01",
-       "locationName": "Situation/Schneelage auf ca. 2000 m"
+       "locationName": "Störanfälliger Triebschnee"
       },
       {
-       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/eaf8c38a-c4f4-4fda-bd43-c37b14706447.webp",
-       "copyright": "LWD Vlbg",
-       "microRegionId": "AT-08-03-02",
-       "locationName": "aktuelle Schneelage Lech"
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/42717ddb-3b31-4efa-b1ae-66ea6755e311.webp",
+       "copyright": "Martin Simma",
+       "microRegionId": "AT-08-02",
+       "locationName": "Gleitschneerisse Falzerkopf Westseite"
       },
       {
-       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/3ab2073f-7238-481d-8159-e260964f5d4b.webp",
-       "copyright": "LWD Vlbg",
-       "date": "2026-12-21",
-       "microRegionId": "AT-08-05-02",
-       "locationName": "leichter Windeinfluss Seekopf"
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/4343dc5f-d01f-4e59-97b0-313515a0d3f5.webp",
+       "copyright": "LWD Vorarlberg",
+       "date": "2026-12-22",
+       "microRegionId": "AT-08-05-01",
+       "locationName": "Windeinfluss und Triebschnee"
       }
      ]
     },
@@ -200,18 +223,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Be aware of wind-driven snow in small areas – avoid areas beneath snow slides",
-      "comment": "Areas where winter sports enthusiasts are at risk of triggering snow slab avalanches are mainly found on very steep, shaded slopes above approximately 2,000 metres. As altitude increases, fresh drifts of wind-blown snow must be taken into account. In recent days, no further avalanche releases have been reported – with the exception of gliding snow.\nGliding snow avalanches remain possible on very steep slopes with a smooth surface. Areas beneath gliding snow cracks should be avoided."
+      "highlights": "Be aware of fresh drift snow and avoid areas beneath snow slab fractures",
+      "comment": "As altitude increases, fresh drifts of snow should be watched out for. These are found primarily in areas close to ridges and behind changes in terrain. Winter sports enthusiasts may trigger small to medium-sized snow slab avalanches. On very steep, shaded slopes, avalanches in deeper layers are most likely to occur at transitions from areas with little snow to those with a lot.\nOn very steep slopes with a smooth surface, gliding snow avalanches remain possible. Areas beneath gliding snow cracks should be avoided."
      },
      "snowpackStructure": {
-      "comment": "There is 15 to 20 cm of fresh snow, largely undisturbed by the wind, lying on a generally compact layer of old snow, which at higher altitudes has been shaped by the wind over the past few days. Angular crystals are often still present in the lower part of the snowpack. These can act as weak layers. On a small scale, fresh drifts – though mostly only small ones – have formed as altitude increases."
+      "comment": "The most recent fresh snow, which had mostly fallen as loose snow, was blown mainly onto high ridges and mountain passes on Tuesday. As the altitude increased, fresh, mostly small to medium-sized drifts of wind-blown snow formed. These are mostly lying on top of a compact layer of old snow. In the lower part of the snowpack, angular crystals are still present in some places. Where the snow cover is thin, these can form weak layers. Isolated snow slides were observed."
      },
      "weatherForecast": {
-      "comment": "During a brief spell of clear weather, the sun often shines, even if a few patches of cloud may drift across the sky. Temperature at 2,000 m: -7 to -3 degrees; at 3,000 m: around -10 degrees. High-altitude wind: light from the south-west, shifting to varying directions in the afternoon"
+      "comment": "The mountain peaks are mostly shrouded in mist. Between the Lechtal Alps, the Allgäu Alps and the Bregenzerwald Mountains, there is light, sporadic snowfall. Visibility remains limited throughout the day. Temperature at 2,000 metres: around -6 degrees; at 3,000 metres: around -10 degrees. High-altitude wind: moderate, from the west to north-west."
      },
      "tendency": [
       {
-       "highlights": "Despite some snowfall, the avalanche risk will not change significantly on Wednesday."
+       "highlights": "With fresh snow and strong to gale-force winds, the risk of avalanches will increase as the day progresses on Thursday."
       }
      ],
      "regions": {

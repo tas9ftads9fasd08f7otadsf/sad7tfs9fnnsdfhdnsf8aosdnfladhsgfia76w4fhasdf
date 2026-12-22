@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "IT-21-VB-02",
  "languages": [
   "de",
@@ -62,14 +62,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "bd5a97b4-9a2c-4478-a8df-1aa8012a1a81",
+   "bulletinID": "cc0a959a-c5d9-45b7-8e9d-ee64971ed5df",
    "lang": "it",
-   "publicationTime": "2026-12-21T16:23:13Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T23:00:00Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T23:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
      "regionID": "IT-21-VB-01",
@@ -82,7 +82,17 @@
    ],
    "dangerRatings": [
     {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "2000"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -90,40 +100,55 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "NW",
-      "NE",
-      "SW",
-      "N",
-      "W",
       "S",
+      "N",
       "E",
-      "SE"
+      "SE",
+      "NE"
      ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
      "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
+     "snowpackStability": "poor",
      "frequency": "some",
      "avalancheSize": 3
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-22T23:00:00Z",
-      "endTime": "2026-12-23T23:00:00Z"
+      "startTime": "2026-12-23T23:00:00Z",
+      "endTime": "2026-12-24T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
     "highlights": "La neve ventata è la principale fonte di pericolo.",
-    "comment": "Gli accumuli di neve ventata sono pericolosamente grandi e possono facilmente subire un distacco. I punti pericolosi si trovano soprattutto nelle zone in prossimità delle creste, nelle conche e nei canaloni come pure nelle zone di passaggio da poca a molta neve. Lungo il confine con la Svizzera questi punti pericolosi sono più numerosi e grandi.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere grandi dimensioni. I punti pericolosi sono in parte innevati e difficili da individuare. Sono necessarie esperienza e prudenza."
+    "comment": "Gli accumuli di neve ventata sono per lo più grandi e possono in parte facilmente subire un distacco. I punti pericolosi si trovano soprattutto nelle zone in prossimità delle creste, nelle conche e nei canaloni come pure nelle zone di passaggio da poca a molta neve. Lungo il confine con la Svizzera questi punti pericolosi sono più numerosi e grandi.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere grandi dimensioni. I punti pericolosi sono in parte innevati e difficili da individuare. Sono necessarie esperienza e prudenza."
    },
    "snowpackStructure": {
-    "comment": "Negli ultimi giorni sono caduti diffusamente da 50 a 70 cm di neve al di sopra dei 1500 m circa, localmente anche di più.\nSpecialmente ad alta quota l'innevamento è estremamente variabile su piccola scala. Il vento moderato ha rimaneggiato intensamente la neve fresca.\nIl legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati.\nSui pendii ripidi esposti al sole alle quote medie e alte:"
+    "comment": "Da sabato sono caduti diffusamente da 50 a 70 cm di neve al di sopra dei 1500 m circa, localmente anche di più.\nSpecialmente ad alta quota l'innevamento è estremamente variabile su piccola scala. Il vento moderato ha rimaneggiato intensamente la neve fresca.\nIl legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte ancora sfavorevole.\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22"
+     "mainDate": "2026-12-23"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -144,10 +169,10 @@
     "de": {
      "avalancheActivity": {
       "highlights": "Triebschnee ist die Hauptgefahr.",
-      "comment": "Die Triebschneeansammlungen sind gefährlich groß und leicht auslösbar. Die Gefahrenstellen liegen vor allem in Kammlagen, Rinnen und Mulden sowie an Übergängen von wenig zu viel Schnee. Entlang der Grenze zur Schweiz sind diese Gefahrenstellen häufiger und größer.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden und groß werden. Die Gefahrenstellen sind teils überschneit und schwer zu erkennen. Erfahrung und Zurückhaltung sind nötig."
+      "comment": "Die Triebschneeansammlungen sind meist groß und teilweise leicht auslösbar. Die Gefahrenstellen liegen vor allem in Kammlagen, Rinnen und Mulden sowie an Übergängen von wenig zu viel Schnee. Entlang der Grenze zur Schweiz sind diese Gefahrenstellen häufiger und größer.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden und groß werden. Die Gefahrenstellen sind teils überschneit und schwer zu erkennen. Erfahrung und Zurückhaltung sind nötig."
      },
      "snowpackStructure": {
-      "comment": "In den letzten Tagen fielen oberhalb von rund 1500 m verbreitet 50 bis 70 cm Schnee, lokal auch mehr.\nV.a. in hohen Lagen liegen kleinräumig stark unterschiedliche Schneehöhen. Der mäßige Wind hat den Neuschnee intensiv verfrachtet.\nDie Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen.\nSteile Sonnenhänge mittlere und hohe Lagen:"
+      "comment": "Seit Samstag fielen oberhalb von rund 1500 m verbreitet 50 bis 70 cm Schnee, lokal auch mehr.\nV.a. in hohen Lagen liegen kleinräumig stark unterschiedliche Schneehöhen. Der mäßige Wind hat den Neuschnee intensiv verfrachtet.\nDie Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen."
      },
      "regions": {
       "IT-21-VB-01": "Alpi Pennine di confine",
@@ -157,10 +182,10 @@
     "en": {
      "avalancheActivity": {
       "highlights": "Wind slabs represent the main danger.",
-      "comment": "The wind slabs are dangerously large and can be released easily. The avalanche prone locations are to be found in particular adjacent to ridgelines and in gullies and bowls and at transitions from a shallow to a deep snowpack. Along the border with Switzerland these avalanche prone locations are more prevalent and larger.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow and reach large size. The avalanche prone locations are sometimes covered with new snow and are difficult to recognise. Experience and restraint are required."
+      "comment": "The wind slabs are mostly large and can in some cases be released easily. The avalanche prone locations are to be found in particular adjacent to ridgelines and in gullies and bowls and at transitions from a shallow to a deep snowpack. Along the border with Switzerland these avalanche prone locations are more prevalent and larger.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow and reach large size. The avalanche prone locations are sometimes covered with new snow and are difficult to recognise. Experience and restraint are required."
      },
      "snowpackStructure": {
-      "comment": "Over a wide area 50 to 70 cm of snow, and even more in some localities, fell in the last few days above approximately 1500 m.\nIn particular at high altitude the amount of snow is subject to significant local variations. The moderate wind has transported the new snow significantly.\nThe wind slabs have bonded poorly with the old snowpack.\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nSteep sunny slopes intermediate and high altitudes:"
+      "comment": "Over a wide area 50 to 70 cm of snow, and even more in some localities, has fallen since Saturday above approximately 1500 m.\nIn particular at high altitude the amount of snow is subject to significant local variations. The moderate wind has transported the new snow significantly.\nIn some cases the wind slabs have bonded still only poorly with the old snowpack.\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes."
      },
      "regions": {
       "IT-21-VB-01": "Alpi Pennine di confine",
@@ -170,10 +195,10 @@
     "fr": {
      "avalancheActivity": {
       "highlights": "Neige soufflée constituant le danger principal.",
-      "comment": "Les accumulations de neige soufflée sont dangereusement grosses et facilement déclenchables. Les endroits dangereux se situent surtout à proximité des crêtes, dans les combes et couloirs ainsi qu'aux transitions entre les endroits faiblement et fortement enneigés. Le long de la frontière suisse ces endroits dangereux sont plus fréquents et plus étendus.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales et atteindre une grande taille. Les endroits dangereux sont en partie couverts de neige fraîche, et difficilement identifiables. Expérience et retenue sont nécessaires."
+      "comment": "Les accumulations de neige soufflée sont généralement grosses et en partie facilement déclenchables. Les endroits dangereux se situent surtout à proximité des crêtes, dans les combes et couloirs ainsi qu'aux transitions entre les endroits faiblement et fortement enneigés. Le long de la frontière suisse ces endroits dangereux sont plus fréquents et plus étendus.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales et atteindre une grande taille. Les endroits dangereux sont en partie couverts de neige fraîche, et difficilement identifiables. Expérience et retenue sont nécessaires."
      },
      "snowpackStructure": {
-      "comment": "Dans les derniers jours il est tombé au-dessus d'environ 1500 m en général de 50 à 70 cm de neige, localement plus.\nSurtout à haute altitude on trouve des hauteurs de neige très différentes à petite échelle. Le vent modéré a transporté intensivement la neige fraîche.\nLes accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nSur les pentes raides ensoleillées aux altitudes moyennes et élevées:"
+      "comment": "Depuis samedi il est tombé au-dessus d'environ 1500 m en général de 50 à 70 cm de neige, localement plus.\nSurtout à haute altitude on trouve des hauteurs de neige très différentes à petite échelle. Le vent modéré a transporté intensivement la neige fraîche.\nLes accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre."
      },
      "regions": {
       "IT-21-VB-01": "Alpi Pennine di confine",

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "AT-08-01",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "c7929cfb-1ffe-426f-b577-4da7fd7c3751",
+   "bulletinID": "21a8db73-faaf-43b9-a467-5bb1c4ae43c2",
    "lang": "de",
-   "publicationTime": "2026-12-21T16:00:00Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T16:00:00Z",
-    "endTime": "2026-12-22T16:00:00Z"
+    "startTime": "2026-12-22T16:00:00Z",
+    "endTime": "2026-12-23T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -65,6 +65,28 @@
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NW",
+      "NE",
+      "E",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
     {
      "problemType": "gliding_snow",
      "aspects": [
@@ -91,34 +113,41 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-22T16:00:00Z",
-      "endTime": "2026-12-23T16:00:00Z"
+      "startTime": "2026-12-23T16:00:00Z",
+      "endTime": "2026-12-24T16:00:00Z"
      },
-     "highlights": "Trotz etwas Schneefall ändert sich die Lawinengefahr auf Mittwoch nicht wesentlich."
+     "highlights": "Mit Neuschnee und starkem bis stürmischem Wind steigt die Lawinengefahr am Donnerstag im Tagesverlauf an."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Bereiche unter Gleitschneerissen meiden",
-    "comment": "An sehr steilen Hängen mit glattem Untergrund sind weiterhin Gleitschneelawinen möglich. Dies in allen Expositionen. Bereiche unter Gleitschneerissen sollten gemieden werden.\nVereinzelte Lawinenauslösungen im Altschnee sind in extremem Steilgelände möglich. Neben einer Verschüttung ist dabei auch die Absturzgefahr zu beachten."
+    "highlights": "frischen Triebschnee und Bereiche unter Gleitschneerissen meiden",
+    "comment": "In höheren Kammlagen und hinter Geländekanten sind frische Triebschneepakete störanfällig. Einzelne Wintersportler können kleine Schneebrettlawinen auslösen. Neben einer Verschüttung ist dabei auch die Absturzgefahr zu beachten. An sehr steilen Hängen mit glattem Untergrund sind weiterhin Gleitschneelawinen möglich. Dies in allen Expositionen. Bereiche unter Gleitschneerissen sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "10 bis 20 cm meist lockerer Neuschnee liegen auf einer meist kompakten, überwiegend gut verfestigten und vom Wind gezeichneten Altschneedecke. Die Verbindung zu dieser ist meist mäßig. In tiefen und mittleren Lagen und generell südseitig ist der mittlere und untere Teil feucht. Ausser Gleitschnee wurde die letzten Tage keine Lawinenaktivität beobachtet."
+    "comment": "10 bis 20 cm meist lockerer Neuschnee wurde in höheren Lagen teilweise verfrachtet. Frischer, meist geringmächtiger Triebschnee liegt auf einer meist kompakten, überwiegend gut verfestigten und vom Wind gezeichneten Altschneedecke. Die Verbindung zu dieser ist meist mäßig. In tiefen und mittleren Lagen und generell südseitig ist der mittlere und untere Teil feucht. Ausser Gleitschnee wurde die letzten Tage keine Lawinenaktivität beobachtet."
    },
    "weatherForecast": {
-    "comment": "Mit einem Zwischenhoch scheint oft die Sonne, auch wenn ein paar Wolkenfelder durchziehen können. Temperatur in 2000 m: -7 bis -3 Grad, in 3000m: um -10 Grad. Höhenwind: schwach aus Südwest, nachmittags aus unterschiedlicher Richtung"
+    "comment": "Meist stecken die Berggipfel im Nebel. Zwischen Lechtaler, Allgäuer Alpen und dem Bregenzerwaldgebirge schneit es leicht und unergiebig. Die Sicht bleibt ganztags eingeschränkt. Temperatur in 2000m: um -6 Grad, in 3000m um -10 Grad. Höhenwind: mäßig aus West bis Nordwest."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22",
+     "mainDate": "2026-12-23",
      "bulletinPhotos": [
       {
-       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/c4565de5-3c10-4307-88b0-c10182d00796.webp",
-       "copyright": "tom1000",
-       "date": "2026-12-21",
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/1eeff16b-6ccb-45d2-96cb-f5f803620366.webp",
+       "copyright": "Martin Eberle",
+       "date": "2026-12-22",
        "microRegionId": "AT-08-01",
-       "locationName": "es ist wieder angerichtet"
+       "locationName": "Gleitschnee_Glatthorn"
+      },
+      {
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/0a49fa3e-b480-424a-8680-0d066924e6d4.webp",
+       "copyright": "Heli Foto-Guide",
+       "date": "2026-12-22",
+       "microRegionId": "AT-08-01",
+       "locationName": "Windeinfluss Hochblanken"
       }
      ]
     },
@@ -138,18 +167,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Avoid areas beneath avalanches",
-      "comment": "Sliding snow avalanches remain possible on very steep slopes with a smooth surface. This applies to all aspects. Areas beneath sliding snow cracks should be avoided.\nIsolated avalanches in old snow are possible on extremely steep terrain. In addition to the risk of being buried, the danger of falling must also be borne in mind."
+      "highlights": "Avoid fresh drift snow and areas beneath snow slides",
+      "comment": "At higher ridge elevations and behind terrain features, fresh drifts of snow are prone to instability. Individual winter sports enthusiasts can trigger small snow slab avalanches. In addition to the risk of being buried, the danger of falling must also be taken into account. On very steep slopes with a smooth surface, gliding snow avalanches remain possible. This applies to all aspect directions. Areas beneath gliding snow cracks should be avoided."
      },
      "snowpackStructure": {
-      "comment": "There is 10 to 20 cm of mostly loose fresh snow lying on a layer of old snow that is mostly compact, largely well-consolidated and marked by the wind. The bond with this layer is generally moderate. At low and medium altitudes, and generally on south-facing slopes, the middle and lower parts are damp. Apart from snow slides, no avalanche activity has been observed over the last few days."
+      "comment": "Between 10 and 20 cm of mostly loose fresh snow has, in some places, been drifted in higher elevations. Fresh, mostly shallow drift snow lies on top of a layer of old snow that is mostly compact, predominantly well-consolidated and marked by the wind. The bond with this layer is generally moderate. At low and medium altitudes, and generally on south-facing slopes, the middle and lower layers are damp. Apart from snow slides, no avalanche activity has been observed over the last few days."
      },
      "weatherForecast": {
-      "comment": "During a brief spell of clear weather, the sun often shines, even if a few patches of cloud may drift across the sky. Temperature at 2,000 m: -7 to -3 degrees; at 3,000 m: around -10 degrees. High-altitude wind: light from the south-west, shifting to varying directions in the afternoon"
+      "comment": "The mountain peaks are mostly shrouded in mist. Between the Lechtal Alps, the Allgäu Alps and the Bregenzerwald Mountains, there is light, sporadic snowfall. Visibility remains limited throughout the day. Temperature at 2,000 metres: around -6 degrees; at 3,000 metres: around -10 degrees. High-altitude wind: moderate, from the west to north-west."
      },
      "tendency": [
       {
-       "highlights": "Despite some snowfall, the avalanche risk will not change significantly on Wednesday."
+       "highlights": "With fresh snow and strong to gale-force winds, the risk of avalanches will increase as the day progresses on Thursday."
       }
      ],
      "regions": {

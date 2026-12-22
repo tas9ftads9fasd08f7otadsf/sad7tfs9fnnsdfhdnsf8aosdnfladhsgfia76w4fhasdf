@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "CH-4244",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "02a77cd1-5eda-4ace-94e3-972a64107d1b",
+   "bulletinID": "4df08972-caff-4a77-b385-161d22d87822",
    "lang": "de",
-   "publicationTime": "2026-12-22T07:00:00Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T07:00:00Z",
-    "endTime": "2026-12-22T16:00:00Z"
+    "startTime": "2026-12-22T16:00:00Z",
+    "endTime": "2026-12-23T16:00:00Z"
    },
-   "nextUpdate": "2026-12-22T16:00:00Z",
+   "nextUpdate": "2026-12-23T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -105,7 +105,7 @@
       "CH": {
        "subdivision": "neutral",
        "coreZoneText": "Gefahrenstufe \"erheblich\" (3=) an West- über Nord- bis Osthängen über 2200m.",
-       "problemID": "55"
+       "problemID": "183"
       }
      }
     },
@@ -128,7 +128,32 @@
       "CH": {
        "subdivision": "neutral",
        "coreZoneText": "Gefahrenstufe \"erheblich\" (3=) an West- über Nord- bis Osthängen über 2200m.",
-       "problemID": "56"
+       "problemID": "184"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "comment": "An steilen Grashängen sind kleine und mittlere Gleitschneelawinen zu erwarten. Zonen mit Gleitschneerissen sollten möglichst gemieden werden.",
+     "customData": {
+      "CH": {
+       "coreZoneText": "Gefahrenstufe \"mässig\" (2) an allen Expositionen unter 1800m.",
+       "problemID": "185"
       }
      }
     }
@@ -139,13 +164,13 @@
     }
    ],
    "snowpackStructure": {
-    "comment": "Der Schneedeckenaufbau ist ungünstig. Besonders an West-, Nord- und Osthängen können Lawinen in einer kantig aufgebauten, weichen Schwachschicht im mittleren Teil der Schneedecke ausgelöst werden. Zudem können Lawinen oberhalb von 2500 m teils auch in einer bodennahen Schwachschicht anbrechen und die gesamte Schneedecke mitreissen."
+    "comment": "Der Schneedeckenaufbau ist teilweise ungünstig. Schwachschichten im mittleren Teil der Schneedecke sind stellenweise störanfällig. Zudem können Lawinen oberhalb von 2500 m vereinzelt an schneearmen Stellen auch in einer bodennahen Schwachschicht anbrechen und die gesamte Schneedecke mitreissen."
    },
    "weatherForecast": {
-    "comment": "21.12. 17:00 – 22.12. 17:00Schneefallgrenze: Unter 1340 mMaximale Temperatur auf 2000 m: -3.1 °CNeuschnee auf 1500 m: 0 cmNeuschnee auf 2500 m: 1 cmWindgeschwindigkeit: 23 km/hWindrichtung: S"
+    "comment": "22.12. 17:00 – 23.12. 17:00Schneefallgrenze: Unter 1340 mMaximale Temperatur auf 2000 m: -2.9 °CNeuschnee auf 1500 m: 0 cmNeuschnee auf 2500 m: 0 cmWindgeschwindigkeit: 38 km/hWindrichtung: NW"
    },
    "weatherReview": {
-    "comment": "19.12. 17:00 – 20.12. 17:00Schneefallgrenze: Unter 1340 mMaximale Temperatur auf 2000 m: -0.3 °CNeuschnee auf 1500 m: 7 cmNeuschnee auf 2500 m: 23 cmWindgeschwindigkeit: 54 km/hWindrichtung: S20.12. 17:00 – 21.12. 17:00Schneefallgrenze: Unter 1340 mMaximale Temperatur auf 2000 m: -2.6 °CNeuschnee auf 1500 m: 3 cmNeuschnee auf 2500 m: 5 cmWindgeschwindigkeit: 22 km/hWindrichtung: NW"
+    "comment": "20.12. 17:00 – 21.12. 17:00Schneefallgrenze: Unter 1340 mMaximale Temperatur auf 2000 m: -2.6 °CNeuschnee auf 1500 m: 7 cmNeuschnee auf 2500 m: 9 cmWindgeschwindigkeit: 22 km/hWindrichtung: NW21.12. 17:00 – 22.12. 17:00Schneefallgrenze: Unter 1340 mMaximale Temperatur auf 2000 m: -2.7 °CNeuschnee auf 1500 m: 1 cmNeuschnee auf 2500 m: 0 cmWindgeschwindigkeit: 24 km/hWindrichtung: S"
    },
    "customData": {
     "CH": {
@@ -158,14 +183,26 @@
         "persistent_weak_layers"
        ],
        "problemIDs": [
-        "55",
-        "56"
-       ]
+        "183",
+        "184"
+       ],
+       "title": "Trockene Lawinen"
+      },
+      {
+       "category": "wet",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "gliding_snow"
+       ],
+       "problemIDs": [
+        "185"
+       ],
+       "title": "Gleitschneelawinen"
       }
      ],
      "dangerRatingEvolution": [
       {
-       "date": "2026-12-22",
+       "date": "2026-12-23",
        "dangerRating": {
         "mainValue": "considerable",
         "customData": {
@@ -176,7 +213,18 @@
        }
       },
       {
-       "date": "2026-12-23",
+       "date": "2026-12-24",
+       "dangerRating": {
+        "mainValue": "considerable",
+        "customData": {
+         "CH": {
+          "subdivision": "neutral"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-22",
        "dangerRating": {
         "mainValue": "considerable",
         "customData": {
@@ -218,17 +266,6 @@
          }
         }
        }
-      },
-      {
-       "date": "2026-12-18",
-       "dangerRating": {
-        "mainValue": "considerable",
-        "customData": {
-         "CH": {
-          "subdivision": "minus"
-         }
-        }
-       }
       }
      ]
     },
@@ -245,13 +282,13 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "The snow layering is unfavourable. Especially on west-, north- and east-facing slopes, avalanches can be triggered in a faceted, soft weak layer in the middle part of the snowpack. In addition, above 2500 m avalanches can in some cases also be triggered in a weak layer near the ground and release the entire snowpack."
+      "comment": "The snow layering is unfavourable in some cases. Weak layers in the middle part of the snowpack are prone to triggering in some places. In addition, above 2500 m avalanches can in isolated cases also be triggered in a weak layer near the ground in places where the snow cover is shallow and release the entire snowpack."
      },
      "weatherForecast": {
-      "comment": "21.12. 17:00 – 22.12. 17:00Snowfall limit: Below 1340 mMaximum temperature at 2000 m: -3.1 °CFresh snow at 1500 m: 0 cmFresh snow at 2500 m: 1 cmWind speed: 23 km/hWind direction: S"
+      "comment": "22.12. 17:00 – 23.12. 17:00Snowfall limit: Below 1340 mMaximum temperature at 2000 m: -2.9 °CFresh snow at 1500 m: 0 cmFresh snow at 2500 m: 0 cmWind speed: 38 km/hWind direction: NW"
      },
      "weatherReview": {
-      "comment": "19.12. 17:00 – 20.12. 17:00Snowfall limit: Below 1340 mMaximum temperature at 2000 m: -0.3 °CFresh snow at 1500 m: 7 cmFresh snow at 2500 m: 23 cmWind speed: 54 km/hWind direction: S20.12. 17:00 – 21.12. 17:00Snowfall limit: Below 1340 mMaximum temperature at 2000 m: -2.6 °CFresh snow at 1500 m: 3 cmFresh snow at 2500 m: 5 cmWind speed: 22 km/hWind direction: NW"
+      "comment": "20.12. 17:00 – 21.12. 17:00Snowfall limit: Below 1340 mMaximum temperature at 2000 m: -2.6 °CFresh snow at 1500 m: 7 cmFresh snow at 2500 m: 9 cmWind speed: 22 km/hWind direction: NW21.12. 17:00 – 22.12. 17:00Snowfall limit: Below 1340 mMaximum temperature at 2000 m: -2.7 °CFresh snow at 1500 m: 1 cmFresh snow at 2500 m: 0 cmWind speed: 24 km/hWind direction: S"
      },
      "tendency": [
       {
@@ -267,18 +304,21 @@
       },
       {
        "comment": "The new snow and wind slabs of the last few days are lying on top of a weakly bonded old snowpack. Even single snow sport participants can release avalanches easily, including dangerously large ones. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger.\nBackcountry touring and other off-piste activities call for experience in the assessment of avalanche danger."
+      },
+      {
+       "comment": "On steep grassy slopes small and medium-sized gliding avalanches are to be expected. Areas with glide cracks are to be avoided as far as possible."
       }
      ]
     },
     "fr": {
      "snowpackStructure": {
-      "comment": "La structure du manteau neigeux est défavorable. En particulier sur les pentes exposées à l'ouest, au nord et à l'est, des avalanches peuvent être déclenchées dans une couche fragile meuble ayant subi une métamorphose constructive à grains anguleux dans la partie médiane du manteau neigeux. De plus, au-dessus de 2500 m, des avalanches peuvent parfois aussi se décrocher dans une couche fragile proche du sol et entraîner l'ensemble du manteau neigeux."
+      "comment": "La structure du manteau neigeux est parfois défavorable. Des couches fragiles dans la partie médiane du manteau neigeux sont par endroits susceptibles de se rompre. De plus, au-dessus de 2500 m, des avalanches peuvent, de manière isolée, également se décrocher aux endroits faiblement enneigés dans une couche fragile proche du sol et entraîner l'ensemble du manteau neigeux."
      },
      "weatherForecast": {
-      "comment": "21.12. 17:00 – 22.12. 17:00Limite des chutes de neige: En dessous de 1340 mTempérature maximale à 2000 m: -3.1 °CNeige fraîche à 1500 m: 0 cmNeige fraîche à 2500 m: 1 cmVitesse du vent: 23 km/hDirection du vent: S"
+      "comment": "22.12. 17:00 – 23.12. 17:00Limite des chutes de neige: En dessous de 1340 mTempérature maximale à 2000 m: -2.9 °CNeige fraîche à 1500 m: 0 cmNeige fraîche à 2500 m: 0 cmVitesse du vent: 38 km/hDirection du vent: NW"
      },
      "weatherReview": {
-      "comment": "19.12. 17:00 – 20.12. 17:00Limite des chutes de neige: En dessous de 1340 mTempérature maximale à 2000 m: -0.3 °CNeige fraîche à 1500 m: 7 cmNeige fraîche à 2500 m: 23 cmVitesse du vent: 54 km/hDirection du vent: S20.12. 17:00 – 21.12. 17:00Limite des chutes de neige: En dessous de 1340 mTempérature maximale à 2000 m: -2.6 °CNeige fraîche à 1500 m: 3 cmNeige fraîche à 2500 m: 5 cmVitesse du vent: 22 km/hDirection du vent: NW"
+      "comment": "20.12. 17:00 – 21.12. 17:00Limite des chutes de neige: En dessous de 1340 mTempérature maximale à 2000 m: -2.6 °CNeige fraîche à 1500 m: 7 cmNeige fraîche à 2500 m: 9 cmVitesse du vent: 22 km/hDirection du vent: NW21.12. 17:00 – 22.12. 17:00Limite des chutes de neige: En dessous de 1340 mTempérature maximale à 2000 m: -2.7 °CNeige fraîche à 1500 m: 1 cmNeige fraîche à 2500 m: 0 cmVitesse du vent: 24 km/hDirection du vent: S"
      },
      "tendency": [
       {
@@ -294,18 +334,21 @@
       },
       {
        "comment": "La neige fraîche et la neige soufflée des derniers jours reposent sur une couche fragile de neige ancienne. Des adeptes des sports de neige même seuls peuvent facilement déclencher des avalanches, certaines pouvant atteindre une taille dangereuse. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger.\nLes randonnées et descentes hors-piste demandent une expérience dans l'évaluation du danger d'avalanche."
+      },
+      {
+       "comment": "Des avalanches de glissement de petite et moyenne taille sont à attendre sur les pentes raides herbeuses. Les zones présentant des fissures de glissement doivent être évitées dans la mesure du possible."
       }
      ]
     },
     "it": {
      "snowpackStructure": {
-      "comment": "La struttura del manto nevoso è sfavorevole. Soprattutto sui pendii esposti a ovest, nord ed est, le valanghe possono essere provocate in uno strato debole soffice a cristalli sfaccettati nella parte centrale del manto nevoso. Inoltre, al di sopra dei 2500 m, in alcuni punti le valanghe possono anche distaccarsi in uno strato debole vicino al suolo e coinvolgere l’intero manto nevoso."
+      "comment": "La struttura del manto nevoso è in parte sfavorevole. Gli strati deboli nella parte centrale del manto nevoso sono in alcuni punti instabili. Inoltre, al di sopra dei 2500 m le valanghe possono a livello isolato distaccarsi anche in uno strato debole vicino al suolo nei punti scarsamente innevati e coinvolgere l'intero manto nevoso."
      },
      "weatherForecast": {
-      "comment": "21.12. 17:00 – 22.12. 17:00Limite delle nevicate: Sotto i 1340 mTemperatura massima a 2000 m: -3.1 °CNeve fresca a 1500 m: 0 cmNeve fresca a 2500 m: 1 cmVelocità del vento: 23 km/hDirezione del vento: S"
+      "comment": "22.12. 17:00 – 23.12. 17:00Limite delle nevicate: Sotto i 1340 mTemperatura massima a 2000 m: -2.9 °CNeve fresca a 1500 m: 0 cmNeve fresca a 2500 m: 0 cmVelocità del vento: 38 km/hDirezione del vento: NW"
      },
      "weatherReview": {
-      "comment": "19.12. 17:00 – 20.12. 17:00Limite delle nevicate: Sotto i 1340 mTemperatura massima a 2000 m: -0.3 °CNeve fresca a 1500 m: 7 cmNeve fresca a 2500 m: 23 cmVelocità del vento: 54 km/hDirezione del vento: S20.12. 17:00 – 21.12. 17:00Limite delle nevicate: Sotto i 1340 mTemperatura massima a 2000 m: -2.6 °CNeve fresca a 1500 m: 3 cmNeve fresca a 2500 m: 5 cmVelocità del vento: 22 km/hDirezione del vento: NW"
+      "comment": "20.12. 17:00 – 21.12. 17:00Limite delle nevicate: Sotto i 1340 mTemperatura massima a 2000 m: -2.6 °CNeve fresca a 1500 m: 7 cmNeve fresca a 2500 m: 9 cmVelocità del vento: 22 km/hDirezione del vento: NW21.12. 17:00 – 22.12. 17:00Limite delle nevicate: Sotto i 1340 mTemperatura massima a 2000 m: -2.7 °CNeve fresca a 1500 m: 1 cmNeve fresca a 2500 m: 0 cmVelocità del vento: 24 km/hDirezione del vento: S"
      },
      "tendency": [
       {
@@ -321,6 +364,9 @@
       },
       {
        "comment": "La neve fresca e la neve ventata degli ultimi giorni ricoprono un debole manto di neve vecchia. Già un singolo appassionato di sport invernali può facilmente provocare il distacco di valanghe, anche di dimensioni pericolosamente grandi. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo.\nLe escursioni e le discese fuori pista richiedono esperienza nella valutazione del pericolo di valanghe."
+      },
+      {
+       "comment": "Sui pendii erbosi ripidi, sono previste valanghe per scivolamento di neve di piccole e medie dimensioni. Evitare se possibile le zone con rotture da scivolamento."
       }
      ]
     }

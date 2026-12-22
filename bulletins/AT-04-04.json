@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "AT-04-04",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "26f835ff-c327-43d7-8d0c-97ec5e6733cb",
+   "bulletinID": "b2585a7b-e643-4001-bd91-31e2dcde73b8",
    "lang": "de",
-   "publicationTime": "2026-12-21T16:00:00Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T16:00:00Z",
-    "endTime": "2026-12-22T16:00:00Z"
+    "startTime": "2026-12-22T16:00:00Z",
+    "endTime": "2026-12-23T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -88,7 +88,17 @@
    ],
    "dangerRatings": [
     {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -112,51 +122,31 @@
        "avalancheType": "slab"
       }
      }
-    },
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "N",
-      "NE",
-      "W",
-      "E",
-      "S",
-      "SW",
-      "NW",
-      "SE"
-     ],
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "glide"
-      }
-     }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-22T16:00:00Z",
-      "endTime": "2026-12-23T16:00:00Z"
+      "startTime": "2026-12-23T16:00:00Z",
+      "endTime": "2026-12-24T16:00:00Z"
      },
-     "highlights": "Keine wesentliche Änderung bei der Lawinensituation."
+     "highlights": "Durch den erwarteten Neuschneezuwachs und stürmischen Wind am Donnerstag steigt die Lawinengefahr."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Altschneeproblem - mäßige Lawinengefahr!",
-    "comment": "Die Lawinengefahr wird als mäßig eingestuft. Vor allem in den höheren Lagen, gibt es vor allem nord- und schattseitig, noch Gefahrenstellen auf Grund des Altschneeproblems. Schneebrettlawinen können insbesondere durch große Zusatzbelastung ausgelöst werden. Zuletzt gebildeter frischerer Triebschnee ist hochgelegen noch störanfällig. Vor allem kammnahe Steilhänge, gefüllte steile Mulden und Rinnen sind zu beachten. Im Steilgelände sind auf vergrasten Steilhängen stellenweise Gleitschneelawinen möglich."
+    "highlights": "Mäßige Lawinengefahr in den höheren Lagen!",
+    "comment": "Die Lawinengefahr wird als mäßig eingestuft. Das lokale Altschneeproblem ist in den höheren Lagen, vor allem nord- und schattseitig, zu beachten. Eine Auslösung von Schneebrettlawinen ist insbesondere durch große Zusatzbelastung möglich. Zuletzt gebildeter frischerer Triebschnee ist vor allem in den Kammlagen zu beachten. Einzelne Gefahrenstellen sind vor allem in hochgelegen kammnahen Steilhängen, gut gefüllten steilen Mulden und Rinnen vorhanden. Auf vergrasten Steilhängen sind vereinzelt Gleitschneelawinen nicht auszuschließen."
    },
    "snowpackStructure": {
-    "comment": "Die Schneedecke ist weitgehend gut gesetzt. Sie ist oberflächig sehr unterschiedlich ausgeprägt, teils dünn verharscht oder windbeeinflusst oder auch feucht und lokal instabil. Ältere Verfrachtungen sind vor allem in den höheren Lagen teils noch störanfällig. Das Schneedeckenfundament enthält lockere kantige Kristalle, teils wurde Oberflächenreif eingeschneit."
+    "comment": "Die Altschneedecke ist weitgehend gut gesetzt und von etwas Neuschnee überdeckt. Exponiert kann es lokal etwas frischen Triebschnee geben. Sie ist oberflächig sehr unterschiedlich ausgeprägt, teils dünn verharscht oder windbeeinflusst oder auch feucht. Ältere Verfrachtungen sind vorwiegend in den höheren Lagen teils noch störanfällig. Das Schneedeckenfundament ist durch aufbauend umgewandelte kantige Kristalle geschwächt."
    },
    "weatherForecast": {
-    "comment": "Auf den Bergen der Kalkalpen scheint am Dienstag oberhalb von Hochnebeldecken meist die Sonne. In 1000 m beträgt die Temperatur um 0 Grad, in 2000 m um -3 Grad.\nAm Mittwoch überwiegen dichte Wolken und am Nachmittag ist ein wenig Schneefall möglich. In 1000 m beträgt die Temperatur um -1 Grad, in 2000 m um -5 Grad."
+    "comment": "Auf den Bergen überwiegen am Mittwoch dichte Wolken und vor allem am Nachmittag schneit es zeitweise unergiebig. In 1000 m beträgt die Temperatur -3 bis 0 Grad, in 2000 m -5 bis -2 Grad.\nFür Donnerstag kündigt sich sehr windiges und trübes Wetter mit anhaltendem Niederschlag an. Die Schneefallgrenze steigt im Lauf des Tages von etwa 600 auf 1000 m Seehöhe. In 1000 m beträgt die Temperatur -1 bis 2 Grad, in 2000 m -5 bis -2 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22"
+     "mainDate": "2026-12-23"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -174,18 +164,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Old snow problem – moderate avalanche risk!",
-      "comment": "The avalanche risk is classified as moderate. Particularly at higher altitudes, there are still hazardous areas – especially on north-facing and shaded slopes – due to the problem of old snow. Snow slab avalanches can be triggered in particular by significant additional loads. Fresh drift snow that has formed recently is still prone to instability at high altitudes. Particular attention should be paid to steep slopes near ridges, as well as steep hollows and gullies filled with snow. On steep terrain, gliding snow avalanches are possible in places on grassy steep slopes."
+      "highlights": "Moderate avalanche risk at higher altitudes!",
+      "comment": "The avalanche risk is classified as moderate. The local problem of old snow should be borne in mind at higher altitudes, particularly on north-facing and shaded slopes. Snow slab avalanches may be triggered, particularly by significant additional weight. More recent, fresher drift snow, which has formed recently, is a particular concern, especially on ridges. Isolated danger spots are present mainly on steep slopes near ridges at high altitudes, as well as in well-filled steep hollows and gullies. On steep slopes covered with grass, isolated snow slides cannot be ruled out."
      },
      "snowpackStructure": {
-      "comment": "The snowpack is largely well-established. Its surface characteristics vary considerably; in places it is thin and crusted, or affected by wind, or even damp and locally unstable. Older snow drifts are still prone to failure in places, particularly at higher altitudes. The snowpack base contains loose, angular crystals, and in some places surface hoar has been buried in the snow."
+      "comment": "The old snowpack is largely well-settled and covered by a layer of fresh snow. In exposed areas, there may be some fresh drift snow locally. Its surface characteristics vary considerably; in places it is thin and crusted, or wind-affected, or even damp. Older snow drifts are still prone to instability in places, particularly at higher altitudes. The snowpack’s foundation is weakened by angular crystals that have undergone constructive transformation."
      },
      "weatherForecast": {
-      "comment": "On Tuesday, the sun is likely to shine most of the time in the Kalkalpen mountains, above the low-lying fog. At 1,000 m, the temperature will be around 0 degrees; at 2,000 m, around -3 degrees.\nOn Wednesday, thick cloud will prevail and there may be some light snowfall in the afternoon. At 1,000 metres, the temperature will be around -1 degree, and at 2,000 metres around -5 degrees."
+      "comment": "On Wednesday, thick clouds will dominate in the mountains, with light, intermittent snowfall, particularly in the afternoon. At 1,000 metres, temperatures will range from -3 to 0 degrees; at 2,000 metres, from -5 to -2 degrees.\nThursday is set to bring very windy and overcast weather with persistent precipitation. The snow line will rise during the day from around 600 to 1,000 metres above sea level. At 1,000 metres, the temperature will range from -1 to 2 degrees; at 2,000 metres, from -5 to -2 degrees."
      },
      "tendency": [
       {
-       "highlights": "No significant change in the avalanche situation."
+       "highlights": "The risk of avalanches is increasing due to the expected fresh snowfall and stormy winds on Thursday."
       }
      ],
      "regions": {

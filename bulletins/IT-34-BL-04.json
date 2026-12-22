@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "IT-34-BL-04",
  "languages": [
   "de",
@@ -62,14 +62,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "3c445597-8938-4acb-8f3c-ae5f75b5fb88",
+   "bulletinID": "6d7196b7-ba0c-4804-9158-d183aa88cb66",
    "lang": "it",
-   "publicationTime": "2026-12-21T16:23:13Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T23:00:00Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T23:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
      "regionID": "IT-34-BL-01",
@@ -109,33 +109,51 @@
      "problemType": "wind_slab",
      "aspects": [
       "NW",
-      "NE",
-      "N",
       "W",
-      "E"
+      "N",
+      "E",
+      "NE"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
+     "snowpackStability": "poor",
      "frequency": "some",
      "avalancheSize": 2
     },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "NW",
-      "NE",
-      "SW",
-      "N",
-      "W",
       "S",
+      "NW",
+      "SW",
+      "W",
+      "N",
+      "E",
+      "SE",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "S",
+      "SW",
+      "W",
       "E",
       "SE"
      ],
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "1400",
+      "upperBound": "2500"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -147,22 +165,21 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-22T23:00:00Z",
-      "endTime": "2026-12-23T23:00:00Z"
-     },
-     "highlights": "Le escursioni richiedono esperienza nella valutazione del pericolo di valanghe."
+      "startTime": "2026-12-23T23:00:00Z",
+      "endTime": "2026-12-24T23:00:00Z"
+     }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neve ventata e neve vecchia a debole coesione sono la principale fonte di pericolo. Per le escursioni, le condizioni sono parzialmente sfavorevoli.",
-    "comment": "Con neve fresca e vento, sono previste valanghe spontanee di medie e, a livello isolato, di grandi dimensioni.\n\nGli accumuli di neve ventata possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali e, a livello isolato, raggiungere grandi dimensioni. Ciò soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza, come pure nelle zone in prossimità delle creste e dei passi. Sui pendii ombreggiati ripidi i punti pericolosi sono più numerosi.\nGli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nSpecialmente sui pendii erbosi ripidi estremi sono possibili isolate valanghe per scivolamento di neve."
+    "highlights": "Il tempo sarà soleggiato. Con l'irradiazione solare, l'attività di valanghe spontanee aumenterà progressivamente. Neve ventata e neve vecchia a debole coesione in alta montagna.",
+    "comment": "Con l'irradiazione solare, l'attività di valanghe spontanee aumenterà progressivamente.\nGli accumuli di neve ventata possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali e, a livello isolato, raggiungere grandi dimensioni. Ciò soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza, come pure nelle zone in prossimità delle creste e dei passi. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza. Sui pendii ombreggiati ripidi i punti pericolosi sono più numerosi.\nSui pendii erbosi e sui pendii ripidi estremi esposti al sole sono possibili valanghe per scivolamento di neve."
    },
    "snowpackStructure": {
-    "comment": "Sono caduti diffusamente da 15 a 20 cm di neve al di sopra dei 2000 m circa. Martedì cadranno da 0 a 5 cm di neve al di sopra dei 1100 m circa.\nIn molte regioni, è caduta pioggia sino ai 2000 m. La pioggia ha causato alle quote di media montagna diffusamente un impregnamento del manto nevoso. Il vento provenente da sud ha causato il trasporto della neve fresca. Ciò ad alta quota. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte ancora sfavorevole.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò soprattutto alle quote medie e alte."
+    "comment": "A livello locale lunedì sono caduti sino a 25 cm di neve al di sopra dei 2000 m circa.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò soprattutto alle quote medie e alte. In alcuni punti le valanghe possono subire un distacco negli strati più profondi del manto nevoso e raggiungere dimensioni piuttosto grandi."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-22"
+     "mainDate": "2026-12-23"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -180,17 +197,12 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Triebschnee und schwacher Altschnee sind die Hauptgefahr. Für Touren sind die Verhältnisse teils ungünstig.",
-      "comment": "Mit Neuschnee und Wind sind mittlere und vereinzelt große spontane Lawinen zu erwarten.\n\nTriebschneeansammlungen können schon von einzelnen Wintersportlern ausgelöst werden und vereinzelt groß werden. Dies vor allem in Rinnen, Mulden und hinter Geländekanten sowie in Kamm- und Passlagen. An steilen Schattenhängen sind die Gefahrenstellen häufiger.\nSchwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nV.a. an extrem steilen Grashängen sind einzelne Gleitschneelawinen möglich."
+      "highlights": "Es ist sonnig. Die spontane Lawinenaktivität nimmt mit der Sonneneinstrahlung allmählich zu. Triebschnee und schwacher Altschnee im Hochgebirge.",
+      "comment": "Die spontane Lawinenaktivität nimmt mit der Sonneneinstrahlung allmählich zu.\nTriebschneeansammlungen können schon von einzelnen Wintersportlern ausgelöst werden und vereinzelt groß werden. Dies vor allem in Rinnen, Mulden und hinter Geländekanten sowie in Kamm- und Passlagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung. An steilen Schattenhängen sind die Gefahrenstellen häufiger.\nAn Grashängen und an extrem steilen Sonnenhängen sind Gleitschneelawinen möglich."
      },
      "snowpackStructure": {
-      "comment": "Es fielen oberhalb von rund 2000 m verbreitet 15 bis 20 cm Schnee. Am Dienstag fallen oberhalb von rund 1100 m 0 bis 5 cm Schnee.\nEs fiel verbreitet Regen bis auf 2000 m. Der Regen führte in mittleren Lagen verbreitet zu einer Durchnässung der Schneedecke. Der Südwind hat den Neuschnee verfrachtet. Dies in hohen Lagen. Die Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden. Dies vor allem in mittleren und hohen Lagen."
+      "comment": "Am Montag fielen lokal oberhalb von rund 2000 m bis zu 25 cm Schnee.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden. Dies vor allem in mittleren und hohen Lagen. Die Lawinen können stellenweise in tiefen Schichten ausgelöst werden und recht groß werden."
      },
-     "tendency": [
-      {
-       "highlights": "Touren erfordern Erfahrung in der Beurteilung der Lawinengefahr."
-      }
-     ],
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
       "IT-34-BL-04": "Cadore",
@@ -200,17 +212,12 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Wind slabs and weakly bonded old snow represent the main danger. The conditions are sometimes unfavourable for backcountry touring.",
-      "comment": "Medium-sized and, in isolated cases, large natural avalanches are to be expected as a consequence of new snow and strong wind.\n\nWind slabs can be released, even by a single winter sport participant and reach large size in isolated cases. This applies in particular in gullies and bowls, and behind abrupt changes in the terrain, as well as adjacent to ridgelines and in pass areas. On steep shady slopes the avalanche prone locations are more prevalent.\nWeak layers in the old snowpack necessitate caution and restraint. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nIn particular on extremely steep grassy slopes individual gliding avalanches are possible."
+      "highlights": "The weather will be sunny. As a consequence of solar radiation, the natural avalanche activity will gradually increase. Wind slabs and weakly bonded old snow in the high Alpine regions.",
+      "comment": "As a consequence of solar radiation, the natural avalanche activity will gradually increase.\nWind slabs can be released, even by a single winter sport participant and reach large size in isolated cases. This applies in particular in gullies and bowls, and behind abrupt changes in the terrain, as well as adjacent to ridgelines and in pass areas. Weak layers in the old snowpack necessitate caution and restraint. On steep shady slopes the avalanche prone locations are more prevalent.\nOn grassy slopes and on extremely steep sunny slopes gliding avalanches are possible."
      },
      "snowpackStructure": {
-      "comment": "Over a wide area 15 to 20 cm of snow has fallen above approximately 2000 m. 0 to 5 cm of snow will fall on Tuesday above approximately 1100 m.\nUp to 2000 m rain has fallen over a wide area. The rain gave rise to thorough wetting of the snowpack over a wide area at intermediate altitudes. The southerly wind has transported the new snow. This applies at high altitude. In some cases the wind slabs have bonded still only poorly with the old snowpack.\nWeak layers exist in the old snowpack in particular on shady slopes. This applies in particular at intermediate and high altitudes."
+      "comment": "In some localities up to 25 cm of snow fell on Monday above approximately 2000 m.\nWeak layers exist in the old snowpack in particular on shady slopes. This applies in particular at intermediate and high altitudes. In some places the avalanches can be triggered in deep layers of the snowpack and reach quite a large size."
      },
-     "tendency": [
-      {
-       "highlights": "Backcountry touring calls for experience in the assessment of avalanche danger."
-      }
-     ],
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
       "IT-34-BL-04": "Cadore",
@@ -220,17 +227,12 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige soufflée et neige ancienne fragile constituant le danger principal. Pour des randonnées les conditions sont partiellement défavorables.",
-      "comment": "Des avalanches spontanées de moyenne et rarement grande taille sont à attendre avec la neige fraîche et le vent.\n\nLes accumulations de neige soufflée peuvent être déjà déclenchées par un seul amateur de sports d'hiver et atteindre une grande taille de manière isolée. Ceci surtout dans les combes, couloirs et derrière les ruptures de terrain comme à proximité des crêtes et des cols. Sur les pentes raides à l'ombre les endroits dangereux sont plus fréquents.\nDes couches fragiles dans la neige ancienne demandent prudence et retenue. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nDe rares avalanches de glissement sont possibles surtout sur les pentes extrêmement raides herbeuses."
+      "highlights": "Il fait un temps ensoleillé. Avec le rayonnement solaire l'activité des avalanches spontanées augmente progressivement. Neige soufflée et neige ancienne fragile en haute montagne.",
+      "comment": "Avec le rayonnement solaire l'activité des avalanches spontanées augmente progressivement.\nLes accumulations de neige soufflée peuvent être déjà déclenchées par un seul amateur de sports d'hiver et atteindre une grande taille de manière isolée. Ceci surtout dans les combes, couloirs et derrière les ruptures de terrain comme à proximité des crêtes et des cols. Des couches fragiles dans la neige ancienne demandent prudence et retenue. Sur les pentes raides à l'ombre les endroits dangereux sont plus fréquents.\nDes avalanches de glissement sont possibles sur les pentes herbeuses et sur les pentes extrêmement raides ensoleillées."
      },
      "snowpackStructure": {
-      "comment": "Il est tombé au-dessus d'environ 2000 m en général de 15 à 20 cm de neige. Mardi il tombera au-dessus d'environ 1100 m de 0 à 5 cm de neige.\nIl est tombé en général de la pluie jusqu'à 2000 m. La pluie a entraîné à moyenne altitude généralement une saturation d'eau du manteau neigeux. Le vent du sud a transporté la neige fraîche. Ceci à haute altitude. Les accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre. Ceci surtout à moyenne et haute altitude."
+      "comment": "Lundi il est tombé localement au-dessus d'environ 2000 m jusqu'à 25 cm de neige.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre. Ceci surtout à moyenne et haute altitude. Les avalanches peuvent être déclenchées dans les couches profondes par endroits et atteindre une taille assez importante."
      },
-     "tendency": [
-      {
-       "highlights": "Les randonnées demandent une expérience dans l'évaluation du danger d'avalanche."
-      }
-     ],
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
       "IT-34-BL-04": "Cadore",

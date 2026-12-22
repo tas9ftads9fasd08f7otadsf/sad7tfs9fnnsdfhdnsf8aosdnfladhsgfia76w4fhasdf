@@ -1,0 +1,154 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T23:09:48Z",
+ "region": "JP-JAN-CENTRAL-HOKKAIDO",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "jp-jan",
+   "name": "Japan Avalanche Network",
+   "provider": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+   "website": "https://data.nadare.jp/avalanche_informations?locale=en",
+   "countries": [
+    "JP"
+   ],
+   "regions": [
+    "JP"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "jan-html",
+     "url": "https://data.nadare.jp/avalanche_informations?area_id={micro_region}&locale=en",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "jan-11564",
+   "publicationTime": "2026-12-21T22:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-21T22:00:00Z",
+    "endTime": "2026-12-22T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/22 07:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11564?locale=en",
+   "regions": [
+    {
+     "regionID": "JP-JAN-CENTRAL-HOKKAIDO",
+     "name": "Central Hokkaido"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "SE",
+      "S",
+      "SW"
+     ],
+     "avalancheSize": 2,
+     "comment": "Recent snowfall over the 19th and 20th came with strong to gale NW winds. This has created a windslab problem below ridgelines. More snow has been deposited below ridgelines around the treeline. In the alpine gale force winds are more likely to have stripped new snow away. However pockets of wind slab will exist in protected terrain features such as bowls, tops and gullies and depressions. As seen from the recent avalanche at Asahidake, slab may not be obviously hard. New wind blown snow is running on old snow surface from before the storm. Check entrances have a safe exit before committing to riding a line when entering off ridgelines.",
+     "customData": {
+      "JAN": {
+       "name": "Wind slab",
+       "likelihood": "possible",
+       "size": [
+        1.0,
+        2.0
+       ],
+       "sectors": {
+        "alpine": {
+         "E": "b",
+         "SE": "b",
+         "S": "b",
+         "SW": "b"
+        },
+        "treeline": {
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
+        },
+        "below_treeline": {
+         "E": "b",
+         "SE": "b",
+         "S": "b",
+         "SW": "b"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "20-12-2026 Asahidake skier triggered size 2 wind slab off a ridge line"
+   },
+   "snowpackStructure": {
+    "comment": "Between 60 and 80cm fell around the Furano area over the 19th/20th. HS approaching 150cm. Below new snow. A temperature crust can be found underneath new snow. The MFcr can be found closer to the ground that formed late November is breaking up."
+   },
+   "travelAdvisory": {
+    "comment": "Recent avalanche activity has been observed since the most recent snowfall. Carefully assess the bond between layers in the upper snowpack when riding in avalanche terrain. It is a good idea to ensure you have an escape route in the terrain you are riding in case of triggering an avalanche. The danger rating is moderate, human triggered avalanches are possible.\n\nConfidence in the information available is currently low as minimal observations around Central Hokkaido have been obtained since the winter started. Always make your own assessment of the conditions when riding in the backcountry.\n\nEarly season conditions exist, many small trees and bushes are recently buried and just below the snow surface. Creeks are still exposed and exits out gullies have not fully formed. Ride slowly and take care.\n\nCurrently, access to the Tokachi-dake area is restricted within a 1.5 km radius of Crater 62-2 due to volcanic activity."
+   },
+   "weatherForecast": {
+    "comment": "The weather for the 22nd of December is expected to be a cloudy day. Cloud is expected to sit on the tops of peaks today obscuring visibility. Temps hitting a high of -2 degrees Celsius at 1000m. A high pressure system is sitting over all of Japan creating stable conditions. No significant snowfall is expected today and winds are expected to be light westerlies."
+   },
+   "customData": {
+    "JAN": {
+     "bands": {
+      "alpine": "moderate",
+      "treeline": "moderate",
+      "below_treeline": "moderate"
+     },
+     "confidence": {
+      "alpine": "Low",
+      "treeline": "Low",
+      "below_treeline": "Low"
+     },
+     "notes": {
+      "alpine": "No information from Alpine areas",
+      "treeline": "Limited number of observations",
+      "below_treeline": "Limited number of observations"
+     },
+     "url": "https://data.nadare.jp/avalanche_informations/11564?locale=en"
+    },
+    "RIKI": {
+     "sourceID": "jp-jan"
+    },
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzMxMzIsInB1ciI6ImJsb2JfaWQifX0=--c82094dd06183f95939a6dc21fe0bb77381e373f/11564.png",
+       "copyright": "Japan Avalanche Network",
+       "locationName": "Central Hokkaido",
+       "microRegionId": "JP-JAN-CENTRAL-HOKKAIDO"
+      }
+     ]
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+     "website": "https://data.nadare.jp/avalanche_informations/11564?locale=en"
+    }
+   }
+  }
+ ]
+}

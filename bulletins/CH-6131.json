@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T12:17:32Z",
+ "generatedAt": "2026-12-22T23:09:48Z",
  "region": "CH-6131",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "b67b3943-ca5f-4748-9a56-7b452b138390",
+   "bulletinID": "25a93bc4-22d8-4774-b561-d0c8324b0f02",
    "lang": "de",
-   "publicationTime": "2026-12-22T07:00:00Z",
+   "publicationTime": "2026-12-22T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T07:00:00Z",
-    "endTime": "2026-12-22T16:00:00Z"
+    "startTime": "2026-12-22T16:00:00Z",
+    "endTime": "2026-12-23T16:00:00Z"
    },
-   "nextUpdate": "2026-12-22T16:00:00Z",
+   "nextUpdate": "2026-12-23T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -86,32 +86,6 @@
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW",
-      "W",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "1600"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "moderate",
-     "comment": "Der Neuschnee der letzten Tage bildet die Hauptgefahr. Lawinen können stellenweise durch Personen ausgelöst werden und mittlere Grösse erreichen. Touren und Schneeschuhwanderungen erfordern eine vorsichtige Routenwahl.",
-     "customData": {
-      "CH": {
-       "subdivision": "minus",
-       "coreZoneText": "Gefahrenstufe \"mässig\" (2-) an allen Expositionen über 1600m.",
-       "problemID": "98"
-      }
-     }
-    },
     {
      "problemType": "gliding_snow",
      "aspects": [
@@ -129,43 +103,54 @@
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
-     "comment": "An steilen Grashängen sind mittlere und vereinzelt grosse Gleitschneelawinen zu erwarten. Zonen mit Gleitschneerissen sollten möglichst gemieden werden.",
+     "comment": "An steilen Grashängen sind kleine und mittlere Gleitschneelawinen zu erwarten. Zonen mit Gleitschneerissen sollten möglichst gemieden werden.",
      "customData": {
       "CH": {
        "coreZoneText": "Gefahrenstufe \"mässig\" (2) an allen Expositionen unter 1800m.",
-       "problemID": "99"
+       "problemID": "219"
+      }
+     }
+    },
+    {
+     "problemType": "no_distinct_avalanche_problem",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1600"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "low",
+     "comment": "Einzelne Gefahrenstellen liegen vor allem im extremen Steilgelände. Nebst der Verschüttungsgefahr sollte vor allem die Mitreiss- und Absturzgefahr beachtet werden.",
+     "customData": {
+      "CH": {
+       "coreZoneText": "Gefahrenstufe \"gering\" (1) an West- über Nord- bis Osthängen über 1600m.",
+       "problemID": "218"
       }
      }
     }
    ],
    "tendency": [
     {
-     "comment": "Trockene LawinenEinzelne Gefahrenstellen für trockene Lawinen liegen vor allem an sehr steilen Hängen. Nebst der Verschüttungsgefahr sollte auch die Mitreiss- und Absturzgefahr beachtet werden.\n\nNasse LawinenJederzeit sind Gleitschneelawinen möglich. Zonen mit Gleitschneerissen sollten möglichst gemieden werden."
+     "comment": "Die Gefahr von trockenen Lawinen steigt an. Personen können stellenweise Lawinen auslösen. Eine vorsichtige Routenwahl ist empfohlen."
     }
    ],
    "snowpackStructure": {
-    "comment": "Der Neuschnee der letzten Tage fiel auf aperen Boden. Unterhalb von 1500 m ist die Schneedecke nass."
+    "comment": "Der Neuschnee der letzten Tage fiel auf aperen Boden. Die Schneedecke ist inzwischen recht gut stabilisiert. Unterhalb von 1200 m liegt kein oder nur sehr wenig Schnee."
    },
    "weatherForecast": {
-    "comment": "21.12. 17:00 – 22.12. 17:00Schneefallgrenze: 800 bis 1190 mMaximale Temperatur auf 2000 m: -1.7 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 5 cmWindgeschwindigkeit: 14 km/hWindrichtung: N"
+    "comment": "22.12. 17:00 – 23.12. 17:00Schneefallgrenze: 920 bis 1150 mMaximale Temperatur auf 2000 m: -0.7 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 0 cmWindgeschwindigkeit: 14 km/hWindrichtung: N"
    },
    "weatherReview": {
-    "comment": "19.12. 17:00 – 20.12. 17:00Schneefallgrenze: 1080 bis 1530 mMaximale Temperatur auf 2000 m: -1.1 °CNeuschnee auf 1000 m: RegenNeuschnee auf 2000 m: 29 cmWindgeschwindigkeit: 20 km/hWindrichtung: SE20.12. 17:00 – 21.12. 17:00Schneefallgrenze: 1080 bis 1480 mMaximale Temperatur auf 2000 m: -1.5 °CNeuschnee auf 1000 m: RegenNeuschnee auf 2000 m: 16 cmWindgeschwindigkeit: 15 km/hWindrichtung: NE"
+    "comment": "20.12. 17:00 – 21.12. 17:00Schneefallgrenze: 1080 bis 1480 mMaximale Temperatur auf 2000 m: -1.5 °CNeuschnee auf 1000 m: RegenNeuschnee auf 2000 m: 15 cmWindgeschwindigkeit: 15 km/hWindrichtung: NE21.12. 17:00 – 22.12. 17:00Schneefallgrenze: 840 bis 1190 mMaximale Temperatur auf 2000 m: -1.7 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 3 cmWindgeschwindigkeit: 14 km/hWindrichtung: N"
    },
    "customData": {
     "CH": {
      "aggregation": [
-      {
-       "category": "dry",
-       "validTimePeriod": "all_day",
-       "problemTypes": [
-        "new_snow"
-       ],
-       "problemIDs": [
-        "98"
-       ],
-       "title": "Trockene Lawinen"
-      },
       {
        "category": "wet",
        "validTimePeriod": "all_day",
@@ -173,20 +158,42 @@
         "gliding_snow"
        ],
        "problemIDs": [
-        "99"
+        "219"
        ],
        "title": "Gleitschneelawinen"
+      },
+      {
+       "category": "dry",
+       "validTimePeriod": "all_day",
+       "problemTypes": [
+        "no_distinct_avalanche_problem"
+       ],
+       "problemIDs": [
+        "218"
+       ],
+       "title": "Trockene Lawinen"
       }
      ],
      "dangerRatingEvolution": [
       {
-       "date": "2026-12-22",
+       "date": "2026-12-23",
        "dangerRating": {
         "mainValue": "moderate"
        }
       },
       {
-       "date": "2026-12-23",
+       "date": "2026-12-24",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "neutral"
+         }
+        }
+       }
+      },
+      {
+       "date": "2026-12-22",
        "dangerRating": {
         "mainValue": "moderate"
        }
@@ -213,17 +220,6 @@
          }
         }
        }
-      },
-      {
-       "date": "2026-12-18",
-       "dangerRating": {
-        "mainValue": "moderate",
-        "customData": {
-         "CH": {
-          "subdivision": "neutral"
-         }
-        }
-       }
       }
      ]
     },
@@ -240,17 +236,17 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "The new snow of the last few days fell on bare ground. Below 1500 m the snowpack is wet."
+      "comment": "The new snow of the last few days fell on bare ground. The snowpack has since stabilised quite well. Below 1200 m there is no snow or only very little snow."
      },
      "weatherForecast": {
-      "comment": "21.12. 17:00 – 22.12. 17:00Snowfall limit: 800 to 1190 mMaximum temperature at 2000 m: -1.7 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 5 cmWind speed: 14 km/hWind direction: N"
+      "comment": "22.12. 17:00 – 23.12. 17:00Snowfall limit: 920 to 1150 mMaximum temperature at 2000 m: -0.7 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 0 cmWind speed: 14 km/hWind direction: N"
      },
      "weatherReview": {
-      "comment": "19.12. 17:00 – 20.12. 17:00Snowfall limit: 1080 to 1530 mMaximum temperature at 2000 m: -1.1 °CFresh snow at 1000 m: RainFresh snow at 2000 m: 29 cmWind speed: 20 km/hWind direction: SE20.12. 17:00 – 21.12. 17:00Snowfall limit: 1080 to 1480 mMaximum temperature at 2000 m: -1.5 °CFresh snow at 1000 m: RainFresh snow at 2000 m: 16 cmWind speed: 15 km/hWind direction: NE"
+      "comment": "20.12. 17:00 – 21.12. 17:00Snowfall limit: 1080 to 1480 mMaximum temperature at 2000 m: -1.5 °CFresh snow at 1000 m: RainFresh snow at 2000 m: 15 cmWind speed: 15 km/hWind direction: NE21.12. 17:00 – 22.12. 17:00Snowfall limit: 840 to 1190 mMaximum temperature at 2000 m: -1.7 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 3 cmWind speed: 14 km/hWind direction: N"
      },
      "tendency": [
       {
-       "comment": "Dry avalanchesIndividual avalanche prone locations for dry avalanches are to be found in particular on very steep slopes. Apart from the danger of being buried, restraint should be exercised as well in view of the danger of avalanches sweeping people along and giving rise to falls.\n\nWet-snow avalanchesGliding avalanches are possible at any time. Areas with glide cracks are to be avoided as far as possible."
+       "comment": "The danger of dry avalanches will increase. Persons can release avalanches in some places. Careful route selection is recommended."
       }
      ],
      "regions": {
@@ -258,26 +254,26 @@
      },
      "avalancheProblems": [
       {
-       "comment": "The new snow of the last few days represents the main danger. Avalanches can in some places be released by people and reach medium size. Backcountry touring and snowshoe hiking call for careful route selection."
+       "comment": "On steep grassy slopes small and medium-sized gliding avalanches are to be expected. Areas with glide cracks are to be avoided as far as possible."
       },
       {
-       "comment": "On steep grassy slopes medium-sized and, in isolated cases, large gliding avalanches are to be expected. Areas with glide cracks are to be avoided as far as possible."
+       "comment": "Individual avalanche prone locations are to be found in particular in extremely steep terrain. Apart from the danger of being buried, restraint should be exercised in particular in view of the danger of avalanches sweeping people along and giving rise to falls."
       }
      ]
     },
     "fr": {
      "snowpackStructure": {
-      "comment": "La neige fraîche de ces derniers jours est tombée sur un sol déneigé. En dessous de 1500 m, le manteau neigeux est mouillé."
+      "comment": "La neige fraîche de ces derniers jours est tombée sur un sol déneigé. Le manteau neigeux est désormais assez bien stabilisé. En dessous de 1200 m, il n'y a pas de neige ou seulement très peu de neige."
      },
      "weatherForecast": {
-      "comment": "21.12. 17:00 – 22.12. 17:00Limite des chutes de neige: De 800 à 1190 mTempérature maximale à 2000 m: -1.7 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 5 cmVitesse du vent: 14 km/hDirection du vent: N"
+      "comment": "22.12. 17:00 – 23.12. 17:00Limite des chutes de neige: De 920 à 1150 mTempérature maximale à 2000 m: -0.7 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 0 cmVitesse du vent: 14 km/hDirection du vent: N"
      },
      "weatherReview": {
-      "comment": "19.12. 17:00 – 20.12. 17:00Limite des chutes de neige: De 1080 à 1530 mTempérature maximale à 2000 m: -1.1 °CNeige fraîche à 1000 m: PluieNeige fraîche à 2000 m: 29 cmVitesse du vent: 20 km/hDirection du vent: SE20.12. 17:00 – 21.12. 17:00Limite des chutes de neige: De 1080 à 1480 mTempérature maximale à 2000 m: -1.5 °CNeige fraîche à 1000 m: PluieNeige fraîche à 2000 m: 16 cmVitesse du vent: 15 km/hDirection du vent: NE"
+      "comment": "20.12. 17:00 – 21.12. 17:00Limite des chutes de neige: De 1080 à 1480 mTempérature maximale à 2000 m: -1.5 °CNeige fraîche à 1000 m: PluieNeige fraîche à 2000 m: 15 cmVitesse du vent: 15 km/hDirection du vent: NE21.12. 17:00 – 22.12. 17:00Limite des chutes de neige: De 840 à 1190 mTempérature maximale à 2000 m: -1.7 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 3 cmVitesse du vent: 14 km/hDirection du vent: N"
      },
      "tendency": [
       {
-       "comment": "Avalanches sèchesQuelques endroits dangereux pour les avalanches sèches se situent surtout sur les pentes très raides. A côté du danger d'ensevelissement, il faut aussi penser au danger d'être emporté et de chuter.\n\nAvalanches mouilléesÀ tout moment des avalanches de glissement sont possibles. Les zones présentant des fissures de glissement doivent être évitées dans la mesure du possible."
+       "comment": "Le danger d'avalanches sèches augmente. Des amateurs de sports d'hiver peuvent par endroits déclencher des avalanches. Un choix prudent des itinéraires est recommandé."
       }
      ],
      "regions": {
@@ -285,26 +281,26 @@
      },
      "avalancheProblems": [
       {
-       "comment": "La neige fraîche des derniers jours constitue le danger principal. Des avalanches peuvent par endroits être déclenchées par des personnes et atteindre une taille moyenne. Les sorties en raquettes et randonnées demandent un choix prudent des itinéraires."
+       "comment": "Des avalanches de glissement de petite et moyenne taille sont à attendre sur les pentes raides herbeuses. Les zones présentant des fissures de glissement doivent être évitées dans la mesure du possible."
       },
       {
-       "comment": "Des avalanches de glissement de moyenne et rarement grande taille sont à attendre sur les pentes raides herbeuses. Les zones présentant des fissures de glissement doivent être évitées dans la mesure du possible."
+       "comment": "Quelques endroits dangereux se situent surtout en terrain extrêmement raide. A côté du danger d'ensevelissement, il faut surtout penser au danger d'être emporté et de chuter."
       }
      ]
     },
     "it": {
      "snowpackStructure": {
-      "comment": "La neve fresca degli ultimi giorni è caduta su terreno privo di neve. Al di sotto dei 1500 m il manto nevoso è bagnato."
+      "comment": "La neve fresca degli ultimi giorni è caduta su terreno privo di neve. Il manto nevoso nel frattempo si è stabilizzato piuttosto bene. Al di sotto dei 1200 m non c'è neve o ce n'è solo molto poca."
      },
      "weatherForecast": {
-      "comment": "21.12. 17:00 – 22.12. 17:00Limite delle nevicate: Da 800 a 1190 mTemperatura massima a 2000 m: -1.7 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 5 cmVelocità del vento: 14 km/hDirezione del vento: N"
+      "comment": "22.12. 17:00 – 23.12. 17:00Limite delle nevicate: Da 920 a 1150 mTemperatura massima a 2000 m: -0.7 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 0 cmVelocità del vento: 14 km/hDirezione del vento: N"
      },
      "weatherReview": {
-      "comment": "19.12. 17:00 – 20.12. 17:00Limite delle nevicate: Da 1080 a 1530 mTemperatura massima a 2000 m: -1.1 °CNeve fresca a 1000 m: PioggiaNeve fresca a 2000 m: 29 cmVelocità del vento: 20 km/hDirezione del vento: SE20.12. 17:00 – 21.12. 17:00Limite delle nevicate: Da 1080 a 1480 mTemperatura massima a 2000 m: -1.5 °CNeve fresca a 1000 m: PioggiaNeve fresca a 2000 m: 16 cmVelocità del vento: 15 km/hDirezione del vento: NE"
+      "comment": "20.12. 17:00 – 21.12. 17:00Limite delle nevicate: Da 1080 a 1480 mTemperatura massima a 2000 m: -1.5 °CNeve fresca a 1000 m: PioggiaNeve fresca a 2000 m: 15 cmVelocità del vento: 15 km/hDirezione del vento: NE21.12. 17:00 – 22.12. 17:00Limite delle nevicate: Da 840 a 1190 mTemperatura massima a 2000 m: -1.7 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 3 cmVelocità del vento: 14 km/hDirezione del vento: N"
      },
      "tendency": [
       {
-       "comment": "Valanghe asciutteIsolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii molto ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione anche al pericolo di trascinamento e caduta.\n\nValanghe di neve bagnataIn qualunque momento sono possibili valanghe per scivolamento di neve. Evitare se possibile le zone con rotture da scivolamento."
+       "comment": "Il pericolo di valanghe asciutte aumenterà. Un individuo può in alcuni punti provocare il distacco di valanghe. Si raccomanda una prudente scelta dell'itinerario."
       }
      ],
      "regions": {
@@ -312,10 +308,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "La neve fresca degli ultimi giorni rappresenta la principale fonte di pericolo. Le valanghe possono in alcuni punti distaccarsi in seguito al passaggio di persone e raggiungere dimensioni medie. Le escursioni con gli sci e le racchette da neve richiedono una prudente scelta dell'itinerario."
+       "comment": "Sui pendii erbosi ripidi, sono previste valanghe per scivolamento di neve di piccole e medie dimensioni. Evitare se possibile le zone con rotture da scivolamento."
       },
       {
-       "comment": "Sui pendii erbosi ripidi, sono previste valanghe per scivolamento di neve di medie e, a livello isolato, di grandi dimensioni. Evitare se possibile le zone con rotture da scivolamento."
+       "comment": "Isolati punti pericolosi si trovano soprattutto nelle zone estremamente ripide. Oltre al pericolo di seppellimento, occorre fare attenzione soprattutto al pericolo di trascinamento e caduta."
       }
      ]
     }
