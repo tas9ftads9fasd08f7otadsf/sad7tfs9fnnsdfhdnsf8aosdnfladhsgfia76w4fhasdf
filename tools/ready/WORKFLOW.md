@@ -103,6 +103,8 @@ run before the parts, so it costs seconds, not the minutes of a lint or build.
   before a long check that asks (`merges_first`, or `core.still_merges` in a repo's own part:
   rikimaps' Release build, after the clean build's minutes). Merge
   `origin/<default>` in (never rebase), fix, push and run again.
+- Commits a merge brings from a history sharing nothing with the default branch (another
+  repository's files moved with their history) keep their authors and words, unchecked.
 - After each of those merge checks it reads the free disk: a full run on a Mac outside CI stops
   under 15 GB free, since a full disk fails the clean or Release build midway. Free old `.build`
   trees, DerivedData and simulators, then run again. Under 20 GB free such a run goes on but
@@ -161,6 +163,8 @@ A rule with many inputs gets a table of cases, one row each, so a missing edge s
 
 ## Plans
 
+- A new plan goes in configs' `plans/<app>/`, not in a repo: start from `plans/_template.md`,
+  follow `standards/plans.md` and change it by a `plan/` PR there.
 - A plan's code is three letters from its name (a routing update `RTU`), unique across the ten
   repos: it writes `Code: RTU` under its title, taken only when no plan in any repo has it.
 - Steps are `<code>-<NNN><runner>`, numbered from `001`, runner `C` for a cloud session or `M` for
