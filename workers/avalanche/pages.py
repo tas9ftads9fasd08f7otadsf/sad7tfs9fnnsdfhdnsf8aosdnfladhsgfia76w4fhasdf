@@ -1,6 +1,7 @@
 """Avalanche services that publish only a web page or a picture, mapped to CAAML v6 JSON's bulletins."""
 
 import datetime
+import json
 import re
 import urllib.parse
 from zoneinfo import ZoneInfo
@@ -10,12 +11,15 @@ from mapped import ASPECTS, MappingError, level, local, region, text, valid
 PNG = b"\x89PNG\r\n\x1a\n"
 
 
-def _page(data):
+def _decoded(data):
     try:
-        page = data.decode("utf-8") if isinstance(data, bytes) else str(data)
+        return data.decode("utf-8") if isinstance(data, bytes) else str(data)
     except UnicodeDecodeError as exc:
         raise MappingError(f"HTML can't be read: {exc}") from exc
-    return re.sub(r"\s+", " ", page)
+
+
+def _page(data):
+    return re.sub(r"\s+", " ", _decoded(data))
 
 
 def _inner(page, cls, tag=r"\w+"):
@@ -249,4 +253,173 @@ def fmi(data, language, now=None):
     return out
 
 
-FORMATS = {"topr-html": topr, "livigno-html": livigno, "fmi-png": fmi}
+# the list's area_id: region and the name its pages say
+JAN_AREAS = {
+    "1": ("JP-JAN-TATEYAMA", "Tateyama"),
+    "2": ("JP-JAN-HAKUBA", "Hakuba"),
+    "3": ("JP-JAN-MYOKO", "Myoko"),
+    "4": ("JP-JAN-KAGURA", "Kagura Tanigawa Hotaka"),
+    "6": ("JP-JAN-SW-HOKKAIDO", "SW Hokkaido"),
+    "7": ("JP-JAN-CENTRAL-HOKKAIDO", "Central Hokkaido"),
+}
+JAN_LEVELS = {
+    "Low": "low",
+    "Moderate": "moderate",
+    "Considerable": "considerable",
+    "High": "high",
+    "Extreme": "very_high",
+    "No rating": "no_rating",
+}
+JAN_BANDS = (("alpine", "Alpine"), ("treeline", "Treeline"), ("below_treeline", "Below Treeline"))
+JAN_PROBLEMS = {
+    "storm slab": "new_snow",
+    "dry loose snow": "new_snow",
+    "wind slab": "wind_slab",
+    "persistent slab": "persistent_weak_layers",
+    "deep persistent slab": "persistent_weak_layers",
+    "wet slab": "wet_snow",
+    "wet loose snow": "wet_snow",
+    "glide slab": "gliding_snow",
+    "glide": "gliding_snow",
+    "cornice": "cornices",
+    "cornice fall": "cornices",
+}
+JAN_SECTOR = re.compile(r"/info2_(alp|tl|btl)_(n|ne|e|se|s|sw|w|nw)_([ab])-\w+\.png")
+
+
+def jan_latest(data, url, fetch):
+    """The newest bulletin of one area's list with its page, or None where the area has none."""
+    area = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query).get("area_id", [""])[0]
+    if area not in JAN_AREAS:
+        raise MappingError(f"no JAN area {area!r}")
+    table = re.search(r"<tbody\b[^>]*>(.*?)</tbody>", _decoded(data), re.S)
+    if not table:
+        raise MappingError("no JAN bulletin table")
+    rows = re.findall(r"<tr\b.*?</tr>", table.group(1), re.S)
+    if not rows:
+        return None
+    link = re.search(r"href=\"(/avalanche_informations/(\d+))\"[^>]*>\s*(\d{4}/\d\d/\d\d \d\d:\d\d)", rows[0])
+    cells = [text(c) for c in re.findall(r"<td>(.*?)</td>", rows[0], re.S)]
+    levels = re.findall(r"<img alt=\"([^\"]*)\"[^>]*/icon_", rows[0])
+    if not link or len(levels) != len(JAN_BANDS):
+        raise MappingError("JAN's list row holds no link, time and three levels")
+    # an ignored area_id would tell one area's bulletin for every area
+    if JAN_AREAS[area][1] not in cells:
+        raise MappingError(f"JAN's list of area {area} is not {JAN_AREAS[area][1]}'s")
+    address = urllib.parse.urljoin(url, link.group(1)) + "?locale=en"
+    found = {"area": area, "id": link.group(2), "time": link.group(3), "levels": levels, "url": address}
+    found["page"] = _decoded(fetch(address))
+    return json.dumps(found).encode()
+
+
+def jan(data, language):
+    """Japan Avalanche Network: one area's newest bulletin, the list's levels and its page's words."""
+    found = json.loads(data)
+    rid, name = JAN_AREAS[found["area"]]
+    page = found["page"]
+    advice, problems, summary = _jan_sections(page)
+    if not re.search(rf"<h2 class=\"tw:daisy-card-title\">\s*{name}\s*</h2>", page):
+        raise MappingError(f"JAN's bulletin {found['id']} is not {name}'s")
+    unknown = [w for w in found["levels"] if w not in JAN_LEVELS]
+    if unknown:
+        raise MappingError(f"unknown JAN danger level {unknown[0]!r}")
+    levels = {band: JAN_LEVELS[word] for (band, _), word in zip(JAN_BANDS, found["levels"])}
+    start = local(found["time"], "Asia/Tokyo", "%Y/%m/%d %H:%M")
+    if not start:
+        raise MappingError(f"no JAN publication time in {found['time']!r}")
+    # JAN's rules end a level at 22:00 of the day it is issued
+    end = local(f"{found['time'][:10]} 22:00", "Asia/Tokyo", "%Y/%m/%d %H:%M")
+    disclaimer = re.search(r"The danger rating posted is based on[^<]*", page)
+    confidence, notes = _jan_confidence(page)
+    own = {"bands": levels, "confidence": confidence, "notes": notes, "url": found["url"]}
+    custom = {"JAN": {k: v for k, v in own.items() if v}}
+    picture = re.search(r"<img[^>]*src=\"(https://data\.nadare\.jp/rails/active_storage/[^\"]+\.png)\"", page)
+    if picture:
+        photo = {"url": picture.group(1), "copyright": "Japan Avalanche Network", "locationName": name}
+        custom["ALBINA"] = {"bulletinPhotos": [photo | {"microRegionId": rid}]}
+    bulletin = {
+        "bulletinID": f"jan-{found['id']}",
+        "publicationTime": start,
+        "validTime": valid(start, end if end > start else None),
+        "regions": [region(rid, name)],
+        "dangerRatings": _bands(levels),
+        "highlights": text(disclaimer.group(0)) if disclaimer else None,
+        "avalancheProblems": problems,
+        "travelAdvisory": advice,
+        "customData": custom,
+    }
+    return [bulletin | summary]
+
+
+def _jan_sections(page):
+    """Travel advice, problems and the summary's cards; a page without any of the three raises."""
+    heads = ("Travel and Terrain Advice", "Avalanche Problem", "概要")
+    marks = [re.search(rf"<h2\b[^>]*>\s*{head}\s*</h2>", page) for head in heads]
+    if not all(marks):
+        missing = next(head for head, mark in zip(heads, marks) if not mark)
+        raise MappingError(f"JAN's page has no {missing!r} section")
+    advice = _comment(_first(page[marks[0].end() : marks[1].start()], "tw:whitespace-pre-line"))
+    blocks = re.split(r"<h3\b[^>]*>", page[marks[1].end() : marks[2].start()])[1:]
+    problems = [_jan_problem(block) for block in blocks]
+    cards = re.split(r"<h2\b[^>]*>", page[marks[2].end() :])
+    summary = {}
+    for card in cards:
+        title = card.split("</h2>")[0].strip()
+        key = {"Avalanche": "avalancheActivity", "Snowpack": "snowpackStructure", "Weather": "weatherForecast"}
+        said = _comment(_first(card, "tw:whitespace-pre-line")) if title in key else None
+        if said:
+            summary[key[title]] = said
+    return advice, problems, summary
+
+
+def _jan_problem(block):
+    name = text(block.split("</h3>")[0]) or ""
+    kind = JAN_PROBLEMS.get(name.lower())
+    if not kind:
+        raise MappingError(f"unknown JAN avalanche problem {name!r}")
+    # a sector's picture is there only where the problem lies, dark (a) or light (b)
+    sectors = JAN_SECTOR.findall(block)
+    likelihood = re.findall(r"/info3_graph_([a-z_]+?)_on-", block)
+    sizes = [int(n) / 10 for n in re.findall(r"/info4_size_(\d\d)_on-", block)]
+    if not sectors or len(likelihood) != 1:
+        raise MappingError(f"JAN's {name!r} names no aspect or likelihood")
+    lit = {band for band, _, _ in sectors}
+    named = {side.upper() for _, side, _ in sectors}
+    problem = {"problemType": kind, "aspects": [a for a in ASPECTS if a in named]}
+    if "btl" not in lit:
+        problem["elevation"] = {"lowerBound": "treeline"}
+    elif lit == {"btl"}:
+        problem["elevation"] = {"upperBound": "treeline"}
+    if sizes:
+        problem["avalancheSize"] = int(max(sizes))
+    comment = _comment(_first(block, "tw:whitespace-pre-line"))
+    if comment:
+        problem["comment"] = comment["comment"]
+    bands = {"alp": "alpine", "tl": "treeline", "btl": "below_treeline"}
+    where = {}
+    for band, side, shade in sectors:
+        where.setdefault(bands[band], {})[side.upper()] = shade
+    own = {"name": name, "likelihood": likelihood[0], "size": [min(sizes), max(sizes)] if sizes else None}
+    problem["customData"] = {"JAN": {k: v for k, v in (own | {"sectors": where}).items() if v}}
+    return problem
+
+
+def _jan_confidence(page):
+    """Each band's confidence (Good, Fair, Low) and the reason given for it."""
+    confidence, notes = {}, {}
+    for band, label in JAN_BANDS:
+        row = re.search(rf">\s*{label}\s*</span>(.*?)tw:daisy-divider", page, re.S)
+        if not row:
+            continue
+        said = re.search(r"daisy-badge-soft\">\s*(\w+)\s*</span>", row.group(1))
+        why = text(_first(row.group(1), "tw:whitespace-pre-line") or "")
+        if said:
+            confidence[band] = said.group(1)
+        if why:
+            notes[band] = why
+    return confidence, notes
+
+
+FORMATS = {"topr-html": topr, "livigno-html": livigno, "fmi-png": fmi, "jan-html": jan}
+# formats whose address lists bulletins: the newest one's page is fetched and read with its row
+FOLLOW = {"jan-html": jan_latest}

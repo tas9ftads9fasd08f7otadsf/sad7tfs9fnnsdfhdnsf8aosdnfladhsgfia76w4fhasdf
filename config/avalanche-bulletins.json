@@ -218,6 +218,21 @@
       "api": ["https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}"]
     },
     {
+      "id": "jp-jan",
+      "name": "Japan Avalanche Network",
+      "provider": "Japan Avalanche Network (JAN)",
+      "website": "https://data.nadare.jp/avalanche_informations?locale=en",
+      "awaits": "JAN's written permission to show its bulletins",
+      "countries": ["JP"],
+      "regions": ["JP"],
+      "primaryLanguage": "en",
+      "crawlDelaySeconds": 1,
+      "microRegions": ["2", "3", "4", "7", "6", "1"],
+      "bulletins": [
+        {"language": "en", "format": "jan-html", "url": "https://data.nadare.jp/avalanche_informations?area_id={micro_region}&locale=en"}
+      ]
+    },
+    {
       "id": "no-nve",
       "name": "NVE",
       "provider": "Norges vassdrags- og energidirektorat (Varsom)",
