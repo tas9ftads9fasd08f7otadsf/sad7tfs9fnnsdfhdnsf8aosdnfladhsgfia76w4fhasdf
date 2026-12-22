@@ -1777,7 +1777,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Austria · BEV orthophoto 20 cm (aerial) | 32 mozaík RGB (GeoTIFF, JPEG v dlaždiciach) po 4–27 GB, najnovší let každého bloku 2021–2024, EPSG:31254–31256, CC BY 4.0, ~490 GB | `<koreň snímok>/Austria/BEV DOP 20 cm/` | ≤ 80 GB, prúdom |
 | Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 6 GB (~100 listov) na runner, 16 prúdov, `parallel` runnerov |
 | Switzerland · swisstopo swissALTI3D 0.5 m | ~43 600 dlaždíc 1 km (COG), z každej najnovší rok 2019–2026, EPSG:2056, voľne (© swisstopo), ~760 GB | `<koreň>/Switzerland/swissALTI3D 0.5 m/` | ≤ 40 GB, 16 prúdov, jeden runner |
-| Switzerland · swisstopo SWISSIMAGE 10 cm (aerial) | ~42 700 dlaždíc 1 km (COG), z každej najnovší let 2017–2026, EPSG:2056, voľne (© swisstopo), ~2,7 TB | `<koreň snímok>/Switzerland/SWISSIMAGE 10 cm/` | ≤ 20 GB (~320 dlaždíc) na runner, 16 prúdov, `parallel` runnerov |
+| Switzerland · swisstopo SWISSIMAGE → 20 cm grid | ~140 blokov 20 km (COG, JPEG, maska mimo dlaždíc) v 20 cm ako Rakúsko, z 20 cm prehľadu dlaždíc 10 cm, najnovší let 2017–2026, EPSG:2056, voľne (© swisstopo), ~375 GB | `<koreň snímok>/Switzerland/SWISSIMAGE 20 cm/` | 1 blok (~50 min) na runner, `parallel` naraz |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1785,8 +1785,9 @@ z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok 
 rok vlastná vrstva.
 
 Zo Švajčiarska najjemnejšie mriežky swisstopo zo STAC API (`data.geo.admin.ch`):
-swissALTI3D 0,5 m a SWISSIMAGE 10 cm; každá dlaždica má položku za každý rok, berie sa
-najnovší, ktorý ten súbor má. Zoznam ide po 24 pásoch naraz, ~2,5 min.
+swissALTI3D 0,5 m a SWISSIMAGE; každá dlaždica má položku za každý rok, berie sa
+najnovší, ktorý ten súbor má. Snímky idú v 20 cm: GDAL číta z dlaždíc 10 cm len ich
+prehľad 20 cm (štvrtinu bajtov) a skladá bloky 20 km. Zoznam ide po 24 pásoch naraz, ~2,5 min.
 
 Z Talianska len dve provincie, ktoré dávajú celé územie na stiahnutie
 skriptom (rozbor: `docs/italy-lidar.md`). Trentino: 25 201 listov ASCII

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""swisstopo's 0.5 m terrain (swissALTI3D) and 10 cm aerial photos (SWISSIMAGE) as `(name, url)` for `raw.py`."""
+"""swisstopo's 0.5 m terrain (swissALTI3D) and its aerial photos (SWISSIMAGE) at 20 cm for `raw.py`."""
 
 import json
+import os
 import re
 import time
 import urllib.parse
@@ -18,6 +19,12 @@ STRIPS = 24
 JOBS = 8
 TRIES = 6
 _ID = re.compile(r"_(\d{4})_(\d{4}-\d{4})$")
+_TILE = re.compile(r"_\d{4}_(\d{4})-(\d{4})_")
+# the photos go to Drive as 20 km mosaics at 20 cm, as Austria's, read from each tile's overview
+BLOCK_KM = 20
+IMAGE_RES = 0.2
+IMAGE_PREFIX = "SWISSIMAGE_20cm"
+_BLOCK = re.compile(rf"^{IMAGE_PREFIX}_E(\d{{4}})_N(\d{{4}})\.tif$")
 
 
 def strips(box=BOX, n=STRIPS):
@@ -75,3 +82,54 @@ def files(product, opener=urllib.request.urlopen, sleep=time.sleep):
             f"::error::swisstopo's {collection} lists {len(out)} tiles, expecting over {least}. Is the API whole?"
         )
     return out
+
+
+def block_name(e_km, n_km):
+    return f"{IMAGE_PREFIX}_E{e_km}_N{n_km}.tif"
+
+
+def block_of(tile_name):
+    """The block a tile's name lies in, by its south-west corner in LV95 kilometres."""
+    m = _TILE.search(tile_name)
+    if not m:
+        raise SystemExit(f"::error::{tile_name} names no swisstopo tile.")
+    e, n = (int(v) // BLOCK_KM * BLOCK_KM for v in m.groups())
+    return block_name(e, n)
+
+
+def tiles_in(listing, name):
+    """The urls of the listing's tiles in one block."""
+    if not _BLOCK.match(name):
+        raise SystemExit(f"::error::{name} is no SWISSIMAGE block.")
+    return [url for tile, url in listing if block_of(tile) == name]
+
+
+def block_files(listing=None):
+    """Every block holding a SWISSIMAGE tile, as `(name, "")` sorted, for `raw.py` to build."""
+    listing = files(IMAGE) if listing is None else listing
+    return [(b, "") for b in sorted({block_of(tile) for tile, _url in listing})]
+
+
+def build_block(name, work, net, listing=None):
+    """One block at 20 cm, masked where swisstopo has no tile, as a JPEG cloud-optimized GeoTIFF."""
+    urls = tiles_in(files(IMAGE) if listing is None else listing, name)
+    if not urls:
+        raise SystemExit(f"::error::Block {name} has no SWISSIMAGE tile, though the block list says it does.")
+    net.log(f"{name}: {len(urls)} tiles")
+    inputs = os.path.join(work, name + ".txt")
+    with open(inputs, "w", encoding="utf-8") as f:
+        f.write("".join(f"/vsicurl/{u}\n" for u in urls))
+    vrt, dest = os.path.join(work, name + ".vrt"), os.path.join(work, name)
+    net.run(["gdalbuildvrt", "-q", "-addalpha", "-input_file_list", inputs, vrt])
+    # gdal reads the 10 cm tiles' 20 cm overview, a quarter of their bytes
+    net.run(
+        [
+            "gdal_translate", "-q", "-of", "COG", "-tr", repr(IMAGE_RES), repr(IMAGE_RES), "-r", "average",
+            "-co", "COMPRESS=JPEG", "-co", "QUALITY=85", "-co", "BIGTIFF=YES", "-co", "NUM_THREADS=ALL_CPUS",
+            "--config", "GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR", "--config", "GDAL_HTTP_MULTIPLEX", "YES",
+            "--config", "GDAL_NUM_THREADS", "ALL_CPUS", vrt, dest,
+        ]
+    )  # fmt: skip
+    os.remove(inputs)
+    os.remove(vrt)
+    return dest
