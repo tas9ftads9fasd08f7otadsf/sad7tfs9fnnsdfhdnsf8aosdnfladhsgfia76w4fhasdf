@@ -275,6 +275,34 @@ class GridModels(unittest.TestCase):
         self.assertEqual((meta["store"], meta["store_area"], meta["cell_m_area"]), ("dem-itdtm", "dem-itdtm-area", 1))
         self.assertEqual(meta["credits"], ["itdtm_tn", "itdtm_bz"])
 
+    def test_french_and_norwegian_grids(self):
+        # 762 each is a tiled model under the root, holding every cell its adapter names
+        for key, prefix, place, env, adapter in (
+            ("lidarhd", "FR_LIDARHD_", ("France", "LiDAR HD 1 m grid"), "LIDARHD_FOLDER", "france"),
+            ("nodtm", "NO_DTM1_", ("Norway", "DTM1 1 m grid"), "NODTM_FOLDER", "norway"),
+        ):
+            with self.subTest(key):
+                m = dmr5.MODELS[key]
+                names = worker(f"drive/{adapter}.py", name=f"drive_{adapter}").cell_names()
+                self.assertEqual((m.epsg, m.heights, m.place, m.env), (3035, "orthometric", (dmr5.ROOT_ID, place), env))
+                self.assertEqual((m.tile_prefix, m.tiles), (prefix, len(names)))
+                self.assertTrue(all(n.startswith(prefix) for n in names))
+
+    def test_french_and_norwegian_targets(self):
+        # 762 each has its own stores, which the settings name, and a test store can stand in
+        for key, env in (("lidarhd", "LIDARHD"), ("nodtm", "NODTM")):
+            with self.subTest(key):
+                tiles = target.target(key, "whole", (6.0, 61.0, 6.2, 61.1))
+                cut = target.target(key, "x", (6.0, 61.0, 6.2, 61.1))
+                self.assertEqual((tiles["store"], cut["store"]), (f"dem-{key}", f"dem-{key}-area"))
+                self.assertEqual(cut["assets"], f"{key}-x.tif")
+                meta = target.map_settings.dem_sources(None)[key]
+                self.assertEqual((meta["store"], meta["store_area"]), (tiles["store"], cut["store"]))
+                self.assertEqual(meta["credits"], [key])
+                with mock.patch.dict(os.environ, {f"{env}_STORE": "t", f"{env}_AREA_STORE": "t-area"}):
+                    self.assertEqual(target.target(key, "whole", (6.0, 61.0, 6.2, 61.1))["store"], "t")
+                    self.assertEqual(target.target(key, "x", (6.0, 61.0, 6.2, 61.1))["store"], "t-area")
+
 
 if __name__ == "__main__":
     unittest.main()

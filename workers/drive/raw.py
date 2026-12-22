@@ -40,6 +40,8 @@ czech = load("drive_czech", "czech.py")
 poland = load("drive_poland", "poland.py")
 italy = load("drive_italy", "italy.py")
 swiss = load("drive_swiss", "swiss.py")
+france = load("drive_france", "france.py")
+norway = load("drive_norway", "norway.py")
 
 
 @dataclass(frozen=True)
@@ -192,6 +194,40 @@ SOURCES = (
         "free (© swisstopo)",
         build=swiss.build_block,
         kind="aerial",
+    ),
+    Source(
+        "france-grid",
+        "France · IGN LiDAR HD → 1 m grid",
+        "France",
+        ("LiDAR HD 1 m grid",),
+        lambda: [(n, "") for n in france.cell_names()],
+        8_000_000_000,
+        1_100_000_000_000,
+        "IGN LiDAR HD MNT 0.5 m averaged to 1 m, EPSG:3035, Licence Ouverte 2.0 (© IGN)",
+        build=france.build_cell,
+    ),
+    Source(
+        "france-aerial",
+        "France · IGN BD ORTHO → 20 cm grid",
+        "France",
+        ("BD ORTHO 20 cm",),
+        france.block_files,
+        5_000_000_000,
+        3_700_000_000_000,
+        "IGN BD ORTHO RGB 20 cm, 20 km blocks, EPSG:2154, Licence Ouverte 2.0 (© IGN)",
+        build=france.build_block,
+        kind="aerial",
+    ),
+    Source(
+        "norway-grid",
+        "Norway · Kartverket DTM1 → 1 m grid",
+        "Norway",
+        ("DTM1 1 m grid",),
+        lambda: [(n, "") for n in norway.cell_names()],
+        9_000_000_000,
+        1_050_000_000_000,
+        "Kartverket DTM1 (NHM) 1 m, EPSG:3035, CC BY 4.0 (© Kartverket)",
+        build=norway.build_cell,
     ),
 )
 

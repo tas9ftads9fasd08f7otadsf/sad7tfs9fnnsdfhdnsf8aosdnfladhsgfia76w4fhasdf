@@ -103,6 +103,28 @@ MODELS = {
         (ROOT_ID, ("Italy", "DTM 1 m grid")),
         "ITDTM_FOLDER",
     ),
+    "lidarhd": Model(
+        "lidarhd",
+        "IGN LiDAR HD, 1 m grid (France)",
+        3035,
+        "orthometric",
+        "lidarhd",
+        "FR_LIDARHD_",
+        279,
+        (ROOT_ID, ("France", "LiDAR HD 1 m grid")),
+        "LIDARHD_FOLDER",
+    ),
+    "nodtm": Model(
+        "nodtm",
+        "Kartverket DTM1, 1 m grid (Norway)",
+        3035,
+        "orthometric",
+        "nodtm",
+        "NO_DTM1_",
+        246,
+        (ROOT_ID, ("Norway", "DTM1 1 m grid")),
+        "NODTM_FOLDER",
+    ),
 }
 MODEL = MODELS["dmr5"]
 TIF_NAME = "dmr5_etrs89.tif"

@@ -458,6 +458,56 @@
           "itdtm_tn",
           "itdtm_bz"
         ]
+      },
+      "lidarhd": {
+        "label": "IGN LiDAR HD 1 m (France)",
+        "kind": "sklad",
+        "store": "dem-lidarhd",
+        "store_area": "dem-lidarhd-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "IGN's LiDAR HD terrain of the mainland and Corsica, 0.5 m averaged to 1 m by Data · LiDAR and",
+          "aerial import to Drive (`France · IGN LiDAR HD → 1 m grid`) into 279 cells of 50 km in EPSG:3035.",
+          "`Data · DMR 5.0` reads them with `model: lidarhd`, like Austria's. Heights are orthometric (IGN69,",
+          "Corsica IGN78), kept as they are. No French region uses it yet."
+        ],
+        "attribution": "IGN – LiDAR HD",
+        "verified": false,
+        "credits": [
+          "lidarhd"
+        ]
+      },
+      "nodtm": {
+        "label": "Kartverket DTM1 1 m (Norway)",
+        "kind": "sklad",
+        "store": "dem-nodtm",
+        "store_area": "dem-nodtm-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "Kartverket's national 1 m LiDAR terrain, warped by Data · LiDAR and aerial import to Drive",
+          "(`Norway · Kartverket DTM1 → 1 m grid`) into 246 cells of 50 km in EPSG:3035. `Data · DMR 5.0`",
+          "reads them with `model: nodtm`, like Austria's. Heights are orthometric (NN2000), kept as they",
+          "are. No Norwegian region uses it yet."
+        ],
+        "attribution": "© Kartverket",
+        "verified": false,
+        "credits": [
+          "nodtm"
+        ]
       }
     },
     "aerial": {
@@ -523,6 +573,26 @@
         ],
         "credits": [
           "bev_dop"
+        ]
+      },
+      "bdortho": {
+        "label": "IGN BD ORTHO 20 cm (France, on Drive)",
+        "season": "summer",
+        "_comment": [
+          "IGN's BD ORTHO in 20 km blocks, built by Data · LiDAR and aerial import to Drive",
+          "(`France · IGN BD ORTHO → 20 cm grid`), read like `bev_dop`."
+        ],
+        "drive": [
+          "France",
+          "BD ORTHO 20 cm"
+        ],
+        "minzoom": 8,
+        "maxzoom": 18,
+        "covers": [
+          "FR"
+        ],
+        "credits": [
+          "bdortho"
         ]
       }
     }
@@ -838,6 +908,14 @@
       "source_url": "https://data.bev.gv.at",
       "copyright": false
     },
+    "bdortho": {
+      "holder": "IGN – Institut national de l’information géographique et forestière",
+      "work": "BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "source_url": "https://geoservices.ign.fr",
+      "copyright": false
+    },
     "dmr5g": {
       "holder": "ČÚZK – Český úřad zeměměřický a katastrální",
       "work": "DMR 5G (LiDAR)",
@@ -869,6 +947,22 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://geoservices9.civis.bz.it/geoserver/ows",
       "copyright": false
+    },
+    "lidarhd": {
+      "holder": "IGN – Institut national de l’information géographique et forestière",
+      "work": "LiDAR HD MNT",
+      "license": "Licence Ouverte 2.0",
+      "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "source_url": "https://geoservices.ign.fr",
+      "copyright": false
+    },
+    "nodtm": {
+      "holder": "Kartverket",
+      "work": "Høydedata DTM1",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://hoydedata.no",
+      "copyright": true
     },
     "basemap_at": {
       "holder": "basemap.at",

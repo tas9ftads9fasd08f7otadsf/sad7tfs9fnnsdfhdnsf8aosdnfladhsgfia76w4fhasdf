@@ -151,6 +151,18 @@ export const DEM_SOURCES = {
     attribution:
       '<a href="https://siat.provincia.tn.it/">PAT</a> – LiDAR, <a href="https://geokatalog.buergernetz.bz.it/">Provinz Bozen</a> – DTM'
   },
+  lidarhd: {
+    label: "IGN LiDAR HD (1 m LiDAR, Francúzsko)",
+    note: "francúzsky LiDAR 0,5 m v 1 m mriežke",
+    // Licence Ouverte vyžaduje uvedenie zdroja
+    attribution: '<a href="https://geoservices.ign.fr/">IGN</a> – LiDAR HD'
+  },
+  nodtm: {
+    label: "Kartverket DTM1 (1 m LiDAR, Nórsko)",
+    note: "nórsky národný LiDAR v 1 m mriežke",
+    // licencia CC BY 4.0 vyžaduje uvedenie zdroja
+    attribution: '© <a href="https://hoydedata.no/">Kartverket</a>'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",
