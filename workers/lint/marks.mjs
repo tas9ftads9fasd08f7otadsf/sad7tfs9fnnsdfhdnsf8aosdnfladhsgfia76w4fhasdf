@@ -31,7 +31,9 @@ import {
   MARK_COLOURS,
   MARK_IMAGE,
   markImage,
-  markImages
+  markImages,
+  cycleSignImages,
+  CYCLE_SIGN_IMAGE
 } from "../../poc/web/marks.js";
 import {
   THEMES,
@@ -39,6 +41,7 @@ import {
   TRAIL_MARK_STACK,
   TRAIL_MARK_STACK_MAX,
   TRAIL_MARK_PADDING,
+  TRAIL_KIND_COLOURED,
   buildStyle
 } from "../../poc/web/themes.js";
 
@@ -158,12 +161,24 @@ for (const t of TRAIL_TYPES) {
     );
     continue;
   }
-  const name = evalConcat(mark.layout["icon-image"], {
+  // cycle routes are signed Mapy's way: every face in the data must name a baked image
+  const cycle = TRAIL_KIND_COLOURED.includes(t.id);
+  if (cycle && JSON.stringify(mark.layout["icon-image"]) !== JSON.stringify(CYCLE_SIGN_IMAGE)) {
+    error("poc/web/themes.js", `\`trail-${t.id}-mark\` doesn't draw the cycle signs of marks.js.`);
+  }
+  const baked = new Set(cycleSignImages().map((i) => i.name));
+  for (const [bg, fg] of cycle ? MARK_FACES : []) {
+    const colour = fg === "white" ? bg : fg;
+    if (!baked.has(`mark-cycle-${colour}`)) {
+      error("poc/web/marks.js", `no cycle sign is baked for the mark ${bg}-${fg}.`);
+    }
+  }
+  const name = cycle ? null : evalConcat(mark.layout["icon-image"], {
     mark_bg: "white",
     mark_fg: "red",
     mark: "bar"
   });
-  if (name !== markImage("white", "red", "bar")) {
+  if (!cycle && name !== markImage("white", "red", "bar")) {
     error(
       "poc/web/themes.js",
       `\`trail-${t.id}-mark\` assembles the image name as "${name}", but marks.js ` +

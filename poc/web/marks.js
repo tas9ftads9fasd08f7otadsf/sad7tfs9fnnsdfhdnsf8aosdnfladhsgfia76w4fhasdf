@@ -343,3 +343,92 @@ export const LADDER_SIGN = {
 export function pathSignImages() {
   return [LADDER_SIGN];
 }
+
+// Mapy's cycle route sign and the bicycle beside it, one image so they stay together
+export const CYCLE_PREFIX = `${MARK_PREFIX}cycle-`;
+export const CYCLE_GLYPH = `${CYCLE_PREFIX}glyph`;
+export const CYCLE_COLOURS = ["red", "blue", "green", "yellow", "black"];
+export const CYCLE_MAGENTA = "#e948c8";
+export const CYCLE_SIGN_EDGE = "#f0efe4";
+
+const segment = (x, y, ax, ay, bx, by) => {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+};
+
+// a 17 x 12 px outline bicycle
+const bicycle = (x, y) => {
+  const wheel = (cx) => Math.abs(Math.hypot(x - cx, y - 8) - 3.3) <= 0.6;
+  const frame = [[3.7, 8, 8, 8], [8, 8, 6.3, 3.6], [6.3, 3.6, 11.8, 3.6], [8, 8, 11.8, 3.6],
+    [3.7, 8, 6.3, 3.6], [13.3, 8, 11, 1.4], [11, 1.4, 12.8, 1.4], [5.2, 2.4, 7.4, 2.4]];
+  return wheel(3.7) || wheel(13.3) || frame.some(([ax, ay, bx, by]) => segment(x, y, ax, ay, bx, by) <= 0.55);
+};
+
+// white disc with a "C" left in the sign's colour, open to the upper right
+const cycleRing = (x, y) => {
+  const dx = x - 7;
+  const dy = y - 7;
+  const r = Math.hypot(dx, dy);
+  if (r > 4.9) return false;
+  const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+  return !(r >= 1.9 && r <= 3.4 && !(angle > -90 && angle < 10));
+};
+
+const SIGN = 14;
+const GAP = 3;
+const BIKE_W = 17;
+const BIKE_H = 12;
+
+/** The sign in `colourHex` followed by the bicycle; without a colour the bicycle alone. */
+export function renderCycleSign(colourHex, pixelRatio = 1) {
+  const r = pixelRatio;
+  const start = colourHex ? SIGN + GAP : 0;
+  const width = Math.round((start + BIKE_W + 2 * MARK_PAD) * r);
+  const height = Math.round((SIGN + 2 * MARK_PAD) * r);
+  const sign = colourHex ? rozlozFarbu(colourHex) : null;
+  const edge = rozlozFarbu(CYCLE_SIGN_EDGE);
+  const white = [255, 255, 255];
+  const magenta = rozlozFarbu(CYCLE_MAGENTA);
+  const paint = (x, y) => {
+    if (sign && x >= 0 && x < SIGN && y >= 0 && y < SIGN) {
+      if (x < 1 || y < 1 || x >= SIGN - 1 || y >= SIGN - 1) return edge;
+      return cycleRing(x, y) ? white : sign;
+    }
+    return bicycle(x - start, y - (SIGN - BIKE_H) / 2) ? magenta : null;
+  };
+  const data = new Uint8Array(width * height * 4);
+  const SS = 4;
+  for (let py = 0; py < height; py += 1) {
+    for (let px = 0; px < width; px += 1) {
+      const sum = [0, 0, 0];
+      let hits = 0;
+      for (let sy = 0; sy < SS; sy += 1) {
+        for (let sx = 0; sx < SS; sx += 1) {
+          const c = paint((px + (sx + 0.5) / SS) / r - MARK_PAD, (py + (sy + 0.5) / SS) / r - MARK_PAD);
+          if (!c) continue;
+          hits += 1;
+          for (let k = 0; k < 3; k += 1) sum[k] += c[k];
+        }
+      }
+      if (!hits) continue;
+      const i = (py * width + px) * 4;
+      for (let k = 0; k < 3; k += 1) data[i + k] = Math.round(sum[k] / hits);
+      data[i + 3] = Math.round(255 * hits / (SS * SS));
+    }
+  }
+  return { width, height, data };
+}
+
+/** Every cycle image: a sign per colour and the lone bicycle. */
+export function cycleSignImages() {
+  return CYCLE_COLOURS.map((colour) => ({ name: `${CYCLE_PREFIX}${colour}`, colour }))
+    .concat([{ name: CYCLE_GLYPH, colour: null }]);
+}
+
+/** The style's image expression for a cycle route's mark, from the tile's attributes. */
+export const CYCLE_SIGN_IMAGE = ["case",
+  ["==", ["get", "mark"], "bicycle"], CYCLE_GLYPH,
+  ["concat", CYCLE_PREFIX,
+    ["case", ["==", ["get", "mark_fg"], "white"], ["get", "mark_bg"], ["get", "mark_fg"]]]];
