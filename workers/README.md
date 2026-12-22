@@ -1741,12 +1741,17 @@ Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
 | cesko | `dmr5g` | ČÚZK DMR 5G, 49 buniek 2 m v EPSG:3035 | `Czech/DMR5G 2 m grid` pod koreňom |
 | (Poľsko, bez regiónu) | – | `nmtpl`: GUGiK NMT 1 m, 161 buniek v EPSG:3035 | `Poland/NMT 1 m grid` pod koreňom |
 | (Taliansko, bez regiónu) | – | `itdtm`: Trentino a Južné Tirolsko, 13 buniek 1 m v EPSG:3035 | `Italy/DTM 1 m grid` pod koreňom |
+| (Švajčiarsko, bez regiónu) | – | `alti3d`: swissALTI3D, 34 buniek 1 m v EPSG:3035 | `Switzerland/swissALTI3D 1 m grid` pod koreňom |
+| (Francúzsko, bez regiónu) | – | `lidarhd`: IGN LiDAR HD, 91 buniek (hory) 1 m v EPSG:3035 | `France/LiDAR HD 1 m grid` pod koreňom |
+| (Nórsko, bez regiónu) | – | `nodtm`: Kartverket DTM1, 246 buniek 1 m v EPSG:3035 | `Norway/DTM1 1 m grid` pod koreňom |
 
-`dmr5g`, `nmtpl` a `itdtm` sú mriežky, ktoré postaví *Data · LiDAR and aerial import to Drive*
+`dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd` a `nodtm` sú mriežky, ktoré postaví
+*Data · LiDAR and aerial import to Drive*
 (zdroje `… grid`); české bunky sú na Drive celé.
-Všetky štyri dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`) sa čítajú rovnako, majú
+Všetky dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`) sa čítajú rovnako, majú
 vlastné sklady (`dem-<model>`, `dem-<model>-area`, `dem-slope-<model>`) a
-premenné na iný priečinok (`BEV_FOLDER`, `DMR5G_FOLDER`, `NMTPL_FOLDER`, `ITDTM_FOLDER`).
+premenné na iný priečinok (`BEV_FOLDER`, `DMR5G_FOLDER`, `NMTPL_FOLDER`, `ITDTM_FOLDER`,
+`ALTI3D_FOLDER`, `LIDARHD_FOLDER`, `NODTM_FOLDER`).
 
 `bev` ide tou istou cestou ako `dmr5` (`workers/drive/dmr5.py --model=bev`,
 workflow *Data · DMR 5.0* so vstupom `model`): číta sa cez HTTP Range ako jedna
@@ -1778,6 +1783,10 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Czechia · ČÚZK orthophoto (aerial) | 16 301 ZIP mapových listov SM5 (JPEG + JGW), S-JTSK, lety 2024–2025, CC BY 4.0, ~975 GB | `<koreň snímok>/Czech/ČÚZK Ortofoto/` | ≤ 6 GB (~100 listov) na runner, 16 prúdov, `parallel` runnerov |
 | Switzerland · swisstopo swissALTI3D 0.5 m | ~43 600 dlaždíc 1 km (COG), z každej najnovší rok 2019–2026, EPSG:2056, voľne (© swisstopo), ~760 GB | `<koreň>/Switzerland/swissALTI3D 0.5 m/` | ≤ 40 GB, 16 prúdov, jeden runner |
 | Switzerland · swisstopo SWISSIMAGE → 20 cm grid | ~140 blokov 20 km (COG, JPEG, maska mimo dlaždíc) v 20 cm ako Rakúsko, z 20 cm prehľadu dlaždíc 10 cm, najnovší let 2017–2026, EPSG:2056, voľne (© swisstopo), ~375 GB | `<koreň snímok>/Switzerland/SWISSIMAGE 20 cm/` | 1 blok (~50 min) na runner, `parallel` naraz |
+| Switzerland · swisstopo swissALTI3D → 1 m grid | 34 buniek 50 km v EPSG:3035, `CH_ALTI3D_CRS3035RES50000mN…E….tif`, z 0,5 m, voľne (© swisstopo), ~120 GB | `<koreň>/Switzerland/swissALTI3D 1 m grid/` | 1 bunka na runner, `parallel` naraz |
+| France mountains · IGN LiDAR HD → 1 m grid | 91 buniek 50 km v EPSG:3035, `FR_LIDARHD_CRS3035RES50000mN…E….tif`, z 0,5 m, Licence Ouverte 2.0, do ~450 GB | `<koreň>/France/LiDAR HD 1 m grid/` | 1 bunka na runner, `parallel` naraz |
+| France mountains · IGN BD ORTHO → 20 cm grid | 297 blokov 20 km (COG, JPEG, maska za hranicou) v 20 cm, EPSG:2154, Licence Ouverte 2.0, ~0,9 TB | `<koreň snímok>/France/BD ORTHO 20 cm/` | 1 blok na runner, `parallel` naraz |
+| Norway · Kartverket DTM1 → 1 m grid | 246 buniek 50 km v EPSG:3035, `NO_DTM1_CRS3035RES50000mN…E….tif`, CC BY 4.0, ~1 TB | `<koreň>/Norway/DTM1 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1788,6 +1797,19 @@ Zo Švajčiarska najjemnejšie mriežky swisstopo zo STAC API (`data.geo.admin.c
 swissALTI3D 0,5 m a SWISSIMAGE; každá dlaždica má položku za každý rok, berie sa
 najnovší, ktorý ten súbor má. Snímky idú v 20 cm: GDAL číta z dlaždíc 10 cm len ich
 prehľad 20 cm (štvrtinu bajtov) a skladá bloky 20 km. Zoznam ide po 24 pásoch naraz, ~2,5 min.
+
+Bunky 1 m sa skladajú priamo zo swisstopo, nečakajú na kópiu 0,5 m na Drive; priemerujú sa
+z plných 0,5 m, lebo 1 m prehľad v súboroch je na bralách o metre inde.
+
+Z Francúzska zatiaľ len hory: bloky so zemou nad 1 000 m a bunky pod nimi, teda Alpy, Pyreneje,
+Korzika, Centrálny masív, Jura a Vogézy so všetkými lavínovými oblasťami (celá krajina by bola
+1 543 blokov a 279 buniek, ~5 TB). Dáta sú zo služieb IGN (`data.geopf.fr`), po štvorcoch: terén 2 km
+v pôvodných 0,5 m (vlastný 1 m výstup IGN sa v strmom teréne líši v priemere o 0,4 m),
+zoznam dlaždíc dáva WFS; snímky po 1 km. Za hranicou a morom IGN maľuje bielu,
+maskuje sa len biela od okraja štvorca, nech sneh ostane.
+
+Z Nórska terén DTM1 (2 033 dlaždíc 15 km, EPSG:25833) zo zoznamu Atom Geonorge. Letecké
+snímky (Norge i bilder) nie sú voľné, len pre partnerov Norge digitalt, preto zdroj nemajú.
 
 Z Talianska len dve provincie, ktoré dávajú celé územie na stiahnutie
 skriptom (rozbor: `docs/italy-lidar.md`). Trentino: 25 201 listov ASCII

@@ -1,5 +1,6 @@
 import io
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -9,6 +10,7 @@ import urllib.parse
 
 from load import needs_cmd, worker
 
+grid50 = worker("drive/grid50.py", name="drive_grid50")
 swiss = worker("drive/swiss.py", name="drive_swiss")
 raw = worker("drive/raw.py", name="drive_raw")
 
@@ -285,7 +287,111 @@ class VsiLocal:
         return raw.run(cmd)
 
 
+CELL = "CH_ALTI3D_CRS3035RES50000mN2600000E4150000.tif"
+
+
+def height(e, n):
+    return f"swissalti3d_2024_{e}-{n}_0.5_2056_5728.tif"
+
+
+class CellNet:
+    """The cell builder's tools, only written down; every output is an empty file."""
+
+    def __init__(self):
+        self.cmds, self.warped = [], None
+
+    def log(self, line):
+        pass
+
+    def run(self, cmd):
+        self.cmds.append(cmd)
+        with open(cmd[-1], "wb"):
+            pass
+
+    def warp_cell(self, parts, dest, n, e, res, epsg):
+        self.warped = (n, e, res, epsg)
+        with open(dest, "wb"):
+            pass
+        return dest
+
+
+class Cells(unittest.TestCase):
+    def setUp(self):
+        self.work = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.work)
+
+    def test_names(self):
+        # 762 each cell once, on the shared grid
+        names = swiss.cell_names()
+        self.assertEqual((len(names), len(set(names))), (34, 34))
+        self.assertTrue(all(grid50.parse(n)[0] == "CH_ALTI3D" for n in names))
+        self.assertIn(CELL, names)
+
+    def test_tile_box(self):
+        # 762 the name holds the south-west corner in kilometres; another name is an error
+        self.assertEqual(swiss.tile_box(height(2643, 1155)), (2643000, 1155000, 2644000, 1156000))
+        with self.assertRaises(SystemExit):
+            swiss.tile_box("swissalti3d.tif")
+
+    def test_a_cell_reads_the_tiles_touching_it(self):
+        # 762 from the full 0.5 m grid, not the file's overview; a tile only meeting the edge stays out
+        net = CellNet()
+        listing = [(height(e, 1155), f"https://x/{e}") for e in (2642, 2643, 2644, 2645)]
+        dest = swiss.build_cell(CELL, self.work, net, listing, lambda n, e, epsg: (2643000, 1155000, 2644500, 1156000))
+        reads = [c for c in net.cmds if c[0] == "gdal_translate"]
+        self.assertEqual(sorted(c[-2] for c in reads), ["/vsicurl/https://x/2643", "/vsicurl/https://x/2644"])
+        self.assertTrue(all(c[c.index("-ovr") + 1] == "NONE" for c in reads))
+        self.assertEqual(net.warped, (2600000, 4150000, 1, 2056))
+        self.assertEqual(dest, os.path.join(self.work, CELL))
+        self.assertEqual(os.listdir(os.path.join(self.work, "alti3d")), [])
+
+    def test_a_cell_without_tiles_stops(self):
+        # 762 a cell of the list swisstopo no longer covers is an error, not an empty file
+        for listing in ([], [(height(2500, 1100), "u")]):
+            with self.subTest(listing), self.assertRaisesRegex(SystemExit, "no swissALTI3D tile"):
+                swiss.build_cell(CELL, self.work, CellNet(), listing, lambda n, e, epsg: (0, 0, 1, 1))
+
+    @needs_cmd("gdal_translate", "gdalbuildvrt", "gdalwarp", "gdaltransform")
+    def test_heights_are_averaged_past_the_overview(self):
+        # 762 rows of 100 and 200 average to 150, where a picked cell would say 100 or 200
+        n0, e0 = 2_600_000, 4_150_000
+        ((x, y),) = grid50.gdaltransform([(e0 + 25_000, n0 + 25_000)], 3035, 2056)
+        tile = height(int(x // 1000), int(y // 1000))
+        w, s, e, n = swiss.tile_box(tile)
+        asc = os.path.join(self.work, "t.asc")
+        with open(asc, "w", encoding="utf-8") as f:
+            # a leading decimal makes the grid float, as swisstopo's is
+            f.write(f"ncols 200\nnrows 200\nxllcorner {w}\nyllcorner {s}\ncellsize 5\nNODATA_value -9999\n")
+            f.writelines(" ".join(["100.0" if r % 2 else "200.0"] * 200) + "\n" for r in range(200))
+        self.addCleanup(setattr, swiss, "GRID_M", swiss.GRID_M)
+        swiss.GRID_M = 10
+
+        class Local:
+            log = staticmethod(lambda line: None)
+            warp_cell = staticmethod(raw.warp_cell)
+
+            @staticmethod
+            def run(cmd):
+                raw.run([c.replace("/vsicurl/", "") for c in cmd])
+
+        dest = swiss.build_cell(CELL, self.work, Local, [(tile, asc)])
+        info = json.loads(
+            subprocess.run(["gdalinfo", "-json", "-stats", dest], check=True, capture_output=True, text=True).stdout
+        )
+        band = info["bands"][0]
+        self.assertEqual(info["size"], [5000, 5000])
+        self.assertTrue(math.isclose(band["minimum"], 150, abs_tol=0.01), band["minimum"])
+        self.assertTrue(math.isclose(band["maximum"], 150, abs_tol=0.01), band["maximum"])
+
+
 class Sources(unittest.TestCase):
+    def test_terrain_cells_are_a_source(self):
+        # 762 built with gdal, so the label ends in grid, beside the 0.5 m files
+        src = raw.source_or_die("swissalti3d-grid")
+        self.assertEqual((src.kind, src.country, src.path), ("lidar", "Switzerland", ("swissALTI3D 1 m grid",)))
+        self.assertIs(src.build, swiss.build_cell)
+        self.assertTrue(src.label.endswith("grid"))
+
     def test_terrain_and_photos_are_sources(self):
         # 747 749 swissALTI3D under the LiDAR root, SWISSIMAGE at 20 cm under the aerial one
         alt, img = raw.source_or_die("switzerland"), raw.source_or_die("switzerland-aerial")
