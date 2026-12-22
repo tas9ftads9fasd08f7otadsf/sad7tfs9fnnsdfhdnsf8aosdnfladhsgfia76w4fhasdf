@@ -1845,9 +1845,13 @@ export const QUARTER_NAME_ZOOMS = [12, 14];
 /** From this zoom (Mapy's z15) a city's name is no longer bold. */
 export const CITY_LIGHT_Z = 14;
 // a quarter reads as part of the town, a lone farm stays small
-const TOWN_PART = ["in", ["coalesce", ["get", "class"], ""], ["literal", ["quarter", "neighbourhood"]]];
 const QUARTER_TEXT_SIZE = ["interpolate", ["linear"], ["zoom"],
-  13, ["case", TOWN_PART, 12, 9], 18, ["case", TOWN_PART, 15, 13]];
+  13, ["match", str("class"), "quarter", 15.4, "neighbourhood", 12, 9],
+  14, ["match", str("class"), "quarter", 21, "neighbourhood", 14, 9.8],
+  18, ["match", str("class"), "quarter", 22, "neighbourhood", 15, 13]];
+/** From this zoom (Mapy's z11) a town is bold, villages are named and every city is in capitals. */
+export const TOWN_BOLD_Z = 10;
+const IS_CAPITAL = ["==", num("capital", 0), 2];
 /** Words that say what water it is, not what it is called; OSM has a pond named "pond". */
 export const GENERIC_WATER_NAMES = ["pond", "lake", "reservoir", "water", "rybník", "jazero", "nádrž",
   "vodná nádrž", "jazierko", "rybníček"];
@@ -7481,9 +7485,10 @@ export function buildStyle({
         layout: {
           "text-field": nameExpr,
           "text-font": REG,
-          "text-size": zl([[12, 11.5], [14, 13]]),
+          "text-size": zl([[12, 11.5], [13, 15.4]]),
           "text-max-width": 8,
-          "text-padding": 4
+          // room is taken at the next zoom's size, already wider than the text at this one
+          "text-padding": 0
         },
         paint: { "text-color": c.placeText, "text-halo-color": c.textHalo, "text-halo-width": 1.6 }
       },
@@ -7495,19 +7500,22 @@ export function buildStyle({
   const places = [
     ["neighbourhood", "Štvrte a samoty", ["neighbourhood", "isolated_dwelling", "farm", "quarter"], 13, REG, QUARTER_TEXT_SIZE],
     ["hamlet", "Osady", ["hamlet"], 12, REG, zl([[12, 10], [18, 14]])],
-    ["suburb", "Mestské časti", ["suburb"], 12, REG, zl([[12, 13.5], [13, 15.5], [14, 18], [18, 20]])],
-    ["village", "Obce", ["village"], 9, REG, zl([[9, 11], [10, 14], [12, 17], [13, 19.5], [14, 22], [16, 24]])],
+    ["suburb", "Mestské časti", ["suburb"], 12, REG, zl([[12, 13.5], [13, 15.5], [14, 21], [18, 23]])],
+    ["village", "Obce", ["village"], TOWN_BOLD_Z, REG, zl([[10, 14], [12, 17], [13, 19.5], [14, 22], [16, 24]])],
     // sizes from the width of Mapy's labels beside ours, 1.2 to 1.5 times ours before
     // bold capitals tell towns from villages close up and cities at every zoom, as on Mapy.com
-    ["town", "Mestá", ["town"], 7, BOLD, zl([[7, 12], [9, 13.6], [10, 16.7], [11, 20], [12, 22], [13, 23], [14, 24]]), 13],
-    // Mapy sets a city at 14px up to z9, then at 27px from z10 on
-    ["city", "Veľké mestá", ["city"], 4, BOLD, zl([[4, 12], [9, 14], [10, 27], [13, 27]]), 0],
+    ["town", "Mestá", ["town"], 7, BOLD, zl([[7, 12.5], [9, 14.5], [10, 16.7], [11, 20], [12, 22], [13, 23], [14, 24]]), 13],
+    // far out Mapy sets a capital half again as large as another city, which is no capitals yet
+    ["city", "Veľké mestá", ["city"], 4, BOLD, ["interpolate", ["linear"], ["zoom"], 4, 12,
+      7, ["case", IS_CAPITAL, 18, 14.5], 8, ["case", IS_CAPITAL, 20.6, 15],
+      9, ["case", IS_CAPITAL, 20.6, 17], 10, 27], 0],
     ["state", "Kraje a regióny", ["state", "province"], 4, BOLD, zl([[4, 11], [8, 15]])],
     ["country", "Štáty", ["country"], 2, BOLD, zl([[2, 11], [6, 18]])]
   ];
   for (const [id, label, classes, mz, font, size, capsFrom] of places) {
     const caps = capsFrom === undefined ? {}
-      : { "text-transform": capsFrom ? ["step", ["zoom"], "none", capsFrom, "uppercase"] : "uppercase",
+      : { "text-transform": capsFrom ? ["step", ["zoom"], "none", capsFrom, "uppercase"]
+            : ["step", ["zoom"], ["case", IS_CAPITAL, "uppercase", "none"], TOWN_BOLD_Z, "uppercase"],
           "text-letter-spacing": 0.04 };
     add(
       {
@@ -7518,14 +7526,17 @@ export function buildStyle({
         filter: ["in", str("class"), ["literal", classes]],
         layout: {
           "text-field": nameExpr,
-          "text-font": id === "city" ? ["step", ["zoom"], ["literal", font], CITY_LIGHT_Z, ["literal", REG]] : font,
+          "text-font": id === "city" ? ["step", ["zoom"], ["literal", font], CITY_LIGHT_Z, ["literal", REG]]
+            : id === "town" ? ["step", ["zoom"], ["literal", REG], TOWN_BOLD_Z, ["literal", font]] : font,
           "text-size": size,
           "text-max-width": 9,
           ...caps,
           "symbol-sort-key": num("rank", 100)
         },
         paint: {
-          "text-color": c.placeText,
+          // a neighbourhood is as grey as a named field, as on Mapy
+          "text-color": id === "neighbourhood"
+            ? ["case", ["==", str("class"), "neighbourhood"], c.localityText, c.placeText] : c.placeText,
           "text-halo-color": c.textHalo,
           "text-halo-width": 1.6
         }

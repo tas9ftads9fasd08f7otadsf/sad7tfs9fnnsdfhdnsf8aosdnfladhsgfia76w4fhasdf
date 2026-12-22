@@ -28,7 +28,8 @@ const sizeAt = (id, zoom) => {
 const MAPY = {
   "place-town": { 11: 20, 12: 22, 13: 23, 14: 24 },
   "place-village": { 12: 17, 13: 19.5, 14: 22 },
-  "place-suburb": { 12: 13.5, 13: 15.5, 14: 18 }
+  // 753 Čierna Voda at Mapy's z15 is 1.17 times ours of 18
+  "place-suburb": { 12: 13.5, 13: 15.5, 14: 21 }
 };
 test("a town, village or suburb name is as large as on Mapy at z11–z14", () => {
   for (const [id, byZoom] of Object.entries(MAPY)) {
