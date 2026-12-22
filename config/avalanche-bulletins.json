@@ -160,6 +160,21 @@
       "api": ["https://api.avalanche.org/v2/public/products/map-layer"]
     },
     {
+      "id": "ca-avalanche-canada",
+      "name": "Avalanche Canada",
+      "provider": "Avalanche Canada",
+      "website": "https://avalanche.ca",
+      "licence": "Avalanche Canada, with written consent",
+      "countries": ["CA"],
+      "regions": ["CA"],
+      "primaryLanguage": "en",
+      "bulletins": [
+        {"language": "en", "format": "avcan-json", "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products"},
+        {"language": "fr", "format": "avcan-json", "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products"}
+      ],
+      "api": ["https://avcan-services-api.prod.avalanche.ca/forecasts/{lang}/products", "https://avcan-services-api.prod.avalanche.ca/forecasts/{lang}/areas"]
+    },
+    {
       "id": "nz-avalanche-advisory",
       "name": "NZ Avalanche Advisory",
       "provider": "Mountain Safety Council",

@@ -81,7 +81,7 @@ def parse(data, fmt=None, language=None):
 
 def follow(data, fmt, url, fetch):
     """What `fmt` parses of the document at `url`: itself, or what it leads to; None for nothing."""
-    step = pages.FOLLOW.get(fmt)
+    step = {**mapped.FOLLOW, **pages.FOLLOW}.get(fmt)
     if not step:
         return data
     try:

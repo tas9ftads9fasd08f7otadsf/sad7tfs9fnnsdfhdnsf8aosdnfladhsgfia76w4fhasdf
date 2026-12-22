@@ -29,7 +29,7 @@ import tarfile
 
 from collect import Fetcher, log
 from continents import UnknownCountry, continent_of, continents
-from mapped import NZAA_REGIONS, nac_region, nzaa_region
+from mapped import AVCAN_SUBREGIONS, NZAA_REGIONS, avcan_region, nac_region, nzaa_region
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # a region seen for the first time was drawn on a day we cannot know
@@ -109,10 +109,27 @@ def avalanche_net_nz(data):
     return found
 
 
+def avalanche_canada(data):
+    """Avalanche Canada's sub-regions, the parts its daily forecast areas are made of."""
+    root = json.loads(data)
+    items = root.get("features") if isinstance(root, dict) else None
+    found = {}
+    for item in items if isinstance(items, list) else []:
+        props = item.get("properties") if isinstance(item, dict) else None
+        rid = avcan_region(props.get("id")) if isinstance(props, dict) else None
+        geometry = multipolygon(item.get("geometry")) if rid else None
+        if geometry:
+            found[rid] = geometry
+    if not found:
+        raise RegionsError("no sub-region with an id and a polygon")
+    return found
+
+
 OUTLINES = {
     "GE": {"url": "https://avalanche.ge/api/v1/regions", "read": avalanche_ge},
     "US": {"url": "https://api.avalanche.org/v2/public/products/map-layer", "read": avalanche_org},
     "NZ": {"url": "https://www.avalanche.net.nz/api/region", "read": avalanche_net_nz},
+    "CA": {"url": AVCAN_SUBREGIONS, "read": avalanche_canada},
 }
 
 
