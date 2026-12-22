@@ -122,6 +122,8 @@ test("a route's name is tried every 170 to 230 px and may bend 90°", () => {
   const labels = trails.layers.filter((l) => /^trail-.*-label$/.test(l.id));
   assert.ok(labels.length >= 5);
   for (const l of labels) {
+    // 761 a downhill trail zigzags, so it is tried oftener and may bend further
+    if (l.id === "trail-mtb-label") continue;
     assert.equal(l.layout["text-max-angle"], 90, l.id);
     const spacing = l.layout["symbol-spacing"].filter((v) => typeof v === "number" && v > 100);
     assert.ok(spacing.every((v) => v <= 250), `${l.id} ${spacing}`);

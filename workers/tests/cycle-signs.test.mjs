@@ -65,7 +65,7 @@ test("748 without a colour the image is the bicycle alone", () => {
 });
 
 test("748 cycle routes are signed from Mapy's z14, upright; hiking is not", () => {
-  for (const id of ["trail-bicycle-mark", "trail-mtb-mark"]) {
+  for (const id of ["trail-bicycle-mark"]) {
     assert.deepEqual(layer(id).layout["icon-image"], CYCLE_SIGN_IMAGE);
     assert.equal(layer(id).layout["icon-rotation-alignment"], "viewport");
     assert.match(overrides, new RegExp(`"${id}": \\{\\s*"minzoom": 13\\b`));
