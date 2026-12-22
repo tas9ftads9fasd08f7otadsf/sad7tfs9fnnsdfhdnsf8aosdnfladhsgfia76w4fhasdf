@@ -1,0 +1,37 @@
+name: Probe · DGRE avalanche bulletin
+
+# throwaway: checks whether GitHub's runners reach DGRE's bulletin; closed unmerged
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/dgre-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Fetch DGRE's bulletin
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch
+        run: |
+          mkdir out
+          base=https://drdo.gov.in/drdo/sites/default/files/avalanche_warning_bulletin
+          urls=(https://drdo.gov.in/drdo/en/documents/avalanche-warning-bulletin
+            https://drdo.gov.in/drdo/en/website-policies)
+          for n in 0 1 2 3 4 5 6; do
+            urls+=("$base/DGRE_AWB_$(date -u -d "-$n day" +%d-%b-%Y).pdf")
+          done
+          urls+=("$base/DGRE_AWB_06-Oct-2025.pdf")
+          for url in "${urls[@]}"; do
+            name=$(basename "$url")
+            code=$(curl -sS -L -A "Mozilla/5.0" --max-time 60 -o "out/$name" -w "%{http_code}" "$url" || echo fail)
+            echo "$code $(stat -c %s "out/$name" 2>/dev/null || echo 0) $url" | tee -a out/status.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dgre
+          path: out
