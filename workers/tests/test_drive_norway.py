@@ -10,6 +10,14 @@ grid50 = worker("drive/grid50.py", name="drive_grid50")
 norway = worker("drive/norway.py", name="drive_norway")
 
 CELL = norway.cell_names()[0]
+# the 50 km cell each lies in, and whether it is a mountain one
+PLACES = (
+    ("galdhøpiggen", 4250000, 4200000, True),
+    ("lyngen", 5150000, 4700000, True),
+    ("lofoten", 5000000, 4450000, True),
+    ("oslo", 4050000, 4350000, False),
+    ("vardø", 5350000, 5100000, False),
+)
 BASE = "https://nedlasting.geonorge.no/hoydedata/DTM1"
 
 
@@ -66,8 +74,15 @@ class Norway(unittest.TestCase):
     def test_cells(self):
         # 762 each cell once, on the shared grid
         names = norway.cell_names()
-        self.assertEqual((len(names), len(set(names))), (246, 246))
+        self.assertEqual((len(names), len(set(names))), (154, 154))
         self.assertTrue(all(grid50.parse(n)[0] == "NO_DTM1" for n in names))
+
+    def test_only_mountains(self):
+        # 768 galdhøpiggen, the lyngen alps and lofoten are in; oslo and the varanger coast aren't
+        names = norway.cell_names()
+        for place, n, e, there in PLACES:
+            with self.subTest(place):
+                self.assertEqual(grid50.cell_name("NO_DTM1", n, e) in names, there)
 
     def test_tile_box(self):
         # 762 the corner is the real file's; the entry's id is no download and isn't taken

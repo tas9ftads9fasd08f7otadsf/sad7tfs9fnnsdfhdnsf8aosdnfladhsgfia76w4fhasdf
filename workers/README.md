@@ -1743,7 +1743,7 @@ Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
 | (Taliansko, bez regiónu) | – | `itdtm`: Trentino a Južné Tirolsko, 13 buniek 1 m v EPSG:3035 | `Italy/DTM 1 m grid` pod koreňom |
 | (Švajčiarsko, bez regiónu) | – | `alti3d`: swissALTI3D, 34 buniek 1 m v EPSG:3035 | `Switzerland/swissALTI3D 1 m grid` pod koreňom |
 | (Francúzsko, bez regiónu) | – | `lidarhd`: IGN LiDAR HD, 91 buniek (hory) 1 m v EPSG:3035 | `France/LiDAR HD 1 m grid` pod koreňom |
-| (Nórsko, bez regiónu) | – | `nodtm`: Kartverket DTM1, 246 buniek 1 m v EPSG:3035 | `Norway/DTM1 1 m grid` pod koreňom |
+| (Nórsko, bez regiónu) | – | `nodtm`: Kartverket DTM1, 154 buniek (hory) 1 m v EPSG:3035 | `Norway/DTM1 1 m grid` pod koreňom |
 
 `dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd` a `nodtm` sú mriežky, ktoré postaví
 *Data · LiDAR and aerial import to Drive*
@@ -1786,7 +1786,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Switzerland · swisstopo swissALTI3D → 1 m grid | 34 buniek 50 km v EPSG:3035, `CH_ALTI3D_CRS3035RES50000mN…E….tif`, z 0,5 m, voľne (© swisstopo), ~120 GB | `<koreň>/Switzerland/swissALTI3D 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | France mountains · IGN LiDAR HD → 1 m grid | 91 buniek 50 km v EPSG:3035, `FR_LIDARHD_CRS3035RES50000mN…E….tif`, z 0,5 m, Licence Ouverte 2.0, do ~450 GB | `<koreň>/France/LiDAR HD 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | France mountains · IGN BD ORTHO → 20 cm grid | 297 blokov 20 km (COG, JPEG, maska za hranicou) v 20 cm, EPSG:2154, Licence Ouverte 2.0, ~0,9 TB | `<koreň snímok>/France/BD ORTHO 20 cm/` | 1 blok na runner, `parallel` naraz |
-| Norway · Kartverket DTM1 → 1 m grid | 246 buniek 50 km v EPSG:3035, `NO_DTM1_CRS3035RES50000mN…E….tif`, CC BY 4.0, ~1 TB | `<koreň>/Norway/DTM1 1 m grid/` | 1 bunka na runner, `parallel` naraz |
+| Norway mountains · Kartverket DTM1 → 1 m grid | 154 buniek 50 km v EPSG:3035, `NO_DTM1_CRS3035RES50000mN…E….tif`, CC BY 4.0, ~650 GB | `<koreň>/Norway/DTM1 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1808,7 +1808,8 @@ v pôvodných 0,5 m (vlastný 1 m výstup IGN sa v strmom teréne líši v priem
 zoznam dlaždíc dáva WFS; snímky po 1 km. Za hranicou a morom IGN maľuje bielu,
 maskuje sa len biela od okraja štvorca, nech sneh ostane.
 
-Z Nórska terén DTM1 (2 033 dlaždíc 15 km, EPSG:25833) zo zoznamu Atom Geonorge. Letecké
+Z Nórska terén DTM1 (2 033 dlaždíc 15 km, EPSG:25833) zo zoznamu Atom Geonorge,
+zatiaľ len hory: bunky so zemou nad 1 000 m a tie, kam siaha lavínová oblasť (z 246). Letecké
 snímky (Norge i bilder) nie sú voľné, len pre partnerov Norge digitalt, preto zdroj nemajú.
 
 Z Talianska len dve provincie, ktoré dávajú celé územie na stiahnutie
