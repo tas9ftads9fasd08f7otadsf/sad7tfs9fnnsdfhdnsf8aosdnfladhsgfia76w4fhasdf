@@ -1273,9 +1273,12 @@ const polygonOnly = (filter) =>
   filter ? ["all", POLYGON_ONLY, filter] : POLYGON_ONLY;
 
 // untitled areas are Natura 2000 sites; buffer zones aren't reserves either
+// the tiles write a class in OSM's words or in lower case with underscores
+const PARK_CLASS = ["downcase", str("class")];
+const spellings = (cls) => [cls, cls.replaceAll("_", " ")];
 const PARK_MARKED = ["!", ["any",
   ["==", str("class"), "protected_area"],
-  ["in", "ochranné_pásmo", str("class")],
+  ...spellings("ochranné_pásmo").map((cls) => ["in", cls, PARK_CLASS]),
   ["in", "(external)", str("class")]]];
 // a named park is a point of interest in the tiles; its name, not a tree, marks it
 export const PARK_POINT_CLASSES = ["park", "garden"];
@@ -1289,7 +1292,11 @@ const PEDESTRIAN_STREET = ["all", ["==", str("class"), "path"], ["==", str("subc
 /** Spellings of protected landscape areas and national parks; the rest are reserves. */
 export const PARK_LANDSCAPE_CLASSES = ["national_park", "národný_park", "národní_park", "krajinná_oblasť",
   "krajinná_oblast", "park_narodowy", "park_krajobrazowy", "nationalpark"];
-const IS_LANDSCAPE = ["any", ...PARK_LANDSCAPE_CLASSES.map((cls) => ["in", cls, str("class")])];
+const IS_LANDSCAPE = ["any", ...PARK_LANDSCAPE_CLASSES.flatMap(spellings)
+  .map((cls) => ["in", cls, PARK_CLASS])];
+// Mapy names no wetland or bird area, which lie over the reserves; old towns aren't nature
+const PARK_UNNAMED = ["in", PARK_CLASS, ["literal", ["ramsar", "natura 2000", "historic",
+  ...spellings("pamiatková_rezervácia")]]];
 // 711 a straighter copy of a named border carries its name; the band keeps to the true line
 const NAME_LINE = ["has", "label"];
 const PARK_LANDSCAPE = ["all", PARK_MARKED, ["!", NAME_LINE], IS_LANDSCAPE];
@@ -6273,9 +6280,10 @@ export function buildStyle({
 
   // Slovak protection classes shortened as on the signs; buffer zones aren't named
   const parkPrefix = [
-    "match", str("class"),
-    "národná_prírodná_rezervácia", "NPR ", "prírodná_rezervácia", "PR ",
-    "národná_prírodná_pamiatka", "NPP ", "prírodná_pamiatka", "PP ", "chránený_areál", "CHA ",
+    "match", PARK_CLASS,
+    spellings("národná_prírodná_rezervácia"), "NPR ", spellings("prírodná_rezervácia"), "PR ",
+    spellings("národná_prírodná_pamiatka"), "NPP ", spellings("prírodná_pamiatka"), "PP ",
+    spellings("chránený_areál"), "CHA ",
     ""
   ];
   const CHKO_TITLE = "Chránená krajinná oblasť ";
@@ -6284,7 +6292,7 @@ export function buildStyle({
   const parkName = ["case",
     ["==", ["index-of", CHKO_TITLE, nameExpr], 0],
     ["concat", "CHKO ", ["slice", nameExpr, CHKO_TITLE.length]],
-    ["==", str("class"), "chránená_krajinná_oblasť"], ["concat", "CHKO ", nameExpr],
+    ["in", PARK_CLASS, ["literal", spellings("chránená_krajinná_oblasť")]], ["concat", "CHKO ", nameExpr],
     ["concat", parkPrefix, nameExpr]];
   // the areas the band layer names along their edge; area-borders.py reads the same titles
   const BAND_TITLES = [CHKO_TITLE, "CHKO ", "Chráněná krajinná oblast ", "Park Krajobrazowy "];
@@ -6296,7 +6304,7 @@ export function buildStyle({
       type: "symbol",
       "source-layer": "park",
       filter: ["all", ["in", ["geometry-type"], ["literal", [geometry, `Multi${geometry}`]]],
-        PARK_MARKED, only],
+        PARK_MARKED, ["!", PARK_UNNAMED], only],
       minzoom,
       ...(maxzoom ? { maxzoom } : {}),
       layout: {
@@ -6322,9 +6330,9 @@ export function buildStyle({
     ["popisky", geometry === "Point" ? "Názvy chránených území" : "Názvy chránených území (v ploche)",
       "text", { "text-color": "parkText", "text-halo-color": "textHalo" }]
   );
-  // one label point per area from afar; close up the area names itself, as on Mapy.com
+  // far out only a landscape area is named, by one point; reserves wait for Mapy's z14
   // 602 placed after stream names: Mapy keeps a stream's name where the reserve's would sit
-  parkLabel("park-name", 10, 13, "Point", ["any", PARK_ALONG_BAND, [">=", ["zoom"], 11]]);
+  parkLabel("park-name", 10, 13, "Point", PARK_ALONG_BAND);
   parkLabel("park-area-name", 13, null, "Polygon", ["!", PARK_ALONG_BAND]);
   // 711 Mapy writes a CHKO's name along its band; a label in its middle is rarely on screen
   add(

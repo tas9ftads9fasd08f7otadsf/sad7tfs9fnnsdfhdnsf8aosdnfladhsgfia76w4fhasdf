@@ -36,14 +36,15 @@ const FROM = [
   ["an airstrip", "aerodrome-label", 14, { class: "other", name: "Dubová" }],
   ["a river island", "place-islet", 11, { class: "island", rank: ISLET_RANK, name: "Sihoť" }],
   ["a CHKO", "park-name", 10, { class: "conservation", name: "Chránená krajinná oblasť Malé Karpaty" }],
-  ["a reserve", "park-name", 11, { class: "nature_reserve", name: "Roštún" }]
+  // 750 a reserve waits for its own area at z13
+  ["a reserve", "park-area-name", 13, { class: "nature_reserve", name: "Roštún" }, 3]
 ];
 
 // 744 our overview named caves, springs and airstrips Mapy leaves for closer up
 test("each kind of name starts at Mapy's zoom", { skip: !spec && NEEDS_SPEC }, () => {
-  for (const [what, id, from, properties] of FROM) {
-    assert.equal(shown(id, from, properties), true, `${what} at z${from}`);
-    assert.equal(shown(id, from - 0.1, properties), false, `${what} before z${from}`);
+  for (const [what, id, from, properties, type] of FROM) {
+    assert.equal(shown(id, from, properties, type), true, `${what} at z${from}`);
+    assert.equal(shown(id, from - 0.1, properties, type), false, `${what} before z${from}`);
   }
 });
 
