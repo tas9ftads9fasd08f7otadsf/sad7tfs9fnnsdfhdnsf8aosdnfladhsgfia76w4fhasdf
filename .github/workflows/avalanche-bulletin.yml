@@ -82,6 +82,7 @@ jobs:
           jq -r '.sources[] | "  \(.id): \(.status), languages \(.languages | join(", "))"' bulletin.json
           jq -r '.bulletins[] | "  \(.bulletinID[0:8]) \(.customData.RIKI.sourceID) \(.regions | length) regions, until \(.validTime.endTime)"' bulletin.json
           changed=false
+          whole=false
           # a continent's file may change or appear while bulletin.json stays the same
           for file in bulletin.json avalanche/*/bulletin.json; do
             [ -f "$file" ] || continue
@@ -92,8 +93,14 @@ jobs:
                 <(jq -S 'del(.generatedAt)' "$file") >/dev/null; then
               changed=true
               git diff --stat -- "$file"
+            else
+              continue
+            fi
+            if [ "$file" = bulletin.json ]; then
+              whole=true
             fi
           done
+          echo "whole=$whole" >> "$GITHUB_OUTPUT"
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
           if [ "$changed" = false ]; then
             echo "Only the time it was made changed – nothing to commit."
@@ -106,7 +113,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           message="Avalanche bulletin of $(jq -r .generatedAt bulletin.json)"
-          git add bulletin.json bulletins
+          if [ "${{ steps.diff.outputs.whole }}" != "true" ]; then
+            # continents alone: a bulletin.json that only changed its time stays out
+            git checkout -- bulletin.json 2>/dev/null || true
+            git checkout -- bulletins 2>/dev/null || true
+          fi
+          git add bulletin.json bulletins avalanche-regions
           for file in avalanche/*/bulletin.json; do
             if [ -f "$file" ]; then
               git add "$file"
