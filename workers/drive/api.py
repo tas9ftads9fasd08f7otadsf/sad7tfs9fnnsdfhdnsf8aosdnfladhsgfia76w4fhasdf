@@ -142,11 +142,13 @@ def api_call(creds, method, path, body=None, ctype="application/json", ok=(200, 
         head["Authorization"] = "Bearer " + creds.renew(None)
         status, data = request_json(method, API_HOST, path, raw, head)
     waits = 0
-    while limited(status, data) and waits < LIMIT_WAITS:
+    # only a read is repeated after a 5xx: a write may have gone through and would double the file
+    while (limited(status, data) or (method == "GET" and status >= 500)) and waits < LIMIT_WAITS:
         waits += 1
         # jitter, or jobs that met the limit together retry together
         wait = min(2.0 ** waits, 60.0) * random.uniform(1.0, 1.5)
-        print(f"  Drive limit on {path.split('?')[0]} – waiting {wait:.0f} s",
+        why = "limit" if limited(status, data) else f"answered {status}"
+        print(f"  Drive {why} on {path.split('?')[0]} – waiting {wait:.0f} s",
               file=sys.stderr, flush=True)
         time.sleep(wait)
         status, data = request_json(method, API_HOST, path, raw, head)

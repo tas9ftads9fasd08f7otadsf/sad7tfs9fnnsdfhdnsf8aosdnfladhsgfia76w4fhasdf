@@ -123,6 +123,29 @@ class RateLimit(unittest.TestCase):
             self.call([(403, {"error": {"errors": [{"reason": "forbidden"}]}})])
         self.sleep.assert_not_called()
 
+    def test_a_read_waits_out_an_internal_error(self):
+        # 770 one HTTP 500 at the sign-in check ended a French batch before it began
+        self.assertEqual(self.call([(500, {}), (503, {}), (200, {"id": "x"})]), {"id": "x"})
+        self.assertEqual(self.sleep.call_count, 2)
+
+    def test_a_read_gives_up_on_a_lasting_error(self):
+        # 770 the error is still said when it doesn't pass
+        with self.assertRaisesRegex(api.AuthError, "HTTP 500"):
+            self.call([(500, {})] * (api.LIMIT_WAITS + 1))
+
+    def test_a_write_isnt_repeated_after_an_internal_error(self):
+        # 770 the write may have gone through, and a second one would double the file
+        for method in ("POST", "PATCH", "DELETE"):
+            answers = [(500, {}), (200, {})]
+            with (
+                self.subTest(method),
+                mock.patch.object(api, "request_json", lambda *a, answers=answers, **kw: answers.pop(0)),
+                self.assertRaises(api.AuthError),
+            ):
+                api.api_call(self.creds, method, "/drive/v3/files")
+            self.assertEqual(len(answers), 1)
+        self.sleep.assert_not_called()
+
 
 class Hints(unittest.TestCase):
     def test_api_not_enabled_names_the_project(self):
