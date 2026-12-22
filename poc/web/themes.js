@@ -1865,6 +1865,11 @@ export const WATER_NAME_HA = [[0, 10000], [10, 300], [12, 40], [13, 0.5], [15, 0
 // tiles built without `area_ha` keep every name
 const WATER_BIG_ENOUGH = [">=", ["coalesce", ["get", "area_ha"], 1e9],
   ["step", ["zoom"], WATER_NAME_HA[0][1], ...WATER_NAME_HA.slice(1).flat()]];
+/** Metres from which a peak is drawn, per style zoom; Mapy leaves the lowland's knolls for close up. */
+export const PEAK_MIN_ELE = [[0, 300], [12, 230], [13, -500]];
+// a peak without a height keeps its name
+const PEAK_HIGH_ENOUGH = [">=", num("ele", 1e4),
+  ["step", ["zoom"], PEAK_MIN_ELE[0][1], ...PEAK_MIN_ELE.slice(1).flat()]];
 const RIVER_NAME_SIZE = [[10, 10], [13, 11], [18, 14]];
 
 /**
@@ -7220,7 +7225,7 @@ export function buildStyle({
       // `cliff` tu chýbal, takže každá hrana dostala trojuholníček vrcholu
       // 602 Mapy draws no bare peak; one with a height but no name keeps triangle and height
       filter: ["all", ["!", ["in", str("class"), ["literal", PEAK_LINE_CLASSES]]],
-        ["any", ["!=", nameExpr, ""], ["has", "ele"]]],
+        ["any", ["!=", nameExpr, ""], ["has", "ele"]], PEAK_HIGH_ENOUGH],
       layout: {
         "icon-image": [
           "case",
