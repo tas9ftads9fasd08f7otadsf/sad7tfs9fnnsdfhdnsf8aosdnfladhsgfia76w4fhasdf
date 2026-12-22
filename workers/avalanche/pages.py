@@ -262,6 +262,8 @@ JAN_AREAS = {
     "6": ("JP-JAN-SW-HOKKAIDO", "SW Hokkaido"),
     "7": ("JP-JAN-CENTRAL-HOKKAIDO", "Central Hokkaido"),
 }
+JAN_PROVIDER = "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)"
+JAN_CURRENT = "The danger rating posted is based on the current condition, not a forecast."
 JAN_LEVELS = {
     "Low": "low",
     "Moderate": "moderate",
@@ -327,12 +329,20 @@ def jan(data, language):
     start = local(found["time"], "Asia/Tokyo", "%Y/%m/%d %H:%M")
     if not start:
         raise MappingError(f"no JAN publication time in {found['time']!r}")
-    # JAN's rules end a level at 22:00 of the day it is issued
-    end = local(f"{found['time'][:10]} 22:00", "Asia/Tokyo", "%Y/%m/%d %H:%M")
+    # JAN's rules end a level at 22:00 of the day it is issued, so a later issue is born expired
+    end = max(start, local(f"{found['time'][:10]} 22:00", "Asia/Tokyo", "%Y/%m/%d %H:%M"))
     disclaimer = re.search(r"The danger rating posted is based on[^<]*", page)
     confidence, notes = _jan_confidence(page)
     own = {"bands": levels, "confidence": confidence, "notes": notes, "url": found["url"]}
     custom = {"JAN": {k: v for k, v in own.items() if v}}
+    custom["RIKI"] = {"provider": {"name": JAN_PROVIDER, "website": found["url"]}}
+    # the app draws no link from the source, so the text the card shows carries it
+    notice = (
+        f"{text(disclaimer.group(0)) if disclaimer else JAN_CURRENT}\n"
+        "Not for use inside ski resorts.\n"
+        f"Issued {found['time']} JST, valid until 22:00 JST the same day.\n"
+        f"{JAN_PROVIDER}: {found['url']}"
+    )
     picture = re.search(r"<img[^>]*src=\"(https://data\.nadare\.jp/rails/active_storage/[^\"]+\.png)\"", page)
     if picture:
         photo = {"url": picture.group(1), "copyright": "Japan Avalanche Network", "locationName": name}
@@ -340,10 +350,10 @@ def jan(data, language):
     bulletin = {
         "bulletinID": f"jan-{found['id']}",
         "publicationTime": start,
-        "validTime": valid(start, end if end > start else None),
+        "validTime": valid(start, end),
         "regions": [region(rid, name)],
         "dangerRatings": _bands(levels),
-        "highlights": text(disclaimer.group(0)) if disclaimer else None,
+        "highlights": notice,
         "avalancheProblems": problems,
         "travelAdvisory": advice,
         "customData": custom,

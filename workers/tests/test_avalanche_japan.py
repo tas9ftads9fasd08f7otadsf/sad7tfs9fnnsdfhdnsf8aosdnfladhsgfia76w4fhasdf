@@ -97,11 +97,26 @@ class Bulletin(unittest.TestCase):
         self.assertEqual(b["customData"]["JAN"]["confidence"]["alpine"], "Fair")
         self.assertIn("not a forecast", b["highlights"])
 
-    def test_issued_after_22_lasts_a_day(self):
-        # 758 no end before its own start
-        listed = raw("jan-list-6").replace(b"2026/12/22 07:00", b"2026/12/22 23:00")
-        (b,) = read(listed)
-        self.assertEqual(b["validTime"]["endTime"], "2026-12-23T14:00:00Z")
+    def test_issued_at_or_after_22_is_born_expired(self):
+        # 771 22:00 ends the issue day, never the next one
+        for hour, start in (("22:00", "2026-12-22T13:00:00Z"), ("23:00", "2026-12-22T14:00:00Z")):
+            listed = raw("jan-list-6").replace(b"2026/12/22 07:00", f"2026/12/22 {hour}".encode())
+            with self.subTest(hour=hour):
+                self.assertEqual(read(listed)[0]["validTime"], {"startTime": start, "endTime": start})
+
+    def test_notice_and_link(self):
+        # 771 the card's text says what JAN asks, with the bulletin's own page
+        url = "https://data.nadare.jp/avalanche_informations/11563?locale=en"
+        (b,) = read()
+        for said in (pages.JAN_CURRENT, "Not for use inside ski resorts.", "Issued 2026/12/22 07:00 JST", url):
+            self.assertIn(said, b["highlights"])
+        self.assertIn("valid until 22:00 JST", b["highlights"])
+        self.assertEqual(b["customData"]["RIKI"]["provider"], {"name": pages.JAN_PROVIDER, "website": url})
+
+    def test_notice_without_jans_sentence(self):
+        # 771 the notice stands where the page drops its disclaimer
+        (b,) = read(page=page_with("The danger rating posted is based on", "Posted on"))
+        self.assertTrue(b["highlights"].startswith(pages.JAN_CURRENT))
 
     def test_level_words(self):
         # 758 every word of JAN's scale, and an unknown one fails
@@ -185,12 +200,11 @@ class Bulletin(unittest.TestCase):
 
 class Collected(unittest.TestCase):
     def config(self, **changed):
-        source = {k: v for k, v in configured().items() if k != "awaits"} | changed
-        return {"settings": {"season": ["11-01", "05-31"]}, "sources": [source]}
+        return {"settings": {"season": ["11-01", "05-31"]}, "sources": [configured() | changed]}
 
-    def build(self, config, answers):
+    def build(self, config, answers, now="2026-12-22T09:00:00Z", previous=None):
         with redirect_stdout(io.StringIO()) as log, mock.patch.object(collect.time, "sleep") as sleep:
-            doc, _ = collect.build(config, answers, now="2026-12-22T09:00:00Z")
+            doc, _ = collect.build(config, answers, previous, now=now)
         return doc, log.getvalue(), sleep
 
     def answers(self, url):
@@ -219,11 +233,62 @@ class Collected(unittest.TestCase):
         self.assertEqual(doc["sources"][0]["status"], "failed")
         self.assertIn("no JAN bulletin table", doc["sources"][0]["documents"][0]["error"])
 
-    def test_not_fetched_while_permission_is_awaited(self):
-        # 758 as configured: not one request to JAN, nothing of theirs published
-        doc, log, _ = self.build({"settings": {}, "sources": [configured()]}, self.fail)
+    def test_full_bulletin_in_the_standard_format(self):
+        # 771 as configured: levels, texts, problems and picture, named and linked like any other
+        doc, _, _ = self.build({"settings": {}, "sources": [configured()]}, self.answers)
+        (b,) = doc["bulletins"]
+        url = "https://data.nadare.jp/avalanche_informations/11563?locale=en"
+        self.assertEqual(b["source"]["provider"], {"name": pages.JAN_PROVIDER, "website": url})
+        self.assertEqual(configured()["provider"], pages.JAN_PROVIDER)
+        self.assertEqual(b["customData"]["RIKI"], {"sourceID": "jp-jan"})
+        self.assertEqual(b["publicationTime"], "2026-12-21T22:00:00Z")
+        self.assertEqual(b["validTime"]["endTime"], "2026-12-22T13:00:00Z")
+        self.assertEqual([r["mainValue"] for r in b["dangerRatings"]], ["considerable", "moderate"])
+        self.assertEqual(len(b["customData"]["JAN"]["bands"]), 3)
+        for key in ("travelAdvisory", "avalancheActivity", "snowpackStructure", "weatherForecast"):
+            self.assertTrue(b[key]["comment"], key)
+        self.assertEqual(len(b["avalancheProblems"]), 3)
+        self.assertEqual(len(b["customData"]["ALBINA"]["bulletinPhotos"]), 1)
+
+    def test_no_rating_band_stays_no_rating(self):
+        # 771 one unrated band is told as such, never as a level
+        listed = raw("jan-list-6").replace(b'alt="Moderate"', b'alt="No rating"')
+
+        def answers(url):
+            return listed if "area_id=6&" in url else self.answers(url)
+
+        (b,) = self.build(self.config(), answers)[0]["bulletins"]
+        self.assertEqual(b["customData"]["JAN"]["bands"]["below_treeline"], "no_rating")
+        self.assertEqual(b["dangerRatings"][1]["mainValue"], "no_rating")
+
+    def test_stays_after_22_until_the_next_one(self):
+        # 771 ended at 22:00 JST, still published at the season's run hours with its own end
+        previous = None
+        for now in ("12-22T13:00:00", "12-22T14:15:00", "12-22T18:15:00", "12-22T22:00:00", "12-23T18:15:00"):
+            with self.subTest(now=now):
+                previous, _, _ = self.build(self.config(), self.answers, f"2026-{now}Z", previous)
+                (b,) = previous["bulletins"]
+                self.assertEqual(b["validTime"]["endTime"], "2026-12-22T13:00:00Z")
+                self.assertEqual(len(collect.by_continent(previous)[0]["asia"]["bulletins"]), 1)
+
+    def test_next_morning_replaces_it(self):
+        # 771
+        listed = raw("jan-list-6").replace(b"2026/12/22 07:00", b"2026/12/23 07:00")
+
+        def answers(url):
+            return listed if "area_id=6&" in url else self.answers(url)
+
+        previous, _, _ = self.build(self.config(), self.answers)
+        doc, _, _ = self.build(self.config(), answers, "2026-12-22T22:15:00Z", previous)
+        (b,) = doc["bulletins"]
+        self.assertEqual(b["publicationTime"], "2026-12-22T22:00:00Z")
+
+    def test_a_source_awaiting_permission_is_not_fetched(self):
+        # 771 not one request, nothing of theirs published
+        fake = {"id": "xx-fake", "awaits": "a permission", "bulletins": [{"language": "en", "url": "https://x"}]}
+        doc, log, _ = self.build({"settings": {}, "sources": [fake]}, self.fail)
         self.assertEqual((doc["sources"], doc["bulletins"]), ([], []))
-        self.assertIn("awaits JAN's written permission", log)
+        self.assertIn("xx-fake: left out, awaits a permission", log)
 
 
 class Configured(unittest.TestCase):

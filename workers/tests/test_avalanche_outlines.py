@@ -123,8 +123,8 @@ class Merging(unittest.TestCase):
         self.assertEqual(found["europe"]["providers"][0]["licence"], "CC BY 4.0")
 
     def test_a_source_awaiting_permission_is_not_offered(self):
-        # 757 JAN is configured but switched off: neither its country, itself nor its continent
-        jan = {"provider": "JAN", "countries": ["JP"], "awaits": "JAN's written permission"}
+        # 757 a source switched off: neither its country, itself nor its continent
+        jan = {"provider": "JAN", "countries": ["JP"], "awaits": "a permission"}
         self.assertEqual(regions.served(SOURCES + [jan]), regions.served(SOURCES))
         ge = {"provider": "Avalanche Georgia", "countries": ["GE"]}
         asia = regions.served([ge, jan])["asia"]
