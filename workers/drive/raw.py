@@ -40,6 +40,7 @@ czech = load("drive_czech", "czech.py")
 poland = load("drive_poland", "poland.py")
 italy = load("drive_italy", "italy.py")
 swiss = load("drive_swiss", "swiss.py")
+southtyrol = load("drive_southtyrol", "southtyrol.py")
 france = load("drive_france", "france.py")
 norway = load("drive_norway", "norway.py")
 
@@ -193,6 +194,19 @@ SOURCES = (
         "swisstopo SWISSIMAGE at 20 cm, the newest flight of each 1 km tile, 20 km blocks, EPSG:2056, "
         "free (© swisstopo)",
         build=swiss.build_block,
+        kind="aerial",
+    ),
+    Source(
+        "south-tyrol-aerial",
+        "Italy · South Tyrol orthophoto 2023 → 20 cm grid",
+        "Italy",
+        ("South Tyrol orthophoto 2023 20 cm",),
+        southtyrol.block_files,
+        4_000_000_000,
+        80_000_000_000,
+        "Orthofoto 2023 of the Provincia autonoma di Bolzano at 20 cm, 20 km blocks, EPSG:25832, "
+        "open data (CC0 1.0 on its portal, CC BY 4.0 in its metadata)",
+        build=southtyrol.build_block,
         kind="aerial",
     ),
     Source(
