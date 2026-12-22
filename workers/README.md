@@ -3323,18 +3323,23 @@ Québec). Platí stupeň prvého dňa: nad hranicou lesa `alp`, pod ňou vyšš�
 tri v `customData.AVCAN.bands` s istotou predpovede (`confidence`); `norating` a `earlyseason`
 sú `no_rating`.
 
-Japonsko má zdroj `jp-jan` (`jan-html`, Japan Avalanche Network), **vypnutý**: `awaits` v
-configu znamená, že `collect.py` zdroj nesťahuje ani nezverejní, kým JAN nedá písomný súhlas
-([pravidlá ich API](https://nadare.jp/snow/avalanche_information.html#api) dovoľujú po schválení
-len stupeň, dátum a odkaz, nie texty, problémy ani obrázky). Po súhlase sa riadok zmaže a
-bulletin sa upraví podľa neho. Zoznam `data.nadare.jp/avalanche_informations?area_id=` každej
+Japonsko má zdroj `jp-jan` (`jan-html`, Japan Avalanche Network). skifahrer 2026-12-22 potvrdil
+súhlas JAN s celým bulletinom (texty, problémy aj obrázok) aj s jeho zobrazením po 22:00;
+[verejné pravidlá ich API](https://nadare.jp/snow/avalanche_information.html#api) bez súhlasu
+dovoľujú len stupeň, dátum a odkaz. Zoznam `data.nadare.jp/avalanche_informations?area_id=` každej
 zo šiestich oblastí dá najnovší riadok (čas, tri stupne ALP, TL, BTL) a ten sa prečíta spolu
 so stránkou bulletinu (`pages.FOLLOW`); `crawlDelaySeconds` drží `Crawl-delay: 1` z ich
-`robots.txt`. Platí do 22:00 japonského času dňa vydania. CAAML má dve pásma (nad hranicou lesa
-vyšší z ALP a TL, pod ňou BTL), všetky tri sú v `customData.JAN.bands`. Problémy, expozície,
-pravdepodobnosť a veľkosť sa čítajú z mien obrázkov. Obrysy
+`robots.txt`. Platí do 22:00 japonského času dňa vydania (vydaný po 22:00 sa rodí skončený);
+skončený ostáva zverejnený ako pri iných zdrojoch a appka ho kreslí sivý ako `Expired`.
+`highlights` nesie upozornenia (stav, nie predpoveď; neplatí v lyžiarskych strediskách), čas
+vydania a odkaz na stránku bulletinu, ten je aj v `source.provider.website`. CAAML má dve pásma
+(nad hranicou lesa vyšší z ALP a TL, pod ňou BTL), všetky tri sú v `customData.JAN.bands`, z nich
+ich kreslí appka. Problémy, expozície, pravdepodobnosť a veľkosť sa čítajú z mien obrázkov. Obrysy
 `avalanche-regions/JP_micro-regions.geojson.json` sú obkreslené ručne z máp oblastí JAN
 (presnosť asi 1 km), región `JP-JAN-<OBLASŤ>`. JAN hodnotí stav, nepredpovedá.
+
+`awaits` pri zdroji v configu je pre služby, ktorým súhlas chýba: `collect.py` taký zdroj
+nesťahuje ani nezverejní a `regions.py` ho neponúkne v indexe kontinentov.
 
 Island číta zdroj `is-imo` (`imo-json`) z neopísaného JSON za webom IMO,
 `vedur.is/api/avalanche/forecast/timeline/?lang={is,en}` (XML z `xmlweather.vedur.is` stojí od
