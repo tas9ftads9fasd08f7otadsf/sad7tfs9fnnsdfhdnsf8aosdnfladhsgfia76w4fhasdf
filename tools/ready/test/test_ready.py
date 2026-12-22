@@ -376,6 +376,63 @@ class MergeTests(unittest.TestCase):
         self.assertIn("fatal: not a valid object name", branch.merge_faults("master")[0])
 
 
+class ImportedHistoryTests(unittest.TestCase):
+    """53 commits a history merge brings in are not judged as the branch's own."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.root = self.dir.name
+        self.saved = core.ROOT
+        core.ROOT = self.root
+        self.git("init", "-q", "-b", "master")
+        self.commit("chore: 1 start")
+        self.git("update-ref", "refs/remotes/origin/master", "HEAD")
+        self.git("checkout", "-q", "-b", "plan/move")
+        self.commit("chore: book ticket")
+
+    def tearDown(self):
+        core.ROOT = self.saved
+        self.dir.cleanup()
+
+    def git(self, *args, author=BY):
+        name, email = author.rstrip(">").split(" <")
+        env = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": name,
+            "GIT_AUTHOR_EMAIL": email,
+            "GIT_COMMITTER_NAME": name,
+            "GIT_COMMITTER_EMAIL": email,
+        }
+        subprocess.run(["git", "-C", self.root, *args], check=True, env=env, capture_output=True)
+
+    def commit(self, subject, author=BY):
+        self.git("commit", "-q", "--allow-empty", "-m", subject, author=author)
+
+    def merge_history(self, start):
+        self.git("checkout", "-q", *start)
+        self.commit("old words", author="Someone <a@b.c>")
+        self.git("checkout", "-q", "plan/move")
+        self.git("merge", "-q", "--no-ff", "--allow-unrelated-histories", "-m", "chore: 1 import", "other")
+
+    def subjects(self):
+        return [entry[0] for entry in branch.commits_on_branch("master")]
+
+    def test_an_unrelated_history_is_left_out(self):
+        self.merge_history(["--orphan", "other"])
+        self.assertEqual(sorted(self.subjects()), ["chore: 1 import", "chore: book ticket"])
+        self.assertEqual(branch.commit_faults(branch.commits_on_branch("master")), [])
+
+    def test_a_branch_of_the_default_one_is_still_judged(self):
+        self.merge_history(["-b", "other", "master"])
+        self.assertIn("old words", self.subjects())
+        self.assertEqual(len(branch.commit_faults(branch.commits_on_branch("master"))), 2)
+
+    def test_a_commit_of_ones_own_after_the_import_is_judged(self):
+        self.merge_history(["--orphan", "other"])
+        self.commit("bad words")
+        self.assertEqual(len(branch.commit_faults(branch.commits_on_branch("master"))), 1)
+
+
 class MergeGuardTests(unittest.TestCase):
     """4066 a long check asks again whether the branch merges before it starts."""
 
