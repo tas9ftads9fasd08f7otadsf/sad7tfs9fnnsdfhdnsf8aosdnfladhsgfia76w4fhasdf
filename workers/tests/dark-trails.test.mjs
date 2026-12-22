@@ -34,5 +34,6 @@ test("the night bicycle and MTB trails take the toned-down palette", () => {
   });
   const colour = (id) => style.layers.find((l) => l.id === id)?.paint["line-color"];
   assert.equal(colour("trail-bicycle"), THEMES.tmava.trailCycling);
-  assert.equal(colour("trail-mtb"), THEMES.tmava.trailMtb);
+  // 761 a route's own colour, the palette's toned one without it
+  assert.ok(JSON.stringify(colour("trail-mtb")).includes(THEMES.tmava.trailMtb));
 });

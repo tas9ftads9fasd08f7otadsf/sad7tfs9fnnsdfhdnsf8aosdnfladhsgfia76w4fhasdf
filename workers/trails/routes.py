@@ -7,6 +7,7 @@ way's own OSM direction (`orient_ways`), sharp turns eased (`ease_corners`).
     python3 workers/trails/routes.py --pbf=data/trails.osm.pbf \\
         --out=data/trails.geojson --stats=trail-stats.txt
 """
+
 import argparse
 import json
 import math
@@ -42,8 +43,7 @@ ROUTE_TYPES = {
 }
 
 # lane order – walking marks nearest the way
-ROUTE_ORDER = {"hiking": 0, "ferrata": 1, "bicycle": 2, "mtb": 3, "ski": 4,
-               "horse": 5}
+ROUTE_ORDER = {"hiking": 0, "ferrata": 1, "bicycle": 2, "mtb": 3, "ski": 4, "horse": 5}
 
 # kinds drawn in their own colour, not the route's (`TRAIL_KIND_COLOURED` in the style)
 KIND_COLOURED = {"bicycle"}
@@ -51,23 +51,40 @@ KIND_COLOURED = {"bicycle"}
 ARROWED = {"bicycle", "mtb"}
 
 # wheeled routes on the other side than walking ones; +1 right of the line, −1 left
-SIDE_BY_ROUTE = {"hiking": 1, "ferrata": 1, "ski": 1, "horse": 1,
-                 "bicycle": -1, "mtb": -1}
+SIDE_BY_ROUTE = {"hiking": 1, "ferrata": 1, "ski": 1, "horse": 1, "bicycle": -1, "mtb": -1}
 
 # a road is drawn much wider than a path, so the style keeps an offset for each
 PATH_HIGHWAYS = {
-    "path", "footway", "bridleway", "steps", "track", "cycleway", "corridor",
+    "path",
+    "footway",
+    "bridleway",
+    "steps",
+    "track",
+    "cycleway",
+    "corridor",
 }
 
 
 def way_class(tags):
     """What the route runs on: `path` (footpath, forest track) or `road`."""
-    return "path" if (tags.get("highway") or "").strip().lower() \
-        in PATH_HIGHWAYS else "road"
+    return "path" if (tags.get("highway") or "").strip().lower() in PATH_HIGHWAYS else "road"
 
 
-UNPAVED = {"unpaved", "gravel", "fine_gravel", "compacted", "ground", "dirt", "earth",
-           "grass", "sand", "mud", "pebblestone", "rock", "woodchips"}
+UNPAVED = {
+    "unpaved",
+    "gravel",
+    "fine_gravel",
+    "compacted",
+    "ground",
+    "dirt",
+    "earth",
+    "grass",
+    "sand",
+    "mud",
+    "pebblestone",
+    "rock",
+    "woodchips",
+}
 
 
 def on_cycleway(tags):
@@ -79,6 +96,7 @@ def on_cycleway(tags):
     if surface in UNPAVED:
         return False
     return highway == "cycleway" or (highway in {"path", "footway"} and bicycle == "designated")
+
 
 def one_way(tags):
     """1 where bikes ride the way as drawn, -1 against it, 0 where both ways."""
@@ -96,16 +114,14 @@ CUT_M = 2.0
 MIN_STEP_M = 0.2
 
 
-def ease_corners(coords, above_deg=EASE_ABOVE_DEG, max_turn_deg=MAX_TURN_DEG,
-                 cut_m=CUT_M):
+def ease_corners(coords, above_deg=EASE_ABOVE_DEG, max_turn_deg=MAX_TURN_DEG, cut_m=CUT_M):
     """Rounds turns sharper than `above_deg` in metres; ends stay put. `(points, count)`."""
     if len(coords) < 3:
         return coords, 0
     lat_mid = sum(c[1] for c in coords) / len(coords)
     mx = 111320.0 * math.cos(math.radians(lat_mid))
     my = 110540.0
-    pts = [((lon - coords[0][0]) * mx, (lat - coords[0][1]) * my)
-           for lon, lat in coords]
+    pts = [((lon - coords[0][0]) * mx, (lat - coords[0][1]) * my) for lon, lat in coords]
     max_turn = math.radians(max_turn_deg)
     above = math.radians(above_deg)
 
@@ -132,8 +148,7 @@ def ease_corners(coords, above_deg=EASE_ABOVE_DEG, max_turn_deg=MAX_TURN_DEG,
         for k in range(1, n):
             t = k / n
             s = 1 - t
-            out.append((s * s * a[0] + 2 * s * t * x + t * t * b[0],
-                        s * s * a[1] + 2 * s * t * y + t * t * b[1]))
+            out.append((s * s * a[0] + 2 * s * t * x + t * t * b[0], s * s * a[1] + 2 * s * t * y + t * t * b[1]))
         out.append(b)
     out.append(pts[-1])
 
@@ -142,23 +157,31 @@ def ease_corners(coords, above_deg=EASE_ABOVE_DEG, max_turn_deg=MAX_TURN_DEG,
     res = []
     for j, (x, y) in enumerate(out):
         last = j == len(out) - 1
-        if res and not last and \
-                math.hypot(x - res[-1][1], y - res[-1][2]) < MIN_STEP_M:
+        if res and not last and math.hypot(x - res[-1][1], y - res[-1][2]) < MIN_STEP_M:
             continue
         if j == 0:
             res.append((list(coords[0]), x, y))
         elif last:
             res.append((list(coords[-1]), x, y))
         else:
-            res.append(([round(lon0 + x / mx, 7),
-                         round(lat0 + y / my, 7)], x, y))
+            res.append(([round(lon0 + x / mx, 7), round(lat0 + y / my, 7)], x, y))
     return [ll for ll, _, _ in res], eased
 
 
 # member roles that aren't the route itself
 SKIP_ROLES = {
-    "guidepost", "marker", "sign", "signpost", "stop", "platform",
-    "site", "label", "map", "fixme", "shelter", "info",
+    "guidepost",
+    "marker",
+    "sign",
+    "signpost",
+    "stop",
+    "platform",
+    "site",
+    "label",
+    "map",
+    "fixme",
+    "shelter",
+    "info",
 }
 
 # routes that don't exist yet stay out
@@ -354,10 +377,7 @@ class Ways(osmium.SimpleHandler):
         for info, (side, idx, lane) in zip(lanes, self.lane_slots(lanes)):
             self.by_type[info["route"]] += 1
             self.by_colour[info["colour"] or "no colour"] += 1
-            self.by_mark[
-                f'{info["mark_bg"]}-{info["mark_fg"]}-{info["mark"]}'
-                if info["mark"] else "no mark"
-            ] += 1
+            self.by_mark[f"{info['mark_bg']}-{info['mark_fg']}-{info['mark']}" if info["mark"] else "no mark"] += 1
             self.by_tier[info["tier"]] += 1
             if info["name"]:
                 self.named.add(info["rel"])
@@ -378,8 +398,7 @@ class Ways(osmium.SimpleHandler):
                 props["cycleway"] = 1
             if oneway and info["route"] in ARROWED:
                 props["oneway"] = oneway
-            for key in ("colour", "hex", "network", "name", "ref",
-                        "mark", "mark_bg", "mark_fg"):
+            for key in ("colour", "hex", "network", "name", "ref", "mark", "mark_bg", "mark_fg"):
                 if info[key]:
                     props[key] = info[key]
             self.write(coords, props)
@@ -396,8 +415,7 @@ class Ways(osmium.SimpleHandler):
             edu = info.get("edu", False)
             # cycle routes are one magenta on Mapy, so they share a lane whatever their colour
             coloured = (info["colour"] or info["hex"]) and info["route"] not in KIND_COLOURED
-            key = (side, info["colour"], info["hex"], edu) if coloured \
-                else (side, "", info["route"], edu)
+            key = (side, info["colour"], info["hex"], edu) if coloured else (side, "", info["route"], edu)
             if key not in shared:
                 shared[key] = sum(1 for k in shared if k[0] == side)
             # lanes are numbered per side
@@ -410,16 +428,14 @@ class Ways(osmium.SimpleHandler):
         """Lane order from route properties only; a parent and its part collapse into one."""
         seen = {}
         for info in routes:
-            key = (info["route"], info["colour"], info["hex"],
-                   info["ref"] or info["name"])
+            key = (info["route"], info["colour"], info["hex"], info["ref"] or info["name"])
             # of equal routes keep the named one
             old = seen.get(key)
             if old is None or (not old["name"] and info["name"]):
                 seen[key] = info
         # a colourless route (E8) is walked on the marks of the route beside it
         marked = {i["route"] for i in seen.values() if i["colour"] or i["hex"]}
-        kept = [i for i in seen.values()
-                if i["colour"] or i["hex"] or i["route"] not in marked]
+        kept = [i for i in seen.values() if i["colour"] or i["hex"] or i["route"] not in marked]
         return sorted(
             kept,
             key=lambda i: (
@@ -438,9 +454,10 @@ class Ways(osmium.SimpleHandler):
         """Features are written as they go – a whole region would not fit in memory."""
         self.out.write("," if self.features else "")
         json.dump(
-            {"type": "Feature", "properties": props,
-             "geometry": {"type": "LineString", "coordinates": coords}},
-            self.out, ensure_ascii=False, separators=(",", ":"),
+            {"type": "Feature", "properties": props, "geometry": {"type": "LineString", "coordinates": coords}},
+            self.out,
+            ensure_ascii=False,
+            separators=(",", ":"),
         )
         self.out.write("\n")
 
@@ -465,24 +482,23 @@ def main():
         print(f"    skipped relations (other kind or state): {top}")
 
     if not routes.routes:
-        print("::warning::This area has no marked trail – "
-              "the map goes without them.")
+        print("::warning::This area has no marked trail – the map goes without them.")
 
     # cheap: end nodes only
     print("2/3 – who neighbours whom (lane direction) …", flush=True)
     ends = Ends(routes.by_way)
     ends.apply_file(args.pbf)
     flipped, conflicts, chains = orient_ways(ends.ends, ends.sizes, FOLLOW_CHAINS)
-    print(f"    {len(ends.ends)} ways in {chains} chains, "
-          f"{len(flipped)} reversed")
+    print(f"    {len(ends.ends)} ways in {chains} chains, {len(flipped)} reversed")
     # with chains never zero, but a jump means the orientation broke
     pct = 100.0 * conflicts / max(1, len(ends.ends))
-    print(f"    places where a lane still switches side: {conflicts} "
-          f"({pct:.1f} % of ways)")
+    print(f"    places where a lane still switches side: {conflicts} ({pct:.1f} % of ways)")
     if FOLLOW_CHAINS and pct > 5:
-        print("::warning::Trail lanes switch side on "
-              f"{pct:.0f} % of ways – that's a lot. See `orient_ways` in "
-              "workers/trails/routes.py; it should be under 5 %.")
+        print(
+            "::warning::Trail lanes switch side on "
+            f"{pct:.0f} % of ways – that's a lot. See `orient_ways` in "
+            "workers/trails/routes.py; it should be under 5 %."
+        )
 
     print("3/3 – assembling way geometry …", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
@@ -494,29 +510,35 @@ def main():
         fh.write("]}\n")
 
     size_mb = os.path.getsize(args.out) / 1048576
-    print(f"✓ {args.out}: {ways.features} sections on {ways.ways} ways "
-          f"({size_mb:.1f} MB)")
+    print(f"✓ {args.out}: {ways.features} sections on {ways.ways} ways ({size_mb:.1f} MB)")
     if ways.no_geometry:
-        print(f"::warning::{ways.no_geometry} ways have no coordinates in the PBF "
-              "(member outside the area) – those sections won't be in the map.")
+        print(
+            f"::warning::{ways.no_geometry} ways have no coordinates in the PBF "
+            "(member outside the area) – those sections won't be in the map."
+        )
     order = sorted(ways.by_type.items(), key=lambda kv: -kv[1])
     print("  kinds:   " + ", ".join(f"{k} {v}" for k, v in order))
     print("  colours: " + ", ".join(f"{k} {v}" for k, v in ways.by_colour.most_common()))
-    print("  marks:   " + ", ".join(
-        f"{k} {v}" for k, v in ways.by_mark.most_common(8))
-        + "  (base-colour-shape; “no mark” draws the route kind icon)")
+    print(
+        "  marks:   "
+        + ", ".join(f"{k} {v}" for k, v in ways.by_mark.most_common(8))
+        + "  (base-colour-shape; “no mark” draws the route kind icon)"
+    )
     print("  networks: " + ", ".join(f"{k} {v}" for k, v in ways.by_tier.most_common()))
-    print("  run on:  " + ", ".join(
-        f"{k} {v}" for k, v in ways.by_way_class.most_common())
+    print(
+        "  run on:  "
+        + ", ".join(f"{k} {v}" for k, v in ways.by_way_class.most_common())
         + "  (`path` = footpath and forest track, `road` = the rest; the style "
-          "picks the lane offset by it)")
+        "picks the lane offset by it)"
+    )
     multi = sum(n for lanes, n in ways.lanes.items() if lanes > 1)
-    print(f"  ways with more than one route: {multi} "
-          f"(most at once: {max(ways.lanes, default=0)})")
+    print(f"  ways with more than one route: {multi} (most at once: {max(ways.lanes, default=0)})")
     grew = 100.0 * (ways.points_out - ways.points_in) / max(1, ways.points_in)
-    print(f"  turns above {EASE_ABOVE_DEG:.0f}° split: {ways.eased} "
-          f"(points {ways.points_in} → {ways.points_out}, {grew:+.1f} %) – above "
-          "them a `miter` join can't stitch the lane and it narrows in the bend")
+    print(
+        f"  turns above {EASE_ABOVE_DEG:.0f}° split: {ways.eased} "
+        f"(points {ways.points_in} → {ways.points_out}, {grew:+.1f} %) – above "
+        "them a `miter` join can't stitch the lane and it narrows in the bend"
+    )
 
     if args.stats:
         with open(args.stats, "w", encoding="utf-8") as fh:
@@ -534,8 +556,7 @@ def main():
             for key, count in ways.by_tier.items():
                 fh.write(f"tier_{key}={count}\n")
             # the summary sources this file with `.`, so quote
-            fh.write('colours="' + ", ".join(
-                f"{k} {v}" for k, v in ways.by_colour.most_common()) + '"\n')
+            fh.write('colours="' + ", ".join(f"{k} {v}" for k, v in ways.by_colour.most_common()) + '"\n')
             # shows whether `osmc:symbol` is used in this region at all
             fh.write(f"marked={sum(v for k, v in ways.by_mark.items() if k != 'no mark')}\n")
     return 0

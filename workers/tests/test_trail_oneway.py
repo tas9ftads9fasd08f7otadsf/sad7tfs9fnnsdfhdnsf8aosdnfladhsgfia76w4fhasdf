@@ -23,9 +23,14 @@ class OneWay(unittest.TestCase):
     def test_tags(self):
         # 761 the arrow points the way bikes ride
         routes = worker("trails/routes.py")
-        for tags, want in (({"oneway": "yes"}, 1), ({"oneway": "-1"}, -1), ({}, 0),
-                           ({"oneway": "no"}, 0), ({"oneway": "yes", "oneway:bicycle": "no"}, 0),
-                           ({"oneway": "no", "oneway:bicycle": "yes"}, 1)):
+        for tags, want in (
+            ({"oneway": "yes"}, 1),
+            ({"oneway": "-1"}, -1),
+            ({}, 0),
+            ({"oneway": "no"}, 0),
+            ({"oneway": "yes", "oneway:bicycle": "no"}, 0),
+            ({"oneway": "no", "oneway:bicycle": "yes"}, 1),
+        ):
             with self.subTest(tags=tags):
                 self.assertEqual(routes.one_way(tags), want)
 
