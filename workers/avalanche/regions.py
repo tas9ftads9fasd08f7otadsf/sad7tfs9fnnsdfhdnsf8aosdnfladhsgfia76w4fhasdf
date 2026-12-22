@@ -304,6 +304,9 @@ def served(sources):
     """Each continent with a bulletin service: its countries and providers."""
     found = {}
     for source in sources:
+        # collect.py leaves such a source out, so no bulletin of it is offered
+        if source.get("awaits"):
+            continue
         provider = {
             "name": source["provider"],
             "website": source.get("website"),

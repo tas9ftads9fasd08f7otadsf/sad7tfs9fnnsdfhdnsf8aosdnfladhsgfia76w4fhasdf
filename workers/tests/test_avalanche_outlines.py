@@ -122,6 +122,15 @@ class Merging(unittest.TestCase):
         self.assertEqual([p["name"] for p in found["europe"]["providers"]], ["AINEVA", "SMA"])
         self.assertEqual(found["europe"]["providers"][0]["licence"], "CC BY 4.0")
 
+    def test_a_source_awaiting_permission_is_not_offered(self):
+        # 757 JAN is configured but switched off: neither its country, itself nor its continent
+        jan = {"provider": "JAN", "countries": ["JP"], "awaits": "JAN's written permission"}
+        self.assertEqual(regions.served(SOURCES + [jan]), regions.served(SOURCES))
+        ge = {"provider": "Avalanche Georgia", "countries": ["GE"]}
+        asia = regions.served([ge, jan])["asia"]
+        self.assertEqual((asia["countries"], [p["name"] for p in asia["providers"]]), (["GE"], ["Avalanche Georgia"]))
+        self.assertEqual(regions.served([jan]), {})
+
     def test_unknown_country_of_a_source(self):
         # 757 never a silent drop
         with self.assertRaises(regions.UnknownCountry):

@@ -3253,7 +3253,7 @@ regiónu dá jeho krajina (prvé dve písmená `id`) podľa
 [`continents.py`](avalanche/continents.py); neznáma krajina je `::error::` a nezapíše sa nič.
 Výsledok je `avalanche/<kontinent>/regions.geojson.json` (prvok na riadok, podľa `id` a
 `start_date`) a `avalanche/index.json` pre kontinenty so službou v
-`config/avalanche-bulletins.json`: `version`, `generatedAt` a v `continents` `key`, `countries`,
+`config/avalanche-bulletins.json` (zdroj s `awaits` sa nepočíta): `version`, `generatedAt` a v `continents` `key`, `countries`,
 `providers` (`name`, `website`, `licence`), `regions` (počet platných) a `outlines` (`path` od
 `avalanche/`, `size`, `sha256`). Kontinent, ktorému ubudne viac ako 10 % platných regiónov,
 ostane, ako bol, a beh skončí chybou. Zmena len času súbor neprepíše.
