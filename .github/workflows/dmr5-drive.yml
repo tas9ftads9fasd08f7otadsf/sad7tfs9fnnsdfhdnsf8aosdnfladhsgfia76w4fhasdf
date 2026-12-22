@@ -19,9 +19,9 @@ on:
     inputs:
       # dmr5 = Slovakia, bev = Austria, dmr5g = Czechia (2 m grid), nmtpl = Poland (1 m grid),
       # itdtm = Italy, Trentino and South Tyrol (1 m grid), lidarhd = France (1 m grid)
-      # nodtm = Norway (1 m grid)
+      # nodtm = Norway, alti3d = Switzerland (1 m grids)
       model:
-        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl, itdtm, lidarhd, nodtm)"
+        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm)"
         required: false
         default: dmr5
         type: choice
@@ -31,6 +31,7 @@ on:
           - dmr5g
           - nmtpl
           - itdtm
+          - alti3d
           - lidarhd
           - nodtm
       area:
@@ -241,11 +242,13 @@ jobs:
                    NOTE='From GUGiK NMT 1 m laser-scanned sheets (Poland), read over HTTP Range. Source: GUGiK, free to use.' ;;
             itdtm) SRC_LABEL='PAT and Provinz Bozen – LiDAR DTM, 1 m grid'; SRC_CRS='EPSG:3035'
                    NOTE='From the LiDAR DTM of Trentino (CC BY 4.0) and South Tyrol (CC0 1.0), read over HTTP Range.' ;;
+            alti3d)  SRC_LABEL='swisstopo – swissALTI3D, 1 m grid'; SRC_CRS='EPSG:3035'
+                     NOTE='From swisstopo swissALTI3D (Switzerland), read over HTTP Range. Source: Federal Office of Topography swisstopo.' ;;
             lidarhd) SRC_LABEL='IGN – LiDAR HD MNT, 1 m grid'; SRC_CRS='EPSG:3035'
                      NOTE='From IGN LiDAR HD MNT (France), read over HTTP Range. Source: IGN, Licence Ouverte 2.0.' ;;
             nodtm)   SRC_LABEL='Kartverket – DTM1, 1 m grid'; SRC_CRS='EPSG:3035'
                      NOTE='From Kartverket DTM1 (Norway), CC BY 4.0, read over HTTP Range.' ;;
-            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl, itdtm, lidarhd, nodtm)."; exit 1 ;;
+            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm)."; exit 1 ;;
           esac
           REL=$(python3 workers/dem/target.py --source="$MODEL" --area-key="$KEY" \
                 | sed -n 's/^store=//p')

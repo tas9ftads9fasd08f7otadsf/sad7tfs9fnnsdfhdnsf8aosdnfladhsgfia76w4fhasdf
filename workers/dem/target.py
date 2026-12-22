@@ -35,6 +35,7 @@ ENV_TILES = {
     "dmr5g": "DMR5G_STORE",
     "nmtpl": "NMTPL_STORE",
     "itdtm": "ITDTM_STORE",
+    "alti3d": "ALTI3D_STORE",
     "lidarhd": "LIDARHD_STORE",
     "nodtm": "NODTM_STORE",
 }
@@ -44,6 +45,7 @@ ENV_AREA = {
     "dmr5g": "DMR5G_AREA_STORE",
     "nmtpl": "NMTPL_AREA_STORE",
     "itdtm": "ITDTM_AREA_STORE",
+    "alti3d": "ALTI3D_AREA_STORE",
     "lidarhd": "LIDARHD_AREA_STORE",
     "nodtm": "NODTM_AREA_STORE",
 }
@@ -55,6 +57,7 @@ HAS_AREA_FORM = {
     "dmr5g": "dmr5g",
     "nmtpl": "nmtpl",
     "itdtm": "itdtm",
+    "alti3d": "alti3d",
     "lidarhd": "lidarhd",
     "nodtm": "nodtm",
 }

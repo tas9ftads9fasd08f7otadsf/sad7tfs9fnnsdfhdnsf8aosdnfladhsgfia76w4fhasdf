@@ -64,19 +64,39 @@ class Net:
 
 class Lists(unittest.TestCase):
     def test_cells(self):
-        # 762 each cell once, from the Pyrenees' and Corsica's to the Channel's, on the shared grid
+        # 762 each cell once, on the shared grid
         names = france.cell_names()
-        self.assertEqual((len(names), len(set(names))), (279, 279))
+        self.assertEqual((len(names), len(set(names))), (91, 91))
         self.assertTrue(all(grid50.parse(n)[0] == "FR_LIDARHD" for n in names))
         self.assertIn(CELL, names)
 
     def test_blocks(self):
         # 762 each block once, every name one that build_block takes
         names = [n for n, url in france.block_files() if url == ""]
-        self.assertEqual((len(names), len(set(names))), (1543, 1543))
+        self.assertEqual((len(names), len(set(names))), (297, 297))
         self.assertTrue(all(france._BLOCK.match(n) for n in names))
         self.assertIn(BLOCK, names)
-        self.assertIn("BDORTHO_20cm_E0080_N6840.tif", names)
+
+    def test_only_mountains(self):
+        # 762 mont blanc, the vignemale and monte cinto are in; paris and the landes aren't
+        blocks = {n for n, _ in france.block_files()}
+        for e, n, there in (
+            (1000, 6520, True),
+            (440, 6180, True),
+            (1180, 6160, True),
+            (640, 6860, False),
+            (380, 6340, False),
+        ):
+            with self.subTest(e=e, n=n):
+                self.assertEqual(france.block_name(e, n) in blocks, there)
+
+    def test_mountain_blocks_have_their_terrain(self):
+        # 762 a block without the cells under it would have photos and no heights
+        cells = set(france.cell_names())
+        # the centres of mont blanc's and the vignemale's blocks in EPSG:3035
+        for x, y in ((4086957, 2525432), (3498526, 2239456)):
+            with self.subTest(x=x, y=y):
+                self.assertIn(grid50.cell_name("FR_LIDARHD", y // 50_000 * 50_000, x // 50_000 * 50_000), cells)
 
 
 class Read(unittest.TestCase):

@@ -275,11 +275,12 @@ class GridModels(unittest.TestCase):
         self.assertEqual((meta["store"], meta["store_area"], meta["cell_m_area"]), ("dem-itdtm", "dem-itdtm-area", 1))
         self.assertEqual(meta["credits"], ["itdtm_tn", "itdtm_bz"])
 
-    def test_french_and_norwegian_grids(self):
+    def test_grids_of_france_norway_and_switzerland(self):
         # 762 each is a tiled model under the root, holding every cell its adapter names
         for key, prefix, place, env, adapter in (
             ("lidarhd", "FR_LIDARHD_", ("France", "LiDAR HD 1 m grid"), "LIDARHD_FOLDER", "france"),
             ("nodtm", "NO_DTM1_", ("Norway", "DTM1 1 m grid"), "NODTM_FOLDER", "norway"),
+            ("alti3d", "CH_ALTI3D_", ("Switzerland", "swissALTI3D 1 m grid"), "ALTI3D_FOLDER", "swiss"),
         ):
             with self.subTest(key):
                 m = dmr5.MODELS[key]
@@ -288,9 +289,9 @@ class GridModels(unittest.TestCase):
                 self.assertEqual((m.tile_prefix, m.tiles), (prefix, len(names)))
                 self.assertTrue(all(n.startswith(prefix) for n in names))
 
-    def test_french_and_norwegian_targets(self):
+    def test_targets_of_france_norway_and_switzerland(self):
         # 762 each has its own stores, which the settings name, and a test store can stand in
-        for key, env in (("lidarhd", "LIDARHD"), ("nodtm", "NODTM")):
+        for key, env in (("lidarhd", "LIDARHD"), ("nodtm", "NODTM"), ("alti3d", "ALTI3D")):
             with self.subTest(key):
                 tiles = target.target(key, "whole", (6.0, 61.0, 6.2, 61.1))
                 cut = target.target(key, "x", (6.0, 61.0, 6.2, 61.1))

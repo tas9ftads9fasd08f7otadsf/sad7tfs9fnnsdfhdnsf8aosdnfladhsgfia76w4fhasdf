@@ -459,6 +459,31 @@
           "itdtm_bz"
         ]
       },
+      "alti3d": {
+        "label": "swissALTI3D 1 m (Switzerland)",
+        "kind": "sklad",
+        "store": "dem-alti3d",
+        "store_area": "dem-alti3d-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "swisstopo's swissALTI3D of Switzerland and Liechtenstein, 0.5 m averaged to 1 m by Data · LiDAR",
+          "and aerial import to Drive (`Switzerland · swisstopo swissALTI3D → 1 m grid`) into 34 cells of",
+          "50 km in EPSG:3035. `Data · DMR 5.0` reads them with `model: alti3d`, like Austria's. Heights",
+          "are LN02's, kept as they are. No Swiss region uses it yet."
+        ],
+        "attribution": "© swisstopo",
+        "verified": false,
+        "credits": [
+          "alti3d"
+        ]
+      },
       "lidarhd": {
         "label": "IGN LiDAR HD 1 m (France)",
         "kind": "sklad",
@@ -473,8 +498,8 @@
         "cell_m": 5,
         "cell_m_area": 1,
         "_comment": [
-          "IGN's LiDAR HD terrain of the mainland and Corsica, 0.5 m averaged to 1 m by Data · LiDAR and",
-          "aerial import to Drive (`France · IGN LiDAR HD → 1 m grid`) into 279 cells of 50 km in EPSG:3035.",
+          "IGN's LiDAR HD terrain of France's mountains, 0.5 m averaged to 1 m by Data · LiDAR and",
+          "aerial import to Drive (`France mountains · IGN LiDAR HD → 1 m grid`) into 91 cells of 50 km in EPSG:3035.",
           "`Data · DMR 5.0` reads them with `model: lidarhd`, like Austria's. Heights are orthometric (IGN69,",
           "Corsica IGN78), kept as they are. No French region uses it yet."
         ],
@@ -580,7 +605,7 @@
         "season": "summer",
         "_comment": [
           "IGN's BD ORTHO in 20 km blocks, built by Data · LiDAR and aerial import to Drive",
-          "(`France · IGN BD ORTHO → 20 cm grid`), read like `bev_dop`."
+          "(`France mountains · IGN BD ORTHO → 20 cm grid`), read like `bev_dop`."
         ],
         "drive": [
           "France",
@@ -593,6 +618,27 @@
         ],
         "credits": [
           "bdortho"
+        ]
+      },
+      "swissimage": {
+        "label": "SWISSIMAGE 20 cm (Switzerland, on Drive)",
+        "season": "summer",
+        "_comment": [
+          "swisstopo's SWISSIMAGE in 20 km blocks, built by Data · LiDAR and aerial import to Drive",
+          "(`Switzerland · swisstopo SWISSIMAGE → 20 cm grid`), read like `bev_dop`."
+        ],
+        "drive": [
+          "Switzerland",
+          "SWISSIMAGE 20 cm"
+        ],
+        "minzoom": 8,
+        "maxzoom": 18,
+        "covers": [
+          "CH",
+          "LI"
+        ],
+        "credits": [
+          "swissimage"
         ]
       }
     }
@@ -916,6 +962,14 @@
       "source_url": "https://geoservices.ign.fr",
       "copyright": false
     },
+    "swissimage": {
+      "holder": "swisstopo – Bundesamt für Landestopografie",
+      "work": "SWISSIMAGE",
+      "license": "Open data, source required (swisstopo)",
+      "license_url": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "source_url": "https://www.swisstopo.admin.ch",
+      "copyright": true
+    },
     "dmr5g": {
       "holder": "ČÚZK – Český úřad zeměměřický a katastrální",
       "work": "DMR 5G (LiDAR)",
@@ -947,6 +1001,14 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://geoservices9.civis.bz.it/geoserver/ows",
       "copyright": false
+    },
+    "alti3d": {
+      "holder": "swisstopo – Bundesamt für Landestopografie",
+      "work": "swissALTI3D",
+      "license": "Open data, source required (swisstopo)",
+      "license_url": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "source_url": "https://www.swisstopo.admin.ch",
+      "copyright": true
     },
     "lidarhd": {
       "holder": "IGN – Institut national de l’information géographique et forestière",

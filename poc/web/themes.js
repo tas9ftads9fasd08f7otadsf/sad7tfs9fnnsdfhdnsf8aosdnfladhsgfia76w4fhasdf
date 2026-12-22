@@ -151,6 +151,12 @@ export const DEM_SOURCES = {
     attribution:
       '<a href="https://siat.provincia.tn.it/">PAT</a> – LiDAR, <a href="https://geokatalog.buergernetz.bz.it/">Provinz Bozen</a> – DTM'
   },
+  alti3d: {
+    label: "swissALTI3D (1 m LiDAR, Švajčiarsko)",
+    note: "švajčiarsky model terénu 0,5 m v 1 m mriežke",
+    // podmienky swisstopo vyžadujú uvedenie zdroja
+    attribution: '© <a href="https://www.swisstopo.admin.ch/">swisstopo</a>'
+  },
   lidarhd: {
     label: "IGN LiDAR HD (1 m LiDAR, Francúzsko)",
     note: "francúzsky LiDAR 0,5 m v 1 m mriežke",
