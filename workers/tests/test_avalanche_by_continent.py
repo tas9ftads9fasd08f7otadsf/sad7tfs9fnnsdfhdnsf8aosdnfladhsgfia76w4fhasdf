@@ -198,5 +198,6 @@ class Run(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(tmp, "bulletin.json")))
             self.assertIn("On no continent", self.read(tmp, "summary.md"))
 
+
 if __name__ == "__main__":
     sys.exit(unittest.main())
