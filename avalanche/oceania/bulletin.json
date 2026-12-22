@@ -1,0 +1,263 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T09:10:23Z",
+ "continent": "oceania",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "nz-avalanche-advisory",
+   "name": "NZ Avalanche Advisory",
+   "provider": "Mountain Safety Council",
+   "website": "https://www.avalanche.net.nz",
+   "countries": [
+    "NZ"
+   ],
+   "regions": [
+    "NZ"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "nzaa-json",
+     "url": "https://www.avalanche.net.nz/api/forecast/1",
+     "status": "ok",
+     "bulletins": 2
+    }
+   ]
+  }
+ ],
+ "duplicates": [],
+ "bulletins": [
+  {
+   "bulletinID": "nzaa-29891",
+   "publicationTime": "2026-12-22T04:22:41Z",
+   "validTime": {
+    "startTime": "2026-12-22T04:05:32Z",
+    "endTime": "2026-12-24T04:05:32Z"
+   },
+   "unscheduled": false,
+   "highlights": "This week looks generally warm. Any morning freeze is likely to break down quickly. Loose wet and wet slab risks should be considered through the warm afternoon hours.",
+   "regions": [
+    {
+     "regionID": "NZ-MSC-07",
+     "name": "Aoraki/Mt Cook"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2000"
+     }
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1500",
+      "upperBound": "2000"
+     }
+    },
+    {
+     "mainValue": "no_snow",
+     "elevation": {
+      "upperBound": "1500"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "comment": "The high alpine has received pulses of new snow over over the last few days. This is the first period of warming post snowfall. Expect to see loose wet avalanching on steep solar terrain. High alpine plans will be best completed early.",
+     "customData": {
+      "NZAA": {
+       "name": "Loose Wet",
+       "likelihood": 2,
+       "size": 1.5,
+       "trend": "Increasing"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "comment": "An estimated 15cm of new snow fell on the Divide above around 2500m late last week with gale westerly or SW winds. Fresh windslab may have developed in sheltered lee terrain. Warm temperatures Tuesday will have seen rapid settlement of new snow. Keep in mind a small avalanche can have serious consequences if it occurs in exposed terrain.",
+     "customData": {
+      "NZAA": {
+       "name": "Wind Slab",
+       "likelihood": 2,
+       "size": 1.5,
+       "trend": "Decreasing"
+      }
+     }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 2,
+     "comment": "Wet slabs are hard to predict, but with a lot of recent snow they should be on your radar. Warm temperatures forecast may awaken wet slab risks. Use caution around un-avalanched terrain especially through the warm afternoon hours. Travel on ridgeline or spurs maybe better than booting across a snowfield.",
+     "customData": {
+      "NZAA": {
+       "name": "Wet Slab",
+       "likelihood": 2,
+       "size": 2,
+       "trend": "NoChange"
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Several wet slabs were observed from Caroline hut in the Mt Cook range on Tuesday 15th. They were around size 2, at around 2000m elevation. A size 3 wet slab avalanche was observed to have recently run naturally above the Fox glacier, on Paschendale ridge , on a NE aspect at about 2100m. This was reported on monday 14th December. Thankyou for the observation.\n\nPlease report any observations you see to the public observations section of the website."
+   },
+   "snowpackStructure": {
+    "comment": "Persistent SW, W or NW winds and patchy high elevation snowfall since the large snowfall on the the 10th have seen windslab risks remain elevated at high elevations. Around 15-20cm has fallen above 2000m, but any significant wind deposition may have been limited by westerly gales. High freezing levels through this week will be encouraging settlement in any high elevation recent snowfall. Little snow remains below 2000m east of the Divide."
+   },
+   "travelAdvisory": {
+    "comment": "An ice axe and crampons are recommended for safe travel on snow in changeable spring conditions."
+   },
+   "weatherForecast": {
+    "comment": "Forecast\nFine, cloud increasing in the evening.\nWind at 1000 metres\nWesterly 30 km/h.\nWind at 2000 metres\nWesterly 45 km/h.\nWind at 3000 metres\nSouthwesterly 40 km/h.\nFreezing level\nAbove 3000 metres.\nIssued: 11:29am Tue 22 Dec"
+   },
+   "customData": {
+    "NZAA": {
+     "confidence": "Moderate",
+     "confidenceReasons": [
+      "We are uncertain due to a limited number of field observations."
+     ]
+    },
+    "RIKI": {
+     "sourceID": "nz-avalanche-advisory"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Mountain Safety Council",
+     "website": "https://www.avalanche.net.nz"
+    }
+   }
+  },
+  {
+   "bulletinID": "nzaa-29890",
+   "publicationTime": "2026-12-21T18:56:23Z",
+   "validTime": {
+    "startTime": "2026-12-21T18:44:43Z",
+    "endTime": "2026-12-23T18:44:43Z"
+   },
+   "unscheduled": false,
+   "highlights": "Recent snow from the weekend will settle quickly and turn into a loose, wet problem as soon as the sun warms things up.\n\nPay attention to steeper slopes receiving high solar input from late morning to mid-afternoon, where loose, wet avalanches are more likely to be triggered.\n\nBe aware of hazards above you and the consequences below you.",
+   "regions": [
+    {
+     "regionID": "NZ-MSC-15",
+     "name": "Aspiring"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2000"
+     }
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "lowerBound": "1500",
+      "upperBound": "2000"
+     }
+    },
+    {
+     "mainValue": "no_snow",
+     "elevation": {
+      "upperBound": "1500"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 1,
+     "comment": "Loose wet avalanches will be more likely on slopes receiving a high solar input. Particularly where recent snow over the weekend has fallen. Time your trip accordingly to avoid such areas during the warmer hours of the day. Moist snow that is unsupportive to walk on is a good indication that you should stick to low-angle terrain or move to cooler aspects.\n\nBe aware of hazards above you and the consequences below you as even a small avalanche can have big consequences.",
+     "customData": {
+      "NZAA": {
+       "name": "Loose Wet",
+       "likelihood": 2,
+       "size": 1,
+       "trend": "Increasing"
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "There have been no recent reports of avalanche activity.\n\nIf you see any recent avalanche activity or have relevant snowpack information or photos, share them via the Public Observations link on the NZAA home page."
+   },
+   "snowpackStructure": {
+    "comment": "Light snow, 5-15 cm above 1800m on Saturday and Sunday, should have settled quickly. quickly. This covers a spring snowpack at all elevations and aspects. Conditions are generally firm and icy in the mornings, then become isothermic, wet, and unsupportive during the warmer hours. There is currently very little snow below 1900m."
+   },
+   "travelAdvisory": {
+    "comment": "At this time of year, firm ice is often likely in the mornings. Depending on your timing and objectives, you may need an ice axe and crampons."
+   },
+   "weatherForecast": {
+    "comment": "Mt Aspiring National Park Forecast\nMorning cloud clearing to fine.\nWind at 1000 metres Southwesterly 30 km/h.\nWind at 2000 metres Southwesterly gale 70 km/h easing to 50 km/h in the evening.\nWind at 3000 metres Southwesterly gale 70 km/h easing to 50 km/h for a time in the afternoon.\nFreezing level 2500 metres, lifting to above 3000 metres in the morning.\nIssued: 6:44am Tue 22 Dec"
+   },
+   "customData": {
+    "NZAA": {
+     "confidence": "Moderate",
+     "confidenceReasons": [
+      "We are uncertain due to a limited number of field observations."
+     ]
+    },
+    "RIKI": {
+     "sourceID": "nz-avalanche-advisory"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Mountain Safety Council",
+     "website": "https://www.avalanche.net.nz"
+    }
+   }
+  }
+ ]
+}

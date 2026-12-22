@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-20T17:15:43Z",
+ "generatedAt": "2026-12-22T09:10:23Z",
  "region": "DE-BY-51",
  "languages": [
   "de",
@@ -30,29 +30,37 @@
      "format": "caaml6-json",
      "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "78c9dc19-31f4-4a39-a2c2-faa4d1a9f533",
+   "bulletinID": "2e80988e-c3ed-46b6-afd9-99f41755a92b",
    "lang": "de",
-   "publicationTime": "2026-12-20T16:00:00Z",
+   "publicationTime": "2026-12-21T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-20T16:00:00Z",
-    "endTime": "2026-12-21T16:00:00Z"
+    "startTime": "2026-12-21T16:00:00Z",
+    "endTime": "2026-12-22T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "DE-BY-11",
+     "name": "Allgäuer Voralpen"
+    },
+    {
+     "regionID": "DE-BY-20",
+     "name": "Ammergauer Alpen Nord"
+    },
     {
      "regionID": "DE-BY-41",
      "name": "Bayrische Voralpen West"
@@ -105,29 +113,36 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-21T16:00:00Z",
-      "endTime": "2026-12-22T16:00:00Z"
+      "startTime": "2026-12-22T16:00:00Z",
+      "endTime": "2026-12-23T16:00:00Z"
      },
-     "highlights": "keine Änderung der Lawinengefahr"
+     "highlights": "Die Lawinengefahr ändert sich nicht."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Die Feuchtigkeit in der Schneedecke nimmt weiter zu.",
-    "comment": "Die Lawinengefahr ist gering.\nGleitschnee kann problematisch sein. Gleitschneelawinen lösen sich an den wenigen noch nicht entladenen Hängen mit glattem Untergrund von selbst. Sie bleiben meist klein."
+    "highlights": "Im Westen können Gleitschneelawinen häufiger vorkommen.",
+    "comment": "Die Lawinengefahr ist gering.\nGleitschnee ist das Hauptproblem. Gleitschneelawinen lösen sich an steilen Hängen mit glattem Untergrund von selbst. Sie bleiben meist klein."
    },
    "snowpackStructure": {
-    "comment": "Die Schneedeckenbasis ist nass. Wo die Schneedecke noch mächtig genug ist, kann sie an Hängen mit glattem Untergrund gleiten. Der wenige Schnee fällt auf eine feuchte Schneeoberfläche. Die Schneedecke selbst ist generell stark durchfeuchtet. Schichten in der Schneedecke lösen sich weiter auf. Kantige Kristalle in bodennahen Schichten beginnen zu schmelzen. Schneedeckentests zeigen eine gute Stabilität."
+    "comment": "Die Schneedeckenbasis ist verbreitet nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie noch ausreichend mächtig ist. An der Oberfläche liegen verbreitet bis zu 10 cm Neuschnee. Dieser ist weitgehend ohne Wind gefallen und schwach feucht. In den höchsten nordseitigen Gipfel- und Kammlagen kann dieser ältere Triebschneeansammlungen überdecken. Die Schneedecke ist allgemein schwach bis stark durchfeuchtet. Bodennahe Schichten aus kantigen Kristallen gibt es noch an einzelnen Stellen."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-21",
+     "mainDate": "2026-12-22",
      "bulletinPhotos": [
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/BayerischeVoralpenMitte-2026-12-20-lolaSnowProfile-d0b2e4b4-5bf2-4e57-b46f-a2e3f8f25d94.jpeg",
-       "copyright": "Th. Alkhofer",
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/AllgaeuerHauptkamm-2026-12-21-lolaSimpleObservation-7e6d1a0f-9c2f-41c2-8d0f-7e6022573086.jpeg",
+       "copyright": "F. Schäfer",
+       "date": "2026-12-21",
+       "microRegionId": "DE-BY-11",
+       "locationName": "Schneefallgrenze um 1000 m, Blick Richtung Oberjoch"
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-20-lolaSimpleObservation-5bfa5efe-006e-452f-b228-807a6dae58b4.jpeg",
+       "copyright": "F. Neuhauser",
        "date": "2026-12-20",
-       "microRegionId": "DE-BY-43",
-       "locationName": "Gleitschnee im Grünseekessel, 1500 m, N"
+       "microRegionId": "DE-BY-11",
+       "locationName": "Situation vor dem Schneefall, Winterwanderweg Schwabenhaus, 1525 m, S"
       }
      ]
     },
@@ -161,7 +176,7 @@
       }
      ],
      "additionalSnowlines": {
-      "south": 1300
+      "south": 1200
      }
     },
     "LWD_Tyrol": {
@@ -180,22 +195,24 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "The moisture content of the snowpack continues to rise.",
-      "comment": "The risk of avalanches is low.\nSnow slides can be problematic. Snow slides occur spontaneously on the few slopes that have not yet been cleared of snow and have a smooth surface. They usually remain small."
+      "highlights": "In the west, gliding snow avalanches may occur more frequently.",
+      "comment": "The risk of avalanches is low.\nSnow slippage is the main problem. Snow slippage avalanches occur spontaneously on steep slopes with a smooth surface. They usually remain small."
      },
      "snowpackStructure": {
-      "comment": "The base of the snowpack is wet. Where the snowpack is still deep enough, it can slide down slopes with a smooth surface. The small amount of snow is falling onto a damp snow surface. The snowpack itself is generally heavily saturated. Layers within the snowpack are continuing to disintegrate. Angular crystals in the layers close to the ground are beginning to melt. Snowpack tests indicate good stability."
+      "comment": "The base of the snowpack is generally wet. On slopes with a smooth surface, the snowpack is prone to sliding, particularly where it is still sufficiently deep. There is up to 10 cm of fresh snow on the surface in many places. This has fallen largely in calm conditions and is slightly damp. At the highest north-facing summits and ridges, this may cover older drifts of wind-blown snow. The snowpack is generally moderately to heavily saturated. Layers of angular crystals close to the ground are still present in isolated places."
      },
      "tendency": [
       {
-       "highlights": "No change in the avalanche risk"
+       "highlights": "The avalanche risk remains unchanged."
       }
      ],
      "regions": {
       "DE-BY-41": "Bavarian Prealps West",
       "DE-BY-52": "Chiemgau Alps East",
       "DE-BY-51": "Chiemgau Alps West",
+      "DE-BY-11": "Allgäu Prealps",
       "DE-BY-43": "Bavarian Prealps East",
+      "DE-BY-20": "Ammergau Alps North",
       "DE-BY-42": "Bavarian Prealps Central"
      }
     }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-20T17:15:43Z",
+ "generatedAt": "2026-12-22T09:10:23Z",
  "region": "IT-25-PV-01",
  "languages": [
   "de",
@@ -62,14 +62,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "bd6a470e-573f-463f-bd8a-52a183e8c823",
+   "bulletinID": "8338d453-4a78-49f1-b932-a40c19aa7b0c",
    "lang": "it",
-   "publicationTime": "2026-12-20T16:00:00Z",
+   "publicationTime": "2026-12-21T16:23:13Z",
    "validTime": {
-    "startTime": "2026-12-20T23:00:00Z",
-    "endTime": "2026-12-21T23:00:00Z"
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
    "regions": [
     {
      "regionID": "IT-25-BG-02",
@@ -92,14 +92,14 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "1500"
+      "upperBound": "1600"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "1500"
+      "lowerBound": "1600"
      },
      "validTimePeriod": "all_day"
     }
@@ -108,14 +108,17 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "SE",
       "NW",
       "NE",
+      "N",
+      "SW",
+      "W",
+      "S",
       "E",
-      "N"
+      "SE"
      ],
      "elevation": {
-      "lowerBound": "1500"
+      "lowerBound": "1600"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -123,42 +126,42 @@
      "avalancheSize": 2
     },
     {
-     "problemType": "new_snow",
+     "problemType": "persistent_weak_layers",
      "aspects": [
-      "SE",
       "NW",
-      "W",
       "NE",
-      "E",
-      "SW",
-      "S",
-      "N"
+      "N",
+      "W",
+      "E"
      ],
+     "elevation": {
+      "lowerBound": "1600"
+     },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
-     "avalancheSize": 1
+     "avalancheSize": 2
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-21T23:00:00Z",
-      "endTime": "2026-12-22T23:00:00Z"
+      "startTime": "2026-12-22T23:00:00Z",
+      "endTime": "2026-12-23T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Con la neve fresca, progressivo aumento del pericolo.",
-    "comment": "I punti pericolosi sono difficili da individuare. Particolarmente rischiosi sono specialmente i punti d'ingresso nelle conche e canaloni, dove nel manto di neve vecchia sono presenti strati deboli."
+    "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo. Gli strati deboli presenti nella neve vecchia richiedono attenzione.",
+    "comment": "I punti pericolosi sono difficili da individuare. Particolarmente rischiosi sono specialmente i punti d'ingresso nelle conche e canaloni, dove nel manto di neve vecchia sono presenti strati deboli. Soprattutto sui pendii ripidi esposti a nord ovest, nord e nord est si prevedono valanghe di medie dimensioni."
    },
    "snowpackStructure": {
-    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sopra dei 1600 m circa. In queste regioni si prevedono valanghe spontanee di medie dimensioni. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza."
+    "comment": "La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti da nord ovest a nord sino a nord est al di sopra dei 1600 m circa. In queste regioni si prevedono valanghe spontanee di medie dimensioni. Gli strati deboli presenti nella neve vecchia richiedono attenzione."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-21"
+     "mainDate": "2026-12-22"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -179,11 +182,11 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Allmählicher Anstieg der Gefahr mit dem Neuschnee.",
-      "comment": "Die Gefahrenstellen sind schwer zu erkennen. Besonders heimtückisch sind v.a. Einfahrten in Rinnen und Mulden, wo Schwachstellen im Altschnee vorhanden sind."
+      "highlights": "Neu- und Triebschnee sind die Hauptgefahr. Schwachschichten im Altschnee erfordern Vorsicht.",
+      "comment": "Die Gefahrenstellen sind schwer zu erkennen. Besonders heimtückisch sind v.a. Einfahrten in Rinnen und Mulden, wo Schwachstellen im Altschnee vorhanden sind. Vor allem an steilen Nordwest-, Nord- und Nordosthängen muss mit mittelgroßen Lawinen gerechnet werden."
      },
      "snowpackStructure": {
-      "comment": "Neu- und Triebschnee werden vor allem an den Expositionen Nordwest über Nord bis Nordost oberhalb von rund 1600 m auf eine schwache Altschneedecke abgelagert. In diesen Gebieten muss mit spontanen mittelgroßen Lawinen gerechnet werden. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung."
+      "comment": "Neu- und Triebschnee werden vor allem an den Expositionen Nordwest über Nord bis Nordost oberhalb von rund 1600 m auf eine schwache Altschneedecke abgelagert. In diesen Gebieten muss mit spontanen mittelgroßen Lawinen gerechnet werden. Schwachschichten im Altschnee erfordern Vorsicht."
      },
      "regions": {
       "IT-25-CO-01": "IT-25-CO-01",
@@ -194,11 +197,11 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Gradual increase in danger as a consequence of the new snow.",
-      "comment": "The avalanche prone locations are difficult to recognise. In particular transitions into gullies and bowls where weaknesses exist in the old snowpack are especially treacherous."
+      "highlights": "New snow and wind slabs represent the main danger. Weak layers in the old snowpack necessitate caution.",
+      "comment": "The avalanche prone locations are difficult to recognise. In particular transitions into gullies and bowls where weaknesses exist in the old snowpack are especially treacherous. In particular on steep northwest, north and northeast facing slopes medium-sized avalanches must be expected."
      },
      "snowpackStructure": {
-      "comment": "The new snow and wind slabs will be deposited on a weakly bonded old snowpack in particular on northwest to north to northeast facing aspects above approximately 1600 m. In these regions medium-sized natural avalanches must be expected. Weak layers in the old snowpack necessitate caution and restraint."
+      "comment": "The new snow and wind slabs will be deposited on a weakly bonded old snowpack in particular on northwest to north to northeast facing aspects above approximately 1600 m. In these regions medium-sized natural avalanches must be expected. Weak layers in the old snowpack necessitate caution."
      },
      "regions": {
       "IT-25-CO-01": "IT-25-CO-01",
@@ -209,11 +212,11 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Augmentation progressive du danger avec la neige fraîche.",
-      "comment": "Les endroits dangereux sont difficilement identifiables. Ce sont surtout les transitions vers les combes et couloirs où des endroits fragiles sont présents dans la neige ancienne qui sont particulièrement traîtres."
+      "highlights": "Neige fraîche et soufflée constituant le danger principal. Des couches fragiles dans la neige ancienne demandent de la prudence.",
+      "comment": "Les endroits dangereux sont difficilement identifiables. Ce sont surtout les transitions vers les combes et couloirs où des endroits fragiles sont présents dans la neige ancienne qui sont particulièrement traîtres. Surtout sur les pentes raides exposées au nord-ouest, au nord et au nord-est il faut compter avec des avalanches de taille moyenne."
      },
      "snowpackStructure": {
-      "comment": "La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne surtout sur les pentes exposées au nord-ouest à nord-est en passant par le nord au-dessus d'environ 1600 m. Dans ces régions il faut compter avec des avalanches spontanées de taille moyenne. Des couches fragiles dans la neige ancienne demandent prudence et retenue."
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne surtout sur les pentes exposées au nord-ouest à nord-est en passant par le nord au-dessus d'environ 1600 m. Dans ces régions il faut compter avec des avalanches spontanées de taille moyenne. Des couches fragiles dans la neige ancienne demandent de la prudence."
      },
      "regions": {
       "IT-25-CO-01": "IT-25-CO-01",

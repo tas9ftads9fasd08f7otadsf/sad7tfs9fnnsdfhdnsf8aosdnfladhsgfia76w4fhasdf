@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-20T17:15:43Z",
+ "generatedAt": "2026-12-22T09:10:23Z",
  "region": "NO-3031",
  "languages": [
   "en",
@@ -30,28 +30,28 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 72
+     "bulletins": 48
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 72
+     "bulletins": 48
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "nve-474589",
-   "publicationTime": "2026-12-19T14:28:22Z",
+   "bulletinID": "nve-474803",
+   "publicationTime": "2026-12-21T14:31:12Z",
    "validTime": {
-    "startTime": "2026-12-19T23:00:00Z",
-    "endTime": "2026-12-20T22:59:59Z"
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær varsom i leheng i høyfjellet som samler snø. Her kan de være lett å løse ut små skred.",
+   "highlights": "Vær varsom der nysnøen har bundet seg i myke flak til nysnøen har stabilisert seg. Skredfaren øker med nedbøren utover kvelden.",
    "regions": [
     {
      "regionID": "NO-3031",
@@ -60,75 +60,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low"
+     "mainValue": "moderate"
     }
    ],
    "avalancheActivity": {
-    "comment": "Der det snør, eller er pågår vindtransport av snø, kan det være lett å løse ut små skred i le-heng. Fokksnøflak fra i går vil stabiliseres raskt i de milde temperaturene. Dersom du ser snøtransport inn i leheng er dette et faretegn."
-   },
-   "snowpackStructure": {
-    "comment": "Forholdsvis tynt snødekke i fjellet, men mer snø enn vanlig i lavlandet i indre deler. Tørrere snø over 900 moh. Kraftig vind fra sørøst fredag har påvirket snødekket og lagt opp fokksnøflak i leheng mot nord og vest. Rygger er avblåst til gammel smelteskare.\n\nDet er observert kantkorndannelse rundt skarelag dypere i snødekket. Men dette ses ikke på som et skredproblem per nå."
-   },
-   "weatherReview": {
-    "comment": "Skiløperutsløst str 1 skred i Kvassdalen fredag. Gikk i fersk fokksnø, men det svake laget er ikke identifisert."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Be careful in lee areas with wind deposited snow in the alpine. It may be easy to trigger small slabs.",
-     "avalancheActivity": {
-      "comment": "Der det snør, eller er pågår vindtransport av snø, kan det være lett å løse ut små skred i le-heng. Fokksnøflak fra i går vil stabiliseres raskt i de milde temperaturene. Dersom du ser snøtransport inn i leheng er dette et faretegn."
-     },
-     "snowpackStructure": {
-      "comment": "Forholdsvis tynt snødekke i fjellet, men mer snø enn vanlig i lavlandet i indre deler. Tørrere snø over 900 moh. Kraftig vind fra sørøst fredag har påvirket snødekket og lagt opp fokksnøflak i leheng mot nord og vest. Rygger er avblåst til gammel smelteskare.\n\nDet er observert kantkorndannelse rundt skarelag dypere i snødekket. Men dette ses ikke på som et skredproblem per nå."
-     },
-     "weatherReview": {
-      "comment": "Skiløperutsløst str 1 skred i Kvassdalen fredag. Gikk i fersk fokksnø, men det svake laget er ikke identifisert."
-     },
-     "regions": {
-      "NO-3031": "Voss"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
-      }
-     ]
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-474691",
-   "publicationTime": "2026-12-20T14:31:43Z",
-   "validTime": {
-    "startTime": "2026-12-20T23:00:00Z",
-    "endTime": "2026-12-21T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Vær varsom i leheng i høyfjellet som samler snø. Her kan de være lett å løse ut små skred.",
-   "regions": [
-    {
-     "regionID": "NO-3031",
-     "name": "Voss"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "low"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Rolige vindforhold med litt nysnø i høyfjellet gjør at det kan dannes små myke flak i leheng som kan være lette å løse ut. Typisk i toppen av renner eller på lesiden av en rygg. Dersom du ser snøtransport inn i leheng er dette et faretegn."
+    "comment": "Nedbør og vind vil gi ferske flak i leheng i høyfjellet. Disse kan stedvis være lette å løse ut. Dersom du ser snøtransport inn i leheng er dette et faretegn.\n\nNedbøren og vindstyrken øker utover dagen og gir faregrad 2 på kvelden."
    },
    "snowpackStructure": {
     "comment": "Forholdsvis tynt snødekke i fjellet, men mer snø enn vanlig i lavlandet i indre deler. Tørrere snø over 900-1000 moh. Kraftig vind fra sørøst fredag har påvirket snødekket og lagt opp fokksnøflak i leheng mot nord og vest. Rygger er avblåst til gammel smelteskare.\n\nDet er observert kantkorndannelse rundt skarelag dypere i snødekket. Men dette ses ikke på som et skredproblem per nå."
@@ -147,9 +83,9 @@
    },
    "translations": {
     "en": {
-     "highlights": "Be careful in lee areas with wind deposited snow in the alpine. It may be easy to trigger small slabs.",
+     "highlights": "Be careful in terrain with fresh slabs until the new snow is stabilized. Avalanche danger increases with increased precipitation in the evening.",
      "avalancheActivity": {
-      "comment": "Rolige vindforhold med litt nysnø i høyfjellet gjør at det kan dannes små myke flak i leheng som kan være lette å løse ut. Typisk i toppen av renner eller på lesiden av en rygg. Dersom du ser snøtransport inn i leheng er dette et faretegn."
+      "comment": "Nedbør og vind vil gi ferske flak i leheng i høyfjellet. Disse kan stedvis være lette å løse ut. Dersom du ser snøtransport inn i leheng er dette et faretegn.\n\nNedbøren og vindstyrken øker utover dagen og gir faregrad 2 på kvelden."
      },
      "snowpackStructure": {
       "comment": "Forholdsvis tynt snødekke i fjellet, men mer snø enn vanlig i lavlandet i indre deler. Tørrere snø over 900-1000 moh. Kraftig vind fra sørøst fredag har påvirket snødekket og lagt opp fokksnøflak i leheng mot nord og vest. Rygger er avblåst til gammel smelteskare.\n\nDet er observert kantkorndannelse rundt skarelag dypere i snødekket. Men dette ses ikke på som et skredproblem per nå."
@@ -159,21 +95,21 @@
      },
      "avalancheProblems": [
       {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
       }
      ]
     }
    }
   },
   {
-   "bulletinID": "nve-474731",
-   "publicationTime": "2026-12-20T14:31:43Z",
+   "bulletinID": "nve-474835",
+   "publicationTime": "2026-12-21T14:31:12Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T22:59:59Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær varsom i leheng i høyfjellet som samler snø. Her kan de være lett å løse ut små skred.",
+   "highlights": "Nysnø og vind kan skape ustabile forhold i høyfjellet. Mer stabile forhold i ytre og lavereliggende deler av regionen.",
    "regions": [
     {
      "regionID": "NO-3031",
@@ -182,7 +118,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low"
+     "mainValue": "moderate"
     }
    ],
    "lang": "no",
@@ -199,7 +135,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Be careful in lee areas with wind deposited snow in the alpine. It may be easy to trigger small slabs.",
+     "highlights": "Storm and wind slabs in the alpine can give unstable conditions. More stable snowpack in lower areas and closer to the coast.",
      "regions": {
       "NO-3031": "Voss"
      }

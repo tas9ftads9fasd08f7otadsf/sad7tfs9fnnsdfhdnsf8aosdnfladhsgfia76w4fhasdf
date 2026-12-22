@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-20T17:15:43Z",
+ "generatedAt": "2026-12-22T09:10:23Z",
  "region": "CH-6132",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "d98f4cb5-2df4-44f4-8242-b9313082632f",
+   "bulletinID": "8d54eb89-400d-4d66-8fa9-f80641cf19d0",
    "lang": "de",
-   "publicationTime": "2026-12-20T16:00:00Z",
+   "publicationTime": "2026-12-22T07:00:00Z",
    "validTime": {
-    "startTime": "2026-12-20T16:00:00Z",
-    "endTime": "2026-12-21T16:00:00Z"
+    "startTime": "2026-12-22T07:00:00Z",
+    "endTime": "2026-12-22T16:00:00Z"
    },
-   "nextUpdate": "2026-12-21T07:00:00Z",
+   "nextUpdate": "2026-12-22T16:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -106,9 +106,9 @@
      "comment": "Der Neuschnee der letzten Tage bildet die Hauptgefahr. Lawinen können stellenweise durch Personen ausgelöst werden und mittlere Grösse erreichen. Touren und Schneeschuhwanderungen erfordern eine vorsichtige Routenwahl.",
      "customData": {
       "CH": {
-       "subdivision": "neutral",
-       "coreZoneText": "Gefahrenstufe \"mässig\" (2=) an allen Expositionen über 1600m.",
-       "problemID": "454"
+       "subdivision": "minus",
+       "coreZoneText": "Gefahrenstufe \"mässig\" (2-) an allen Expositionen über 1600m.",
+       "problemID": "106"
       }
      }
     },
@@ -124,13 +124,16 @@
       "W",
       "NW"
      ],
+     "elevation": {
+      "upperBound": "1800"
+     },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
-     "comment": "An steilen Grashängen sind mittlere Gleitschneelawinen möglich. Vorsicht in Hängen mit Gleitschneerissen.",
+     "comment": "An steilen Grashängen sind mittlere und vereinzelt grosse Gleitschneelawinen zu erwarten. Zonen mit Gleitschneerissen sollten möglichst gemieden werden.",
      "customData": {
       "CH": {
-       "coreZoneText": "Gefahrenstufe \"mässig\" (2) an allen Expositionen und Höhenlagen.",
-       "problemID": "455"
+       "coreZoneText": "Gefahrenstufe \"mässig\" (2) an allen Expositionen unter 1800m.",
+       "problemID": "107"
       }
      }
     }
@@ -141,13 +144,13 @@
     }
    ],
    "snowpackStructure": {
-    "comment": "Der Neuschnee fiel auf aperen Boden. Unterhalb von 1500 m ist die Schneedecke vom Regen nass."
+    "comment": "Der Neuschnee der letzten Tage fiel auf aperen Boden. Unterhalb von 1500 m ist die Schneedecke nass."
    },
    "weatherForecast": {
-    "comment": "20.12. 17:00 – 21.12. 17:00Schneefallgrenze: 1090 bis 1410 mMaximale Temperatur auf 2000 m: -2.4 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: 6 cmWindgeschwindigkeit: 9 km/hWindrichtung: NE"
+    "comment": "21.12. 17:00 – 22.12. 17:00Schneefallgrenze: 960 bis 1270 mMaximale Temperatur auf 2000 m: -1.7 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 1500 m: 4 cmWindgeschwindigkeit: 13 km/hWindrichtung: N"
    },
    "weatherReview": {
-    "comment": "18.12. 17:00 – 19.12. 17:00Schneefallgrenze: 1080 bis 1310 mMaximale Temperatur auf 2000 m: -2.1 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: 12 cmWindgeschwindigkeit: 11 km/hWindrichtung: SE19.12. 17:00 – 20.12. 17:00Schneefallgrenze: 1290 bis 1620 mMaximale Temperatur auf 2000 m: -0.3 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 20 km/hWindrichtung: SE"
+    "comment": "19.12. 17:00 – 20.12. 17:00Schneefallgrenze: 1290 bis 1620 mMaximale Temperatur auf 2000 m: -0.3 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 20 km/hWindrichtung: SE20.12. 17:00 – 21.12. 17:00Schneefallgrenze: 1040 bis 1510 mMaximale Temperatur auf 2000 m: -1.5 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 14 km/hWindrichtung: NE"
    },
    "customData": {
     "CH": {
@@ -159,7 +162,7 @@
         "new_snow"
        ],
        "problemIDs": [
-        "454"
+        "106"
        ],
        "title": "Trockene Lawinen"
       },
@@ -170,20 +173,26 @@
         "gliding_snow"
        ],
        "problemIDs": [
-        "455"
+        "107"
        ],
        "title": "Gleitschneelawinen"
       }
      ],
      "dangerRatingEvolution": [
       {
-       "date": "2026-12-21",
+       "date": "2026-12-22",
        "dangerRating": {
         "mainValue": "moderate"
        }
       },
       {
-       "date": "2026-12-22",
+       "date": "2026-12-23",
+       "dangerRating": {
+        "mainValue": "moderate"
+       }
+      },
+      {
+       "date": "2026-12-21",
        "dangerRating": {
         "mainValue": "moderate"
        }
@@ -231,13 +240,13 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "The new snow fell on bare ground. Below 1500 m the snowpack is wet from rain."
+      "comment": "The new snow of the last few days fell on bare ground. Below 1500 m the snowpack is wet."
      },
      "weatherForecast": {
-      "comment": "20.12. 17:00 – 21.12. 17:00Snowfall limit: 1090 to 1410 mMaximum temperature at 2000 m: -2.4 °CFresh snow at 1000 m: RainFresh snow at 1500 m: 6 cmWind speed: 9 km/hWind direction: NE"
+      "comment": "21.12. 17:00 – 22.12. 17:00Snowfall limit: 960 to 1270 mMaximum temperature at 2000 m: -1.7 °CFresh snow at 1000 m: SleetFresh snow at 1500 m: 4 cmWind speed: 13 km/hWind direction: N"
      },
      "weatherReview": {
-      "comment": "18.12. 17:00 – 19.12. 17:00Snowfall limit: 1080 to 1310 mMaximum temperature at 2000 m: -2.1 °CFresh snow at 1000 m: RainFresh snow at 1500 m: 12 cmWind speed: 11 km/hWind direction: SE19.12. 17:00 – 20.12. 17:00Snowfall limit: 1290 to 1620 mMaximum temperature at 2000 m: -0.3 °CFresh snow at 1000 m: RainFresh snow at 1500 m: SleetWind speed: 20 km/hWind direction: SE"
+      "comment": "19.12. 17:00 – 20.12. 17:00Snowfall limit: 1290 to 1620 mMaximum temperature at 2000 m: -0.3 °CFresh snow at 1000 m: RainFresh snow at 1500 m: SleetWind speed: 20 km/hWind direction: SE20.12. 17:00 – 21.12. 17:00Snowfall limit: 1040 to 1510 mMaximum temperature at 2000 m: -1.5 °CFresh snow at 1000 m: RainFresh snow at 1500 m: SleetWind speed: 14 km/hWind direction: NE"
      },
      "tendency": [
       {
@@ -252,19 +261,19 @@
        "comment": "The new snow of the last few days represents the main danger. Avalanches can in some places be released by people and reach medium size. Backcountry touring and snowshoe hiking call for careful route selection."
       },
       {
-       "comment": "On steep grassy slopes medium-sized gliding avalanches are possible. Caution is to be exercised in areas with glide cracks."
+       "comment": "On steep grassy slopes medium-sized and, in isolated cases, large gliding avalanches are to be expected. Areas with glide cracks are to be avoided as far as possible."
       }
      ]
     },
     "fr": {
      "snowpackStructure": {
-      "comment": "La neige fraîche est tombée sur un sol déneigé. En dessous de 1500 m, le manteau neigeux est mouillé par la pluie."
+      "comment": "La neige fraîche de ces derniers jours est tombée sur un sol déneigé. En dessous de 1500 m, le manteau neigeux est mouillé."
      },
      "weatherForecast": {
-      "comment": "20.12. 17:00 – 21.12. 17:00Limite des chutes de neige: De 1090 à 1410 mTempérature maximale à 2000 m: -2.4 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: 6 cmVitesse du vent: 9 km/hDirection du vent: NE"
+      "comment": "21.12. 17:00 – 22.12. 17:00Limite des chutes de neige: De 960 à 1270 mTempérature maximale à 2000 m: -1.7 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 1500 m: 4 cmVitesse du vent: 13 km/hDirection du vent: N"
      },
      "weatherReview": {
-      "comment": "18.12. 17:00 – 19.12. 17:00Limite des chutes de neige: De 1080 à 1310 mTempérature maximale à 2000 m: -2.1 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: 12 cmVitesse du vent: 11 km/hDirection du vent: SE19.12. 17:00 – 20.12. 17:00Limite des chutes de neige: De 1290 à 1620 mTempérature maximale à 2000 m: -0.3 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: Neige fondueVitesse du vent: 20 km/hDirection du vent: SE"
+      "comment": "19.12. 17:00 – 20.12. 17:00Limite des chutes de neige: De 1290 à 1620 mTempérature maximale à 2000 m: -0.3 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: Neige fondueVitesse du vent: 20 km/hDirection du vent: SE20.12. 17:00 – 21.12. 17:00Limite des chutes de neige: De 1040 à 1510 mTempérature maximale à 2000 m: -1.5 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: Neige fondueVitesse du vent: 14 km/hDirection du vent: NE"
      },
      "tendency": [
       {
@@ -279,19 +288,19 @@
        "comment": "La neige fraîche des derniers jours constitue le danger principal. Des avalanches peuvent par endroits être déclenchées par des personnes et atteindre une taille moyenne. Les sorties en raquettes et randonnées demandent un choix prudent des itinéraires."
       },
       {
-       "comment": "Des avalanches de glissement de moyenne taille sont possibles sur les pentes raides herbeuses. Prudence en présence de fissures de glissement."
+       "comment": "Des avalanches de glissement de moyenne et rarement grande taille sont à attendre sur les pentes raides herbeuses. Les zones présentant des fissures de glissement doivent être évitées dans la mesure du possible."
       }
      ]
     },
     "it": {
      "snowpackStructure": {
-      "comment": "La neve fresca è caduta su terreno privo di neve. Al di sotto dei 1500 m il manto nevoso è bagnato a causa della pioggia."
+      "comment": "La neve fresca degli ultimi giorni è caduta su terreno privo di neve. Al di sotto dei 1500 m il manto nevoso è bagnato."
      },
      "weatherForecast": {
-      "comment": "20.12. 17:00 – 21.12. 17:00Limite delle nevicate: Da 1090 a 1410 mTemperatura massima a 2000 m: -2.4 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: 6 cmVelocità del vento: 9 km/hDirezione del vento: NE"
+      "comment": "21.12. 17:00 – 22.12. 17:00Limite delle nevicate: Da 960 a 1270 mTemperatura massima a 2000 m: -1.7 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 1500 m: 4 cmVelocità del vento: 13 km/hDirezione del vento: N"
      },
      "weatherReview": {
-      "comment": "18.12. 17:00 – 19.12. 17:00Limite delle nevicate: Da 1080 a 1310 mTemperatura massima a 2000 m: -2.1 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: 12 cmVelocità del vento: 11 km/hDirezione del vento: SE19.12. 17:00 – 20.12. 17:00Limite delle nevicate: Da 1290 a 1620 mTemperatura massima a 2000 m: -0.3 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 20 km/hDirezione del vento: SE"
+      "comment": "19.12. 17:00 – 20.12. 17:00Limite delle nevicate: Da 1290 a 1620 mTemperatura massima a 2000 m: -0.3 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 20 km/hDirezione del vento: SE20.12. 17:00 – 21.12. 17:00Limite delle nevicate: Da 1040 a 1510 mTemperatura massima a 2000 m: -1.5 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 14 km/hDirezione del vento: NE"
      },
      "tendency": [
       {
@@ -306,7 +315,7 @@
        "comment": "La neve fresca degli ultimi giorni rappresenta la principale fonte di pericolo. Le valanghe possono in alcuni punti distaccarsi in seguito al passaggio di persone e raggiungere dimensioni medie. Le escursioni con gli sci e le racchette da neve richiedono una prudente scelta dell'itinerario."
       },
       {
-       "comment": "Sui pendii erbosi ripidi, sono possibili valanghe per scivolamento di neve di medie dimensioni. Attenzione in caso di rotture da scivolamento."
+       "comment": "Sui pendii erbosi ripidi, sono previste valanghe per scivolamento di neve di medie e, a livello isolato, di grandi dimensioni. Evitare se possibile le zone con rotture da scivolamento."
       }
      ]
     }

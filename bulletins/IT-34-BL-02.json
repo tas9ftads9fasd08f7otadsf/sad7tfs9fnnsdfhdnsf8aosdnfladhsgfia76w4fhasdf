@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-20T17:15:43Z",
+ "generatedAt": "2026-12-22T09:10:23Z",
  "region": "IT-34-BL-02",
  "languages": [
   "de",
@@ -62,14 +62,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "e2754597-6e71-4d21-9179-7fd39be4d92f",
+   "bulletinID": "3c445597-8938-4acb-8f3c-ae5f75b5fb88",
    "lang": "it",
-   "publicationTime": "2026-12-20T16:00:00Z",
+   "publicationTime": "2026-12-21T16:23:13Z",
    "validTime": {
-    "startTime": "2026-12-20T23:00:00Z",
-    "endTime": "2026-12-21T23:00:00Z"
+    "startTime": "2026-12-21T23:00:00Z",
+    "endTime": "2026-12-22T23:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
    "regions": [
     {
      "regionID": "IT-34-BL-01",
@@ -109,10 +109,10 @@
      "problemType": "wind_slab",
      "aspects": [
       "NW",
-      "W",
       "NE",
-      "E",
-      "N"
+      "N",
+      "W",
+      "E"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -123,16 +123,16 @@
      "avalancheSize": 2
     },
     {
-     "problemType": "new_snow",
+     "problemType": "persistent_weak_layers",
      "aspects": [
       "NW",
-      "SE",
-      "W",
       "NE",
-      "E",
       "SW",
+      "N",
+      "W",
       "S",
-      "N"
+      "E",
+      "SE"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -147,28 +147,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-21T23:00:00Z",
-      "endTime": "2026-12-22T23:00:00Z"
+      "startTime": "2026-12-22T23:00:00Z",
+      "endTime": "2026-12-23T23:00:00Z"
      },
      "highlights": "Le escursioni richiedono esperienza nella valutazione del pericolo di valanghe."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neve fresca e neve ventata sono la principale fonte di pericolo. Per le escursioni, le condizioni sono sfavorevoli.",
+    "highlights": "Neve ventata e neve vecchia a debole coesione sono la principale fonte di pericolo. Per le escursioni, le condizioni sono parzialmente sfavorevoli.",
     "comment": "Con neve fresca e vento, sono previste valanghe spontanee di medie e, a livello isolato, di grandi dimensioni.\n\nGli accumuli di neve ventata possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali e, a livello isolato, raggiungere grandi dimensioni. Ciò soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza, come pure nelle zone in prossimità delle creste e dei passi. Sui pendii ombreggiati ripidi i punti pericolosi sono più numerosi.\nGli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono campanelli di allarme che rimandano a questo pericolo.\n\nSpecialmente sui pendii erbosi ripidi estremi sono possibili isolate valanghe per scivolamento di neve."
    },
    "snowpackStructure": {
-    "comment": "Sono caduti diffusamente da 5 a 15 cm di neve al di sopra dei 2000 m circa. Lunedì cadranno da 2 a 10 cm di neve al di sopra dei 2000 m circa.\nIn molte regioni, è caduta pioggia sino ai 2000 m. La pioggia ha causato alle quote di media montagna diffusamente un massiccio impregnamento del manto nevoso. Il vento provenente da sud ha causato il trasporto della neve fresca. Ciò ad alta quota. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è sfavorevole.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò soprattutto alle quote medie e alte."
+    "comment": "Sono caduti diffusamente da 15 a 20 cm di neve al di sopra dei 2000 m circa. Martedì cadranno da 0 a 5 cm di neve al di sopra dei 1100 m circa.\nIn molte regioni, è caduta pioggia sino ai 2000 m. La pioggia ha causato alle quote di media montagna diffusamente un impregnamento del manto nevoso. Il vento provenente da sud ha causato il trasporto della neve fresca. Ciò ad alta quota. Il legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte ancora sfavorevole.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò soprattutto alle quote medie e alte."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-21"
+     "mainDate": "2026-12-22"
     },
     "LWD_Tyrol": {
-     "dangerPatterns": [
-      "DP6",
-      "DP1"
-     ]
+     "dangerPatterns": []
     },
     "RIKI": {
      "sourceID": "it-34-aineva-veneto"
@@ -183,11 +180,11 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Neu- und Triebschnee sind die Hauptgefahr. Für Touren sind die Verhältnisse ungünstig.",
+      "highlights": "Triebschnee und schwacher Altschnee sind die Hauptgefahr. Für Touren sind die Verhältnisse teils ungünstig.",
       "comment": "Mit Neuschnee und Wind sind mittlere und vereinzelt große spontane Lawinen zu erwarten.\n\nTriebschneeansammlungen können schon von einzelnen Wintersportlern ausgelöst werden und vereinzelt groß werden. Dies vor allem in Rinnen, Mulden und hinter Geländekanten sowie in Kamm- und Passlagen. An steilen Schattenhängen sind die Gefahrenstellen häufiger.\nSchwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung. Wummgeräusche und Risse beim Betreten der Schneedecke sind Alarmzeichen und weisen auf die Gefahr hin.\n\nV.a. an extrem steilen Grashängen sind einzelne Gleitschneelawinen möglich."
      },
      "snowpackStructure": {
-      "comment": "Es fielen oberhalb von rund 2000 m verbreitet 5 bis 15 cm Schnee. Am Montag fallen oberhalb von rund 2000 m 2 bis 10 cm Schnee.\nEs fiel verbreitet Regen bis auf 2000 m. Der Regen führte in mittleren Lagen verbreitet zu einer massiven Durchnässung der Schneedecke. Der Südwind hat den Neuschnee verfrachtet. Dies in hohen Lagen. Die Triebschneeansammlungen sind schlecht mit dem Altschnee verbunden.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden. Dies vor allem in mittleren und hohen Lagen."
+      "comment": "Es fielen oberhalb von rund 2000 m verbreitet 15 bis 20 cm Schnee. Am Dienstag fallen oberhalb von rund 1100 m 0 bis 5 cm Schnee.\nEs fiel verbreitet Regen bis auf 2000 m. Der Regen führte in mittleren Lagen verbreitet zu einer Durchnässung der Schneedecke. Der Südwind hat den Neuschnee verfrachtet. Dies in hohen Lagen. Die Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden. Dies vor allem in mittleren und hohen Lagen."
      },
      "tendency": [
       {
@@ -203,11 +200,11 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "New snow and wind slabs represent the main danger. The conditions are unfavourable for backcountry touring.",
+      "highlights": "Wind slabs and weakly bonded old snow represent the main danger. The conditions are sometimes unfavourable for backcountry touring.",
       "comment": "Medium-sized and, in isolated cases, large natural avalanches are to be expected as a consequence of new snow and strong wind.\n\nWind slabs can be released, even by a single winter sport participant and reach large size in isolated cases. This applies in particular in gullies and bowls, and behind abrupt changes in the terrain, as well as adjacent to ridgelines and in pass areas. On steep shady slopes the avalanche prone locations are more prevalent.\nWeak layers in the old snowpack necessitate caution and restraint. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack serve as an alarm indicating the danger.\n\nIn particular on extremely steep grassy slopes individual gliding avalanches are possible."
      },
      "snowpackStructure": {
-      "comment": "Over a wide area 5 to 15 cm of snow has fallen above approximately 2000 m. 2 to 10 cm of snow will fall on Monday above approximately 2000 m.\nUp to 2000 m rain has fallen over a wide area. The rain gave rise to extreme and thorough wetting of the snowpack over a wide area at intermediate altitudes. The southerly wind has transported the new snow. This applies at high altitude. The wind slabs have bonded poorly with the old snowpack.\nWeak layers exist in the old snowpack in particular on shady slopes. This applies in particular at intermediate and high altitudes."
+      "comment": "Over a wide area 15 to 20 cm of snow has fallen above approximately 2000 m. 0 to 5 cm of snow will fall on Tuesday above approximately 1100 m.\nUp to 2000 m rain has fallen over a wide area. The rain gave rise to thorough wetting of the snowpack over a wide area at intermediate altitudes. The southerly wind has transported the new snow. This applies at high altitude. In some cases the wind slabs have bonded still only poorly with the old snowpack.\nWeak layers exist in the old snowpack in particular on shady slopes. This applies in particular at intermediate and high altitudes."
      },
      "tendency": [
       {
@@ -223,11 +220,11 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige fraîche et soufflée constituant le danger principal. Pour des randonnées les conditions sont défavorables.",
+      "highlights": "Neige soufflée et neige ancienne fragile constituant le danger principal. Pour des randonnées les conditions sont partiellement défavorables.",
       "comment": "Des avalanches spontanées de moyenne et rarement grande taille sont à attendre avec la neige fraîche et le vent.\n\nLes accumulations de neige soufflée peuvent être déjà déclenchées par un seul amateur de sports d'hiver et atteindre une grande taille de manière isolée. Ceci surtout dans les combes, couloirs et derrière les ruptures de terrain comme à proximité des crêtes et des cols. Sur les pentes raides à l'ombre les endroits dangereux sont plus fréquents.\nDes couches fragiles dans la neige ancienne demandent prudence et retenue. Des bruits sourds et des fissures lors du passage sur le manteau neigeux sont des signes d'alarme qui attirent l'attention sur le danger.\n\nDe rares avalanches de glissement sont possibles surtout sur les pentes extrêmement raides herbeuses."
      },
      "snowpackStructure": {
-      "comment": "Il est tombé au-dessus d'environ 2000 m en général de 5 à 15 cm de neige. Lundi il tombera au-dessus d'environ 2000 m de 2 à 10 cm de neige.\nIl est tombé en général de la pluie jusqu'à 2000 m. La pluie a entraîné à moyenne altitude généralement une saturation d'eau massive du manteau neigeux. Le vent du sud a transporté la neige fraîche. Ceci à haute altitude. Les accumulations de neige soufflée sont mal liées avec la neige ancienne.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre. Ceci surtout à moyenne et haute altitude."
+      "comment": "Il est tombé au-dessus d'environ 2000 m en général de 15 à 20 cm de neige. Mardi il tombera au-dessus d'environ 1100 m de 0 à 5 cm de neige.\nIl est tombé en général de la pluie jusqu'à 2000 m. La pluie a entraîné à moyenne altitude généralement une saturation d'eau du manteau neigeux. Le vent du sud a transporté la neige fraîche. Ceci à haute altitude. Les accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre. Ceci surtout à moyenne et haute altitude."
      },
      "tendency": [
       {

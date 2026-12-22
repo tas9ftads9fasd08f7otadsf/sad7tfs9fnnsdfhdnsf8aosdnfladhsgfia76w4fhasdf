@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-20T17:15:43Z",
+ "generatedAt": "2026-12-22T09:10:23Z",
  "region": "AT-02-18",
  "languages": [
   "ca",
@@ -42,70 +42,70 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 8
+     "bulletins": 7
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "ee92091f-55d9-49ff-977c-1292275da22a",
+   "bulletinID": "019c6729-c619-43a5-86b8-1feaa0e9dc4d",
    "lang": "de",
-   "publicationTime": "2026-12-20T17:09:11Z",
+   "publicationTime": "2026-12-21T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-20T16:00:00Z",
-    "endTime": "2026-12-21T16:00:00Z"
+    "startTime": "2026-12-21T16:00:00Z",
+    "endTime": "2026-12-22T16:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
      "regionID": "AT-02-16",
@@ -134,22 +134,31 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-21T16:00:00Z",
-      "endTime": "2026-12-22T16:00:00Z"
+      "startTime": "2026-12-22T16:00:00Z",
+      "endTime": "2026-12-23T16:00:00Z"
      },
-     "highlights": "Geringe Gefahr von trockenen Lawinen."
+     "highlights": "Geringe Lawinengefahr."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Mit dem Abklingen des Niederschlags sind noch kaum nasse Lockerschneelawinen zu erwarten.",
-    "comment": "Im felsdurchsetzten Steilgelände sind am Abend nur noch vereinzelt nasse Lockerschneelawinen möglich. Diese sind nur klein. Die Auslaufbereiche sollten beachtet werden."
+    "highlights": "Mit der Abkühlung sind kaum mehr Lawinen möglich.",
+    "comment": "Lawinen können kaum ausgelöst werden.\n\nMit der Abkühlung verfestigte sich die Schneedecke. Dort besteht im Steilgelände Absturzgefahr."
    },
    "snowpackStructure": {
-    "comment": "Es fiel sehr viel Regen bis in Gipfellagen. Der Regen führte zu einer massiven Durchnässung der Schneedecke. Die nächtliche Abstrahlung ist reduziert. Am Montag fällt etwas Schnee."
+    "comment": "In den letzten Tagen fiel sehr viel Regen bis in Gipfellagen. Der Regen führte zu einer massiven Durchnässung der Schneedecke.\n\nEs liegt in allen Höhenlagen nur noch wenig Schnee."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-21"
+     "mainDate": "2026-12-22",
+     "bulletinPhotos": [
+      {
+       "url": "https://avalanche.report/media_files/AT-02/96bc7b99-2b57-4477-9702-6dff8af408d0.webp",
+       "copyright": "Klagenfurter Hütte",
+       "date": "2026-12-21",
+       "microRegionId": "AT-02-18",
+       "locationName": "Klagenfurter Hütte"
+      }
+     ]
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -167,15 +176,15 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Amb l'atenuació de les precipitacions, no són d'esperar pràcticament més allaus molt humides sense cohesió.",
-      "comment": "En terreny dret i escarpat, durant el vespre no són possibles allaus de neu molt humida sense cohesió. Aquestes darreres són només de mida petita. Cal tenir precaució a les zones d'arribada."
+      "highlights": "Amb el refredament, no són possibles pràcticament més allaus.",
+      "comment": "Les allaus no poden pràcticament més ser desencadenades.\n\nAmb el refredament, el mantell de neu s'ha consolidat. A causa d'això hi ha el perill de relliscar i caure als vessants inclinats."
      },
      "snowpackStructure": {
-      "comment": "Ha caigut tantissima pioggia fino a in vetta. La pluja ha causat un extrem amarament del mantell de neu. El refredament nocturn serà reduït. El dilluns cade un po' di neve."
+      "comment": "Negli ultimi giorni è caduta tantissima pioggia fino a in vetta. La pluja ha causat un extrem amarament del mantell de neu.\n\nDe moment només hi ha una mica de neu en totes les cotes."
      },
      "tendency": [
       {
-       "highlights": "Perill feble (1) d'allaus de neu seca."
+       "highlights": "Perill feble (1) d'allaus."
       }
      ],
      "regions": {
@@ -187,15 +196,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Thus far hardly any wet loose snow avalanches are to be expected as the precipitation eases.",
-      "comment": "In steep rocky terrain only isolated wet loose snow avalanches are possible in the evening. These are only small. The runout zones are to be treated with caution."
+      "highlights": "Hardly any more avalanches are possible as the temperature drops.",
+      "comment": "Avalanches can scarcely be released.\n\nAs a consequence of falling temperatures the snowpack consolidated. In steep terrain there is a danger of falling here."
      },
      "snowpackStructure": {
-      "comment": "Even at summit level, a great deal of rain has fallen. The rain gave rise to extreme and thorough wetting of the snowpack. Outgoing longwave radiation during the night will be reduced. Some snow will fall on Monday,."
+      "comment": "Even at summit level, a great deal of rain fell over the last few days,. The rain gave rise to extreme and thorough wetting of the snowpack.\n\nOnly a little snow is now lying at all altitudes."
      },
      "tendency": [
       {
-       "highlights": "Low danger of dry avalanches will prevail."
+       "highlights": "Low avalanche danger will prevail."
       }
      ],
      "regions": {
@@ -207,15 +216,15 @@
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Con la atenuación de las precipitaciones no son probables prácticamente más avalanchas de nieve muy húmeda sin cohesión.",
-      "comment": "En terreno pendiente y escarpado, durante la última hora de la tarde no son posibles avalanchas de nieve muy húmeda sin cohesión. Estos últimos son solo de tamaño pequeño. Hay que tener precaución en las zonas de llegada."
+      "highlights": "Con el enfriamiento no son posibles prácticamente más avalanchas.",
+      "comment": "Los aludes prácticamente ya no pueden ser desencadenadas.\n\nCon el enfriamiento, el manto de nieve se ha consolidado. Debido a esta hay el peligro de resbalar y caer en las laderas inclinadas."
      },
      "snowpackStructure": {
-      "comment": "Ha caído tantissima pioggia fino a in vetta. La lluvia ha causado un extremo empapamiento del manto de nieve. El enfriamiento nocturno será reducido. El lunes cade un po' di neve."
+      "comment": "Negli ultimi giorni è caduta tantissima pioggia fino a in vetta. La lluvia ha causado un extremo empapamiento del manto de nieve.\n\nDe momento solo hay un poco de nieve en todas las cotas."
      },
      "tendency": [
       {
-       "highlights": "Peligro débil (1) de aludes de nieve seca."
+       "highlights": "Peligro débil (1) de aludes."
       }
      ],
      "regions": {
@@ -227,15 +236,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Seulement de rares avalanches de neige meuble mouillée sont à attendre avec la diminution des précipitations.",
-      "comment": "En terrain raide rocheux le soir des avalanches de neige meuble mouillée ne sont plus possibles que de façon isolée. Celles-ci sont uniquement petites. Les zones de dépôt doivent être prises en considération."
+      "highlights": "Des avalanches désormais très rares sont possibles avec le refroidissement.",
+      "comment": "Des avalanches peuvent à peine être déclenchées.\n\nAvec le refroidissement le manteau neigeux s'est solidifié. A ces endroits il existe en terrain raide un risque de chute."
      },
      "snowpackStructure": {
-      "comment": "Il est tombé de grandes quantités de pluie jusqu'à proximité des sommets. La pluie a entraîné une saturation d'eau massive du manteau neigeux. Le rayonnement nocturne est réduit. Lundi il tombera un peu de neige."
+      "comment": "Ces derniers jours il est tombé de grandes quantités de pluie jusqu'à proximité des sommets. La pluie a entraîné une saturation d'eau massive du manteau neigeux.\n\nOn ne trouve plus que peu de neige à toutes les altitudes."
      },
      "tendency": [
       {
-       "highlights": "Danger d'avalanches sèches faible."
+       "highlights": "Danger d'avalanches faible."
       }
      ],
      "regions": {
@@ -247,15 +256,15 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Con l'attenuarsi delle precipitazioni, non sono praticamente più previste valanghe di neve bagnata a debole coesione.",
-      "comment": "Sui pendii ripidi rocciosi, durante la sera sono possibili al più isolate valanghe di neve bagnata a debole coesione. Queste ultime sono solo di piccole dimensioni. Fare attenzione alle zone di deposito."
+      "highlights": "Con il raffreddamento, non sono praticamente più possibili valanghe.",
+      "comment": "Le valanghe non possono praticamente più distaccarsi.\n\nCon il raffreddamento, il manto nevoso si è consolidato. Qui sussiste un pericolo di caduta nelle zone ripide."
      },
      "snowpackStructure": {
-      "comment": "È caduta tantissima pioggia fino a in vetta. La pioggia ha causato un massiccio impregnamento del manto nevoso. L'irraggiamento notturno sarà ridotto. Lunedì cade un po' di neve."
+      "comment": "Negli ultimi giorni è caduta tantissima pioggia fino a in vetta. La pioggia ha causato un massiccio impregnamento del manto nevoso.\n\nÈ ancora presente poca neve a tutte le altitudini."
      },
      "tendency": [
       {
-       "highlights": "Debole pericolo di valanghe di neve asciutta."
+       "highlights": "Debole pericolo di valanghe."
       }
      ],
      "regions": {
@@ -267,15 +276,15 @@
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "Damb era atenuacion des precipitacions, no son probables practicament mès lauegi fòrça umits sense coesion.",
-      "comment": "En terren dret e escarpat, pendent eth vèspe non son possibles lauegi de nhèu fòrça umida sense coesion. Aguestes darrères son sonque de mida petita. Cau auer precaucion enes zònes d'arribada."
+      "highlights": "Damb eth heiredament, no son possibles practicament mès lauegi.",
+      "comment": "Es lauegi non pòden practicament mès desencadenar-se.\n\nDamb eth heiredament, eth mantèth de nhèu s'a consolidat. Per aguest motiu i a eth perilh d'esguitlar e quèir enes pales arribentes."
      },
      "snowpackStructure": {
-      "comment": "A queigut tantissima pioggia fino a in vetta. Era ploja a causat un extrem amarament deth mantèth de nhèu. Eth heiredament nocturn serà redusit. Eth deluns cade un po' di neve."
+      "comment": "Negli ultimi giorni è caduta tantissima pioggia fino a in vetta. Era ploja a causat un extrem amarament deth mantèth de nhèu.\n\nPeth moment non i a qu'un shinhau de nhèu en totes es còtes."
      },
      "tendency": [
       {
-       "highlights": "Perilh feble (1) de lauegi de nhèu seca."
+       "highlights": "Perilh feble (1) de lauegi."
       }
      ],
      "regions": {
@@ -287,15 +296,15 @@
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "So pričakovati še komaj mokri plazovi nesprijetega snega. s pojenjanjem padavin.",
-      "comment": "V strmem skalnatem terenu le še posamično mokri plazovi nesprijetega snega so možno zvečer. Te so le majhni.. Območja splazitve je treba obravnavati previdno."
+      "highlights": "So možno komaj še snežni plazovi. z ohladitvijo.",
+      "comment": "Snežni plazovi se lahko komaj se lahko sprožijo..\n\nZ ohladitvi se je snežna odeja utrdila. V strmem terenu obstaja nevarnost padca tam."
      },
      "snowpackStructure": {
-      "comment": "Zelo veliko dežja do v vršne lege padal je {⚠ Območje}. Dež je vodilo k obsežnega temeljitemu vlaženju snežne odeje. Nočno izsevanje je zmanjšana. Nekaj snega v ponedeljek pada {⚠ Območje}."
+      "comment": "Zelo veliko dežja do v vršne lege v zadnjih dneh je padal {⚠ Območje}. Dež je vodilo k obsežnega temeljitemu vlaženju snežne odeje.\n\nJe zdaj je le malo snega v vseh višinskih pasovih."
      },
      "tendency": [
       {
-       "highlights": "Majhna nevarnost suhih plazov."
+       "highlights": "Majhna nevarnost snežnih plazov."
       }
      ],
      "regions": {
