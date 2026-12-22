@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-20T17:15:43Z",
+ "generatedAt": "2026-12-22T09:10:23Z",
  "region": "RO-2",
  "languages": [
   "en"
@@ -37,10 +37,10 @@
   {
    "bulletinID": "27fdbe90-6610-41d3-a684-499ef95aee70",
    "lang": "en",
-   "publicationTime": "2026-12-18T13:44:48.000Z",
+   "publicationTime": "2026-12-21T14:08:28.000Z",
    "validTime": {
-    "startTime": "2026-12-18T18:00:00.000Z",
-    "endTime": "2026-12-21T18:00:00.000Z"
+    "startTime": "2026-12-21T18:00:00.000Z",
+    "endTime": "2026-12-22T18:00:00.000Z"
    },
    "unscheduled": false,
    "regions": [
@@ -72,6 +72,16 @@
    "dangerRatings": [
     {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1800"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -92,36 +102,13 @@
       "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
+     "snowpackStability": "fair",
+     "frequency": "few",
      "avalancheSize": 2,
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "S",
-      "SE",
-      "E"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
-     "frequency": "few",
-     "avalancheSize": 1,
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
+       "avalancheType": "loose"
       }
      }
     },
@@ -141,7 +128,7 @@
       "upperBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
+     "snowpackStability": "good",
      "frequency": "few",
      "avalancheSize": 1,
      "dangerRatingValue": "low",
@@ -154,10 +141,10 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "decreasing",
      "validTime": {
-      "endTime": "2026-12-22T18:00:00.000Z",
-      "startTime": "2026-12-21T18:00:00.000Z"
+      "endTime": "2026-12-23T18:00:00.000Z",
+      "startTime": "2026-12-22T18:00:00.000Z"
      }
     }
    ],
@@ -176,7 +163,7 @@
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-18"
+     "mainDate": "2026-12-21"
     },
     "RIKI": {
      "sourceID": "ro-anm"

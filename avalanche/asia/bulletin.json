@@ -1,0 +1,199 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-22T09:10:23Z",
+ "continent": "asia",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "ge-avalanche-georgia",
+   "name": "Avalanche Georgia",
+   "provider": "Avalanche Georgia",
+   "website": "https://avalanche.ge",
+   "countries": [
+    "GE"
+   ],
+   "regions": [
+    "GE"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://avalanche.ge/api/v1/bulletins/latest",
+     "status": "ok",
+     "bulletins": 1
+    }
+   ]
+  }
+ ],
+ "duplicates": [],
+ "bulletins": [
+  {
+   "bulletinID": "cbbee51f-f94d-53e2-8c04-97c08143b736",
+   "lang": "en",
+   "publicationTime": "2026-12-21T05:51:49Z",
+   "validTime": {
+    "startTime": "2026-12-21T05:51:49Z",
+    "endTime": "2026-12-24T14:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "GE-MM-01",
+     "name": "Gudauri Backcountry"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2600"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2000",
+      "upperBound": "2600"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "good",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "comment": "Even though the start of the season received a number of snowfalls and snowpack is quite thick at the higher elevations in the shaded areas, we can't yet exclude the main early season danger - persistent slab residing on early season faceted snow.",
+     "customData": {
+      "avalancheGeorgia": {
+       "bands": [
+        "highAlpine",
+        "alpine"
+       ],
+       "priority": 0,
+       "problemType": "persistentSlab",
+       "confidence": "low",
+       "trend": "noChange"
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2600"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "comment": "Watch out for the uncohesive dry top layer snow avalanches higher up on the mountain",
+     "customData": {
+      "avalancheGeorgia": {
+       "bands": [
+        "highAlpine"
+       ],
+       "priority": 1,
+       "problemType": "looseDry",
+       "confidence": "moderate",
+       "trend": "noChange"
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2000",
+      "upperBound": "2600"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "comment": "Watch out for the uncohesive dry top layer snow avalanches higher up on the mountain",
+     "customData": {
+      "avalancheGeorgia": {
+       "bands": [
+        "alpine"
+       ],
+       "priority": 1,
+       "problemType": "looseDry",
+       "confidence": "moderate",
+       "trend": "noChange"
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Season 2026-2027 in Gudauri area is finally on!\nStart of this season has been marked by a few consecutive significant snowfalls that created a rather well-bonded snowpack that further settled down after a last significant storm of December, 11.\n\nGudauri is now stuck in a high pressure ridge and this current prolonged period of fair, calm, dry weather is about to persist for at least another week.\nThese conditions are creating a quite bad base layer for the upcoming snow later in the season (as the snow surface is now being crystallized by daily solar radiation cycle) but for the time being this provides better possibilites to explore the area.\n\nBut remember: enough to ride - enough to slide!\nCurrent dangers are possible persistent slabs in isolated areas on shaded aspects, dry loose on steeper slopes in the high alpine.\n\nHelp us improve the forecast by providing observations about current conditions!"
+   },
+   "snowpackStructure": {
+    "comment": "Total snow depth is now ranging from 30 cms at lower elevations to about 170 cms in the High Alpine.\nSnowpack is reported to be quite uniform across alpine and high alpine (with snow hardness being 1F/P) and no tests that had shown concerning weak layers were reported.\nNo widespread signs of instablity were reported as well.\nStrong solar radiation throughout the day with cold nights currently transform top layer of the snowpack into crystallized snow."
+   },
+   "travelAdvisory": {
+    "comment": "Snowpack is still quite thin in sun-exposed areas and rocks are still a hazard - avoid irregularities (bumps, small ridges) on the snow surface!"
+   },
+   "weatherForecast": {
+    "comment": "Sunny with temperatures ranging from -10C at night to -2C during the day at the resort level (2000 m.)\nSome light high altitude clouds will roll in on 21, 22 and 24 of December.\nNo precipitation is forecasted.\nLight S/SE winds."
+   },
+   "customData": {
+    "avalancheGeorgia": {
+     "expired": false,
+     "forecastId": 241
+    },
+    "RIKI": {
+     "sourceID": "ge-avalanche-georgia"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "Avalanche Georgia",
+     "website": "https://avalanche.ge"
+    }
+   }
+  }
+ ]
+}

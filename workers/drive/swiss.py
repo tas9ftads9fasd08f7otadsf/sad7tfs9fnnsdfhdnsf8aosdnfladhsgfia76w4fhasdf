@@ -1,13 +1,29 @@
 #!/usr/bin/env python3
-"""swisstopo's 0.5 m terrain (swissALTI3D) and its aerial photos (SWISSIMAGE) at 20 cm for `raw.py`."""
+"""swisstopo's terrain (swissALTI3D), as files and as 1 m cells, and its photos at 20 cm for `raw.py`."""
 
+import importlib.util
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+
+
+def _load(name, path):
+    """workers/*.py can't be imported normally because of the dash in some names."""
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, os.path.join(os.path.dirname(os.path.abspath(__file__)), path))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+grid50 = _load("drive_grid50", "grid50.py")
 
 STAC = "https://data.geo.admin.ch/api/stac/v1/collections"
 # (collection, the asset of the best grid, tiles a whole listing has at least)
@@ -25,6 +41,19 @@ BLOCK_KM = 20
 IMAGE_RES = 0.2
 IMAGE_PREFIX = "SWISSIMAGE_20cm"
 _BLOCK = re.compile(rf"^{IMAGE_PREFIX}_E(\d{{4}})_N(\d{{4}})\.tif$")
+# the 50 km EPSG:3035 cells the swissALTI3D tiles touch (December 2026)
+CELL_ROWS = {
+    2500000: [(4050000, 4250000)],
+    2550000: [(4000000, 4300000)],
+    2600000: [(4000000, 4350000)],
+    2650000: [(4000000, 4350000)],
+    2700000: [(4050000, 4300000)],
+}
+GRID_PREFIX = "CH_ALTI3D"
+GRID_M = 1
+SRC_EPSG = 2056
+# tiles read at once for a cell
+READERS = 16
 
 
 def strips(box=BOX, n=STRIPS):
@@ -132,4 +161,56 @@ def build_block(name, work, net, listing=None):
     )  # fmt: skip
     os.remove(inputs)
     os.remove(vrt)
+    return dest
+
+
+def cell_names():
+    return [grid50.cell_name(GRID_PREFIX, n, e) for n, e in grid50.expand(CELL_ROWS)]
+
+
+def tile_box(tile_name):
+    """A 1 km tile's LV95 box, by the south-west corner in its name."""
+    m = _TILE.search(tile_name)
+    if not m:
+        raise SystemExit(f"::error::{tile_name} names no swisstopo tile.")
+    e, n = (int(v) * 1000 for v in m.groups())
+    return (e, n, e + 1000, n + 1000)
+
+
+def build_cell(name, work, net, listing=None, envelope=grid50.envelope):
+    """One 50 km cell: the newest tiles touching it, averaged from 0.5 m to 1 m and warped from LV95."""
+    _prefix, n, e = grid50.parse(name)
+    box = envelope(n, e, SRC_EPSG)
+    listing = files(ALTI) if listing is None else listing
+    todo = [(tile, url) for tile, url in listing if grid50.intersects(tile_box(tile), box)]
+    if not todo:
+        raise SystemExit(f"::error::Cell {name} has no swissALTI3D tile, though the cell list says it does.")
+    net.log(f"{name}: {len(todo)} tiles")
+    src = os.path.join(work, "alti3d")
+    os.makedirs(src, exist_ok=True)
+
+    def read(item):
+        tile, url = item
+        path = os.path.join(src, tile)
+        # the file's own 1 m overview picks every other cell, metres off on a cliff
+        net.run(
+            [
+                "gdal_translate", "-q", "-ovr", "NONE", "-r", "average", "-tr", str(GRID_M), str(GRID_M),
+                "-co", "COMPRESS=DEFLATE", "-co", "PREDICTOR=3", "-co", "TILED=YES",
+                "--config", "GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR",
+                "--config", "GDAL_HTTP_MAX_RETRY", str(TRIES), "--config", "GDAL_HTTP_RETRY_DELAY", "5",
+                f"/vsicurl/{url}", path,
+            ]
+        )  # fmt: skip
+        return path
+
+    with ThreadPoolExecutor(READERS) as pool:
+        parts = list(pool.map(read, todo))
+    listed, vrt = os.path.join(src, "tiles.txt"), os.path.join(src, "tiles.vrt")
+    with open(listed, "w", encoding="utf-8") as f:
+        f.write("".join(p + "\n" for p in parts))
+    net.run(["gdalbuildvrt", "-q", "-input_file_list", listed, vrt])
+    dest = net.warp_cell([vrt], os.path.join(work, name), n, e, GRID_M, SRC_EPSG)
+    for path in [*parts, listed, vrt]:
+        os.remove(path)
     return dest

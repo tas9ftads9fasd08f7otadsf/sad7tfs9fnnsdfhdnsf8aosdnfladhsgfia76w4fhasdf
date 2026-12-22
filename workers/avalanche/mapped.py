@@ -126,33 +126,37 @@ def sais(data, language):
     return out
 
 
+# the words of vedur.is's map, coloured and named in its legend as EAWS's five levels:
+# green „Lítil“, yellow „Nokkur“, orange „Töluverð“, red „Mikil“, black „Mjög mikil hætta“
+IMO_LEVELS = {"Stable": 1, "StableToModerate": 2, "ModerateToPoor": 3, "Poor": 4, "Unstable": 5}
+
+
 def imo(data, language):
-    """Veðurstofa Íslands: one forecast per area, the country's conditions beside each."""
-    root = _xml(data)
-    if root.tag != "avalanche":
-        raise MappingError(f"root <{root.tag}> is no IMO avalanche status")
-    snowpack = root.findtext("conditions/full_description")
-    updated = local(root.findtext("conditions/update_time"), "Atlantic/Reykjavik", "%Y-%m-%dT%H:%M:%S")
+    """Veðurstofa Íslands: each region's level and snowpack for each of the coming days."""
+    doc = _json(data)
+    days = doc.get("timeline") if isinstance(doc, dict) else None
+    if not isinstance(days, dict):
+        raise MappingError("no `timeline` object")
     out = []
-    for area in root.iter("area_forecast"):
-        code = (area.findtext("region_code") or "").strip().upper()
-        start = local(area.findtext("valid_from") or "", "Atlantic/Reykjavik", "%Y-%m-%dT%H:%M:%S") or updated
-        end = local(area.findtext("valid_until") or "", "Atlantic/Reykjavik", "%Y-%m-%dT%H:%M:%S")
-        if not code or not start:
+    for key, areas in sorted(days.items()):
+        # Iceland keeps UTC all year, so a day's key is its local midnight
+        start = local(key, "Atlantic/Reykjavik", "%Y-%m-%dT%H:%M:%SZ")
+        if not start or not isinstance(areas, dict):
             continue
-        out.append(
-            {
-                "bulletinID": f"imo-{code}-{start[:10]}",
-                "publicationTime": updated,
-                "validTime": valid(start, end),
-                "regions": [region(f"IS-{code}", text(area.findtext("region")))],
-                "dangerRatings": rating(area.findtext("danger_level_day1_code")),
-                "highlights": text(root.findtext("conditions/short_description")),
-                "avalancheActivity": comment(area.findtext("forecast") or area.findtext("recent_avalances")),
-                "snowpackStructure": comment(area.findtext("snow_condition") or snowpack),
-                "weatherForecast": comment(area.findtext("weather")),
-            }
-        )
+        for code, area in sorted(areas.items()):
+            word = area.get("danger") if isinstance(area, dict) else None
+            # „NoForecast“ is the map's grey: no forecast in force, nothing to show
+            if not isinstance(word, str) or word == "NoForecast":
+                continue
+            out.append(
+                {
+                    "bulletinID": f"imo-{code}-{start[:10]}",
+                    "validTime": valid(start),
+                    "regions": [region(f"IS-{code}", text(area.get("regionName")))],
+                    "dangerRatings": rating(IMO_LEVELS.get(word)),
+                    "snowpackStructure": comment(area.get("snowpack")),
+                }
+            )
     return out
 
 
@@ -668,7 +672,7 @@ def _nzaa_problem(p):
 FORMATS = {
     "hscr-json": hscr,
     "sais-json": sais,
-    "imo-xml": imo,
+    "imo-json": imo,
     "icgc-json": icgc,
     "sma-xml": smad,
     "gopr-json": gopr,
