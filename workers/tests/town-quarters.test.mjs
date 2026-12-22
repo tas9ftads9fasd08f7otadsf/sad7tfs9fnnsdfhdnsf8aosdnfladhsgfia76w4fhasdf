@@ -53,7 +53,8 @@ test("a quarter's name is larger than a farm's", { skip: !spec && NEEDS_SPEC }, 
   for (const z of [13, 14, 18, 20]) {
     const size = (cls) => layout("place-neighbourhood", "text-size", z, { class: cls });
     assert.ok(size("quarter") > size("farm"), `z${z}`);
-    assert.equal(size("neighbourhood"), size("quarter"), `z${z}`);
+    // 753 Mapy sets a neighbourhood smaller than the quarter around it
+    assert.ok(size("farm") < size("neighbourhood") && size("neighbourhood") < size("quarter"), `z${z}`);
   }
 });
 
