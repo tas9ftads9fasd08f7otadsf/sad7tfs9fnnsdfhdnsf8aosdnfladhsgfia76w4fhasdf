@@ -452,6 +452,11 @@ def copies_in(files):
     return out
 
 
+def held_at(files, since):
+    """The files that were on Drive at `since`, the run's start in UTC; all of them without it."""
+    return [f for f in files if not since or ((f.get("raw") or {}).get("createdTime") or "") < since]
+
+
 def sized(names, urls, budget):
     """`(name, url, size)` of the head of `names` past `budget`, sizes asked a few at a time."""
     # a HEAD to a slow source takes seconds, so files beyond the batch aren't asked
@@ -616,18 +621,21 @@ def do_next(args):
         log(line)
     files = src.files()
     urls = dict(files)
-    todo, left = plan([n for n, _ in files], copies_in(folder.listing(creds, fid)[0]), args.max_files * args.shards)
+    listing = folder.listing(creds, fid, extra="createdTime")[0]
+    now = copies_in(listing)
+    # a runner done while others start would shift their lists, and two would build one file
+    todo, left = plan([n for n, _ in files], copies_in(held_at(listing, args.since)), args.max_files * args.shards)
     covered, mine = None, todo
     if src.build:
         # a built file has no size until it is built; each runner of the run takes its own cells
         first = args.shard * src.per_run
         # a cell is built for hours, so it starts only when an account can take its largest
-        mine = todo[first : first + src.per_run]
+        mine = [n for n in todo[first : first + src.per_run] if len(now.get(n, [])) != 1]
         batch = [(n, "", 0) for n in mine] if room >= src.largest else []
         covered = args.shards * src.per_run
     else:
         # streaming runners split the files and today's room; what a byte cut leaves, the next run takes
-        mine = todo[args.shard :: args.shards]
+        mine = [n for n in todo[args.shard :: args.shards] if len(now.get(n, [])) != 1]
         if args.shards > 1:
             covered, room = 0, room // args.shards
         budget = min(src.stream_bytes or args.max_bytes, room)
@@ -746,6 +754,7 @@ def main(argv=None):
     ap.add_argument("--out", default="dl")
     ap.add_argument("--shard", type=int, default=0, help="with --next, this runner's place in the run, from 0")
     ap.add_argument("--shards", type=int, default=1, help="with --next, how many runners build or stream at once")
+    ap.add_argument("--since", default="", help="with --next, the run's start in UTC, one for all its runners")
     args = ap.parse_args(argv)
     if args.max_files < 1 or args.max_bytes < 1:
         raise SystemExit("::error::--max-files and --max-bytes must be at least 1.")

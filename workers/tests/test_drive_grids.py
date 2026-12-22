@@ -451,11 +451,15 @@ class Engine(unittest.TestCase):
                 self.assertEqual(f.read().splitlines(), ["count=1", "left=2", "more=true"])
         size.assert_not_called()
 
-    def next_on(self, shard, shards, cells=5, done=(), build=True):
+    def next_on(self, shard, shards, cells=5, done=(), build=True, during=(), since="2026-12-22T15:00:00Z"):
         """`--next` of one runner: its batch file and its key=value lines."""
         names = [(f"c{i}.tif", "") for i in range(1, cells + 1)]
         src = raw.Source("g", "G", "Gland", ("P",), lambda: names, 1, 2, "n", build=(lambda *a: "") if build else None)
-        listing = [{"id": n, "name": n, "path": n, "size": 1} for n in done]
+        listing = [
+            {"id": n, "name": n, "path": n, "size": 1, "raw": {"createdTime": f"2026-12-22T{at}:00.000Z"}}
+            for names, at in ((done, "14:59"), (during, "15:32"))
+            for n in names
+        ]
         with (
             tempfile.TemporaryDirectory() as d,
             mock.patch.object(raw, "SOURCES", (src,)),
@@ -476,6 +480,7 @@ class Engine(unittest.TestCase):
                     f"--output={out}",
                     f"--shard={shard}",
                     f"--shards={shards}",
+                    f"--since={since}",
                 ]
             )
             with open(batch) as f, open(out) as g:
@@ -487,6 +492,21 @@ class Engine(unittest.TestCase):
         self.assertEqual([b for b, _ in got], ["c1.tif\t\t0\n", "c2.tif\t\t0\n", "c3.tif\t\t0\n"])
         # every runner says the same of the run: 5 left, 3 taken on, so another run follows
         self.assertEqual({tuple(o) for _, o in got}, {("count=1", "left=5", "more=true")})
+
+    def test_a_cell_done_meanwhile_shifts_nobody(self):
+        # 772 a runner done while others started made two of them build one Swiss photo block
+        for shard, cell in ((1, "c2.tif"), (2, "c3.tif")):
+            with self.subTest(shard=shard):
+                got = self.next_on(shard, 3, during=["c1.tif"])
+                self.assertEqual(got, (f"{cell}\t\t0\n", ["count=1", "left=5", "more=true"]))
+
+    def test_a_cell_done_meanwhile_isnt_built_again(self):
+        # 772 a runner started again finds its own cell on Drive and ends, without waiting
+        self.assertEqual(self.next_on(0, 3, during=["c1.tif"]), ("", ["count=0", "left=5", "more=true"]))
+
+    def test_without_a_start_drive_counts_as_it_is(self):
+        # 772 --next by hand gives no start
+        self.assertEqual(self.next_on(0, 3, during=["c1.tif"], since="")[0], "c2.tif\t\t0\n")
 
     def test_runners_past_the_last_cell(self):
         # 707 a runner with no cell left builds nothing, and the chain ends once the run covers all
@@ -507,10 +527,13 @@ class Engine(unittest.TestCase):
     def test_workflow_runs_runners(self):
         # 707 710 714 the workflow hands each runner its place, and every next run keeps the runner count
         # 720 the start after a wait for Drive's daily limit too
+        # 772 and all of a run's runners split the files by its one start
         path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", "lidar-aerial-drive.yml")
         with open(path, encoding="utf-8") as f:
             text = f.read()
-        self.assertIn('--shard="$SHARD" --shards="$SHARDS"', text)
+        self.assertIn('--shard="$SHARD" --shards="$SHARDS" --since="$SINCE"', text)
+        self.assertIn("SINCE: ${{ needs.plan.outputs.since }}", text)
+        self.assertIn("since: ${{ steps.n.outputs.since }}", text)
         self.assertIn("fail-fast: false", text)
         self.assertEqual(text.count("/dispatches"), text.count('"inputs[parallel]=$PARALLEL"'))
         self.assertEqual(text.count("/dispatches"), 3)
