@@ -79,6 +79,7 @@ jobs:
     outputs:
       count: ${{ steps.n.outputs.count }}
       shards: ${{ steps.n.outputs.shards }}
+      since: ${{ steps.n.outputs.since }}
     steps:
       - name: How many runners
         id: n
@@ -96,6 +97,8 @@ jobs:
             esac
           fi
           echo "count=$N" >> "$GITHUB_OUTPUT"
+          # every runner splits the files Drive lacked at this moment
+          echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           echo "shards=[$(seq -s, 0 $(( N - 1 )))]" >> "$GITHUB_OUTPUT"
           echo "$N runner(s)."
 
@@ -128,6 +131,7 @@ jobs:
       ATTEMPT: ${{ inputs.attempt }}
       SHARD: ${{ matrix.shard }}
       SHARDS: ${{ needs.plan.outputs.count }}
+      SINCE: ${{ needs.plan.outputs.since }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -175,7 +179,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 workers/drive/raw.py --next --source="$SOURCE" --root="$ROOT" --aerial-root="$AERIAL_ROOT" \
-            --batch-file=batch.tsv --output="$GITHUB_OUTPUT" --shard="$SHARD" --shards="$SHARDS"
+            --batch-file=batch.tsv --output="$GITHUB_OUTPUT" --shard="$SHARD" --shards="$SHARDS" --since="$SINCE"
 
       - name: Copy the batch to Drive and check it there
         id: copy

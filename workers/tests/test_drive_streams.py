@@ -18,11 +18,15 @@ class Runners(unittest.TestCase):
     def setUp(self):
         self.free = None
 
-    def next_on(self, shard, shards, files=6, done=(), max_files=500):
+    def next_on(self, shard, shards, files=6, done=(), max_files=500, during=()):
         """`--next` of one streaming runner: its batch's names and its key=value lines."""
         names = [(f"s{i}.zip", f"https://s.test/s{i}.zip") for i in range(1, files + 1)]
         src = raw.Source("a", "A", "Aland", ("P",), lambda: names, 4, 24, "n", kind="aerial", stream_bytes=100)
-        listing = [{"id": n, "name": n, "path": n, "size": 4} for n in done]
+        listing = [
+            {"id": n, "name": n, "path": n, "size": 4, "raw": {"createdTime": f"2026-12-22T{at}:00.000Z"}}
+            for names, at in ((done, "14:59"), (during, "15:32"))
+            for n in names
+        ]
 
         def measure(creds, now=None):
             return raw.accounts.Account(creds, "owner@example.com", 0, self.free)
@@ -48,6 +52,7 @@ class Runners(unittest.TestCase):
                     f"--shard={shard}",
                     f"--shards={shards}",
                     f"--max-files={max_files}",
+                    "--since=2026-12-22T15:00:00Z",
                 ]
             )
             with open(batch) as f, open(out) as g:
@@ -57,6 +62,11 @@ class Runners(unittest.TestCase):
         # 732 each streaming runner takes its own files, and together they take every one
         got = [self.next_on(i, 3)[0] for i in range(3)]
         self.assertEqual(got, [["s1.zip", "s4.zip"], ["s2.zip", "s5.zip"], ["s3.zip", "s6.zip"]])
+
+    def test_a_file_done_meanwhile_shifts_nobody(self):
+        # 772 runners that start later keep their own files, less what is on Drive by then
+        got = [self.next_on(i, 3, during=["s1.zip"])[0] for i in range(3)]
+        self.assertEqual(got, [["s4.zip"], ["s2.zip", "s5.zip"], ["s3.zip", "s6.zip"]])
 
     def test_each_runner_takes_max_files(self):
         # 732 --max-files is per runner, so more runners copy more in a run
