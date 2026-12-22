@@ -1,0 +1,74 @@
+name: Data · avalanche regions
+
+# the outlines of every avalanche service, EAWS and the others, into
+# avalanche/<continent>/regions.geojson.json with avalanche/index.json, and the services'
+# own into avalanche-regions/ (regions.py). Outlines change rarely, so weekly: Monday
+# 03:17 UTC, when the daily bulletin run is idle.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit the outlines and the index (off: only build them and show the summary)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+# shared with the daily bulletin run, so their commits do not collide
+concurrency:
+  group: avalanche-bulletin
+  cancel-in-progress: false
+
+jobs:
+  regions:
+    name: Gather the outlines
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Install dependencies
+        run: python3 -m pip install --quiet --break-system-packages shapely
+
+      - name: Download and merge
+        id: regions
+        # a continent that lost too many regions fails the run, the others are still written
+        run: python3 -u workers/avalanche/regions.py --continents
+
+      - name: Commit
+        if: >-
+          !cancelled() && steps.regions.outcome != 'skipped'
+          && (github.event_name == 'schedule' || inputs.commit)
+        run: |
+          set -euo pipefail
+          paths=(avalanche-regions)
+          if [ -d avalanche ]; then
+            paths+=(avalanche)
+          fi
+          if [ -z "$(git status --porcelain -- "${paths[@]}")" ]; then
+            echo "No outline changed – nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${paths[@]}"
+          git commit -m "Avalanche region outlines of $(date -u +%Y-%m-%d)"
+          # master may move while the run downloads; take it and try again
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:master; then
+              echo "Pushed on try $attempt"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+            git pull --rebase origin master
+          done
+          echo "::error::the avalanche region outlines could not be pushed"
+          exit 1

@@ -2,8 +2,9 @@ name: Data · avalanche bulletin
 
 # Every source in config/avalanche-bulletins.json, each language, into bulletin.json at the
 # repo's root, which the app's Avalanche bulletin layer reads, each micro-region's part in
-# bulletins/ (a mountain package names its own), with the outlines of regions
-# outside EAWS in avalanche-regions/ (regions.py). Bulletins for the next day
+# bulletins/ (a mountain package names its own), and each continent's in
+# avalanche/<continent>/bulletin.json. The regions' outlines are avalanche-regions.yml's,
+# weekly. Bulletins for the next day
 # come out at 17:00 and get updated in the evening, so in winter it runs hourly from 15:15
 # to 19:15 Slovak time; in summer at 18:15, and at 12:15 and 20:15 UTC for the south's
 # winter (Bariloche issues by 13 UTC, New Zealand near 19 UTC). GitHub's cron is UTC and
@@ -16,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       commit:
-        description: "Commit bulletin.json, the regions' parts, the outlines (off: only build them and show the summary)"
+        description: "Commit bulletin.json, the regions' and continents' parts (off: only build them and show the summary)"
         required: false
         default: true
         type: boolean
@@ -69,10 +70,6 @@ jobs:
       - name: Download and merge
         run: python3 -u workers/avalanche/collect.py
 
-      - name: Outlines outside EAWS
-        # a service that fails leaves its file and warns; the bulletins go out regardless
-        run: python3 -u workers/avalanche/regions.py
-
       - name: What changed
         id: diff
         run: |
@@ -84,35 +81,49 @@ jobs:
           echo "bulletin.json: $(wc -c < bulletin.json) bytes"
           jq -r '.sources[] | "  \(.id): \(.status), languages \(.languages | join(", "))"' bulletin.json
           jq -r '.bulletins[] | "  \(.bulletinID[0:8]) \(.customData.RIKI.sourceID) \(.regions | length) regions, until \(.validTime.endTime)"' bulletin.json
-          if [ -n "$(git status --porcelain -- avalanche-regions)" ]; then
-            echo "regions=true" >> "$GITHUB_OUTPUT"
-            git status --short -- avalanche-regions
-          fi
-          if ! git cat-file -e HEAD:bulletin.json 2>/dev/null; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "bulletin.json is new"
-          elif diff -q <(git show HEAD:bulletin.json | jq -S 'del(.generatedAt)') <(jq -S 'del(.generatedAt)' bulletin.json) >/dev/null; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          changed=false
+          whole=false
+          # a continent's file may change or appear while bulletin.json stays the same
+          for file in bulletin.json avalanche/*/bulletin.json; do
+            [ -f "$file" ] || continue
+            if ! git cat-file -e "HEAD:$file" 2>/dev/null; then
+              changed=true
+              echo "$file is new"
+            elif ! diff -q <(git show "HEAD:$file" | jq -S 'del(.generatedAt)') \
+                <(jq -S 'del(.generatedAt)' "$file") >/dev/null; then
+              changed=true
+              git diff --stat -- "$file"
+            else
+              continue
+            fi
+            if [ "$file" = bulletin.json ]; then
+              whole=true
+            fi
+          done
+          echo "whole=$whole" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [ "$changed" = false ]; then
             echo "Only the time it was made changed – nothing to commit."
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            git diff --stat -- bulletin.json
           fi
 
       - name: Commit
-        if: (steps.diff.outputs.changed == 'true' || steps.diff.outputs.regions == 'true') && (github.event_name == 'schedule' || inputs.commit)
+        if: steps.diff.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.commit)
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           message="Avalanche bulletin of $(jq -r .generatedAt bulletin.json)"
-          if [ "${{ steps.diff.outputs.changed }}" != "true" ]; then
-            # outlines alone: a bulletin.json that only changed its time stays out
+          if [ "${{ steps.diff.outputs.whole }}" != "true" ]; then
+            # continents alone: a bulletin.json that only changed its time stays out
             git checkout -- bulletin.json 2>/dev/null || true
             git checkout -- bulletins 2>/dev/null || true
-            message="Avalanche region outlines of $(date -u +%Y-%m-%d)"
           fi
           git add bulletin.json bulletins avalanche-regions
+          for file in avalanche/*/bulletin.json; do
+            if [ -f "$file" ]; then
+              git add "$file"
+            fi
+          done
           git commit -m "$message"
           # master may move while the run downloads; take it and try again
           for attempt in 1 2 3 4; do
