@@ -3282,6 +3282,19 @@ všetky regióny zavreté a zdroj je `out-of-season`. Obrysy číta `regions.py`
 (`geometry` je text GeoJSON s `layers`) do `avalanche-regions/NZ_micro-regions.geojson.json`,
 región `NZ-MSC-<číslo>` (`NZ-MSC-07`).
 
+Japonsko má zdroj `jp-jan` (`jan-html`, Japan Avalanche Network), **vypnutý**: `awaits` v
+configu znamená, že `collect.py` zdroj nesťahuje ani nezverejní, kým JAN nedá písomný súhlas
+([pravidlá ich API](https://nadare.jp/snow/avalanche_information.html#api) dovoľujú po schválení
+len stupeň, dátum a odkaz, nie texty, problémy ani obrázky). Po súhlase sa riadok zmaže a
+bulletin sa upraví podľa neho. Zoznam `data.nadare.jp/avalanche_informations?area_id=` každej
+zo šiestich oblastí dá najnovší riadok (čas, tri stupne ALP, TL, BTL) a ten sa prečíta spolu
+so stránkou bulletinu (`pages.FOLLOW`); `crawlDelaySeconds` drží `Crawl-delay: 1` z ich
+`robots.txt`. Platí do 22:00 japonského času dňa vydania. CAAML má dve pásma (nad hranicou lesa
+vyšší z ALP a TL, pod ňou BTL), všetky tri sú v `customData.JAN.bands`. Problémy, expozície,
+pravdepodobnosť a veľkosť sa čítajú z mien obrázkov. Obrysy
+`avalanche-regions/JP_micro-regions.geojson.json` sú obkreslené ručne z máp oblastí JAN
+(presnosť asi 1 km), región `JP-JAN-<OBLASŤ>`. JAN hodnotí stav, nepredpovedá.
+
 Služby len so stránkou alebo obrázkom číta [`pages.py`](avalanche/pages.py). TOPR
 (`topr-html`, poľské Tatry PL-12: stupeň, tendencia, problémy a ich expozície z
 ružice, komentár) a ALPSOLUT pre Livigno (`livigno-html`, stupeň nad a pod hranicou

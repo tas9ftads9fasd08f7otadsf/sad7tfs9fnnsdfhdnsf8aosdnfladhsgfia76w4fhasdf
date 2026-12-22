@@ -86,13 +86,16 @@ def fetch_documents(source, fetch, today=None):
     """Each language's bulletins of a source, and what each fetch did."""
     documents, parsed = [], {}
     today = today or now_iso()[:10]
+    get = paced(fetch, source.get("crawlDelaySeconds"))
     for doc in source.get("bulletins", []):
         lang, fmt, url = doc["language"], doc.get("format"), doc["url"].replace("{date}", today)
         entry = {"language": lang, "format": fmt or "auto", "url": url}
         try:
             bulletins = []
             for each in addresses(url, source.get("microRegions")):
-                bulletins += caaml.parse(fetch(each), fmt, lang)
+                data = caaml.follow(get(each), fmt, each, get)
+                if data is not None:
+                    bulletins += caaml.parse(data, fmt, lang)
             if not bulletins:
                 raise caaml.CaamlError(NOTHING)
             parsed[lang] = bulletins
@@ -103,6 +106,18 @@ def fetch_documents(source, fetch, today=None):
             log(f"    ✘ {lang}: {exc}")
         documents.append(entry)
     return parsed, documents
+
+
+def paced(fetch, seconds):
+    """`fetch` waiting `seconds` before each request, as a site's Crawl-delay asks."""
+    if not seconds:
+        return fetch
+
+    def waiting(url):
+        time.sleep(seconds)
+        return fetch(url)
+
+    return waiting
 
 
 def addresses(url, micro_regions):
@@ -249,6 +264,9 @@ def build(config, fetch, previous=None, now=None):
     now = now or now_iso()
     sources, bulletins = [], []
     for source in config["sources"]:
+        if source.get("awaits"):
+            log(f"{source['id']}: left out, awaits {source['awaits']}")
+            continue
         started = time.monotonic()
         log(f"::group::{source['id']} – {source.get('name', '')}")
         parsed, documents = fetch_documents(source, fetch, now[:10])

@@ -79,6 +79,17 @@ def parse(data, fmt=None, language=None):
     return [b for b in bulletins if b.get("bulletinID")]
 
 
+def follow(data, fmt, url, fetch):
+    """What `fmt` parses of the document at `url`: itself, or what it leads to; None for nothing."""
+    step = pages.FOLLOW.get(fmt)
+    if not step:
+        return data
+    try:
+        return step(data, url, fetch)
+    except mapped.MappingError as exc:
+        raise CaamlError(f"{fmt}: {exc}") from exc
+
+
 def clean_text(value):
     """Plain text from a bulletin's text, whose sources write `<br/>` and entities in it."""
     if not isinstance(value, str):
