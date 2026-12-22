@@ -50,7 +50,7 @@ def source(sid, fmt, url, language="en", **extra):
 
 
 UA = source("ua-ukrhmc", "ukrhmc-json", "https://ua.test/snigo.json")
-IS = source("is-imo", "imo-xml", "https://is.test/avalanche.xml")
+IS = source("is-imo", "imo-json", "https://is.test/timeline")
 AEMET = source("es-aemet", "aemet-xml", "https://ae.test/p18tarn1.xml", "es")
 AT03 = source("at-03", "caaml6-json", "https://at03.test/latest/AT-03_de_CAAMLv6.json", "de")
 TODAY = "2026-12-10T16:15:00Z"
@@ -112,9 +112,10 @@ class Stale(unittest.TestCase):
         self.assertIn("::warning::ua-ukrhmc: stale since 2024-12-23", log)
 
     def test_iceland_stands_since_december_2025(self):
-        # 669 vedur.is as of 2026-12-10 still gives update_time 2025-12-15
-        sources, _, _ = build([IS], {IS["bulletins"][0]["url"]: raw("imo.xml")})
-        self.assertEqual(sources["is-imo"]["staleSince"], "2025-12-15T14:47:51Z")
+        # 765 669 a timeline that never moves on from a year-old day says since when
+        frozen = b'{"timeline": {"2025-12-15T00:00:00Z": {"SV": {"danger": "Stable"}}}}'
+        sources, _, _ = build([IS], {IS["bulletins"][0]["url"]: frozen})
+        self.assertEqual(sources["is-imo"]["staleSince"], "2025-12-15T00:00:00Z")
 
     def test_out_of_season_old_bulletins_are_no_news(self):
         # 669 in summer a winter service's last bulletin is old by nature: no warning
