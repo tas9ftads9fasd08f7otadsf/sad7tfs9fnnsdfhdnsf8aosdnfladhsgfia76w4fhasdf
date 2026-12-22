@@ -102,13 +102,6 @@ class Services(unittest.TestCase):
         b = caaml.parse(json.dumps([record]).encode(), "sais-json", "en")
         self.assertEqual(levels(b), ["no_rating"])
 
-    def test_imo(self):
-        # 644 Icelandic areas by code, the country's snowpack beside each
-        b = read("imo-xml", "imo.xml", "en")
-        self.assertEqual(sorted(ids(b)), ["IS-AF", "IS-SV", "IS-TN", "IS-VN"])
-        self.assertIn("persistant weak layer", b[0]["snowpackStructure"]["comment"])
-        self.assertIn("Eyjafjörður", b[0]["snowpackStructure"]["comment"])
-
     def test_icgc_languages_share_ids(self):
         # 644 Catalan zones by number, the same id in each language, Aran left to Lauegi
         ca, en = read("icgc-json", "icgc-ca.json", "ca"), read("icgc-json", "icgc-en.json", "en")

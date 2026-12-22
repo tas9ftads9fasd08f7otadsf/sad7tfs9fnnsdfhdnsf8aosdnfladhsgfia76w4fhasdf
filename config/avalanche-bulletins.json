@@ -177,16 +177,18 @@
       "id": "is-imo",
       "name": "IMO",
       "provider": "Veðurstofa Íslands",
-      "website": "https://en.vedur.is/avalanches/forecast",
+      "website": "https://www.vedur.is/snjoflod/en/",
+      "licence": "IMO terms: free use, IMO named",
       "countries": ["IS"],
       "regions": ["IS"],
       "primaryLanguage": "is",
+      "season": ["10-15", "05-31"],
       "bulletins": [
-        {"language": "is", "format": "imo-xml", "url": "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is"},
-        {"language": "en", "format": "imo-xml", "url": "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en"}
+        {"language": "is", "format": "imo-json", "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=is"},
+        {"language": "en", "format": "imo-json", "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=en"}
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
-      "api": ["https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en", "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is"]
+      "api": ["https://www.vedur.is/api/avalanche/forecast/timeline/", "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en", "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is"]
     },
     {
       "id": "it-25-so-li-alpsolut",

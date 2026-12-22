@@ -3222,7 +3222,7 @@ deň po poslednom): v `settings` pre všetky, pri zdroji jeho vlastná. Zdroj, k
 nemá (404, 410 alebo odpoveď bez bulletinu, napr. oznam AEMET), a vtedy nevaruje. Zdroj, ktorý
 odpovedá, no jeho najnovší bulletin je v sezóne starší než 7 dní, dostane `staleSince` (kedy
 vyšiel), `::warning::` a riadok v súhrne behu: tak sa ukáže feed, ktorý stojí (Ukrajina od
-2024-12-23, IMO od 2025-12-15).
+2024-12-23).
 
 Duplicity: ten istý `bulletinID` z dvoch zdrojov (súbor AT-07 nesie aj bulletiny
 Korutánska) zostane raz, preklady sa zlúčia; mikroregión v dvoch bulletinoch
@@ -3233,7 +3233,7 @@ Bulletiny sú zoradené podľa prvého mikroregiónu, regióny v nich tiež.
 Služby bez CAAML číta [`mapped.py`](avalanche/mapped.py): každej jej vlastný
 `format` v configu, ktorý ich odpoveď prevedie do tvaru CAAML v6 a ich regióny na
 EAWS mikroregióny. HS ČR (`hscr-json`, číslo regiónu), SAIS (`sais-json`, stupeň
-z textu o stabilite), IMO (`imo-xml`), ICGC (`icgc-json`, zóny 2–7; zóna 1 je
+z textu o stabilite), IMO (`imo-json`), ICGC (`icgc-json`, zóny 2–7; zóna 1 je
 Aran, ten má Lauegi), SMA Andorra (`sma-xml`, európska stupnica, dátum mesiac
 prvý), GOPR (`gopr-json`, skoro CAAML: vlastné kľúče, mená regiónov na PL-01…03,
 v jednom dokumente poľsky aj anglicky), Naturvårdsverket (`naturvardsverket-json`,
@@ -3246,7 +3246,7 @@ povedaný; oznam o konci sezóny nedá nič a text bez známeho stupňa skončí
 ktorú ohlási `watch.py`, nie odhadom).
 Tieto zdroje sú vlastné (bez `"from"`), `outline.py` ich služby preskočí podľa
 mena alebo regiónov. Bulletin, ktorého platnosť skončila pred viac ako dvoma
-dňami, vypadne (IMO a Ukrajina mimo sezóny vracajú staré).
+dňami, vypadne (Ukrajina mimo sezóny vracia staré).
 
 Mimo EAWS je aj Avalanche Georgia (`ge-avalanche-georgia`): `avalanche.ge/api/v1/bulletins/latest`
 dáva CAAML v6 JSON po anglicky, región `GE-MM-01` (Gudauri Backcountry) aj s menom. Jeho
@@ -3317,6 +3317,19 @@ vyšší z ALP a TL, pod ňou BTL), všetky tri sú v `customData.JAN.bands`. Pr
 pravdepodobnosť a veľkosť sa čítajú z mien obrázkov. Obrysy
 `avalanche-regions/JP_micro-regions.geojson.json` sú obkreslené ručne z máp oblastí JAN
 (presnosť asi 1 km), región `JP-JAN-<OBLASŤ>`. JAN hodnotí stav, nepredpovedá.
+
+Island číta zdroj `is-imo` (`imo-json`) z neopísaného JSON za webom IMO,
+`vedur.is/api/avalanche/forecast/timeline/?lang={is,en}` (XML z `xmlweather.vedur.is` stojí od
+2025-12-15): tri dni po piatich oblastiach (`AF`, `EY`, `SV`, `TN`, `VN` → `IS-AF`…), každý
+deň a oblasť je bulletin platný od polnoci do polnoci UTC, so stupňom a textom o snehovej
+pokrývke. Stupeň je slovo, ktoré mapa IMO farbí a legenda pomenúva ako päť stupňov EAWS:
+`Stable` 1 (zelená, „Lítil hætta“), `StableToModerate` 2 (žltá), `ModerateToPoor` 3
+(oranžová), `Poor` 4 (červená), `Unstable` 5 (čierna, „Mjög mikil hætta“). `NoForecast` bulletin
+nedá, neznáme slovo je `no_rating`. Čas vydania timeline nemá, `staleSince` sa preto ráta od
+najnovšieho dňa. Sezóna `10-15` – `05-31` (IMO predpovedá od 15. októbra do 1. júna). `IS-AF`,
+`IS-SV`, `IS-TN`, `IS-VN` sú mikroregióny EAWS; `IS-EY` (vnútorný Eyjafjörður) obrys zatiaľ nemá
+a API ho nedáva, appka ho teda nekreslí. Dáta IMO sú voľné s uvedením zdroja
+([podmienky](https://en.vedur.is/about-imo/the-web/conditions/)).
 
 Služby len so stránkou alebo obrázkom číta [`pages.py`](avalanche/pages.py). TOPR
 (`topr-html`, poľské Tatry PL-12: stupeň, tendencia, problémy a ich expozície z
