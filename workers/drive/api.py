@@ -6,6 +6,7 @@ into a sentence with advice, `files.delete` and the token-scope question. It
 knows nothing of `Credentials` (`creds` is a parameter), so no circular import.
 Used as a module: `api = load("drive_api", "api.py")`.
 """
+
 import json
 import os
 import random
@@ -20,6 +21,7 @@ def load(name, path):
     """workers/*.py can't be imported normally because of the dash in the name."""
     import importlib.util
     import sys
+
     if name in sys.modules:
         return sys.modules[name]
     spec = importlib.util.spec_from_file_location(name, os.path.join(_HERE, path))
@@ -64,12 +66,10 @@ def request_json(method, host, path, body=None, headers=None, tries=4):
     for attempt in range(tries):
         conn = drive.connect(host, timeout=60)
         try:
-            hdr = {"User-Agent": drive.UA, "Accept-Encoding": "identity",
-                   **(headers or {})}
+            hdr = {"User-Agent": drive.UA, "Accept-Encoding": "identity", **(headers or {})}
             if body is not None:
                 # `setdefault`: a JSON caller chose its type, a form type gets a 400
-                hdr.setdefault("Content-Type",
-                               "application/x-www-form-urlencoded")
+                hdr.setdefault("Content-Type", "application/x-www-form-urlencoded")
             conn.request(method, path, body=body, headers=hdr)
             resp = conn.getresponse()
             raw = resp.read()
@@ -80,16 +80,15 @@ def request_json(method, host, path, body=None, headers=None, tries=4):
             if not isinstance(data, dict):
                 data = {"_body": str(data)[:400]}
             return resp.status, data
-        except Exception as exc:                    # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
             last = exc
-            time.sleep(min(1.5 ** attempt, 10))
+            time.sleep(min(1.5**attempt, 10))
         finally:
             try:
                 conn.close()
-            except Exception:                       # noqa: BLE001
+            except Exception:  # noqa: BLE001
                 pass
-    raise AuthError(f"{host}{path.split('?')[0]} didn't answer in {tries} "
-                    f"tries ({last}). Check the network or proxy.")
+    raise AuthError(f"{host}{path.split('?')[0]} didn't answer in {tries} tries ({last}). Check the network or proxy.")
 
 
 def project_of(client_id):
@@ -106,33 +105,43 @@ def api_hint(status, data, creds, path):
     if reason == "accessNotConfigured":
         # NOT a token error: the project hasn't enabled the Drive API (run 31332232209)
         proj = project_of(creds.client_id)
-        where = ("https://console.cloud.google.com/apis/library/"
-                 "drive.googleapis.com" + (f"?project={proj}" if proj else ""))
-        return (f"The Google Cloud project{f' (number {proj})' if proj else ''} "
-                f"hasn't enabled the **Google Drive API**, so the token is valid "
-                f"but the API won't serve it. Enable it here: {where} – then run "
-                f"again." + (f" Google says: {detail}" if detail else ""))
+        where = "https://console.cloud.google.com/apis/library/drive.googleapis.com" + (
+            f"?project={proj}" if proj else ""
+        )
+        return (
+            f"The Google Cloud project{f' (number {proj})' if proj else ''} "
+            f"hasn't enabled the **Google Drive API**, so the token is valid "
+            f"but the API won't serve it. Enable it here: {where} – then run "
+            f"again." + (f" Google says: {detail}" if detail else "")
+        )
     if reason in ("insufficientPermissions", "forbidden") and "scope" in detail.lower():
         return scope_hint(detail)
-    return (f"The Drive API returned HTTP {status} for {path.split('?')[0]}: {reason}"
-            + (f" – {detail}" if detail else ""))
+    return f"The Drive API returned HTTP {status} for {path.split('?')[0]}: {reason}" + (
+        f" – {detail}" if detail else ""
+    )
 
 
 def scope_hint(detail=""):
     """A message for "the token has no right to that"; a scope can't be added later."""
-    return (f"The token lacks the {SCOPE_WRITE} scope"
-            + (f" ({detail})" if detail else "")
-            + ". A readonly token reads DMR 5.0 but can't save or thin the "
-              "Drive cache. Make a new one: the workflow \"Maintenance · Drive "
-              "sign-in\", or `python3 workers/drive/auth.py --login` (asks "
-              "for writing by default) – and overwrite the same secret.")
+    return (
+        f"The token lacks the {SCOPE_WRITE} scope"
+        + (f" ({detail})" if detail else "")
+        + ". A readonly token reads DMR 5.0 but can't save or thin the "
+        'Drive cache. Make a new one: the workflow "Maintenance · Drive '
+        'sign-in", or `python3 workers/drive/auth.py --login` (asks '
+        "for writing by default) – and overwrite the same secret."
+    )
 
 
 def api_call(creds, method, path, body=None, ctype="application/json", ok=(200, 204)):
     """One Drive API call with the token (reads and writes alike); errors become messages."""
-    raw = body if body is None else (
-        body if isinstance(body, bytes) else
-        (body if isinstance(body, str) else json.dumps(body)).encode("utf-8"))
+    raw = (
+        body
+        if body is None
+        else (
+            body if isinstance(body, bytes) else (body if isinstance(body, str) else json.dumps(body)).encode("utf-8")
+        )
+    )
     head = {"Authorization": "Bearer " + creds.token()}
     if raw is not None:
         head["Content-Type"] = ctype
@@ -142,12 +151,13 @@ def api_call(creds, method, path, body=None, ctype="application/json", ok=(200, 
         head["Authorization"] = "Bearer " + creds.renew(None)
         status, data = request_json(method, API_HOST, path, raw, head)
     waits = 0
-    while limited(status, data) and waits < LIMIT_WAITS:
+    # only a read is repeated after a 5xx: a write may have gone through and would double the file
+    while (limited(status, data) or (method == "GET" and status >= 500)) and waits < LIMIT_WAITS:
         waits += 1
         # jitter, or jobs that met the limit together retry together
-        wait = min(2.0 ** waits, 60.0) * random.uniform(1.0, 1.5)
-        print(f"  Drive limit on {path.split('?')[0]} – waiting {wait:.0f} s",
-              file=sys.stderr, flush=True)
+        wait = min(2.0**waits, 60.0) * random.uniform(1.0, 1.5)
+        why = "limit" if limited(status, data) else f"answered {status}"
+        print(f"  Drive {why} on {path.split('?')[0]} – waiting {wait:.0f} s", file=sys.stderr, flush=True)
         time.sleep(wait)
         status, data = request_json(method, API_HOST, path, raw, head)
     if status not in ok:
@@ -168,18 +178,18 @@ def api_get(creds, path):
 def api_delete(creds, file_id):
     """Delete a file on Drive; used to thin the cache."""
     # 404: a build finishing beside us deleted it first
-    return api_call(creds, "DELETE",
-                    f"/drive/v3/files/{urllib.parse.quote(file_id)}"
-                    "?supportsAllDrives=true", ok=(200, 204, 404))
+    return api_call(
+        creds, "DELETE", f"/drive/v3/files/{urllib.parse.quote(file_id)}?supportsAllDrives=true", ok=(200, 204, 404)
+    )
 
 
 def granted_scopes(creds):
     """The scopes the token REALLY got – before an hour of work ends in a 403."""
-    status, data = request_json(
-        "GET", TOKEN_HOST, TOKENINFO_PATH + urllib.parse.quote(creds.token()))
+    status, data = request_json("GET", TOKEN_HOST, TOKENINFO_PATH + urllib.parse.quote(creds.token()))
     if status != 200:
-        raise AuthError(f"tokeninfo returned HTTP {status} "
-                        f"({data.get('error_description') or data.get('error') or ''})")
+        raise AuthError(
+            f"tokeninfo returned HTTP {status} ({data.get('error_description') or data.get('error') or ''})"
+        )
     return (data.get("scope") or "").split()
 
 
@@ -199,6 +209,6 @@ def api_reason(data):
             if e.get("reason"):
                 return e["reason"]
         return err.get("status") or err.get("message")
-    if isinstance(err, str):                        # OAuth errors are `{"error": "…"}`
+    if isinstance(err, str):  # OAuth errors are `{"error": "…"}`
         return err
     return None

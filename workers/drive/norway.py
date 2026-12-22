@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Kartverket's 1 m terrain (DTM1) in 50 km EPSG:3035 cells for `raw.py`."""
 
+import http.client
 import importlib.util
 import os
 import re
@@ -82,7 +83,7 @@ def read(url, opener=urllib.request.urlopen, sleep=time.sleep):
         try:
             with opener(url, timeout=120) as resp:
                 return resp.read().decode("utf-8")
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             print(f"  {url}: attempt {attempt} broke off: {exc}", flush=True)
             sleep(min(2**attempt, 60))
     raise SystemExit(f"::error::Geonorge gave no answer in {TRIES} tries: {url}")
