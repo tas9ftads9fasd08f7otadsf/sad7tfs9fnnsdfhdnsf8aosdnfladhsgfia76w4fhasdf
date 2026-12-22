@@ -3313,6 +3313,13 @@ sú – aplikácia si berie EAWS obrysy sama. Commit sa urobí, len keď sa zmen
 než `generatedAt`. Beh vypíše každé stiahnutie (veľkosť, čas, pokusy) a súhrn
 s tabuľkou zdrojov a bulletinov.
 
+Po kontinentoch píše `collect.py` aj `avalanche/<kontinent>/bulletin.json`: tá istá schéma v1
+s `continent`, len zdroje, duplicity a bulletiny kontinentu (krajina regiónu podľa
+[`config/continents.json`](../config/continents.json); bulletin s regiónmi na dvoch ide do
+oboch). Súbor má každý kontinent z `avalanche/index.json` a každý, kde je zdroj, aj mimo
+sezóny s prázdnym zoznamom. Región s neznámou krajinou je `::error::` v behu; do súboru
+kontinentu nejde, v `bulletin.json` ostáva. Súhrn behu má tabuľku po kontinentoch.
+
 ### Základná mapa sveta (`Mapa · Build svet`)
 
 Mapa kraja odpovedá na „kde som a kade ísť". Ostáva ale otázka o krok skôr:
