@@ -53,6 +53,7 @@ class Lookup(unittest.TestCase):
             "AR-CIAV-01": "south-america",
             "NZ-MSC-07": "oceania",
             "AD": "europe",
+            "SI4": "europe",
         }
         for region, continent in cases.items():
             with self.subTest(region):
@@ -60,7 +61,7 @@ class Lookup(unittest.TestCase):
 
     def test_unknown_country_is_an_error(self):
         # 757 never a silent drop
-        for region in ("ZZ-1", "", "AT07", "at-07", "-07", None):
+        for region in ("ZZ-1", "", "A", "at-07", "-07", None):
             with self.subTest(region), self.assertRaises(continents.UnknownCountry):
                 continents.continent_of(region)
 

@@ -25,8 +25,8 @@ def continents(path=CONFIG):
 
 
 def continent_of(region_id, path=CONFIG):
-    """`europe` for `AT-07`, `north-america` for `US-NWAC-3030`; a region id starts with its country."""
-    code, _, _ = str(region_id).partition("-")
+    """`europe` for `AT-07`, `north-america` for `US-NWAC-3030`; a region id starts with its two country letters."""
+    code = str(region_id)[:2]
     try:
         return countries(path)[code]
     except KeyError:
