@@ -3230,7 +3230,7 @@ naraz (prekrývajúca sa platnosť) zostane v bulletine služby, ktorej `regions
 ho pokrývajú, inak v novšom. Čo vypadlo, je v `duplicates` aj v súhrne behu.
 Bulletiny sú zoradené podľa prvého mikroregiónu, regióny v nich tiež.
 
-Služby bez CAAML číta [`mapped.py`](avalanche/mapped.py): každej jej vlastný
+Služby bez CAAML číta [`mapped.py`](avalanche/mapped.py) (Kanadu [`avcan.py`](avalanche/avcan.py)): každej jej vlastný
 `format` v configu, ktorý ich odpoveď prevedie do tvaru CAAML v6 a ich regióny na
 EAWS mikroregióny. HS ČR (`hscr-json`, číslo regiónu), SAIS (`sais-json`, stupeň
 z textu o stabilite), IMO (`imo-json`), ICGC (`icgc-json`, zóny 2–7; zóna 1 je

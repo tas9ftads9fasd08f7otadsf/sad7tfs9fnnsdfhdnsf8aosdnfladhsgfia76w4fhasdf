@@ -27,9 +27,10 @@ import re
 import sys
 import tarfile
 
+from avcan import AVCAN_SUBREGIONS, avcan_region
 from collect import Fetcher, log
 from continents import UnknownCountry, continent_of, continents
-from mapped import AVCAN_SUBREGIONS, NZAA_REGIONS, avcan_region, nac_region, nzaa_region
+from mapped import NZAA_REGIONS, nac_region, nzaa_region
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # a region seen for the first time was drawn on a day we cannot know

@@ -5,10 +5,11 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
+import avcan
 import mapped
 import pages
 
-MAPPED = {**mapped.FORMATS, **pages.FORMATS}
+MAPPED = {**mapped.FORMATS, **avcan.FORMATS, **pages.FORMATS}
 FORMATS = ("caaml6-json", "caaml6-xml", "caaml5-xml", *MAPPED)
 
 DANGER_LEVELS = ("low", "moderate", "considerable", "high", "very_high")
@@ -81,7 +82,7 @@ def parse(data, fmt=None, language=None):
 
 def follow(data, fmt, url, fetch):
     """What `fmt` parses of the document at `url`: itself, or what it leads to; None for nothing."""
-    step = {**mapped.FOLLOW, **pages.FOLLOW}.get(fmt)
+    step = {**avcan.FOLLOW, **pages.FOLLOW}.get(fmt)
     if not step:
         return data
     try:

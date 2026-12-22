@@ -12,6 +12,7 @@ from load import FIXTURES, worker
 
 caaml = worker("avalanche/caaml.py", "caaml")
 mapped = worker("avalanche/mapped.py", "mapped")
+avcan = worker("avalanche/avcan.py", "avcan")
 collect = worker("avalanche/collect.py")
 regions = worker("avalanche/regions.py")
 
@@ -38,7 +39,7 @@ def quiet(fn, *args, **kwargs):
 def answers(url):
     if url.endswith("/areas"):
         return AREAS
-    if url == mapped.AVCAN_SUBREGIONS:
+    if url == avcan.AVCAN_SUBREGIONS:
         return SUBREGIONS
     return FR if "/fr/" in url else EN
 
@@ -72,7 +73,7 @@ def read(*products, areas=None, subregions=None):
     if subregions is None:
         subregions = [feature(None, square(1, 1), id="9c8757d5-a4f5", polygon_name="Blue River")]
     bundle = {"products": list(products), "areas": {"features": areas}, "subregions": {"features": subregions}}
-    return quiet(mapped.avcan, json.dumps(bundle).encode(), "en")
+    return quiet(avcan.avcan, json.dumps(bundle).encode(), "en")
 
 
 def source():
@@ -251,24 +252,24 @@ class Geometry(unittest.TestCase):
         # 767 a U's centroid is in its gap; the point taken is in an arm
         u = [[0, 0], [3, 0], [3, 3], [2, 3], [2, 1], [1, 1], [1, 3], [0, 3], [0, 0]]
         shape = {"type": "Polygon", "coordinates": [u]}
-        self.assertTrue(mapped.holds(shape, mapped.inner_point(shape)))
-        self.assertFalse(mapped.holds(shape, (1.5, 2)))
+        self.assertTrue(avcan.holds(shape, avcan.inner_point(shape)))
+        self.assertFalse(avcan.holds(shape, (1.5, 2)))
 
     def test_holes_and_nothing(self):
         # 767 a hole is outside; no polygon holds nothing
         ring = square(0, 0, 4)["coordinates"][0]
         holed = {"type": "MultiPolygon", "coordinates": [[ring, square(1, 1, 2)["coordinates"][0]]]}
-        self.assertFalse(mapped.holds(holed, (2, 2)))
-        self.assertTrue(mapped.holds(holed, (0.5, 2)))
+        self.assertFalse(avcan.holds(holed, (2, 2)))
+        self.assertTrue(avcan.holds(holed, (0.5, 2)))
         for geometry in (None, {}, {"type": "Polygon", "coordinates": []}):
-            self.assertIsNone(mapped.inner_point(geometry))
-            self.assertFalse(mapped.holds(geometry, (0, 0)))
+            self.assertIsNone(avcan.inner_point(geometry))
+            self.assertFalse(avcan.holds(geometry, (0, 0)))
 
     def test_region_ids(self):
         # 767 eight hex signs of the sub-region's id, upper case; none for a short or missing id
-        self.assertEqual(mapped.avcan_region("9c8757d5-a4f5-4373"), "CA-AVCAN-9C8757D5")
+        self.assertEqual(avcan.avcan_region("9c8757d5-a4f5-4373"), "CA-AVCAN-9C8757D5")
         for value in (None, "", "abc"):
-            self.assertIsNone(mapped.avcan_region(value))
+            self.assertIsNone(avcan.avcan_region(value))
 
 
 class Collected(unittest.TestCase):
@@ -303,7 +304,7 @@ class Collected(unittest.TestCase):
     def test_subregions_down_fails_the_source(self):
         # 767 without the sub-regions no forecast can be placed
         def fetch(url):
-            if url == mapped.AVCAN_SUBREGIONS:
+            if url == avcan.AVCAN_SUBREGIONS:
                 raise OSError("down")
             return answers(url)
 
@@ -344,7 +345,7 @@ class Outlines(unittest.TestCase):
         # 767 written in EAWS's shape, then left alone while the outlines stay
         out = tempfile.mkdtemp()
         service = regions.OUTLINES["CA"]
-        self.assertEqual(service["url"], mapped.AVCAN_SUBREGIONS)
+        self.assertEqual(service["url"], avcan.AVCAN_SUBREGIONS)
         self.assertTrue(quiet(regions.update, "CA", service, out, lambda url: SUBREGIONS, "2026-12-22"))
         self.assertFalse(quiet(regions.update, "CA", service, out, lambda url: SUBREGIONS, "2026-12-23"))
 
