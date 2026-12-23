@@ -1,0 +1,63 @@
+name: Probe · fetch from CI
+
+# Fetches addresses a cloud session cannot reach and keeps each answer as an artifact.
+# A run on its own pull request probes DRDO's DGRE avalanche bulletins (#764).
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/probe-from-ci.yml"
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Addresses to fetch, separated by spaces"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Fetch the addresses
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          set -uo pipefail
+          mkdir -p probe
+          agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
+          urls="${URLS:-}"
+          if [ -z "$urls" ]; then
+            base=https://drdo.gov.in/drdo/sites/default/files
+            urls="https://drdo.gov.in/drdo/en/offerings/documents https://drdo.gov.in/drdo/ https://dgre.gov.in/"
+            # bulletins are named by the day they were issued, so try the last three weeks
+            for d in $(seq 0 21); do
+              urls="$urls $base/DGRE_AWB_$(date -u -d "-$d day" +%d-%b-%Y).pdf"
+            done
+          fi
+          n=0
+          for url in $urls; do
+            n=$((n + 1))
+            name=$(printf '%03d-%s' "$n" "$(basename "${url%%\?*}" | tr -c 'A-Za-z0-9._-' '_')")
+            line=$(curl -sS -L -m 60 -A "$agent" -o "probe/$name" \
+              -w '%{http_code} %{content_type} %{size_download}' "$url" 2>&1 | tail -1)
+            echo "$url → $line" | tee -a probe/index.txt
+            # keep only real answers, so the artifact stays small
+            case "$line" in 200*) ;; *) rm -f "probe/$name" ;; esac
+          done
+          {
+            echo "## What CI could fetch"
+            echo
+            sed 's/^/- /' probe/index.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep what came back
+        uses: actions/upload-artifact@v7
+        with:
+          name: probe
+          path: probe/
+          retention-days: 7
