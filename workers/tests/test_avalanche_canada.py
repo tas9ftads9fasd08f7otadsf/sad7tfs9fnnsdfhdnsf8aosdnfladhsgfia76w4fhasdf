@@ -115,7 +115,7 @@ class Bulletins(unittest.TestCase):
             ],
         )
         own = b["customData"]["AVCAN"]
-        self.assertEqual(own["bands"], {"alp": "high", "tln": "considerable", "btl": "considerable"})
+        self.assertEqual(own["bands"], {"alpine": "high", "treeline": "considerable", "below_treeline": "considerable"})
         self.assertEqual((own["owner"], own["confidence"]), ("parks-waterton", "low"))
         self.assertTrue(own["confidenceStatements"])
         for key in ("avalancheActivity", "snowpackStructure", "weatherForecast"):
@@ -193,6 +193,14 @@ class Bulletins(unittest.TestCase):
                 (b,) = read(product(dangerRatings=ratings("high", tln, btl)))
                 self.assertEqual(b["dangerRatings"][1]["mainValue"], lower)
 
+    def test_bands_have_the_names_the_app_reads(self):
+        # 774 written as alp, tln and btl, the card never showed Canada's three bands
+        (b,) = read(product(dangerRatings=ratings("high", "moderate", "low")))
+        named = {"alpine": "high", "treeline": "moderate", "below_treeline": "low"}
+        self.assertEqual(b["customData"]["AVCAN"]["bands"], named)
+        (b,) = read(product(dangerRatings=ratings("high", None, "low")))
+        self.assertEqual(b["customData"]["AVCAN"]["bands"], named | {"treeline": "no_rating"})
+
     def test_early_season_answer(self):
         # 767 Newfoundland's early season: no rating, valid until its forecasts begin
         b = self.parsed()["Corner Brook-Gros Morne-Northern Peninsula"]
@@ -205,7 +213,8 @@ class Bulletins(unittest.TestCase):
         for days in (None, [], [{}], [None], [{"ratings": None}]):
             with self.subTest(days):
                 (b,) = read(product(dangerRatings=days))
-                self.assertEqual(b["customData"]["AVCAN"]["bands"], dict.fromkeys(("alp", "tln", "btl"), "no_rating"))
+                unrated = dict.fromkeys(("alpine", "treeline", "below_treeline"), "no_rating")
+                self.assertEqual(b["customData"]["AVCAN"]["bands"], unrated)
 
     def test_products_that_give_no_bulletin(self):
         # 767 no issue time or report id: left out without an error
