@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Publish `maps.json` to the app's public CloudKit database, one `CatalogNode` per node."""
+"""Publish `maps.json` to each app's public CloudKit database, one `CatalogNode` per node."""
+
 import argparse
 import base64
 import datetime
@@ -16,6 +17,9 @@ import urllib.error
 import urllib.request
 
 CONTAINER = "iCloud.com.rikimaps.rikimaps.public"
+NAKED_EARTH = "iCloud.com.nakedearthmaps.app.public"
+# what the names of each container's keys start with
+CONTAINERS = {CONTAINER: "CLOUDKIT", NAKED_EARTH: "NAKEDEARTH_CLOUDKIT"}
 HOST = "https://api.apple-cloudkit.com"
 TYPE = "CatalogNode"
 ROOT = "root"
@@ -60,9 +64,18 @@ def nodes(catalog):
         body = {k: v for k, v in value.items() if k not in CHILDREN}
         downloadable = bool(value.get("maps"))
         kind = "both" if kids and downloadable else "group" if kids else "region"
-        found[node_id] = {"id": node_id, "key": key, "in": held_in, "parent": parent, "order": order,
-                          "name": value.get("name") or key, "kind": kind, "body": body, "children": kids,
-                          "version": int(value.get("updated_ts") or 0)}
+        found[node_id] = {
+            "id": node_id,
+            "key": key,
+            "in": held_in,
+            "parent": parent,
+            "order": order,
+            "name": value.get("name") or key,
+            "kind": kind,
+            "body": body,
+            "children": kids,
+            "version": int(value.get("updated_ts") or 0),
+        }
         return node_id
 
     top = []
@@ -70,8 +83,18 @@ def nodes(catalog):
         if not key.startswith("_") and isinstance(value, dict):
             top.append(add(key, value, ROOT, len(top), ""))
     meta = {k: v for k, v in catalog.items() if k.startswith("_")}
-    found[ROOT] = {"id": ROOT, "key": ROOT, "in": "", "parent": "", "order": 0, "name": "Root", "kind": "group",
-                   "body": meta, "children": top, "version": int(catalog.get("_updated_ts") or 0)}
+    found[ROOT] = {
+        "id": ROOT,
+        "key": ROOT,
+        "in": "",
+        "parent": "",
+        "order": 0,
+        "name": "Root",
+        "kind": "group",
+        "body": meta,
+        "children": top,
+        "version": int(catalog.get("_updated_ts") or 0),
+    }
     return found
 
 
@@ -121,13 +144,19 @@ def plan(tree, published, now, force=False):
         node = tree[node_id]
         kids = [dict(summary(tree[c]), subtreeTs=subtree[c]) for c in node["children"]]
         body = dict(node["body"], key=node["key"], held_in=node["in"]) if node_id != ROOT else node["body"]
-        fields = {"parent": node["parent"], "kind": node["kind"], "name": node["name"], "order": node["order"],
-                  "body": json.dumps(body, ensure_ascii=False, sort_keys=True),
-                  "children": json.dumps(kids, ensure_ascii=False), "version": node["version"],
-                  "subtreeTs": subtree[node_id], "digest": digest[node_id]}
+        fields = {
+            "parent": node["parent"],
+            "kind": node["kind"],
+            "name": node["name"],
+            "order": node["order"],
+            "body": json.dumps(body, ensure_ascii=False, sort_keys=True),
+            "children": json.dumps(kids, ensure_ascii=False),
+            "version": node["version"],
+            "subtreeTs": subtree[node_id],
+            "digest": digest[node_id],
+        }
         writes.append((node_id, fields, (published.get(node_id) or {}).get("tag")))
-    too_big = [n for n, fields, _ in writes
-               if len(json.dumps(dict(fields, body="")).encode()) > RECORD_BYTES]
+    too_big = [n for n, fields, _ in writes if len(json.dumps(dict(fields, body="")).encode()) > RECORD_BYTES]
     if too_big:
         raise ValueError(f"children past CloudKit's 1 MB per record, nothing written: {', '.join(too_big)}")
     return writes, subtree
@@ -148,37 +177,51 @@ def signed(subpath, body, key_id, key_file, date=None):
     """Apple's server-to-server signature: ECDSA P-256 over date, body hash and path."""
     date = date or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     digest = base64.b64encode(hashlib.sha256(body).digest()).decode()
-    signing = subprocess.run(["openssl", "dgst", "-sha256", "-sign", key_file],
-                             input=f"{date}:{digest}:{subpath}".encode(), capture_output=True)
+    signing = subprocess.run(
+        ["openssl", "dgst", "-sha256", "-sign", key_file],
+        input=f"{date}:{digest}:{subpath}".encode(),
+        capture_output=True,
+    )
     if signing.returncode:
         raise RuntimeError(f"openssl can't sign with the CloudKit key: {signing.stderr.decode().strip()}")
     signature = signing.stdout
-    return {"Content-Type": "application/json", "X-Apple-CloudKit-Request-KeyID": key_id,
-            "X-Apple-CloudKit-Request-ISO8601Date": date,
-            "X-Apple-CloudKit-Request-SignatureV1": base64.b64encode(signature).decode()}
+    return {
+        "Content-Type": "application/json",
+        "X-Apple-CloudKit-Request-KeyID": key_id,
+        "X-Apple-CloudKit-Request-ISO8601Date": date,
+        "X-Apple-CloudKit-Request-SignatureV1": base64.b64encode(signature).decode(),
+    }
 
 
 class Cloud:
     """The public database's records API."""
 
-    def __init__(self, key_id, key_file, environment):
+    def __init__(self, key_id, key_file, environment, container=CONTAINER):
         self.key_id, self.key_file, self.environment = key_id, key_file, environment
+        self.container = container
 
     def upload(self, record_name, data):
         """Apple's two steps: a signed request for an upload URL, then the bytes to it."""
-        tokens = self("upload", {"tokens": [{"recordName": record_name, "recordType": TYPE,
-                                             "fieldName": "bodyFile"}]}, kind="assets")["tokens"]
-        request = urllib.request.Request(tokens[0]["url"], data=data,
-                                         headers={"Content-Type": "application/octet-stream"})
+        tokens = self(
+            "upload",
+            {"tokens": [{"recordName": record_name, "recordType": TYPE, "fieldName": "bodyFile"}]},
+            kind="assets",
+        )["tokens"]
+        request = urllib.request.Request(
+            tokens[0]["url"], data=data, headers={"Content-Type": "application/octet-stream"}
+        )
         with urllib.request.urlopen(request, timeout=300) as response:
             return json.load(response)["singleFile"]
 
     def __call__(self, operation, payload, kind="records"):
-        subpath = f"/database/1/{CONTAINER}/{self.environment}/public/{kind}/{operation}"
+        subpath = f"/database/1/{self.container}/{self.environment}/public/{kind}/{operation}"
         # a GET signs an empty body
         body = b"" if payload is None else json.dumps(payload).encode()
-        request = urllib.request.Request(HOST + subpath, data=None if payload is None else body,
-                                         headers=signed(subpath, body, self.key_id, self.key_file))
+        request = urllib.request.Request(
+            HOST + subpath,
+            data=None if payload is None else body,
+            headers=signed(subpath, body, self.key_id, self.key_file),
+        )
         for attempt in range(TRIES):
             try:
                 with urllib.request.urlopen(request, timeout=120) as response:
@@ -186,8 +229,10 @@ class Cloud:
             except urllib.error.HTTPError as error:
                 said = error.read().decode(errors="replace")[:2000]
                 if error.code not in (429, 503) or attempt == TRIES - 1:
-                    raise RuntimeError(f"{operation} {subpath}: HTTP {error.code} {error.reason} – "
-                                       f"{said or 'no body'} (try {attempt + 1} of {TRIES})") from error
+                    raise RuntimeError(
+                        f"{operation} {subpath}: HTTP {error.code} {error.reason} – "
+                        f"{said or 'no body'} (try {attempt + 1} of {TRIES})"
+                    ) from error
                 time.sleep(int(error.headers.get("Retry-After") or 2 ** (attempt + 2)))
         raise RuntimeError(f"{operation}: no answer")
 
@@ -200,8 +245,10 @@ def lookup(call, names, fields):
     """`{name: record}` of those that exist."""
     found = {}
     for start in range(0, len(names), LOOKUP_BATCH):
-        answer = call("lookup", {"records": [{"recordName": n} for n in names[start:start + LOOKUP_BATCH]],
-                                 "desiredKeys": list(fields)})
+        answer = call(
+            "lookup",
+            {"records": [{"recordName": n} for n in names[start : start + LOOKUP_BATCH]], "desiredKeys": list(fields)},
+        )
         for record in answer.get("records", []):
             if "serverErrorCode" not in record:
                 found[record["recordName"]] = record
@@ -212,9 +259,15 @@ def lookup(call, names, fields):
 
 def published_state(call, ids):
     records = lookup(call, ids, ("digest", "subtreeTs", "children"))
-    return {name: {"digest": value(r, "digest"), "subtreeTs": value(r, "subtreeTs"),
-                   "children": [c["id"] for c in json.loads(value(r, "children") or "[]")],
-                   "tag": r.get("recordChangeTag")} for name, r in records.items()}
+    return {
+        name: {
+            "digest": value(r, "digest"),
+            "subtreeTs": value(r, "subtreeTs"),
+            "children": [c["id"] for c in json.loads(value(r, "children") or "[]")],
+            "tag": r.get("recordChangeTag"),
+        }
+        for name, r in records.items()
+    }
 
 
 def gone(call, tree, published):
@@ -224,8 +277,12 @@ def gone(call, tree, published):
     while pending:
         out += pending
         below = lookup(call, pending, ("children",))
-        pending = [c["id"] for r in below.values() for c in json.loads(value(r, "children") or "[]")
-                   if c["id"] not in tree and c["id"] not in out]
+        pending = [
+            c["id"]
+            for r in below.values()
+            for c in json.loads(value(r, "children") or "[]")
+            if c["id"] not in tree and c["id"] not in out
+        ]
     return out
 
 
@@ -251,12 +308,15 @@ def refusal(refused, batch):
     codes = {}
     for record in refused:
         codes[record["serverErrorCode"]] = codes.get(record["serverErrorCode"], 0) + 1
-    lines = [f"modify: CloudKit refused {len(refused)} of {len(batch)} records – "
-             + ", ".join(f"{code} ×{n}" for code, n in codes.items())]
+    lines = [
+        f"modify: CloudKit refused {len(refused)} of {len(batch)} records – "
+        + ", ".join(f"{code} ×{n}" for code, n in codes.items())
+    ]
     for record in refused[:REFUSALS_LISTED]:
         name = record.get("recordName")
-        lines.append(f"  {name} ({kinds.get(name, '?')}): {record['serverErrorCode']} {record.get('reason', '')}"
-                     .rstrip())
+        lines.append(
+            f"  {name} ({kinds.get(name, '?')}): {record['serverErrorCode']} {record.get('reason', '')}".rstrip()
+        )
     if len(refused) > REFUSALS_LISTED:
         lines.append(f"  … and {len(refused) - REFUSALS_LISTED} more")
     return "\n".join(lines)
@@ -277,8 +337,7 @@ def modify(call, operations):
 
 
 def write_operation(node_id, fields, tag):
-    record = {"recordName": node_id, "recordType": TYPE,
-              "fields": {k: {"value": v} for k, v in fields.items()}}
+    record = {"recordName": node_id, "recordType": TYPE, "fields": {k: {"value": v} for k, v in fields.items()}}
     if tag:
         record["recordChangeTag"] = tag
     return {"operationType": "update" if tag else "create", "record": record}
@@ -312,8 +371,9 @@ def publish(catalog, call, now=None, force=False, dry_run=False):
         published = published_state(call, list(tree))
         writes, _ = plan(tree, published, now or int(time.time()), force)
         deletes = gone(call, tree, published)
-        new_countries = ([c for c in tree[ROOT]["children"] if c not in published[ROOT]["children"]]
-                         if ROOT in published else [])
+        new_countries = (
+            [c for c in tree[ROOT]["children"] if c not in published[ROOT]["children"]] if ROOT in published else []
+        )
         log(f"CloudKit: {len(writes)} of {len(tree)} nodes to write, {len(deletes)} to delete")
         if dry_run:
             return writes, deletes
@@ -337,15 +397,15 @@ def pem_text(secret):
         # SEC1 says version 1 right after the outer sequence, PKCS#8 says 0
         der = base64.b64decode(body + "=" * (-len(body) % 4))
         start = 2 + (der[1] & 0x7F if der[1] & 0x80 else 0)
-        label = "EC PRIVATE KEY" if der[start:start + 3] == b"\x02\x01\x01" else "PRIVATE KEY"
+        label = "EC PRIVATE KEY" if der[start : start + 3] == b"\x02\x01\x01" else "PRIVATE KEY"
     return f"-----BEGIN {label}-----\n" + "\n".join(textwrap.wrap(body, 64)) + f"\n-----END {label}-----\n"
 
 
-def key_file(environment):
+def key_file(environment, prefix="CLOUDKIT"):
     """The environment's key, as a file openssl reads."""
     if os.environ.get("CLOUDKIT_KEY_FILE"):
         return os.path.expanduser(os.environ["CLOUDKIT_KEY_FILE"])
-    pem = os.environ.get(f"CLOUDKIT_PRIVATE_KEY_{environment.upper()}", "").strip()
+    pem = os.environ.get(f"{prefix}_PRIVATE_KEY_{environment.upper()}", "").strip()
     if not pem:
         return ""
     pem = pem_text(pem)
@@ -370,11 +430,13 @@ def public_key(path):
     return "".join(line for line in pem.stdout.splitlines() if not line.startswith("-----"))
 
 
-def start_line(environment, key_id, path, args):
+def start_line(environment, key_id, path, args, container=CONTAINER):
     suffix = environment.upper()
     flags = "".join(f", {flag}" for flag, on in (("force", args.force), ("dry run", args.dry_run)) if on)
-    return (f"CloudKit {environment}: container {CONTAINER}, key CLOUDKIT_KEY_ID_{suffix} …{key_id[-8:]}, "
-            f"public key {public_key(path)}, catalog {args.catalog}{flags}")
+    return (
+        f"CloudKit {environment}: container {container}, key {CONTAINERS[container]}_KEY_ID_{suffix} …{key_id[-8:]}, "
+        f"public key {public_key(path)}, catalog {args.catalog}{flags}"
+    )
 
 
 def caller_line(cloud):
@@ -400,11 +462,12 @@ def main(argv=None):
         catalog = json.load(handle)
     failed = []
     for environment in environments:
-        try:
-            publish_to(environment, catalog, args)
-        except (RuntimeError, OSError) as error:
-            log(f"::error::CloudKit {environment}: {error}")
-            failed.append(environment)
+        for container in CONTAINERS:
+            try:
+                publish_to(environment, catalog, args, container)
+            except (RuntimeError, OSError) as error:
+                log(f"::error::CloudKit {environment}: {container}: {error}")
+                failed.append((environment, container))
     return 1 if failed else 0
 
 
@@ -418,16 +481,16 @@ def targets(value):
     return [value]
 
 
-def publish_to(environment, catalog, args):
-    """The catalog into one environment, signed with that environment's key."""
-    suffix = environment.upper()
-    # CloudKit gives each environment its own server-to-server key
-    key_id, path = os.environ.get(f"CLOUDKIT_KEY_ID_{suffix}", "").strip(), key_file(environment)
+def publish_to(environment, catalog, args, container=CONTAINER):
+    """The catalog into one environment of a container, signed with that environment's key."""
+    suffix, prefix = environment.upper(), CONTAINERS[container]
+    # CloudKit gives each environment of a container its own server-to-server key
+    key_id, path = os.environ.get(f"{prefix}_KEY_ID_{suffix}", "").strip(), key_file(environment, prefix)
     if not key_id or not path:
-        log(f"CloudKit: no CLOUDKIT_KEY_ID_{suffix} / CLOUDKIT_PRIVATE_KEY_{suffix} – not published.")
+        log(f"CloudKit: no {prefix}_KEY_ID_{suffix} / {prefix}_PRIVATE_KEY_{suffix} – {container} not published.")
         return
-    log(start_line(environment, key_id, path, args))
-    cloud = Cloud(key_id, path, environment)
+    log(start_line(environment, key_id, path, args, container))
+    cloud = Cloud(key_id, path, environment, container)
     log(caller_line(cloud))
     try:
         publish(catalog, cloud, force=args.force, dry_run=args.dry_run)
@@ -436,7 +499,8 @@ def publish_to(environment, catalog, args):
         if hint:
             log(f"::error::CloudKit {environment}: {hint.format(env=environment.capitalize())}")
         raise
-    log(f"CloudKit {environment} has {args.catalog} ✓")
+    log(f"CloudKit {environment}: {container} has {args.catalog} ✓")
+
 
 if __name__ == "__main__":
     sys.exit(main())

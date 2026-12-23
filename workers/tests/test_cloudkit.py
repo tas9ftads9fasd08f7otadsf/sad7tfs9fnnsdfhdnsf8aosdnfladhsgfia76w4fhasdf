@@ -255,6 +255,27 @@ class NewCountries(unittest.TestCase):
         self.assertEqual(json.loads(cloud.field("features-prod", "switches")), {"country:austria": False})
 
 
+class Schema(unittest.TestCase):
+    """778: Production takes no field its schema lacks."""
+
+    def test_the_schema_holds_every_field_published(self):
+        with open(os.path.join(os.path.dirname(cloudkit.__file__), "nakedearth-public.ckdb")) as handle:
+            schema = handle.read()
+
+        def record_type(name):
+            block = schema.split(f"RECORD TYPE {name} (", 1)[1].split(");", 1)[0]
+            return block, {line.split()[0].strip('"') for line in block.splitlines() if line.strip()}
+
+        writes, _ = cloudkit.plan(cloudkit.nodes(catalog()), {}, 1)
+        block, fields = record_type(cloudkit.TYPE)
+        self.assertLessEqual(set(writes[0][1]) | {"bodyFile"}, fields)
+        self.assertIn("switches", record_type("AppFeatures")[1])
+        # everyone reads, only the publisher's role writes
+        self.assertIn('GRANT READ TO "_world"', block)
+        self.assertIn("GRANT READ, CREATE, WRITE TO Admin", block)
+        self.assertNotIn("_icloud", schema)
+
+
 class Requests(unittest.TestCase):
     def test_a_refused_request_says_where_it_went_and_what_apple_said(self):
         said = b'{"uuid":"u-1","reason":"Authentication failed","serverErrorCode":"AUTHENTICATION_FAILED"}'
@@ -440,7 +461,7 @@ class Main(unittest.TestCase):
         code, clouds, out = self.publish_with({"CLOUDKIT_ENV": ""}, side_effect=refused)
         self.assertEqual(code, 1)
         self.assertEqual(clouds, [("production", "prod-id"), ("development", "dev-id")])
-        self.assertIn("CloudKit development has maps.json ✓", out)
+        self.assertIn("CloudKit development: iCloud.com.rikimaps.rikimaps.public has maps.json ✓", out)
 
     def test_an_unknown_environment_is_an_error(self):
         # 491
@@ -513,6 +534,47 @@ class Main(unittest.TestCase):
             with redirect_stdout(out):
                 self.assertEqual(cloudkit.main(["maps.json"]), 0)
             self.assertIn("no CLOUDKIT_KEY_ID_PRODUCTION", out.getvalue())
+
+    NAKED_EARTH = {
+        "NAKEDEARTH_CLOUDKIT_KEY_ID_DEVELOPMENT": "nem-dev-id",
+        "NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_DEVELOPMENT": "nem-dev-key",
+        "NAKEDEARTH_CLOUDKIT_KEY_ID_PRODUCTION": "nem-prod-id",
+        "NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_PRODUCTION": "nem-prod-key",
+    }
+
+    # 778 one run fills Riki Maps' container and NakedEarth's, each with its own keys
+    def test_every_container_gets_the_catalog(self):
+        code, clouds, out = self.publish_with(self.NAKED_EARTH)
+        self.assertEqual(code, 0)
+        self.assertEqual([key for _, key in clouds], ["prod-id", "nem-prod-id", "dev-id", "nem-dev-id"])
+        for container in cloudkit.CONTAINERS:
+            self.assertIn(f"CloudKit production: {container} has maps.json ✓", out)
+
+    # 778 a container refused, or not set up yet, never keeps the other's catalog old
+    def test_a_refused_container_doesnt_stop_the_other(self):
+        refused = [None, RuntimeError("modify x: ACCESS_DENIED"), None, None]
+        code, clouds, out = self.publish_with(self.NAKED_EARTH, side_effect=refused)
+        self.assertEqual((code, len(clouds)), (1, 4))
+        self.assertIn(f"::error::CloudKit production: {cloudkit.NAKED_EARTH}: ", out)
+        code, clouds, out = self.publish_with({})
+        self.assertEqual((code, len(clouds)), (0, 2))
+        self.assertIn(f"{cloudkit.NAKED_EARTH} not published", out)
+
+    # 778 the request and its signature name the container asked
+    def test_a_request_goes_to_its_container(self):
+        answer = mock.MagicMock()
+        answer.__enter__.return_value = io.StringIO("{}")
+        for container in cloudkit.CONTAINERS:
+            cloud = cloudkit.Cloud("id", "/k", "production", container)
+            with (
+                mock.patch.object(cloudkit, "signed", return_value={}) as signed,
+                mock.patch.object(cloudkit.urllib.request, "urlopen", return_value=answer) as opened,
+            ):
+                answer.__enter__.return_value = io.StringIO("{}")
+                cloud("lookup", {"records": []})
+            path = f"/database/1/{container}/production/public/records/lookup"
+            self.assertEqual(signed.call_args.args[0], path)
+            self.assertEqual(opened.call_args.args[0].full_url, cloudkit.HOST + path)
 
     def test_the_test_catalog_is_not_published(self):
         out = io.StringIO()
