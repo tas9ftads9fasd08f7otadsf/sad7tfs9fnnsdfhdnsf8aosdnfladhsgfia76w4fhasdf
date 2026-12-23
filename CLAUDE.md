@@ -1,8 +1,9 @@
 <!-- Generated from nakedearth-maps/configs: edit there. -->
 # Shared rules
 
-The same in all ten repos (rikimaps, maptiles, ferrostar, maplibre-native, mapicons, schemas,
-traffic-signs, mapeditor-fe, maps-core, mapsons), rendered from `nakedearth-maps/configs`.
+The same in all thirteen repos (rikimaps, maptiles, ferrostar, maplibre-native, mapicons,
+schemas, traffic-signs, mapeditor-fe, maps-core, mapsons, ui, ios, android), rendered from
+`nakedearth-maps/configs`.
 `tools/ready/WORKFLOW.md` has the detail on booking, labels, ready and plans; read it before
 booking. Each repo's own rules follow.
 
@@ -43,7 +44,7 @@ booking. Each repo's own rules follow.
   When GitHub's billing stops the sync workflow, run it by hand for the repos you reach:
   `tools/sync.py <repo> --apply --ready` in configs.
 - Watch the open PRs (`ready.py --others`): on starting, before ready, when blocked, half-hourly.
-- A plan's steps are `<ABC>-<NNN><C|M>`, its code unique across the ten repos (`WORKFLOW.md`).
+- A plan's steps are `<ABC>-<NNN><C|M>`, its code unique across the thirteen repos (`WORKFLOW.md`).
 
 ## Tests and comments
 
