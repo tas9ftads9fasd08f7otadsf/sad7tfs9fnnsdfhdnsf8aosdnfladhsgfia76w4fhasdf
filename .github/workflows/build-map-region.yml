@@ -488,7 +488,7 @@ jobs:
             # rocks from hillshading are foreign server tiles – hundreds of
             # thousands for a whole region, so only ranges
             if [ '${{ steps.opts.outputs.opt_rock_source }}' = 'shading' ]; then
-              echo "::error::rock_source: shading downloads finished hillshading tiles, which makes sense only for a cut-out. Fill in the input “area” (e.g. vysoke_tatry), or give the region a height model as rock_source in config/map-settings.json."
+              echo "::error::rock_source: shading downloads finished hillshading tiles, which makes sense only for a cut-out. Fill in the input 'area' (e.g. vysoke_tatry), or give the region a height model as rock_source in config/map-settings.json."
               exit 1
             fi
           fi
@@ -1352,6 +1352,10 @@ jobs:
           CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
           CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.CLOUDKIT_KEY_ID_PRODUCTION }}
           CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
+          NAKEDEARTH_CLOUDKIT_KEY_ID_DEVELOPMENT: ${{ secrets.NAKEDEARTH_CLOUDKIT_KEY_ID_DEVELOPMENT }}
+          NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
+          NAKEDEARTH_CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.NAKEDEARTH_CLOUDKIT_KEY_ID_PRODUCTION }}
+          NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
           CLOUDKIT_ENV: ${{ vars.CLOUDKIT_ENV }}
         run: workers/deploy/catalog.sh
       # every job kept its lines in its `steps-*` artifact; merged and sorted here
@@ -1491,5 +1495,9 @@ jobs:
           CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
           CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.CLOUDKIT_KEY_ID_PRODUCTION }}
           CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
+          NAKEDEARTH_CLOUDKIT_KEY_ID_DEVELOPMENT: ${{ secrets.NAKEDEARTH_CLOUDKIT_KEY_ID_DEVELOPMENT }}
+          NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
+          NAKEDEARTH_CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.NAKEDEARTH_CLOUDKIT_KEY_ID_PRODUCTION }}
+          NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
           CLOUDKIT_ENV: ${{ vars.CLOUDKIT_ENV }}
         run: workers/deploy/catalog.sh
