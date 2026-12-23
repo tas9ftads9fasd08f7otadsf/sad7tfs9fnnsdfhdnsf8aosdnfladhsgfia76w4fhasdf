@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish `maps.json` to the app's public CloudKit database, one `CatalogNode` per node."""
+"""Publish `maps.json` to each app's public CloudKit database, one `CatalogNode` per node."""
 import argparse
 import base64
 import datetime
@@ -16,6 +16,9 @@ import urllib.error
 import urllib.request
 
 CONTAINER = "iCloud.com.rikimaps.rikimaps.public"
+NAKED_EARTH = "iCloud.com.nakedearthmaps.app.public"
+# what the names of each container's keys start with
+CONTAINERS = {CONTAINER: "CLOUDKIT", NAKED_EARTH: "NAKEDEARTH_CLOUDKIT"}
 HOST = "https://api.apple-cloudkit.com"
 TYPE = "CatalogNode"
 ROOT = "root"
@@ -161,8 +164,9 @@ def signed(subpath, body, key_id, key_file, date=None):
 class Cloud:
     """The public database's records API."""
 
-    def __init__(self, key_id, key_file, environment):
+    def __init__(self, key_id, key_file, environment, container=CONTAINER):
         self.key_id, self.key_file, self.environment = key_id, key_file, environment
+        self.container = container
 
     def upload(self, record_name, data):
         """Apple's two steps: a signed request for an upload URL, then the bytes to it."""
@@ -174,7 +178,7 @@ class Cloud:
             return json.load(response)["singleFile"]
 
     def __call__(self, operation, payload, kind="records"):
-        subpath = f"/database/1/{CONTAINER}/{self.environment}/public/{kind}/{operation}"
+        subpath = f"/database/1/{self.container}/{self.environment}/public/{kind}/{operation}"
         # a GET signs an empty body
         body = b"" if payload is None else json.dumps(payload).encode()
         request = urllib.request.Request(HOST + subpath, data=None if payload is None else body,
@@ -341,11 +345,11 @@ def pem_text(secret):
     return f"-----BEGIN {label}-----\n" + "\n".join(textwrap.wrap(body, 64)) + f"\n-----END {label}-----\n"
 
 
-def key_file(environment):
+def key_file(environment, prefix="CLOUDKIT"):
     """The environment's key, as a file openssl reads."""
     if os.environ.get("CLOUDKIT_KEY_FILE"):
         return os.path.expanduser(os.environ["CLOUDKIT_KEY_FILE"])
-    pem = os.environ.get(f"CLOUDKIT_PRIVATE_KEY_{environment.upper()}", "").strip()
+    pem = os.environ.get(f"{prefix}_PRIVATE_KEY_{environment.upper()}", "").strip()
     if not pem:
         return ""
     pem = pem_text(pem)
@@ -370,10 +374,10 @@ def public_key(path):
     return "".join(line for line in pem.stdout.splitlines() if not line.startswith("-----"))
 
 
-def start_line(environment, key_id, path, args):
+def start_line(environment, key_id, path, args, container=CONTAINER):
     suffix = environment.upper()
     flags = "".join(f", {flag}" for flag, on in (("force", args.force), ("dry run", args.dry_run)) if on)
-    return (f"CloudKit {environment}: container {CONTAINER}, key CLOUDKIT_KEY_ID_{suffix} …{key_id[-8:]}, "
+    return (f"CloudKit {environment}: container {container}, key {CONTAINERS[container]}_KEY_ID_{suffix} …{key_id[-8:]}, "
             f"public key {public_key(path)}, catalog {args.catalog}{flags}")
 
 
@@ -400,11 +404,12 @@ def main(argv=None):
         catalog = json.load(handle)
     failed = []
     for environment in environments:
-        try:
-            publish_to(environment, catalog, args)
-        except (RuntimeError, OSError) as error:
-            log(f"::error::CloudKit {environment}: {error}")
-            failed.append(environment)
+        for container in CONTAINERS:
+            try:
+                publish_to(environment, catalog, args, container)
+            except (RuntimeError, OSError) as error:
+                log(f"::error::CloudKit {environment}: {container}: {error}")
+                failed.append((environment, container))
     return 1 if failed else 0
 
 
@@ -418,16 +423,16 @@ def targets(value):
     return [value]
 
 
-def publish_to(environment, catalog, args):
-    """The catalog into one environment, signed with that environment's key."""
-    suffix = environment.upper()
-    # CloudKit gives each environment its own server-to-server key
-    key_id, path = os.environ.get(f"CLOUDKIT_KEY_ID_{suffix}", "").strip(), key_file(environment)
+def publish_to(environment, catalog, args, container=CONTAINER):
+    """The catalog into one environment of a container, signed with that environment's key."""
+    suffix, prefix = environment.upper(), CONTAINERS[container]
+    # CloudKit gives each environment of a container its own server-to-server key
+    key_id, path = os.environ.get(f"{prefix}_KEY_ID_{suffix}", "").strip(), key_file(environment, prefix)
     if not key_id or not path:
-        log(f"CloudKit: no CLOUDKIT_KEY_ID_{suffix} / CLOUDKIT_PRIVATE_KEY_{suffix} – not published.")
+        log(f"CloudKit: no {prefix}_KEY_ID_{suffix} / {prefix}_PRIVATE_KEY_{suffix} – {container} not published.")
         return
-    log(start_line(environment, key_id, path, args))
-    cloud = Cloud(key_id, path, environment)
+    log(start_line(environment, key_id, path, args, container))
+    cloud = Cloud(key_id, path, environment, container)
     log(caller_line(cloud))
     try:
         publish(catalog, cloud, force=args.force, dry_run=args.dry_run)
@@ -436,7 +441,7 @@ def publish_to(environment, catalog, args):
         if hint:
             log(f"::error::CloudKit {environment}: {hint.format(env=environment.capitalize())}")
         raise
-    log(f"CloudKit {environment} has {args.catalog} ✓")
+    log(f"CloudKit {environment}: {container} has {args.catalog} ✓")
 
 if __name__ == "__main__":
     sys.exit(main())
