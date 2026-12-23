@@ -1,4 +1,5 @@
 """When a scheduled avalanche run publishes."""
+
 import datetime
 import unittest
 
