@@ -3321,8 +3321,8 @@ podoblasti ležiace v polygóne jeho oblasti (`…/areas`; podoblasti z GitHubu
 `avalanche-regions/CA_micro-regions.geojson.json`), región `CA-AVCAN-<8 znakov id podoblasti>`.
 Vydavateľom bulletinu je `owner` (Avalanche Canada, Parks Canada, Kananaskis, Avalanche
 Québec). Platí stupeň prvého dňa: nad hranicou lesa `alp`, pod ňou vyšší z `tln` a `btl`, všetky
-tri v `customData.AVCAN.bands` s istotou predpovede (`confidence`); `norating` a `earlyseason`
-sú `no_rating`.
+tri v `customData.AVCAN.bands` ako `alpine`, `treeline` a `below_treeline` (tak ich číta appka)
+s istotou predpovede (`confidence`); `norating` a `earlyseason` sú `no_rating`.
 
 Japonsko má zdroj `jp-jan` (`jan-html`, Japan Avalanche Network). skifahrer 2026-12-22 potvrdil
 súhlas JAN s celým bulletinom (texty, problémy aj obrázok) aj s jeho zobrazením po 22:00;

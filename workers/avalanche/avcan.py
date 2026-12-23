@@ -147,6 +147,10 @@ def _avcan_problem(p):
     return problem
 
 
+# the app's card reads the bands by these names, whatever the service
+AVCAN_BANDS = (("alp", "alpine"), ("tln", "treeline"), ("btl", "below_treeline"))
+
+
 def _avcan_bulletin(product, regions):
     report = _dict(product.get("report"))
     start = _nac_time(str(report.get("dateIssued") or "").replace("Z", "+00:00"))
@@ -156,8 +160,8 @@ def _avcan_bulletin(product, regions):
     # the first day is the one the bulletin is issued for
     days = report.get("dangerRatings") or []
     ratings = _dict(_dict(days[0] if days else None).get("ratings"))
-    bands = {band: _avcan_word(ratings.get(band)) for band in ("alp", "tln", "btl")}
-    lower = max(bands["tln"], bands["btl"], key=("no_rating", *LEVELS).index)
+    bands = {name: _avcan_word(ratings.get(band)) for band, name in AVCAN_BANDS}
+    lower = max(bands["treeline"], bands["below_treeline"], key=("no_rating", *LEVELS).index)
     owner = _dict(product.get("owner"))
     site = str(owner.get("url") or "")
     provider = {"name": owner.get("display"), "website": site if site.startswith("https://") else None}
@@ -177,7 +181,7 @@ def _avcan_bulletin(product, regions):
         "validTime": valid(start, end if end and end > start else None),
         "regions": regions,
         "dangerRatings": [
-            {"mainValue": bands["alp"], "elevation": {"lowerBound": "treeline"}},
+            {"mainValue": bands["alpine"], "elevation": {"lowerBound": "treeline"}},
             {"mainValue": lower, "elevation": {"upperBound": "treeline"}},
         ],
         "highlights": _avcan_text(report.get("highlights")),
