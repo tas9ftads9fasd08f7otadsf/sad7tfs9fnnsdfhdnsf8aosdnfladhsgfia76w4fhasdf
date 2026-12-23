@@ -9,12 +9,12 @@ name: Data · avalanche bulletin
 # to 19:15 Slovak time; in summer at 18:15, and at 12:15 and 20:15 UTC for the south's
 # winter (Bariloche issues by 13 UTC, New Zealand near 19 UTC). From December to April also
 # at 22:15 and 23:15 UTC, as Japan issues by 7:00 its time and its levels end at 22:00.
-# GitHub's cron is UTC and often late, hence :15; the hours cover CET and CEST, and the job
-# "when" skips those the season leaves out.
+# GitHub's cron is UTC, often late and sometimes hours late, so it starts twice an hour and the
+# job "when" (workers/avalanche/due.py) runs while the newest slot due has no commit.
 
 on:
   schedule:
-    - cron: "15 12-18,20,22,23 * * *"
+    - cron: "15,45 12-18,20,22,23 * * *"
   workflow_dispatch:
     inputs:
       commit:
@@ -32,33 +32,32 @@ concurrency:
 
 jobs:
   when:
-    name: Within the season's hours in Bratislava
+    name: Whether a bulletin is due
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
-      run: ${{ steps.hour.outputs.run }}
+      run: ${{ steps.due.outputs.run }}
     steps:
-      - name: Local hour
-        id: hour
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          sparse-checkout: workers/avalanche
+
+      # a run GitHub starts late publishes too; one on time finds the next starts done
+      - name: The newest slot due
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # winter runs 14-18 UTC (15:15-19:15); summer 12, 16 and 20 UTC
-          utc=$(date -u +%-H)
-          offset=$(TZ=Europe/Bratislava date +%z)
-          echo "UTC ${utc}h, Bratislava ${offset}"
-          run=true
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            case "$offset $utc" in
-              "+0100 14" | "+0100 15" | "+0100 16" | "+0100 17" | "+0100 18") ;;
-              "+0200 12" | "+0200 16" | "+0200 20") ;;
-              *) run=false ;;
-            esac
-            # Japan's morning; 0 is the 23:15 run started late
-            case "$(date -u +%-m) $utc" in
-              "12 22" | "12 23" | "12 0" | [1-4]" 22" | [1-4]" 23" | [1-4]" 0") run=true ;;
-            esac
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
+          committed=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=master&path=bulletin.json&per_page=1" \
+            --jq '.[0].commit.committer.date // ""')
+          python3 workers/avalanche/due.py --committed="$committed"
 
   bulletin:
     name: Gather the bulletins
