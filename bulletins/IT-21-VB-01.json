@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "IT-21-VB-01",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "cc0a959a-c5d9-45b7-8e9d-ee64971ed5df",
+   "bulletinID": "c3294686-487b-4928-9a46-b015499a24d3",
    "lang": "it",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T23:00:00Z",
-    "endTime": "2026-12-23T23:00:00Z"
+    "startTime": "2026-12-23T23:00:00Z",
+    "endTime": "2026-12-24T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -84,14 +84,14 @@
     {
      "mainValue": "moderate",
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "2300"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "2300"
      },
      "validTimePeriod": "all_day"
     }
@@ -100,14 +100,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "S",
-      "N",
       "E",
-      "SE",
-      "NE"
+      "NE",
+      "NW",
+      "N",
+      "SE"
      ],
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "2300"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -115,14 +115,14 @@
      "avalancheSize": 3
     },
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "wind_slab",
      "aspects": [
+      "NE",
       "NW",
-      "N",
-      "NE"
+      "N"
      ],
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "2300"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -134,9 +134,10 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-23T23:00:00Z",
-      "endTime": "2026-12-24T23:00:00Z"
-     }
+      "startTime": "2026-12-24T23:00:00Z",
+      "endTime": "2026-12-25T23:00:00Z"
+     },
+     "highlights": "Con il favonio da nord, nel corso della giornata il numero dei punti pericolosi aumenterà."
     }
    ],
    "avalancheActivity": {
@@ -148,7 +149,7 @@
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-23"
+     "mainDate": "2026-12-24"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -174,6 +175,11 @@
      "snowpackStructure": {
       "comment": "Seit Samstag fielen oberhalb von rund 1500 m verbreitet 50 bis 70 cm Schnee, lokal auch mehr.\nV.a. in hohen Lagen liegen kleinräumig stark unterschiedliche Schneehöhen. Der mäßige Wind hat den Neuschnee intensiv verfrachtet.\nDie Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen."
      },
+     "tendency": [
+      {
+       "highlights": "Mit dem Nordföhn nimmt die Anzahl der Gefahrenstellen im Tagesverlauf zu."
+      }
+     ],
      "regions": {
       "IT-21-VB-01": "Alpi Pennine di confine",
       "IT-21-VB-02": "Alpi Lepontine Nord"
@@ -187,6 +193,11 @@
      "snowpackStructure": {
       "comment": "Over a wide area 50 to 70 cm of snow, and even more in some localities, has fallen since Saturday above approximately 1500 m.\nIn particular at high altitude the amount of snow is subject to significant local variations. The moderate wind has transported the new snow significantly.\nIn some cases the wind slabs have bonded still only poorly with the old snowpack.\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes."
      },
+     "tendency": [
+      {
+       "highlights": "As a consequence of the foehn wind from the north the prevalence of the avalanche prone locations will increase as the day progresses."
+      }
+     ],
      "regions": {
       "IT-21-VB-01": "Alpi Pennine di confine",
       "IT-21-VB-02": "Alpi Lepontine Nord"
@@ -200,6 +211,11 @@
      "snowpackStructure": {
       "comment": "Depuis samedi il est tombé au-dessus d'environ 1500 m en général de 50 à 70 cm de neige, localement plus.\nSurtout à haute altitude on trouve des hauteurs de neige très différentes à petite échelle. Le vent modéré a transporté intensivement la neige fraîche.\nLes accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre."
      },
+     "tendency": [
+      {
+       "highlights": "Avec le foehn de nord le nombre des endroits dangereux augmente en cours de journée."
+      }
+     ],
      "regions": {
       "IT-21-VB-01": "Alpi Pennine di confine",
       "IT-21-VB-02": "Alpi Lepontine Nord"

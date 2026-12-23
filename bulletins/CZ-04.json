@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "CZ-04",
  "languages": [
   "cs"
@@ -18,26 +18,28 @@
    "regions": [
     "CZ"
    ],
-   "status": "out-of-season",
-   "languages": [],
+   "status": "ok",
+   "languages": [
+    "cs"
+   ],
    "documents": [
     {
      "language": "cs",
      "format": "hscr-json",
      "url": "https://www.horskasluzba.cz/cz/avalanche-json",
-     "status": "failed",
-     "error": "no bulletins in the document"
+     "status": "ok",
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "hscr-4539",
-   "publicationTime": "2026-12-22T06:33:00Z",
+   "bulletinID": "hscr-4542",
+   "publicationTime": "2026-12-23T06:33:00Z",
    "validTime": {
-    "startTime": "2026-12-22T06:33:00Z",
-    "endTime": "2026-12-23T06:33:00Z"
+    "startTime": "2026-12-23T06:33:00Z",
+    "endTime": "2026-12-24T06:33:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -52,7 +54,7 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Na hřebenech Krkonoš leží 60 až 100 cm sněhu, více sněhu je uloženo na závětrných svazích (SV,V, JV, J, JZ) a žlabech. Jižní úbočí sněžky je téměř bez sněhu.\nPo oteplení a dešti se na hřebenech hor se ochladilo, čímž vznikla na povrchu ledová krusta. Pod krustou je sněhová pokrývka stále vlhká až mokrá.\nBěhem dne se bude oteplovat a to zejména na jižních a slunných svazích, zde bude sněhová pokrývka vlhká až mokrá. V poledních a odpoledních hodinách se zde mohou vyskytnout laviny z mokrého sněhu Na severních a stiných svazích se sněhová pokrývka postupně stabilizuje.\n\nUvolnění lavin je obecně možné jen při velkém dodatečném zatížení a to jen ojediněle ve velmi strmých až extrémních svazích. Možné jsou pouze malé a střední laviny.\n\nTendence lavinového nebezpečí je setrvávající."
+    "comment": "Na hřebenech Krkonoš leží 60 až 100 cm sněhu, více sněhu je uloženo na závětrných svazích (SV,V, JV, J, JZ) a žlabech. Jižní úbočí sněžky je téměř bez sněhu.\nPo oteplení a dešti se na hřebenech hor se ochladilo, čímž vznikla na povrchu ledová krusta. Pod krustou je sněhová pokrývka stále vlhká.\nBěhem dne se teploty na hřebenech budou pohybovat pod 0°C, sněhová pokrývka je celkem stabilní. Ve večerních hodinách budou srážky sněhové.\nUvolnění lavin je obecně možné jen při velkém dodatečném zatížení a to jen ojediněle ve velmi strmých až extrémních svazích. Možné jsou pouze malé a střední laviny.\n\nTendence lavinového nebezpečí je setrvávající."
    },
    "lang": "cs",
    "source": {
@@ -63,8 +65,7 @@
    },
    "customData": {
     "RIKI": {
-     "sourceID": "cz-hs-cr",
-     "stale": true
+     "sourceID": "cz-hs-cr"
     }
    }
   }

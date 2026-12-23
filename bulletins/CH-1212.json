@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "CH-1212",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "175e063c-807b-4cc9-b4c3-ed4f455a0fde",
+   "bulletinID": "2a6e5d70-73eb-4142-821a-f2e6a5845a9a",
    "lang": "de",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T16:00:00Z",
-    "endTime": "2026-12-23T16:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
    },
-   "nextUpdate": "2026-12-23T07:00:00Z",
+   "nextUpdate": "2026-12-24T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -87,7 +87,7 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "no_distinct_avalanche_problem",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
       "NE",
@@ -99,11 +99,11 @@
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "low",
-     "comment": "Einzelne Gefahrenstellen liegen vor allem im extremen Steilgelände. Nebst der Verschüttungsgefahr sollte vor allem die Mitreiss- und Absturzgefahr beachtet werden.",
+     "comment": "Frische Triebschneeansammlungen sind meist nur klein aber teilweise störanfällig. Einzelne Gefahrenstellen liegen vor allem im extremen Steilgelände. Nebst der Verschüttungsgefahr sollte vor allem die Mitreiss- und Absturzgefahr beachtet werden.",
      "customData": {
       "CH": {
        "coreZoneText": "Gefahrenstufe \"gering\" (1) an Nordwest- über Nordost- bis Osthängen über 1400m.",
-       "problemID": "274"
+       "problemID": "433"
       }
      }
     }
@@ -114,13 +114,13 @@
     }
    ],
    "snowpackStructure": {
-    "comment": "Der Schneedeckenaufbau ist günstig. Die Triebschneeansammlungen vom Wochenende wurden bis in hohe Lagen vielerorts auf eine Schmelzharschkruste abgelagert. Sonst ist die Schneedecke meist gut verfestigt. Unterhalb von 1300 m liegt kein oder nur sehr wenig Schnee."
+    "comment": "Der Schneedeckenaufbau ist günstig. Frische Triebschneeansammlungen sind meist klein, aber teilweise störanfällig. Sonst ist die Schneedecke meist gut verfestigt. Unterhalb von 1300 m liegt kein oder nur sehr wenig Schnee."
    },
    "weatherForecast": {
-    "comment": "22.12. 17:00 – 23.12. 17:00Schneefallgrenze: 940 bis 980 mMaximale Temperatur auf 2000 m: -3.9 °CNeuschnee auf 1000 m: 0 cmNeuschnee auf 2000 m: 2 cmWindgeschwindigkeit: 10 km/hWindrichtung: W"
+    "comment": "23.12. 17:00 – 24.12. 17:00Schneefallgrenze: 790 bis 1470 mMaximale Temperatur auf 2000 m: 1.5 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 0 cmWindgeschwindigkeit: 14 km/hWindrichtung: SW"
    },
    "weatherReview": {
-    "comment": "20.12. 17:00 – 21.12. 17:00Schneefallgrenze: 940 bis 1250 mMaximale Temperatur auf 2000 m: -3.3 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 5 cmWindgeschwindigkeit: 15 km/hWindrichtung: W21.12. 17:00 – 22.12. 17:00Schneefallgrenze: 590 bis 1020 mMaximale Temperatur auf 2000 m: -2.8 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 1 cmWindgeschwindigkeit: 13 km/hWindrichtung: W"
+    "comment": "21.12. 17:00 – 22.12. 17:00Schneefallgrenze: 590 bis 1020 mMaximale Temperatur auf 2000 m: -2.8 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 1 cmWindgeschwindigkeit: 13 km/hWindrichtung: W22.12. 17:00 – 23.12. 17:00Schneefallgrenze: 930 bis 1040 mMaximale Temperatur auf 2000 m: -3.3 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 2 cmWindgeschwindigkeit: 10 km/hWindrichtung: W"
    },
    "customData": {
     "CH": {
@@ -129,22 +129,28 @@
        "category": "dry",
        "validTimePeriod": "all_day",
        "problemTypes": [
-        "no_distinct_avalanche_problem"
+        "wind_slab"
        ],
        "problemIDs": [
-        "274"
+        "433"
        ]
       }
      ],
      "dangerRatingEvolution": [
       {
-       "date": "2026-12-23",
+       "date": "2026-12-24",
        "dangerRating": {
         "mainValue": "low"
        }
       },
       {
-       "date": "2026-12-24",
+       "date": "2026-12-25",
+       "dangerRating": {
+        "mainValue": "low"
+       }
+      },
+      {
+       "date": "2026-12-23",
        "dangerRating": {
         "mainValue": "low"
        }
@@ -166,12 +172,6 @@
        "dangerRating": {
         "mainValue": "low"
        }
-      },
-      {
-       "date": "2026-12-19",
-       "dangerRating": {
-        "mainValue": "low"
-       }
       }
      ]
     },
@@ -188,13 +188,13 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "The snow layering is favourable. The wind slabs from the weekend were deposited in many places onto a melt-freeze crust up to high altitude. Otherwise the snowpack is generally well consolidated. Below 1300 m there is no snow or only very little snow."
+      "comment": "The snow layering is favourable. Fresh wind slabs are mostly small, but in some cases prone to triggering. Otherwise, the snowpack is mostly well consolidated. Below 1300 m there is no snow or only very little snow."
      },
      "weatherForecast": {
-      "comment": "22.12. 17:00 – 23.12. 17:00Snowfall limit: 940 to 980 mMaximum temperature at 2000 m: -3.9 °CFresh snow at 1000 m: 0 cmFresh snow at 2000 m: 2 cmWind speed: 10 km/hWind direction: W"
+      "comment": "23.12. 17:00 – 24.12. 17:00Snowfall limit: 790 to 1470 mMaximum temperature at 2000 m: 1.5 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 0 cmWind speed: 14 km/hWind direction: SW"
      },
      "weatherReview": {
-      "comment": "20.12. 17:00 – 21.12. 17:00Snowfall limit: 940 to 1250 mMaximum temperature at 2000 m: -3.3 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 5 cmWind speed: 15 km/hWind direction: W21.12. 17:00 – 22.12. 17:00Snowfall limit: 590 to 1020 mMaximum temperature at 2000 m: -2.8 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 1 cmWind speed: 13 km/hWind direction: W"
+      "comment": "21.12. 17:00 – 22.12. 17:00Snowfall limit: 590 to 1020 mMaximum temperature at 2000 m: -2.8 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 1 cmWind speed: 13 km/hWind direction: W22.12. 17:00 – 23.12. 17:00Snowfall limit: 930 to 1040 mMaximum temperature at 2000 m: -3.3 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 2 cmWind speed: 10 km/hWind direction: W"
      },
      "tendency": [
       {
@@ -206,19 +206,19 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Individual avalanche prone locations are to be found in particular in extremely steep terrain. Apart from the danger of being buried, restraint should be exercised in particular in view of the danger of avalanches sweeping people along and giving rise to falls."
+       "comment": "Fresh wind slabs are mostly only small but in some cases prone to triggering. Individual avalanche prone locations are to be found in particular in extremely steep terrain. Apart from the danger of being buried, restraint should be exercised in particular in view of the danger of avalanches sweeping people along and giving rise to falls."
       }
      ]
     },
     "fr": {
      "snowpackStructure": {
-      "comment": "La structure du manteau neigeux est favorable. Les accumulations de neige soufflée du week-end se sont déposées jusqu'à haute altitude, en de nombreux endroits, sur une croûte de regel. Sinon, le manteau neigeux est généralement bien consolidé. En dessous de 1300 m, il n'y a pas de neige ou seulement très peu de neige."
+      "comment": "La structure du manteau neigeux est favorable. Les accumulations de neige soufflée fraîches sont généralement petites, mais parfois susceptibles de se rompre. Sinon, le manteau neigeux est généralement bien consolidé. En dessous de 1300 m, il n'y a pas de neige ou seulement très peu de neige."
      },
      "weatherForecast": {
-      "comment": "22.12. 17:00 – 23.12. 17:00Limite des chutes de neige: De 940 à 980 mTempérature maximale à 2000 m: -3.9 °CNeige fraîche à 1000 m: 0 cmNeige fraîche à 2000 m: 2 cmVitesse du vent: 10 km/hDirection du vent: W"
+      "comment": "23.12. 17:00 – 24.12. 17:00Limite des chutes de neige: De 790 à 1470 mTempérature maximale à 2000 m: 1.5 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 0 cmVitesse du vent: 14 km/hDirection du vent: SW"
      },
      "weatherReview": {
-      "comment": "20.12. 17:00 – 21.12. 17:00Limite des chutes de neige: De 940 à 1250 mTempérature maximale à 2000 m: -3.3 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 5 cmVitesse du vent: 15 km/hDirection du vent: W21.12. 17:00 – 22.12. 17:00Limite des chutes de neige: De 590 à 1020 mTempérature maximale à 2000 m: -2.8 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 1 cmVitesse du vent: 13 km/hDirection du vent: W"
+      "comment": "21.12. 17:00 – 22.12. 17:00Limite des chutes de neige: De 590 à 1020 mTempérature maximale à 2000 m: -2.8 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 1 cmVitesse du vent: 13 km/hDirection du vent: W22.12. 17:00 – 23.12. 17:00Limite des chutes de neige: De 930 à 1040 mTempérature maximale à 2000 m: -3.3 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 2 cmVitesse du vent: 10 km/hDirection du vent: W"
      },
      "tendency": [
       {
@@ -230,19 +230,19 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Quelques endroits dangereux se situent surtout sur les pentes extrêmement raides. A côté du danger d'ensevelissement, il faut surtout penser au danger d'être emporté et de chuter."
+       "comment": "Des accumulations récentes de neige soufflée sont généralement uniquement petites mais en partie fragiles. Quelques endroits dangereux se situent surtout sur les pentes extrêmement raides. A côté du danger d'ensevelissement, il faut surtout penser au danger d'être emporté et de chuter."
       }
      ]
     },
     "it": {
      "snowpackStructure": {
-      "comment": "La struttura del manto nevoso è favorevole. Gli accumuli di neve ventata del fine settimana sono stati depositati in molti punti, fino ad alta quota, su una crosta da rigelo. Per il resto il manto nevoso è per lo più ben consolidato. Al di sotto dei 1300 m non c'è neve o ce n'è solo molto poca."
+      "comment": "La struttura del manto nevoso è favorevole. Gli accumuli di neve ventata freschi sono per lo più piccoli, ma in parte instabili. Per il resto il manto nevoso è per lo più ben consolidato. Al di sotto dei 1300 m non c'è neve o ce n'è solo pochissima."
      },
      "weatherForecast": {
-      "comment": "22.12. 17:00 – 23.12. 17:00Limite delle nevicate: Da 940 a 980 mTemperatura massima a 2000 m: -3.9 °CNeve fresca a 1000 m: 0 cmNeve fresca a 2000 m: 2 cmVelocità del vento: 10 km/hDirezione del vento: W"
+      "comment": "23.12. 17:00 – 24.12. 17:00Limite delle nevicate: Da 790 a 1470 mTemperatura massima a 2000 m: 1.5 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 0 cmVelocità del vento: 14 km/hDirezione del vento: SW"
      },
      "weatherReview": {
-      "comment": "20.12. 17:00 – 21.12. 17:00Limite delle nevicate: Da 940 a 1250 mTemperatura massima a 2000 m: -3.3 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 5 cmVelocità del vento: 15 km/hDirezione del vento: W21.12. 17:00 – 22.12. 17:00Limite delle nevicate: Da 590 a 1020 mTemperatura massima a 2000 m: -2.8 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 1 cmVelocità del vento: 13 km/hDirezione del vento: W"
+      "comment": "21.12. 17:00 – 22.12. 17:00Limite delle nevicate: Da 590 a 1020 mTemperatura massima a 2000 m: -2.8 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 1 cmVelocità del vento: 13 km/hDirezione del vento: W22.12. 17:00 – 23.12. 17:00Limite delle nevicate: Da 930 a 1040 mTemperatura massima a 2000 m: -3.3 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 2 cmVelocità del vento: 10 km/hDirezione del vento: W"
      },
      "tendency": [
       {
@@ -254,7 +254,7 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Isolati punti pericolosi si trovano soprattutto sui pendii estremamente ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione soprattutto al pericolo di trascinamento e caduta."
+       "comment": "I nuovi accumuli di neve ventata sono per lo più solo piccoli ma in parte instabili. Isolati punti pericolosi si trovano soprattutto sui pendii estremamente ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione soprattutto al pericolo di trascinamento e caduta."
       }
      ]
     }

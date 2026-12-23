@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "DE-BY-43",
  "languages": [
   "de",
@@ -44,14 +44,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "d2c027c2-e386-4278-86ac-d679b7324ff8",
+   "bulletinID": "e32f4d1b-a700-4950-935a-e3201456c74b",
    "lang": "de",
-   "publicationTime": "2026-12-22T17:05:28Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T16:00:00Z",
-    "endTime": "2026-12-23T16:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
      "regionID": "DE-BY-11",
@@ -84,7 +84,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "validTimePeriod": "all_day"
     }
    ],
@@ -93,19 +93,45 @@
      "problemType": "wind_slab",
      "aspects": [
       "N",
+      "SW",
       "SE",
       "NW",
+      "S",
       "E",
+      "W",
       "NE"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1500"
      },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "low",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "SW",
+      "SE",
+      "NW",
+      "S",
+      "E",
+      "W",
+      "NE"
+     ],
+     "elevation": {
+      "upperBound": "1500"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
       }
      }
     }
@@ -113,22 +139,31 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-23T16:00:00Z",
-      "endTime": "2026-12-24T16:00:00Z"
+      "startTime": "2026-12-24T16:00:00Z",
+      "endTime": "2026-12-25T16:00:00Z"
      },
-     "highlights": "Die Lawinengefahr steigt mit den angekündigten Neuschneefällen an."
+     "highlights": "Die Lawinengefahr steigt mit den an\nangekündigten starken Niederschlägen an."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Kleinräumig ist Triebschnee zu beachten.",
-    "comment": "Die Lawinengefahr ist gering.\nTriebschnee oberhalb der Waldgrenze ist problematisch. Einzelne Wintersportler können im kammnahen Steilgelände sowie in Rinnen und Mulden Triebschnee als Schneebrettlawine auslösen. Schneebrettlawinen bleiben meist klein.\nVereinzelt können sich kleine Gleitschneelawinen an steilen Hängen mit glattem Untergrund von selbst lösen."
+    "highlights": "Schneedecke wird an Heiligabend zunehmend nass.",
+    "comment": "Die Lawinengefahr ist mäßig.\nFrischer Triebschnee ist oberhalb ca. 1500 m problematisch. Einzelne Wintersportler können im kammnahen Steilgelände sowie in Rinnen und Mulden Triebschnee als Schneebrettlawine auslösen. Schneebrettlawinen bleiben meist klein.\nAm Donnerstag besteht ab den Morgenstunden ein Nassschneeproblem. Im Tagesverlauf steigt die Gefahr durch kleine Nassschneelawinen bis auf ca. 1500 m an."
    },
    "snowpackStructure": {
-    "comment": "In höheren Lagen wird lockerer Schnee von Wind aus westlichen Richtungen verfrachtet. Kleinräumig entsteht frischer Triebschnee und ist störanfällig. Oberflächennah gibt es je nach Exposition und Höhe einen unterschiedlich stark ausgeprägten Harschdeckel. Die Schneedecke ist allgemein schwach bis stark durchfeuchtet. Bodennahe Schichten aus kantigen Kristallen gibt es noch an einzelnen Stellen. Die Schneedeckenbasis ist verbreitet nass. An Hängen mit glattem Untergrund gleitet die Schneedecke vor allem dort, wo sie noch ausreichend mächtig ist."
+    "comment": "Schnee wird von starkem Wind aus westlichen Richtungen verfrachtet und lagert sich auf einer ungünstigen Schneeoberfläche ab. Diese besteht verbreitet aus großen kantigen Kristallen und stellt eine Schwachschicht in der Schneedecke dar. Zudem finden sich innerhalb und unterhalb älterer Triebschneeansammlungen störanfällige Zwischenschichten, stellenweise auch im Bereich von einem dünnen Harschdeckel. In tieferen Lagen ist die Schneedecke feucht, wird mit ansteigender Schneegrenze zunehmend nass und verliert an Festigkeit."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-23"
+     "mainDate": "2026-12-24",
+     "bulletinPhotos": [
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-23-lolaSimpleObservation-43433fde-6a49-442d-aeb2-51e1f6ec436e.jpg",
+       "copyright": "M. Thome",
+       "date": "2026-12-23",
+       "microRegionId": "DE-BY-52",
+       "locationName": "Feuchter Schnee, Scheibelberg, Winklmoosalm, 1450m"
+      }
+     ]
     },
     "GEOSPHERE": {
      "mountainExpositions": [
@@ -136,30 +171,31 @@
        "validTimePeriod": "all_day",
        "mountainExpositionAspects": {
         "top": {
-         "E": "low",
-         "N": "low",
-         "NE": "low",
-         "NW": "low",
-         "S": "low",
-         "SE": "low",
-         "SW": "low",
-         "W": "low"
+         "E": "moderate",
+         "N": "moderate",
+         "NE": "moderate",
+         "NW": "moderate",
+         "S": "moderate",
+         "SE": "moderate",
+         "SW": "moderate",
+         "W": "moderate"
         },
         "middle": {},
         "bottom": {
-         "E": "low",
-         "N": "low",
-         "NE": "low",
-         "NW": "low",
-         "S": "low",
-         "SE": "low",
-         "SW": "low",
-         "W": "low"
+         "E": "moderate",
+         "N": "moderate",
+         "NE": "moderate",
+         "NW": "moderate",
+         "S": "moderate",
+         "SE": "moderate",
+         "SW": "moderate",
+         "W": "moderate"
         }
        }
       }
      ],
      "additionalSnowlines": {
+      "north": 1100,
       "south": 1300
      }
     },
@@ -179,15 +215,15 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Drift snow may occur in localised areas.",
-      "comment": "The avalanche risk is low.\nDrift snow above the tree line is a problem. Individual winter sports enthusiasts may trigger drift snow as a slab avalanche on steep terrain near ridges, as well as in gullies and hollows. Slab avalanches usually remain small.\nIn isolated cases, small sliding snow avalanches may start spontaneously on steep slopes with a smooth surface."
+      "highlights": "The snow cover is becoming increasingly wet on Christmas Eve.",
+      "comment": "The avalanche risk is moderate.\nFresh drift snow is a problem above approximately 1,500 m. Individual winter sports enthusiasts may trigger drift snow as a slab avalanche on steep terrain near ridges, as well as in gullies and hollows. Snow slab avalanches usually remain small.\nOn Thursday, there will be a problem with wet snow from the early morning onwards. As the day progresses, the risk of small wet snow avalanches will increase up to around 1,500 m."
      },
      "snowpackStructure": {
-      "comment": "At higher altitudes, loose snow is being blown by westerly winds. Fresh drift snow is forming in small areas and is prone to instability. Near the surface, there is a crust of hardened snow, the thickness of which varies depending on aspect and altitude. The snowpack is generally moderately to heavily saturated. Layers of angular crystals close to the ground are still present in isolated places. The base of the snowpack is widely wet. On slopes with a smooth surface, the snowpack slides, particularly where it is still sufficiently deep."
+      "comment": "Snow is being driven by strong westerly winds and is settling on an unfavourable snow surface. This consists widely of large, angular crystals and forms a weak layer within the snowpack. In addition, unstable intermediate layers are found within and beneath older drifts of wind-blown snow, and in places also beneath a thin crust of hard-packed snow. At lower altitudes, the snowpack is damp; as the snow line rises, it becomes increasingly wet and loses its strength."
      },
      "tendency": [
       {
-       "highlights": "The risk of avalanches is increasing as more fresh snow is forecast."
+       "highlights": "The risk of avalanches is increasing due to the\nheavy rainfall that has been forecast."
       }
      ],
      "regions": {

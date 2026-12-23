@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "AT-03-05-01",
  "languages": [
   "de",
@@ -30,33 +30,29 @@
      "format": "caaml6-json",
      "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "882a774f-0d08-4a1d-a7f7-3a262bc15e30",
+   "bulletinID": "5adca495-de0c-44a3-95e8-a680e48590a8",
    "lang": "de",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T16:00:00Z",
-    "endTime": "2026-12-23T16:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
-    {
-     "regionID": "AT-03-02",
-     "name": "Türnitzer Alpen"
-    },
     {
      "regionID": "AT-03-03-01",
      "name": "Gutensteiner Alpen"
@@ -72,29 +68,52 @@
      "validTimePeriod": "all_day"
     }
    ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "S",
+      "E",
+      "SW",
+      "NE",
+      "SE",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1200"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-23T16:00:00Z",
-      "endTime": "2026-12-24T16:00:00Z"
+      "startTime": "2026-12-24T16:00:00Z",
+      "endTime": "2026-12-25T16:00:00Z"
      },
-     "highlights": "Am Donnerstag bleibt die Lawinengefahr im Osten wahrscheinlich gering, im Westen steigt die Lawinengefahr an.\nIm Tagesverlauf greift von Westen her eine Warmfront mit Regen und Schneefall über. Die Schneefallgrenze liegt zwischen 900 und 1200 m. Dazu weht starker bis stürmischer Wind aus West."
+     "highlights": "Die Lawinengefahr bleibt gering."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Geringe Lawinengefahr bei wenig Schnee.",
-    "comment": "Die Lawinengefahr ist gering. Es liegt nur noch wenig Schnee."
+    "highlights": "Geringe Lawinengefahr bei etwas Neuschnee.",
+    "comment": "Die Lawinengefahr ist gering. Oberhalb von 1200 m können sich frische Triebschneelinsen bilden. Diese sind vereinzelt störanfällig. Durch den Regen oder Schneeregen sind unterhalb von 1200 m bei vorhandenen Schneereserven vereinzelt kleine, nasse Lockerschneerutsche nicht ausgeschlossen."
    },
    "snowpackStructure": {
-    "comment": "Die meist dünne Schneedecke ist mehrheitlich feucht oder nass. In höheren Lagen hat sich durch die nächtliche Abkühlung oberflächlich ein Harschdeckel gebildet, der nicht tragfähig ist. Die Ausaperung in den mittleren Höhenlagen schreitet voran."
+    "comment": "Die meist dünne Schneedecke ist unterhalb von 1000 m mehrheitlich feucht oder nass. In höheren Lagen hat sich durch die nächtliche Abkühlung oberflächlich ein Harschdeckel gebildet. Am Donnerstag fallen oberhalb von 1000 m Seehöhe wenige Zentimeter Neuschnee, der durch starken Wind verfrachtet wird. Wo eine Altschneedecke vorhanden ist, verbindet sich der Triebschnee schlecht mit ihr.“"
    },
    "weatherForecast": {
-    "comment": "Die Nacht auf Mittwoch verläuft niederschlagsfrei. Tagsüber kann es in den Ybbstaler Alpen noch ein paar Auflockerungen geben, mehr Sonne ist von der Rax und dem Schneeberg bis zum Hochwechsel zu erwarten. Nachmittags werden die Wolken von Westen her dichter und in den Ybbstaler Alpen kann es dann bis zum Abend schon örtlich geringfügig schneien. Der Höhenwind bläst mäßig bis lebhaft aus West. Die Temperatur liegt in 1500m tagsüber um -1 Grad."
+    "comment": "In der Nacht regnet und schneit es zeitweise. Die Schneefallgrenze liegt bei 700 m. Am Donnerstagvormittag gibt es noch trockene Phasen, vor allem in den östlichen Gebirgsgruppen vom Schneeberg bis zum Hochwechsel. Von Westen erreicht eine Warmfront die Ybbstaler und Türnitzer Alpen. Hier intensiviert sich der Niederschlag im Tagesverlauf. Vor allem am Nachmittag kann es kräftig schneien, unterhalb von 1200 m gibt es eine Mischung aus Schneeregen und Regen. Der Niederschlag greift nachmittags auch auf das Rax-Schneeberg-Gebiet über. Meist niederschlagsfrei bleibt es im Wechselgebiet. Es weht starker bis stürmischer Wind mit Windspitzen in mittleren Höhen von bis zu 80 km/h, am Hochkar oder am Schneeberg bis zu 100 km/h. Die Temperaturen steigen im Tagesverlauf an: In 1500 m von -4 auf -1 Grad, in 2000 m von -6 auf -2 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-23"
+     "mainDate": "2026-12-24"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -112,24 +131,23 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Low avalanche risk with little snow.",
-      "comment": "The risk of avalanches is low. There is very little snow left."
+      "highlights": "Low avalanche risk with some fresh snow.",
+      "comment": "The avalanche risk is low. Above 1,200 m, patches of fresh drift snow may form. These are occasionally prone to instability. Due to rain or sleet, small, wet loose-snow slides cannot be ruled out below 1,200 m where there are existing snow reserves."
      },
      "snowpackStructure": {
-      "comment": "The snow cover, which is mostly thin, is generally damp or wet. At higher altitudes, the night-time cooling has caused a crust to form on the surface, which is not stable. Snowmelt is progressing at medium altitudes."
+      "comment": "The snow cover, which is generally thin, is mostly damp or wet below 1,000 metres. At higher altitudes, a crust has formed on the surface due to the night-time cooling. On Thursday, a few centimetres of fresh snow will fall above 1,000 metres above sea level, which will be blown about by strong winds. Where there is a layer of old snow, the drift snow will not bond well with it.”"
      },
      "weatherForecast": {
-      "comment": "The night leading into Wednesday will be dry. During the day, there may still be a few breaks in the cloud over the Ybbstal Alps, whilst more sunshine is expected from the Rax and the Schneeberg as far as the Hochwechsel. In the afternoon, the clouds will thicken from the west and there may be light localised snowfall in the Ybbstal Alps by the evening. The wind at higher altitudes will be moderate to brisk, blowing from the west. The temperature at 1,500 metres will be around -1 degree during the day."
+      "comment": "During the night, there will be intermittent rain and snow. The snow line will be at 700 m. On Thursday morning, there will still be dry spells, particularly in the eastern mountain ranges from the Schneeberg to the Hochwechsel. A warm front will move in from the west, reaching the Ybbstal and Türnitz Alps. Precipitation will intensify here as the day progresses. Heavy snowfall is likely, particularly in the afternoon, whilst below 1,200 metres there will be a mixture of sleet and rain. The precipitation will also spread to the Rax-Schneeberg area in the afternoon. The transition zone will remain largely free of precipitation. Strong to gale-force winds are expected, with gusts at medium altitudes of up to 80 km/h, and up to 100 km/h on the Hochkar or the Schneeberg. Temperatures will rise as the day progresses: at 1,500 metres from -4 to -1 degrees, and at 2,000 metres from -6 to -2 degrees."
      },
      "tendency": [
       {
-       "highlights": "On Thursday, the avalanche risk is likely to remain low in the east, whilst it will increase in the west.\nAs the day progresses, a warm front bringing rain and snow will move in from the west. The snow line will be between 900 and 1,200 metres. Strong to gale-force winds will blow from the west."
+       "highlights": "The risk of avalanches remains low."
       }
      ],
      "regions": {
       "AT-03-03-01": "Gutensteiner Alps",
-      "AT-03-05-01": "Lower Austrian Wechsel Area",
-      "AT-03-02": "Türnitzer Alps"
+      "AT-03-05-01": "Lower Austrian Wechsel Area"
      }
     }
    }

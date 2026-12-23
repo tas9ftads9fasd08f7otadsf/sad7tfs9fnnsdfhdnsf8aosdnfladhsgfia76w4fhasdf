@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "CA-AVCAN-E85A53CA",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-906f68f4-60ad-4113-811a-8b56fcfda011-df865dd0",
-   "publicationTime": "2026-12-21T23:00:00Z",
+   "bulletinID": "avcan-10f372a3-9bd2-47bb-8146-38f0c5c1f526-1eb69218",
+   "publicationTime": "2026-12-22T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T23:00:00Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Seek out wind-sheltered terrain where you can avoid wind slabs and find great riding.\nBe mindful that a buried weak layer lurks in the snowpack, creating larger-than-expected avalanches.",
+   "highlights": "A windy storm is expected to hit overnight and through Wednesday.\nMinimize exposure during periods of heavy loading from new snow and wind.",
    "regions": [
     {
      "regionID": "CA-AVCAN-2823816A",
@@ -61,6 +61,10 @@
     {
      "regionID": "CA-AVCAN-7E88CBC2",
      "name": "Microwave-Sinclair"
+    },
+    {
+     "regionID": "CA-AVCAN-83D73727",
+     "name": "Ningunsaw"
     },
     {
      "regionID": "CA-AVCAN-9BE345FD",
@@ -81,13 +85,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -100,26 +104,24 @@
       "N",
       "NE",
       "E",
-      "SE",
-      "W",
       "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Lingering wind slabs exist in lee features, and 15 to 25 cm of loose snow is still available for transport. Be on the lookout for wind-loaded features, especially near ridge crests, rollovers, and in steep terrain.",
+     "comment": "10 to 15 cm of new snow is expected, forming fresh, reactive slabs, particularly on lee slopes and cross-loaded features. Strong wind may redistribute the loose surface snow, further contributing to slab formation.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
-       "likelihood": "possible",
+       "likelihood": "likely",
        "size": {
         "min": "1.0",
         "max": "2.0"
        },
        "elevations": [
-        "tln",
-        "alp"
+        "alp",
+        "tln"
        ]
       }
      }
@@ -136,8 +138,11 @@
       "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 3,
-     "comment": "A weak layer of facets or surface hoar over a crust is buried around 100 to 120 cm deep. This layer is suspected to have caused recent large avalanches in the region and remains a concern.",
+     "comment": "Two persistent weak layers of facets/surface hoar/crust are buried within the mid-snowpack. Smaller avalanches could potentially step down to these layers, resulting in very large, destructive avalanches.",
      "customData": {
       "AVCAN": {
        "name": "Persistent Slab",
@@ -147,7 +152,6 @@
         "max": "3.0"
        },
        "elevations": [
-        "btl",
         "tln",
         "alp"
        ]
@@ -156,32 +160,32 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Evidence of past avalanche activity continues to be reported in the region, with large natural slabs (size 2 to 2.5) on northwest alpine slopes. These likely occurred on Thursday, and the wide propagation suggests they failed on a persistent weak layer.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
+    "comment": "A few natural wind slab avalanches (up to size 1.5) were reported on lee slopes around the Sinclair area (see photos). They likely occurred during last week's storm. The crowns were 30 to 40 cm deep.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
    },
    "snowpackStructure": {
-    "comment": "Exposed alpine and treeline terrain holds widespread wind-affected snow. In sheltered areas, a new layer of surface hoar has developed at the surface. This overlies 15 to 25 cm of old storm snow.\nNear Grizzly Plateau east of Houston, our field team observed a well-preserved surface hoar layer down 25 to 50 cm. This layer may persist in isolated areas throughout the region.\nDown 100 to 120 cm, a late-November melt-freeze crust topped with surface hoar or facets remains a concern. Faceted grains are also present near the ground, especially in shallow snowpack areas.\nSnowpack depths at treeline generally range from 90 to 175 cm."
+    "comment": "10 to 15 cm of new snow is expected overnight through Wednesday. Strong southerly winds will redistribute the snow onto lee slopes and cross-loaded features.\nThe snowpack is highly variable. Sheltered areas hold a widespread surface hoar layer at the surface, while exposed alpine and treeline terrain is largely wind-affected.\nA well-preserved surface hoar layer is buried 30 to 60 cm deep and may persist as a concern in isolated areas. Deeper in the snowpack, a late-November melt-freeze crust topped with surface hoar or facets remains a concern at 100 to 120 cm. Facets are also present near the ground, particularly in shallow snowpack areas.\nSnowpack depths at treeline generally range from 90 to 175 cm."
    },
    "travelAdvisory": {
-    "comment": "Be aware of the potential for large avalanches due to buried weak layers.\nThe best and safest riding will be on slopes that have soft snow without any slab properties.\nBe careful with wind-loaded pockets, especially near ridge crests and rollovers."
+    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nStrong wind is building wind slabs farther downslope than usual.\nBe aware of the potential for large avalanches due to buried surface hoar."
    },
    "weatherForecast": {
-    "comment": "Monday Night\nPartly cloudy with 1 to 2 cm of snow. 20 km/h west ridgetop wind. Treeline temperature -11 °C.\n\nTuesday\nMostly cloudy with 1 to 2 cm of snow. 30 km/h southwest ridgetop wind. Treeline temperature -10 °C.\n\nWednesday\nCloudy with snow. 5 to 15 cm of new snow. 70 km/h south ridgetop wind. Treeline temperature -8 °C.\nThursday\nMostly cloudy with snow. 5 to 10 cm of new snow. 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Tuesday Night\nMostly cloudy with 2 to 5 cm of new snow. 50 km/h south ridgetop wind. Treeline temperature -8 °C.\n\nWednesday\nCloudy with 5 to 10 cm of new snow. 50 to 70 km/h south ridgetop wind. Treeline temperature -7 °C.\nThursday\nMostly cloudy with 2 to 5 cm of snow. 30 to 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nFriday\nMostly cloudy with 2 to 5 cm of snow. 30 to 50 km/h south ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "moderate",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
       "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger.",
-      "We are uncertain due to a highly variable snowpack."
+      "We are uncertain due to the variability of wind effect on the snowpack."
      ],
      "owner": "avalanche-canada",
-     "title": "Howson-Kispiox-Microwave-Sinclair-North Bulkley-South Bulkley-Telkwa",
-     "forecast": "https://avalanche.ca/forecasts/906f68f4-60ad-4113-811a-8b56fcfda011_df865dd05f5bb29ec3ef51ecf26aae2dc332a5dcfbbef49c025d799872afd164"
+     "title": "Howson-Kispiox-Microwave-Sinclair-Ningunsaw-North Bulkley-South Bulkley-Telkwa",
+     "forecast": "https://avalanche.ca/forecasts/10f372a3-9bd2-47bb-8146-38f0c5c1f526_1eb69218facb820be2513af48bffb04b8de8c4082d59e3820dd8c4f9ad5f2255"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -196,33 +200,34 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Recherchez des terrains à l'abri du vent où vous pourrez éviter les plaques de vent et profiter de superbes descentes.\nSachez qu'une couche fragile enfouie se cache dans le manteau neigeux, ce qui peut provoquer des avalanches plus importantes que prévu.",
+     "highlights": "Une tempête accompagnée de vents violents devrait s'abattre cette nuit et se poursuivre jusqu'à mercredi.\nLimitez au maximum votre exposition aux périodes de forte charge due à la neige fraîche et au vent.",
      "avalancheActivity": {
-      "comment": "Des signes d'activité avalancheuse passée continuent d'être signalés dans la région, avec de grandes avalanches de plaques naturelles (de taille 2 à 2,5) sur les versants alpins nord-ouest. Celles-ci se sont probablement produites jeudi, et leur large propagation suggère qu'elles se sont déclenchées sur une couche de faiblesse persistante.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
+      "comment": "Quelques avalanches naturelles de plaque de vent (d'une ampleur allant jusqu'à 1,5) ont été signalées sur les versants sous le vent autour de la région de Sinclair (voir photos). Elles se sont probablement produites lors de la tempête de la semaine dernière. La profondeur des couronnes était comprise entre 30 et 40 cm.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
      },
      "snowpackStructure": {
-      "comment": "Les terrains alpins exposés et à la limite forestière présentent une neige largement altérée par le vent. Dans les zones abritées, une nouvelle couche de givre de surface s'est formée. Celle-ci recouvre 15 à 25 cm d'ancienne neige de tempête.\nPrès du plateau Grizzly, à l’est de Houston, notre équipe de terrain a observé une couche de givre de surface bien préservée s’étendant de 25 à 50 cm de profondeur. Cette couche pourrait persister dans des zones isolées de toute la région.\nEntre 100 et 120 cm de profondeur, une croûte de fonte-gel datant de fin novembre, recouverte de givre de surface ou de facettes, reste préoccupante. Des grains facettés sont également présents près du sol, en particulier dans les zones où le manteau neigeux est peu épais.\nL'épaisseur du manteau neigeux à la limite forestière varie généralement entre 90 et 175 cm."
+      "comment": "On prévoit entre 10 et 15 cm de neige fraîche pendant la nuit et jusqu'à mercredi. De forts vents du sud vont redistribué la neige sur les pentes sous le vent et les reliefs soumis à des charges transversales.\nLe manteau neigeux est très hétérogène. Les zones abritées présentent une couche étendue de givre de surface, tandis que les terrains alpins exposés et à la limite forestière sont largement affectés par le vent.\nUne couche de givre de surface bien préservée est enfouie à une profondeur de 30 à 60 cm et pourrait continuer à poser problème dans certaines zones isolées. Plus en profondeur dans le manteau neigeux, une croûte de fonte-gel datant de fin novembre, recouverte de givre de surface ou de facettes, reste préoccupante à une profondeur de 100 à 120 cm. Des facettes sont également présentes près du sol, en particulier dans les zones où le manteau neigeux est peu épais.\nL'épaisseur du manteau neigeux à la limite forestière varie généralement entre 90 et 175 cm."
      },
      "travelAdvisory": {
-      "comment": "Soyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies.\nLes meilleures conditions de neige et celles les plus sécuritaires seront sur les pentes où la neige est molle et sans plaque.\nFaites attention aux zones chargeés de neige transportée par le vent, en particulier près des crêtes et des convexités."
+      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nLe vent fort forme des plaques à vent plus bas sur les pentes que d'habitude.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison du givre de surface enfoui."
      },
      "weatherForecast": {
-      "comment": "Lundi soir\nCiel partiellement nuageux avec 1 à 2 cm de neige. Vent d'ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -11 °C.\n\nMardi\nCiel principalement nuageux avec 1 à 2 cm de neige. Vent de sud-ouest soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -10 °C.\n\nMercredi\nCiel couvert avec de la neige. 5 à 15 cm de neige fraîche. Vent de sud soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nJeudi\nCiel principalement couvert avec de la neige. 5 à 10 cm de neige fraîche. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mardi soir\nCiel principalement couvert avec 2 à 5 cm de neige fraîche. Vent du sud soufflant à 50 km/h au sommet de la crête. Température à la limite forestière : -8 °C.\n\nMercredi\nCiel nuageux avec 5 à 10 cm de neige fraîche. Vent du sud soufflant à 50 à 70 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nJeudi\nCiel principalement nuageux avec 2 à 5 cm de neige. Vent de sud-ouest de 30 à 50 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nVendredi\nCiel principalement nuageux avec 2 à 5 cm de neige. Vent du sud soufflant à 30 à 50 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-DA801B1D": "Howson",
       "CA-AVCAN-9BE345FD": "Kispiox",
       "CA-AVCAN-7E88CBC2": "Microwave-Sinclair",
+      "CA-AVCAN-83D73727": "Ningunsaw",
       "CA-AVCAN-D24B59C7": "North Bulkley",
       "CA-AVCAN-E85A53CA": "South Bulkley",
       "CA-AVCAN-2823816A": "Telkwa"
      },
      "avalancheProblems": [
       {
-       "comment": "Des plaques de neige soufflée persistent dans les zones sous le vent, et il reste encore entre 15 et 25 cm de neige meuble susceptible d'être déplacée par le vent. Soyez vigilant face aux formations accumulées par le vent, en particulier près des crêtes, des passages en pente raide et sur les terrains escarpés."
+       "comment": "On prévoit de 10 à 15 cm de neige fraîche, qui formera des plaques réactives, en particulier sur les pentes sous le vent et les reliefs soumis à des charges transversales. Des vents violents pourraient redistribué la neige meuble en surface, favorisant ainsi davantage la formation de plaques."
       },
       {
-       "comment": "Une couche fragile composée de facettes ou de givre de surface, reposant sur une croûte, est enfouie à une profondeur d'environ 100 à 120 cm. On soupçonne cette couche d'être à l'origine des récentes avalanches de grande ampleur survenues dans la région ; elle continue de susciter des inquiétudes."
+       "comment": "Deux couches fragiles persistantes, composées de facettes, de givre de surface et de croûte, sont enfouies au milieu du manteau neigeux. Des avalanches de faible ampleur pourraient se propager jusqu'à ces couches, provoquant ainsi des avalanches de très grande ampleur et destructrices."
       }
      ]
     }

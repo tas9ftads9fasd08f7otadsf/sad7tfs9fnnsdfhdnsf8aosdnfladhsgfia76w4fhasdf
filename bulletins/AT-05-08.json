@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "AT-05-08",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "e46d8fc1-5025-46f2-9b37-7a9617c83d55",
+   "bulletinID": "a1db2511-2fee-4ba7-a33e-895711792e92",
    "lang": "de",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T16:00:00Z",
-    "endTime": "2026-12-23T16:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -70,18 +70,6 @@
      "name": "Kitzbüheler Alpen Glemmtal"
     },
     {
-     "regionID": "AT-05-16",
-     "name": "Tennengebirge, Gosaukamm"
-    },
-    {
-     "regionID": "AT-05-17",
-     "name": "Steinernes Meer, Hochkönig, Hagengebirge, Göllstock"
-    },
-    {
-     "regionID": "AT-05-18",
-     "name": "Loferer und Leoganger Steinberge"
-    },
-    {
      "regionID": "AT-05-19",
      "name": "Osterhorngruppe, Gamsfeldgruppe"
     },
@@ -96,29 +84,43 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "1800"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
      "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "1800"
-     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NW",
+      "E",
+      "NE",
+      "SE",
+      "S"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "W",
-      "NE",
       "N",
+      "W",
+      "NW",
       "E",
-      "NW"
+      "NE"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -139,41 +141,25 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-23T16:00:00Z",
-      "endTime": "2026-12-24T16:00:00Z"
+      "startTime": "2026-12-24T16:00:00Z",
+      "endTime": "2026-12-25T16:00:00Z"
      },
-     "highlights": "Markante Neuschneemengen ab dem 24.12. lassen die Lawinengefahr erneut ansteigen."
+     "highlights": "Mit weiterem Neuschnee steigt die Lawinengefahr an."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Langlebiges Altschneeproblem",
-    "comment": "Schneebrettlawinen können oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen, in Rinnen, Mulden und hinter Geländekanten. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin. Vorsicht am Übergang von wenig zu viel Schnee.\n\nFrische Triebschneepakete, die sich vor allem in Gipfellagen bilden, sollten gemieden werden. In ungünstigen Fällen können Lawinen in den Altschnee durchreißen und mittelgroß werden."
+    "highlights": "Frischer Triebschnee und langlebiges Altschneeproblem",
+    "comment": "Oberhalb der Waldgrenze können Schneebrettlawinen im frischen Triebschnee leicht ausgelöst werden. Gefahrenstellen befinden sich vor allem an Nordwest- über Nord- bis Südhängen. Mit dem zunehmenden Neuschnee wächst die Größe der Lawinen an, Lawinen können mittlere Größe erreichen. Gefahrenstellen befinden sich in Rinnen und Mulden, auch kammfern und schon ab dem Waldgrenzbereich.\nIm Altschnee können Schneebrettlawinen oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen und am Übergang von wenig zu viel Schnee. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin.\nIn tieferen Lagen weicht Regeneintrag die Schneedecke auf, dort können sich kleine Gleitschneelawinen lösen."
    },
    "snowpackStructure": {
-    "comment": "Mit dem Neuschnee und etwas Wind entstehen kammnah kleinere Triebschneeansammlungen, die auf einer noch lockeren Schneeoberfläche zu liegen kommen. Tiefer in der Schneedecke befinden sich kantig aufgebaute Schichten, welche als Schwachschichten fungieren können. Bodennaher Schwimmschnee ist oft kohäsionslos."
+    "comment": "Mit dem Neuschnee und stürmischen Wind entstehen auch kammfern frische Triebschneeansammlungen, die auf einer noch lockeren Schneeoberfläche zu liegen kommen. Unterhalb des lockeren Schnees befindet sich oft eine Regenkruste. Tiefer in der Schneedecke liegen kantig aufgebaute Schichten, welche als Schwachschichten fungieren können. Bodennaher Schwimmschnee ist oft kohäsionslos.\nDurch den Regeneintrag ist die Schneedecke in tiefen Lagen feucht bzw. nass, sie kann am Boden abgleiten."
    },
    "weatherForecast": {
-    "comment": "Am Mittwoch sind die Wolken vorerst noch ein wenig aufgelockert, im Lauf des Tages schneit es ein wenig. Bis zum Abend sind im Bereich der Nordalpen bis zu 10 cm Neuschnee möglich. In den Hochlagen der Tauern weht mäßig starker West- bis Nordwestwind, abseits davon ist er schwächer. In 2000 m beträgt die Temperatur um -4 Grad, in 3000 m um -11 Grad."
+    "comment": "In der Nacht schneit es vorerst im Bereich der Nordalpen und Tauern zeitweise ein wenig. Über Mitternacht macht der Schneefall eine längere Pause und die Wolken können etwas auflockern. Am Donnerstag schneit es bei stürmischem Wind aus nordwestlichen Richtungen anhaltend und ergiebig. Die Schneefallgrenze steigt im Lauf des Tages von 900 m auf teilweise 1500 m Seehöhe. Bis Donnerstagabend sammelt sich oberhalb davon 20 bis 30 cm Neuschnee. In 2000 m beträgt die Temperatur -3 bis -1 Grad, in 3000 m -9 bis -7 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-23",
-     "bulletinPhotos": [
-      {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/b7fd5114-e1a9-4c33-aa71-356df16c72eb.webp",
-       "copyright": "foto-webcam.eu",
-       "date": "2026-12-22",
-       "microRegionId": "AT-05-12",
-       "locationName": "Gernkogel"
-      },
-      {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/4fa9d938-d7c2-49cf-adbe-c6f7194ed5ae.webp",
-       "copyright": "LWD Salzburg",
-       "date": "2026-12-22",
-       "microRegionId": "AT-05-19",
-       "locationName": "Pitschenberg"
-      }
-     ]
+     "mainDate": "2026-12-24"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -191,18 +177,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "A long-standing problem with old snow",
-      "comment": "Snow slab avalanches can still be easily triggered in some places above 1,800 metres and may reach medium size. Take particular care on steep west-, north- and east-facing slopes, in gullies, hollows and behind terrain edges. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate a risk. Take care at the transition from thin to deep snow.\n\nFresh drifts of wind-blown snow, which form mainly at summit levels, should be avoided. In unfavourable conditions, avalanches can break through into the old snow and reach medium size."
+      "highlights": "Fresh drift snow and the persistent problem of old snow",
+      "comment": "Above the tree line, snow slab avalanches can be easily triggered in fresh drift snow. Hazardous areas are mainly found on north-west, north and south-facing slopes. As the amount of fresh snow increases, so does the size of the avalanches, which can reach medium size. Hazardous areas are found in gullies and hollows, including those away from ridges and even from the tree line onwards.\nIn old snow, slab avalanches can still be easily triggered in some places above 1,800 m and may reach medium size. Exercise particular caution on steep west, north and east-facing slopes and at the transition from areas with little snow to those with deep snow. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate a risk.\nAt lower altitudes, rain is softening the snowpack, where small slush avalanches may be triggered."
      },
      "snowpackStructure": {
-      "comment": "With fresh snow and a bit of wind, small drifts form near the ridges, settling on a snow surface that is still loose. Deeper within the snowpack, there are angular layers which may act as weak layers. Loose snow near the ground is often lacking in cohesion."
+      "comment": "With fresh snowfall and stormy winds, fresh drifts of wind-blown snow also form away from the ridges, settling on a snow surface that is still loose. Beneath the loose snow, there is often a rain crust. Deeper within the snowpack are angular layers which may act as weak layers. Drift snow close to the ground is often non-cohesive.\nDue to the infiltration of rain, the snowpack at lower altitudes is damp or wet and may slide off the ground."
      },
      "weatherForecast": {
-      "comment": "On Wednesday, the clouds will remain somewhat patchy to begin with, with a little snow falling as the day progresses. By the evening, up to 10 cm of fresh snow is possible in the Northern Alps. In the higher elevations of the Tauern, there will be a moderately strong westerly to north-westerly wind; further away, it will be weaker. At 2,000 metres, the temperature will be around -4 degrees; at 3,000 metres, around -11 degrees."
+      "comment": "Overnight, there will initially be light, intermittent snowfall in the Northern Alps and the Tauern. After midnight, the snowfall will ease off for a while and the clouds may thin out slightly. On Thursday, there will be persistent and heavy snowfall accompanied by gale-force winds from the north-west. The snow line will rise during the day from 900 m to as high as 1,500 m above sea level in places. By Thursday evening, 20 to 30 cm of fresh snow will have accumulated above this level. At 2,000 m, the temperature will be between -3 and -1 degrees, and at 3,000 m between -9 and -7 degrees."
      },
      "tendency": [
       {
-       "highlights": "Significant amounts of fresh snow from 24 December onwards are causing the avalanche risk to rise once again."
+       "highlights": "With further fresh snow, the risk of avalanches is increasing."
       }
      ],
      "regions": {
@@ -211,9 +197,6 @@
       "AT-05-20": "Untersberg Massif",
       "AT-05-19": "Osterhorn Group,Gamsfeld Group",
       "AT-05-08": "Lower Tauern North",
-      "AT-05-18": "Lofer and Leogang Mountains",
-      "AT-05-17": "Steinernes Meer, Hochkönig, Hagen Mountains, Göll massif",
-      "AT-05-16": "Tennen Mountains, Gosaukamm",
       "AT-05-14": "Kitzbühel Alps Glemmtal",
       "AT-05-13": "Dienten Mountains"
      }

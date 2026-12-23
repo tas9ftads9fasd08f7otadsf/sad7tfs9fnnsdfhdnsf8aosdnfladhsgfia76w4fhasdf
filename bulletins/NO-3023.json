@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "NO-3023",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,8 +102,8 @@
    }
   },
   {
-   "bulletinID": "nve-474964",
-   "publicationTime": "2026-12-22T14:53:18Z",
+   "bulletinID": "nve-475032",
+   "publicationTime": "2026-12-23T14:36:35Z",
    "validTime": {
     "startTime": "2026-12-23T23:00:00Z",
     "endTime": "2026-12-24T22:59:59Z"
@@ -121,6 +121,12 @@
      "mainValue": "low"
     }
    ],
+   "avalancheActivity": {
+    "comment": "Fokksnøen fra de siste dagene vil gradvis stabilisere seg og det skal nå mer til for å løse ut skred. Vær likevel varsom i terrengformasjoner som har samlet snø de siste dagene. Selv om det jevnt over er vanskeligere å løse ut skred nå enn tidligere i uken, betyr ikke det at det er umulig."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt lite snø sammenliknet med det som er vanlig for årstiden. I fjellet har kraftig vind fra sørøst, sør og sørvest flyttet mye snø over i nordvendte leområder. Her ligger det nå harde flak av fokksnø. Det er avblåst på rygger og egger og snøen har samlet seg i leområder og forsenkninger.\n\nDet har vært gode forhold for utvikling av kantkorn i snødekket. Det pågår oppbyggende omdanning under skarelag på flere nivåer i snødekket. Dette bør følges med på fremover, men er ikke noe aktuelt skredproblem per nå."
+   },
    "lang": "no",
    "source": {
     "provider": {
@@ -136,6 +142,58 @@
    "translations": {
     "en": {
      "highlights": "There may be isolated wind slabs at a few sheltered formations in the alpine. Otherwise generally stable conditions.",
+     "avalancheActivity": {
+      "comment": "Fokksnøen fra de siste dagene vil gradvis stabilisere seg og det skal nå mer til for å løse ut skred. Vær likevel varsom i terrengformasjoner som har samlet snø de siste dagene. Selv om det jevnt over er vanskeligere å løse ut skred nå enn tidligere i uken, betyr ikke det at det er umulig."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt lite snø sammenliknet med det som er vanlig for årstiden. I fjellet har kraftig vind fra sørøst, sør og sørvest flyttet mye snø over i nordvendte leområder. Her ligger det nå harde flak av fokksnø. Det er avblåst på rygger og egger og snøen har samlet seg i leområder og forsenkninger.\n\nDet har vært gode forhold for utvikling av kantkorn i snødekket. Det pågår oppbyggende omdanning under skarelag på flere nivåer i snødekket. Dette bør følges med på fremover, men er ikke noe aktuelt skredproblem per nå."
+     },
+     "regions": {
+      "NO-3023": "Romsdal"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475066",
+   "publicationTime": "2026-12-23T14:36:35Z",
+   "validTime": {
+    "startTime": "2026-12-24T23:00:00Z",
+    "endTime": "2026-12-25T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Nysnø og vind vil føre til at det samler seg ustabil fokksnø i leområder og forsenkinger i høyfjellet.",
+   "regions": [
+    {
+     "regionID": "NO-3023",
+     "name": "Romsdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable avalanche conditions. Be cautious in steep terrain, wind slabs can be triggered.",
      "regions": {
       "NO-3023": "Romsdal"
      }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "IT-34-BL-03",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "6d7196b7-ba0c-4804-9158-d183aa88cb66",
+   "bulletinID": "e46c1fba-3ae2-494b-8600-fb0d0455f8e1",
    "lang": "it",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T23:00:00Z",
-    "endTime": "2026-12-23T23:00:00Z"
+    "startTime": "2026-12-23T23:00:00Z",
+    "endTime": "2026-12-24T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -108,31 +108,34 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "NW",
-      "W",
-      "N",
       "E",
-      "NE"
+      "W",
+      "NE",
+      "SW",
+      "NW",
+      "SE",
+      "N",
+      "S"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "very_poor",
      "frequency": "some",
-     "avalancheSize": 2
+     "avalancheSize": 3
     },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "S",
-      "NW",
-      "SW",
-      "W",
-      "N",
       "E",
+      "W",
+      "NE",
+      "SW",
+      "NW",
+      "N",
       "SE",
-      "NE"
+      "S"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -143,43 +146,45 @@
      "avalancheSize": 2
     },
     {
-     "problemType": "wet_snow",
+     "problemType": "new_snow",
      "aspects": [
-      "S",
-      "SW",
-      "W",
       "E",
-      "SE"
+      "NE",
+      "W",
+      "SW",
+      "NW",
+      "N",
+      "SE",
+      "S"
      ],
      "elevation": {
-      "lowerBound": "1400",
-      "upperBound": "2500"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "some",
-     "avalancheSize": 2
+     "avalancheSize": 3
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-23T23:00:00Z",
-      "endTime": "2026-12-24T23:00:00Z"
+      "startTime": "2026-12-24T23:00:00Z",
+      "endTime": "2026-12-25T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Il tempo sarà soleggiato. Con l'irradiazione solare, l'attività di valanghe spontanee aumenterà progressivamente. Neve ventata e neve vecchia a debole coesione in alta montagna.",
-    "comment": "Con l'irradiazione solare, l'attività di valanghe spontanee aumenterà progressivamente.\nGli accumuli di neve ventata possono distaccarsi già in seguito al passaggio di un singolo appassionato di sport invernali e, a livello isolato, raggiungere grandi dimensioni. Ciò soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza, come pure nelle zone in prossimità delle creste e dei passi. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza. Sui pendii ombreggiati ripidi i punti pericolosi sono più numerosi.\nSui pendii erbosi e sui pendii ripidi estremi esposti al sole sono possibili valanghe per scivolamento di neve."
+    "highlights": "A livello locale cadranno sino a 10 cm di neve al di sopra dei 1700 m circa, localmente anche di più. Il Föhn da nord rimaneggerà intensamente la neve fresca e la neve vecchia.",
+    "comment": "A livello locale cadranno sino a 10 cm di neve al di sopra dei 1700 m circa, localmente anche di più. Il Föhn da nord rimaneggerà intensamente la neve fresca e la neve vecchia. La neve fresca e la neve ventata dovrebbero essere valutate con attenzione a tutte le esposizioni al di sopra dei 1800 m circa. Gli strati deboli presenti nella neve vecchia sono insidiosi. In alcuni punti le valanghe possono subire un distacco negli strati più profondi del manto nevoso e raggiungere dimensioni piuttosto grandi. Già un singolo sciatore può in alcuni punti provocare il distacco di valanghe, anche di grandi dimensioni. Sono possibili distacchi a distanza."
    },
    "snowpackStructure": {
-    "comment": "A livello locale lunedì sono caduti sino a 25 cm di neve al di sopra dei 2000 m circa.\nSoprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò soprattutto alle quote medie e alte. In alcuni punti le valanghe possono subire un distacco negli strati più profondi del manto nevoso e raggiungere dimensioni piuttosto grandi."
+    "comment": "Il forte vento causerà il trasporto della neve fresca e della neve vecchia. I nuovi accumuli di neve ventata non si legheranno bene con la neve vecchia a tutte le esposizioni al di sopra dei 1800 m circa. Soprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò soprattutto alle quote medie e alte."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-23"
+     "mainDate": "2026-12-24"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -197,11 +202,11 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Es ist sonnig. Die spontane Lawinenaktivität nimmt mit der Sonneneinstrahlung allmählich zu. Triebschnee und schwacher Altschnee im Hochgebirge.",
-      "comment": "Die spontane Lawinenaktivität nimmt mit der Sonneneinstrahlung allmählich zu.\nTriebschneeansammlungen können schon von einzelnen Wintersportlern ausgelöst werden und vereinzelt groß werden. Dies vor allem in Rinnen, Mulden und hinter Geländekanten sowie in Kamm- und Passlagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung. An steilen Schattenhängen sind die Gefahrenstellen häufiger.\nAn Grashängen und an extrem steilen Sonnenhängen sind Gleitschneelawinen möglich."
+      "highlights": "Es fallen lokal oberhalb von rund 1700 m bis zu 10 cm Schnee, lokal auch mehr. Der Nordföhn verfrachtet Neu- und Altschnee intensiv.",
+      "comment": "Es fallen lokal oberhalb von rund 1700 m bis zu 10 cm Schnee, lokal auch mehr. Der Nordföhn verfrachtet Neu- und Altschnee intensiv. Neu- und Triebschnee sollten an allen Expositionen oberhalb von rund 1800 m vorsichtig beurteilt werden. Schwachschichten im Altschnee sind heimtückisch. Die Lawinen können stellenweise in tiefen Schichten ausgelöst werden und recht groß werden. Schon einzelne Skifahrer können stellenweise Lawinen auslösen, auch große. Fernauslösungen sind möglich."
      },
      "snowpackStructure": {
-      "comment": "Am Montag fielen lokal oberhalb von rund 2000 m bis zu 25 cm Schnee.\nIn der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden. Dies vor allem in mittleren und hohen Lagen. Die Lawinen können stellenweise in tiefen Schichten ausgelöst werden und recht groß werden."
+      "comment": "Der starke Wind verfrachtet Neu- und Altschnee. Die frischen Triebschneeansammlungen verbinden sich an allen Expositionen oberhalb von rund 1800 m schlecht mit dem Altschnee. In der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden. Dies vor allem in mittleren und hohen Lagen."
      },
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
@@ -212,11 +217,11 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "The weather will be sunny. As a consequence of solar radiation, the natural avalanche activity will gradually increase. Wind slabs and weakly bonded old snow in the high Alpine regions.",
-      "comment": "As a consequence of solar radiation, the natural avalanche activity will gradually increase.\nWind slabs can be released, even by a single winter sport participant and reach large size in isolated cases. This applies in particular in gullies and bowls, and behind abrupt changes in the terrain, as well as adjacent to ridgelines and in pass areas. Weak layers in the old snowpack necessitate caution and restraint. On steep shady slopes the avalanche prone locations are more prevalent.\nOn grassy slopes and on extremely steep sunny slopes gliding avalanches are possible."
+      "highlights": "In some localities up to 10 cm of snow, and even more in some localities, will fall above approximately 1700 m. The northerly foehn wind will transport the fresh and old snow significantly.",
+      "comment": "In some localities up to 10 cm of snow, and even more in some localities, will fall above approximately 1700 m. The northerly foehn wind will transport the fresh and old snow significantly. The new snow and wind slabs are to be evaluated with care and prudence in all aspects above approximately 1800 m. Weak layers in the old snowpack are treacherous. In some places the avalanches can be triggered in deep layers of the snowpack and reach quite a large size. Even single skiers can release avalanches in some places, including large ones. Remotely triggered avalanches are possible."
      },
      "snowpackStructure": {
-      "comment": "In some localities up to 25 cm of snow fell on Monday above approximately 2000 m.\nWeak layers exist in the old snowpack in particular on shady slopes. This applies in particular at intermediate and high altitudes. In some places the avalanches can be triggered in deep layers of the snowpack and reach quite a large size."
+      "comment": "The strong wind will transport the fresh and old snow. The fresh wind slabs are bonding poorly with the old snowpack in all aspects above approximately 1800 m. Weak layers exist in the old snowpack in particular on shady slopes. This applies in particular at intermediate and high altitudes."
      },
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
@@ -227,11 +232,11 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Il fait un temps ensoleillé. Avec le rayonnement solaire l'activité des avalanches spontanées augmente progressivement. Neige soufflée et neige ancienne fragile en haute montagne.",
-      "comment": "Avec le rayonnement solaire l'activité des avalanches spontanées augmente progressivement.\nLes accumulations de neige soufflée peuvent être déjà déclenchées par un seul amateur de sports d'hiver et atteindre une grande taille de manière isolée. Ceci surtout dans les combes, couloirs et derrière les ruptures de terrain comme à proximité des crêtes et des cols. Des couches fragiles dans la neige ancienne demandent prudence et retenue. Sur les pentes raides à l'ombre les endroits dangereux sont plus fréquents.\nDes avalanches de glissement sont possibles sur les pentes herbeuses et sur les pentes extrêmement raides ensoleillées."
+      "highlights": "Il tombe localement au-dessus d'environ 1700 m jusqu'à 10 cm de neige, localement plus. Le foehn du nord transporte la neige fraîche et ancienne de manière intensive.",
+      "comment": "Il tombe localement au-dessus d'environ 1700 m jusqu'à 10 cm de neige, localement plus. Le foehn du nord transporte la neige fraîche et ancienne de manière intensive. La neige fraîche et la neige soufflée devraient être évaluées avec prudence à toutes les expositions au-dessus d'environ 1800 m. Des couches fragiles dans la neige ancienne sont traîtres. Les avalanches peuvent être déclenchées dans les couches profondes par endroits et atteindre une taille assez importante. Des skieurs même seuls peuvent par endroits déclencher des avalanches, pouvant atteindre une grande taille. Des déclenchements à distance sont possibles."
      },
      "snowpackStructure": {
-      "comment": "Lundi il est tombé localement au-dessus d'environ 2000 m jusqu'à 25 cm de neige.\nDans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre. Ceci surtout à moyenne et haute altitude. Les avalanches peuvent être déclenchées dans les couches profondes par endroits et atteindre une taille assez importante."
+      "comment": "Le vent fort transporte la neige fraîche et ancienne. Les accumulations récentes de neige soufflée se lient mal avec la neige ancienne à toutes les expositions au-dessus d'environ 1800 m. Dans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre. Ceci surtout à moyenne et haute altitude."
      },
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",

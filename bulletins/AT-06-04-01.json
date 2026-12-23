@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "AT-06-04-01",
  "languages": [
   "de",
@@ -53,12 +53,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "a34e9553-ed23-4ca8-baf3-3e33f5763477",
+   "bulletinID": "52f98bc2-d013-4fa1-b11b-a504c271abf9",
    "lang": "de",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T16:00:00Z",
-    "endTime": "2026-12-23T16:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -79,6 +79,10 @@
      "name": "Schladminger Tauern Nord"
     },
     {
+     "regionID": "AT-06-04-02",
+     "name": "Schladminger Tauern Süd"
+    },
+    {
      "regionID": "AT-06-05",
      "name": "Wölzer Tauern Nord"
     },
@@ -89,20 +93,40 @@
     {
      "regionID": "AT-06-07-01",
      "name": " Wölzer Tauern Süd"
+    },
+    {
+     "regionID": "AT-06-08-01",
+     "name": "Triebener Tauern"
+    },
+    {
+     "regionID": "AT-06-09",
+     "name": "Eisenerzer Alpen"
+    },
+    {
+     "regionID": "AT-06-10-01",
+     "name": "Steirische Ybbstaler Alpen"
+    },
+    {
+     "regionID": "AT-06-10-02",
+     "name": "Hochschwabgebiet"
+    },
+    {
+     "regionID": "AT-06-11",
+     "name": "Mürzsteger Alpen"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
-      "upperBound": "treeline"
+      "upperBound": "1500"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1500"
      },
      "validTimePeriod": "all_day"
     }
@@ -111,18 +135,41 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "NW",
+      "SE",
+      "N",
+      "SW",
       "NE",
-      "N"
+      "S",
+      "E"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1500"
      },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "W",
+      "NW",
+      "SE",
+      "N",
+      "SW",
+      "NE",
+      "S",
+      "E"
+     ],
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "slab"
+       "avalancheType": "loose"
       }
      }
     }
@@ -131,25 +178,25 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-23T16:00:00Z",
-      "endTime": "2026-12-24T16:00:00Z"
+      "startTime": "2026-12-24T16:00:00Z",
+      "endTime": "2026-12-25T16:00:00Z"
      },
      "highlights": "Neuschnee und stürmischer Nordwestwind lassen die Lawinengefahr in den Nordalpen und in den Niederen Tauern ansteigen!"
     }
    ],
    "avalancheActivity": {
-    "highlights": "Älterer Triebschnee im Nordsektor!",
-    "comment": "In den Hochlagen können im Nordsektor Schneebrettlawinen über der Waldgrenze bei großer Zusatzbelastung ausgelöst werden. Vorsicht im kammnahen Gelände sowie in Einfahrtsbereichen von Rinnen und Mulden, hier liegen die Gefahrenstellen."
+    "highlights": "Große Neuschneemengen im Nordstau!",
+    "comment": "Neuschnee und Sturm haben die Lawinengefahr über 1500 m auf erheblich (Stufe 3) ansteigen lassen. Das Hauptproblem im Tourenbereich ist der frische Triebschnee, welcher bereits bei geringer Zusatzbelastung als Schneebrett als Große Lawine ausgelöst werden kann. Vorsicht sowohl im kammnahen als auch im kammfernen Gelände sowie in Einfahrtsbereichen von Rinnen und Mulden, hier liegen die Gefahrenstellen.\nWährend des Niederschlagsereignisses werden spontane Lawinen aus Fels- und Schrofengelände erwartet. Je länger das Niederschlagsereignis mit den intensiven Schneefällen andauert, desto wahrscheinlicher sind dann auch spontane Schneebretter aus den Hochlagen."
    },
    "snowpackStructure": {
-    "comment": "Der Triebschnee, welcher durch den stürmischen Südwind im Nordsektor eingeblasen wurde, konnte sich schon etwas setzen. Im Bereich einer vorhandenen Altschneedecke existieren weiterhin Schwachschichten aus kantigen Kristallen."
+    "comment": "Der Neu- bzw. Triebschnee (je nach Region zwischen 30 und 60 cm) lagert sich auf einer harten bzw. feuchten Schneedecke ab. Die Verbindung des Neu- bzw. Triebschnees wird nicht gut sein. Die Verfrachtungen können bis unter Waldgrenze auftreten. In den mittleren Lagen ist der Schnee feucht bzw. nass."
    },
    "weatherForecast": {
-    "comment": "Am Mittwoch wird das Bergwetter von Nordwesten her rasch unbeständiger. Zunehmend ziehen Wolken und Nebel auf. Im Toten Gebirge setzt unergiebiger Schneefall ein, der sich bis zum Abend in den Nordalpen ausbreitet. Südlich der Niederen Tauern scheint hingegen noch überwiegend die Sonne. Hochnebelfelder lösen sich am Vormittag auf. Dazu weht mäßiger bis lebhafter Nordwestwind. In 2000 m Höhe liegt die Temperatur bei etwa -4 Grad.\nMit einer stürmischen Nordwestströmung ziehen am Donnerstag weitere Schneeschauer in die Steiermark. Es schneit bei einer stark schwankenden Schneefallgrenze zwischen 800 und 1400 m Höhe. Größere Neuschneemengen sind in den Nordalpen und Niederen Tauern zu erwarten. In den südlichen Gebirgsgruppen fällt hingegen nur wenig Schnee."
+    "comment": "Eine stürmische Nordwestströmung bringt Neuschnee und Sturm. Es schneit es bei einer stark schwankenden Schneefallgrenze zwischen 800 und 1300 m Höhe. Die größten Neuschneemengen werden in den Schladminger Tauern, in den nördlichen Wölzer Tauern und im Toten Gebirge erwartet. Aber auch in den übrigen nördlichen Gebirgsgruppen fällt viel Schnee. Die Temperaturen liegen in 1500 m Höhe bei etwa -1 Grad, in 2000 m Höhe um -4 Grad. Der Wind weht stark bis stürmisch aus Nordwest. Am Christtag ist mit weiteren intensiven Neuschneefällen im Nordstau zu rechnen. Die Schneefallgrenze steigt jedoch an und liegt bei ca. 1500 m. Der Wind bleibt stürmisch!"
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-23"
+     "mainDate": "2026-12-24"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -167,14 +214,14 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Older drifted snow in the northern sector!",
-      "comment": "In the higher elevations, snow slab avalanches may be triggered above the tree line in the northern sector if there is a significant additional load. Exercise caution in terrain close to ridges and at the entrances to gullies and hollows, as these are the areas of greatest danger."
+      "highlights": "Heavy fresh snowfall in the northern wind-sheltered areas!",
+      "comment": "Fresh snow and stormy weather have caused the avalanche risk above 1,500 metres to rise to ‘considerable’ (Level 3). The main problem in touring areas is the fresh drift snow, which can be triggered as a large avalanche – in the form of a snow slab – even with a minimal additional load. Exercise caution both in terrain close to and away from ridges, as well as in the entry zones of gullies and hollows, as these are the danger zones.\nDuring the snowfall event, spontaneous avalanches are expected from rocky and scree terrain. The longer the snowfall event with heavy snow continues, the more likely spontaneous snow slabs are to form at high altitudes."
      },
      "snowpackStructure": {
-      "comment": "The drift snow, which was blown in by the stormy southerly wind in the northern sector, has already settled somewhat. Within the existing old snow cover, there are still weak layers consisting of angular crystals."
+      "comment": "The fresh or drifted snow (between 30 and 60 cm, depending on the region) is settling on a hard or damp snowpack. The fresh or drifted snow will not bond well with the underlying snow. Snow drifts may occur down to just below the tree line. At mid-altitudes, the snow is damp or wet."
      },
      "weatherForecast": {
-      "comment": "On Wednesday, mountain weather will become rapidly more changeable from the north-west. Clouds and fog will increasingly roll in. Light snowfall will set in in the Toten Gebirge, spreading to the Northern Alps by the evening. South of the Niedere Tauern, however, the sun will still be shining for the most part. High-altitude fog patches will clear during the morning. There will be a moderate to brisk north-westerly wind. At an altitude of 2,000 metres, the temperature will be around -4 degrees.\nOn Thursday, a stormy north-westerly flow will bring further snow showers into Styria. It will snow at an altitude ranging between 800 and 1,400 metres, with the snow line fluctuating significantly. Significant amounts of fresh snow are expected in the Northern Alps and the Niedere Tauern. In the southern mountain ranges, however, only light snowfall is expected."
+      "comment": "A stormy north-westerly flow is bringing fresh snow and stormy conditions. It is snowing, with the snow line fluctuating widely between 800 and 1,300 metres. The heaviest snowfall is expected in the Schladminger Tauern, the northern Wölzer Tauern and the Toten Gebirge. However, there will also be heavy snowfall in the other northern mountain ranges. Temperatures will be around -1 degree at 1,500 metres and around -4 degrees at 2,000 metres. The wind will be strong to gale-force from the north-west. On Christmas Day, further heavy fresh snowfall is expected in the northern leeward areas. However, the snow line will rise to around 1,500 metres. The wind will remain stormy!"
      },
      "tendency": [
       {
@@ -182,25 +229,31 @@
       }
      ],
      "regions": {
+      "AT-06-09": "Eisenerzer Alps",
+      "AT-06-06": "Rottenmann Tauern",
+      "AT-06-10-01": "Styrian Ybbstaler Alps",
+      "AT-06-05": "Wölz Tauern North",
+      "AT-06-10-02": "Hochschwab Mountains",
+      "AT-06-03": "Ennstal Alps",
       "AT-06-02": "Totes Gebirge South",
       "AT-06-01": "Dachstein Mountains",
+      "AT-06-11": "Mürzsteg Alps",
       "AT-06-07-01": "Southern Wölz Tauern",
-      "AT-06-06": "Rottenmann Tauern",
+      "AT-06-08-01": "Triebener Tauern",
       "AT-06-04-01": "Schladming Tauern North",
-      "AT-06-05": "Wölz Tauern North",
-      "AT-06-03": "Ennstal Alps"
+      "AT-06-04-02": "Schladming Tauern South"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Neve trasportata dal vento già consolidata nel settore nord!",
-      "comment": "Nelle zone di alta quota, nel settore nord, in presenza di un carico aggiuntivo consistente possono verificarsi valanghe da lastra di neve al di sopra del limite del bosco. Si raccomanda cautela nei terreni vicini alle creste e nelle zone di ingresso di canaloni e conche: è qui che si trovano i punti di pericolo."
+      "highlights": "Grandi quantità di neve fresca nella zona di accumulo a nord!",
+      "comment": "La neve fresca e la tempesta hanno fatto aumentare il pericolo di valanghe sopra i 1500 m a “considerevole” (livello 3). Il problema principale nelle zone di escursione è la neve fresca trasportata dal vento, che già con un carico aggiuntivo minimo può innescare una grande valanga sotto forma di lastrone. Si raccomanda cautela sia nei terreni vicini alla cresta che in quelli più lontani da essa, nonché nelle zone di ingresso di canaloni e conche: è qui che si trovano i punti di pericolo.\nDurante l’evento nevoso sono previste valanghe spontanee da terreni rocciosi e scoscesi. Più a lungo perdura l’evento nevoso con intense nevicate, maggiore è la probabilità che si verifichino valanghe spontanee dalle quote elevate."
      },
      "snowpackStructure": {
-      "comment": "La neve trasportata dal vento, che è stata spinta dal forte vento da sud nel settore nord, si è già leggermente assestata. Nell’area in cui è presente un manto nevoso preesistente permangono strati deboli costituiti da cristalli spigolosi."
+      "comment": "La neve fresca o la neve trasportata dal vento (tra i 30 e i 60 cm a seconda della regione) si deposita su un manto nevoso duro o umido. L’adesione della neve fresca o della neve trasportata dal vento non sarà buona. Si possono verificare accumuli di neve fino a sotto il limite del bosco. Alle quote medie la neve è umida o bagnata."
      },
      "weatherForecast": {
-      "comment": "Mercoledì il tempo in montagna diventerà rapidamente più instabile a partire da nord-ovest. Si intensificheranno le nuvole e la nebbia. Nel Toten Gebirge inizieranno nevicate di scarsa intensità, che si estenderanno fino a sera nelle Alpi settentrionali. A sud dei Bassi Tauri, invece, il sole continuerà a splendere prevalentemente. I banchi di nebbia in quota si diraderanno nel corso della mattinata. Soffierà un vento da nord-ovest da moderato a vivace. A 2000 m di altitudine la temperatura si attesterà intorno ai -4 gradi.\nGiovedì, con una corrente tempestosa da nord-ovest, ulteriori rovesci di neve si sposteranno verso la Stiria. Nevicherà con un limite delle nevicate molto variabile tra gli 800 e i 1400 m di quota. Si prevedono abbondanti nevicate nelle Alpi settentrionali e nei Bassi Tauri. Nei gruppi montuosi meridionali, invece, la neve sarà scarsa."
+      "comment": "Una corrente tempestosa da nord-ovest porta neve fresca e tempesta. Nevica con un limite delle nevicate molto variabile tra gli 800 e i 1300 m di altitudine. Le maggiori quantità di neve fresca sono previste nei Tauern di Schladming, nei Tauern settentrionali di Wölz e nel Toten Gebirge. Ma anche negli altri gruppi montuosi settentrionali nevica abbondantemente. Le temperature si attestano a circa -1 grado a 1500 m di altitudine e intorno a -4 gradi a 2000 m. Il vento soffia forte o burrascoso da nord-ovest. Il giorno di Natale sono previste ulteriori intense nevicate nella zona a nord del versante. Il limite delle nevicate sale tuttavia e si attesta a circa 1500 m. Il vento rimane burrascoso!"
      },
      "tendency": [
       {
@@ -208,13 +261,19 @@
       }
      ],
      "regions": {
+      "AT-06-09": "Alpi dell'Eisenerz",
+      "AT-06-06": "Tauri di Rottenmann",
+      "AT-06-10-01": "Styrian Ybbstaler Alps",
+      "AT-06-05": "Tauri di Wölz settentrionali",
+      "AT-06-10-02": "Monti del Hochschwab",
+      "AT-06-03": "Alpi dell'Ennstal",
       "AT-06-02": "Totes Gebirge meridionali",
       "AT-06-01": "Monti del Dachstein",
+      "AT-06-11": "Alpi di Mürzsteg",
       "AT-06-07-01": "Southern Wölz Tauern",
-      "AT-06-06": "Tauri di Rottenmann",
+      "AT-06-08-01": "Tauri di Trieben",
       "AT-06-04-01": "Tauri di Schladming settentrionali",
-      "AT-06-05": "Tauri di Wölz settentrionali",
-      "AT-06-03": "Alpi dell'Ennstal"
+      "AT-06-04-02": "Tauri di Schladming meridionali"
      }
     }
    }

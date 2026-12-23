@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "region": "AT-07-21",
  "languages": [
   "ca",
@@ -42,57 +42,101 @@
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 7
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 7
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 7
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 7
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 7
     },
     {
      "language": "ca",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 7
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "16989fb4-0df1-486f-9695-878e09ed3bb9",
+   "bulletinID": "477fb391-c8f1-4abc-aef6-6b59f6a6ebd8",
    "lang": "en",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T16:00:00Z",
-    "endTime": "2026-12-23T16:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "AT-07-09",
+     "name": "Grieskogel Mountains"
+    },
+    {
+     "regionID": "AT-07-14-01",
+     "name": "Kauner Ridge"
+    },
+    {
+     "regionID": "AT-07-14-02",
+     "name": "Kühtai - Geigen Ridge"
+    },
+    {
+     "regionID": "AT-07-14-03",
+     "name": "Sellrain - Alpein Mountains"
+    },
+    {
+     "regionID": "AT-07-14-04",
+     "name": "Kalkkögel"
+    },
+    {
+     "regionID": "AT-07-14-05",
+     "name": "Serles Ridge"
+    },
+    {
+     "regionID": "AT-07-15",
+     "name": "Tuxer Alps West"
+    },
+    {
+     "regionID": "AT-07-16",
+     "name": "Tuxer Alps East"
+    },
+    {
+     "regionID": "AT-07-17-01",
+     "name": "Kitzbühel Alps Wildschönau"
+    },
+    {
+     "regionID": "AT-07-19",
+     "name": "Glockturm Group"
+    },
+    {
+     "regionID": "AT-07-20",
+     "name": "Weißkugel Group"
+    },
     {
      "regionID": "AT-07-21",
      "name": "Gurgler Group"
@@ -108,14 +152,6 @@
     {
      "regionID": "AT-07-23-02",
      "name": "Zillertal Alps Northwest"
-    },
-    {
-     "regionID": "IT-32-BZ-03",
-     "name": "Schnals Ridge"
-    },
-    {
-     "regionID": "IT-32-BZ-06",
-     "name": "Saldurn-Mastaun Ridge"
     }
    ],
    "dangerRatings": [
@@ -135,6 +171,30 @@
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "S",
+      "NW",
+      "SE",
+      "NE",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -157,59 +217,35 @@
        "avalancheType": "slab"
       }
      }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "W",
-      "E",
-      "NW",
-      "SE",
-      "NE",
-      "N"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2,
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
     }
    ],
    "tendency": [
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-23T16:00:00Z",
-      "endTime": "2026-12-24T16:00:00Z"
+      "startTime": "2026-12-24T16:00:00Z",
+      "endTime": "2026-12-25T16:00:00Z"
      },
      "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind."
     }
    ],
    "avalancheActivity": {
     "highlights": "An unfavourable avalanche situation will be encountered in some regions. Wind slabs and weakly bonded old snow represent the main danger.",
-    "comment": "The sometimes deep wind slabs of the last few days can be released by a single winter sport participant in some cases on very steep shady slopes above the tree line, especially at their margins. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain on very steep west, north and east facing slopes. The prevalence of the avalanche prone locations will increase with altitude.\nAvalanches can in some cases penetrate near-ground layers of the snowpack and reach large size in isolated cases. This applies in particular on steep west, north and east facing slopes above the tree line, as well as on south facing slopes above approximately 2400 m. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. Remotely triggered avalanches are possible."
+    "comment": "The fresh and somewhat older wind slabs can be released easily, even by a single winter sport participant, especially on northwest to north to south facing aspects above the tree line. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain. The prevalence of avalanche prone locations and likelihood of triggering will increase in the afternoon.\nAdditionally in some places avalanches can also penetrate near-ground layers of the snowpack and reach large size in isolated cases. This applies in particular on very steep shady slopes above the tree line, as well as on sunny slopes above approximately 2400 m. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. Remotely triggered avalanches are possible."
    },
    "snowpackStructure": {
-    "comment": "In many areas 20 to 40 cm of snow has fallen since Friday, with strong to storm force southerly winds, and in some regions even up to 60 cm. As a consequence of new snow and winds, avalanche prone wind slabs formed at higher altitudes. Little snow will fall locally on Wednesday,, accompanied by intensifying northwesterly winds.\nTowards its base, the snowpack is faceted and weak. This applies in particular on west, north and east facing slopes above the tree line, as well as on south facing slopes above approximately 2400 m."
+    "comment": "Above approximately 1800 m, in many areas 15 to 25 cm of snow will fall until Thursday evening, with increasingly strong northwesterly winds, and in some regions even larger amounts. As a consequence of new snow and winds, further wind slabs will form in the course of the day above the tree line. The fresh and older wind slabs of the last few days are lying on weak layers in particular on northwest to north to southeast facing aspects above the tree line.\nTowards its base, the snowpack is faceted and weak. This applies in particular on west, north and east facing slopes above the tree line, as well as on south facing slopes above approximately 2400 m.\nThe sleet will give rise to moistening of the snowpack at low and mid altitudes."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-23",
+     "mainDate": "2026-12-24",
      "bulletinPhotos": [
       {
-       "url": "https://avalanche.report/media_files/AT-07/a6828a00-e2ea-4b5e-a674-bc7655e9d4cc.webp",
-       "copyright": "Hugo Reindl",
-       "date": "2026-12-22",
+       "url": "https://avalanche.report/media_files/AT-07/0e601f9e-243a-4721-80c5-96f59c06a85d.webp",
+       "copyright": "Ronald Ribis",
+       "date": "2026-12-23",
        "microRegionId": "AT-07-21",
-       "locationName": "Hangerer Nord"
+       "locationName": "Obergurgl"
       },
       {
        "url": "https://avalanche.report/media_files/AT-07/6473113a-f6e3-4fe2-a920-3799fda82f18.webp",
@@ -231,13 +267,34 @@
        "date": "2026-12-22",
        "microRegionId": "AT-07-22",
        "locationName": "Rotadl"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/e9ea1173-ef7c-437a-a786-ff1a722ee8e8.webp",
+       "copyright": "Hubert Gogl",
+       "date": "2026-12-22",
+       "microRegionId": "AT-07-23-02",
+       "locationName": "Vennspitze"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/a549f7c3-1c15-42c2-9cbc-2f76f3dbad4a.webp",
+       "copyright": "Hugo Reindl",
+       "date": "2026-12-23",
+       "microRegionId": "AT-07-21",
+       "locationName": "Festkogel"
+      },
+      {
+       "url": "https://avalanche.report/media_files/AT-07/2108b3cb-eff7-4174-a4df-593f9159ecad.webp",
+       "copyright": "Jef Vertraeten",
+       "date": "2026-12-22",
+       "microRegionId": "AT-07-22",
+       "locationName": "Kl. Tribulaun"
       }
      ]
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP1",
-      "DP6"
+      "DP6",
+      "DP1"
      ]
     },
     "RIKI": {
@@ -254,10 +311,10 @@
     "ca": {
      "avalancheActivity": {
       "highlights": "La situació d'allaus és desfavorable en alguns indrets. Neu ventada i capes febles persistents són la principal font de perill.",
-      "comment": "Les plaques de vent a vegades gruixudes dels darrers dies poden, en alguns casos, desencadenar-se al pas d'un sol muntanyenc en vessants obacs molt inclinats per sobre del límit del bosc, especialment als seus marges. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent en vessants molt inclinats orientats a oest, nord i est. Els indrets perillosos augmentaran amb l'altitud.\nLes allaus poden, en alguns casos, desprendre's per les capes basals del mantell i atènyer mides grans de manera aïllada. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre del límit del bosc, i també en vessants orientats a sud per sobre dels 2400 m aproximadament. Els \"whumpfs\" i les fissures que propaguen al passar són possibles senyals de perill Són possibles desencadenaments a distància."
+      "comment": "Les noves acumulacions de neu ventada i les menys recents ja poden ser desencadenades fàcilment al pas d'un sol muntanyenc sobretot en orientacions nord-oest a fins al sud pel nord per sobre del límit del bosc. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent. Els indrets perillosos i la probabilitat de desencadenament augmentaran durant la tarda.\nTambé, en alguns indrets, les allaus poden també desprendre's per les capes basals del mantell i atènyer mides grans de manera aïllada. Això es dona especialment en vessants obacs molt inclinats per sobre del límit del bosc, i també en vessants assolellats per sobre dels 2400 m aproximadament. Els \"whumpfs\" i les fissures que propaguen al passar són possibles senyals de perill Són possibles desencadenaments a distància."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti, con el vent de fort a molt fort el vent del quadrant sud, in molte aree 20-40 cm di neve, anche in alcune aree fino a 60 cm. Amb la neu recent i el vent , s'han format plaques de vent inestables en altitud. El dimecres cade a livello locale poca neve, accompagnata da el vent en intensificació el vent del nord- oest.\nLa part inferior del mantell s'ha facetat i és feble. Això es dona especialment en vessants orientats a oest, nord i est per sobre del límit del bosc, i també en vessants orientats a sud per sobre dels 2400 m aproximadament."
+      "comment": "Al di sopra dei 1800 m circa fino a giovedì sera cadranno, con el vent progressivament cada cop més fort el vent del nord- oest, in molte aree 15-25 cm di neve, anche in alcune aree di più. En el transcurs de la jornada , amb la neu recent i el vent , es formaran plaques de vent addicionals per sobre del límit del bosc. Les plaques de vent recents i antigues dels darrers dies descansen a sobre de capes febles sobretot en orientacions nord-oest a fins al sud-est pel nord per sobre del límit del bosc.\nLa part inferior del mantell s'ha facetat i és feble. Això es dona especialment en vessants orientats a oest, nord i est per sobre del límit del bosc, i també en vessants orientats a sud per sobre dels 2400 m aproximadament.\nLa pluja barrejada amb neu causarà una humidificació del mantell de neu en cotes baixes i mitges."
      },
      "tendency": [
       {
@@ -267,19 +324,28 @@
      "regions": {
       "AT-07-23-02": "Alps del Zillertal nord-occidentals",
       "AT-07-23-01": "Alps del Zillertal nord-orientals",
+      "AT-07-14-01": "Carena Kauner",
+      "AT-07-20": "Grup del Weißkugel",
       "AT-07-21": "Grup de Gurgl",
+      "AT-07-17-01": "Alps de Kitzbühel Wildschönau",
       "AT-07-22": "Alps de Stubai centrals",
-      "IT-32-BZ-03": "Schnals Ridge",
-      "IT-32-BZ-06": "Carena Saldurn-Mastaun "
+      "AT-07-15": "Alps del Tux occidentals",
+      "AT-07-16": "Alps del Tux orientals",
+      "AT-07-19": "Grup del Glockturm",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grup del Grieskogel",
+      "AT-07-14-05": "Carena del Serles",
+      "AT-07-14-02": "Kühtai – Carena Geigen",
+      "AT-07-14-03": "Sellrain – Monts de l’Alpein"
      }
     },
     "de": {
      "avalancheActivity": {
       "highlights": "Gebietsweise ungünstige Lawinensituation. Triebschnee und schwacher Altschnee sind die Hauptgefahr.",
-      "comment": "Die teils dicken Triebschneeansammlungen der letzten Tage können an sehr steilen Schattenhängen oberhalb der Waldgrenze teilweise von einzelnen Wintersportlern ausgelöst werden, besonders in ihren Randbereichen. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten an sehr steilen West-, Nord- und Osthängen. Die Gefahrenstellen nehmen mit der Höhe zu.\nLawinen können teilweise in bodennahe Schichten der Schneedecke durchreißen und vereinzelt groß werden. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb der Waldgrenze sowie an Südhängen oberhalb von rund 2400 m. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Fernauslösungen sind möglich."
+      "comment": "Die frischen und schon etwas älteren Triebschneeansammlungen können besonders an den Expositionen Nordwest über Nord bis Süd oberhalb der Waldgrenze schon von einzelnen Wintersportlern leicht ausgelöst werden. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten. Gefahrenstellen und Auslösebereitschaft nehmen am Nachmittag zu.\nZudem können stellenweise Lawinen auch in bodennahe Schichten der Schneedecke durchreißen und vereinzelt groß werden. Dies vor allem an sehr steilen Schattenhängen oberhalb der Waldgrenze sowie an Sonnenhängen oberhalb von rund 2400 m. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Fernauslösungen sind möglich."
      },
      "snowpackStructure": {
-      "comment": "Seit Freitag fielen mit starkem bis stürmischem Wind aus südlichen Richtungen verbreitet 20 bis 40 cm Schnee, gebietsweise auch bis zu 60 cm. Mit Neuschnee und Wind entstanden in der Höhe störanfällige Triebschneeansammlungen. Am Mittwoch fällt lokal wenig Schnee, begleitet von auffrischendem Nordwestwind.\nDer untere Teil der Schneedecke ist kantig aufgebaut und schwach. Dies vor allem an West-, Nord- und Osthängen oberhalb der Waldgrenze sowie an Südhängen oberhalb von rund 2400 m."
+      "comment": "Bis am Donnerstagabend fallen mit zunehmend starkem Nordwestwind oberhalb von rund 1800 m verbreitet 15 bis 25 cm Schnee, gebietsweise auch mehr. Mit Neuschnee und Wind entstehen im Tagesverlauf oberhalb der Waldgrenze weitere Triebschneeansammlungen. Die frischen und älteren Triebschneeansammlungen der letzten Tage liegen vor allem an den Expositionen Nordwest über Nord bis Südost oberhalb der Waldgrenze auf schwachen Schichten.\nDer untere Teil der Schneedecke ist kantig aufgebaut und schwach. Dies vor allem an West-, Nord- und Osthängen oberhalb der Waldgrenze sowie an Südhängen oberhalb von rund 2400 m.\nDer Schneeregen führt in tiefen und mittleren Lagen zu einer Anfeuchtung der Schneedecke."
      },
      "tendency": [
       {
@@ -289,19 +355,28 @@
      "regions": {
       "AT-07-23-02": "Zillertaler Alpen Nordwest",
       "AT-07-23-01": "Zillertaler Alpen Nordost",
+      "AT-07-14-01": "Kaunergrat",
+      "AT-07-20": "Weißkugelgruppe",
       "AT-07-21": "Gurgler Gruppe",
+      "AT-07-17-01": "Kitzbüheler Alpen Wildschönau",
       "AT-07-22": "Stubaier Alpen Mitte",
-      "IT-32-BZ-03": "Schnalser Kamm",
-      "IT-32-BZ-06": "Saldurn-Mastaun Kamm"
+      "AT-07-15": "Tuxer Alpen West",
+      "AT-07-16": "Tuxer Alpen Ost",
+      "AT-07-19": "Glockturmgruppe",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grieskogelgruppe",
+      "AT-07-14-05": "Serleskamm",
+      "AT-07-14-02": "Kühtai - Geigenkamm",
+      "AT-07-14-03": "Sellrain - Alpeiner Berge"
      }
     },
     "es": {
      "avalancheActivity": {
       "highlights": "La situación de aludes es desfavorable en algunos lugares. Nieve venteada y capas débiles persistentes son la principal fuente de peligro.",
-      "comment": "Las placas de viento a veces gruesas de los últimos días pueden, en algunos casos, desencadenarse al paso de un solo montañero en laderas umbrías muy inclinadas por encima del límite del bosque, especialmente en los márgenes. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente en las laderas muy inclinadas orientadas a oeste, norte y este. Los lugares peligrosos aumentarán con la altitud.\nLos aludes pueden, en algunos casos, desprenderse por las capas basales del manto y alcanzar tamaños grandes de manera aislada. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima del límite del bosque, y en las laderas orientadas a sur por encima de los 2400 m aproximadamente. Los \"whumpfs\" y las fisuras que propagan al pasar son posibles señales de peligro Son posibles desencadenamientos a distancia."
+      "comment": "Las nuevas acumulaciones de nieve venteada y las menos recientes ya pueden desencadenarse fácilmente al paso de un solo montañero sobre todo en orientaciones noroeste a sur por el norte por encima del límite del bosque. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente. Los lugares peligrosos y la probabilidad de desencadenamiento aumentarán durante la tarde.\nEn algunos lugares, los aludes pueden desprenderse por las capas basales del manto y alcanzar tamaños grandes de manera aislada. Esto se da especialmente en las laderas umbrías muy inclinadas por encima del límite del bosque, y en las laderas soleadas por encima de los 2400 m aproximadamente. Los \"whumpfs\" y las fisuras que propagan al pasar son posibles señales de peligro Son posibles desencadenamientos a distancia."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti, con el viento de fuerte a muy fuerte del cuadrante sur, in molte aree 20-40 cm di neve, anche in alcune aree fino a 60 cm. Con la nieve reciente y el viento , se han formado placas de viento inestables en altitud. El miércoles cade a livello locale poca neve, accompagnata da el viento en intensificación del noroeste.\nLa parte inferior del manto se ha facetado y es débil. Esto se da especialmente en las laderas orientadas a oeste, norte y este por encima del límite del bosque, y en las laderas orientadas a sur por encima de los 2400 m aproximadamente."
+      "comment": "Al di sopra dei 1800 m circa fino a giovedì sera cadranno, con el viento progresivamente cada vez más fuerte del noroeste, in molte aree 15-25 cm di neve, anche in alcune aree di più. En el transcurso de la jornada , con la nieve reciente y el viento , se formarán placas de viento adicionales por encima del límite del bosque. Las placas de viento recientes y antiguas de los últimos días descansan encima de capas débiles sobre todo en orientaciones noroeste a sudeste por el norte por encima del límite del bosque.\nLa parte inferior del manto se ha facetado y es débil. Esto se da especialmente en las laderas orientadas a oeste, norte y este por encima del límite del bosque, y en las laderas orientadas a sur por encima de los 2400 m aproximadamente.\nLa lluvia mezclada con nieve causará en cotas bajas y medias una humidificación del manto de nieve."
      },
      "tendency": [
       {
@@ -311,19 +386,28 @@
      "regions": {
       "AT-07-23-02": "Alpes del Zillertal noroccidentales",
       "AT-07-23-01": "Alpes del Zillertal nororientales",
+      "AT-07-14-01": "Cordillera Kauner",
+      "AT-07-20": "Grupo de la Weißkugel",
       "AT-07-21": "Grupo de Gurgl",
+      "AT-07-17-01": "Alpes de Kitzbühel Wildschönau",
       "AT-07-22": "Alpes de Stubai centrales",
-      "IT-32-BZ-03": "Schnals Ridge",
-      "IT-32-BZ-06": "Cordal de Saldurn-Mastaun"
+      "AT-07-15": "Alpes de Tux occidentales",
+      "AT-07-16": "Alpes de Tux orientales",
+      "AT-07-19": "Grupo del Glockturm",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Grupo del Grieskogel",
+      "AT-07-14-05": "Cordillera del Serles",
+      "AT-07-14-02": "Kühtai - Cordillera Geigen",
+      "AT-07-14-03": "Sellrain - Montes del Alpein"
      }
     },
     "fr": {
      "avalancheActivity": {
       "highlights": "Situation avalancheuse défavorable dans certaines régions. Neige soufflée et neige ancienne fragile constituant le danger principal.",
-      "comment": "Les accumulations de neige soufflée en partie épaisses des derniers jours peuvent être parfois déclenchées par un seul amateur de sports d'hiver sur les pentes très raides à l'ombre au-dessus de la limite de la forêt, surtout à leur périphérie. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain sur les pentes très raides exposées à l'ouest, au nord et à l'est. Les endroits dangereux augmentent avec l'altitude.\nDes avalanches peuvent parfois se déclencher dans les couches du manteau neigeux proches du sol et atteindre une grande taille de manière isolée. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus de la limite de la forêt comme sur les pentes exposées au sud au-dessus d'environ 2400 m. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Des déclenchements à distance sont possibles."
+      "comment": "Les accumulations récentes et déjà plus anciennes de neige soufflée peuvent être déjà déclenchées facilement par un seul amateur de sports d'hiver particulièrement sur les pentes exposées au nord-ouest à sud en passant par le nord au-dessus de la limite de la forêt. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain. Les endroits dangereux et la probabilité de déclenchement augmentent l'après-midi.\nEn outre, des avalanches peuvent aussi par endroits se déclencher dans les couches du manteau neigeux proches du sol et atteindre une grande taille de manière isolée. Ceci surtout sur les pentes très raides à l'ombre au-dessus de la limite de la forêt comme sur les pentes ensoleillées au-dessus d'environ 2400 m. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Des déclenchements à distance sont possibles."
      },
      "snowpackStructure": {
-      "comment": "Depuis vendredi il est tombé, sous un vent de secteur sud fort à tempétueux, en général entre 20 et 40 cm de neige, dans certaines régions aussi jusqu'à 60 cm. Des accumulations de neige soufflée susceptibles d'être déclenchées se sont formées avec la neige fraîche et vent en altitude. Mercredi il tombera localement peu de neige, sous l'effet d'un vent de nord-ouest fraîchissant.\nLa partie inférieure du manteau neigeux a subi une métamorphose constructive à grains anguleux et est fragile. Ceci surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus de la limite de la forêt comme sur les pentes exposées au sud au-dessus d'environ 2400 m."
+      "comment": "Jusqu'à jeudi soir il tombera, sous un vent de nord-ouest de plus en plus fort, en général entre 15 et 25 cm de neige au-dessus d'environ 1800 m, dans certaines régions aussi plus. Des accumulations de neige soufflée supplémentaires se forment avec la neige fraîche et vent en cours de journée au-dessus de la limite de la forêt. Les accumulations de neige soufflée fraîches et relativement anciennes des derniers jours reposent sur des couches fragiles surtout sur les pentes exposées au nord-ouest à sud-est en passant par le nord au-dessus de la limite de la forêt.\nLa partie inférieure du manteau neigeux a subi une métamorphose constructive à grains anguleux et est fragile. Ceci surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus de la limite de la forêt comme sur les pentes exposées au sud au-dessus d'environ 2400 m.\nLe mélange de pluie et de neige entraîne à basse et moyenne altitude une humidification du manteau neigeux."
      },
      "tendency": [
       {
@@ -333,19 +417,28 @@
      "regions": {
       "AT-07-23-02": "Alpes du Zillertal nord-occidentales",
       "AT-07-23-01": "Alpes du Zillertal nord-orientales",
+      "AT-07-14-01": "Chaîne Kauner",
+      "AT-07-20": "Groupe de la Weißkugel",
       "AT-07-21": "Groupe de Gurgl",
+      "AT-07-17-01": "Alpes de Kitzbühel Wildschönau",
       "AT-07-22": "Alpes du Stubai centrales",
-      "IT-32-BZ-03": "Crête du Schnals",
-      "IT-32-BZ-06": "Crête du Saldurn-Mastaun"
+      "AT-07-15": "Alpes du Tux occidentales",
+      "AT-07-16": "Alpes du Tux orientales",
+      "AT-07-19": "Groupe du Glockturm",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Groupe du Grieskogel",
+      "AT-07-14-05": "Chaîne du Serles",
+      "AT-07-14-02": "Kühtai - Chaîne Geigen",
+      "AT-07-14-03": "Sellrain - Monts de l’Alpein"
      }
     },
     "it": {
      "avalancheActivity": {
       "highlights": "La situazione valanghiva è in alcuni punti sfavorevole. Neve ventata e neve vecchia con strati deboli persistenti sono la principale fonte di pericolo.",
-      "comment": "Gli accumuli di neve ventata in parte spessi degli ultimi giorni possono in parte subire un distacco in seguito al passaggio di un singolo appassionato di sport invernali sui pendii molto ripidi ombreggiati al di sopra del limite del bosco, soprattutto nelle zone di passaggio da poca a molta neve. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza sui pendii molto ripidi esposti a ovest, nord ed est. I punti pericolosi aumenteranno con l'altitudine.\nLe valanghe possono in parte distaccarsi coinvolgendo gli strati basali del manto e raggiungere grandi dimensioni a livello isolato. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra del limite del bosco, come pure sui pendii esposti a sud al di sopra dei 2400 m circa. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo. Sono possibili distacchi a distanza."
+      "comment": "I nuovi accumuli di neve ventata e quelli meno recenti possono facilmente subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali soprattutto sui pendii esposti da nord-ovest a nord sino a sud al di sopra del limite del bosco. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza. I punti pericolosi e la probabilità di distacco aumenteranno durante il pomeriggio.\nInoltre, in alcuni punti le valanghe possono anche distaccarsi coinvolgendo gli strati basali del manto e raggiungere grandi dimensioni a livello isolato. Ciò soprattutto sui pendii ombreggiati molto ripidi al di sopra del limite del bosco, come pure sui pendii soleggiati al di sopra dei 2400 m circa. I rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo. Sono possibili distacchi a distanza."
      },
      "snowpackStructure": {
-      "comment": "Da venerdì sono caduti, con vento da forte a tempestoso proveniente dai quadranti meridionali, in molte aree 20-40 cm di neve, anche in alcune aree fino a 60 cm. Con neve fresca e vento in quota si sono formati accumuli di neve ventata instabili. Mercoledì cade a livello locale poca neve, accompagnata da vento in intensificazione proveniente da nord-ovest.\nLa parte basale del manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole. Ciò soprattutto sui pendii esposti a ovest, nord ed est al di sopra del limite del bosco, come pure sui pendii esposti a sud al di sopra dei 2400 m circa."
+      "comment": "Al di sopra dei 1800 m circa fino a giovedì sera cadranno, con vento progressivamente sempre più forte proveniente da nord-ovest, in molte aree 15-25 cm di neve, anche in alcune aree di più. Con neve fresca e vento nel corso della giornata al di sopra del limite del bosco si formeranno ulteriori accumuli di neve ventata. Gli accumuli di neve ventata nuovi e meno recenti degli ultimi giorni poggiano su strati potenzialmente fragili soprattutto sui pendii esposti da nord-ovest a nord sino a sud-est al di sopra del limite del bosco.\nLa parte basale del manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole. Ciò soprattutto sui pendii esposti a ovest, nord ed est al di sopra del limite del bosco, come pure sui pendii esposti a sud al di sopra dei 2400 m circa.\nLa pioggia mista a neve causerà alle quote di bassa e media montagna un inumidimento del manto nevoso."
      },
      "tendency": [
       {
@@ -355,10 +448,19 @@
      "regions": {
       "AT-07-23-02": "Alpi della Zillertal nord-occidentali",
       "AT-07-23-01": "Alpi della Zillertal nord-orientali",
+      "AT-07-14-01": "Catena Kauner",
+      "AT-07-20": "Gruppo della Palla Bianca",
       "AT-07-21": "Alpi Passirie",
+      "AT-07-17-01": "Alpi di Kitzbühel Wildschönau",
       "AT-07-22": "Alpi dello Stubai centrali",
-      "IT-32-BZ-03": "Cresta di Senales",
-      "IT-32-BZ-06": "Gruppo Saldura-Mastaun"
+      "AT-07-15": "Alpi del Tux occidentali",
+      "AT-07-16": "Alpi del Tux orientali",
+      "AT-07-19": "Gruppo della Punta della Gallina",
+      "AT-07-14-04": "Kalkkögel",
+      "AT-07-09": "Gruppo del Grieskogel",
+      "AT-07-14-05": "Catena del Serles",
+      "AT-07-14-02": "Kühtai - Catena Geigen",
+      "AT-07-14-03": "Sellrain - Monti dell'Alpein"
      }
     }
    }

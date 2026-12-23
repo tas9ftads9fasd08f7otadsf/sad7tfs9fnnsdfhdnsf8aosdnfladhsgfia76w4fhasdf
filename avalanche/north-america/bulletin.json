@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-22T23:09:48Z",
+ "generatedAt": "2026-12-23T20:12:53Z",
  "continent": "north-america",
  "languages": [
   "en",
@@ -29,7 +29,7 @@
      "format": "nac-json",
      "url": "https://api.avalanche.org/v2/public/products/map-layer",
      "status": "ok",
-     "bulletins": 73
+     "bulletins": 74
     }
    ]
   },
@@ -164,8 +164,8 @@
         "max": "2.5"
        },
        "elevations": [
-        "tln",
-        "alp"
+        "alp",
+        "tln"
        ]
       }
      }
@@ -186,9 +186,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -241,14 +241,14 @@
    }
   },
   {
-   "bulletinID": "avcan-e4bbd1d0-97a9-434a-8f8c-8ae1ecc7c620-3ebf34f9",
-   "publicationTime": "2026-12-21T23:00:00Z",
+   "bulletinID": "avcan-69238027-ea7e-4bb7-97f3-600f81c28aa4-95804b9c",
+   "publicationTime": "2026-12-22T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T23:00:00Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Seek out wind-sheltered terrain where you can avoid wind slabs and find great riding.\nBe mindful that a buried weak layer lurks in the snowpack, creating larger-than-expected avalanches.",
+   "highlights": "An intense storm is expected to hit overnight and through Wednesday.\nAvoid avalanche terrain during periods of heavy loading from new snow or wind.",
    "regions": [
     {
      "regionID": "CA-AVCAN-03E0E608",
@@ -261,10 +261,6 @@
     {
      "regionID": "CA-AVCAN-7B5C8CF6",
      "name": "Boundary"
-    },
-    {
-     "regionID": "CA-AVCAN-83D73727",
-     "name": "Ningunsaw"
     },
     {
      "regionID": "CA-AVCAN-8DB30828",
@@ -285,13 +281,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "high",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "high",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -299,7 +295,7 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
       "N",
       "NE",
@@ -310,22 +306,20 @@
       "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
-     "comment": "Reactive wind slabs will remain a concern in lee slopes and cross-loaded features. Human-triggered avalanches are possible, especially near ridge crests, rollovers, and in steep terrain.",
+     "comment": "25 to 60 cm of forecast snow is expected overnight and through Wednesday, forming reactive new storm slabs. If triggered, these slabs could step down to deeper weak layers.",
      "customData": {
       "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "possible",
+       "name": "Storm Slab",
+       "likelihood": "veryLikely",
        "size": {
         "min": "1.0",
-        "max": "2.0"
+        "max": "2.5"
        },
        "elevations": [
-        "tln",
-        "alp"
+        "alp",
+        "btl",
+        "tln"
        ]
       }
      }
@@ -350,7 +344,7 @@
      "customData": {
       "AVCAN": {
        "name": "Persistent Slab",
-       "likelihood": "possible_unlikely",
+       "likelihood": "possible",
        "size": {
         "min": "1.5",
         "max": "3.0"
@@ -364,32 +358,32 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "On Sunday, natural and explosively triggered avalanches were reported in alpine and treeline terrain on west- and north-facing features. This included numerous wind slabs and storm slabs as well as cornice falls (up to size 2.5). The deep crowns (120 to 200 cm) and sympathetic avalanches suggest they failed on a persistent weak layer.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
+    "comment": "No new avalanches were reported.\nSeveral small dry loose avalanches (up to size 2) were reported on steep southeast alpine features near Terrace. They likely occurred naturally during the latest storm.\nWith the incoming storm rolling in Tuesday night through Thursday morning, a natural avalanche cycle is expected with numerous avalanches on all aspects and elevations."
    },
    "snowpackStructure": {
-    "comment": "Sheltered alpine and treeline areas hold 30 to 70 cm of recent snow, with larger amounts north of Bear Pass. This overlies previously wind-affected snow, dense slabs in lee features, and scoured ridgelines.\nIn the mid-snowpack, two persistent weak layers sit at treeline and in sheltered alpine terrain:\nA surface hoar buried 70 to 130 cm;\n\nA layer of faceted grains over a melt-freeze crust from late November buried 130 to 200 cm.\n\nThese weak layers may be deeper in the snowpack as you move north, where the total snowpack is over 300 cm at 1500 m.\nLower elevations are filling in, with snow depths reaching 90 cm at 750 m near Shames and 105 cm at 400 m in Bear Pass."
+    "comment": "20 to 60 cm of new snow is expected overnight through Wednesday, with hot spots around Mt. Clague and Larson Ridge.\nThis new snow will sit over a widespread layer of surface hoar in sheltered areas, wind-affected snow in lee features, and scoured ridgelines.\nIn the mid-snowpack, two persistent weak layers sit at treeline and in sheltered alpine terrain:\nA surface hoar buried 70 to 130 cm;\n\nA layer of faceted grains over a melt-freeze crust from late November buried 130 to 200 cm.\n\nThese weak layers may be deeper in the snowpack as you move north, where the total snowpack is over 300 cm at 1500 m.\nLower elevations are filling in, with snow depths reaching 90 cm at 750 m near Shames and 105 cm at 400 m in Bear Pass."
    },
    "travelAdvisory": {
-    "comment": "Be especially cautious as you transition into wind-affected terrain.\nKeep in mind that human triggering may persist as natural avalanches taper off.\nBe aware of the potential for large avalanches due to buried weak layers.\nBe aware of the potential for loose avalanches in steep terrain where snow hasn't formed a slab."
+    "comment": "Avoid areas with overhead hazard.\nStorm slab size and sensitivity to triggering will likely increase through the day.\nBe aware of the potential for large avalanches due to buried weak layers.\nBe aware of the potential for loose avalanches in steep terrain where snow hasn't formed a slab."
    },
    "weatherForecast": {
-    "comment": "Monday Night\nCloudy with 1 to 3 cm of snow. 20 km/h north ridgetop wind. Treeline temperature -9 °C.\n\nTuesday\nMostly cloudy with 3 to 5 cm of new snow. 40 km/h southwest ridgetop wind. Treeline temperature -8 °C.\n\nWednesday\nCloudy with 10 to 30 cm of new snow. 70 km/h south ridgetop wind. Treeline temperature -5 °C.\nThursday\nCloudy with 5 to 15 cm of new snow. 40 km/h south ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Tuesday Night\nCloudy with 10 to 25 cm of new snow. 60 km/h south ridgetop wind. Treeline temperature -6 °C.\n\nWednesday\nCloudy with 15 to 35 cm of new snow. 70 km/h south ridgetop wind. Treeline temperature -5 °C.\nThursday\nCloudy with 10 to 15 cm of new snow. 40 km/h southwest ridgetop wind. Treeline temperature -5 °C.\nFriday\nCloudy with 2 to 5 cm of new snow. 40 km/h south ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "moderate",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "high",
+      "treeline": "high",
+      "below_treeline": "considerable"
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain due to the variability of wind effect on the snowpack.",
+      "We are uncertain due to the timing, track, and intensity of the incoming weather system.",
       "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
      ],
      "owner": "avalanche-canada",
-     "title": "Boundary-Kitimat-Nass-Ningunsaw-Rupert-Seven Sisters-Shames-Stewart",
-     "forecast": "https://avalanche.ca/forecasts/e4bbd1d0-97a9-434a-8f8c-8ae1ecc7c620_3ebf34f9d3b4e8fd0da169292ba275195a079643737df5feed597ff5786d5a4c"
+     "title": "Boundary-Kitimat-Nass-Rupert-Seven Sisters-Shames-Stewart",
+     "forecast": "https://avalanche.ca/forecasts/69238027-ea7e-4bb7-97f3-600f81c28aa4_95804b9c87948d4fe9fa2d5b50f76791bc35594abd4498afb402a3bfa566f9c2"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -404,18 +398,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Recherchez des terrains à l'abri du vent où vous pourrez éviter les plaques de vent et profiter de superbes descentes.\nSachez qu'une couche fragile enfouie se cache dans le manteau neigeux, ce qui peut provoquer des avalanches plus importantes que prévu.",
+     "highlights": "Une violente tempête devrait s'abattre cette nuit et tout au long de la journée de mercredi.\nÉvitez les zones exposées aux avalanches pendant les périodes de forte accumulation de neige fraîche ou de vent.",
      "avalancheActivity": {
-      "comment": "Dimanche, des avalanches d'origine naturelle et déclenchées par des explosions ont été signalées en haute montagne et à la limite forestière, sur des pentes exposées à l'ouest et au nord. Parmi celles-ci figuraient de nombreuses plaques de vent et de neige de tempête, ainsi que des chutes de corniches (jusqu'à la taille 2,5). La profondeur des couronnes (120 à 200 cm) et les avalanches secondaires suggèrent que ces glissements se sont produits sur une couche fragile persistante.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
+      "comment": "Aucune nouvelle avalanche n'a été signalée.\nPlusieurs petites avalanches de neige sèche et meuble (de taille 2 au maximum) ont été signalées sur des reliefs alpins escarpés orientés sud-est, près de Terrace. Elles se sont probablement produites naturellement lors de la dernière tempête.\nAvec la tempête qui s'annonce de mardi soir à jeudi matin, on s'attend à un cycle d'avalanches naturelles avec de nombreuses avalanches sur toutes les expositions et à toutes les altitudes."
      },
      "snowpackStructure": {
-      "comment": "Les zones alpines abritées et à la limite forestière présentent une couche de neige fraîche de 30 à 70 cm, avec des épaisseurs plus importantes au nord du col de Bear. Cette couche recouvre de la neige précédemment balayée par le vent, des plaques denses dans les zones sous le vent et des crêtes érodées.\nDans la partie médiane du manteau neigeux, deux couches fragiles persistantes se trouvent à la limite forestière et sur les terrains alpins abrités :\nune couche de givre de surface enfouie entre 70 et 130 cm ;\n\nune couche de grains facettés recouvrant une croûte de fonte-gel datant de fin novembre, enfouie entre 130 et 200 cm.\n\nCes couches fragiles peuvent se trouver plus profondément dans le manteau neigeux à mesure que l’on se dirige vers le nord, où l’épaisseur totale du manteau neigeux dépasse 300 cm à 1 500 m.\nLes altitudes plus basses se remplissent de neige, avec des épaisseurs atteignant 90 cm à 750 m près de Shames et 105 cm à 400 m à Bear Pass."
+      "comment": "On prévoit entre 20 et 60 cm de neige fraîche cette nuit et jusqu'à mercredi, avec des chutes particulièrement importantes autour du mont Clague et de Larson Ridge.\nCette neige fraîche viendra se déposer sur une couche étendue de givre de surface dans les zones abritées, de neige érodée par le vent dans les zones sous le vent et sur les crêtes balayées par le vent.\nDans la partie médiane du manteau neigeux, deux couches fragiles persistantes se trouvent à la limite forestière et sur les terrains alpins abrités :\nune couche de givre de surface enfouie entre 70 et 130 cm ;\n\nune couche de grains facettés recouvrant une croûte de fonte-gel datant de fin novembre, enfouie entre 130 et 200 cm.\n\nCes couches fragiles peuvent se trouver plus en profondeur dans le manteau neigeux à mesure que l’on se dirige vers le nord, où l’épaisseur totale du manteau neigeux dépasse 300 cm à 1 500 m.\nLes altitudes plus basses se remplissent de neige, avec des épaisseurs atteignant 90 cm à 750 m près de Shames et 105 cm à 400 m à Bear Pass."
      },
      "travelAdvisory": {
-      "comment": "Soyez particulièrement prudent lorsque vous vous engagez en terrain affecté par le vent.\nRappellez-vous que les déclenchements par intervention humaine peuvent perdurer alors que les activités naturelles d'avalanches diminuent.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies.\nSoyez conscient de la possibilité d'avalanches de neige sèche sans cohésion en terrain abrupte où la neige n'est pas formée de plaque."
+      "comment": "Évitez les secteurs avec des dangers en surplomb.\nLa taille et la réactivité au déclenchement des plaques de neige de tempête augmenteront tout au long de la journée.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies.\nSoyez conscient de la possibilité d'avalanches de neige sèche sans cohésion en terrain abrupte où la neige n'est pas formée de plaque."
      },
      "weatherForecast": {
-      "comment": "Lundi soir\nCiel nuageux avec 1 à 3 cm de neige. Vent du nord de 20 km/h au sommet de la crête. Température à la limite forestière : -9 °C.\n\nMardi\nCiel principalement nuageux avec 3 à 5 cm de neige fraîche. Vent de sud-ouest soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nMercredi\nCiel couvert avec 10 à 30 cm de neige fraîche. Vent de sud soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nJeudi\nCiel couvert avec 5 à 15 cm de neige fraîche. Vent de sud soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mardi soir\nCiel couvert avec 10 à 25 cm de neige fraîche. Vent du sud soufflant à 60 km/h au sommet de la crête. Température à la limite forestière : -6 °C.\n\nMercredi\nCiel couvert avec 15 à 35 cm de neige fraîche. Vent du sud soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nJeudi\nCiel couvert avec 10 à 15 cm de neige fraîche. Vent de sud-ouest soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVendredi\nCiel couvert avec 2 à 5 cm de neige fraîche. Vent de sud soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-7B5C8CF6": "Boundary",
@@ -424,12 +418,11 @@
       "CA-AVCAN-20BF3C0D": "Rupert",
       "CA-AVCAN-03E0E608": "Seven Sisters",
       "CA-AVCAN-8DB30828": "Shames",
-      "CA-AVCAN-943DD4DD": "Stewart",
-      "CA-AVCAN-83D73727": "Ningunsaw"
+      "CA-AVCAN-943DD4DD": "Stewart"
      },
      "avalancheProblems": [
       {
-       "comment": "Les plaques de neige réactives resteront un sujet de préoccupation sur les versants sous le vent et les reliefs soumis à des charges transversales. Des avalanches déclenchées par l'homme sont possibles, en particulier près des crêtes, des rebords et sur les terrains escarpés."
+       "comment": "On prévoit entre 25 et 60 cm de neige cette nuit et jusqu'à mercredi, ce qui entraînera la formation de nouvelles plaques de neige de tempête réactives. Si elles sont déclenchées, ces plaques pourraient se propager vers des couches fragiles plus profondes."
       },
       {
        "comment": "Deux couches fragiles persistantes continuent de susciter des inquiétudes au milieu du manteau neigeux. Des avalanches de faible ampleur pourraient se propager jusqu'à ces couches, provoquant ainsi des avalanches de très grande ampleur et destructrices."
@@ -594,9 +587,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "high",
      "confidenceStatements": [
@@ -660,14 +653,14 @@
    }
   },
   {
-   "bulletinID": "avcan-b0d477bc-a60f-41a5-abf3-72db24f0e625-2e2d70ec",
-   "publicationTime": "2026-12-21T23:00:00Z",
+   "bulletinID": "avcan-1a2bd043-19e5-4197-946b-d1bedc492928-2e2d70ec",
+   "publicationTime": "2026-12-22T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T23:00:00Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Seek out wind-sheltered terrain where you can avoid wind slabs and find great riding.\nBe mindful that a buried weak layer lurks in the snowpack, creating larger-than-expected avalanches.",
+   "highlights": "A storm is expected to hit overnight and through Wednesday.\nMinimize exposure during periods of heavy loading from new snow and wind.",
    "regions": [
     {
      "regionID": "CA-AVCAN-06F81A0B",
@@ -688,13 +681,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -702,7 +695,7 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
       "N",
       "NE",
@@ -717,18 +710,18 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Reactive wind slabs will remain a concern in lee slopes and cross-loaded features. Human-triggered avalanches are possible, especially near ridge crests, rollovers, and in steep terrain.",
+     "comment": "15 to 25 cm of forecast snow is expected around White Pass, forming reactive new storm slabs overnight and through Wednesday. If triggered, these slabs could step down to deeper weak layers.",
      "customData": {
       "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "possible",
+       "name": "Storm Slab",
+       "likelihood": "likely",
        "size": {
         "min": "1.0",
-        "max": "2.0"
+        "max": "2.5"
        },
        "elevations": [
-        "tln",
-        "alp"
+        "alp",
+        "tln"
        ]
       }
      }
@@ -749,7 +742,7 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 3,
-     "comment": "A persistent weak layer buried 60 to 100 cm deep in the mid-snowpack. Smaller avalanches could potentially step down to these layers, resulting in very large, destructive avalanches.",
+     "comment": "A persistent weak layer of facets/surface hoar/crust is buried 60 to 100 cm deep in the mid-snowpack. Smaller avalanches could potentially step down to these layers, resulting in very large, destructive avalanches.",
      "customData": {
       "AVCAN": {
        "name": "Persistent Slab",
@@ -767,32 +760,32 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Evidence of past avalanche activity continues to be reported in the region, with natural wind slabs (size 1 to 3) reported on a variety of aspects of alpine slopes above 1700 m (see photos).\nWhumpfing observed at lower elevations indicates that the persistent weak layer remains a concern.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
+    "comment": "Evidence of past avalanche activity continues to be reported in the region, with natural wind slabs (size 1 to 3) reported on a variety of aspects of alpine slopes above 1700 m (see photos).\nWith the incoming storm rolling in Tuesday night through Thursday morning, natural avalanches are expected on all elevations and aspects.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
    },
    "snowpackStructure": {
-    "comment": "Sheltered areas around White Pass hold 30 to 60 cm of recent snow with smaller amounts farther inland. Exposed areas feature scoured ridgelines and wind-affected surfaces.\nA persistent weak layer of facets or surface hoar overlying a crust is buried 60 to 100 cm. It has been most reactive on south aspects where the crust is most intact, and in sheltered alpine areas or forest openings where surface hoar overlies the crust.\nWeak, faceted snow at the base of the snowpack is generally a concern only in shallower snowpack areas inland from White Pass, like the Wheaton Valley."
+    "comment": "15 to 25 cm of new snow is expected overnight through Wednesday, with hot spots around White Pass. Strong southerly winds will redistribute it into lee slopes and cross-loaded features.\nSheltered areas hold old settling storm snow, while exposed areas feature scoured ridgelines and wind-affected surfaces.\nA persistent weak layer of facets or surface hoar overlying a crust is buried 60 to 100 cm. It has been most reactive on south aspects where the crust is most intact, and in sheltered alpine areas or forest openings where surface hoar overlies the crust.\nWeak, faceted snow at the base of the snowpack is generally a concern only in shallower snowpack areas inland from White Pass, like the Wheaton Valley."
    },
    "travelAdvisory": {
-    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nRecent wind has varied in direction, so watch for wind slabs on all aspects.\nBe aware of the potential for large avalanches due to buried weak layers."
+    "comment": "Minimize exposure during periods of heavy loading from new snow and wind.\nStorm slab size and sensitivity to triggering will likely increase through the day.\nStrong wind is building wind slabs farther downslope than usual.\nBe aware of the potential for large avalanches due to buried weak layers."
    },
    "weatherForecast": {
-    "comment": "Monday Night\nMostly cloudy. 20 km/h southwest ridgetop wind. Treeline temperature -14 °C.\n\nTuesday\nMostly cloudy with 1 to 3 cm of new snow. 40 km/h southwest ridgetop wind. Treeline temperature -12 °C.\n\nWednesday\nCloudy with 5 to 15 cm of new snow. 40 km/h southeast ridgetop wind. Treeline temperature -11 °C.\nThursday\nCloudy with 5 to 10 cm of new snow. 50 km/h south ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Tuesday Night\nMostly cloudy with 3 to 5 cm of new snow. 40 to 60 km/h southeast ridgetop wind. Treeline temperature -10 °C.\n\nWednesday\nCloudy with 15 to 25 cm of new snow around White Pass and 10 to 15 cm inland. 50 to 70 km/h southeast ridgetop wind. Treeline temperature -8 °C.\nThursday\nCloudy with 5 to 15 cm of new snow. 40 to 60 km/h south ridgetop wind. Treeline temperature -7 °C.\nFriday\nPartly cloudy. 30 km/h south ridgetop wind. Treeline temperature -13 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "moderate",
-      "tln": "moderate",
-      "btl": "no_rating"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "no_rating"
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain due to the variability of wind effect on the snowpack.",
+      "We are uncertain due to the track and intensity of the incoming weather system.",
       "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
      ],
      "owner": "avalanche-canada",
      "title": "Tutshi-Wheaton-White Pass East-White Pass West",
-     "forecast": "https://avalanche.ca/forecasts/b0d477bc-a60f-41a5-abf3-72db24f0e625_2e2d70ec8c53844ea6a0c0d527884ad3d7f76cb269418a8df28a77bd8bc982b4"
+     "forecast": "https://avalanche.ca/forecasts/1a2bd043-19e5-4197-946b-d1bedc492928_2e2d70ec8c53844ea6a0c0d527884ad3d7f76cb269418a8df28a77bd8bc982b4"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -807,18 +800,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Recherchez des terrains à l'abri du vent où vous pourrez éviter les plaques de vent et profiter de superbes descentes.\nSachez qu'une couche fragile enfouie se cache dans le manteau neigeux, ce qui peut provoquer des avalanches plus importantes que prévu.",
+     "highlights": "Une tempête devrait s'abattre cette nuit et se poursuivre jusqu'à mercredi.\nLimitez au maximum votre exposition aux périodes de forte charge due à la neige fraîche et au vent.",
      "avalancheActivity": {
-      "comment": "Des signes d'activité avalancheuse passée continuent d'être signalés dans la région, avec la présence de plaques de neige naturelles formées par le vent (taille 1 à 3) sur diverses expositions des pentes alpines au-dessus de 1 700 m (voir photos).\nLes bruits de « whumpf » observés à des altitudes plus basses indiquent que la couche fragile persistante reste préoccupante.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
+      "comment": "Des signes d'activité avalancheuse passée continuent d'être signalés dans la région, avec la présence de plaques de neige naturelles formées par le vent (taille 1 à 3) sur diverses expositions des pentes alpines au-dessus de 1 700 m (voir photos).\nAvec la tempête qui s'annonce de mardi soir à jeudi matin, des avalanches naturelles sont attendues à toutes les altitudes et sur toutes les expositions.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
      },
      "snowpackStructure": {
-      "comment": "Les zones abritées autour du col de White Pass présentent une épaisseur de neige fraîche comprise entre 30 et 60 cm, avec des quantités plus faibles plus à l'intérieur des terres. Les zones exposées se caractérisent par des crêtes érodées et des surfaces marquées par le vent.\nUne couche fragile persistante, composée de facettes ou de givre de surface recouvrant une croûte, est enfouie à une profondeur de 60 à 100 cm. Elle s’est révélée particulièrement instable sur les versants exposés au sud, où la croûte est la plus intacte, ainsi que dans les zones alpines abritées ou les clairières forestières où le givre de surface recouvre la croûte.\nLa neige fragile et facettée à la base du manteau neigeux ne constitue généralement un sujet de préoccupation que dans les zones où le manteau est moins épais, à l’intérieur des terres depuis White Pass, comme dans la vallée de Wheaton."
+      "comment": "On prévoit entre 15 et 25 cm de neige fraîche cette nuit et jusqu'à mercredi, avec des zones particulièrement touchées autour de White Pass. De forts vents du sud vont la redistribuer vers les versants sous le vent et les reliefs soumis à des charges transversales.\nLes zones abritées conservent de l’ancienne neige de tempête tassée, tandis que les zones exposées présentent des crêtes érodées et des surfaces marquées par le vent.\nUne couche fragile et persistante de facettes ou de givre de surface recouvrant une croûte est enfouie à une profondeur de 60 à 100 cm. Elle s’est révélée particulièrement instable sur les versants sud, où la croûte est la plus intacte, ainsi que dans les zones alpines abritées ou les clairières forestières où le givre de surface recouvre la croûte.\nLa neige fragile et facettée à la base du manteau n’est généralement préoccupante que dans les zones où le manteau est moins épais, à l’intérieur des terres depuis White Pass, comme dans la vallée de Wheaton."
      },
      "travelAdvisory": {
-      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nLe vent a récemment soufflé en direction variable; il faut donc surveiller les plaques à vent sur tous les versants.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies."
+      "comment": "Minimisez votre exposition pendant les périodes de chargement intense par la neige fraîche et le vent.\nLa taille et la réactivité au déclenchement des plaques de neige de tempête augmenteront tout au long de la journée.\nLe vent fort forme des plaques à vent plus bas sur les pentes que d'habitude.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies."
      },
      "weatherForecast": {
-      "comment": "Lundi soir\nCiel principalement couvert. Vent de sud-ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -14 °C.\n\nMardi\nCiel principalement nuageux avec 1 à 3 cm de neige fraîche. Vent de sud-ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -12 °C.\n\nMercredi\nCiel couvert avec 5 à 15 cm de neige fraîche. Vent de sud-est de 40 km/h au sommet des crêtes. Température à la limite forestière : -11 °C.\nJeudi\nCiel couvert avec 5 à 10 cm de neige fraîche. Vent de sud soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mardi soir\nCiel principalement couvert avec 3 à 5 cm de neige fraîche. Vent de sud-est soufflant entre 40 et 60 km/h au sommet des crêtes. Température à la limite forestière : -10 °C.\n\nMercredi\nCiel nuageux avec 15 à 25 cm de neige fraîche autour de White Pass et 10 à 15 cm à l'intérieur des terres. Vent de sud-est soufflant entre 50 et 70 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nJeudi\nCiel couvert avec 5 à 15 cm de neige fraîche. Vent de sud soufflant à 40 à 60 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nVendredi\nPartiellement nuageux. Vent de sud soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -13 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-5941E996": "Tutshi",
@@ -828,10 +821,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Les plaques de neige réactives resteront un sujet de préoccupation sur les versants sous le vent et les reliefs soumis à des charges transversales. Des avalanches déclenchées par l'homme sont possibles, en particulier près des crêtes, des rebords et sur les terrains escarpés."
+       "comment": "On prévoit entre 15 et 25 cm de neige dans la région de White Pass, ce qui devrait entraîner la formation, pendant la nuit et jusqu'à mercredi, de nouvelles plaques de neige réactives liées à la tempête. Si elles sont déclenchées, ces plaques pourraient se propager vers des couches fragiles plus profondes."
       },
       {
-       "comment": "Une couche fragile persistante se trouve à une profondeur de 60 à 100 cm au milieu du manteau neigeux. Des avalanches de faible ampleur pourraient se propager jusqu'à ces couches, provoquant ainsi des avalanches de très grande ampleur et destructrices."
+       "comment": "Une couche fragile et persistante, composée de facettes, de givre de surface et de croûte, se trouve enfouie à une profondeur de 60 à 100 cm au milieu du manteau neigeux. Des avalanches de faible ampleur pourraient se propager jusqu’à ces couches, provoquant ainsi des avalanches de très grande ampleur et destructrices."
       }
      ]
     }
@@ -904,9 +897,9 @@
         "max": "2.0"
        },
        "elevations": [
-        "alp",
         "btl",
-        "tln"
+        "tln",
+        "alp"
        ]
       }
      }
@@ -937,8 +930,8 @@
         "max": "3.0"
        },
        "elevations": [
-        "alp",
-        "tln"
+        "tln",
+        "alp"
        ]
       }
      }
@@ -959,9 +952,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -1055,9 +1048,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "no_rating",
-      "tln": "no_rating",
-      "btl": "no_rating"
+      "alpine": "no_rating",
+      "treeline": "no_rating",
+      "below_treeline": "no_rating"
      },
      "owner": "avalanche-canada",
      "title": "Corner Brook-Gros Morne-Northern Peninsula",
@@ -1209,9 +1202,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -1404,9 +1397,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "owner": "parks-byk",
@@ -1594,9 +1587,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -1741,9 +1734,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "moderate",
-      "tln": "low",
-      "btl": "low"
+      "alpine": "moderate",
+      "treeline": "low",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -1908,9 +1901,9 @@
         "max": "2.0"
        },
        "elevations": [
-        "tln",
         "alp",
-        "btl"
+        "btl",
+        "tln"
        ]
       }
      }
@@ -1931,9 +1924,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "high",
-      "tln": "considerable",
-      "btl": "considerable"
+      "alpine": "high",
+      "treeline": "considerable",
+      "below_treeline": "considerable"
      },
      "confidence": "low",
      "confidenceStatements": [
@@ -2105,9 +2098,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "moderate",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "moderate",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -2162,14 +2155,14 @@
    }
   },
   {
-   "bulletinID": "avcan-906f68f4-60ad-4113-811a-8b56fcfda011-df865dd0",
-   "publicationTime": "2026-12-21T23:00:00Z",
+   "bulletinID": "avcan-10f372a3-9bd2-47bb-8146-38f0c5c1f526-1eb69218",
+   "publicationTime": "2026-12-22T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:00:00Z",
-    "endTime": "2026-12-22T23:00:00Z"
+    "startTime": "2026-12-22T23:00:00Z",
+    "endTime": "2026-12-23T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Seek out wind-sheltered terrain where you can avoid wind slabs and find great riding.\nBe mindful that a buried weak layer lurks in the snowpack, creating larger-than-expected avalanches.",
+   "highlights": "A windy storm is expected to hit overnight and through Wednesday.\nMinimize exposure during periods of heavy loading from new snow and wind.",
    "regions": [
     {
      "regionID": "CA-AVCAN-2823816A",
@@ -2178,6 +2171,10 @@
     {
      "regionID": "CA-AVCAN-7E88CBC2",
      "name": "Microwave-Sinclair"
+    },
+    {
+     "regionID": "CA-AVCAN-83D73727",
+     "name": "Ningunsaw"
     },
     {
      "regionID": "CA-AVCAN-9BE345FD",
@@ -2198,13 +2195,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -2217,26 +2214,24 @@
       "N",
       "NE",
       "E",
-      "SE",
-      "W",
       "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Lingering wind slabs exist in lee features, and 15 to 25 cm of loose snow is still available for transport. Be on the lookout for wind-loaded features, especially near ridge crests, rollovers, and in steep terrain.",
+     "comment": "10 to 15 cm of new snow is expected, forming fresh, reactive slabs, particularly on lee slopes and cross-loaded features. Strong wind may redistribute the loose surface snow, further contributing to slab formation.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
-       "likelihood": "possible",
+       "likelihood": "likely",
        "size": {
         "min": "1.0",
         "max": "2.0"
        },
        "elevations": [
-        "tln",
-        "alp"
+        "alp",
+        "tln"
        ]
       }
      }
@@ -2253,8 +2248,11 @@
       "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 3,
-     "comment": "A weak layer of facets or surface hoar over a crust is buried around 100 to 120 cm deep. This layer is suspected to have caused recent large avalanches in the region and remains a concern.",
+     "comment": "Two persistent weak layers of facets/surface hoar/crust are buried within the mid-snowpack. Smaller avalanches could potentially step down to these layers, resulting in very large, destructive avalanches.",
      "customData": {
       "AVCAN": {
        "name": "Persistent Slab",
@@ -2264,7 +2262,6 @@
         "max": "3.0"
        },
        "elevations": [
-        "btl",
         "tln",
         "alp"
        ]
@@ -2273,32 +2270,32 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Evidence of past avalanche activity continues to be reported in the region, with large natural slabs (size 2 to 2.5) on northwest alpine slopes. These likely occurred on Thursday, and the wide propagation suggests they failed on a persistent weak layer.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
+    "comment": "A few natural wind slab avalanches (up to size 1.5) were reported on lee slopes around the Sinclair area (see photos). They likely occurred during last week's storm. The crowns were 30 to 40 cm deep.\nIf you are going into the backcountry, please consider sharing your observations on the Mountain Information Network."
    },
    "snowpackStructure": {
-    "comment": "Exposed alpine and treeline terrain holds widespread wind-affected snow. In sheltered areas, a new layer of surface hoar has developed at the surface. This overlies 15 to 25 cm of old storm snow.\nNear Grizzly Plateau east of Houston, our field team observed a well-preserved surface hoar layer down 25 to 50 cm. This layer may persist in isolated areas throughout the region.\nDown 100 to 120 cm, a late-November melt-freeze crust topped with surface hoar or facets remains a concern. Faceted grains are also present near the ground, especially in shallow snowpack areas.\nSnowpack depths at treeline generally range from 90 to 175 cm."
+    "comment": "10 to 15 cm of new snow is expected overnight through Wednesday. Strong southerly winds will redistribute the snow onto lee slopes and cross-loaded features.\nThe snowpack is highly variable. Sheltered areas hold a widespread surface hoar layer at the surface, while exposed alpine and treeline terrain is largely wind-affected.\nA well-preserved surface hoar layer is buried 30 to 60 cm deep and may persist as a concern in isolated areas. Deeper in the snowpack, a late-November melt-freeze crust topped with surface hoar or facets remains a concern at 100 to 120 cm. Facets are also present near the ground, particularly in shallow snowpack areas.\nSnowpack depths at treeline generally range from 90 to 175 cm."
    },
    "travelAdvisory": {
-    "comment": "Be aware of the potential for large avalanches due to buried weak layers.\nThe best and safest riding will be on slopes that have soft snow without any slab properties.\nBe careful with wind-loaded pockets, especially near ridge crests and rollovers."
+    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nStrong wind is building wind slabs farther downslope than usual.\nBe aware of the potential for large avalanches due to buried surface hoar."
    },
    "weatherForecast": {
-    "comment": "Monday Night\nPartly cloudy with 1 to 2 cm of snow. 20 km/h west ridgetop wind. Treeline temperature -11 °C.\n\nTuesday\nMostly cloudy with 1 to 2 cm of snow. 30 km/h southwest ridgetop wind. Treeline temperature -10 °C.\n\nWednesday\nCloudy with snow. 5 to 15 cm of new snow. 70 km/h south ridgetop wind. Treeline temperature -8 °C.\nThursday\nMostly cloudy with snow. 5 to 10 cm of new snow. 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Tuesday Night\nMostly cloudy with 2 to 5 cm of new snow. 50 km/h south ridgetop wind. Treeline temperature -8 °C.\n\nWednesday\nCloudy with 5 to 10 cm of new snow. 50 to 70 km/h south ridgetop wind. Treeline temperature -7 °C.\nThursday\nMostly cloudy with 2 to 5 cm of snow. 30 to 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nFriday\nMostly cloudy with 2 to 5 cm of snow. 30 to 50 km/h south ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "moderate",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
       "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger.",
-      "We are uncertain due to a highly variable snowpack."
+      "We are uncertain due to the variability of wind effect on the snowpack."
      ],
      "owner": "avalanche-canada",
-     "title": "Howson-Kispiox-Microwave-Sinclair-North Bulkley-South Bulkley-Telkwa",
-     "forecast": "https://avalanche.ca/forecasts/906f68f4-60ad-4113-811a-8b56fcfda011_df865dd05f5bb29ec3ef51ecf26aae2dc332a5dcfbbef49c025d799872afd164"
+     "title": "Howson-Kispiox-Microwave-Sinclair-Ningunsaw-North Bulkley-South Bulkley-Telkwa",
+     "forecast": "https://avalanche.ca/forecasts/10f372a3-9bd2-47bb-8146-38f0c5c1f526_1eb69218facb820be2513af48bffb04b8de8c4082d59e3820dd8c4f9ad5f2255"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -2313,33 +2310,34 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Recherchez des terrains à l'abri du vent où vous pourrez éviter les plaques de vent et profiter de superbes descentes.\nSachez qu'une couche fragile enfouie se cache dans le manteau neigeux, ce qui peut provoquer des avalanches plus importantes que prévu.",
+     "highlights": "Une tempête accompagnée de vents violents devrait s'abattre cette nuit et se poursuivre jusqu'à mercredi.\nLimitez au maximum votre exposition aux périodes de forte charge due à la neige fraîche et au vent.",
      "avalancheActivity": {
-      "comment": "Des signes d'activité avalancheuse passée continuent d'être signalés dans la région, avec de grandes avalanches de plaques naturelles (de taille 2 à 2,5) sur les versants alpins nord-ouest. Celles-ci se sont probablement produites jeudi, et leur large propagation suggère qu'elles se sont déclenchées sur une couche de faiblesse persistante.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
+      "comment": "Quelques avalanches naturelles de plaque de vent (d'une ampleur allant jusqu'à 1,5) ont été signalées sur les versants sous le vent autour de la région de Sinclair (voir photos). Elles se sont probablement produites lors de la tempête de la semaine dernière. La profondeur des couronnes était comprise entre 30 et 40 cm.\nSi vous vous rendez en hors-piste, pensez à partager vos observations sur le Mountain Information Network."
      },
      "snowpackStructure": {
-      "comment": "Les terrains alpins exposés et à la limite forestière présentent une neige largement altérée par le vent. Dans les zones abritées, une nouvelle couche de givre de surface s'est formée. Celle-ci recouvre 15 à 25 cm d'ancienne neige de tempête.\nPrès du plateau Grizzly, à l’est de Houston, notre équipe de terrain a observé une couche de givre de surface bien préservée s’étendant de 25 à 50 cm de profondeur. Cette couche pourrait persister dans des zones isolées de toute la région.\nEntre 100 et 120 cm de profondeur, une croûte de fonte-gel datant de fin novembre, recouverte de givre de surface ou de facettes, reste préoccupante. Des grains facettés sont également présents près du sol, en particulier dans les zones où le manteau neigeux est peu épais.\nL'épaisseur du manteau neigeux à la limite forestière varie généralement entre 90 et 175 cm."
+      "comment": "On prévoit entre 10 et 15 cm de neige fraîche pendant la nuit et jusqu'à mercredi. De forts vents du sud vont redistribué la neige sur les pentes sous le vent et les reliefs soumis à des charges transversales.\nLe manteau neigeux est très hétérogène. Les zones abritées présentent une couche étendue de givre de surface, tandis que les terrains alpins exposés et à la limite forestière sont largement affectés par le vent.\nUne couche de givre de surface bien préservée est enfouie à une profondeur de 30 à 60 cm et pourrait continuer à poser problème dans certaines zones isolées. Plus en profondeur dans le manteau neigeux, une croûte de fonte-gel datant de fin novembre, recouverte de givre de surface ou de facettes, reste préoccupante à une profondeur de 100 à 120 cm. Des facettes sont également présentes près du sol, en particulier dans les zones où le manteau neigeux est peu épais.\nL'épaisseur du manteau neigeux à la limite forestière varie généralement entre 90 et 175 cm."
      },
      "travelAdvisory": {
-      "comment": "Soyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies.\nLes meilleures conditions de neige et celles les plus sécuritaires seront sur les pentes où la neige est molle et sans plaque.\nFaites attention aux zones chargeés de neige transportée par le vent, en particulier près des crêtes et des convexités."
+      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nLe vent fort forme des plaques à vent plus bas sur les pentes que d'habitude.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison du givre de surface enfoui."
      },
      "weatherForecast": {
-      "comment": "Lundi soir\nCiel partiellement nuageux avec 1 à 2 cm de neige. Vent d'ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -11 °C.\n\nMardi\nCiel principalement nuageux avec 1 à 2 cm de neige. Vent de sud-ouest soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -10 °C.\n\nMercredi\nCiel couvert avec de la neige. 5 à 15 cm de neige fraîche. Vent de sud soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nJeudi\nCiel principalement couvert avec de la neige. 5 à 10 cm de neige fraîche. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mardi soir\nCiel principalement couvert avec 2 à 5 cm de neige fraîche. Vent du sud soufflant à 50 km/h au sommet de la crête. Température à la limite forestière : -8 °C.\n\nMercredi\nCiel nuageux avec 5 à 10 cm de neige fraîche. Vent du sud soufflant à 50 à 70 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nJeudi\nCiel principalement nuageux avec 2 à 5 cm de neige. Vent de sud-ouest de 30 à 50 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nVendredi\nCiel principalement nuageux avec 2 à 5 cm de neige. Vent du sud soufflant à 30 à 50 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-DA801B1D": "Howson",
       "CA-AVCAN-9BE345FD": "Kispiox",
       "CA-AVCAN-7E88CBC2": "Microwave-Sinclair",
+      "CA-AVCAN-83D73727": "Ningunsaw",
       "CA-AVCAN-D24B59C7": "North Bulkley",
       "CA-AVCAN-E85A53CA": "South Bulkley",
       "CA-AVCAN-2823816A": "Telkwa"
      },
      "avalancheProblems": [
       {
-       "comment": "Des plaques de neige soufflée persistent dans les zones sous le vent, et il reste encore entre 15 et 25 cm de neige meuble susceptible d'être déplacée par le vent. Soyez vigilant face aux formations accumulées par le vent, en particulier près des crêtes, des passages en pente raide et sur les terrains escarpés."
+       "comment": "On prévoit de 10 à 15 cm de neige fraîche, qui formera des plaques réactives, en particulier sur les pentes sous le vent et les reliefs soumis à des charges transversales. Des vents violents pourraient redistribué la neige meuble en surface, favorisant ainsi davantage la formation de plaques."
       },
       {
-       "comment": "Une couche fragile composée de facettes ou de givre de surface, reposant sur une croûte, est enfouie à une profondeur d'environ 100 à 120 cm. On soupçonne cette couche d'être à l'origine des récentes avalanches de grande ampleur survenues dans la région ; elle continue de susciter des inquiétudes."
+       "comment": "Deux couches fragiles persistantes, composées de facettes, de givre de surface et de croûte, sont enfouies au milieu du manteau neigeux. Des avalanches de faible ampleur pourraient se propager jusqu'à ces couches, provoquant ainsi des avalanches de très grande ampleur et destructrices."
       }
      ]
     }
@@ -2485,9 +2483,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -2636,9 +2634,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -2724,9 +2722,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "no_rating",
-      "tln": "no_rating",
-      "btl": "no_rating"
+      "alpine": "no_rating",
+      "treeline": "no_rating",
+      "below_treeline": "no_rating"
      },
      "owner": "avalanche-canada",
      "title": "Haines Pass",
@@ -2895,9 +2893,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -3020,9 +3018,9 @@
         "max": "2.0"
        },
        "elevations": [
-        "btl",
         "tln",
-        "alp"
+        "alp",
+        "btl"
        ]
       }
      }
@@ -3043,9 +3041,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -3164,9 +3162,9 @@
         "max": "3.0"
        },
        "elevations": [
+        "tln",
         "alp",
-        "btl",
-        "tln"
+        "btl"
        ]
       }
      }
@@ -3217,9 +3215,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -3346,8 +3344,8 @@
         "max": "2.0"
        },
        "elevations": [
-        "alp",
-        "tln"
+        "tln",
+        "alp"
        ]
       }
      }
@@ -3400,9 +3398,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "moderate",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "moderate",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -3578,9 +3576,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "moderate",
-      "btl": "low"
+      "alpine": "considerable",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": "high",
      "owner": "kananaskis",
@@ -3741,9 +3739,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -3835,9 +3833,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "low",
-      "tln": "no_rating",
-      "btl": "no_rating"
+      "alpine": "low",
+      "treeline": "no_rating",
+      "below_treeline": "no_rating"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -3929,9 +3927,9 @@
         "max": "3.5"
        },
        "elevations": [
-        "btl",
         "tln",
-        "alp"
+        "alp",
+        "btl"
        ]
       }
      }
@@ -3984,9 +3982,9 @@
    "customData": {
     "AVCAN": {
      "bands": {
-      "alp": "considerable",
-      "tln": "considerable",
-      "btl": "moderate"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
@@ -4036,11 +4034,11 @@
    }
   },
   {
-   "bulletinID": "nac-2852-2026-12-22T14:03:00Z",
-   "publicationTime": "2026-12-22T14:03:00Z",
+   "bulletinID": "nac-2852-2026-12-23T13:27:00Z",
+   "publicationTime": "2026-12-23T13:27:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:03:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:27:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4077,11 +4075,11 @@
    }
   },
   {
-   "bulletinID": "nac-2855-2026-12-22T13:59:00Z",
-   "publicationTime": "2026-12-22T13:59:00Z",
+   "bulletinID": "nac-2855-2026-12-23T13:38:00Z",
+   "publicationTime": "2026-12-23T13:38:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:59:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:38:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4118,11 +4116,11 @@
    }
   },
   {
-   "bulletinID": "nac-2856-2026-12-22T13:52:00Z",
-   "publicationTime": "2026-12-22T13:52:00Z",
+   "bulletinID": "nac-2856-2026-12-23T13:42:00Z",
+   "publicationTime": "2026-12-23T13:42:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:52:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:42:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4159,11 +4157,11 @@
    }
   },
   {
-   "bulletinID": "nac-2860-2026-12-22T13:52:00Z",
-   "publicationTime": "2026-12-22T13:52:00Z",
+   "bulletinID": "nac-2860-2026-12-23T13:41:00Z",
+   "publicationTime": "2026-12-23T13:41:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:52:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:41:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4200,11 +4198,11 @@
    }
   },
   {
-   "bulletinID": "nac-2638-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2638-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4241,52 +4239,11 @@
    }
   },
   {
-   "bulletinID": "nac-2647-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2651-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
-   },
-   "unscheduled": false,
-   "regions": [
-    {
-     "regionID": "US-CAIC-2647",
-     "name": "CAIC zone"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
-   },
-   "customData": {
-    "NAC": {
-     "center": "Colorado Avalanche Information Center",
-     "centerID": "CAIC",
-     "centerLink": "https://avalanche.state.co.us/",
-     "forecast": "https://avalanche.state.co.us/"
-    },
-    "RIKI": {
-     "sourceID": "us-avalanche-org"
-    }
-   },
-   "lang": "en",
-   "source": {
-    "provider": {
-     "name": "National Avalanche Center and the US avalanche centers",
-     "website": "https://avalanche.org"
-    }
-   }
-  },
-  {
-   "bulletinID": "nac-2651-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
-   "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4323,16 +4280,16 @@
    }
   },
   {
-   "bulletinID": "nac-2652-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2657-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "US-CAIC-2652",
+     "regionID": "US-CAIC-2657",
      "name": "CAIC zone"
     }
    ],
@@ -4364,11 +4321,11 @@
    }
   },
   {
-   "bulletinID": "nac-2660-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2660-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4405,16 +4362,16 @@
    }
   },
   {
-   "bulletinID": "nac-2690-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2697-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "US-CAIC-2690",
+     "regionID": "US-CAIC-2697",
      "name": "CAIC zone"
     }
    ],
@@ -4446,16 +4403,16 @@
    }
   },
   {
-   "bulletinID": "nac-2728-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2715-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "US-CAIC-2728",
+     "regionID": "US-CAIC-2715",
      "name": "CAIC zone"
     }
    ],
@@ -4487,11 +4444,52 @@
    }
   },
   {
-   "bulletinID": "nac-2747-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2738-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-CAIC-2738",
+     "name": "CAIC zone"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Colorado Avalanche Information Center",
+     "centerID": "CAIC",
+     "centerLink": "https://avalanche.state.co.us/",
+     "forecast": "https://avalanche.state.co.us/"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  },
+  {
+   "bulletinID": "nac-2747-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
+   "validTime": {
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4528,16 +4526,16 @@
    }
   },
   {
-   "bulletinID": "nac-2752-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2750-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "US-CAIC-2752",
+     "regionID": "US-CAIC-2750",
      "name": "CAIC zone"
     }
    ],
@@ -4569,11 +4567,52 @@
    }
   },
   {
-   "bulletinID": "nac-2754-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2752-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-CAIC-2752",
+     "name": "CAIC zone"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Colorado Avalanche Information Center",
+     "centerID": "CAIC",
+     "centerLink": "https://avalanche.state.co.us/",
+     "forecast": "https://avalanche.state.co.us/"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  },
+  {
+   "bulletinID": "nac-2754-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
+   "validTime": {
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4610,11 +4649,11 @@
    }
   },
   {
-   "bulletinID": "nac-2755-2026-12-21T23:30:00Z",
-   "publicationTime": "2026-12-21T23:30:00Z",
+   "bulletinID": "nac-2755-2026-12-22T23:30:00Z",
+   "publicationTime": "2026-12-22T23:30:00Z",
    "validTime": {
-    "startTime": "2026-12-21T23:30:00Z",
-    "endTime": "2026-12-22T23:30:00Z"
+    "startTime": "2026-12-22T23:30:00Z",
+    "endTime": "2026-12-23T23:30:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4651,11 +4690,11 @@
    }
   },
   {
-   "bulletinID": "nac-2815-2026-12-22T16:00:00Z",
-   "publicationTime": "2026-12-22T16:00:00Z",
+   "bulletinID": "nac-2815-2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T16:00:00Z",
-    "endTime": "2026-12-23T16:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4692,11 +4731,52 @@
    }
   },
   {
-   "bulletinID": "nac-2470-2026-12-22T05:30:00Z",
-   "publicationTime": "2026-12-22T05:30:00Z",
+   "bulletinID": "nac-2816-2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-23T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T05:30:00Z",
-    "endTime": "2026-12-23T05:00:00Z"
+    "startTime": "2026-12-23T16:00:00Z",
+    "endTime": "2026-12-24T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-CNFAIC-2816",
+     "name": "Summit Lake"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Chugach National Forest Avalanche Center",
+     "centerID": "CNFAIC",
+     "centerLink": "http://www.cnfaic.org/",
+     "forecast": "https://www.cnfaic.org/forecast/#/summit-lake/"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  },
+  {
+   "bulletinID": "nac-2470-2026-12-23T04:04:00Z",
+   "publicationTime": "2026-12-23T04:04:00Z",
+   "validTime": {
+    "startTime": "2026-12-23T04:04:00Z",
+    "endTime": "2026-12-24T04:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4774,11 +4854,11 @@
    }
   },
   {
-   "bulletinID": "nac-128-2026-12-22T15:00:00Z",
-   "publicationTime": "2026-12-22T15:00:00Z",
+   "bulletinID": "nac-128-2026-12-23T15:00:00Z",
+   "publicationTime": "2026-12-23T15:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T15:00:00Z",
-    "endTime": "2026-12-23T15:00:00Z"
+    "startTime": "2026-12-23T15:00:00Z",
+    "endTime": "2026-12-24T15:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4789,11 +4869,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -4815,52 +4895,11 @@
    }
   },
   {
-   "bulletinID": "nac-3051-2026-12-22T04:00:00Z",
-   "publicationTime": "2026-12-22T04:00:00Z",
+   "bulletinID": "nac-3040-2026-12-23T13:52:00Z",
+   "publicationTime": "2026-12-23T13:52:00Z",
    "validTime": {
-    "startTime": "2026-12-22T04:00:00Z",
-    "endTime": "2026-12-23T04:00:00Z"
-   },
-   "unscheduled": false,
-   "regions": [
-    {
-     "regionID": "US-EWYAIX-3051",
-     "name": "Sierra Madre"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "no_rating"
-    }
-   ],
-   "travelAdvisory": {
-    "comment": "Watch for signs of unstable snow such as recent avalanches, cracking in the snow, and audible collapsing. Avoid traveling on or under similar slopes."
-   },
-   "customData": {
-    "NAC": {
-     "center": "Eastern Wyoming Avalanche Information Center",
-     "centerID": "EWYAIX",
-     "centerLink": "https://ewyoavalanche.org",
-     "forecast": "https://ewyoavalanche.org/forecasts/avalanche/sierra-madre"
-    },
-    "RIKI": {
-     "sourceID": "us-avalanche-org"
-    }
-   },
-   "lang": "en",
-   "source": {
-    "provider": {
-     "name": "National Avalanche Center and the US avalanche centers",
-     "website": "https://avalanche.org"
-    }
-   }
-  },
-  {
-   "bulletinID": "nac-3040-2026-12-22T14:06:00Z",
-   "publicationTime": "2026-12-22T14:06:00Z",
-   "validTime": {
-    "startTime": "2026-12-22T14:06:00Z",
-    "endTime": "2026-12-23T13:00:00Z"
+    "startTime": "2026-12-23T13:52:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4897,11 +4936,11 @@
    }
   },
   {
-   "bulletinID": "nac-3041-2026-12-22T14:06:00Z",
-   "publicationTime": "2026-12-22T14:06:00Z",
+   "bulletinID": "nac-3041-2026-12-23T13:52:00Z",
+   "publicationTime": "2026-12-23T13:52:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:06:00Z",
-    "endTime": "2026-12-23T13:00:00Z"
+    "startTime": "2026-12-23T13:52:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4938,11 +4977,11 @@
    }
   },
   {
-   "bulletinID": "nac-3042-2026-12-22T14:06:00Z",
-   "publicationTime": "2026-12-22T14:06:00Z",
+   "bulletinID": "nac-3042-2026-12-23T13:52:00Z",
+   "publicationTime": "2026-12-23T13:52:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:06:00Z",
-    "endTime": "2026-12-23T13:00:00Z"
+    "startTime": "2026-12-23T13:52:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4979,11 +5018,11 @@
    }
   },
   {
-   "bulletinID": "nac-3043-2026-12-22T14:04:00Z",
-   "publicationTime": "2026-12-22T14:04:00Z",
+   "bulletinID": "nac-3043-2026-12-23T13:54:00Z",
+   "publicationTime": "2026-12-23T13:54:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:04:00Z",
-    "endTime": "2026-12-23T13:00:00Z"
+    "startTime": "2026-12-23T13:54:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -4994,11 +5033,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -5020,11 +5059,11 @@
    }
   },
   {
-   "bulletinID": "nac-2819-2026-12-22T15:23:00Z",
-   "publicationTime": "2026-12-22T15:23:00Z",
+   "bulletinID": "nac-2819-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T15:23:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5061,11 +5100,11 @@
    }
   },
   {
-   "bulletinID": "nac-2821-2026-12-22T14:16:00Z",
-   "publicationTime": "2026-12-22T14:16:00Z",
+   "bulletinID": "nac-2821-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:16:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5102,11 +5141,11 @@
    }
   },
   {
-   "bulletinID": "nac-2822-2026-12-22T14:16:00Z",
-   "publicationTime": "2026-12-22T14:16:00Z",
+   "bulletinID": "nac-2822-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:16:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5143,11 +5182,11 @@
    }
   },
   {
-   "bulletinID": "nac-2823-2026-12-22T14:16:00Z",
-   "publicationTime": "2026-12-22T14:16:00Z",
+   "bulletinID": "nac-2823-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:16:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5184,11 +5223,11 @@
    }
   },
   {
-   "bulletinID": "nac-2824-2026-12-22T14:16:00Z",
-   "publicationTime": "2026-12-22T14:16:00Z",
+   "bulletinID": "nac-2824-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:16:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5225,11 +5264,11 @@
    }
   },
   {
-   "bulletinID": "nac-2825-2026-12-22T14:16:00Z",
-   "publicationTime": "2026-12-22T14:16:00Z",
+   "bulletinID": "nac-2825-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:16:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5266,11 +5305,11 @@
    }
   },
   {
-   "bulletinID": "nac-2826-2026-12-22T14:16:00Z",
-   "publicationTime": "2026-12-22T14:16:00Z",
+   "bulletinID": "nac-2826-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:16:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5307,11 +5346,11 @@
    }
   },
   {
-   "bulletinID": "nac-2827-2026-12-22T14:09:00Z",
-   "publicationTime": "2026-12-22T14:09:00Z",
+   "bulletinID": "nac-2827-2026-12-23T13:39:00Z",
+   "publicationTime": "2026-12-23T13:39:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:09:00Z",
-    "endTime": "2026-12-23T07:00:00Z"
+    "startTime": "2026-12-23T13:39:00Z",
+    "endTime": "2026-12-24T07:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5322,11 +5361,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "high"
+     "mainValue": "considerable"
     }
    ],
    "travelAdvisory": {
-    "comment": "Very dangerous avalanche conditions. Travel in avalanche terrain not recommended."
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
    },
    "customData": {
     "NAC": {
@@ -5389,11 +5428,11 @@
    }
   },
   {
-   "bulletinID": "nac-1900-2026-12-22T15:02:00Z",
-   "publicationTime": "2026-12-22T15:02:00Z",
+   "bulletinID": "nac-1900-2026-12-23T14:59:00Z",
+   "publicationTime": "2026-12-23T14:59:00Z",
    "validTime": {
-    "startTime": "2026-12-22T15:02:00Z",
-    "endTime": "2026-12-23T12:00:00Z"
+    "startTime": "2026-12-23T14:59:00Z",
+    "endTime": "2026-12-24T12:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5471,11 +5510,11 @@
    }
   },
   {
-   "bulletinID": "nac-1902-2026-12-22T15:02:00Z",
-   "publicationTime": "2026-12-22T15:02:00Z",
+   "bulletinID": "nac-1902-2026-12-23T14:59:00Z",
+   "publicationTime": "2026-12-23T14:59:00Z",
    "validTime": {
-    "startTime": "2026-12-22T15:02:00Z",
-    "endTime": "2026-12-23T12:00:00Z"
+    "startTime": "2026-12-23T14:59:00Z",
+    "endTime": "2026-12-24T12:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5512,11 +5551,11 @@
    }
   },
   {
-   "bulletinID": "nac-3018-2026-12-22T15:02:00Z",
-   "publicationTime": "2026-12-22T15:02:00Z",
+   "bulletinID": "nac-3018-2026-12-23T14:59:00Z",
+   "publicationTime": "2026-12-23T14:59:00Z",
    "validTime": {
-    "startTime": "2026-12-22T15:02:00Z",
-    "endTime": "2026-12-23T12:00:00Z"
+    "startTime": "2026-12-23T14:59:00Z",
+    "endTime": "2026-12-24T12:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5594,11 +5633,11 @@
    }
   },
   {
-   "bulletinID": "nac-2990-2026-12-22T14:44:00Z",
-   "publicationTime": "2026-12-22T14:44:00Z",
+   "bulletinID": "nac-2990-2026-12-23T14:00:00Z",
+   "publicationTime": "2026-12-23T14:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:44:00Z",
-    "endTime": "2026-12-23T13:00:00Z"
+    "startTime": "2026-12-23T14:00:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5609,11 +5648,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -5635,11 +5674,11 @@
    }
   },
   {
-   "bulletinID": "nac-3044-2026-12-22T14:43:00Z",
-   "publicationTime": "2026-12-22T14:43:00Z",
+   "bulletinID": "nac-3044-2026-12-23T14:59:00Z",
+   "publicationTime": "2026-12-23T14:59:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:43:00Z",
-    "endTime": "2026-12-23T14:43:00Z"
+    "startTime": "2026-12-23T14:59:00Z",
+    "endTime": "2026-12-24T14:59:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5650,11 +5689,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -5717,11 +5756,11 @@
    }
   },
   {
-   "bulletinID": "nac-3020-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3020-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5758,11 +5797,11 @@
    }
   },
   {
-   "bulletinID": "nac-3021-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3021-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5773,11 +5812,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate"
+     "mainValue": "considerable"
     }
    ],
    "travelAdvisory": {
-    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
    },
    "customData": {
     "NAC": {
@@ -5799,11 +5838,11 @@
    }
   },
   {
-   "bulletinID": "nac-3022-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3022-2026-12-23T02:15:00Z",
+   "publicationTime": "2026-12-23T02:15:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:15:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5814,11 +5853,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -5840,11 +5879,11 @@
    }
   },
   {
-   "bulletinID": "nac-3023-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3023-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5881,11 +5920,11 @@
    }
   },
   {
-   "bulletinID": "nac-3024-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3024-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5896,11 +5935,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -5922,11 +5961,11 @@
    }
   },
   {
-   "bulletinID": "nac-3028-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3028-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5937,11 +5976,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -5963,11 +6002,11 @@
    }
   },
   {
-   "bulletinID": "nac-3029-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3029-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -5978,11 +6017,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -6004,11 +6043,11 @@
    }
   },
   {
-   "bulletinID": "nac-3030-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3030-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6019,11 +6058,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -6045,11 +6084,11 @@
    }
   },
   {
-   "bulletinID": "nac-3031-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3031-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6060,11 +6099,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -6086,11 +6125,11 @@
    }
   },
   {
-   "bulletinID": "nac-3032-2026-12-22T02:00:00Z",
-   "publicationTime": "2026-12-22T02:00:00Z",
+   "bulletinID": "nac-3032-2026-12-23T02:00:00Z",
+   "publicationTime": "2026-12-23T02:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T02:00:00Z",
-    "endTime": "2026-12-23T02:00:00Z"
+    "startTime": "2026-12-23T02:00:00Z",
+    "endTime": "2026-12-24T02:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6127,11 +6166,11 @@
    }
   },
   {
-   "bulletinID": "nac-3014-2026-12-21T14:52:00Z",
-   "publicationTime": "2026-12-21T14:52:00Z",
+   "bulletinID": "nac-3014-2026-12-23T13:58:00Z",
+   "publicationTime": "2026-12-23T13:58:00Z",
    "validTime": {
-    "startTime": "2026-12-21T14:52:00Z",
-    "endTime": "2026-12-23T11:00:00Z"
+    "startTime": "2026-12-23T13:58:00Z",
+    "endTime": "2026-12-24T11:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6142,11 +6181,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "no_rating"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Watch for signs of unstable snow such as recent avalanches, cracking in the snow, and audible collapsing. Avoid traveling on or under similar slopes."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -6168,11 +6207,11 @@
    }
   },
   {
-   "bulletinID": "nac-3015-2026-12-21T14:52:00Z",
-   "publicationTime": "2026-12-21T14:52:00Z",
+   "bulletinID": "nac-3015-2026-12-23T13:58:00Z",
+   "publicationTime": "2026-12-23T13:58:00Z",
    "validTime": {
-    "startTime": "2026-12-21T14:52:00Z",
-    "endTime": "2026-12-23T11:00:00Z"
+    "startTime": "2026-12-23T13:58:00Z",
+    "endTime": "2026-12-24T11:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6183,11 +6222,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "no_rating"
+     "mainValue": "moderate"
     }
    ],
    "travelAdvisory": {
-    "comment": "Watch for signs of unstable snow such as recent avalanches, cracking in the snow, and audible collapsing. Avoid traveling on or under similar slopes."
+    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
    },
    "customData": {
     "NAC": {
@@ -6209,11 +6248,11 @@
    }
   },
   {
-   "bulletinID": "nac-2458-2026-12-22T15:00:00Z",
-   "publicationTime": "2026-12-22T15:00:00Z",
+   "bulletinID": "nac-2458-2026-12-23T15:03:00Z",
+   "publicationTime": "2026-12-23T15:03:00Z",
    "validTime": {
-    "startTime": "2026-12-22T15:00:00Z",
-    "endTime": "2026-12-23T12:00:00Z"
+    "startTime": "2026-12-23T15:03:00Z",
+    "endTime": "2026-12-24T12:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6250,11 +6289,11 @@
    }
   },
   {
-   "bulletinID": "nac-2904-2026-12-22T14:00:00Z",
-   "publicationTime": "2026-12-22T14:00:00Z",
+   "bulletinID": "nac-2904-2026-12-23T13:46:00Z",
+   "publicationTime": "2026-12-23T13:46:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:00:00Z",
-    "endTime": "2026-12-23T11:00:00Z"
+    "startTime": "2026-12-23T13:46:00Z",
+    "endTime": "2026-12-24T11:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6291,11 +6330,11 @@
    }
   },
   {
-   "bulletinID": "nac-2905-2026-12-22T14:00:00Z",
-   "publicationTime": "2026-12-22T14:00:00Z",
+   "bulletinID": "nac-2905-2026-12-23T13:45:00Z",
+   "publicationTime": "2026-12-23T13:45:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:00:00Z",
-    "endTime": "2026-12-23T11:00:00Z"
+    "startTime": "2026-12-23T13:45:00Z",
+    "endTime": "2026-12-24T11:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6332,11 +6371,11 @@
    }
   },
   {
-   "bulletinID": "nac-2906-2026-12-22T14:00:00Z",
-   "publicationTime": "2026-12-22T14:00:00Z",
+   "bulletinID": "nac-2906-2026-12-23T13:46:00Z",
+   "publicationTime": "2026-12-23T13:46:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:00:00Z",
-    "endTime": "2026-12-23T11:00:00Z"
+    "startTime": "2026-12-23T13:46:00Z",
+    "endTime": "2026-12-24T11:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6373,11 +6412,11 @@
    }
   },
   {
-   "bulletinID": "nac-2907-2026-12-22T14:00:00Z",
-   "publicationTime": "2026-12-22T14:00:00Z",
+   "bulletinID": "nac-2907-2026-12-23T13:46:00Z",
+   "publicationTime": "2026-12-23T13:46:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:00:00Z",
-    "endTime": "2026-12-23T11:00:00Z"
+    "startTime": "2026-12-23T13:46:00Z",
+    "endTime": "2026-12-24T11:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6414,11 +6453,11 @@
    }
   },
   {
-   "bulletinID": "nac-490-2026-12-22T13:00:00Z",
-   "publicationTime": "2026-12-22T13:00:00Z",
+   "bulletinID": "nac-490-2026-12-23T13:29:00Z",
+   "publicationTime": "2026-12-23T13:29:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:00:00Z",
-    "endTime": "2026-12-23T13:00:00Z"
+    "startTime": "2026-12-23T13:29:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6455,11 +6494,11 @@
    }
   },
   {
-   "bulletinID": "nac-1736-2026-12-22T14:24:00Z",
-   "publicationTime": "2026-12-22T14:24:00Z",
+   "bulletinID": "nac-1736-2026-12-23T14:00:00Z",
+   "publicationTime": "2026-12-23T14:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:24:00Z",
-    "endTime": "2026-12-23T14:24:00Z"
+    "startTime": "2026-12-23T14:00:00Z",
+    "endTime": "2026-12-24T14:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6496,11 +6535,11 @@
    }
   },
   {
-   "bulletinID": "nac-1737-2026-12-22T13:52:00Z",
-   "publicationTime": "2026-12-22T13:52:00Z",
+   "bulletinID": "nac-1737-2026-12-23T13:45:00Z",
+   "publicationTime": "2026-12-23T13:45:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:52:00Z",
-    "endTime": "2026-12-23T13:52:00Z"
+    "startTime": "2026-12-23T13:45:00Z",
+    "endTime": "2026-12-24T13:45:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6537,11 +6576,11 @@
    }
   },
   {
-   "bulletinID": "nac-1738-2026-12-22T13:13:00Z",
-   "publicationTime": "2026-12-22T13:13:00Z",
+   "bulletinID": "nac-1738-2026-12-23T13:37:00Z",
+   "publicationTime": "2026-12-23T13:37:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:13:00Z",
-    "endTime": "2026-12-23T13:13:00Z"
+    "startTime": "2026-12-23T13:37:00Z",
+    "endTime": "2026-12-24T13:37:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6578,11 +6617,11 @@
    }
   },
   {
-   "bulletinID": "nac-1739-2026-12-22T13:43:00Z",
-   "publicationTime": "2026-12-22T13:43:00Z",
+   "bulletinID": "nac-1739-2026-12-23T13:56:00Z",
+   "publicationTime": "2026-12-23T13:56:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:43:00Z",
-    "endTime": "2026-12-23T13:43:00Z"
+    "startTime": "2026-12-23T13:56:00Z",
+    "endTime": "2026-12-24T13:56:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6619,11 +6658,11 @@
    }
   },
   {
-   "bulletinID": "nac-1740-2026-12-22T13:36:00Z",
-   "publicationTime": "2026-12-22T13:36:00Z",
+   "bulletinID": "nac-1740-2026-12-23T13:42:00Z",
+   "publicationTime": "2026-12-23T13:42:00Z",
    "validTime": {
-    "startTime": "2026-12-22T13:36:00Z",
-    "endTime": "2026-12-23T13:36:00Z"
+    "startTime": "2026-12-23T13:42:00Z",
+    "endTime": "2026-12-24T13:42:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6634,11 +6673,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate"
+     "mainValue": "considerable"
     }
    ],
    "travelAdvisory": {
-    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
    },
    "customData": {
     "NAC": {
@@ -6660,11 +6699,11 @@
    }
   },
   {
-   "bulletinID": "nac-1741-2026-12-22T14:01:00Z",
-   "publicationTime": "2026-12-22T14:01:00Z",
+   "bulletinID": "nac-1741-2026-12-23T14:04:00Z",
+   "publicationTime": "2026-12-23T14:04:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:01:00Z",
-    "endTime": "2026-12-23T14:01:00Z"
+    "startTime": "2026-12-23T14:04:00Z",
+    "endTime": "2026-12-24T14:04:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6675,11 +6714,11 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate"
+     "mainValue": "considerable"
     }
    ],
    "travelAdvisory": {
-    "comment": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern."
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
    },
    "customData": {
     "NAC": {
@@ -6701,11 +6740,11 @@
    }
   },
   {
-   "bulletinID": "nac-1742-2026-12-22T14:02:00Z",
-   "publicationTime": "2026-12-22T14:02:00Z",
+   "bulletinID": "nac-1742-2026-12-23T13:53:00Z",
+   "publicationTime": "2026-12-23T13:53:00Z",
    "validTime": {
-    "startTime": "2026-12-22T14:02:00Z",
-    "endTime": "2026-12-23T14:02:00Z"
+    "startTime": "2026-12-23T13:53:00Z",
+    "endTime": "2026-12-24T13:53:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -6728,6 +6767,129 @@
      "centerID": "UAC",
      "centerLink": "https://utahavalanchecenter.org/",
      "forecast": "https://utahavalanchecenter.org/forecast/moab"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  },
+  {
+   "bulletinID": "nac-1609-2026-12-23T16:20:00Z",
+   "publicationTime": "2026-12-23T16:20:00Z",
+   "validTime": {
+    "startTime": "2026-12-23T16:20:00Z",
+    "endTime": "2026-12-24T14:30:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-VAC-1609",
+     "name": "Maritime"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Valdez Avalanche Center",
+     "centerID": "VAC",
+     "centerLink": "https://alaskasnow.org/valdez/",
+     "forecast": "https://alaskasnow.org/valdez-forecast/#/maritime/"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  },
+  {
+   "bulletinID": "nac-1610-2026-12-23T16:20:00Z",
+   "publicationTime": "2026-12-23T16:20:00Z",
+   "validTime": {
+    "startTime": "2026-12-23T16:20:00Z",
+    "endTime": "2026-12-24T14:30:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-VAC-1610",
+     "name": "Intermountain"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Valdez Avalanche Center",
+     "centerID": "VAC",
+     "centerLink": "https://alaskasnow.org/valdez/",
+     "forecast": "https://alaskasnow.org/valdez-forecast/#/intermountain/"
+    },
+    "RIKI": {
+     "sourceID": "us-avalanche-org"
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org"
+    }
+   }
+  },
+  {
+   "bulletinID": "nac-1611-2026-12-23T16:20:00Z",
+   "publicationTime": "2026-12-23T16:20:00Z",
+   "validTime": {
+    "startTime": "2026-12-23T16:20:00Z",
+    "endTime": "2026-12-24T14:30:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "US-VAC-1611",
+     "name": "Continental"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "travelAdvisory": {
+    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
+   },
+   "customData": {
+    "NAC": {
+     "center": "Valdez Avalanche Center",
+     "centerID": "VAC",
+     "centerLink": "https://alaskasnow.org/valdez/",
+     "forecast": "https://alaskasnow.org/valdez-forecast/#/continental/"
     },
     "RIKI": {
      "sourceID": "us-avalanche-org"
@@ -6892,129 +7054,6 @@
      "centerID": "WAC",
      "centerLink": "http://wallowaavalanchecenter.org/",
      "forecast": "https://www.wallowaavalanchecenter.org/forecasts/#/blues"
-    },
-    "RIKI": {
-     "sourceID": "us-avalanche-org"
-    }
-   },
-   "lang": "en",
-   "source": {
-    "provider": {
-     "name": "National Avalanche Center and the US avalanche centers",
-     "website": "https://avalanche.org"
-    }
-   }
-  },
-  {
-   "bulletinID": "nac-3053-2026-12-22T14:02:00Z",
-   "publicationTime": "2026-12-22T14:02:00Z",
-   "validTime": {
-    "startTime": "2026-12-22T14:02:00Z",
-    "endTime": "2026-12-23T14:00:00Z"
-   },
-   "unscheduled": false,
-   "regions": [
-    {
-     "regionID": "US-WCMAC-3053",
-     "name": "Seeley Lake"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
-   },
-   "customData": {
-    "NAC": {
-     "center": "West Central Montana Avalanche Center",
-     "centerID": "WCMAC",
-     "centerLink": "https://missoulaavalanche.org/",
-     "forecast": "http://www.missoulaavalanche.org/forecasts/#/seeley-lake"
-    },
-    "RIKI": {
-     "sourceID": "us-avalanche-org"
-    }
-   },
-   "lang": "en",
-   "source": {
-    "provider": {
-     "name": "National Avalanche Center and the US avalanche centers",
-     "website": "https://avalanche.org"
-    }
-   }
-  },
-  {
-   "bulletinID": "nac-3054-2026-12-22T14:02:00Z",
-   "publicationTime": "2026-12-22T14:02:00Z",
-   "validTime": {
-    "startTime": "2026-12-22T14:02:00Z",
-    "endTime": "2026-12-23T14:00:00Z"
-   },
-   "unscheduled": false,
-   "regions": [
-    {
-     "regionID": "US-WCMAC-3054",
-     "name": "Rattlesnake"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
-   },
-   "customData": {
-    "NAC": {
-     "center": "West Central Montana Avalanche Center",
-     "centerID": "WCMAC",
-     "centerLink": "https://missoulaavalanche.org/",
-     "forecast": "https://missoulaavalanche.org/forecasts/#/rattlesnake"
-    },
-    "RIKI": {
-     "sourceID": "us-avalanche-org"
-    }
-   },
-   "lang": "en",
-   "source": {
-    "provider": {
-     "name": "National Avalanche Center and the US avalanche centers",
-     "website": "https://avalanche.org"
-    }
-   }
-  },
-  {
-   "bulletinID": "nac-3055-2026-12-22T14:02:00Z",
-   "publicationTime": "2026-12-22T14:02:00Z",
-   "validTime": {
-    "startTime": "2026-12-22T14:02:00Z",
-    "endTime": "2026-12-23T14:00:00Z"
-   },
-   "unscheduled": false,
-   "regions": [
-    {
-     "regionID": "US-WCMAC-3055",
-     "name": "Bitterroot"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "travelAdvisory": {
-    "comment": "Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding and conservative decision-making essential."
-   },
-   "customData": {
-    "NAC": {
-     "center": "West Central Montana Avalanche Center",
-     "centerID": "WCMAC",
-     "centerLink": "https://missoulaavalanche.org/",
-     "forecast": "https://missoulaavalanche.org/forecasts/#/Bitterroot"
     },
     "RIKI": {
      "sourceID": "us-avalanche-org"
