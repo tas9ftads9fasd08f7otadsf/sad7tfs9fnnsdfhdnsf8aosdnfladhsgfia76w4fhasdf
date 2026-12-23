@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Generated from nakedearth-maps/configs: edit there.
-"""Tests for ready's shared files, the same in all ten repos as the files they test.
+"""Tests for ready's shared files, the same in all thirteen repos as the files they test.
 
 python3 tools/ready/test/test_ready.py
 """
@@ -624,7 +624,7 @@ class LockTests(unittest.TestCase):
 
 
 class SharedTests(unittest.TestCase):
-    """3728 the shared files are the same in all ten repos."""
+    """3728 the shared files are the same in all thirteen repos."""
 
     # 47 the sync's lock, not a hash kept by hand in CLAUDE.md, holds every shared file
     def test_the_lock_holds_the_shared_files(self):
@@ -821,7 +821,7 @@ UNBLOCKING = {
 
 
 class OthersTests(unittest.TestCase):
-    """4217 the open PRs of the ten repos and configs, and a PR that unblocks them merged by an agent."""
+    """4217 the open PRs of the thirteen repos and configs, and a PR that unblocks them merged by an agent."""
 
     def setUp(self):
         self.asked = []
@@ -839,9 +839,9 @@ class OthersTests(unittest.TestCase):
     def tearDown(self):
         core.run, others.shutil.which = self.saved
 
-    # 13 configs follows the ten, and the repos go by the names they carry now
-    def test_13_the_ten_repos_and_configs_are_listed(self):
-        self.assertEqual(len(others.REPOS), 11)
+    # 13 configs follows the thirteen, and the repos go by the names they carry now; 96
+    def test_13_the_thirteen_repos_and_configs_are_listed(self):
+        self.assertEqual(len(others.REPOS), 14)
         self.assertIn("configs", others.REPOS)
         self.assertIn("app-core", others.REPOS)
         self.assertIn("mapsons", others.REPOS)
@@ -849,6 +849,11 @@ class OthersTests(unittest.TestCase):
         self.assertEqual(others.short("someone/" + others.REPOS[1]), "maptiles")
         self.assertEqual(others.short("nakedearth-maps/app-rikimaps"), "rikimaps")
         self.assertEqual(others.short("icons"), "mapicons")
+        # 96 the NakedEarth repos go by the short names configs' repos.yml gives them
+        for name in ("ui", "ios", "android"):
+            self.assertIn(f"app-{name}", others.REPOS)
+            self.assertEqual(others.short(f"nakedearth-maps/app-{name}"), name)
+            self.assertEqual(others.current(f"app-{name}"), f"app-{name}")
 
     # 13 a checkout cloned before the rename names its repo the old way, and still finds it
     def test_13_a_former_name_is_the_repo_s_current_one(self):

@@ -1,5 +1,5 @@
 # Generated from nakedearth-maps/configs: edit there.
-"""The open pull requests of the ten repos and configs, and merging one that unblocks the others."""
+"""The open pull requests of the thirteen repos and configs, and merging one that unblocks the others."""
 
 import json
 import shutil
@@ -19,6 +19,9 @@ REPOS = (
     "si7yfb9sadytvds7yoado87fndosirnfaosdvadnoiaydnsghb",
     "app-core",
     "mapsons",
+    "app-ui",
+    "app-ios",
+    "app-android",
     "configs",
 )
 NAMES = {
@@ -27,6 +30,9 @@ NAMES = {
     "app-rikimaps": "rikimaps",
     "app-core": "maps-core",
     "icons": "mapicons",
+    "app-ui": "ui",
+    "app-ios": "ios",
+    "app-android": "android",
 }
 # 13 a checkout cloned before a rename still calls its repo by the old name
 FORMER = {"rikimaps": "app-rikimaps", "maps-core": "app-core", "mapicons": "icons"}
