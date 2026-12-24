@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """What a package is called and where it goes – stable names, so the next build overwrites them."""
+
 import os
 
 
@@ -9,9 +10,25 @@ def env(name, default=""):
 
 def safe(text):
     """A file name piece: no diacritics, spaces or slashes."""
-    fold = {"á": "a", "ä": "a", "č": "c", "ď": "d", "é": "e", "í": "i",
-            "ĺ": "l", "ľ": "l", "ň": "n", "ó": "o", "ô": "o", "ŕ": "r",
-            "š": "s", "ť": "t", "ú": "u", "ý": "y", "ž": "z"}
+    fold = {
+        "á": "a",
+        "ä": "a",
+        "č": "c",
+        "ď": "d",
+        "é": "e",
+        "í": "i",
+        "ĺ": "l",
+        "ľ": "l",
+        "ň": "n",
+        "ó": "o",
+        "ô": "o",
+        "ŕ": "r",
+        "š": "s",
+        "ť": "t",
+        "ú": "u",
+        "ý": "y",
+        "ž": "z",
+    }
     out = []
     for ch in text.strip().lower():
         ch = fold.get(ch, ch)
@@ -20,14 +37,12 @@ def safe(text):
 
 
 # osm.fr's top folders that are no country; `russia/` is one
-CONTINENTS = {"africa", "asia", "central-america", "europe", "north-america",
-              "oceania", "south-america"}
+CONTINENTS = {"africa", "asia", "central-america", "europe", "north-america", "oceania", "south-america"}
 
 
 def id_piece(text):
     """One level of a region id: `-` separates levels, so it never appears inside one."""
-    return "".join(ch if (ch.isascii() and ch.isalnum()) or ch == "_" else "_"
-                   for ch in safe(text))
+    return "".join(ch if (ch.isascii() and ch.isalnum()) or ch == "_" else "_" for ch in safe(text))
 
 
 def osmfr_id(path):
@@ -44,7 +59,7 @@ def strip_test(key):
     base = key
     while True:
         cut = base.rfind("_test")
-        if cut < 0 or not base[cut + 5:].replace(".", "").isdigit():
+        if cut < 0 or not base[cut + 5 :].replace(".", "").isdigit():
             return base
         base = base[:cut]
 
@@ -60,9 +75,21 @@ MOUNTAINS = "mountains"
 RANGES = "ranges"
 # a region's base map carries the trails; a range has no base map
 MOUNTAIN_ONLY = ("trails", "aerial_summer", "aerial_winter")
-MOUNTAIN_PACKAGES = ("terrain", "contours", "rocks", "roads", "paths", "trails", "water",
-                     "points", "ski", "settlements", "boundaries", "aerial_summer",
-                     "aerial_winter")
+MOUNTAIN_PACKAGES = (
+    "terrain",
+    "contours",
+    "rocks",
+    "roads",
+    "paths",
+    "trails",
+    "water",
+    "points",
+    "ski",
+    "settlements",
+    "boundaries",
+    "aerial_summer",
+    "aerial_winter",
+)
 
 
 def mountain_country():
@@ -89,8 +116,7 @@ def drive_path(regions):
         return [MOUNTAINS, safe(region_key)]
     if custom_url:
         # a custom PBF is not in `regions`; the region is what the user named it
-        region = safe(env("CUSTOM_NAME") or region_key
-                      or custom_url.rsplit("/", 1)[-1].split(".")[0])
+        region = safe(env("CUSTOM_NAME") or region_key or custom_url.rsplit("/", 1)[-1].split(".")[0])
         parts = [country_from_url(custom_url), region]
     else:
         r = regions.get(region_key) or {}
@@ -110,6 +136,9 @@ def catalog_path(parts):
     test_km2 = env("TEST_KM2", "0")
     if test_km2 in ("", "0"):
         return parts
+    if parts[0] == MOUNTAINS:
+        # the schema's range key is dashed words only
+        return parts[:-1] + [f"{parts[-1]}-test{test_km2.replace('.', '-')}km2"]
     return parts[:-1] + [f"{parts[-1]}_test{safe(test_km2)}km2"]
 
 
@@ -161,8 +190,7 @@ def layers():
         out.append("ski")
     if env("BUILDINGS_ENABLED") == "true":
         out.append("buildings")
-    out += [s for s in ("aerial_summer", "aerial_winter")
-            if env(f"{s.upper()}_ENABLED") == "true"]
+    out += [s for s in ("aerial_summer", "aerial_winter") if env(f"{s.upper()}_ENABLED") == "true"]
     return out
 
 
