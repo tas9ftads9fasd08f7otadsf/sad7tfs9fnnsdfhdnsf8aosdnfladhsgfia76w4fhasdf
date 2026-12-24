@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-23T20:12:53Z",
+ "generatedAt": "2026-12-24T00:22:24Z",
  "region": "JP-JAN-SW-HOKKAIDO",
  "languages": [
   "en"
@@ -35,14 +35,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "jan-11596",
-   "publicationTime": "2026-12-22T22:00:00Z",
+   "bulletinID": "jan-11630",
+   "publicationTime": "2026-12-23T22:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T22:00:00Z",
-    "endTime": "2026-12-23T13:00:00Z"
+    "startTime": "2026-12-23T22:00:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/23 07:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11596?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/24 07:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11630?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-SW-HOKKAIDO",
@@ -51,34 +51,24 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "treeline"
-     }
-    },
-    {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "treeline"
-     }
+     "mainValue": "moderate"
     }
    ],
    "avalancheProblems": [
     {
      "problemType": "wind_slab",
      "aspects": [
-      "N",
       "NE",
       "E",
       "SE",
       "S",
-      "NW"
+      "SW"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Moderate NW through SW winds over the past 48 hours have created wind slabs on lee features in the alpine and at treeline. Moderate winds will continue today but winds will shift direction to SE in Niseko zone and S/SW in the northern part of the region meaning fresh wind slab could develop on new lee aspects. Avoid ridgetop entries, convex rolls and cross-loaded features if you find more cohesive, wind-driven snow.",
+     "comment": "Winds will intensify from light southerly to moderate-strong northwest by midday meaning fresh wind slabs will develop in lee terrain. Avoid ridgetop entries, convex rolls and cross-loaded features if you find more cohesive, wind-driven snow.",
      "customData": {
       "JAN": {
        "name": "Wind slab",
@@ -89,27 +79,62 @@
        ],
        "sectors": {
         "alpine": {
-         "N": "a",
          "NE": "a",
          "E": "a",
          "SE": "a",
          "S": "a",
-         "NW": "a"
+         "SW": "a"
         },
         "treeline": {
-         "N": "a",
          "NE": "a",
          "E": "a",
          "SE": "a",
          "S": "a",
-         "NW": "a"
+         "SW": "a"
         }
        }
       }
      }
     },
     {
-     "problemType": "new_snow",
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "SE",
+      "S",
+      "SW"
+     ],
+     "avalancheSize": 2,
+     "comment": "Two weak layers, the Dec 18 melt-freeze crust and the large melt form complex, exist within the snowpack on solar aspects and continue to produce propagating results in snowpack tests in multiple zones across the region. Persistent slab avalanches are currently unlikely to be skier-triggered unless a step-down avalanche occurs.",
+     "customData": {
+      "JAN": {
+       "name": "Persistent slab",
+       "likelihood": "unlikely",
+       "size": [
+        1.0,
+        2.5
+       ],
+       "sectors": {
+        "alpine": {
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
+        },
+        "treeline": {
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
+        },
+        "below_treeline": {
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
+        }
+       }
+      }
+     }
+    },
+    {
+     "problemType": "wet_snow",
      "aspects": [
       "N",
       "NE",
@@ -120,18 +145,21 @@
       "W",
       "NW"
      ],
-     "avalancheSize": 2,
-     "comment": "Density inversions (dense snow on top of less dense snow) have been observed within the recent storm snow. Ensure you evaluate the upper snowpack before committing to a slope - if you notice a density inversion, particularly if it lies above a firm sliding layer, choose lower angle slopes with good runouts.",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "avalancheSize": 1,
+     "comment": "The upper snowpack is likely to be saturated at lower elevations. Small skier-triggered wet loose avalanches are possible today in steep terrain. Avoid steep terrain with terrain traps below.",
      "customData": {
       "JAN": {
-       "name": "Storm slab",
+       "name": "Wet loose snow",
        "likelihood": "possible",
        "size": [
         1.0,
-        2.0
+        1.0
        ],
        "sectors": {
-        "treeline": {
+        "below_treeline": {
          "N": "a",
          "NE": "a",
          "E": "a",
@@ -140,16 +168,6 @@
          "SW": "a",
          "W": "a",
          "NW": "a"
-        },
-        "below_treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
-         "W": "b",
-         "NW": "b"
         }
        }
       }
@@ -157,23 +175,23 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Numerous size 1 dry loose avalanches were ski cut yesterday in steep terrain on Shiribetsu on north and east aspects at treeline.\n\nOn Dec 20, a size 2.5 skier-triggered Wind Slab avalanche occurred in the Moiwa backcountry on a SE aspect at 900m - two skiers were caught in the avalanche and sustained moderate injuries and were subsequently airlifted for further medical treatment.\n\nAlso on Dec 20, two size 1.5 skier-triggered Storm Slab avalanches were reported at Shiribetsu on a S/SE aspect at 850m. Snowpack tests from a similar location showed reactive results with failure on a facet/crust combo around 40-50cm down."
+    "comment": "On Dec 20, a size 2.5 skier-triggered Wind Slab avalanche occurred in the Moiwa backcountry on a SE aspect at 900m - two skiers were caught in the avalanche and sustained moderate injuries and were subsequently airlifted for further medical treatment.\n\nAlso on Dec 20, two size 1.5 skier-triggered Storm Slab avalanches were reported at Shiribetsu on a S/SE aspect at 850m. Snowpack tests from a similar location showed reactive results with failure on a facet/crust combo around 40-50cm down."
    },
    "snowpackStructure": {
-    "comment": "Yesterday saw recent storm snow rapidly settle due to warmer temps and solar radiation. A thin sun crust has now formed on the surface on solar slopes below 800m. Within the upper snowpack, density inversions have been noted, some of which sit above a firm melt-freeze crust which formed on Dec 18. Facets (weak sugary crystals) have been observed above this crust in some zones. The Dec 18 melt-freeze crust is our primary layer of concern at the moment and is found 30-50cm deep in many zones in the Niseko region (Moiwa, Yotei, Shiribetsu) with recent avalanches and propagating results seen in snowpack tests. Our secondary layer of concern is a large melt form complex that is around 60-100cm deep. The Dec 20 avalanche incident in the Moiwa backcountry was thought to have initially run on the Dec 18 melt-freeze crust but then stepped down to this deeper layer. We are currently monitoring these two layers of concern across the region."
+    "comment": "The upper layers of the snowpack are moist at lowest elevations due to overnight rain and moist/wet snow. A new rain crust is likely to have formed at lower-mid elevations with fresh snow above ~400-500m. On solar slopes below 800m, a thin sun crust is now buried beneath this new snow.\n\nWithin the upper snowpack, a firm melt-freeze crust exists on solar aspects which formed on Dec 18. Facets (weak sugary crystals) have been observed above this crust in some zones. The Dec 18 melt-freeze crust is our primary layer of concern at the moment and is found 40-60cm deep in many zones in the Niseko region (Moiwa, Yotei, Shiribetsu) with recent avalanches and repeated propagating results seen in snowpack tests. Our secondary layer of concern is a large melt form complex that is around 70-100cm deep. The Dec 20 avalanche incident in the Moiwa backcountry was thought to have initially run on the Dec 18 melt-freeeze crust but then stepped down to this deeper layer. We are currently monitoring these two layers of concern across the region."
    },
    "travelAdvisory": {
-    "comment": "Despite more settled weather, wind and storm slab avalanches are still possible today. Be aware that there is a lot of uncertainty in the snowpack at the moment with recent skier-triggered avalanches and propagating snowpack test results occurring on two layers of concern. Any slabs that have formed could fail on these weak layers producing avalanches large enough to cause serious harm and/or bury someone. Take a conservative approach to decision making and choose mellow slopes until the snowpack heals."
+    "comment": "Persistent slab has now been added to our list of avalanche problems - this problem exists on solar facing slopes, southwest through southeast aspects, at all elevation bands. We are currently dealing with a low likelihood-high consequence persistent slab problem that is waiting to be woken up by a significant load - be it a wind or storm slab avalanche that steps down to these persistent layers or a solid storm cycle, which appears to be on the way in the next few days.\n\nWind slab avalanches still remain our primary avalanche problem for today, however it’s crucial to remember that any skier-triggered avalanches could wake up the persistent weak layers below producing larger and more destructive avalanches - be certain to make conservative terrain choices and employ safe travel techniques while out in the backcountry today."
    },
    "weatherForecast": {
-    "comment": "Mainly fine this morning with cloud increasing throughout the day with up to 5cm snow forecast late afternoon and evening. Light-moderate southeast winds are expected in the Niseko zone with moderate south/southwest winds in the northern part of the region. High -2C at 800m."
+    "comment": "Snow showers will deliver up to 5cm snow across the day with rain possible at lower elevations; chance of sunny breaks around midday. Light southerly winds early morning will shift to moderate-strong northwest winds by midday. High -4C at 800m in the morning with temps trending cooler later in the day."
    },
    "customData": {
     "JAN": {
      "bands": {
       "alpine": "moderate",
       "treeline": "moderate",
-      "below_treeline": "low"
+      "below_treeline": "moderate"
      },
      "confidence": {
       "alpine": "Fair",
@@ -181,11 +199,11 @@
       "below_treeline": "Fair"
      },
      "notes": {
-      "alpine": "Uncertainty due to notable weak layers in the snowpack",
-      "treeline": "Uncertainty due to notable weak layers in the snowpack",
-      "below_treeline": "Uncertainty due to notable weak layers in the snowpack"
+      "alpine": "Uncertainty due to persistent weak layers in the snowpack",
+      "treeline": "Uncertainty due to persistent weak layers in the snowpack",
+      "below_treeline": "Uncertainty due to persistent weak layers in the snowpack and rain/snow line"
      },
-     "url": "https://data.nadare.jp/avalanche_informations/11596?locale=en"
+     "url": "https://data.nadare.jp/avalanche_informations/11630?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -193,7 +211,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzMxOTcsInB1ciI6ImJsb2JfaWQifX0=--7c532138c2d8bfd8d5a581989a0574289ac25dca/11596.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzMyNjYsInB1ciI6ImJsb2JfaWQifX0=--2ac05e359e2d1ae316c628f8dde028a7c9b2d89f/11630.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "SW Hokkaido",
        "microRegionId": "JP-JAN-SW-HOKKAIDO"
@@ -205,7 +223,7 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11596?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11630?locale=en"
     }
    }
   }

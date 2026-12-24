@@ -1,0 +1,200 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-24T00:22:24Z",
+ "region": "JP-JAN-HAKUBA",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "jp-jan",
+   "name": "Japan Avalanche Network",
+   "provider": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+   "website": "https://data.nadare.jp/avalanche_informations?locale=en",
+   "countries": [
+    "JP"
+   ],
+   "regions": [
+    "JP"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "jan-html",
+     "url": "https://data.nadare.jp/avalanche_informations?area_id={micro_region}&locale=en",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "jan-11629",
+   "publicationTime": "2026-12-23T21:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-23T21:00:00Z",
+    "endTime": "2026-12-24T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/24 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11629?locale=en",
+   "regions": [
+    {
+     "regionID": "JP-JAN-HAKUBA",
+     "name": "Hakuba"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "no_rating",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 1,
+     "comment": "Please be aware of storm slabs formed by overnight snowfall.",
+     "customData": {
+      "JAN": {
+       "name": "Storm slab",
+       "likelihood": "possible",
+       "size": [
+        1.0,
+        1.5
+       ],
+       "sectors": {
+        "alpine": {
+         "N": "b",
+         "NE": "b",
+         "E": "b",
+         "SE": "b",
+         "S": "b",
+         "SW": "b",
+         "W": "b",
+         "NW": "b"
+        },
+        "treeline": {
+         "N": "b",
+         "NE": "b",
+         "E": "b",
+         "SE": "b",
+         "S": "b",
+         "SW": "b",
+         "W": "b",
+         "NW": "b"
+        }
+       }
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "At higher elevations, westerly to northerly winds were blowing, moving the snow that had fallen overnight and causing slab formation.",
+     "customData": {
+      "JAN": {
+       "name": "Wind slab",
+       "likelihood": "possible",
+       "size": [
+        1.0,
+        2.0
+       ],
+       "sectors": {
+        "alpine": {
+         "NE": "b",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "b"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "No new avalanches were observed yesterday (the 23rd)."
+   },
+   "snowpackStructure": {
+    "comment": "The snowfall brought by the low-pressure system off the southern coast on the 20th has continued to settle, and on top of that, about 10–20 cm of fresh snow fell last night, mainly in the northern part of the area. Snow depths remain low throughout the area."
+   },
+   "travelAdvisory": {
+    "comment": "In areas with high elevation, snowfall during the night is being carried downwind by strong west-to-north winds, forming wind slabs. Freshly formed wind slabs are extremely prone to fracturing, so caution is advised. In lower-elevation areas, snow accumulation remains insufficient. Please choose your route carefully to avoid becoming stranded in thickets or gullys. Caution is also advised as many gullys are currently wide open. It is important not to rely too heavily on GPS logs or information from years with heavy snowfall. We look forward to your continued support this season."
+   },
+   "weatherForecast": {
+    "comment": "A low-pressure system is expected to move eastward from the vicinity of the Izu Islands toward eastern Japan and gradually give way to a high-pressure system. The Japan Meteorological Agency forecasts cloudy skies with occasional sunny periods, northerly winds, and a high of 10°C (at an elevation of 418 m) for northern Nagano Prefecture. At the AMeDAS Hakuba station (elevation 703 m), the temperature was 0.3°C (as of 5:00 a.m.), and 1.5 mm of precipitation has fallen over the past 12 hours. On the main ridge (elevation 2,400 m), the temperature is -5.1°C (as of 5:00 a.m.), with a southwesterly wind blowing at an average speed of 12.9 m/s and a maximum gust of 16.8 m/s."
+   },
+   "customData": {
+    "JAN": {
+     "bands": {
+      "alpine": "moderate",
+      "treeline": "moderate",
+      "below_treeline": "no_rating"
+     },
+     "confidence": {
+      "alpine": "Fair",
+      "treeline": "Fair"
+     },
+     "url": "https://data.nadare.jp/avalanche_informations/11629?locale=en"
+    },
+    "RIKI": {
+     "sourceID": "jp-jan"
+    },
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzMyNjMsInB1ciI6ImJsb2JfaWQifX0=--4f4ed9d2f0da3a9093131ce09a7be563e20ad1ed/11629.png",
+       "copyright": "Japan Avalanche Network",
+       "locationName": "Hakuba",
+       "microRegionId": "JP-JAN-HAKUBA"
+      }
+     ]
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+     "website": "https://data.nadare.jp/avalanche_informations/11629?locale=en"
+    }
+   }
+  }
+ ]
+}

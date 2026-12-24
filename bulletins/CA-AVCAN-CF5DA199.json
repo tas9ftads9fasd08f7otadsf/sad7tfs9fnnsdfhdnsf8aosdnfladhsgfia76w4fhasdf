@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-23T20:12:53Z",
+ "generatedAt": "2026-12-24T00:22:24Z",
  "region": "CA-AVCAN-CF5DA199",
  "languages": [
   "en",
@@ -45,15 +45,27 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-aea52914-abea-4e21-a4a2-f2b997200f2c-7a5cd88a",
-   "publicationTime": "2026-12-22T23:00:00Z",
+   "bulletinID": "avcan-2c5bb2e1-1fcd-4ec9-9d6e-75741339dda2-c232661b",
+   "publicationTime": "2026-12-23T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T23:00:00Z",
-    "endTime": "2026-12-23T23:00:00Z"
+    "startTime": "2026-12-23T23:00:00Z",
+    "endTime": "2026-12-24T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Very large avalanches have occurred in the region.\nConservative terrain selection is critical; choose gentle, low-consequence lines with no overhead hazard.",
+   "highlights": "The weak layer at the base of the snowpack remains dangerous.\nMaintain very conservative terrain choices, with no overhead hazard.",
    "regions": [
+    {
+     "regionID": "CA-AVCAN-0283AD29",
+     "name": "Elkford West"
+    },
+    {
+     "regionID": "CA-AVCAN-2BF13DFD",
+     "name": "Crowsnest North"
+    },
+    {
+     "regionID": "CA-AVCAN-336B2677",
+     "name": "Elkford East"
+    },
     {
      "regionID": "CA-AVCAN-636EAB5F",
      "name": "Dogtooth"
@@ -61,6 +73,10 @@
     {
      "regionID": "CA-AVCAN-CF5DA199",
      "name": "East Purcell"
+    },
+    {
+     "regionID": "CA-AVCAN-FD5F6977",
+     "name": "Bull"
     }
    ],
    "dangerRatings": [
@@ -87,9 +103,6 @@
       "SE",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
      "comment": "Moderate to strong SW wind is redistributing 30 to 50 cm of accumulated snow developing wind slabs treeline and above. If triggered, these slabs could step down to weak layers near the base of the snowpack.",
      "customData": {
@@ -102,7 +115,8 @@
        },
        "elevations": [
         "alp",
-        "tln"
+        "tln",
+        "btl"
        ]
       }
      }
@@ -133,24 +147,24 @@
         "max": "3.0"
        },
        "elevations": [
-        "alp",
-        "tln"
+        "tln",
+        "alp"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Deep Persistent avalanche activity continues to occur in this region. The highest amount of reported activity has occurred west of Invermere.\nNear Golden, reports of whumpfing, and remote triggers into low-angle terrain continue.\nSadly, there was also a fatal avalanche incident near Quartz Creek. In a separate nearby incident, riders triggered a deep persistent slab that resulted in a near-complete burial (see photo)."
+    "comment": "Deep Persistent avalanche activity continues to occur in this region. The highest amount of reported activity has occurred west of Invermere.\nNear Golden, reports of whumpfing, and remote triggers into low-angle terrain continue.\nA fatal avalanche incident near Quartz Creek occurred on Dec 19th on the same deep persistent weak layer."
    },
    "snowpackStructure": {
-    "comment": "30 to 50 cm of accumulated snow is being redistributed by moderate westerly winds building reactive wind slabs over soft snow at treeline and above.\nIn sheltered areas at treeline elevation, one or two layers of surface hoar are buried around 40 cm to 90 cm deep.\nThe mid and lower snowpack is faceted and weak, with large depth hoar crystals at the base.\nTreeline snow depths range from 70 to 100 cm."
+    "comment": "30 to 50 cm of accumulated snow is being redistributed by moderate westerly winds building reactive wind slabs over soft snow at treeline and above.\nThe mid and lower snowpack is faceted and weak, with large depth hoar crystals at the base.\nTreeline snow depths range from 90 to 110 cm."
    },
    "travelAdvisory": {
     "comment": "It's critical to stay disciplined and stick to gentle, low consequence terrain.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nBe mindful that deep instabilities are still present and have produced recent large avalanches.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain."
    },
    "weatherForecast": {
-    "comment": "Tuesday Night\nClear skies. 30 km/h northwest ridgetop wind. Treeline temperature -16 °C.\n\nWednesday\nMostly sunny. 40 km/h west ridgetop wind. Treeline temperature -13 °C.\n\nThursday\nMostly cloudy with snow. 3 to 10 cm of new snow. 50 km/h southwest ridgetop wind. Treeline temperature -9 °C.\n\nFriday\nPartly cloudy with flurries. 1 to 2 cm of new snow. 30 km/h west ridgetop wind. Treeline temperature -10 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Wednesday Night\nPartly cloudy. 40 km/h west ridgetop wind. Treeline temperature -12 °C.\n\nThursday\nPartly cloudy with 3 to 4 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -11 °C.\n\nFriday\nPartly cloudy with 1 to 5 cm of snow. 40 km/h west ridgetop wind. Treeline temperature -9 °C.\n\nSaturday\nPartly cloudy with 0 to 2 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -164,8 +178,8 @@
       "We are uncertain due to the variability of wind effect on the snowpack."
      ],
      "owner": "avalanche-canada",
-     "title": "Dogtooth-East Purcell",
-     "forecast": "https://avalanche.ca/forecasts/aea52914-abea-4e21-a4a2-f2b997200f2c_7a5cd88aefa046aa332fbc830fcb5f3f7e422f620aa12e41f176b4b28b7f2767"
+     "title": "Bull-Crowsnest North-Dogtooth-East Purcell-Elkford East-Elkford West",
+     "forecast": "https://avalanche.ca/forecasts/2c5bb2e1-1fcd-4ec9-9d6e-75741339dda2_c232661b7ebe1753fe3b6cc5534245551e4a1dac7ce6b7364312d273a57e4b84"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -180,29 +194,33 @@
    },
    "translations": {
     "fr": {
-     "highlights": "De très grandes avalanches se sont produites dans la région.\nIl est essentiel de choisir son terrain avec prudence ; privilégiez des lignes douces, à faible risque, sans danger venant d'en haut.",
+     "highlights": "La couche fragile à la base du manteau neigeux reste dangereuse.\nOptez pour des choix de terrain très prudents, sans risque de chute de neige au-dessus de la tête.",
      "avalancheActivity": {
-      "comment": "Une activité avalancheuse intense et persistante se poursuit dans cette région. C'est à l'ouest d'Invermere que l'on a signalé le plus grand nombre d'avalanches.\nPrès de Golden, on continue de signaler des bruits de « whumpf » et des déclenchements à distance sur des terrains à faible pente.\nMalheureusement, un accident d'avalanche mortel s'est également produit près de Quartz Creek. Lors d'un autre incident survenu à proximité, des skieurs ont déclenché une plaque profonde et persistante qui a entraîné un ensevelissement quasi total (voir photo)."
+      "comment": "Une activité avalancheuse intense et persistante se poursuit dans cette région. C'est à l'ouest d'Invermere que l'on a signalé le plus grand nombre d'avalanches.\nPrès de Golden, on continue de signaler des bruits de « whump » et des déclenchements à distance sur des terrains à faible pente.\nUn accident d'avalanche mortel s'est produit près de Quartz Creek le 19 décembre, sur cette même couche fragile profonde et persistante."
      },
      "snowpackStructure": {
-      "comment": "Une couche de neige accumulée de 30 à 50 cm est redistribuée par des vents modérés d'ouest, formant des plaques de vent réactives sur la neige meuble à la limite forestière et au-dessus.\nDans les zones abritées à la limite forestière, une ou deux couches de givre de surface sont enfouies à une profondeur comprise entre 40 et 90 cm.\nLes couches intermédiaires et inférieures du manteau neigeux sont facettées et fragiles, avec de gros cristaux de givre de profondeur à la base.\nL'épaisseur de neige à la limite forestière varie entre 70 et 100 cm."
+      "comment": "Une couche de neige accumulée de 30 à 50 cm est redistribuée par des vents modérés d'ouest, formant des plaques de vent réactives sur la neige meuble à la limite forestière et au-dessus.\nLes couches intermédiaires et inférieures du manteau neigeux sont facettées et fragiles, avec de gros cristaux de givre de profondeur à la base.\nL'épaisseur de neige à la limite forestière varie entre 90 et 110 cm."
      },
      "travelAdvisory": {
       "comment": "Il est essentiel de rester discipliné et de s'en tenir à un terrain peu incliné sans conséquence.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nRappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent."
      },
      "weatherForecast": {
-      "comment": "Mardi soir\nCiel dégagé. Vent de nord-ouest soufflant à 30 km/h au sommet de la crête. Température à la limite forestière : -16 °C.\n\nMercredi\nPrincipalement ensoleillé. Vent d'ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -13 °C.\n\nJeudi\nCiel principalement nuageux avec de la neige. 3 à 10 cm de neige fraîche. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\n\nVendredi\nPartiellement nuageux avec des averses de neige. 1 à 2 cm de neige fraîche. Vent d'ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -10 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mercredi soir\nCiel partiellement nuageux. Vent d'ouest de 40 km/h au sommet de la crête. Température à la limite forestière : -12 °C.\n\nJeudi\nCiel partiellement nuageux avec 3 à 4 cm de neige. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -11 °C.\n\nVendredi\nCiel partiellement nuageux avec 1 à 5 cm de neige. Vent d'ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\n\nSamedi\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-636EAB5F": "Dogtooth",
-      "CA-AVCAN-CF5DA199": "East Purcell"
+      "CA-AVCAN-CF5DA199": "East Purcell",
+      "CA-AVCAN-FD5F6977": "Bull",
+      "CA-AVCAN-2BF13DFD": "Crowsnest North",
+      "CA-AVCAN-336B2677": "Elkford East",
+      "CA-AVCAN-0283AD29": "Elkford West"
      },
      "avalancheProblems": [
       {
        "comment": "Un vent modéré à fort soufflant du sud-ouest redistribue les 30 à 50 cm de neige accumulée, formant ainsi des plaques de vent à la limite forestière et au-dessus. Si elles se détachent, ces plaques pourraient se propager jusqu’aux couches fragiles situées près de la base du manteau neigeux."
       },
       {
-       "comment": "La base du manteau neigeux est très fragile, avec des facettes non consolidées et du givre de profondeur. De très grandes avalanches se sont récemment déclenchées sur cette couche. Les couches fragiles de givre de surface situées au milieu du manteau neigeux restent également préoccupantes."
+       "comment": "La base du manteau neigeux est très fragile, avec des facettes non consolidées et du givre de profondeur. De très grosses avalanches se sont récemment déclenchées sur cette couche. Les couches fragiles de givre de surface situées au milieu du manteau neigeux restent également préoccupantes."
       }
      ]
     }

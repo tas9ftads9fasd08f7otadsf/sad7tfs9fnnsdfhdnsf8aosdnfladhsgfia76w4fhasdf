@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-23T20:12:53Z",
+ "generatedAt": "2026-12-24T00:22:24Z",
  "region": "CA-AVCAN-75D4BC1D",
  "languages": [
   "en",
@@ -45,30 +45,22 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-d781efd5-27d7-4eaa-b943-4db5a49238e7-4f7ffd3f",
-   "publicationTime": "2026-12-22T23:00:00Z",
+   "bulletinID": "avcan-b3e404d6-68e8-44a2-90e0-70d4ec02cdb8-01d157f9",
+   "publicationTime": "2026-12-23T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-22T23:00:00Z",
-    "endTime": "2026-12-23T23:00:00Z"
+    "startTime": "2026-12-23T23:00:00Z",
+    "endTime": "2026-12-24T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Buried weak layers are capable of producing large avalanches, while strong winds will likely build new wind slabs.\nSteer clear of large open, wind loaded slopes at treeline and above.",
+   "highlights": "Stick to simple, sheltered terrain as strong wind forms new slabs and deep weak layers remain a concern.",
    "regions": [
     {
      "regionID": "CA-AVCAN-458F2AE7",
      "name": "Tumbler"
     },
     {
-     "regionID": "CA-AVCAN-756B1981",
-     "name": "Pine Pass"
-    },
-    {
      "regionID": "CA-AVCAN-75D4BC1D",
      "name": "East Kakwa"
-    },
-    {
-     "regionID": "CA-AVCAN-AB8CF4EC",
-     "name": "McGregor"
     },
     {
      "regionID": "CA-AVCAN-B4DE20B1",
@@ -83,7 +75,7 @@
      }
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -102,20 +94,22 @@
       "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 3,
-     "comment": "A weak layer near the bottom of the snowpack is most likely to be triggered on wind loaded slopes at treeline and above.",
+     "comment": "A weak layer near the base of the snowpack may exist in deeper, wind-affected areas at treeline and above.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
-       "likelihood": "likely_possible",
+       "likelihood": "possible",
        "size": {
         "min": "1.0",
         "max": "3.0"
        },
        "elevations": [
         "tln",
-        "alp",
-        "btl"
+        "alp"
        ]
       }
      }
@@ -134,7 +128,7 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Southwest winds pick up on Wednesday, look for active transport building fresh and reactive slabs.\nWind slabs may step down to deeper weak layers.",
+     "comment": "Strong winds moving recent snow will build slabs in open terrain on Thursday. They will be most reactive in lee features, near ridge crests, and on cross-loaded slopes at treeline and above.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
@@ -152,32 +146,31 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "No new avalanches were reported in the last 3 days, however observations are limited.\nThe last report we have is for a snowmobile-triggered size 2 persistent slab near Pine Pass on Dec 19th, indicating the persistent weakness is still active in this region."
+    "comment": "Observations from this region are very limited, with no recent avalanches reported.\nIf you head out, please submit a trip report to the Mountain Information Network."
    },
    "snowpackStructure": {
-    "comment": "Up to 30 cm of recent snow has been redistributed by variable winds. Wind-affected deposits are likely found on all aspects in exposed terrain features at treeline and above.\nA persistent weak layer of crust and/or facets sits near the base of the snowpack.\nSnowpack depths range from 80 to 160 cm at treeline and tapers rapidly with elevation."
+    "comment": "Light snowfall is falling on top of previous storm snow, with 5 to 15 cm expected near Kakwa on Thursday and less than 5 cm near Tumbler Ridge. Strong southwest wind will redistribute this snow into wind-affected deposits in open terrain, while sheltered areas will hold softer snow.\nNear the base of the snowpack, a persistent weak layer of facets, crusts, or both may remain a concern in deeper, wind-affected areas at treeline and above."
    },
    "travelAdvisory": {
-    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nBe aware of the potential for large avalanches due to buried weak layers.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches."
+    "comment": "In times of uncertainty, conservative terrain choices are our best defense.\nChoose low-angled, sheltered terrain where new snow hasn't been wind-affected.\nBe mindful that deep instabilities are still present in the snowpack."
    },
    "weatherForecast": {
-    "comment": "Tuesday Night\nPartly cloudy with 0 to 2 cm of snow. 50 km/h west ridgetop wind. Treeline temperature -13 °C.\n\nWednesday\nMostly cloudy with 0 to 3 cm of snow. 60 km/h southwest ridgetop wind. Treeline temperature -6 °C.\n\nThursday\nPartly cloudy with 0 to 5 cm of snow. 60 km/h southwest ridgetop wind. Treeline temperature -4 °C.\n\nFriday\nPartly cloudy with 0 to 2 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Wednesday Night\nPartly cloudy with up to 5 cm of snow in Kakwa and 0 to 2 cm around Tumbler Ridge. 60 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nThursday\nMostly cloudy with 10 cm of snow in Kakwa and 0 to 3 cm near Tumbler Ridge. 50 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nFriday\nPartly cloudy with 0 to 3 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -7 °C.\nSaturday\nPartly cloudy with 0 to 1 cm of snow. 60 km/h southwest ridgetop wind. Treeline temperature -4 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
       "alpine": "considerable",
-      "treeline": "considerable",
-      "below_treeline": "moderate"
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
-     "confidence": "moderate",
+     "confidence": "low",
      "confidenceStatements": [
-      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger.",
-      "We are uncertain due to the variability of wind effect on the snowpack."
+      "We are uncertain due to a limited number of field observations."
      ],
      "owner": "avalanche-canada",
-     "title": "East Kakwa-Kakwa-McGregor-Pine Pass-Tumbler",
-     "forecast": "https://avalanche.ca/forecasts/d781efd5-27d7-4eaa-b943-4db5a49238e7_4f7ffd3f8198e429fd0721eace28eb70696e560f9058fd387c3ffcf332d02c46"
+     "title": "East Kakwa-Kakwa-Tumbler",
+     "forecast": "https://avalanche.ca/forecasts/b3e404d6-68e8-44a2-90e0-70d4ec02cdb8_01d157f91ccbfb515545cfb013e54722d1d373afed28d394b2a776920addcf67"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -192,32 +185,30 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Les couches fragiles enfouies peuvent provoquer de grandes avalanches, tandis que les vents violents risquent de former de nouvelles plaques de neige soufflée.\nÉvitez les grandes pentes ouvertes et exposées au vent à la limite forestière et au-dessus.",
+     "highlights": "Privilégiez les terrains simples et abrités, car les vents violents forment de nouvelles plaques et la présence de couches fragiles profondes reste préoccupante.",
      "avalancheActivity": {
-      "comment": "Aucune nouvelle avalanche n'a été signalée au cours des trois derniers jours, mais les observations sont limitées.\nLe dernier rapport dont nous disposons fait état d'une avalanche de plaque persistante de niveau 2, déclenchée par une motoneige près de Pine Pass le 19 décembre, ce qui indique que la fragilité persistante est toujours d'actualité dans cette région."
+      "comment": "Les observations concernant cette région sont très limitées, et aucune avalanche n'a été signalée récemment.\nSi vous vous y rendez, merci de transmettre un compte-rendu d'excursion au Mountain Information Network."
      },
      "snowpackStructure": {
-      "comment": "Jusqu’à 30 cm de neige fraîche ont été redistribués par des vents variables. On trouve probablement des dépôts influencés par le vent sur toutes les expositions, au niveau des reliefs exposés à la limite forestière et au-dessus.\nUne couche fragile persistante, constituée d’une croûte et/ou de facettes, se trouve près de la base du manteau neigeux.\nL'épaisseur du manteau neigeux varie entre 80 et 160 cm à la limite forestière et diminue rapidement avec l'altitude."
+      "comment": "De légères chutes de neige viennent s'ajouter à la neige déjà accumulée lors de la tempête précédente ; on prévoit entre 5 et 15 cm près de Kakwa jeudi et moins de 5 cm près de Tumbler Ridge. Un vent fort soufflant du sud-ouest redistribuera cette neige sous forme de dépôts éoliens dans les zones dégagées, tandis que les zones abritées conserveront une neige plus molle.\nPrès de la base du manteau neigeux, une couche fragile persistante composée de facettes, de croûtes ou des deux pourrait continuer de poser problème dans les zones plus profondes exposées au vent, à la limite forestière et au-dessus."
      },
      "travelAdvisory": {
-      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille."
+      "comment": "En période d'incertitude, la meilleure stratégie est d'opter pour du terrain sûr.\nOptez pour du terrain peu incliné, abrité du vent où la neige fraîche n'a pas été affectée par le vent.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux."
      },
      "weatherForecast": {
-      "comment": "Mardi soir\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent d'ouest de 50 km/h au sommet de la crête. Température à la limite forestière : -13 °C.\n\nMercredi\nCiel principalement nuageux avec 0 à 3 cm de neige. Vent de sud-ouest soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\n\nJeudi\nCiel partiellement nuageux avec 0 à 5 cm de neige. Vent de sud-ouest soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\n\nVendredi\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mercredi soir\nCiel partiellement nuageux avec jusqu'à 5 cm de neige à Kakwa et de 0 à 2 cm aux alentours de Tumbler Ridge. Vent de sud-ouest soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nJeudi\nCiel principalement nuageux avec 10 cm de neige à Kakwa et de 0 à 3 cm près de Tumbler Ridge. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVendredi\nCiel partiellement nuageux avec 0 à 3 cm de neige. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nSamedi\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent de sud-ouest de 60 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-75D4BC1D": "East Kakwa",
       "CA-AVCAN-B4DE20B1": "Kakwa",
-      "CA-AVCAN-AB8CF4EC": "McGregor",
-      "CA-AVCAN-756B1981": "Pine Pass",
       "CA-AVCAN-458F2AE7": "Tumbler"
      },
      "avalancheProblems": [
       {
-       "comment": "Une couche fragile située près de la base du manteau neigeux risque surtout de se décrocher sur les pentes chargées par le vent, à la limite forestière et au-dessus."
+       "comment": "Une couche fragile près de la base du manteau neigeux pourrait être présente dans les zones plus profondes, exposées au vent, à la limite forestière et au-dessus."
       },
       {
-       "comment": "Les vents du sud-ouest vont se renforcer mercredi ; il faut s'attendre à un transport actif formant des plaques de neige fraîches et instables.\nLes plaques de vent pourraient s'étendre jusqu'à des couches fragiles plus profondes."
+       "comment": "Jeudi, des vents violents soufflant sur la neige fraîchement tombée formeront des plaques de neige en terrain dégagé. Celles-ci seront particulièrement instables dans les zones sous le vent, près des crêtes et sur les pentes soumises à des charges transversales, à la limite forestière et au-dessus."
       }
      ]
     }
