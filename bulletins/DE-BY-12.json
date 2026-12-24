@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "DE-BY-12",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "70902aa0-0d07-4137-b9d8-0225c7a5b3ab",
+   "bulletinID": "acfde513-c03a-42c5-b757-825bda80f0d7",
    "lang": "de",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -68,36 +68,38 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "upperBound": "treeline"
+      "upperBound": "1600"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "high",
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1600"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
       "N",
+      "SW",
       "SE",
       "NW",
       "S",
       "E",
+      "W",
       "NE"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1600"
      },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
+     "dangerRatingValue": "high",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -117,10 +119,10 @@
       "NE"
      ],
      "elevation": {
-      "upperBound": "1500"
+      "upperBound": "1600"
      },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "moderate",
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "loose"
@@ -131,38 +133,22 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
-     "highlights": "Mit starkem Niederschlag steigt die Lawinengefahr weiter an."
+     "highlights": "Nach dem Ende der Niederschlagperiode wird die Lawinengefahr zurückgehen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Spritziger Triebschnee: Risse beim Spuren deuten auf Gefahr hin.",
-    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze von Nordwest über Ost bis Süd erheblich, ansonsten mäßig.\nFrischer Triebschnee ist das Hauptproblem. Einzelne Wintersportler können im kammnahen Steilgelände sowie in Rinnen und Mulden Triebschnee sehr leicht als Schneebrettlawine auslösen. Schneebrettlawinen können mittlere Größe erreichen.\nZudem steigt im Laufe des Vormittags unterhalb 1500 m die Gefahr von Nassschneelawinen an. Lockerschneelawinen lösen sich dann im sehr steilen Gelände, besonders in Waldschneisen und lichtem Wald von selbst. Auf noch nicht entladenen Steilhängen mit glattem Untergrund rutschen vermehrt Gleitschneelawinen am Boden ab. Nasse Lawinen bleiben meist klein."
+    "highlights": "Große Lawinen sind zu erwarten, Vorsicht auch im flacheren Gelände unterhalb von Lawineneinzugsgebieten.",
+    "comment": "Die Lawinengefahr ist oberhalb 1600 m groß, unterhalb erheblich.\nGroße Mengen Neuschnee sind das Hauptproblem. Schneebrett- und Lockerschneelawinen lösen sich sogar von selbst. Besonders in neuschneereichen, eingefrachteten Hängen der Ost- und Südexpositionen und dort wo tiefliegende Schwachschichten gestört werden, können Lawinen groß werden. Solche Schwachschichten gibt es vor allem an schattseitigen Hängen höherer Lagen.\nZudem steigt im Laufe des Vormittags in mittleren Lagen die Gefahr von Nassschneelawinen an. Zahlreiche Lockerschneelawinen lösen sich dann im sehr steilen Gelände von selbst. Auf noch nicht entladenen Steilhängen mit glattem Untergrund rutschen vermehrt Gleitschneelawinen am Boden ab. Nasse Lawinen erreichen mittlere Größe.\nExponierte Verkehrswege können gefährdet sein."
    },
    "snowpackStructure": {
-    "comment": "In höheren Lagen wird Schnee von starkem Wind aus westlichen Richtungen verfrachtet und lagert sich auf einer ungünstigen Schneeoberfläche ab. Diese besteht verbreitet aus großen, kantigen Kristallen und stellt eine kritische Schwachschicht in der Schneedecke dar. Zudem finden sich innerhalb und unterhalb älterer Triebschneeansammlungen störanfällige Zwischenschichten, stellenweise auch im Bereich von einem dünnen Harschdeckel. In der Höhe sind bodennah Schichten aus kantigen Kristallen erhalten geblieben, diese können jedoch kaum noch gestört werden. Die Schneedecke der mittleren Lagen ist feucht und wird bei ansteigender Schneegrenze zunehmend nass. Sie verliert damit an Festigkeit."
+    "comment": "Mit dem Schwerpunkt in Berchtesgaden fällt in höheren Lagen bis Freitagabend bis zu ein Meter Neuschnee. Dieser wird von starkem Wind aus westlichen und nördlichen Richtungen verfrachtet. Der Neuschnee fällt auf eine ungünstig geschichtete Schneedecke. Inner- und unterhalb älterer Triebschneeansammlungen finden sich störanfällige Zwischenschichten, stellenweise auch im Bereich eines dünnen Harschdeckels. Außerdem sind in der Höhe bodennah Schichten aus kantigen Kristallen erhalten geblieben. Durch die enorme Auflast des Neuschnees können diese Schichten kollabieren. Die Schneedecke der mittleren Lagen ist feucht, in tieferen Lagen ist sie nass. Mit ansteigender Schneefallgrenze und Regen in mittleren Lagen verliert sie weiter an Festigkeit."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24",
-     "bulletinPhotos": [
-      {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/WerdenfelserAlpen-2026-12-23-lolaSnowProfile-3c4669a0-6e96-4b0d-8a9d-bffc8ccb3811.jpg",
-       "copyright": "A. Ostler",
-       "date": "2026-12-23",
-       "microRegionId": "DE-BY-30",
-       "locationName": "Dünne Eislamelle, Dammkar, 1800 m N"
-      },
-      {
-       "url": "https://www.lola-kronos.info/api/lolaImages/image/thumb/3000/SNOBS-2026-12-22-lolaSimpleObservation-98e9c5ca-d1ed-4e1f-b86b-06d8230d5634.jpeg",
-       "copyright": "N. Albrecht",
-       "date": "2026-12-22",
-       "microRegionId": "DE-BY-12",
-       "locationName": "Fellhorn, 1800 m"
-      }
-     ]
+     "mainDate": "2026-12-25"
     },
     "GEOSPHERE": {
      "mountainExpositions": [
@@ -170,32 +156,32 @@
        "validTimePeriod": "all_day",
        "mountainExpositionAspects": {
         "top": {
+         "E": "high",
+         "N": "high",
+         "NE": "high",
+         "NW": "high",
+         "S": "high",
+         "SE": "high",
+         "SW": "high",
+         "W": "high"
+        },
+        "middle": {},
+        "bottom": {
          "E": "considerable",
          "N": "considerable",
          "NE": "considerable",
          "NW": "considerable",
          "S": "considerable",
          "SE": "considerable",
-         "SW": "moderate",
-         "W": "moderate"
-        },
-        "middle": {},
-        "bottom": {
-         "E": "moderate",
-         "N": "moderate",
-         "NE": "moderate",
-         "NW": "moderate",
-         "S": "moderate",
-         "SE": "moderate",
-         "SW": "moderate",
-         "W": "moderate"
+         "SW": "considerable",
+         "W": "considerable"
         }
        },
-       "elevationLow": "treeline"
+       "elevationLow": "1600"
       }
      ],
      "additionalSnowlines": {
-      "south": 1300
+      "south": 1100
      }
     },
     "LWD_Tyrol": {
@@ -214,15 +200,15 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Light, powdery snow: Cracks in the tracks indicate danger.",
-      "comment": "The avalanche risk is considerable above the tree line, stretching from the north-west through the east to the south; elsewhere, it is moderate.\nFresh drift snow is the main problem. Individual winter sports enthusiasts can very easily trigger drift snow as a slab avalanche on steep terrain close to ridges, as well as in gullies and hollows. Slab avalanches can reach medium size.\nIn addition, the risk of wet snow avalanches will increase below 1,500 m as the morning progresses. Loose snow avalanches will then start spontaneously on very steep terrain, particularly in forest clearings and sparse woodland. On steep slopes with a smooth surface that have not yet been cleared of snow, gliding snow avalanches are increasingly sliding down the ground. Wet avalanches usually remain small."
+      "highlights": "Large avalanches are expected; caution is also advised in flatter terrain below avalanche catchment areas.",
+      "comment": "The avalanche risk is high above 1,600 metres and considerable below that.\nLarge amounts of fresh snow are the main problem. Snow slab and loose snow avalanches can even start spontaneously. Avalanches can become large, particularly on slopes with heavy accumulations of fresh snow on east- and south-facing aspects, and where deep-seated weak layers are disturbed. Such weak layers are found primarily on the shaded sides of slopes at higher altitudes.\nIn addition, the risk of wet-snow avalanches increases in mid-altitude areas as the morning progresses. Numerous loose-snow avalanches then start spontaneously on very steep terrain. On steep slopes with a smooth surface that have not yet been cleared of snow, gliding snow avalanches are increasingly sliding along the ground. Wet avalanches reach medium size.\nExposed transport routes may be at risk."
      },
      "snowpackStructure": {
-      "comment": "At higher altitudes, snow is blown by strong westerly winds and settles on an unfavourable snow surface. This consists widely of large, angular crystals and represents a critical weak layer within the snowpack. In addition, unstable intermediate layers are found within and beneath older drifts of wind-blown snow, and in places also beneath a thin crust of hard-packed snow. At higher altitudes, layers of angular crystals have remained near the ground, but these can hardly be disturbed any longer. The snowpack at medium altitudes is damp and is becoming increasingly wet as the snow line rises. It is therefore losing its strength."
+      "comment": "With the main focus on Berchtesgaden, up to one metre of fresh snow is expected at higher altitudes by Friday evening. This will be driven by strong winds from westerly and northerly directions. The fresh snow is falling onto an unfavourably layered snowpack. Within and beneath older drifts of wind-blown snow, there are unstable intermediate layers, in places also in the vicinity of a thin crust of hard-packed snow. Furthermore, layers of angular crystals have remained near the ground at higher altitudes. Due to the enormous weight of the fresh snow, these layers may collapse. The snowpack at medium altitudes is damp; at lower altitudes, it is wet. As the snow line rises and rain falls at medium altitudes, the snowpack continues to lose its strength."
      },
      "tendency": [
       {
-       "highlights": "With heavy rainfall, the risk of avalanches continues to rise."
+       "highlights": "Once the period of precipitation has ended, the risk of avalanches will decrease."
       }
      ],
      "regions": {

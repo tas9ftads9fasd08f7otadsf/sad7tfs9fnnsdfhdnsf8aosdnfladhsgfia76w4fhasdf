@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-06-16",
  "languages": [
   "de",
@@ -32,52 +32,36 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "4ba367f1-ef19-4607-b797-0c75c87f0b83",
+   "bulletinID": "bf0977e6-7ca3-47aa-94d0-47fba9689704",
    "lang": "de",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
-    {
-     "regionID": "AT-06-12",
-     "name": "Mürztaler Alpen"
-    },
-    {
-     "regionID": "AT-06-13-01",
-     "name": "Fischbacher Alpen Ost"
-    },
-    {
-     "regionID": "AT-06-13-02",
-     "name": "Steirisches Wechselgebiet"
-    },
-    {
-     "regionID": "AT-06-15-01",
-     "name": "Stub- und Gleinalpe"
-    },
     {
      "regionID": "AT-06-16",
      "name": "Koralpe Ost"
@@ -94,9 +78,14 @@
      "problemType": "wind_slab",
      "aspects": [
       "SE",
+      "SW",
       "NE",
+      "S",
       "E"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "low",
      "customData": {
@@ -108,27 +97,27 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
-     "highlights": "Neuschnee und stürmischer Nordwestwind lassen die Lawinengefahr in den Nordalpen und in den Niederen Tauern ansteigen! In den südlichen Gebirgsgruppen (vom Wechsel bis zur Koralpe) wird mit keinem Anstieg der Lawinengefahr gerechnet."
+     "highlights": "Die Lawinengefahr bleibt auch in den kommenden Tagen gering. Die Triebschneelinsen können sich aber mit der Erwärmung setzen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Wenig Schnee - vereinzelte Gefahrenstellen beachten.",
-    "comment": "Die Lawinengefahr ist gering, trotzdem besteht die Gefahr von kleinen Schneebrettlawinen. Dies vor allem in steilen Bereichen mit mehr Schnee, in steilen Rinnen und Mulden sowie im kammnahen Bereich. Triebschneelinsen sind durch einen Tourengeher auslösbar."
+    "highlights": "Frische Triebschneelinsen beachten.",
+    "comment": "Die Lawinengefahr ist gering, trotzdem können durch Neuschnee und Wind frische Triebschneelinsen entstehen. Vor allem in südlichen und östlichen Expositionen mit mehr Schnee, in steilen Rinnen und Mulden sowie im kammnahen Bereich besteht die Gefahr von kleinen Schneebrettlawinen, welche durch einen Tourengeher leicht ausgelöst werden können."
    },
    "snowpackStructure": {
-    "comment": "Die meist dünne Schneedecke ist feucht oder nass. In höheren Lagen hat sich durch die nächtliche Abkühlung oberflächlich ein Harschdeckel gebildet. Am Donnerstag fallen oberhalb von 1000 m Seehöhe wenige Zentimeter Neuschnee, der durch starken Wind verfrachtet wird."
+    "comment": "Die meist dünne Schneedecke ist feucht oder nass. In höheren Lagen hat sich durch die nächtliche Abkühlung oberflächlich ein Harschdeckel gebildet. In der Christnacht fallen oberhalb von 1000 m Seehöhe wenige Zentimeter Neuschnee, der durch starken Wind verfrachtet werden."
    },
    "weatherForecast": {
-    "comment": "Mit einer stürmischen Nordwestströmung bestimmt das Wetter in der Steiermark. Entlang des Randgebirges fällt wenig Niederschlag, entlang der Koralpe lässt sich vielleicht sogar kurz die Sonne blicken. Die Temperaturen liegen in 1500 m Höhe bei etwa -1 Grad, in 2000 m Höhe um -4 Grad."
+    "comment": "Am Heiligabend und in der Nacht auf den Christtag schneit es im Norden anhaltend stark, auf der Koralm fallen aber maximal 10 cm. Am Freitag wird der Niederschlag auf der Koralm rasch nachlassen bzw. abklingen. Der Höhenwind weht stürmisch aus West bis Nordwest, in 2000 m Höhe hat es um -3 Grad, in 1500 m Höhe um 0 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24"
+     "mainDate": "2026-12-25"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -146,50 +135,42 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Little snow – be aware of isolated hazardous areas.",
-      "comment": "The avalanche risk is low, but there is still a risk of small snow slab avalanches. This is particularly the case in steep areas with deeper snow, in steep gullies and hollows, and near ridges. Drift snow patches can be triggered by a ski tourer."
+      "highlights": "Look out for fresh shoots.",
+      "comment": "The avalanche risk is low; however, fresh drifts may form due to new snow and wind. Particularly on south- and east-facing slopes with deeper snow, in steep gullies and hollows, and near ridges, there is a risk of small snow slab avalanches, which can easily be triggered by a ski tourer."
      },
      "snowpackStructure": {
-      "comment": "The snow cover, which is mostly thin, is damp or wet. At higher altitudes, a crust has formed on the surface due to the night-time cooling. On Thursday, a few centimetres of fresh snow will fall above 1,000 metres above sea level, which will be blown about by strong winds."
+      "comment": "The snow cover, which is mostly thin, is damp or wet. At higher altitudes, a crust has formed on the surface due to the night-time cooling. On Christmas Eve, a few centimetres of fresh snow will fall above 1,000 metres above sea level, which will be blown about by strong winds."
      },
      "weatherForecast": {
-      "comment": "A stormy north-westerly flow is dictating the weather in Styria. There will be little rainfall along the foothills, and the sun may even make a brief appearance along the Koralpe. Temperatures will be around -1 degree at an altitude of 1,500 metres and around -4 degrees at 2,000 metres."
+      "comment": "On Christmas Eve and during the night leading into Christmas Day, there will be persistent heavy snowfall in the north, though no more than 10 cm will fall on the Koralm. On Friday, the snowfall on the Koralm will rapidly ease off or come to a halt. The wind at higher altitudes will be stormy, blowing from the west to north-west; at an altitude of 2,000 metres, the temperature will be around -3 degrees, and at 1,500 metres around 0 degrees."
      },
      "tendency": [
       {
-       "highlights": "Fresh snow and a stormy north-westerly wind are causing the avalanche risk to rise in the Northern Alps and the Niedere Tauern! In the southern mountain ranges (from the Wechsel to the Koralpe), no increase in avalanche risk is expected."
+       "highlights": "The risk of avalanches will remain low over the coming days. However, the drifts of wind-blown snow may settle as temperatures rise."
       }
      ],
      "regions": {
-      "AT-06-13-01": "Eastern Fischbach Alps",
-      "AT-06-12": "Mürztal Alps",
-      "AT-06-16": "Koralpe East",
-      "AT-06-15-01": "Stub and Gleinalpe",
-      "AT-06-13-02": "Styrian Wechsel Area"
+      "AT-06-16": "Koralpe East"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Neve scarsa – prestare attenzione ai punti di pericolo isolati.",
-      "comment": "Il pericolo di valanghe è basso, ma sussiste comunque il rischio di piccole valanghe da lastra di neve. Ciò vale soprattutto nei tratti ripidi con maggiore accumulo di neve, nei canaloni e nelle conche ripide, nonché in prossimità delle creste. Le lenti di neve trasportata dal vento possono essere provocate da uno sciatore escursionista."
+      "highlights": "Prestare attenzione alle lenti di neve fresca sui rami.",
+      "comment": "Il pericolo di valanghe è basso, tuttavia la neve fresca e il vento possono causare la formazione di nuove lenti di neve trasportata dal vento. Soprattutto sulle esposizioni a sud e a est con maggiore accumulo di neve, nei canaloni e nelle conche ripide, nonché in prossimità delle creste, sussiste il pericolo di piccole valanghe a lastra, che possono essere facilmente provocate da uno scialpinista."
      },
      "snowpackStructure": {
-      "comment": "Il manto nevoso, per lo più sottile, è umido o bagnato. Alle quote più elevate, a causa del raffreddamento notturno, si è formata in superficie una crosta. Giovedì, al di sopra dei 1000 m s.l.m. cadranno pochi centimetri di neve fresca, che verrà spostata dal vento forte."
+      "comment": "Il manto nevoso, per lo più sottile, è umido o bagnato. Alle quote più elevate, a causa del raffreddamento notturno, si è formata in superficie una crosta. La notte di Natale, al di sopra dei 1000 m s.l.m., cadranno pochi centimetri di neve fresca, che verrà spostata dal vento forte."
      },
      "weatherForecast": {
-      "comment": "Il tempo in Stiria è determinato da una corrente tempestosa proveniente da nord-ovest. Lungo le catene montuose periferiche le precipitazioni saranno scarse, mentre lungo la Koralpe potrebbe persino spuntare brevemente il sole. Le temperature si attestano a circa -1 grado a 1500 m di altitudine e intorno a -4 gradi a 2000 m."
+      "comment": "La vigilia di Natale e nella notte tra la vigilia e il giorno di Natale nevicherà intensamente e in modo persistente al nord, ma sulla Koralm si registreranno al massimo 10 cm di neve. Venerdì le precipitazioni sulla Koralm diminuiranno rapidamente fino a cessare del tutto. Il vento in quota soffierà impetuoso da ovest a nord-ovest; a 2000 m di altitudine la temperatura sarà di circa -3 gradi, mentre a 1500 m sarà di circa 0 gradi."
      },
      "tendency": [
       {
-       "highlights": "La neve fresca e il forte vento da nord-ovest fanno aumentare il pericolo di valanghe nelle Alpi settentrionali e nei Tauern inferiori! Nei gruppi montuosi meridionali (dal Wechsel alla Koralpe) non si prevede alcun aumento del pericolo di valanghe."
+       "highlights": "Il pericolo di valanghe rimarrà basso anche nei prossimi giorni. Tuttavia, con l’aumento delle temperature, le lenti di neve trasportata dal vento potrebbero assestarsi."
       }
      ],
      "regions": {
-      "AT-06-13-01": "Eastern Fischbach Alps",
-      "AT-06-12": "Alpi di Mürztal",
-      "AT-06-16": "Koralpe orientale",
-      "AT-06-15-01": "Stub- e Gleinalpe",
-      "AT-06-13-02": "Styrian Wechsel Area"
+      "AT-06-16": "Koralpe orientale"
      }
     }
    }

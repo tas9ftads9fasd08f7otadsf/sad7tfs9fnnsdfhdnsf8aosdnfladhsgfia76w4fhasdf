@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "SK-06",
  "languages": [
   "en",
@@ -44,18 +44,30 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "fb407eb1-878a-47b5-85b0-ea039477bd1b",
+   "bulletinID": "f34b338d-359a-4562-bb94-e1c878390958",
    "lang": "sk",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T23:00:00Z",
-    "endTime": "2026-12-24T23:00:00Z"
+    "startTime": "2026-12-24T23:00:00Z",
+    "endTime": "2026-12-25T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "SK-04",
-     "name": "Nízke Tatry - východ"
+     "regionID": "SK-01",
+     "name": "Vysoké Tatry - východ"
+    },
+    {
+     "regionID": "SK-02",
+     "name": "Vysoké Tatry - západ"
+    },
+    {
+     "regionID": "SK-03",
+     "name": "Západné Tatry"
+    },
+    {
+     "regionID": "SK-05",
+     "name": "Nízke Tatry - západ"
     },
     {
      "regionID": "SK-06",
@@ -72,7 +84,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "treeline"
      }
@@ -86,7 +98,20 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wet_snow",
+     "problemType": "drifting_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "SE",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "problemType": "new_snow",
      "aspects": [
       "N",
       "S",
@@ -104,15 +129,15 @@
    ],
    "tendency": [
     {
-     "comment": "zotrvalá\n\nfk"
+     "comment": "mierne stúpajúca\n\nfk"
     }
    ],
    "avalancheActivity": {
-    "highlights": "Mierne sa ochladilo, prevláda relatívne stabilná situácia.",
-    "comment": "Problematické ostávajú len ojedinelé miesta s previatym novým snehom v najvyšších polohách. Uvoľnie menších lavín je možné najmä pri veľkom dodatočnom zaťažení. Spontánne lavíny sa neočakávajú."
+    "highlights": "Pozor na formujúce sa snehové dosky a preveje v dôsledku sneženia a silného vetra!",
+    "comment": "Mierne ochladenie a sneženie ktoré trvá už 3-4 dni vytvorilo vo vysokých polohách (nad pásmom lesa) MIERNE lavínové nebezpečenstvo. 2. stupeň. Sneženie bolo sprevádzané silným vetrom, ktorý nový sneh previeva na záveterné miesta - do žľabov, múld a pod skalné steny, kde sa vytvárajú menej stabilné snehové dosky, vankúše a preveje. Uvoľnenie lavíny je tu možné najmä pri veľkom dodatočnom zaťažení."
    },
    "snowpackStructure": {
-    "comment": "Vplyvom ochladenia snehová pokrývka stvrdla a stabilizovala sa. V najvyšších polohách pripadlo za posledné 2 dni 5 až 15 cm nového snehu. Súvislá snehová pokrývka sa vyskytuje približne od nadmorskej výšky 1100 m."
+    "comment": "V dôsledku ochladenia sa mokrá snehová pokrývka stabilizovala, no na jej povrchu pomaly pribúda nový sneh. Hranica sneženia sa za posledné 4 dni znižovala z 1900 m (pondelok) , na 1500 m (utorok) , v stredu a štvrtok až ku 800 m n.m. Celkovo tak v najvyšších polohách pripadlo 10 až 30 cm nového snehu. Predchádzajúce oteplenie znamenalo výrazný ubýtok celkovej výšky snehu. Na horách je od 25 do 100 cm snehu, najviac v oblasti Západných Tatier."
    },
    "source": {
     "provider": {
@@ -128,21 +153,24 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "It has cooled off slightly, and conditions remain relatively stable.",
-      "comment": "Only isolated areas with wind-drifted fresh snow at the highest elevations remain problematic. Small avalanches may be triggered, particularly under heavy additional loads. Spontaneous avalanches are not expected."
+      "highlights": "Watch out for snow slabs and snow drifts forming as a result of snowfall and strong winds!",
+      "comment": "A slight drop in temperature and snowfall that has been ongoing for 3–4 days has created a MODERATE avalanche danger in high-altitude areas (above the tree line). Level 2. The snowfall was accompanied by strong winds, which are blowing the fresh snow into leeward areas—such as gullies, hollows, and beneath rock faces—where less stable snow slabs, pillows, and drifts are forming. Avalanches may be triggered here, particularly under significant additional loading."
      },
      "snowpackStructure": {
-      "comment": "Due to the drop in temperature, the snowpack has hardened and stabilized. At the highest elevations, 5 to 15 cm of new snow has fallen over the past two days. A continuous snowpack is present at elevations of approximately 1,100 meters and above."
+      "comment": "As a result of the cooling, the wet snowpack has stabilized, but new snow is slowly accumulating on its surface. The snow line has been dropping over the past 4 days, from 1,900 m (Monday) to 1,500 m (Tuesday), and on Wednesday and Thursday down to 800 m above sea level. Overall, 10 to 30 cm of new snow has fallen at the highest elevations. The previous warming trend resulted in a significant decrease in the total snow depth. There is 25 to 100 cm of snow in the mountains, with the most in the Western Tatras."
      },
      "tendency": [
       {
-       "comment": "persistent\n\nfk"
+       "comment": "slightly rising\n\nfk"
       }
      ],
      "regions": {
+      "SK-01": "Vysoké Tatry - východ",
+      "SK-02": "Vysoké Tatry - západ",
       "SK-07": "Krivánska Malá Fatra",
       "SK-08": "Lúčanská Malá Fatra",
-      "SK-04": "Nízke Tatry - východ",
+      "SK-03": "Západné Tatry",
+      "SK-05": "Nízke Tatry - západ",
       "SK-06": "Veľká Fatra"
      }
     }

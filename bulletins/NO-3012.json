@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "NO-3012",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,72 @@
    }
   },
   {
-   "bulletinID": "nve-475057",
-   "publicationTime": "2026-12-23T14:36:34Z",
+   "bulletinID": "nve-475125",
+   "publicationTime": "2026-12-24T14:29:48Z",
    "validTime": {
     "startTime": "2026-12-24T23:00:00Z",
     "endTime": "2026-12-25T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Litt nedbør som snø i i høyden kan gi enkelte ferske fokksnøflak. Klarvær dagen før kan ha gitt svake lag i snøoverflaten som nysnøen legger seg over. På grunn av lite nysnø ventes eventuelle skred å bli små.",
+   "highlights": "Vær forsiktig på steder der vinden binder nysnøen til flak. Husk at også små skred kan få store konsekvenser nært terrengfeller.",
+   "regions": [
+    {
+     "regionID": "NO-3012",
+     "name": "Sør-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det ventes noe nedbør som nysnø over mildværsgrensen som går opp mot ca 500 moh om kvelden. På steder der vinden binder nysnøen til flak kan det være lett å løse ut skred. På grunn av beskjedne mengder nysnø ventes det at skredene blir små. Vær likevel særlig forsiktig i nærheten av terrengfeller, der selv små skred kan få alvorlige konsekvenser."
+   },
+   "snowpackStructure": {
+    "comment": "Det er lite eller ingen snø i lavlandet, særlig ut mot kysten. I indre deler av regionen og høyere i terrenget er det generelt mer snø. Mandag og tirsdag kom det et dryss med nysnø. Vedvarende vind fra sørlig retning har ført til at snøen i fjellet har samlet seg i nordvendte leområder og i forsenkninger i terrenget.\n\nOver 700 moh finnes det trolig et svakt lag i forbindelse med skarelag. Det kan ikke utelukkes at det er mulig å løse ut skred på dette der det er flak over laget. Det er få observasjoner fra høyfjellet den siste tiden, så det er en viss usikkerhet rundt laget."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be cautious in areas where the wind has formed slabs of new snow. Keep in mind that even small avalanches can have serious consequences near terrain traps.",
+     "avalancheActivity": {
+      "comment": "Det ventes noe nedbør som nysnø over mildværsgrensen som går opp mot ca 500 moh om kvelden. På steder der vinden binder nysnøen til flak kan det være lett å løse ut skred. På grunn av beskjedne mengder nysnø ventes det at skredene blir små. Vær likevel særlig forsiktig i nærheten av terrengfeller, der selv små skred kan få alvorlige konsekvenser."
+     },
+     "snowpackStructure": {
+      "comment": "Det er lite eller ingen snø i lavlandet, særlig ut mot kysten. I indre deler av regionen og høyere i terrenget er det generelt mer snø. Mandag og tirsdag kom det et dryss med nysnø. Vedvarende vind fra sørlig retning har ført til at snøen i fjellet har samlet seg i nordvendte leområder og i forsenkninger i terrenget.\n\nOver 700 moh finnes det trolig et svakt lag i forbindelse med skarelag. Det kan ikke utelukkes at det er mulig å løse ut skred på dette der det er flak over laget. Det er få observasjoner fra høyfjellet den siste tiden, så det er en viss usikkerhet rundt laget."
+     },
+     "regions": {
+      "NO-3012": "Sør-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475188",
+   "publicationTime": "2026-12-24T14:29:48Z",
+   "validTime": {
+    "startTime": "2026-12-25T23:00:00Z",
+    "endTime": "2026-12-26T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det kan være lett å løse ut små skred der vinden binder nysnøen til flak. Husk at også små skred kan få store konsekvenser i nærheten av terrengfeller.",
    "regions": [
     {
      "regionID": "NO-3012",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Light snowfall at higher elevations may form fresh wind slabs. Clear weather the previous day may have created weak layers beneath the new snow. Any avalanches are expected to be small due to limited snowfall.",
+     "highlights": "Light snowfall at higher elevations will form fresh wind slabs. Keep in mind that even small avalanches can have serious consequences near terrain traps.",
      "regions": {
       "NO-3012": "Sør-Troms"
      }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-06-03",
  "languages": [
   "de",
@@ -32,35 +32,36 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "52f98bc2-d013-4fa1-b11b-a504c271abf9",
+   "bulletinID": "e968ef92-19c5-4ef5-b065-f6ee36ef17b8",
    "lang": "de",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
+   "highlights": "Aus steilem Gelände sind spontane, mittelgroße bis große Lawinen zu erwarten.",
    "regions": [
     {
      "regionID": "AT-06-01",
@@ -89,70 +90,25 @@
     {
      "regionID": "AT-06-06",
      "name": "Rottenmanner Tauern"
-    },
-    {
-     "regionID": "AT-06-07-01",
-     "name": " Wölzer Tauern Süd"
-    },
-    {
-     "regionID": "AT-06-08-01",
-     "name": "Triebener Tauern"
-    },
-    {
-     "regionID": "AT-06-09",
-     "name": "Eisenerzer Alpen"
-    },
-    {
-     "regionID": "AT-06-10-01",
-     "name": "Steirische Ybbstaler Alpen"
-    },
-    {
-     "regionID": "AT-06-10-02",
-     "name": "Hochschwabgebiet"
-    },
-    {
-     "regionID": "AT-06-11",
-     "name": "Mürzsteger Alpen"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "upperBound": "1500"
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "high",
      "elevation": {
-      "lowerBound": "1500"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "SE",
-      "N",
-      "SW",
-      "NE",
-      "S",
-      "E"
-     ],
-     "elevation": {
-      "lowerBound": "1500"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
     {
      "problemType": "new_snow",
      "aspects": [
@@ -165,38 +121,64 @@
       "S",
       "E"
      ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "moderate",
+     "dangerRatingValue": "high",
      "customData": {
       "ALBINA": {
-       "avalancheType": "loose"
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "NW",
+      "SE",
+      "N",
+      "SW",
+      "NE",
+      "S",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "high",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
-     "highlights": "Neuschnee und stürmischer Nordwestwind lassen die Lawinengefahr in den Nordalpen und in den Niederen Tauern ansteigen!"
+     "highlights": "Die Lawinengefahr sinkt am Wochenende nur langsam. Die spontane Lawinenaktivität geht zurück. Die großen Triebschneeansammlungen bleiben aber störanfällig. Weiterhin ist große Zurückhaltung erforderlich."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Große Neuschneemengen im Nordstau!",
-    "comment": "Neuschnee und Sturm haben die Lawinengefahr über 1500 m auf erheblich (Stufe 3) ansteigen lassen. Das Hauptproblem im Tourenbereich ist der frische Triebschnee, welcher bereits bei geringer Zusatzbelastung als Schneebrett als Große Lawine ausgelöst werden kann. Vorsicht sowohl im kammnahen als auch im kammfernen Gelände sowie in Einfahrtsbereichen von Rinnen und Mulden, hier liegen die Gefahrenstellen.\nWährend des Niederschlagsereignisses werden spontane Lawinen aus Fels- und Schrofengelände erwartet. Je länger das Niederschlagsereignis mit den intensiven Schneefällen andauert, desto wahrscheinlicher sind dann auch spontane Schneebretter aus den Hochlagen."
+    "highlights": "Große Neuschneemengen in Kombination mit starkem Wind führen zu einer gefährlichen Lawinensituation.",
+    "comment": "Große Mengen an Neuschnee und starker bis stürmischer Wind lassen die Lawinengefahr oberhalb von 1800 m auf groß (Stufe 4) ansteigen. Schneebrett- und Lockerschneelawinen können sehr leicht ausgelöst werden oder sich spontan lösen, speziell aus steilem Fels- und Schrofengelände. Lawinen können groß werden.\nZahlreiche Gefahrenstellen befinden sich in Hängen aller Expositionen, sie sind schwer erkennbar. Gefahrenstellen treten sowohl im kammnahen als auch im kammfernen Gelände auf. Aufgrund der starken Schneeverfrachtung sind auch Waldschneisen betroffen. Risse in der Schneedecke und Wummgeräusche können auf die Gefahr hinweisen. Fernauslösungen sind möglich."
    },
    "snowpackStructure": {
-    "comment": "Der Neu- bzw. Triebschnee (je nach Region zwischen 30 und 60 cm) lagert sich auf einer harten bzw. feuchten Schneedecke ab. Die Verbindung des Neu- bzw. Triebschnees wird nicht gut sein. Die Verfrachtungen können bis unter Waldgrenze auftreten. In den mittleren Lagen ist der Schnee feucht bzw. nass."
+    "comment": "Bis Freitagabend fallen verbreitet 40 bis 80 cm Neuschnee. In den Staulagen am Dachstein und im Toten Gebirge sind es teils mehr als 100 cm. Der Neuschnee wird durch den starken, in Kammlagen stürmischen Wind stark verfrachtet. Verfrachtungen können bis unter die Waldgrenze auftreten. Die Verbindung von Neu- und Triebschnee mit der Altschneedecke ist sehr schlecht. Unter dem Neu- oder Triebschneepaket befindet sich verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen, teilweise auch Oberflächenreif.\nAufgrund des Regeneintrags ist die Schneedecke in tiefen Lagen feucht bzw. nass und kann am Boden abgleiten."
    },
    "weatherForecast": {
-    "comment": "Eine stürmische Nordwestströmung bringt Neuschnee und Sturm. Es schneit es bei einer stark schwankenden Schneefallgrenze zwischen 800 und 1300 m Höhe. Die größten Neuschneemengen werden in den Schladminger Tauern, in den nördlichen Wölzer Tauern und im Toten Gebirge erwartet. Aber auch in den übrigen nördlichen Gebirgsgruppen fällt viel Schnee. Die Temperaturen liegen in 1500 m Höhe bei etwa -1 Grad, in 2000 m Höhe um -4 Grad. Der Wind weht stark bis stürmisch aus Nordwest. Am Christtag ist mit weiteren intensiven Neuschneefällen im Nordstau zu rechnen. Die Schneefallgrenze steigt jedoch an und liegt bei ca. 1500 m. Der Wind bleibt stürmisch!"
+    "comment": "Am Heiligabend und in der Nacht auf den Christtag schneit es im Norden anhaltend stark. Dazu weht stürmischer Wind aus West bis Nord. Die Schneefallgrenze pendelt zwischen 800 und 1400 m und steigt am Freitag an. Von den Schladminger Tauern, dem Dachsteingebiet bis zum Toten Gebirge können oberhalb von 1800 m mehr als 100 cm Neuschnee innerhalb von 24 h fallen. Am Freitag regnet und schneit es weiterhin kräftig. Dabei steigt die Schneefallgrenze allmählich gegen 1500 m an. Der Höhenwind weht stürmisch aus West bis Nordwest, in 2000 m Höhe hat es um -3 Grad, in 1500 m Höhe um 0 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24"
+     "mainDate": "2026-12-25"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -213,67 +195,57 @@
    },
    "translations": {
     "en": {
+     "highlights": "Spontaneous, medium-sized to large avalanches are expected on steep terrain.",
      "avalancheActivity": {
-      "highlights": "Heavy fresh snowfall in the northern wind-sheltered areas!",
-      "comment": "Fresh snow and stormy weather have caused the avalanche risk above 1,500 metres to rise to ‘considerable’ (Level 3). The main problem in touring areas is the fresh drift snow, which can be triggered as a large avalanche – in the form of a snow slab – even with a minimal additional load. Exercise caution both in terrain close to and away from ridges, as well as in the entry zones of gullies and hollows, as these are the danger zones.\nDuring the snowfall event, spontaneous avalanches are expected from rocky and scree terrain. The longer the snowfall event with heavy snow continues, the more likely spontaneous snow slabs are to form at high altitudes."
+      "highlights": "Large amounts of fresh snow, combined with strong winds, are creating a dangerous avalanche situation.",
+      "comment": "Heavy fresh snowfall and strong to gale-force winds are causing the avalanche risk above 1,800 metres to rise to high (Level 4). Snow slab and loose snow avalanches can be triggered very easily or may start spontaneously, particularly from steep rocky and scree terrain. Avalanches can be large.\nNumerous hazardous areas are present on slopes of all aspects; they are difficult to spot. Hazardous areas occur both in terrain close to the ridge and further away from it. Due to the heavy accumulation of snow, forest clearings are also affected. Cracks in the snowpack and rumbling noises may indicate the danger. Avalanches can be triggered from a distance."
      },
      "snowpackStructure": {
-      "comment": "The fresh or drifted snow (between 30 and 60 cm, depending on the region) is settling on a hard or damp snowpack. The fresh or drifted snow will not bond well with the underlying snow. Snow drifts may occur down to just below the tree line. At mid-altitudes, the snow is damp or wet."
+      "comment": "By Friday evening, 40 to 80 cm of fresh snow will have fallen across a wide area. In the wind-drift areas on the Dachstein and in the Totes Gebirge, the depth will in some places exceed 100 cm. The fresh snow is being heavily drifted by strong winds, which are stormy on ridges. Drift can occur right down to just below the tree line. The bond between the fresh and wind-blown snow and the existing snowpack is very poor. Beneath the layer of fresh or wind-blown snow, there is a pronounced weak layer consisting of angular crystals in many places, and in some cases surface hoar as well.\nDue to the infiltration of rain, the snowpack at low altitudes is damp or wet and may slide off the ground."
      },
      "weatherForecast": {
-      "comment": "A stormy north-westerly flow is bringing fresh snow and stormy conditions. It is snowing, with the snow line fluctuating widely between 800 and 1,300 metres. The heaviest snowfall is expected in the Schladminger Tauern, the northern Wölzer Tauern and the Toten Gebirge. However, there will also be heavy snowfall in the other northern mountain ranges. Temperatures will be around -1 degree at 1,500 metres and around -4 degrees at 2,000 metres. The wind will be strong to gale-force from the north-west. On Christmas Day, further heavy fresh snowfall is expected in the northern leeward areas. However, the snow line will rise to around 1,500 metres. The wind will remain stormy!"
+      "comment": "On Christmas Eve and during the night leading into Christmas Day, there will be persistent heavy snowfall in the north. This will be accompanied by gale-force winds from the west to the north. The snow line will fluctuate between 800 and 1,400 metres and will rise on Friday. From the Schladminger Tauern and the Dachstein region to the Totes Gebirge, more than 100 cm of fresh snow may fall within 24 hours at altitudes above 1,800 m. On Friday, heavy rain and snow will continue. The snow line will gradually rise to around 1,500 metres. Stormy winds will blow from the west to the north-west at higher altitudes; temperatures will be around -3 degrees at 2,000 metres and around 0 degrees at 1,500 metres."
      },
      "tendency": [
       {
-       "highlights": "Fresh snow and a stormy north-westerly wind are increasing the risk of avalanches in the Northern Alps and the Niedere Tauern!"
+       "highlights": "The avalanche risk will decrease only slowly over the weekend. Spontaneous avalanche activity is declining. However, the large drifts of wind-blown snow remain unstable. Great caution is still required."
       }
      ],
      "regions": {
-      "AT-06-09": "Eisenerzer Alps",
-      "AT-06-06": "Rottenmann Tauern",
-      "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-05": "Wölz Tauern North",
-      "AT-06-10-02": "Hochschwab Mountains",
-      "AT-06-03": "Ennstal Alps",
       "AT-06-02": "Totes Gebirge South",
       "AT-06-01": "Dachstein Mountains",
-      "AT-06-11": "Mürzsteg Alps",
-      "AT-06-07-01": "Southern Wölz Tauern",
-      "AT-06-08-01": "Triebener Tauern",
       "AT-06-04-01": "Schladming Tauern North",
-      "AT-06-04-02": "Schladming Tauern South"
+      "AT-06-06": "Rottenmann Tauern",
+      "AT-06-05": "Wölz Tauern North",
+      "AT-06-04-02": "Schladming Tauern South",
+      "AT-06-03": "Ennstal Alps"
      }
     },
     "it": {
+     "highlights": "Su terreni ripidi sono previste valanghe spontanee di dimensioni medio-grandi.",
      "avalancheActivity": {
-      "highlights": "Grandi quantità di neve fresca nella zona di accumulo a nord!",
-      "comment": "La neve fresca e la tempesta hanno fatto aumentare il pericolo di valanghe sopra i 1500 m a “considerevole” (livello 3). Il problema principale nelle zone di escursione è la neve fresca trasportata dal vento, che già con un carico aggiuntivo minimo può innescare una grande valanga sotto forma di lastrone. Si raccomanda cautela sia nei terreni vicini alla cresta che in quelli più lontani da essa, nonché nelle zone di ingresso di canaloni e conche: è qui che si trovano i punti di pericolo.\nDurante l’evento nevoso sono previste valanghe spontanee da terreni rocciosi e scoscesi. Più a lungo perdura l’evento nevoso con intense nevicate, maggiore è la probabilità che si verifichino valanghe spontanee dalle quote elevate."
+      "highlights": "Le abbondanti nevicate, unite al vento forte, determinano una situazione valanghiva pericolosa.",
+      "comment": "Le abbondanti nevicate e il vento forte o burrascoso fanno aumentare il pericolo di valanghe al di sopra dei 1800 m a “elevato” (livello 4). Le valanghe da lastra e da neve farinosa possono essere innescate molto facilmente o staccarsi spontaneamente, in particolare da terreni rocciosi e scoscesi. Le valanghe possono raggiungere grandi dimensioni.\nNumerosi punti pericolosi si trovano su pendii di tutte le esposizioni e sono difficili da individuare. I punti pericolosi si presentano sia in terreni vicini alla cresta che lontani da essa. A causa del forte accumulo di neve, sono interessate anche le radure boschive. Crepe nel manto nevoso e rumori sordi possono segnalare il pericolo. Sono possibili inneschi a distanza."
      },
      "snowpackStructure": {
-      "comment": "La neve fresca o la neve trasportata dal vento (tra i 30 e i 60 cm a seconda della regione) si deposita su un manto nevoso duro o umido. L’adesione della neve fresca o della neve trasportata dal vento non sarà buona. Si possono verificare accumuli di neve fino a sotto il limite del bosco. Alle quote medie la neve è umida o bagnata."
+      "comment": "Entro venerdì sera sono previste su vaste aree da 40 a 80 cm di neve fresca. Nelle zone di accumulo sul Dachstein e nel Toten Gebirge si superano in alcuni casi i 100 cm. La neve fresca viene fortemente spostata dal vento forte, che sulle creste raggiunge la forza di una tempesta. I fenomeni di spostamento della neve possono verificarsi fino al di sotto del limite del bosco. L’adesione della neve fresca e della neve trasportata dal vento al manto nevoso preesistente è molto scarsa. Sotto lo strato di neve fresca o trasportata dal vento si trova, su vaste aree, un marcato strato debole costituito da cristalli spigolosi, in alcuni casi anche da brina superficiale.\nA causa dell’apporto di pioggia, il manto nevoso a basse quote è umido o bagnato e può scivolare sul terreno."
      },
      "weatherForecast": {
-      "comment": "Una corrente tempestosa da nord-ovest porta neve fresca e tempesta. Nevica con un limite delle nevicate molto variabile tra gli 800 e i 1300 m di altitudine. Le maggiori quantità di neve fresca sono previste nei Tauern di Schladming, nei Tauern settentrionali di Wölz e nel Toten Gebirge. Ma anche negli altri gruppi montuosi settentrionali nevica abbondantemente. Le temperature si attestano a circa -1 grado a 1500 m di altitudine e intorno a -4 gradi a 2000 m. Il vento soffia forte o burrascoso da nord-ovest. Il giorno di Natale sono previste ulteriori intense nevicate nella zona a nord del versante. Il limite delle nevicate sale tuttavia e si attesta a circa 1500 m. Il vento rimane burrascoso!"
+      "comment": "La vigilia di Natale e nella notte tra la vigilia e il giorno di Natale, nel nord nevicherà intensamente e in modo persistente. A ciò si aggiungerà un vento tempestoso da ovest a nord. Il limite delle nevicate oscillerà tra gli 800 e i 1400 m e venerdì salirà. Dai Tauri di Schladming, alla zona del Dachstein fino al Toten Gebirge, al di sopra dei 1800 m potrebbero cadere più di 100 cm di neve fresca nell’arco di 24 ore. Venerdì continuerà a piovere e nevicare intensamente. Il limite delle nevicate salirà gradualmente fino a circa 1500 m. Il vento in quota soffierà tempestoso da ovest a nord-ovest; a 2000 m la temperatura sarà di circa -3 gradi, a 1500 m di circa 0 gradi."
      },
      "tendency": [
       {
-       "highlights": "La neve fresca e il forte vento da nord-ovest fanno aumentare il pericolo di valanghe nelle Alpi settentrionali e nei Bassi Tauri!"
+       "highlights": "Il pericolo di valanghe diminuirà solo lentamente nel fine settimana. L'attività valanghiva spontanea è in calo. Tuttavia, i grandi accumuli di neve trasportata dal vento rimangono instabili. È quindi necessario continuare a mantenere la massima cautela."
       }
      ],
      "regions": {
-      "AT-06-09": "Alpi dell'Eisenerz",
-      "AT-06-06": "Tauri di Rottenmann",
-      "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-05": "Tauri di Wölz settentrionali",
-      "AT-06-10-02": "Monti del Hochschwab",
-      "AT-06-03": "Alpi dell'Ennstal",
       "AT-06-02": "Totes Gebirge meridionali",
       "AT-06-01": "Monti del Dachstein",
-      "AT-06-11": "Alpi di Mürzsteg",
-      "AT-06-07-01": "Southern Wölz Tauern",
-      "AT-06-08-01": "Tauri di Trieben",
       "AT-06-04-01": "Tauri di Schladming settentrionali",
-      "AT-06-04-02": "Tauri di Schladming meridionali"
+      "AT-06-06": "Tauri di Rottenmann",
+      "AT-06-05": "Tauri di Wölz settentrionali",
+      "AT-06-04-02": "Tauri di Schladming meridionali",
+      "AT-06-03": "Alpi dell'Ennstal"
      }
     }
    }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "NO-3035",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,75 @@
    }
   },
   {
-   "bulletinID": "nve-475073",
-   "publicationTime": "2026-12-23T14:36:35Z",
+   "bulletinID": "nve-475140",
+   "publicationTime": "2026-12-24T14:29:51Z",
    "validTime": {
     "startTime": "2026-12-24T23:00:00Z",
     "endTime": "2026-12-25T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Lite snø i terrenget. Vær oppmerksom på at det er på steder det ligger nok sammenhengende snø til å ferdes, at det også er mulig å løse ut skred på et kantkornlag ved bakken.",
+   "highlights": "Generelt lite snø i terrenget. Vær varsom i bratte heng med myk våt snø. Det finnes også vedvarande svake lag i høyden.",
+   "regions": [
+    {
+     "regionID": "NO-3035",
+     "name": "Vest-Telemark"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det er mulig å finne skjermede leområder med sammenhengende snødekke, særlig i vestlige deler av regionen. Høye temperaturer og regn vil føre til at snøen blir våt. Små, våte løssnøskred kan være lette å løse ut. Det finnes også et svakt lag av kantkorn nær bakken som kan være mulig å påvirke enkelte steder.\n\nI områder med tynt snødekke, mye oppstikkende terreng og steiner er snøskredfaren generelt lavere."
+   },
+   "snowpackStructure": {
+    "comment": "Det har kommet 5-15 cm nysnø sist døgn. Men, det er fortsatt begrenset skiføre mange plasser i regionen. Rygger og vind-eksponert terreng er avblåst og det ligger sammenhengende snø i søkk og renner over tregrensa.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Generally thin snow cover in the terrain. Be cautious in steep slopes with soft, wet snow. Persistent weak layers are also present at higher elevations.",
+     "avalancheActivity": {
+      "comment": "Det er mulig å finne skjermede leområder med sammenhengende snødekke, særlig i vestlige deler av regionen. Høye temperaturer og regn vil føre til at snøen blir våt. Små, våte løssnøskred kan være lette å løse ut. Det finnes også et svakt lag av kantkorn nær bakken som kan være mulig å påvirke enkelte steder.\n\nI områder med tynt snødekke, mye oppstikkende terreng og steiner er snøskredfaren generelt lavere."
+     },
+     "snowpackStructure": {
+      "comment": "Det har kommet 5-15 cm nysnø sist døgn. Men, det er fortsatt begrenset skiføre mange plasser i regionen. Rygger og vind-eksponert terreng er avblåst og det ligger sammenhengende snø i søkk og renner over tregrensa.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare."
+     },
+     "regions": {
+      "NO-3035": "Vest-Telemark"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1) Remote triggering is possible."
+      },
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475171",
+   "publicationTime": "2026-12-24T14:29:51Z",
+   "validTime": {
+    "startTime": "2026-12-25T23:00:00Z",
+    "endTime": "2026-12-26T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Generelt lite snø i terrenget. Vær varsom i bratte heng med myk våt snø. Det finnes også vedvarande svake lag i høyden.",
    "regions": [
     {
      "regionID": "NO-3035",
@@ -135,7 +196,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Little snow and generally poor skiing conditions. However, where there is enough continuous snow cover for travel, avalanches may be triggered on a persistent weak layer of faceted snow near the ground.",
+     "highlights": "Generally thin snow cover in the terrain. Be cautious in steep slopes with soft, wet snow. Persistent weak layers are also present at higher elevations.",
      "regions": {
       "NO-3035": "Vest-Telemark"
      }

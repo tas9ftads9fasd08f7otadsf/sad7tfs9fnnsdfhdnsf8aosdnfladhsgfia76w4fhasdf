@@ -1,9 +1,207 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-06-14-01",
- "languages": [],
- "sources": [],
- "bulletins": []
+ "languages": [
+  "de",
+  "en",
+  "it"
+ ],
+ "sources": [
+  {
+   "id": "at-06-lwd-steiermark",
+   "name": "LWD Steiermark",
+   "provider": "LWD Steiermark",
+   "website": "https://www.lawine-steiermark.at",
+   "countries": [
+    "AT"
+   ],
+   "regions": [
+    "AT-06"
+   ],
+   "status": "ok",
+   "languages": [
+    "de",
+    "en",
+    "it"
+   ],
+   "documents": [
+    {
+     "language": "de",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "en",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 5
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "4c673294-d4f5-4cc7-a6c2-4da8f29e4f5c",
+   "lang": "de",
+   "publicationTime": "2026-12-24T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "AT-06-12",
+     "name": "Mürztaler Alpen"
+    },
+    {
+     "regionID": "AT-06-13-01",
+     "name": "Fischbacher Alpen Ost"
+    },
+    {
+     "regionID": "AT-06-13-02",
+     "name": "Steirisches Wechselgebiet"
+    },
+    {
+     "regionID": "AT-06-14-01",
+     "name": " Fischbacher Alpen West"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1200"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1200"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "SE",
+      "SW",
+      "NE",
+      "S",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "1200"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
+   "tendency": [
+    {
+     "tendencyType": "decreasing",
+     "validTime": {
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
+     },
+     "highlights": "Am Samstag wird es milder und es gibt kaum mehr Niederschlag. Die Lawinengefahr nimmt ab."
+    }
+   ],
+   "avalancheActivity": {
+    "highlights": "Stürmischer Wind und mäßige Lawinengefahr durch frischen Triebschnee!",
+    "comment": "Die Lawinengefahr ist oberhalb von 1200 m mäßig. Hier können durch einzelne Tourengeher frische Triebschneelinsen als kleinere Schneebrettlawinen ausgelöst werden. Durch den Regen oder Schneeregen sind unterhalb von 1200 m bei vorhandenen Schneereserven vereinzelt kleine, nasse Lockerschneerutsche nicht ausgeschlossen."
+   },
+   "snowpackStructure": {
+    "comment": "Die meist dünne Altschneedecke ist unterhalb von 1000 m mehrheitlich feucht oder nass. In höheren Lagen hat sich durch die nächtliche Abkühlung oberflächlich ein Harschdeckel gebildet. Bis Freitagabend fallen oberhalb von etwa 1200 m punktuell bis zu 30 cm Neuschnee, der durch starken Wind verfrachtet wird."
+   },
+   "weatherForecast": {
+    "comment": "Am Heiligabend und in der Nacht auf den Christtag schneit es mäßig, zeitweise stark. Die Schneefallgrenze pendelt zwischen 800 und 1200 m und steigt am Freitag auf 1400 m an. Von der Gleinalpe bis zu den Mürztaler Alpen und dem Hochwechsel kommen 10 bis 20 cm zusammen, im Bereich der Mürztaler Alpen sind bis zu 30 cm möglich. Am Freitag wird der Niederschlag im Tagesverlauf nachlassen und im Laufe des Abends abklingen. Der Höhenwind weht stürmisch aus West bis Nordwest, in 2000 m Höhe hat es um -3 Grad, in 1500 m Höhe um 0 Grad."
+   },
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-12-25"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": []
+    },
+    "RIKI": {
+     "sourceID": "at-06-lwd-steiermark"
+    }
+   },
+   "source": {
+    "provider": {
+     "name": "LWD Steiermark",
+     "website": "https://www.lawine-steiermark.at"
+    }
+   },
+   "translations": {
+    "en": {
+     "avalancheActivity": {
+      "highlights": "Gale-force winds and a moderate risk of avalanches due to fresh drift snow!",
+      "comment": "The avalanche risk is moderate above 1,200 metres. Here, individual ski tourers may trigger small snow slab avalanches from fresh drifts of snow. Due to rain or sleet, isolated small, wet loose-snow slides cannot be ruled out below 1,200 m where there are existing snow reserves."
+     },
+     "snowpackStructure": {
+      "comment": "The existing snow cover, which is generally thin, is mostly damp or wet below 1,000 metres. At higher altitudes, a crust has formed on the surface due to the night-time cooling. Up to 30 cm of fresh snow is expected in places above around 1,200 metres by Friday evening, which will be blown about by strong winds."
+     },
+     "weatherForecast": {
+      "comment": "On Christmas Eve and during the night leading into Christmas Day, there will be moderate snowfall, heavy at times. The snow line will fluctuate between 800 and 1,200 metres and rise to 1,400 metres on Friday. From the Gleinalpe to the Mürztal Alps and the Hochwechsel, 10 to 20 cm of snow is expected, with up to 30 cm possible in the Mürztal Alps area. On Friday, the precipitation will ease off during the day and come to a halt in the course of the evening. The high-altitude wind will be stormy, blowing from the west to north-west; at an altitude of 2,000 metres, the temperature will be around -3 degrees, and at 1,500 metres around 0 degrees."
+     },
+     "tendency": [
+      {
+       "highlights": "On Saturday, the weather will become milder and there will be hardly any more rain. The risk of avalanches will decrease."
+      }
+     ],
+     "regions": {
+      "AT-06-13-01": "Eastern Fischbach Alps",
+      "AT-06-14-01": "Western Fischbach Alps",
+      "AT-06-12": "Mürztal Alps",
+      "AT-06-13-02": "Styrian Wechsel Area"
+     }
+    },
+    "it": {
+     "avalancheActivity": {
+      "highlights": "Vento forte e pericolo moderato di valanghe a causa della neve fresca trasportata dal vento!",
+      "comment": "Il pericolo di valanghe è moderato al di sopra dei 1200 m. In questa zona, singoli escursionisti possono provocare piccole valanghe a lastra a partire da lenti di neve fresca trasportata dal vento. A causa della pioggia o del nevischio, al di sotto dei 1200 m, in presenza di riserve di neve, non si possono escludere sporadiche piccole scivolate di neve umida e soffice."
+     },
+     "snowpackStructure": {
+      "comment": "Il manto nevoso pregresso, per lo più sottile, è in gran parte umido o bagnato al di sotto dei 1000 m. A quote più elevate, il raffreddamento notturno ha determinato la formazione di una crosta superficiale. Fino a venerdì sera, al di sopra dei 1200 m circa, cadranno localmente fino a 30 cm di neve fresca, che verrà trasportata dal vento forte."
+     },
+     "weatherForecast": {
+      "comment": "La vigilia di Natale e nella notte tra la vigilia e il giorno di Natale nevicherà moderatamente, a tratti intensamente. Il limite delle nevicate oscillerà tra gli 800 e i 1200 m e venerdì salirà a 1400 m. Dalla Gleinalpe alle Alpi del Mürztal e all’Hochwechsel si accumuleranno dai 10 ai 20 cm di neve; nella zona delle Alpi del Mürztal sono possibili fino a 30 cm. Venerdì le precipitazioni diminuiranno nel corso della giornata per poi cessare nel corso della serata. Il vento in quota soffierà forte da ovest a nord-ovest; a 2000 m la temperatura sarà di circa -3 gradi, a 1500 m di circa 0 gradi."
+     },
+     "tendency": [
+      {
+       "highlights": "Sabato il clima sarà più mite e le precipitazioni saranno quasi assenti. Il pericolo di valanghe diminuirà."
+      }
+     ],
+     "regions": {
+      "AT-06-13-01": "Eastern Fischbach Alps",
+      "AT-06-14-01": "Western Fischbach Alps",
+      "AT-06-12": "Alpi di Mürztal",
+      "AT-06-13-02": "Styrian Wechsel Area"
+     }
+    }
+   }
+  }
+ ]
 }

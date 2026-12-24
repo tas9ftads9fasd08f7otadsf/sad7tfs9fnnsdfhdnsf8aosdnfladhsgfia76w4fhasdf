@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-05-01",
  "languages": [
   "de",
@@ -30,26 +30,26 @@
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "d1d0cde5-0c42-49de-b0c2-70e1fcc86307",
+   "bulletinID": "81e15b57-8bd4-4310-ace3-f0f56306ce89",
    "lang": "de",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -61,6 +61,16 @@
    "dangerRatings": [
     {
      "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -69,9 +79,11 @@
      "problemType": "wind_slab",
      "aspects": [
       "N",
+      "W",
       "NW",
       "E",
       "NE",
+      "SW",
       "SE",
       "S"
      ],
@@ -79,10 +91,10 @@
       "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "very_poor",
      "frequency": "some",
-     "avalancheSize": 1,
-     "dangerRatingValue": "moderate",
+     "avalancheSize": 2,
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -115,27 +127,27 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
-     "highlights": "Mit weiterem Neuschnee steigt die Lawinengefahr an."
+     "highlights": "Die Triebschneeansammlungen bleiben weiter störanfällig."
     }
    ],
    "avalancheActivity": {
     "highlights": "Frischer Triebschnee und langlebiges Altschneeproblem",
-    "comment": "Oberhalb der Waldgrenze können Schneebrettlawinen im frischen Triebschnee leicht ausgelöst werden. Gefahrenstellen befinden sich vor allem an Nordwest- über Nord- bis Südhängen. Lawinen bleiben meist klein. Gefahrenstellen befinden sich in Rinnen und Mulden, auch kammfern und schon ab dem Waldgrenzbereich.\nSchneebrettlawinen im Altschnee können oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen und am Übergang von wenig zu viel Schnee. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin."
+    "comment": "Oberhalb der Waldgrenze können Schneebrettlawinen im frischen Triebschnee leicht ausgelöst werden. Lawinen können mittlere Größe erreichen. Gefahrenstellen befinden sich in allen Expositionen, in Rinnen und Mulden, auch kammfern und schon ab dem Waldgrenzbereich. Sie können überschneit und damit schwer zu erkennen sein. Lawinen können in den Altschnee durchschlagen.\nSchneebrettlawinen im Altschnee können oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen und am Übergang von wenig zu viel Schnee. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin."
    },
    "snowpackStructure": {
-    "comment": "Mit dem Neuschnee und stürmischen Wind entstehen auch kammfern frische Triebschneeansammlungen, die auf einer noch lockeren Schneeoberfläche zu liegen kommen. Am Übergang zwischen lockerem Schnee und Altschnee befindet sich oft eine Regenkruste. Unter dem Neuschneepaket liegt verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen, teilweise auch aus Reif. Die Verbindung zwischen den Schichten in der Schneedecke ist schlecht. Die bodennahe Altschneedecke aus dem Herbst ist schwach aufgebaut.\nDurch den Regeneintrag ist die Schneedecke in tiefen Lagen feucht bzw. nass."
+    "comment": "Seit Donnerstag schneit es in den Bergen, bis Freitagabend kommen oberhalb von 1800 m in Summe 20 bis 40 cm Neuschnee zusammen. Mit dem Neuschnee und Wind entstehen frische Triebschneeansammlungen, die auf einer noch lockeren Schneeoberfläche zu liegen kommen. Am Übergang zwischen lockerem Schnee und Altschnee befindet sich oft eine Regenkruste. Unter dem Neuschneepaket liegt verbreitet eine ausgeprägte Schwachschicht aus kantigen Kristallen, teilweise auch aus Reif. Die Verbindung zwischen den Schichten in der Schneedecke ist schlecht. Die bodennahe Altschneedecke aus dem Herbst ist schwach aufgebaut.\nDurch den Regeneintrag ist die Schneedecke in tiefen Lagen feucht bzw. nass."
    },
    "weatherForecast": {
-    "comment": "Am Donnerstag schneit es bei stürmischem Wind aus nordwestlichen Richtungen anhaltend. Die Schneefallgrenze steigt im Lauf des Tages von 900 m auf teilweise 1500 m Seehöhe. Bis Donnerstagabend sammeln sich oberhalb davon bis zu 20 cm Neuschnee. In 2000 m beträgt die Temperatur -3 bis -1 Grad, in 3000 m -9 bis -7 Grad."
+    "comment": "Am Freitag regnet und schneit es aus dichten Wolken anhaltend. Die Schneefallgrenze liegt anfangs um 1000 m, steigt aber relativ rasch auf 1500 m und darüber an. Der anfangs noch lebhafte Westwind lässt im Tagesverlauf nach. Die Temperaturen steigen im Tagesverlauf an, in 2000 m von -4 auf -1 Grad, in 3000 m von -9 auf -4 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24"
+     "mainDate": "2026-12-25"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -154,17 +166,17 @@
     "en": {
      "avalancheActivity": {
       "highlights": "Fresh drift snow and the persistent problem of old snow",
-      "comment": "Above the tree line, snow slab avalanches can be easily triggered in fresh drift snow. Hazardous areas are mainly found on north-west, north and south-facing slopes. Avalanches usually remain small. Hazardous areas are located in gullies and hollows, including those away from ridges and even from the tree line onwards.\nSnow slab avalanches in old snow can still be easily triggered in some places above 1,800 m and may reach medium size. Exercise particular caution on steep west, north and east-facing slopes and at the transition from areas with little snow to those with deep snow. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate the danger."
+      "comment": "Above the tree line, snow slab avalanches can be easily triggered in fresh drift snow. Avalanches can reach medium size. Hazardous areas are found on all aspects, in gullies and hollows, even away from the ridges and as low as the tree line. They may be covered by fresh snow and therefore difficult to spot. Avalanches can break through into the old snow.\nSnow slab avalanches in old snow can still be easily triggered in some places above 1,800 m and reach medium size. Exercise particular caution on steep west-, north- and east-facing slopes and at the transition from thin to deep snow. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate a risk."
      },
      "snowpackStructure": {
-      "comment": "With the fresh snow and stormy winds, fresh drift snow accumulations are also forming away from the ridges, settling on a snow surface that is still loose. A rain crust is often found at the transition between loose snow and old snow. Beneath the layer of fresh snow, there is a widespread, distinct weak layer consisting of angular crystals, and in some places also of hoar frost. The bonding between the layers in the snowpack is poor. The old snowpack near the ground, dating from autumn, is poorly consolidated.\nDue to the rain, the snowpack is damp or wet at lower altitudes."
+      "comment": "It has been snowing in the mountains since Thursday; by Friday evening, a total of 20 to 40 cm of fresh snow will have accumulated above 1,800 m. The fresh snow and wind are creating new drifts, which are settling on a snow surface that is still loose. A rain crust is often found at the transition between loose snow and old snow. Beneath the layer of fresh snow, there is a pronounced weak layer consisting of angular crystals, and in some places also of hoar frost. The bond between the layers in the snowpack is poor. The old snow cover near the ground, dating from autumn, is weakly structured.\nDue to the rain, the snowpack is damp or wet at low altitudes."
      },
      "weatherForecast": {
-      "comment": "On Thursday, there will be persistent snowfall accompanied by gale-force winds from the north-west. The snow line will rise during the course of the day from 900 m to as high as 1,500 m above sea level in places. By Thursday evening, up to 20 cm of fresh snow will have accumulated above this level. At 2,000 m, the temperature will be between -3 and -1 degrees; at 3,000 m, between -9 and -7 degrees."
+      "comment": "On Friday, there will be persistent rain and snow from thick clouds. The snow line will initially be around 1,000 m, but will rise relatively quickly to 1,500 m and above. The westerly wind, which will be brisk to begin with, will ease off as the day progresses. Temperatures will rise as the day progresses, from -4 to -1 degrees at 2,000 m and from -9 to -4 degrees at 3,000 m."
      },
      "tendency": [
       {
-       "highlights": "With further fresh snow, the risk of avalanches is increasing."
+       "highlights": "Drifted snow drifts remain prone to causing disruption."
       }
      ],
      "regions": {

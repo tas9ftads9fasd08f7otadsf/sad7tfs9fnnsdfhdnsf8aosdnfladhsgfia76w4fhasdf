@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-04-04",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "a694f889-0e88-468c-9279-2ff9b8a84cdc",
+   "bulletinID": "e9f60c31-efe8-4cef-9fd7-7a4310b637c1",
    "lang": "de",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -58,46 +58,26 @@
      "name": "Dachstein, Gosaukamm"
     },
     {
-     "regionID": "AT-04-02",
-     "name": "Kalmberg, Katergebirge"
-    },
-    {
      "regionID": "AT-04-03",
      "name": "Totes Gebirge Nord"
     },
     {
      "regionID": "AT-04-04",
      "name": "Phyrgas, Haller Mauern"
-    },
-    {
-     "regionID": "AT-04-05",
-     "name": "Zimnitzmassiv, Höllengebirge"
-    },
-    {
-     "regionID": "AT-04-06",
-     "name": "Traunstein, Eibenberg"
-    },
-    {
-     "regionID": "AT-04-07",
-     "name": "Kasbergblock"
-    },
-    {
-     "regionID": "AT-04-08",
-     "name": "Sengsengebirge"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "upperBound": "treeline"
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "high",
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day"
     }
@@ -116,10 +96,10 @@
       "NW"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
+     "dangerRatingValue": "high",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -127,19 +107,22 @@
      }
     },
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "new_snow",
      "aspects": [
       "W",
+      "SW",
+      "SE",
+      "S",
       "NE",
       "E",
       "N",
       "NW"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
+     "dangerRatingValue": "high",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -149,27 +132,27 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
-     "highlights": "Durch weiteren ergiebigen Neuschneezuwachs und Sturm nimmt die Anzahl der Gefahrenstellen noch zu."
+     "highlights": "Am Wochenende geht die Lawinengefahr nur sehr langsam zurück. Die Situation bleibt heikel und große Zurückhaltung ist erforderlich."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Erhebliche Lawinengefahr durch frischen sehr störanfälligen Triebschnee!",
-    "comment": "Die Lawinengefahr wird über der Waldgrenze als erheblich eingestuft. Durch Neuschnee und Sturm bilden sich frische sehr störanfällige Triebschneeablagerungen. Eine Auslösung von Schneebrettlawinen ist bereits bei geringer Zusatzbelastung möglich. Gefahrenstellen gibt es kammnah, aber auch auf Grund der Sturms, kammfern und teils unter der Waldgrenze. Lawinen erreichen bis zu mittlerer Größe. Wenn die Altschneedecke mit angesprochen wird, können sie noch etwas größer werden. Mit der zunehmenden Neu- und Triebschneemenge werden im Steilgelände spontane Locker- und Schneebrettlawinen und unter der Schneefallgrenze Nassschneelawinen erwartet."
+    "highlights": "Viel Neuschnee und Wind lassen die Lawinengefahr auf groß ansteigen!",
+    "comment": "Die Lawinengefahr wird in den Hochlagen als groß eingestuft. Durch viel Neuschnee und starken bis stürmischen Wind bilden sich frische sehr störanfällige Triebschneeablagerungen. Schneebrett- und Lockerschneelawinen können sehr leicht ausgelöst werden oder spontan abgehen und können groß werden. Eine Auslösung vom Lawinen ist bereits durch geringe Zusatzbelastung wahrscheinlich. Gefahrenstellen gibt es kammnah, kammfern und teils auch unter der Waldgrenze in allen Expositionen. Sie sind schwer zu erkennen und die Lawinenbeurteilung ist durch schlechte Sicht eingeschränkt. Mit der steigenden Schneefallgrenze ist die spontane Nass- und Gleitschneelawinenaktivität zu beachten."
    },
    "snowpackStructure": {
-    "comment": "Durch Neuschnee und Sturm um Nordwest bilden sich frische Triebschneeablagerungen, die auf einer dünnen weichen Schicht oder auch auf Harsch zu liegen kommen. Die Bindung des Triebschnees zur Altschneedecke ist sehr schlecht. Das Schneedeckenfundament ist hochgelegen und vor allem schattseitig geschwächt. Unter der Schneefallgrenze wird die Schneedecke durch den Regeneintrag nass und instabil."
+    "comment": "Das aktuelle Schneefallereignis bringt von Donnerstag bis Freitagabend rund 80 cm Neuschnee. In den südlichen Regionen werden hochgelegen auch mehr als 100 cm prognostiziert. Der Neuschnee wird durch den starken bis stürmischen Wind umfangreich verfrachtet. Neu- und Triebschnee binden mit der Altschneedecke nur sehr schlecht. Kantige Kristalle, überdeckter Oberflächenreif und unterschiedlich harte Schichten treten als Schwachschichten auf. Das Schneedeckenfundament ist vor allem hochgelegen und schattseitig geschwächt. Mit steigender Schneefallgrenze wird die Schneedecke hier feucht bis nass und instabil."
    },
    "weatherForecast": {
-    "comment": "Am Donnerstag stecken die Berge bei sehr windigem Wetter durchwegs in dichten Wolken und es regnet und schneit durchgehend und ergiebig. Die Schneefallgrenze steigt im Lauf des Tages auf über 1000 m Seehöhe. In 1000 m beträgt die Temperatur 0 bis 3 Grad, in 2000 m -4 bis -2 Grad.\nAm Freitag regnet und schneit es anhaltend und ergiebig. Die Schneefallgrenze liegt zwischen 1000 und 1500 m. In 1000 m beträgt die Temperatur um 3 Grad, in 2000 m um -2 Grad."
+    "comment": "In der Nacht auf Freitag und am Freitag fällt anhaltend und ergiebig Schnee und Regen. Die Schneefallgrenze kann anfangs unter 1000 m liegen, steigt im Tagesverlauf aber auf 1500 m und höher an. Der lebhafte Westwind lässt im Tagesverlauf nach. Die Temperaturen steigen in 1000 m von 1 auf 3 Grad, in 2000 m von -4 auf -1 Grad.\nAm Samstag regnet es noch bis in den Vormittag hinein, Schnee fällt erst oberhalb von ca. 1700 m. Ansonsten halten sich dichte Wolken bei eingeschränkter Sicht. Am Nachmittag lockern die Wolken von Westen her auf, die Sonne kann sich etwas zeigen. Der Wind weht zunächst noch mäßig aus West, lässt dann aber nach. Die Temperaturen liegen in 1000 m um 5 Grad, in 2000 m um 0 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24"
+     "mainDate": "2026-12-25"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -187,29 +170,24 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Significant avalanche risk due to fresh, highly unstable drift snow!",
-      "comment": "The avalanche risk above the tree line is classified as considerable. Fresh, highly unstable drifts of wind-blown snow are forming due to fresh snowfall and stormy conditions. Snow slab avalanches can be triggered even by a small additional load. Hazardous areas are found close to the ridges, but also – due to the storm – further away from the ridges and, in some cases, below the tree line. Avalanches can reach up to medium size. If the old snowpack is also involved, they may be slightly larger. With the increasing amount of fresh and drift snow, spontaneous loose snow and snow slab avalanches are expected on steep terrain, and wet snow avalanches below the snow line."
+      "highlights": "Heavy fresh snow and strong winds are causing the avalanche risk to rise significantly!",
+      "comment": "The avalanche risk is classified as high at high altitudes. Heavy fresh snowfall and strong to gale-force winds are leading to the formation of fresh drifts of wind-blown snow that are highly unstable. Snow slab and loose snow avalanches can be triggered very easily or may start spontaneously, and can become large. Even a small additional load is likely to trigger an avalanche. Hazardous areas are present near ridges, away from ridges and, in some cases, below the tree line in all aspects. They are difficult to identify, and avalanche assessment is hampered by poor visibility. As the snow line rises, spontaneous wet and gliding snow avalanche activity must be taken into account."
      },
      "snowpackStructure": {
-      "comment": "Fresh drift snow deposits are forming as a result of fresh snow and north-westerly gales, settling on a thin, soft layer or even on crusted snow. The bond between the drift snow and the old snowpack is very poor. The snowpack’s base is high up and is weakened, particularly on the shaded side. Below the snow line, the snowpack becomes wet and unstable due to rain infiltration."
+      "comment": "The current snowfall is set to bring around 80 cm of fresh snow from Thursday to Friday evening. In the southern regions, more than 100 cm is forecast at higher altitudes. The fresh snow is being extensively drifted by strong to gale-force winds. Fresh snow and drift snow bond very poorly with the existing snowpack. Angular crystals, concealed surface hoar and layers of varying hardness are present as weak layers. The snowpack foundation is weakened, particularly at higher altitudes and on the shaded side. As the snow line rises, the snowpack here becomes damp to wet and unstable."
      },
      "weatherForecast": {
-      "comment": "On Thursday, the mountains will be shrouded in thick cloud throughout, with very windy conditions, and there will be continuous, heavy rain and snow. The snow line will rise to over 1,000 metres above sea level as the day progresses. At 1,000 metres, the temperature is 0 to 3 degrees; at 2,000 metres, it is -4 to -2 degrees.\nOn Friday, there will be persistent and heavy rain and snow. The snow line will be between 1,000 and 1,500 metres. At 1,000 metres, the temperature will be around 3 degrees; at 2,000 metres, around -2 degrees."
+      "comment": "Overnight on Friday and throughout Friday, there will be persistent and heavy snow and rain. The snow line may initially be below 1,000 metres, but will rise to 1,500 metres and higher as the day progresses. The brisk westerly wind will ease off as the day progresses. Temperatures will rise from 1 to 3 degrees at 1,000 metres and from -4 to -1 degrees at 2,000 metres.\nOn Saturday, it will continue to rain into the morning, with snow falling only above approximately 1,700 metres. Otherwise, thick clouds will persist, limiting visibility. In the afternoon, the clouds will clear from the west, allowing the sun to make a brief appearance. The wind will initially be moderate from the west but will then ease off. Temperatures will be around 5 degrees at 1,000 metres and around 0 degrees at 2,000 metres."
      },
      "tendency": [
       {
-       "highlights": "Due to further substantial fresh snowfall and stormy weather, the number of hazardous areas is continuing to rise."
+       "highlights": "Over the weekend, the avalanche risk will only decrease very gradually. The situation remains precarious and great caution is required."
       }
      ],
      "regions": {
-      "AT-04-07": "Kasbergblock",
-      "AT-04-08": "Sengsengebirge",
-      "AT-04-05": "Zimnitzmassiv, Höllengebirge",
-      "AT-04-06": "Traunstein, Eibenberg",
       "AT-04-03": "Totes Gebirge North",
       "AT-04-04": "Phyrgas, Haller Mauern",
-      "AT-04-01": "Dachstein, Gosaukamm",
-      "AT-04-02": "Kalmberg, Katergebirge"
+      "AT-04-01": "Dachstein, Gosaukamm"
      }
     }
    }

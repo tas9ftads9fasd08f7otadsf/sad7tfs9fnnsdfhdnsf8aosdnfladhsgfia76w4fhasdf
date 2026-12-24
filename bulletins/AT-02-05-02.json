@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-02-05-02",
  "languages": [
   "ca",
@@ -42,68 +42,68 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 7
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "214484c3-5c07-4e53-ac9d-1877de5127d6",
+   "bulletinID": "61237fb2-b052-4df3-b7d6-fa2c180bdd3a",
    "lang": "de",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -124,40 +124,8 @@
      "name": "Saualpe Nord"
     },
     {
-     "regionID": "AT-02-06-02",
-     "name": "Saualpe Süd"
-    },
-    {
      "regionID": "AT-02-07",
      "name": "Packalpe"
-    },
-    {
-     "regionID": "AT-02-08",
-     "name": "Koralpe West"
-    },
-    {
-     "regionID": "AT-02-12-01",
-     "name": "Gailtaler Alpen Ost"
-    },
-    {
-     "regionID": "AT-02-13",
-     "name": "Villacher Alpe"
-    },
-    {
-     "regionID": "AT-02-16",
-     "name": "Karnische Alpen – Oisternig"
-    },
-    {
-     "regionID": "AT-02-17",
-     "name": "Karawanken West"
-    },
-    {
-     "regionID": "AT-02-18",
-     "name": "Karawanken Mitte"
-    },
-    {
-     "regionID": "AT-02-19",
-     "name": "Karawanken Ost"
     }
    ],
    "dangerRatings": [
@@ -166,48 +134,52 @@
      "validTimePeriod": "all_day"
     }
    ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "NW",
+      "SE",
+      "NE",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    }
+   ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
      "highlights": "Geringe Lawinengefahr."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Geringe Lawinengefahr.",
-    "comment": "Lawinen können kaum ausgelöst werden. Sehr vereinzelte Gefahrenstellen liegen an steilen Schattenhängen in der Höhe."
+    "highlights": "Frischen Triebschnee beachten.",
+    "comment": "Mit Neuschnee und Wind aus nordwestlichen Richtungen entstehen in Kamm- und Passlagen kleine Triebschneeansammlungen. Die frischen Triebschneeansammlungen können in der Höhe vereinzelt ausgelöst werden."
    },
    "snowpackStructure": {
-    "comment": "Vom Montagabend bis am Dienstagmittag fiel wenig Schnee. Am Wochenende fiel viel Regen bis in Gipfellagen. Mit der Abkühlung verfestigte sich die Schneedecke.\n\nEs liegt in allen Höhenlagen nur noch wenig Schnee."
+    "comment": "Vom Donnerstagnachmittag bis am Freitagabend fallen in der Höhe gebietsweise 5 bis 10 cm Schnee, entlang der Grenze zur Steiermark lokal auch mehr. Der Wind verfrachtet den Neuschnee.\n\nEs liegt in allen Höhenlagen nur wenig Schnee."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24",
-     "bulletinPhotos": [
-      {
-       "url": "https://avalanche.report/media_files/AT-02/e745cc66-d4f4-402a-9722-c09d8d40f758.webp",
-       "copyright": "Klagenfurter Hütte",
-       "date": "2026-12-23",
-       "microRegionId": "AT-02-18",
-       "locationName": "Hochstuhl-Weinasch"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-02/a5ed46f2-c3b3-4e52-bab6-bbe1dec3386d.webp",
-       "copyright": "foto-webcam.eu",
-       "date": "2026-12-23",
-       "microRegionId": "AT-02-06-02",
-       "locationName": "Schulterkogel Blick zur Koralm"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-02/ab72f769-2591-448c-a12c-95029eee9c13.webp",
-       "copyright": "foto-webcam.eu",
-       "microRegionId": "AT-02-13",
-       "locationName": "Dobratsch Blick ins Gailtal"
-      }
-     ]
+     "mainDate": "2026-12-25"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -225,11 +197,11 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Perill feble (1) d'allaus.",
-      "comment": "Les allaus no poden pràcticament més ser desencadenades. Els indrets perillosos molt aïllats es troben en vessants inclinats obacs en altitud."
+      "highlights": "El problema de neu ventada recent requereix atenció.",
+      "comment": "Amb la neu recent i el vent del quadrant nord-oest , es formaran plaques de vent de mida petita prop de colls i carenes. Les plaques de vent més recents poden, de manera aïllada, desencadenar-se en altitud."
      },
      "snowpackStructure": {
-      "comment": "Da lunedì sera fino a martedì a mezzogiorno è caduta poca neve. Nel fine settimana è caduta tanta pioggia fino a in vetta. Amb el refredament, el mantell de neu s'ha consolidat.\n\nDe moment només hi ha una mica de neu en totes les cotes."
+      "comment": "In quota da giovedì pomeriggio fino a venerdì sera cadranno in alcune aree 5-10 cm di neve, al llarg de la frontera amb l'Estíria localmente anche di più. El vent transportarà la neu recent.\n\nNomés hi ha una mica de neu en totes les cotes."
      },
      "tendency": [
       {
@@ -237,28 +209,20 @@
       }
      ],
      "regions": {
-      "AT-02-19": "Karawanken oriental",
-      "AT-02-08": "Koralpe occidental",
-      "AT-02-18": "Karawanken central",
-      "AT-02-07": "Packalpe",
-      "AT-02-12-01": "Alps orientals de Gailtal",
-      "AT-02-17": "Karawanken occidental",
-      "AT-02-16": "Alps càrnics d'Oisternig",
-      "AT-02-13": "Alps de Villaco",
       "AT-02-05-02": "Alps meridionals de Gurktal",
       "AT-02-05-01": "Alps centrals de Gurktal",
-      "AT-02-06-02": "Saualpe meridional",
       "AT-02-04-02": "Nockberge meridional",
+      "AT-02-07": "Packalpe",
       "AT-02-06-01": "Saualpe septentrional"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Low avalanche danger will prevail.",
-      "comment": "Avalanches can scarcely be released. Very isolated avalanche prone locations are to be found on steep shady slopes at higher altitudes."
+      "highlights": "Fresh wind slabs require caution.",
+      "comment": "As a consequence of new snow and northwesterly winds, small wind slabs will form adjacent to ridgelines and in pass areas. The fresh wind slabs can be released in isolated cases at higher altitudes."
      },
      "snowpackStructure": {
-      "comment": "Little snow fell from Monday evening until Tuesday midday,. Even at summit level, a lot of rain fell over the weekend,. As a consequence of falling temperatures the snowpack consolidated.\n\nOnly a little snow is now lying at all altitudes."
+      "comment": "At higher altitudes, in some regions 5 to 10 cm of snow will fall from Thursday afternoon until Friday evening,, and locally even larger amounts along the border with Styria. The wind will transport the new snow.\n\nOnly a little snow is lying at all altitudes."
      },
      "tendency": [
       {
@@ -266,28 +230,20 @@
       }
      ],
      "regions": {
-      "AT-02-19": "Karawanks East",
-      "AT-02-08": "Koralpe West",
-      "AT-02-18": "Karawanks Central",
-      "AT-02-07": "Packalpe",
-      "AT-02-12-01": "Gailtal Alps East",
-      "AT-02-17": "Karawanks West",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Villach Alps",
       "AT-02-05-02": "Gurktal Alps South",
       "AT-02-05-01": "Gurktal Alps Central",
-      "AT-02-06-02": "Saualpe South",
       "AT-02-04-02": "Nockberge South",
+      "AT-02-07": "Packalpe",
       "AT-02-06-01": "Saualpe North"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Peligro débil (1) de aludes.",
-      "comment": "Los aludes prácticamente ya no pueden ser desencadenadas. Los lugares peligrosos muy aislados se encuentran en laderas inclinadas umbrías en altitud."
+      "highlights": "El problema de nieve venteada reciente requiere atención.",
+      "comment": "Con la nieve reciente y el viento del cuadrante noroeste , se formarán pequeñas placas de viento cerca de collados y cordales. Las placas de viento más recientes pueden, de manera aislada, desencadenarse en altitud."
      },
      "snowpackStructure": {
-      "comment": "Da lunedì sera fino a martedì a mezzogiorno è caduta poca neve. Nel fine settimana è caduta tanta pioggia fino a in vetta. Con el enfriamiento, el manto de nieve se ha consolidado.\n\nDe momento solo hay un poco de nieve en todas las cotas."
+      "comment": "In quota da giovedì pomeriggio fino a venerdì sera cadranno in alcune aree 5-10 cm di neve, a lo largo de la frontera con Estiria localmente anche di più. El viento transportará la nieve reciente.\n\nSolo hay un poco de nieve en todas las cotas."
      },
      "tendency": [
       {
@@ -295,28 +251,20 @@
       }
      ],
      "regions": {
-      "AT-02-19": "Karawanken orientales",
-      "AT-02-08": "Koralpe occidental",
-      "AT-02-18": "Karawanken centrales",
-      "AT-02-07": "Packalpe",
-      "AT-02-12-01": "Alpes de la Gailtal orientales",
-      "AT-02-17": "Karawanken occidentales",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Alpes de Villaco",
       "AT-02-05-02": "Alpes de la Gurktal meridionales",
       "AT-02-05-01": "Alpes de la Gurktal centrales",
-      "AT-02-06-02": "Saualpe meridional",
       "AT-02-04-02": "Nockberge meridionales",
+      "AT-02-07": "Packalpe",
       "AT-02-06-01": "Saualpe septentrional"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Danger d'avalanches faible.",
-      "comment": "Des avalanches peuvent à peine être déclenchées. Des endroits dangereux très isolés se situent sur les pentes raides à l'ombre en altitude."
+      "highlights": "Neige récemment soufflée à surveiller.",
+      "comment": "De petites accumulations de neige soufflée se forment avec la neige fraîche et vent de secteur nord-ouest à proximité des crêtes et des cols. Les accumulations de neige soufflée fraîches peuvent encore être déclenchées de manière isolée en altitude."
      },
      "snowpackStructure": {
-      "comment": "De lundi soir jusqu'à mardi midi il est tombé peu de neige. Pendant le week-end il est tombé beaucoup de pluie jusqu'à proximité des sommets. Avec le refroidissement le manteau neigeux s'est solidifié.\n\nOn ne trouve plus que peu de neige à toutes les altitudes."
+      "comment": "De jeudi après-midi jusqu'à vendredi soir il tombera par régions entre 5 et 10 cm de neige en altitude, le long de la frontière avec la Styrie localement aussi plus. Le vent transporte la neige fraîche.\n\nIl n'y a que peu de neige à toutes les altitudes."
      },
      "tendency": [
       {
@@ -324,28 +272,20 @@
       }
      ],
      "regions": {
-      "AT-02-19": "Karawanken orientaux",
-      "AT-02-08": "Koralpe occidentale",
-      "AT-02-18": "Karawanken centraux",
-      "AT-02-07": "Packalpe",
-      "AT-02-12-01": "Alpes de la Gailtal orientales",
-      "AT-02-17": "Karawanken occidentaux",
-      "AT-02-16": "Alpes carniques d'Oisternig",
-      "AT-02-13": "Alpes de Villaco",
       "AT-02-05-02": "Alpes de la Gurktal méridionales",
       "AT-02-05-01": "Alpes de la Gurktal centrales",
-      "AT-02-06-02": "Saualpe méridionale",
       "AT-02-04-02": "Nockberge méridionaux",
+      "AT-02-07": "Packalpe",
       "AT-02-06-01": "Saualpe septentrionale"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Debole pericolo di valanghe.",
-      "comment": "Le valanghe non possono praticamente più distaccarsi. Punti pericolosi molto isolati si trovano sui pendii ripidi ombreggiati in quota."
+      "highlights": "La neve ventata recente richiede attenzione.",
+      "comment": "Con neve fresca e vento proveniente dai quadranti nord-occidentali nelle zone in prossimità delle creste e dei passi si formeranno accumuli di neve ventata di piccole dimensioni. Gli accumuli di neve ventata di più recente formazione possono, a livello isolato, subire un distacco in quota."
      },
      "snowpackStructure": {
-      "comment": "Da lunedì sera fino a martedì a mezzogiorno è caduta poca neve. Nel fine settimana è caduta tanta pioggia fino a in vetta. Con il raffreddamento, il manto nevoso si è consolidato.\n\nÈ ancora presente poca neve a tutte le altitudini."
+      "comment": "In quota da giovedì pomeriggio fino a venerdì sera cadranno in alcune aree 5-10 cm di neve, lungo il confine con la Stiria localmente anche di più. Il vento causerà il trasporto della neve fresca.\n\nÈ presente solo poca neve a tutte le altitudini."
      },
      "tendency": [
       {
@@ -353,28 +293,20 @@
       }
      ],
      "regions": {
-      "AT-02-19": "Karawanken orientali",
-      "AT-02-08": "Koralpe occidentale",
-      "AT-02-18": "Karawanken centrali",
-      "AT-02-07": "Packalpe",
-      "AT-02-12-01": "Alpi della Gailtal orientali",
-      "AT-02-17": "Karawanken occidentali",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Alpe di Villaco",
       "AT-02-05-02": "Alpi della Gurktal meridionali",
       "AT-02-05-01": "Alpi della Gurktal centrali",
-      "AT-02-06-02": "Saualpe meridionale",
       "AT-02-04-02": "Nockberge meridionali",
+      "AT-02-07": "Packalpe",
       "AT-02-06-01": "Saualpe settentrionale"
      }
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "Perilh feble (1) de lauegi.",
-      "comment": "Es lauegi non pòden practicament mès desencadenar-se. Es endrets perilhosi fòrça isoladi se tròben en pales arribentes ombrères en altitud."
+      "highlights": "Eth problèma de nhèu ventada recenta requerís atencion.",
+      "comment": "Damb era nhèu recenta e eth vent deth quadrant nòrd-oèst , apròp de còths e crestes se formaràn plaques de vent de mida petita. Es plaques de vent mès recentes se pòden desencadenar de manèra isolada en altitud."
      },
      "snowpackStructure": {
-      "comment": "Da lunedì sera fino a martedì a mezzogiorno è caduta poca neve. Nel fine settimana è caduta tanta pioggia fino a in vetta. Damb eth heiredament, eth mantèth de nhèu s'a consolidat.\n\nPeth moment non i a qu'un shinhau de nhèu en totes es còtes."
+      "comment": "In quota da giovedì pomeriggio fino a venerdì sera cadranno in alcune aree 5-10 cm di neve, ath long dera frontèra damb Era Estíria localmente anche di più. Eth vent transportarà era nhèu recenta.\n\nNon i a qu'un shinhau de nhèu en totes es còtes."
      },
      "tendency": [
       {
@@ -382,28 +314,20 @@
       }
      ],
      "regions": {
-      "AT-02-19": "Karawanken oriental",
-      "AT-02-08": "Koralpe occidental",
-      "AT-02-18": "Karawanken central",
-      "AT-02-07": "Packalpe",
-      "AT-02-12-01": "Alps orientals de Gailtal",
-      "AT-02-17": "Karawanken occidental",
-      "AT-02-16": "Alps càrnics d'Oisternig",
-      "AT-02-13": "Alps de Villaco",
       "AT-02-05-02": "Alps meridionals de Gurktal",
       "AT-02-05-01": "Alps centrals de Gurktal",
-      "AT-02-06-02": "Saualpe meridional",
       "AT-02-04-02": "Nockberge meridional",
+      "AT-02-07": "Packalpe",
       "AT-02-06-01": "Saualpe septentrional"
      }
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "Majhna nevarnost snežnih plazov.",
-      "comment": "Snežni plazovi se lahko komaj se lahko sprožijo.. Zelo posamična nevarna mesta so na strmih osojnih pobočjih v visokih legah."
+      "highlights": "Sveži napihan sneg upoštevati.",
+      "comment": "Zaradi nov sneg in veter iz severozahodnih smeri, majhna snežni zameti nastajajo v območju grebenov in v območju prevalov. Napihan sneg svežih snežni zameti se v posameznih primerih lahko sprožijo v višini."
      },
      "snowpackStructure": {
-      "comment": "Malo snega od ponedeljka zvečer do torka opoldne je padal {⚠ Območje}. Veliko dežja do v vršne lege ob vikendu je padal {⚠ Območje}. Z ohladitvi se je snežna odeja utrdila.\n\nJe zdaj je le malo snega v vseh višinskih pasovih."
+      "comment": "{⚠ Območje} območno 5 do 10 cm sneg, ob meji s Štajersko krajevno tudi več. od četrtka popoldne do petka zvečer padajo {⚠ nad višino}. Veter prenaša nov sneg.\n\nJe le malo snega je v vseh višinskih pasovih."
      },
      "tendency": [
       {
@@ -411,18 +335,10 @@
       }
      ],
      "regions": {
-      "AT-02-19": "Vzhodne Karavanke",
-      "AT-02-08": "Zahodna Golica",
-      "AT-02-18": "Osrednje Karavanke",
-      "AT-02-07": "Packalpe",
-      "AT-02-12-01": "Vzhodne Ziljske Alpe",
-      "AT-02-17": "Zahodne Karavanke",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Beljaške Alpe",
       "AT-02-05-02": "Južne Krške Alpe",
       "AT-02-05-01": "Osrednje Krške Alpe",
-      "AT-02-06-02": "Južna Svinja",
       "AT-02-04-02": "Nockberge South",
+      "AT-02-07": "Packalpe",
       "AT-02-06-01": "Severna Svinja"
      }
     }

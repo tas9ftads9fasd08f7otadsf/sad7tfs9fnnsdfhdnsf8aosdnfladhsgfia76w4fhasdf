@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-07-05",
  "languages": [
   "ca",
@@ -42,73 +42,58 @@
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 8
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 8
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 8
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 8
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 8
     },
     {
      "language": "ca",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 8
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "c74ab322-e0ca-484f-8bff-385864573a01",
+   "bulletinID": "2156cc7f-6738-469a-b314-99a19e2cd9fb",
    "lang": "en",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
+   "highlights": "Natural avalanches are to be expected.",
    "regions": [
-    {
-     "regionID": "AT-07-01",
-     "name": "Allgäu Alps East"
-    },
-    {
-     "regionID": "AT-07-02-01",
-     "name": "Ammergau Alps South"
-    },
-    {
-     "regionID": "AT-07-02-02",
-     "name": "Lechtal Alps East"
-    },
-    {
-     "regionID": "AT-07-03",
-     "name": "Mieming Mountains"
-    },
     {
      "regionID": "AT-07-04-01",
      "name": "Karwendel Mountains West"
@@ -126,28 +111,8 @@
      "name": "Kaiser Mountains - Waidring Alps"
     },
     {
-     "regionID": "AT-07-07",
-     "name": "Lechtal Alps West"
-    },
-    {
-     "regionID": "AT-07-08",
-     "name": "Lechtal Alps Central"
-    },
-    {
-     "regionID": "AT-07-10",
-     "name": "Verwall Mountains Central"
-    },
-    {
-     "regionID": "AT-07-11",
-     "name": "Verwall Mountains East"
-    },
-    {
-     "regionID": "AT-07-12",
-     "name": "Silvretta East"
-    },
-    {
-     "regionID": "AT-07-13",
-     "name": "Samnaun Mountains"
+     "regionID": "AT-07-17-01",
+     "name": "Kitzbühel Alps Wildschönau"
     },
     {
      "regionID": "AT-07-17-02",
@@ -160,39 +125,41 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "considerable",
      "elevation": {
-      "upperBound": "treeline"
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "high",
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
+      "W",
       "E",
       "S",
       "NW",
+      "SW",
       "SE",
       "NE",
       "N"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
+     "snowpackStability": "very_poor",
+     "frequency": "many",
+     "avalancheSize": 3,
+     "dangerRatingValue": "high",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -212,74 +179,63 @@
       "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "few",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 3,
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "W",
+      "E",
+      "S",
+      "NW",
+      "SW",
+      "SE",
+      "NE",
+      "N"
+     ],
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
-     "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind."
+     "highlights": "A further 5 to 15 cm will fall until the end of the precipitation on Saturday morning,.\n\nSlight decrease in avalanche danger as a consequence of the ceasing of precipitation. Outside marked and open pistes a precarious avalanche situation will prevail."
     }
    ],
    "avalancheActivity": {
-    "highlights": "As a consequence of intensifying northwesterly winds, avalanche prone wind slabs will form.",
-    "comment": "In gullies and bowls and behind abrupt changes in the terrain rather small wind slabs will form. The fresh wind slabs can be released easily by a single winter sport participant on northwest to north to south facing aspects above the tree line. The number and size of avalanche prone locations will increase in the afternoon.\n\nAdditionally in isolated cases avalanches can be released in the old snowpack. Such avalanche prone locations are to be found in particular on west, north and east facing slopes above approximately 2000 m. Very isolated avalanche prone locations are to be found on very steep south facing slopes above approximately 2400 m. Caution is to be exercised in particular at transitions from a shallow to a deep snowpack. Avalanches can reach medium size.\n\nOn very steep grassy slopes individual gliding avalanches are possible. Areas with glide cracks are to be avoided."
+    "highlights": "Outside marked and open pistes a dangerous avalanche situation will prevail.",
+    "comment": "The large quantity of fresh snow as well as the extensive wind slabs that are forming during the snowfall can be released very easily in all aspects above approximately 1800 m. The avalanche prone locations are widespread. As a consequence of the heavy precipitation natural avalanches are to be expected, even large ones in isolated cases, especially in case of releases originating from steep leeward starting zones.\n\nEspecially below approximately 1800 m small and medium-sized wet and gliding avalanches are to be expected as the snowfall level rises, especially on very steep slopes, as well as on cut and grassy slopes."
    },
    "snowpackStructure": {
-    "comment": "Above approximately 1800 m, in many areas 5 to 15 cm of snow will fall until Thursday evening, with increasingly strong northwesterly winds, and in some regions even larger amounts. As a consequence of new snow and winds, sometimes avalanche prone wind slabs will form in the course of the day above the tree line.\nUnder the fresh snow the snowpack is characterised deeper down by stubborn weak layers. Faceted weak layers exist in the bottom section of the old snowpack in particular on west, north and east facing slopes.\nThe sleet will give rise to moistening of the snowpack at low and mid altitudes."
+    "comment": "15 to 25 cm of snow fell from Thursday morning until Thursday evening,. A further 50 to 70 cm of snow will fall until Friday evening,, and in some regions even larger amounts. An exceptionally large amount of snow will fall in many areas, with strong to storm force northwesterly winds, accompanied by a rise in the snowfall level to around 1800 m. The fresh snow and the often deep wind slabs are very prone to triggering in all aspects.\nFaceted weak layers exist deep in the snowpack. This applies on west, north and east facing slopes above approximately 2000 m.\nThe rain will give rise to increasing and thorough wetting of the snowpack at low and mid altitudes."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24",
-     "bulletinPhotos": [
-      {
-       "url": "https://avalanche.report/media_files/AT-07/c4d438a6-d92e-4886-83a9-a39205e99ae0.webp",
-       "copyright": "Fabian Altmann",
-       "date": "2026-12-23",
-       "microRegionId": "AT-07-07",
-       "locationName": "Karleskopf"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/711c09fe-897f-444e-af41-639c2a71eadc.webp",
-       "copyright": "Manuel Gspan",
-       "date": "2026-12-17",
-       "microRegionId": "AT-07-04-01",
-       "locationName": "Seegrube"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/b169102f-6992-4ee5-85bb-1c48a066e2e9.webp",
-       "copyright": "Peter Riesch",
-       "date": "2026-12-22",
-       "microRegionId": "AT-07-04-02",
-       "locationName": "Vorarwendel"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/9a9f97ad-55c3-445b-a969-2d4eab52a29c.webp",
-       "copyright": "Andreas Ostler",
-       "date": "2026-12-22",
-       "microRegionId": "AT-07-04-01",
-       "locationName": "Seefelderjoch"
-      },
-      {
-       "url": "https://avalanche.report/media_files/AT-07/1a30e291-ecb6-44c5-bf67-667c5d933f2f.webp",
-       "copyright": "Nikolaus Friedl",
-       "date": "2026-12-18",
-       "microRegionId": "AT-07-02-02",
-       "locationName": "Pfafflar"
-      }
-     ]
+     "mainDate": "2026-12-25"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -299,163 +255,123 @@
    },
    "translations": {
     "ca": {
+     "highlights": "Són d'esperar allaus naturals.",
      "avalancheActivity": {
-      "highlights": "Amb el vent del nord- oest en intensificació , es formaran plaques de vent inestables.",
-      "comment": "En canals i cubetes i darrere canvis abruptes de pendent es formaran plaques de vent de mida més aviat petita. Les noves acumulacions de neu ventada poden ser desencadenades fàcilment al pas d'un sol muntanyenc en orientacions nord-oest a fins al sud pel nord per sobre del límit del bosc. El nombre i la dimensió dels indrets perillosos augmentaran durant la tarda.\n\nTambé, de manera aïllada, les allaus poden desprendre's per la neu vella. Tals indrets perillosos es troben sobretot als vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament. Els indrets perillosos molt aïllats es troben en vessants molt inclinats orientats a sud per sobre dels 2400 m aproximadament. Precaució sobretot en zones de transició de mantell prim a gruixut. Les allaus poden atènyer mides mitjanes.\n\nAls vessants herbosos molt inclinats són possibles algunes allaus de llicament basal. Evitar les zones amb esquerdes de lliscament basal."
+      "highlights": "Fora de les pistes obertes la situació d'allaus és perillosa.",
+      "comment": "La gran quantitat de neu recent així com les plaques de vent extenses formades durant la nevada poden molt fàcilment ser desencadenades de manera accidental en totes les orientacions per sobre dels 1800 m aproximadament. Els indrets perillosos són generalitzats. Amb les precipitacions intenses, són probables allaus naturals, de manera aïllada també grans, sobretot en el cas de desencadenaments originats en zones de sortida inclinades protegides del vent.\n\nAmb la pujada de cota de la nevada, especialment per sota dels 1800 m aproximadament són d'esperar allaus molt humides i de lliscament basal de mida petita i mitjana, sobretot en vessants molt inclinats, i també als talussos i als vessants herbosos."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa fino a giovedì sera cadranno, con el vent progressivament cada cop més fort el vent del nord- oest, in molte aree 5-15 cm di neve, anche in alcune aree di più. En el transcurs de la jornada , amb la neu recent i el vent , es formaran plaques de vent en alguns casos inestables per sobre del límit del bosc.\nNella parte centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli sota la neu recent. A la part basal del mantell de neu vella hi ha capes febles de cristalls facetats especialment als vessants orientats a oest, nord i est.\nLa pluja barrejada amb neu causarà una humidificació del mantell de neu en cotes baixes i mitges."
+      "comment": "Da giovedì mattina fino a giovedì sera sono caduti 15-25 cm di neve. Fino a venerdì sera cadranno ulteriori 50-70 cm di neve, anche in alcune aree di più. Con de fort a molt fort el vent del quadrant nord-oest cade in molte aree una quantità straordinaria di neve; aumento del limite delle nevicate fino a 1800 m circa. La neu recent i les plaques de vent sovint gruixudes són molt inestables en totes les orientacions.\nA les capes profundes del mantell de neu hi ha capes febles de cristalls facetats. Això es dona en vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament.\nLa pluja causarà un progressiu amarament del mantell de neu en cotes baixes i mitges."
      },
      "tendency": [
       {
-       "highlights": "A conseqüència de la neu recent i el vent fort, augment del perill d'allaus."
+       "highlights": "Fino alla fine delle precipitazioni il sabato mattina cadranno ulteriori 5-15 cm.\n\nAmb la fi de les precipitacions, lleuger afebliment del perill d'allaus. Fora de les pistes obertes la situació d'allaus és delicada."
       }
      ],
      "regions": {
-      "AT-07-02-02": "Alps del Lechtal orientals",
-      "AT-07-02-01": "Alps d’Ammergau meridionals",
-      "AT-07-17-02": "Alps de Kitzbühel Brixental",
-      "AT-07-10": "Grup del Verwall central",
-      "AT-07-11": "Grup del Verwall oriental",
-      "AT-07-01": "Alps de l’Allgäu orientals",
-      "AT-07-12": "Grup de la Silvretta oriental",
-      "AT-07-13": "Grup del Samnaun",
-      "AT-07-03": "Monts de Mieming",
       "AT-07-05": "Alps de Brandenberg",
       "AT-07-06": "Monts del Kaiser – Alps de Waidring",
-      "AT-07-07": "Alps del Lechtal occidentals",
       "AT-07-18": "Alps de Kitzbühel Wildseeloder",
-      "AT-07-08": "Alps del Lechtal centrals",
       "AT-07-04-02": "Monts del Karwendel orientals",
-      "AT-07-04-01": "Monts del Karwendel occidentals"
+      "AT-07-04-01": "Monts del Karwendel occidentals",
+      "AT-07-17-02": "Alps de Kitzbühel Brixental",
+      "AT-07-17-01": "Alps de Kitzbühel Wildschönau"
      }
     },
     "de": {
+     "highlights": "Spontane Lawinen sind zu erwarten.",
      "avalancheActivity": {
-      "highlights": "Mit auffrischendem Nordwestwind entstehen störanfällige Triebschneeansammlungen.",
-      "comment": "In Rinnen, Mulden und hinter Geländekanten entstehen eher kleine Triebschneeansammlungen. Die frischen Triebschneeansammlungen können an den Expositionen Nordwest über Nord bis Süd oberhalb der Waldgrenze von einzelnen Wintersportlern leicht ausgelöst werden. Anzahl und Größe der Gefahrenstellen nehmen am Nachmittag zu.\n\nZudem können vereinzelt Lawinen im Altschnee ausgelöst werden. Solche Gefahrenstellen liegen vor allem an West-, Nord- und Osthängen oberhalb von rund 2000 m. Sehr vereinzelte Gefahrenstellen liegen an sehr steilen Südhängen oberhalb von rund 2400 m. Vorsicht vor allem an Übergängen von wenig zu viel Schnee. Lawinen können mittlere Größe erreichen.\n\nAn sehr steilen Grashängen sind einzelne Gleitschneelawinen möglich. Zonen mit Gleitschneerissen sollten gemieden werden."
+      "highlights": "Abseits gesicherter Pisten gefährliche Lawinensituation.",
+      "comment": "Der viele Neuschnee sowie die während dem Schneefall entstehenden, umfangreichen Triebschneeansammlungen können an allen Expositionen oberhalb von rund 1800 m sehr leicht ausgelöst werden. Die Gefahrenstellen sind weit verbreitet. Mit dem intensiven Niederschlag sind spontane Lawinen zu erwarten, vereinzelt auch große, besonders aus steilen windabgewandten Einzugsgebieten.\n\nBesonders unterhalb von rund 1800 m sind mit dem Anstieg der Schneefallgrenze kleine und mittlere Nass- und Gleitschneelawinen zu erwarten, besonders an sehr steilen Hängen sowie an Böschungen und Wiesenhängen."
      },
      "snowpackStructure": {
-      "comment": "Bis am Donnerstagabend fallen mit zunehmend starkem Nordwestwind oberhalb von rund 1800 m verbreitet 5 bis 15 cm Schnee, gebietsweise auch mehr. Mit Neuschnee und Wind entstehen im Tagesverlauf oberhalb der Waldgrenze teils störanfällige Triebschneeansammlungen.\nUnter dem Neuschnee enthält die Altschneedecke in ihrem mittleren Teil kaum störanfällige Schwachschichten. Im unteren Teil der Altschneedecke sind v.a. an West-, Nord- und Osthängen kantig aufgebaute Schwachschichten vorhanden.\nDer Schneeregen führt in tiefen und mittleren Lagen zu einer Anfeuchtung der Schneedecke."
+      "comment": "Vom Donnerstagmorgen bis am Donnerstagabend fielen 15 bis 25 cm Schnee. Bis am Freitagabend fallen weitere 50 bis 70 cm Schnee, gebietsweise auch mehr. Mit starkem bis stürmischem Wind aus nordwestlichen Richtungen fällt verbreitet außerordentlich viel Schnee, mit einer auf etwa 1800 m steigenden Schneefallgrenze. Der Neuschnee und die oft mächtigen Triebschneeansammlungen sind an allen Expositionen sehr störanfällig.\nTief in der Schneedecke sind kantig aufgebaute Schwachschichten vorhanden. Dies an West-, Nord- und Osthängen oberhalb von rund 2000 m.\nDer Regen führt in tiefen und mittleren Lagen zu einer zunehmenden Durchnässung der Schneedecke."
      },
      "tendency": [
       {
-       "highlights": "Anstieg der Lawinengefahr mit Neuschnee und starkem Wind."
+       "highlights": "Bis zum Niederschlagsende am Samstagmorgen fallen weitere 5 bis 15 cm.\n\nLeichter Rückgang der Lawinengefahr mit dem Niederschlagsende. Abseits gesicherter Pisten heikle Lawinensituation."
       }
      ],
      "regions": {
-      "AT-07-02-02": "Lechtaler Alpen Ost",
-      "AT-07-02-01": "Ammergauer Alpen Süd",
-      "AT-07-17-02": "Kitzbüheler Alpen Brixental",
-      "AT-07-10": "Verwallgruppe Mitte",
-      "AT-07-11": "Verwallgruppe Ost",
-      "AT-07-01": "Allgäuer Alpen Ost",
-      "AT-07-12": "Silvretta Ost",
-      "AT-07-13": "Samnaungruppe",
-      "AT-07-03": "Mieminger Gebirge",
       "AT-07-05": "Brandenberger Alpen",
       "AT-07-06": "Kaisergebirge - Waidringer Alpen",
-      "AT-07-07": "Lechtaler Alpen West",
       "AT-07-18": "Kitzbüheler Alpen Wildseeloder",
-      "AT-07-08": "Lechtaler Alpen Mitte",
       "AT-07-04-02": "Karwendel Ost",
-      "AT-07-04-01": "Karwendel West"
+      "AT-07-04-01": "Karwendel West",
+      "AT-07-17-02": "Kitzbüheler Alpen Brixental",
+      "AT-07-17-01": "Kitzbüheler Alpen Wildschönau"
      }
     },
     "es": {
+     "highlights": "Son de esperar avalanchas naturales.",
      "avalancheActivity": {
-      "highlights": "Con el viento en intensificación del noroeste , se formarán placas de viento inestables.",
-      "comment": "En canales y cubetas y detrás cambios abruptos de pendiente se formarán placas de viento de tamaño más bien pequeño. Las nuevas acumulaciones de nieve venteada pueden desencadenarse fácilmente al paso de un solo montañero en orientaciones noroeste a sur por el norte por encima del límite del bosque. El número y la dimensión de los lugares peligrosos aumentarán durante la tarde.\n\nDe manera aislada, los aludes pueden desprenderse por la nieve antigua. Tales lugares peligrosos se encuentran sobre todo en las laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. Los lugares peligrosos muy aislados se encuentran en laderas muy inclinadas orientadas a sur por encima de los 2400 m aproximadamente. Precaución sobre todo en las zonas de transición de manto delgado a grueso. Los aludes pueden alcanzar tamaños medianos.\n\nEn las laderas herbosas muy inclinadas son posibles algunas avalanchas de deslizamiento basal. Evitar las zonas con grietas de deslizamiento basal."
+      "highlights": "Fuera de las pistas abiertas la situación de aludes es peligrosa.",
+      "comment": "La nieve reciente abundante así como las placas de viento extensas formadas durante la nevada pueden muy fácilmente ser desencadenadas de manera accidental en todas las orientaciones por encima de los 1800 m aproximadamente. Los lugares peligrosos son generalizados. Con las precipitaciones intensas, son probables avalanchas naturales, de manera aislada grandes, sobre todo en el caso de desencadenamientos originados en zonas de salida inclinadas protegidas del viento.\n\nCon la subida de cota de la nevada, especialmente por debajo de los 1800 m aproximadamente son probables avalanchas de nieve muy húmeda y de deslizamiento basal de tamaño pequeño y mediano, sobre todo en las laderas muy inclinadas, y en los taludes y las laderas herbosas."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa fino a giovedì sera cadranno, con el viento progresivamente cada vez más fuerte del noroeste, in molte aree 5-15 cm di neve, anche in alcune aree di più. En el transcurso de la jornada , con la nieve reciente y el viento , se formarán placas de viento en algunos casos inestables por encima del límite del bosque.\nNella parte centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli debajo Neuschnee. En la parte basal del manto de nieve antigua hay capas débiles de cristales facetados especialmente en las laderas orientadas a oeste, norte y este.\nLa lluvia mezclada con nieve causará en cotas bajas y medias una humidificación del manto de nieve."
+      "comment": "Da giovedì mattina fino a giovedì sera sono caduti 15-25 cm di neve. Fino a venerdì sera cadranno ulteriori 50-70 cm di neve, anche in alcune aree di più. Con de fuerte a muy fuerte del cuadrante noroeste cade in molte aree una quantità straordinaria di neve; aumento del limite delle nevicate fino a 1800 m circa. La nieve reciente y las placas de viento a menudo gruesas son muy inestables en todas las orientaciones.\nEn las capas profundas del manto de nieve hay capas débiles de cristales facetados. Esto se da en las laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente.\nLa lluvia causará en cotas bajas y medias un progresivo empapamiento del manto de nieve."
      },
      "tendency": [
       {
-       "highlights": "A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes."
+       "highlights": "Fino alla fine delle precipitazioni il sabato mattina cadranno ulteriori 5-15 cm.\n\nCon el fin de las precipitaciones, ligero descenso del peligro de aludes. Fuera de las pistas abiertas la situación de aludes es delicada."
       }
      ],
      "regions": {
-      "AT-07-02-02": "Alpes de Lechtal orientales",
-      "AT-07-02-01": "Alpes de Ammergau meridionales",
-      "AT-07-17-02": "Alpes de Kitzbühel Brixental",
-      "AT-07-10": "Grupo del Verwall central",
-      "AT-07-11": "Grupo del Verwall oriental",
-      "AT-07-01": "Alpes de Allgäu orientales",
-      "AT-07-12": "Silvretta oriental",
-      "AT-07-13": "Grupo del Samnaun",
-      "AT-07-03": "Montes de Mieming",
       "AT-07-05": "Alpes de Brandenberg",
       "AT-07-06": "Montes del Kaiser - Alpes de Waidring",
-      "AT-07-07": "Alpes de Lechtal occidentales",
       "AT-07-18": "Alpes de Kitzbühel Wildseeloder",
-      "AT-07-08": "Alpes de Lechtal centrales",
       "AT-07-04-02": "Montes del Karwendel orientales",
-      "AT-07-04-01": "Montes del Karwendel occidentales"
+      "AT-07-04-01": "Montes del Karwendel occidentales",
+      "AT-07-17-02": "Alpes de Kitzbühel Brixental",
+      "AT-07-17-01": "Alpes de Kitzbühel Wildschönau"
      }
     },
     "fr": {
+     "highlights": "Il faut s'attendre à des avalanches spontanées.",
      "avalancheActivity": {
-      "highlights": "Des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec vent de nord-ouest fraîchissant.",
-      "comment": "Des accumulations de neige soufflée plutôt petites se forment dans les combes, couloirs et derrière les ruptures de terrain. Les accumulations récentes de neige soufflée peuvent être facilement déclenchées par un seul amateur de sports d'hiver sur les pentes exposées au nord-ouest à sud en passant par le nord au-dessus de la limite de la forêt. Le nombre et la taille des endroits dangereux augmentent l'après-midi.\n\nDes avalanches peuvent aussi de manière isolée être déclenchées dans la neige ancienne. De tels endroits dangereux se situent surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Des endroits dangereux très isolés se situent sur les pentes très raides exposées au sud au-dessus d'environ 2400 m. Prudence surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés. Des avalanches peuvent atteindre une taille moyenne.\n\nDe rares avalanches de glissement sont possibles sur les pentes très raides herbeuses. Les zones présentant des fissures de glissement doivent être évitées."
+      "highlights": "En dehors des pistes sécurisées situation avalancheuse dangereuse.",
+      "comment": "La neige fraîche abondante ainsi que les accumulations de neige soufflée très larges se formant pendant les chutes de neige peuvent être déclenchées très facilement à toutes les expositions au-dessus d'environ 1800 m. Les endroits dangereux sont largement répandus. Avec les précipitations intensives des avalanches spontanées sont à attendre, de manière isolée, également de grande taille, notamment à partir des zones de départ raides sous le vent.\n\nAvec la remontée de la limite des chutes de neige des avalanches de neige mouillée et de glissement de petite et moyenne taille sont à attendre spécialement en dessous d'environ 1800 m, notamment sur les pentes très raides comme sur les talus et pentes herbeuses."
      },
      "snowpackStructure": {
-      "comment": "Jusqu'à jeudi soir il tombera, sous un vent de nord-ouest de plus en plus fort, en général entre 5 et 15 cm de neige au-dessus d'environ 1800 m, dans certaines régions aussi plus. Des accumulations de neige soufflée en partie fragiles se forment avec la neige fraîche et vent en cours de journée au-dessus de la limite de la forêt.\nSous la neige fraîche,, la neige ancienne est caractérisée par des couches fragiles peu susceptibles d'être déclenchées, dans sa partie centrale. Dans la partie inférieure du manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout sur les pentes exposées à l'ouest, au nord et à l'est.\nLe mélange de pluie et de neige entraîne à basse et moyenne altitude une humidification du manteau neigeux."
+      "comment": "De jeudi matin jusqu'à jeudi soir il est tombé entre 15 et 25 cm de neige. Jusqu'à vendredi soir il tombera encore entre 50 et 70 cm de neige, dans certaines régions aussi plus. Sous un vent de secteur nord-ouest fort à tempétueux il tombera en général des quantités extraordinaires de neige, la limite des chutes de neige remontant à environ 1800 m. La neige fraîche et les accumulations de neige soufflée souvent épaisses sont très fragiles à toutes les expositions.\nProfondément dans le manteau neigeux des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes. Ceci sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m.\nLa pluie entraîne à basse et moyenne altitude une saturation d'eau croissante du manteau neigeux."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche et le vent fort."
+       "highlights": "Jusqu'à la fin des précipitations samedi matin il tombera encore entre 5 et 15 cm.\n\nDiminution légère du danger d'avalanches avec la fin des précipitations. En dehors des pistes sécurisées situation avalancheuse délicate."
       }
      ],
      "regions": {
-      "AT-07-02-02": "Alpes de Lechtal orientales",
-      "AT-07-02-01": "Alpes d’Ammergau méridionales",
-      "AT-07-17-02": "Alpes de Kitzbühel Brixental",
-      "AT-07-10": "Groupe du Verwall central",
-      "AT-07-11": "Groupe du Verwall oriental",
-      "AT-07-01": "Alpes de l’Allgäu orientales",
-      "AT-07-12": "Silvretta orientale",
-      "AT-07-13": "Groupe du Samnaun",
-      "AT-07-03": "Monts de Mieming",
       "AT-07-05": "Alpes de Brandenberg",
       "AT-07-06": "Montagnes Kaiser - Alpes de Waidring",
-      "AT-07-07": "Alpes de Lechtal occidentales",
       "AT-07-18": "Alpes de Kitzbühel Wildseeloder",
-      "AT-07-08": "Alpes de Lechtal centrales",
       "AT-07-04-02": "Monts du Karwendel orientaux",
-      "AT-07-04-01": "Monts du Karwendel occidentaux"
+      "AT-07-04-01": "Monts du Karwendel occidentaux",
+      "AT-07-17-02": "Alpes de Kitzbühel Brixental",
+      "AT-07-17-01": "Alpes de Kitzbühel Wildschönau"
      }
     },
     "it": {
+     "highlights": "Sono previste valanghe spontanee.",
      "avalancheActivity": {
-      "highlights": "Con vento in intensificazione proveniente da nord-ovest si formeranno accumuli di neve ventata instabili.",
-      "comment": "Nelle conche, nei canaloni e dietro ai cambi di pendenza si formeranno accumuli di neve ventata di dimensioni piuttosto piccole. I nuovi accumuli di neve ventata possono facilmente subire un distacco in seguito al passaggio di un singolo appassionato di sport invernali sui pendii esposti da nord-ovest a nord sino a sud al di sopra del limite del bosco. Il numero e le dimensioni dei punti pericolosi aumenteranno durante il pomeriggio.\n\nInoltre, isolate valanghe possono subire un distacco nella neve vecchia. Tali punti pericolosi si trovano soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa. Punti pericolosi molto isolati si trovano sui pendii molto ripidi esposti a sud al di sopra dei 2400 m circa. Attenzione soprattutto nelle zone di passaggio da poca a molta neve. Le valanghe possono raggiungere dimensioni medie.\n\nSui pendii erbosi molto ripidi sono possibili isolate valanghe di slittamento. Evitare le zone con bocche di balena."
+      "highlights": "Al di fuori delle piste assicurate, la situazione valanghiva è pericolosa.",
+      "comment": "L'abbondante neve fresca così come gli accumuli di neve ventata che si formeranno durante le nevicate ed estesi possono subire molto facilmente un distacco provocato a tutte le esposizioni al di sopra dei 1800 m circa. I punti pericolosi sono molto diffusi. Con le intense precipitazioni, sono previste valanghe spontanee, a livello isolato anche di grandi dimensioni, soprattutto dai bacini di alimentazione ripidi riparati dal vento.\n\nCon l'innalzamento del limite delle nevicate, specialmente al di sotto dei 1800 m circa sono previste valanghe bagnate e di slittamento di piccole e medie dimensioni, soprattutto sui pendii molto ripidi, come pure sulle scarpate e sui pendii erbosi."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa fino a giovedì sera cadranno, con vento progressivamente sempre più forte proveniente da nord-ovest, in molte aree 5-15 cm di neve, anche in alcune aree di più. Con neve fresca e vento nel corso della giornata al di sopra del limite del bosco si formeranno accumuli di neve ventata in parte instabili.\nNella parte centrale del manto di neve vecchia sono presenti appena suscettibili al distacco strati deboli sotto la neve fresca. Specialmente sui pendii esposti a ovest, nord ed est, nella parte basale del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati.\nLa pioggia mista a neve causerà alle quote di bassa e media montagna un inumidimento del manto nevoso."
+      "comment": "Da giovedì mattina fino a giovedì sera sono caduti 15-25 cm di neve. Fino a venerdì sera cadranno ulteriori 50-70 cm di neve, anche in alcune aree di più. Con da forte a tempestoso proveniente dai quadranti nord-occidentali cade in molte aree una quantità straordinaria di neve; aumento del limite delle nevicate fino a 1800 m circa. La neve fresca e gli accumuli di neve ventata spesso di notevole spessore sono molto instabili a tutte le esposizioni.\nNegli strati profondi del manto nevoso si trovano strati fragili a cristalli sfaccettati. Ciò sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa.\nLa pioggia causerà alle quote di bassa e media montagna un progressivo impregnamento del manto nevoso."
      },
      "tendency": [
       {
-       "highlights": "Con neve fresca e forte vento, aumento del pericolo di valanghe."
+       "highlights": "Fino alla fine delle precipitazioni il sabato mattina cadranno ulteriori 5-15 cm.\n\nCon il cessare delle precipitazioni, leggero calo del pericolo di valanghe. Al di fuori delle piste assicurate, la situazione valanghiva è delicata."
       }
      ],
      "regions": {
-      "AT-07-02-02": "Alpi della Lechtal orientali",
-      "AT-07-02-01": "Alpi dell'Ammergau meridionali",
-      "AT-07-17-02": "Alpi di Kitzbühel Brixental",
-      "AT-07-10": "Gruppo del Verwall centrale",
-      "AT-07-11": "Gruppo del Verwall orientale",
-      "AT-07-01": "Alpi dell'Allgäu orientali",
-      "AT-07-12": "Silvretta orientale",
-      "AT-07-13": "Gruppo del Samnaun",
-      "AT-07-03": "Monti di Mieming",
       "AT-07-05": "Alpi di Brandenberg",
       "AT-07-06": "Monti del Kaiser - Alpi di Waidring",
-      "AT-07-07": "Alpi della Lechtal occidentali",
       "AT-07-18": "Alpi di Kitzbühel Wildseeloder",
-      "AT-07-08": "Alpi della Lechtal centrali",
       "AT-07-04-02": "Monti del Karwendel orientali",
-      "AT-07-04-01": "Monti del Karwendel occidentali"
+      "AT-07-04-01": "Monti del Karwendel occidentali",
+      "AT-07-17-02": "Alpi di Kitzbühel Brixental",
+      "AT-07-17-01": "Alpi di Kitzbühel Wildschönau"
      }
     }
    }

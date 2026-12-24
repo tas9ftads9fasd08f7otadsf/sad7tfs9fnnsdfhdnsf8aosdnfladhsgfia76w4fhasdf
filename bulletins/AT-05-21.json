@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T00:22:24Z",
+ "generatedAt": "2026-12-24T18:42:46Z",
  "region": "AT-05-21",
  "languages": [
   "de",
@@ -30,44 +30,32 @@
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 4
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "a1db2511-2fee-4ba7-a33e-895711792e92",
+   "bulletinID": "59245f35-61c8-46fa-86e2-059ada184fd3",
    "lang": "de",
-   "publicationTime": "2026-12-23T16:00:00Z",
+   "publicationTime": "2026-12-24T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T16:00:00Z",
-    "endTime": "2026-12-24T16:00:00Z"
+    "startTime": "2026-12-24T16:00:00Z",
+    "endTime": "2026-12-25T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "AT-05-08",
-     "name": "Niedere Tauern Nord"
-    },
-    {
      "regionID": "AT-05-12",
      "name": "Pongauer Grasberge"
-    },
-    {
-     "regionID": "AT-05-13",
-     "name": "Dientner Grasberge"
-    },
-    {
-     "regionID": "AT-05-14",
-     "name": "Kitzbüheler Alpen Glemmtal"
     },
     {
      "regionID": "AT-05-19",
@@ -85,28 +73,40 @@
    "dangerRatings": [
     {
      "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "1800"
+     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
       "N",
+      "W",
       "NW",
       "E",
       "NE",
+      "SW",
       "SE",
       "S"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
+     "snowpackStability": "very_poor",
+     "frequency": "many",
      "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -135,31 +135,57 @@
        "avalancheType": "slab"
       }
      }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "W",
+      "NW",
+      "E",
+      "NE",
+      "SW",
+      "SE",
+      "S"
+     ],
+     "elevation": {
+      "upperBound": "1600"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
+      }
+     }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-24T16:00:00Z",
-      "endTime": "2026-12-25T16:00:00Z"
+      "startTime": "2026-12-25T16:00:00Z",
+      "endTime": "2026-12-26T16:00:00Z"
      },
-     "highlights": "Mit weiterem Neuschnee steigt die Lawinengefahr an."
+     "highlights": "Am ersten sonnigen Tag nach den intensiven Schneefällen ist weiter Zurückhaltung erforderlich."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Frischer Triebschnee und langlebiges Altschneeproblem",
-    "comment": "Oberhalb der Waldgrenze können Schneebrettlawinen im frischen Triebschnee leicht ausgelöst werden. Gefahrenstellen befinden sich vor allem an Nordwest- über Nord- bis Südhängen. Mit dem zunehmenden Neuschnee wächst die Größe der Lawinen an, Lawinen können mittlere Größe erreichen. Gefahrenstellen befinden sich in Rinnen und Mulden, auch kammfern und schon ab dem Waldgrenzbereich.\nIm Altschnee können Schneebrettlawinen oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen und am Übergang von wenig zu viel Schnee. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin.\nIn tieferen Lagen weicht Regeneintrag die Schneedecke auf, dort können sich kleine Gleitschneelawinen lösen."
+    "highlights": "Viele Gefahrenstellen durch markante Neuschneemengen ab 1800 m",
+    "comment": "Oberhalb von 1800 m können Schneebrettlawinen sehr leicht ausgelöst werden. Die häufigen Gefahrenstellen sind schwer zu erkennen, sie befinden sich in Hängen aller Expositionen. Lawinen erreichen mittlere Größe.\nIm Altschnee können Schneebrettlawinen oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen und am Übergang von wenig zu viel Schnee. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin.\nUnterhalb von 1600 m weicht Regeneintrag die Schneedecke auf. Dort können sich häufig kleine Gleitschneelawinen oder nasse Rutsche lösen."
    },
    "snowpackStructure": {
-    "comment": "Mit dem Neuschnee und stürmischen Wind entstehen auch kammfern frische Triebschneeansammlungen, die auf einer noch lockeren Schneeoberfläche zu liegen kommen. Unterhalb des lockeren Schnees befindet sich oft eine Regenkruste. Tiefer in der Schneedecke liegen kantig aufgebaute Schichten, welche als Schwachschichten fungieren können. Bodennaher Schwimmschnee ist oft kohäsionslos.\nDurch den Regeneintrag ist die Schneedecke in tiefen Lagen feucht bzw. nass, sie kann am Boden abgleiten."
+    "comment": "Seit Donnerstag fällt verbreitet Schnee, bis Freitagabend kommen oberhalb von 1800 m in Summe 60 bis 80 cm Neuschnee zusammen. Der Schnee wird durch den Wind unterschiedlich abgelagert und verfrachtet. Weiche Schichten unterhalb des Trieb- und Neuschnees bilden eine Schwachschicht. Unterhalb des lockeren Schnees befindet sich oft eine Regenkruste. Tiefer in der Schneedecke liegen kantig aufgebaute Schichten, welche als Schwachschichten fungieren können. Bodennaher Schwimmschnee ist oft kohäsionslos.\nDurch den Regeneintrag ist die Schneedecke in tiefen Lagen feucht bzw. nass, sie kann am Boden abgleiten."
    },
    "weatherForecast": {
-    "comment": "In der Nacht schneit es vorerst im Bereich der Nordalpen und Tauern zeitweise ein wenig. Über Mitternacht macht der Schneefall eine längere Pause und die Wolken können etwas auflockern. Am Donnerstag schneit es bei stürmischem Wind aus nordwestlichen Richtungen anhaltend und ergiebig. Die Schneefallgrenze steigt im Lauf des Tages von 900 m auf teilweise 1500 m Seehöhe. Bis Donnerstagabend sammelt sich oberhalb davon 20 bis 30 cm Neuschnee. In 2000 m beträgt die Temperatur -3 bis -1 Grad, in 3000 m -9 bis -7 Grad."
+    "comment": "Am Freitag regnet und schneit es aus dichten Wolken anhaltend und ergiebig. Die Schneefallgrenze liegt anfangs um 1000 m, steigt aber relativ rasch auf 1500 m und darüber an. Der anfangs noch lebhafte Westwind lässt im Tagesverlauf nach. Die Temperaturen steigen im Tagesverlauf an, in 2000 m von -4 auf -1 Grad, in 3000 m von -9 auf -4 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-24"
+     "mainDate": "2026-12-25"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -177,28 +203,25 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Fresh drift snow and the persistent problem of old snow",
-      "comment": "Above the tree line, snow slab avalanches can be easily triggered in fresh drift snow. Hazardous areas are mainly found on north-west, north and south-facing slopes. As the amount of fresh snow increases, so does the size of the avalanches, which can reach medium size. Hazardous areas are found in gullies and hollows, including those away from ridges and even from the tree line onwards.\nIn old snow, slab avalanches can still be easily triggered in some places above 1,800 m and may reach medium size. Exercise particular caution on steep west, north and east-facing slopes and at the transition from areas with little snow to those with deep snow. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate a risk.\nAt lower altitudes, rain is softening the snowpack, where small slush avalanches may be triggered."
+      "highlights": "Many hazardous areas due to significant amounts of fresh snow above 1,800 metres",
+      "comment": "Above 1,800 m, snow slab avalanches can be triggered very easily. The numerous danger zones are difficult to spot; they are found on slopes of all aspects. Avalanches reach medium size.\nIn old snow, slab avalanches can still be easily triggered in some places above 1,800 m and reach medium size. Take particular care on steep west, north and east-facing slopes and at the transition from thin to deep snow. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate a risk.\nBelow 1,600 m, rain is softening the snowpack. Small snow slides or wet slides can frequently occur there."
      },
      "snowpackStructure": {
-      "comment": "With fresh snowfall and stormy winds, fresh drifts of wind-blown snow also form away from the ridges, settling on a snow surface that is still loose. Beneath the loose snow, there is often a rain crust. Deeper within the snowpack are angular layers which may act as weak layers. Drift snow close to the ground is often non-cohesive.\nDue to the infiltration of rain, the snowpack at lower altitudes is damp or wet and may slide off the ground."
+      "comment": "Snow has been falling widely since Thursday; by Friday evening, a total of 60 to 80 cm of fresh snow will have accumulated above 1,800 m. The snow is deposited and transported in varying ways by the wind. Soft layers beneath the wind-blown and fresh snow form a weak layer. Beneath the loose snow, there is often a rain crust. Deeper within the snowpack are angular layers which can act as weak layers. Floating snow near the ground is often non-cohesive.\nDue to the infiltration of rain, the snowpack at lower altitudes is damp or wet and may slide off the ground."
      },
      "weatherForecast": {
-      "comment": "Overnight, there will initially be light, intermittent snowfall in the Northern Alps and the Tauern. After midnight, the snowfall will ease off for a while and the clouds may thin out slightly. On Thursday, there will be persistent and heavy snowfall accompanied by gale-force winds from the north-west. The snow line will rise during the day from 900 m to as high as 1,500 m above sea level in places. By Thursday evening, 20 to 30 cm of fresh snow will have accumulated above this level. At 2,000 m, the temperature will be between -3 and -1 degrees, and at 3,000 m between -9 and -7 degrees."
+      "comment": "On Friday, there will be persistent and heavy rain and snow from thick clouds. The snow line will initially be around 1,000 m, but will rise relatively quickly to 1,500 m and above. The westerly wind, which will be brisk at first, will ease off as the day progresses. Temperatures will rise as the day progresses, from -4 to -1 degrees at 2,000 m, and from -9 to -4 degrees at 3,000 m."
      },
      "tendency": [
       {
-       "highlights": "With further fresh snow, the risk of avalanches is increasing."
+       "highlights": "On the first sunny day following the heavy snowfall, caution is still advised."
       }
      ],
      "regions": {
       "AT-05-12": "Pongau Grass Mountains",
       "AT-05-21": "Chiemgau Alps South",
       "AT-05-20": "Untersberg Massif",
-      "AT-05-19": "Osterhorn Group,Gamsfeld Group",
-      "AT-05-08": "Lower Tauern North",
-      "AT-05-14": "Kitzbühel Alps Glemmtal",
-      "AT-05-13": "Dienten Mountains"
+      "AT-05-19": "Osterhorn Group,Gamsfeld Group"
      }
     }
    }
