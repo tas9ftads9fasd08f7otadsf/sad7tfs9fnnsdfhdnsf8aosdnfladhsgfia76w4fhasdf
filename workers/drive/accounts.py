@@ -173,6 +173,20 @@ def kept_tokens(env=None, log=print):
     return tokens.stored(first, key, log)
 
 
-def pool_from_env(log=print, env=None, now=None):
+def pool_from_env(log=print, env=None, now=None, measure=None):
     """Every account measured, as a pool; [] accounts when there is no sign-in."""
-    return Pool([measure(c, now) for c in from_env(env, kept_tokens(env, log))], log)
+    # looked up now, so a stand-in for the module's `measure` counts
+    measure = measure or globals()["measure"]
+    found = []
+    for i, creds in enumerate(from_env(env, kept_tokens(env, log))):
+        try:
+            found.append(measure(creds, now))
+        except auth.AuthError as exc:
+            # the main account holds the folders; an extra one only adds room
+            if i == 0:
+                raise
+            log(
+                f"::warning::{creds.source} is left out, Drive refuses it: {exc} Sign it in again "
+                "with Maintenance · Drive sign-in; the other accounts carry on."
+            )
+    return Pool(found, log)

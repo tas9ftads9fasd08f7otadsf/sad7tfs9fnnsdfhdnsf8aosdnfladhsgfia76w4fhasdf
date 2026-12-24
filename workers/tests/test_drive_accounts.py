@@ -38,6 +38,22 @@ class FromEnv(unittest.TestCase):
         self.assertEqual({c.client_id for c in found}, {"client"})
         self.assertEqual(found[1].source, "secret DRIVE_REFRESH_2")
 
+    def test_a_refused_extra_account_is_left_out(self):
+        # 792 an extra account's expired token warns and the others upload; the main one's still stops
+        env = {**ENV, "DRIVE_REFRESH_2": "dead", "DRIVE_REFRESH_3": "third"}
+        logs = []
+
+        def measure(creds, now):
+            if creds.refresh_token == "dead":
+                raise AuthError("Drive refused the refresh token from secret DRIVE_REFRESH_2.")
+            return account(creds.refresh_token)
+
+        got = accounts.pool_from_env(logs.append, env, NOW, measure)
+        self.assertEqual([a.creds for a in got.accounts], ["first", "third"])
+        self.assertEqual(len([m for m in logs if m.startswith("::warning::secret DRIVE_REFRESH_2 is left out")]), 1)
+        with self.assertRaisesRegex(AuthError, "refused"):
+            accounts.pool_from_env(logs.append, {**env, "DRIVE_REFRESH": "dead"}, NOW, measure)
+
     def test_a_blank_extra_secret_is_no_account(self):
         # 720 an empty secret, as GitHub passes one that isn't set, adds nobody
         self.assertEqual(len(accounts.from_env({**ENV, "DRIVE_REFRESH_2": " "})), 1)
