@@ -449,8 +449,16 @@ class Names(unittest.TestCase):
         with env(REGION_KEY="vysoke_tatry_test4", AREA_KEY="whole", TEST_KM2="4", MOUNTAIN_COUNTRY="slovensko"):
             parts = names.drive_path({})
             self.assertEqual(parts, ["mountains", "vysoke_tatry"])
-            self.assertEqual(names.catalog_path(parts)[-1], "vysoke_tatry_test4km2")
+            self.assertEqual(names.catalog_path(parts)[-1], "vysoke_tatry-test4km2")
             self.assertEqual(names.file_name("rocks"), "vysoke_tatry-test4km2-rocks.zip")
+
+    def test_a_tests_key_fits_the_schema(self):
+        # 782 `kandersteg_test4km2` broke `rangeKey`, so the catalog refused every range's test
+        for km2 in ("4", "0.5"):
+            with self.subTest(km2), env(REGION_KEY="grodner-dolomiten", TEST_KM2=km2, MOUNTAIN_COUNTRY="taliansko"):
+                key = names.catalog_path(names.drive_path({}))[-1]
+                self.assertRegex(key, r"^[a-z0-9]+(-[a-z0-9]+)*$")
+                self.assertEqual(catalog.split_test(key), ("grodner-dolomiten", km2))
 
     def test_a_region_is_untouched(self):
         with env(REGION_KEY="presovsky", AREA_KEY="whole"):

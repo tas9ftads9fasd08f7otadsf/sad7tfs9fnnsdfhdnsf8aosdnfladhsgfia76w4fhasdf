@@ -4,6 +4,7 @@
 import importlib.util
 import json
 import os
+import re
 import sys
 import time
 
@@ -40,13 +41,13 @@ def log(msg):
     print(msg, flush=True)
 
 
+TEST_KEY = re.compile(r"(.+)[_-]test(\d+(?:[.-]\d+)?)km2")
+
+
 def split_test(key):
-    """`vysoke_tatry_test4km2` → (`vysoke_tatry`, `4`), else `(key, "")`."""
-    cut = key.rfind("_test")
-    if cut < 0 or not key.endswith("km2"):
-        return key, ""
-    middle = key[cut + 5 : -3]
-    return (key[:cut], middle) if middle.replace(".", "").isdigit() else (key, "")
+    """`presovsky_test4km2` → (`presovsky`, `4`), a range's `pieniny-test0-5km2` → (`pieniny`, `0.5`)."""
+    found = TEST_KEY.fullmatch(key)
+    return (found[1], found[2].replace("-", ".")) if found else (key, "")
 
 
 CATALOG = "maps.json"

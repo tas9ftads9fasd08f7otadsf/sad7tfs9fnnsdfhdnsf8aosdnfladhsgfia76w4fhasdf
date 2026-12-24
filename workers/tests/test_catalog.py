@@ -24,6 +24,9 @@ class Names(unittest.TestCase):
         self.assertEqual(catalog.split_test("x_test0.5km2"), ("x", "0.5"))
         self.assertEqual(catalog.split_test("vysoke_tatry"), ("vysoke_tatry", ""))
         self.assertEqual(catalog.split_test("x_testerkm2"), ("x_testerkm2", ""))
+        # 782 a range's test is dashed
+        self.assertEqual(catalog.split_test("velka-fatra-test4km2"), ("velka-fatra", "4"))
+        self.assertEqual(catalog.split_test("pieniny-test0-5km2"), ("pieniny", "0.5"))
 
     def test_catalog_file(self):
         with mock.patch.dict(os.environ, {"TEST_KM2": "0"}):

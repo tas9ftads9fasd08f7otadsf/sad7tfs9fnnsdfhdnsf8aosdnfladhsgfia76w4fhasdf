@@ -3153,7 +3153,7 @@ len z druhej strany.
 balík `…-test4km2.zip` leží na Drive v priečinku ostrej mapy a bez katalógu sa
 o ňom bez tokenu nikto nedozvie –, ale do `maps.json` nepatrí: ten je jediná
 odpoveď na otázku „ktoré mapy sú hotové" a mapa, v ktorej je terén na 4 km²,
-medzi ne nepatrí. Vlastný uzol (`…_test4km2`) ju síce na položku ostrej mapy
+medzi ne nepatrí. Vlastný uzol (`…_test4km2`, pri pohorí `…-test4km2`) ju síce na položku ostrej mapy
 nepustil, lenže stál v tom istom zozname vedľa nej a vyzeral ako ďalší výsek;
 že je to test, bolo vidieť až na `test_km2` v položke, čiže na poli, o ktorom
 čitateľ nemusí vedieť. To je pravidlo 2 z druhej strany: **keď rozsah nie je

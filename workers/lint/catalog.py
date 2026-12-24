@@ -74,11 +74,8 @@ def countries(data):
 
 
 def is_test(key):
-    """A quick test node – `vysoke_tatry_test4km2`. The opposite of `split_test`."""
-    cut = key.rfind("_test")
-    if cut < 0 or not key.endswith("km2"):
-        return False
-    return key[cut + 5 : -3].replace(".", "").isdigit()
+    """A quick test node – `presovsky_test4km2`, or a range's `pieniny-test4km2`."""
+    return re.fullmatch(r".+[_-]test\d+(?:[.-]\d+)?km2", key) is not None
 
 
 for path in CATALOGS:
