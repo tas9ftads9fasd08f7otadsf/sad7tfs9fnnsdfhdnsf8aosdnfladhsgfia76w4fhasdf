@@ -167,5 +167,39 @@ class NeverStarted(unittest.TestCase):
         self.assertEqual(self.ask([QUEUED_THEN_CANCELLED], attempt=4), "false")
 
 
+@needs_cmd("bash")
+class RerunMountain(unittest.TestCase):
+    """793 a mountain run whose `.aar` job got no runner left last week's `.aar` in the catalog."""
+
+    def rerun(self, *gh):
+        with Stubs(gh=list(gh)) as s:
+            r = s.run(["bash", "workers/state/rerun.sh"], cwd=ROOT, env=s.env(REPO="o/r", RUN_ID="111"))
+            return r, [c for c in s.calls("gh") if c[:2] == ["run", "rerun"]]
+
+    def test_only_the_jobs_without_a_runner_run_again(self):
+        r, reruns = self.rerun(never_started(111, "true"), {"match": r"^run rerun 111"})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(len(reruns), 1)
+        self.assertIn("--failed", reruns[0])
+
+    def test_a_real_failure_or_a_third_rerun_stays(self):
+        r, reruns = self.rerun(never_started(111, "false"))
+        self.assertEqual((r.returncode, reruns), (0, []))
+
+    def test_a_run_that_cant_be_read_fails(self):
+        r, reruns = self.rerun(never_started(111, ""))
+        self.assertEqual((r.returncode, reruns), (1, []))
+
+    def test_a_refused_rerun_fails(self):
+        r, _ = self.rerun(never_started(111, "true"), {"match": r"^run rerun 111", "exit": 1})
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_the_workflow_follows_the_mountain_build_by_its_name(self):
+        with open(os.path.join(ROOT, ".github/workflows/mountain.yml"), encoding="utf-8") as f:
+            name = f.readline().removeprefix("name: ").strip()
+        with open(os.path.join(ROOT, ".github/workflows/rerun-mountain.yml"), encoding="utf-8") as f:
+            self.assertIn(f'workflows: ["{name}"]', f.read())
+
+
 if __name__ == "__main__":
     unittest.main()
