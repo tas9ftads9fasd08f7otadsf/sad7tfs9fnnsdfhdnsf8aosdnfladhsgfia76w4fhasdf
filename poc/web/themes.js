@@ -181,6 +181,12 @@ export const DEM_SOURCES = {
     // licencia CC BY 4.0 vyžaduje uvedenie zdroja
     attribution: '© <a href="https://www.linz.govt.nz/">Toitū Te Whenua LINZ</a>'
   },
+  cahrdem: {
+    label: "NRCan HRDEM (1 m LiDAR, Kanada)",
+    note: "kanadský LiDAR 1 m v lavínových oblastiach",
+    // Open Government Licence – Canada vyžaduje uvedenie zdroja
+    attribution: '© <a href="https://natural-resources.canada.ca/">Natural Resources Canada</a>'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",

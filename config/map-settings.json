@@ -583,6 +583,31 @@
         "credits": [
           "nzdem"
         ]
+      },
+      "cahrdem": {
+        "label": "NRCan HRDEM 1 m (Canada)",
+        "kind": "sklad",
+        "store": "dem-cahrdem",
+        "store_area": "dem-cahrdem-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "NRCan's 1 m LiDAR terrain (HRDEM mosaic), cut by Data · LiDAR and aerial import to Drive",
+          "(`Canada · NRCan HRDEM → 1 m grid`) into 131 cells of 50 km in EPSG:3979, those where an",
+          "Avalanche Canada region has LiDAR (13 % of them). `Data · DMR 5.0` reads them with",
+          "`model: cahrdem`. Heights are orthometric (CGVD2013), kept as they are. No Canadian region uses it yet."
+        ],
+        "attribution": "© Natural Resources Canada",
+        "verified": false,
+        "credits": [
+          "cahrdem"
+        ]
       }
     },
     "aerial": {
@@ -1173,6 +1198,14 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://registry.opendata.aws/nz-elevation/",
+      "copyright": true
+    },
+    "cahrdem": {
+      "holder": "Natural Resources Canada",
+      "work": "High Resolution Digital Elevation Model (HRDEM) – CanElevation Series",
+      "license": "Open Government Licence – Canada",
+      "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+      "source_url": "https://open.canada.ca/data/en/dataset/957782bf-847c-4644-a757-e383c0057995",
       "copyright": true
     },
     "basemap_at": {
