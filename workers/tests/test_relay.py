@@ -29,8 +29,7 @@ def never_started(run, answer, times=None):
 
 
 def listed(*runs):
-    rows = [{"databaseId": i, "createdAt": at, "displayTitle": f"Map · Build map region · {r}"}
-            for i, r, at in runs]
+    rows = [{"databaseId": i, "createdAt": at, "displayTitle": f"Map · Build map region · {r}"} for i, r, at in runs]
     return {"match": r"^run list", "out": json.dumps(rows)}
 
 
@@ -42,9 +41,18 @@ class Relay(unittest.TestCase):
     def relay(self, baton, gh):
         self.out = tempfile.mkdtemp()
         with Stubs(gh=gh, sleep=[{"match": ".*"}]) as s:
-            r = s.run(["bash", "-c", CALLER], cwd=ROOT, env=s.env(
-                COUNTRY="slovensko", REPO="o/r", REGION_WF="build-map-region.yml",
-                CONTINUATION=baton, SUMMARY=os.path.join(self.out, "summary"), OUT=self.out))
+            r = s.run(
+                ["bash", "-c", CALLER],
+                cwd=ROOT,
+                env=s.env(
+                    COUNTRY="slovensko",
+                    REPO="o/r",
+                    REGION_WF="build-map-region.yml",
+                    CONTINUATION=baton,
+                    SUMMARY=os.path.join(self.out, "summary"),
+                    OUT=self.out,
+                ),
+            )
             self.gh = s.calls("gh")
         return r
 
@@ -88,9 +96,16 @@ class Relay(unittest.TestCase):
     def test_never_started_run_is_rerun_once(self):
         # fix 1681: the relay never re-ran a region whose jobs never started
         a, b = REGIONS[:2]
-        r = self.relay(f"111:{a}|{b}||1", [
-            view(111, "completed failure"), never_started(111, "true", times=1),
-            never_started(111, "false"), {"match": r"^run rerun 111"}, NEW_RUN])
+        r = self.relay(
+            f"111:{a}|{b}||1",
+            [
+                view(111, "completed failure"),
+                never_started(111, "true", times=1),
+                never_started(111, "false"),
+                {"match": r"^run rerun 111"},
+                NEW_RUN,
+            ],
+        )
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(sum(c[:2] == ["run", "rerun"] for c in self.gh), 1)
         self.assertIn(f"{a}:failure:111", self.read("baton"))
@@ -98,18 +113,32 @@ class Relay(unittest.TestCase):
     def test_rerun_repeats_only_the_jobs_that_never_started(self):
         # fix 401: a whole-run rerun rebuilt the region for an `.aar` job without a runner
         a, b = REGIONS[:2]
-        self.relay(f"111:{a}|{b}||1", [
-            view(111, "completed failure", times=1), never_started(111, "true"),
-            {"match": r"^run rerun 111"}, view(111, "completed success"), NEW_RUN])
+        self.relay(
+            f"111:{a}|{b}||1",
+            [
+                view(111, "completed failure", times=1),
+                never_started(111, "true"),
+                {"match": r"^run rerun 111"},
+                view(111, "completed success"),
+                NEW_RUN,
+            ],
+        )
         reruns = [c for c in self.gh if c[:2] == ["run", "rerun"]]
         self.assertEqual(len(reruns), 1)
         self.assertIn("--failed", reruns[0])
 
     def test_rerun_that_succeeds_counts_as_success(self):
         a, b = REGIONS[:2]
-        r = self.relay(f"111:{a}|{b}||1", [
-            view(111, "completed failure", times=1), never_started(111, "true"),
-            {"match": r"^run rerun 111"}, view(111, "completed success"), NEW_RUN])
+        r = self.relay(
+            f"111:{a}|{b}||1",
+            [
+                view(111, "completed failure", times=1),
+                never_started(111, "true"),
+                {"match": r"^run rerun 111"},
+                view(111, "completed success"),
+                NEW_RUN,
+            ],
+        )
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn(f"{a}:success:111", self.read("baton"))
 
@@ -121,8 +150,9 @@ class Relay(unittest.TestCase):
         self.assertEqual(self.gh, [])
 
     def test_a_newer_run_of_another_region_isnt_taken(self):
-        r = self.relay("", [listed((333, REGIONS[0], "2999-01-01T00:00:00Z"),
-                                   (444, REGIONS[1], "2999-01-01T00:00:09Z"))])
+        r = self.relay(
+            "", [listed((333, REGIONS[0], "2999-01-01T00:00:00Z"), (444, REGIONS[1], "2999-01-01T00:00:09Z"))]
+        )
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertTrue(self.read("baton").startswith(f"333:{REGIONS[0]}|"))
 
