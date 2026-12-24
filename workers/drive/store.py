@@ -78,6 +78,8 @@ KNOWN = {
     "dem-nzdem-area": "Elevation model – LINZ LiDAR 1 m DEM (New Zealand), a full 1 m cut-out",
     "dem-cahrdem": "Elevation model – NRCan HRDEM (Canada), tiles (5 m)",
     "dem-cahrdem-area": "Elevation model – NRCan HRDEM (Canada), a full 1 m cut-out",
+    "dem-us3dep": "Elevation model – USGS 3DEP 1 m (USA), tiles (5 m)",
+    "dem-us3dep-area": "Elevation model – USGS 3DEP 1 m (USA), a full 1 m cut-out",
     "dem-terrain": "Terrain (terrarium) tiles for hillshading and 3D terrain",
     "dem-rocks": "Rock areas computed from the elevation model's slope",
     "dem-rocks-img": "Rock areas from dark spots in hillshading tiles",
@@ -92,6 +94,7 @@ KNOWN = {
     "dem-slope-dedgm": "The slope raster in chunks from Bavaria's DGM1 grid",
     "dem-slope-nzdem": "The slope raster in chunks from New Zealand's LINZ sheets",
     "dem-slope-cahrdem": "The slope raster in chunks from Canada's HRDEM grid",
+    "dem-slope-us3dep": "The slope raster in chunks from the USA's 3DEP grid",
     "results": "Intermediate build results to look at (contours, rocks, trails)",
 }
 

@@ -171,6 +171,18 @@ MODELS = {
         (ROOT_ID, ("Canada", "HRDEM 1 m grid")),
         "CAHRDEM_FOLDER",
     ),
+    # and in the USA's Conus Albers
+    "us3dep": Model(
+        "us3dep",
+        "USGS 3DEP 1 m, grid (USA, avalanche regions)",
+        6350,
+        "orthometric",
+        "us3dep",
+        "US_3DEP1M_",
+        234,
+        (ROOT_ID, ("USA", "3DEP 1 m grid")),
+        "US3DEP_FOLDER",
+    ),
 }
 MODEL = MODELS["dmr5"]
 TIF_NAME = "dmr5_etrs89.tif"

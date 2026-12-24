@@ -9,7 +9,8 @@ means a worker fetches it unattended; key means a free account or API key comes 
 Slovakia (`dmr5`), Austria (`bev`), Czechia (`dmr5g`), Poland (`nmtpl`), Switzerland and
 Liechtenstein (`alti3d`; swissALTI3D covers the principality), Italy's Trentino and South Tyrol
 (`itdtm`, the rest in `italy-lidar.md`), France (`lidarhd`), Norway (`nodtm`), the Bavarian Alps (`dedgm`), New
-Zealand's mountains (`nzdem`) and Canada's avalanche regions where they have LiDAR (`cahrdem`).
+Zealand's mountains (`nzdem`) Canada's avalanche regions where they have LiDAR (`cahrdem`) and the US
+regions of the lower 48 (`us3dep`).
 
 ## The others
 
@@ -18,7 +19,7 @@ Zealand's mountains (`nzdem`) and Canada's avalanche regions where they have LiD
 | Germany, Bavaria | LDBV DGM1 | 1 m | CC BY 4.0 | metalink per state or district: tiles with size and sha256 | **taken**, the DE-BY cells |
 | New Zealand | LINZ national LiDAR 1 m DEM | 1 m | CC BY 4.0 | public S3 `nz-elevation`, LERC COGs in NZTM | **taken**, 66 sheets as they are |
 | Canada | NRCan HRDEM (by project, mosaic) | 1 m, 2 m | OGL Canada | public S3 `canelevation-dem`, STAC | **taken**, 131 cells; LiDAR in 13 % of the regions |
-| USA | USGS 3DEP 1 m | 1 m | public domain | public S3 `prd-tnm/StagedProducts/Elevation/1m/` | open; the avalanche centres' areas only |
+| USA | USGS 3DEP 1 m | 1 m | public domain | public S3 `prd-tnm/StagedProducts/Elevation/1m/`, TNM API | **taken**, 234 cells over 90 % of the lower 48's regions; Alaska later |
 | Sweden | Lantmäteriet Markhöjdmodell | 1 m COG | CC BY 4.0 | open STAC `api.lantmateriet.se/stac-hojd`, files behind a login | key |
 | Finland | NLS korkeusmalli | 2 m | CC BY 4.0 | file service behind an API key | key |
 | Spain, Catalonia and Aran | ICGC MET 1 m | 1 m | CC BY 4.0 | ICGC download | not reached from the cloud |

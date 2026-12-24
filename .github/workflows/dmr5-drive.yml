@@ -21,6 +21,7 @@ on:
       # itdtm = Italy, Trentino and South Tyrol (1 m grid), lidarhd = France (1 m grid)
       # nodtm = Norway, alti3d = Switzerland, dedgm = Germany, Bavaria (1 m grids)
       # nzdem = New Zealand (LINZ sheets in NZTM), cahrdem = Canada (1 m grid in EPSG:3979)
+      # us3dep = USA (1 m grid in EPSG:6350)
       model:
         description: "Which country's LiDAR on Drive (each code's country is in the workflow's comment)"
         required: false
@@ -38,6 +39,7 @@ on:
           - dedgm
           - nzdem
           - cahrdem
+          - us3dep
       area:
         description: "Area. A range goes to dem-ugkk, the whole country to dem-dmr5-v2"
         required: true
@@ -260,7 +262,9 @@ jobs:
                      NOTE='From the LINZ New Zealand LiDAR 1 m DEM, CC BY 4.0, read over HTTP Range.' ;;
             cahrdem) SRC_LABEL='NRCan – HRDEM, 1 m grid'; SRC_CRS='EPSG:3979'
                      NOTE='From NRCan HRDEM (Canada), Open Government Licence – Canada, read over HTTP Range.' ;;
-            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm, dedgm, nzdem, cahrdem)."; exit 1 ;;
+            us3dep)  SRC_LABEL='USGS – 3DEP 1 m DEM, grid'; SRC_CRS='EPSG:6350'
+                     NOTE='From USGS 3DEP 1 m DEM (USA), public domain, read over HTTP Range.' ;;
+            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm, dedgm, nzdem, cahrdem, us3dep)."; exit 1 ;;
           esac
           REL=$(python3 workers/dem/target.py --source="$MODEL" --area-key="$KEY" \
                 | sed -n 's/^store=//p')

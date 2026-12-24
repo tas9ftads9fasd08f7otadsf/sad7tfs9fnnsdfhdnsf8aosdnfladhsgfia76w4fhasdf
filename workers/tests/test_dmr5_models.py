@@ -354,6 +354,23 @@ class GridModels(unittest.TestCase):
                 ("t", "t-area"),
             )
 
+    def test_us_targets(self):
+        # 788 the usa's grid has its own stores, which the settings name and credit
+        box = (-106.1, 39.4, -105.9, 39.5)
+        tiles, cut = target.target("us3dep", "whole", box), target.target("us3dep", "x", box)
+        self.assertEqual(
+            (tiles["store"], cut["store"], cut["assets"]), ("dem-us3dep", "dem-us3dep-area", "us3dep-x.tif")
+        )
+        meta = target.map_settings.dem_sources(None)["us3dep"]
+        self.assertEqual(
+            (meta["store"], meta["store_area"], meta["credits"]), ("dem-us3dep", "dem-us3dep-area", ["us3dep"])
+        )
+        with mock.patch.dict(os.environ, {"US3DEP_STORE": "t", "US3DEP_AREA_STORE": "t-area"}):
+            self.assertEqual(
+                (target.target("us3dep", "whole", box)["store"], target.target("us3dep", "x", box)["store"]),
+                ("t", "t-area"),
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

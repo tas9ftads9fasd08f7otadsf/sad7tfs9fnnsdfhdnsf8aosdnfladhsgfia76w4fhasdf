@@ -1751,14 +1751,15 @@ Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
 | (Bavorsko, bez regiónu) | – | `dedgm`: LDBV DGM1, 9 buniek (Alpy) 1 m v EPSG:3035 | `Germany/DGM1 1 m grid` pod koreňom |
 | (Nový Zéland, bez regiónu) | – | `nzdem`: LINZ LiDAR 1 m DEM, 66 listov Topo50 (hory) v NZTM, EPSG:2193 | `New Zealand/LiDAR 1 m DEM` pod koreňom |
 | (Kanada, bez regiónu) | – | `cahrdem`: NRCan HRDEM, 131 buniek 1 m v EPSG:3979 | `Canada/HRDEM 1 m grid` pod koreňom |
+| (USA, bez regiónu) | – | `us3dep`: USGS 3DEP 1 m, 234 buniek v EPSG:6350 | `USA/3DEP 1 m grid` pod koreňom |
 
-`dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`, `dedgm` a `cahrdem` sú mriežky, ktoré postaví
+`dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`, `dedgm`, `cahrdem` a `us3dep` sú mriežky, ktoré postaví
 *Data · LiDAR and aerial import to Drive*
 (zdroje `… grid`); české bunky sú na Drive celé.
-Všetky dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`, `dedgm`, `nzdem`, `cahrdem`) sa čítajú rovnako, majú
+Všetky dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`, `dedgm`, `nzdem`, `cahrdem`, `us3dep`) sa čítajú rovnako, majú
 vlastné sklady (`dem-<model>`, `dem-<model>-area`, `dem-slope-<model>`) a
 premenné na iný priečinok (`BEV_FOLDER`, `DMR5G_FOLDER`, `NMTPL_FOLDER`, `ITDTM_FOLDER`,
-`ALTI3D_FOLDER`, `LIDARHD_FOLDER`, `NODTM_FOLDER`, `DEDGM_FOLDER`, `NZDEM_FOLDER`, `CAHRDEM_FOLDER`).
+`ALTI3D_FOLDER`, `LIDARHD_FOLDER`, `NODTM_FOLDER`, `DEDGM_FOLDER`, `NZDEM_FOLDER`, `CAHRDEM_FOLDER`, `US3DEP_FOLDER`).
 
 `bev` ide tou istou cestou ako `dmr5` (`workers/drive/dmr5.py --model=bev`,
 workflow *Data · DMR 5.0* so vstupom `model`): číta sa cez HTTP Range ako jedna
@@ -1798,6 +1799,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Germany, Bavarian Alps · LDBV DGM1 → 1 m grid | 9 buniek 50 km v EPSG:3035, `DE_DGM1_CRS3035RES50000mN…E….tif`, CC BY 4.0, ~25 GB zdroja | `<koreň>/Germany/DGM1 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | New Zealand mountains · LINZ LiDAR 1 m DEM | 66 listov Topo50 (COG, LERC) v NZTM, `NZ_DEM1_<list>.tif`, CC BY 4.0, ~71 GB | `<koreň>/New Zealand/LiDAR 1 m DEM/` | ~40 GB na beh, prúdom na Drive |
 | Canada · NRCan HRDEM → 1 m grid | 131 buniek 50 km v EPSG:3979, `CA_HRDEM_CRS3979RES50000mN…E….tif`, Open Government Licence – Canada | `<koreň>/Canada/HRDEM 1 m grid/` | 1 bunka na runner, `parallel` naraz |
+| USA · USGS 3DEP 1 m → grid | 234 buniek 50 km v EPSG:6350, `US_3DEP1M_CRS6350RES50000mN…E….tif`, verejné dielo, do ~1 TB | `<koreň>/USA/3DEP 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1824,6 +1826,12 @@ v EPSG:3035 platí len v Európe. Asi 6 % oblastí ešte LiDAR nemá.
 Z Kanady mozaika HRDEM 1 m od NRCan (verejný S3 `canelevation-dem`): štvorce 500 km v EPSG:3979,
 z ktorých sa bunky 50 km v tej istej projekcii len vystrihnú (mriežka v EPSG:3035 platí len
 v Európe). Bunky sú tie, kde lavínové oblasti Avalanche Canada majú LiDAR; to je zatiaľ 13 % z nich.
+
+Z USA terén 3DEP 1 m od USGS v bunkách 50 km v EPSG:6350 (Conus Albers, projekcia jeho
+súvislej 1 m vrstvy). Ktoré dlaždice 10 km bunka potrebuje, povie API The National Map; jednu dlaždicu
+majú často viaceré projekty, tak idú všetky od najstaršieho, nech najnovší vyhrá a starší zaplní
+jeho diery. Číta sa priamo zo S3 cez HTTP Range. Bunky sú tie, kde majú LiDAR lavínové oblasti
+v 48 štátoch (90 % z nich); Aljaška leží mimo tejto projekcie.
 
 Z Francúzska zatiaľ len hory: bloky so zemou nad 1 000 m a bunky pod nimi, teda Alpy, Pyreneje,
 Korzika, Centrálny masív, Jura a Vogézy so všetkými lavínovými oblasťami (celá krajina by bola

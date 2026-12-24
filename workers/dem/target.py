@@ -41,6 +41,7 @@ ENV_TILES = {
     "dedgm": "DEDGM_STORE",
     "nzdem": "NZDEM_STORE",
     "cahrdem": "CAHRDEM_STORE",
+    "us3dep": "US3DEP_STORE",
 }
 ENV_AREA = {
     "dmr5": "UGKK_STORE",
@@ -54,6 +55,7 @@ ENV_AREA = {
     "dedgm": "DEDGM_AREA_STORE",
     "nzdem": "NZDEM_AREA_STORE",
     "cahrdem": "CAHRDEM_AREA_STORE",
+    "us3dep": "US3DEP_AREA_STORE",
 }
 
 # sources with a cut-out shape too (one full-resolution COG per range), by asset prefix
@@ -69,6 +71,7 @@ HAS_AREA_FORM = {
     "dedgm": "dedgm",
     "nzdem": "nzdem",
     "cahrdem": "cahrdem",
+    "us3dep": "us3dep",
 }
 
 
