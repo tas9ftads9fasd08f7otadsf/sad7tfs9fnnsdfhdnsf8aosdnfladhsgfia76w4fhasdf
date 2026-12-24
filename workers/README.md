@@ -1120,7 +1120,9 @@ a výrez z `areas` nastavení (meno, bbox a DMR 5.0 v 1 m pod tým istým menom,
 si berie testovací výrez). Voľba `all` nestavia nič sama: job `all`
 (`workers/mountain/all.sh`) pustí jeden beh `mountain.yml` na každé pohorie, vedľa
 seba, s tým istým `rebuild` a `test`. Raz týždenne sa `all` spustí samo, v stredu
-o 10:00 UTC (v zime 11:00 u nás, v lete 12:00), s predvolenými nastaveniami. Workflow volá **ten istý `dem-layers.yml`** ako
+o 10:00 UTC (v zime 11:00 u nás, v lete 12:00), s predvolenými nastaveniami. Na beh pohoria
+nikto nečaká, preto `rerun-mountain.yml` (`workers/state/rerun.sh`) pustí znova úlohy, ktorým
+GitHub nedal stroj – inak by v katalógu ostal starý `.aar`. Workflow volá **ten istý `dem-layers.yml`** ako
 build mapy, s `mountain: true` – vtedy si aj tieňovanie berie model vo tvare
 výrezu (`TERRAIN_CUTOUT`, v kľúči cache aj v mene assetu `-cut`), nie 5 m
 dlaždice, a vrstevnice nevypisujú varovanie „len výrez, nie na nasadenie“.

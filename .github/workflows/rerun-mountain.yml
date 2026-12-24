@@ -1,0 +1,30 @@
+name: Map · rerun mountain jobs without a runner
+
+# 794 nobody waits for a mountain run, so one whose Apple Archive job got no macOS
+# runner left the range's old `.aar` in the catalog. A rerun that fails comes back
+# here, three times at most; a cancelled run was a person's choice and stays.
+
+on:
+  workflow_run:
+    workflows: ["Map · Build mountain package"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  rerun:
+    name: Rerun the jobs GitHub never started
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Rerun
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: workers/state/rerun.sh
