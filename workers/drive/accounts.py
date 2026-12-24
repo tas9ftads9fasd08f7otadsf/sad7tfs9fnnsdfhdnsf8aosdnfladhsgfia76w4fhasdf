@@ -173,8 +173,10 @@ def kept_tokens(env=None, log=print):
     return tokens.stored(first, key, log)
 
 
-def pool_from_env(log=print, env=None, now=None, measure=measure):
+def pool_from_env(log=print, env=None, now=None, measure=None):
     """Every account measured, as a pool; [] accounts when there is no sign-in."""
+    # looked up now, so a stand-in for the module's `measure` counts
+    measure = measure or globals()["measure"]
     found = []
     for i, creds in enumerate(from_env(env, kept_tokens(env, log))):
         try:
