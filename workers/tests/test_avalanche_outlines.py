@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import math
 import os
 import shutil
 import sys
@@ -140,13 +141,13 @@ class Merging(unittest.TestCase):
 @needs("shapely")
 class Thinning(unittest.TestCase):
     def test_close_points_go_and_five_decimals_stay(self):
-        # 757 about 20 m: a point a metre off the line is dropped
+        # 757, 786 about 20 m: a point a metre off the line is dropped, five decimals kept
         ring = [[10, 46], [10.5, 46.00001], [11, 46], [11, 47.123456789], [10, 47], [10, 46]]
         out = regions.thinned({"type": "Polygon", "coordinates": [ring]})
         points = out["coordinates"][0][0]
         self.assertEqual(out["type"], "MultiPolygon")
-        self.assertEqual(len(points), 5)
-        self.assertIn([11.0, 47.12346], points)
+        self.assertFalse(any(abs(x - 10.5) < 0.01 for x, _ in points))
+        self.assertTrue(all(p == [round(p[0], 5), round(p[1], 5)] for p in points))
 
     def test_holes_stay_and_specks_go(self):
         # 757 topology kept: a hole stays a hole; one smaller than the rounding is dropped
@@ -169,6 +170,105 @@ class Thinning(unittest.TestCase):
         found, out = quiet(regions.published, {"properties": {}, "geometry": square(1)})
         self.assertIsNone(found)
         self.assertIn("::warning::", out)
+
+
+def metres(a, b):
+    """Metres between two points, by the same flat frame at their latitude."""
+    lat = math.radians((a[1] + b[1]) / 2)
+    return math.hypot((a[0] - b[0]) * 111_320 * math.cos(lat), (a[1] - b[1]) * 111_320)
+
+
+def shape_of(geometry):
+    from shapely.geometry import shape
+
+    return shape(geometry)
+
+
+@needs("shapely")
+class Widening(unittest.TestCase):
+    def wide(self, geometry):
+        from shapely.geometry import shape
+
+        return shape(regions.thinned(geometry))
+
+    def test_reaches_200_m_past_the_border_at_any_latitude(self):
+        # 786 east, west, north and south alike, in Spain as in Svalbard: in at 180 m, out at 220 m
+        from shapely.geometry import Point
+
+        for lat in (-45, 0, 37, 46, 60, 78):
+            with self.subTest(lat):
+                g = self.wide(square(10, lat, 0.1))
+                step = 1 / (111_320 * math.cos(math.radians(lat)))
+                self.assertTrue(g.contains(Point(10 - 180 * step, lat + 0.05)))
+                self.assertFalse(g.contains(Point(10 - 220 * step, lat + 0.05)))
+                self.assertTrue(g.contains(Point(10.1 + 180 * step, lat + 0.05)))
+                self.assertTrue(g.contains(Point(10.05, lat - 180 / 111_320)))
+                self.assertFalse(g.contains(Point(10.05, lat + 0.1 + 220 / 111_320)))
+
+    def test_neighbours_overlap_by_400_m(self):
+        # 786 both sides of a shared border reach over it, so a slope on the ridge is in both
+        west, east = self.wide(square(10, 46, 0.1)), self.wide(square(10.1, 46, 0.1))
+        both = west.intersection(east)
+        x0, _, x1, _ = both.bounds
+        self.assertAlmostEqual(metres((x0, 46.05), (x1, 46.05)), 400, delta=25)
+
+    def test_holes_shrink_and_small_ones_close(self):
+        # 786 a hole is the border too: 200 m less around it, and one narrower than 400 m is gone
+        outer = square(10, 46, 1)["coordinates"][0][0]
+        hole = square(10.2, 46.2, 0.2)["coordinates"][0][0]
+        narrow = square(10.6, 46.6, 0.003)["coordinates"][0][0]
+        out = regions.thinned({"type": "Polygon", "coordinates": [outer, hole, narrow]})
+        self.assertEqual(len(out["coordinates"]), 1)
+        self.assertEqual(len(out["coordinates"][0]), 2)
+
+    def test_parts_closer_than_400_m_join(self):
+        # 786 two parts 300 m apart grow into one; parts far apart stay two
+        gap = 300 / (111_320 * math.cos(math.radians(46.05)))
+        near = {
+            "type": "MultiPolygon",
+            "coordinates": [square(10, 46, 0.1)["coordinates"][0], square(10.1 + gap, 46, 0.1)["coordinates"][0]],
+        }
+        far = {
+            "type": "MultiPolygon",
+            "coordinates": [square(10, 46, 0.1)["coordinates"][0], square(11, 46, 0.1)["coordinates"][0]],
+        }
+        self.assertEqual(len(regions.thinned(near)["coordinates"]), 1)
+        self.assertEqual(len(regions.thinned(far)["coordinates"]), 2)
+
+    def test_a_speck_is_not_widened_into_a_blob(self):
+        # 786 a polygon below the rounding is still nothing, not a 400 m circle
+        self.assertIsNone(regions.thinned(square(10, 46, 0.000001)))
+
+    def test_corners_stay_square(self):
+        # 786 a right angle stays four corners, about 283 m out on the diagonal, no arc of points
+        out = regions.thinned(square(10, 46, 0.1))
+        ring = out["coordinates"][0][0]
+        self.assertEqual(len(ring), 5)
+        corner = min(ring, key=lambda p: p[0] + p[1])
+        self.assertAlmostEqual(metres(corner, (10, 46)), 283, delta=10)
+
+    def test_a_sharp_spike_is_cut_short(self):
+        # 786 a needle-thin tip reaches no further than twice the margin past it
+        from shapely.geometry import Point
+
+        tip = (10.2, 46.01)
+        needle = {"type": "Polygon", "coordinates": [[[10, 46], [10, 46.02], [*tip], [10, 46]]]}
+        g = shape_of(regions.thinned(needle))
+        step = 1 / (111_320 * math.cos(math.radians(46.01)))
+        self.assertFalse(g.contains(Point(tip[0] + 410 * step, tip[1])))
+
+    def test_ids_and_dates_untouched(self):
+        # 786 only the polygon grows
+        raw = {
+            "type": "Feature",
+            "properties": {"id": "AT-07-01", "start_date": "2024-11-01", "end_date": None},
+            "geometry": square(11, 47, 0.1),
+        }
+        from shapely.geometry import shape
+
+        out = regions.published(raw)
+        self.assertEqual(out["properties"], raw["properties"])
+        self.assertGreater(shape(out["geometry"]).area, shape(raw["geometry"]).area)
 
 
 @needs("shapely")

@@ -3309,7 +3309,11 @@ Obrysy po kontinentoch (`regions.py --continents`, týždenný beh `avalanche-re
 jedna požiadavka na archív `public/micro-regions` z GitLabu EAWS a všetky súbory
 `avalanche-regions/*_micro-regions.geojson.json` (služby aj ručne nakreslené); pri rovnakom
 `id` vyhrá vlastný obrys služby a beh vypíše `::warning::`. Vynechá prvky ukončené pred viac
-ako rokom, zriedi na 0,0002° so zachovaním topológie (`shapely`), súradnice na 5 miest. Kontinent
+ako rokom, každý obrys rozšíri o 200 m na všetky strany (`MARGIN`, v metroch okolo jeho
+zemepisnej šírky, rohy hranaté najviac do 400 m), aby svah na hranici dvoch mikroregiónov patril
+do oboch a susedia sa prekrývali asi o 400 m; diera sa o toľko zúži a užšia ako 400 m zmizne,
+časti bližšie ako 400 m splynú. Potom zriedi na 0,0002° so zachovaním topológie (`shapely`),
+súradnice na 5 miest; zrnko pod zaokrúhlením zmizne ešte pred rozšírením. Kontinent
 regiónu dá jeho krajina (prvé dve písmená `id`) podľa
 [`config/continents.json`](../config/continents.json) cez `continent_of()` v
 [`continents.py`](avalanche/continents.py); neznáma krajina je `::error::` a nezapíše sa nič.
