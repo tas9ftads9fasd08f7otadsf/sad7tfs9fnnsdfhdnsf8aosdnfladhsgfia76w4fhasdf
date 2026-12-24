@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T18:42:46Z",
+ "generatedAt": "2026-12-24T23:16:40Z",
  "region": "CA-AVCAN-5B044AB1",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-859e47fa-4a56-4e4c-aad2-1b61ffb9e925-5203580c",
-   "publicationTime": "2026-12-23T23:00:00Z",
+   "bulletinID": "avcan-defccaa3-f8bb-4df6-a6c0-2d1e5812534a-5203580c",
+   "publicationTime": "2026-12-24T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T23:00:00Z",
-    "endTime": "2026-12-24T23:00:00Z"
+    "startTime": "2026-12-24T23:00:00Z",
+    "endTime": "2026-12-25T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Stormy weather is on its way. Storm snow accumulating over the day will likely build touchy storm slabs.\nSeek out sheltered low-angle terrain, where the best and safest riding can be found.",
+   "highlights": "Flurries and continued wind will keep avalanche hazard elevated.\nSheltered, low-angle slopes will have the softest snow and safest riding.",
    "regions": [
     {
      "regionID": "CA-AVCAN-0C78233A",
@@ -94,10 +94,12 @@
       "E",
       "SE",
       "S",
+      "SW",
+      "W",
       "NW"
      ],
      "avalancheSize": 2,
-     "comment": "Moderate to strong westerlies are redistributing recent low-density storm snow at all elevations. In sheltered areas storm snow continues to settle, forming slabs. If triggered, these slabs could step down to deeper weak layers.",
+     "comment": "Fresh overnight flurries will provide more snow for slab development. Expect to find the most reactive deposits in wind-loaded terrain. If triggered, slabs may step down to deeper weak layers.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
@@ -107,9 +109,9 @@
         "max": "2.0"
        },
        "elevations": [
+        "alp",
         "btl",
-        "tln",
-        "alp"
+        "tln"
        ]
       }
      }
@@ -136,28 +138,28 @@
        "name": "Deep Persistent Slab",
        "likelihood": "possible",
        "size": {
-        "min": "1.5",
-        "max": "3.0"
+        "min": "2.0",
+        "max": "3.5"
        },
        "elevations": [
-        "tln",
-        "alp"
+        "alp",
+        "tln"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Numerous explosive controlled storm slab avalanches up to size 2 in the Lizard Range."
+    "comment": "On Wednesday, explosives triggered storm slab avalanches up to size 2 in the Lizard Range."
    },
    "snowpackStructure": {
-    "comment": "10 to 15 cm of new snow will accumulate by the end of the day Thursday falling on newly developed surface hoar. This adds to the 50 to 60 cm of recent snow.\nAt upper elevations, and more so east of the divide, moderate to strong winds are redistributing low density snow, building wind slabs in lee features.\nThe mid and lower snowpack are variable across the region. Specifically, a layer of facets, crust and depth hoar crystals near the base of the snowpack.\nThis deep persistent weakness is most concerning away from the Lizard Range frontside, where it seems less problematic.\nTotal depths around treeline typically vary between 100 to 160 cm."
+    "comment": "Up to 30 cm of fresh snow may cover a thin layer of surface hoar. At upper elevations, and increasingly east of the divide, moderate to strong winds redistributed 40 to 60 cm of recent snow, building wind slabs in lee features.\nThe mid and lower snowpack are variable across the region. A weak layer of facets, crust and depth hoar crystals exists near the base of the snowpack. This deep persistent weakness is most concerning away from the Lizard Range frontside, where it seems less problematic.\nTotal depths around treeline typically vary between 100 to 160 cm."
    },
    "travelAdvisory": {
-    "comment": "Be alert to conditions that change with elevation, aspect, and exposure to wind.\nAvoid avalanche terrain during periods of heavy loading from new snow, wind, or rain.\nStorm slab size and sensitivity to triggering will likely increase through the day.\nBe mindful that deep instabilities are still present in the snowpack."
+    "comment": "Be alert to conditions that change with elevation, aspect, and exposure to wind.\nBe mindful that deep instabilities are still present in the snowpack.\nRecent strong wind means wind slabs may be found farther downslope than expected.\nChoose low-angled, sheltered terrain where new snow hasn't been wind-affected."
    },
    "weatherForecast": {
-    "comment": "Wednesday Night\nCloudy with 2 to 5 cm of snow. 50 km/h west ridgetop wind. Treeline temperature -12 °C.\n\nThursday\nCloudy with 10 to 15 cm of snow. 60 km/h southwest ridgetop wind. Treeline temperature -8 °C.\n\nFriday\nMostly cloudy with 5 to 8 cm of snow. 40 km/h southwest ridgetop wind. Treeline temperature -7 °C.\n\nSaturday\nPartly cloudy with 0 to 1 cm of snow. 50 km/h west ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Thursday Night\nCloudy with snow. 15 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\n\nFriday\nCloudy with flurries. Up to 5 cm of snow. 40 km/h west ridgetop wind. Treeline temperature -7 °C.\n\nSaturday\nPartly cloudy with light flurries. 50 km/h west ridgetop wind. Treeline temperature -5 °C.\n\nSunday\nMostly cloudy with snow. 5 to 15 cm of snow. 50 km/h west ridgetop wind. Treeline temperature -7 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -166,14 +168,14 @@
       "treeline": "considerable",
       "below_treeline": "moderate"
      },
-     "confidence": "moderate",
+     "confidence": "low",
      "confidenceStatements": [
       "We are uncertain about how quickly deep persistent slabs are gaining strength.",
-      "We are uncertain due to the track and intensity of the incoming weather system."
+      "We are uncertain about forecast snowfall amounts."
      ],
      "owner": "avalanche-canada",
      "title": "Akamina-Crowsnest South-Flathead-Lizard",
-     "forecast": "https://avalanche.ca/forecasts/859e47fa-4a56-4e4c-aad2-1b61ffb9e925_5203580c05d9d6e8977ab0ebdf911ec01c9ac1982957af82057588f941a2c319"
+     "forecast": "https://avalanche.ca/forecasts/defccaa3-f8bb-4df6-a6c0-2d1e5812534a_5203580c05d9d6e8977ab0ebdf911ec01c9ac1982957af82057588f941a2c319"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -188,18 +190,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Un temps orageux s'annonce. La neige tombée au cours de la journée risque de former des plaques de neige instables.\nRecherchez des terrains abrités et à faible pente, où vous pourrez profiter des meilleures conditions et skier en toute sécurité.",
+     "highlights": "Les averses de neige et le vent persistant maintiendront un risque d'avalanche élevé.\nLes pentes abritées et à faible pente présenteront la neige la plus molle et offriront les conditions les plus sûres pour la pratique du ski.",
      "avalancheActivity": {
-      "comment": "De nombreuses avalanches de plaques de neige provoquées par des explosions, allant jusqu'à la classe 2, se sont produites dans la chaîne du Lizard."
+      "comment": "Mercredi, des explosifs ont provoqué des avalanches de plaques de neige de taille allant jusqu'à 2 dans la chaîne du Lizard."
      },
      "snowpackStructure": {
-      "comment": "D'ici la fin de la journée de jeudi, 10 à 15 cm de neige fraîche s'accumuleront sur le givre de surface qui vient de se former. Cette neige vient s'ajouter aux 50 à 60 cm de neige tombés récemment.\nEn haute altitude, et plus particulièrement à l'est de la ligne de partage des eaux, des vents modérés à forts redistribuent la neige de faible densité, formant des plaques de vent dans les zones sous le vent.\nLes couches intermédiaires et inférieures du manteau neigeux sont variables à travers la région. Plus précisément, on observe une couche composée de facettes, d’une croûte et de cristaux de givre de profondeur près de la base du manteau neigeux.\nCette faiblesse profonde et persistante est particulièrement préoccupante loin du versant avant de la chaîne du Lizard, où elle semble moins problématique.\nL'épaisseur totale de la neige à la limite forestière varie généralement entre 100 et 160 cm."
+      "comment": "Jusqu’à 30 cm de neige fraîche peuvent recouvrir une fine couche de givre de surface. En haute altitude, et de plus en plus à l’est de la ligne de partage des eaux, des vents modérés à forts ont redistribué 40 à 60 cm de neige récente, formant des plaques de vent dans les zones sous le vent.\nLes couches intermédiaires et inférieures du manteau neigeux sont variables d’un endroit à l’autre de la région. Une couche fragile composée de facettes, d’une croûte et de cristaux de givre de profondeur est présente près de la base du manteau neigeux. Cette faiblesse profonde et persistante est particulièrement préoccupante loin du versant avant de la chaîne du Lizard, où elle semble moins problématique.\nL'épaisseur totale de la neige à la limite forestière varie généralement entre 100 et 160 cm."
      },
      "travelAdvisory": {
-      "comment": "Soyez vigilant aux conditions qui changent selon l'altitude, le versant et l'exposition au vent.\nÉvitez le terrain avalancheux lors des périodes de chargement intense par la neige fraîche, le vent ou la pluie.\nLa taille et la réactivité au déclenchement des plaques de neige de tempête augmenteront tout au long de la journée.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux."
+      "comment": "Soyez vigilant aux conditions qui changent selon l'altitude, le versant et l'exposition au vent.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux.\nLe vent fort récent signifie que des plaques à vent peuvent se trouver plus bas sur les pentes que prévu.\nOptez pour du terrain peu incliné, abrité du vent où la neige fraîche n'a pas été affectée par le vent."
      },
      "weatherForecast": {
-      "comment": "Mercredi soir\nCiel couvert avec 2 à 5 cm de neige. Vent d'ouest de 50 km/h au sommet de la crête. Température à la limite forestière : -12 °C.\n\nJeudi\nCiel couvert avec 10 à 15 cm de neige. Vent de sud-ouest soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nVendredi\nCiel principalement nuageux avec 5 à 8 cm de neige. Vent de sud-ouest soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\n\nSamedi\nPartiellement nuageux avec 0 à 1 cm de neige. Vent d'ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Jeudi soir\nCiel couvert avec de la neige. 15 cm de neige. Vent de sud-ouest soufflant à 50 km/h au sommet de la crête. Température à la limite forestière : -6 °C.\n\nVendredi\nCiel couvert avec des averses de neige. Jusqu'à 5 cm de neige. Vent de 40 km/h soufflant de l'ouest au sommet des crêtes. Température à la limite forestière : -7 °C.\n\nSamedi\nPartiellement nuageux avec de légères averses de neige. Vent d'ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\n\nDimanche\nCiel principalement couvert avec de la neige. De 5 à 15 cm de neige. Vent d'ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-5B044AB1": "Akamina",
@@ -209,10 +211,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Des vents d'ouest modérés à forts redistribuent la neige fraîche de faible densité tombée lors de la tempête à toutes les altitudes. Dans les zones abritées, cette neige continue de se tasser, formant des plaques. Si elles sont déclenchées, ces plaques pourraient se propager vers des couches fragiles plus profondes."
+       "comment": "Les nouvelles chutes de neige de la nuit vont favoriser la formation de plaques de neige. Les dépôts les plus instables se trouveront principalement sur les pentes exposées au vent. En cas de déclenchement, les plaques pourraient se propager jusqu'à des couches fragiles plus profondes."
       },
       {
-       "comment": "La base du manteau neigeux est assez fragile, avec des facettes non consolidées et, par endroits, une croûte enfouie. Des plaques de vent peuvent se former jusqu’à cette couche fragile profonde, provoquant des avalanches plus importantes que prévu."
+       "comment": "La base du manteau neigeux est assez fragile, avec des facettes non consolidées et, par endroits, une croûte enfouie. Des plaques de vent peuvent descendre jusqu'à cette couche fragile profonde, provoquant des avalanches plus importantes que prévu."
       }
      ]
     }

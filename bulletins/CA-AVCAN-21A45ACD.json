@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T18:42:46Z",
+ "generatedAt": "2026-12-24T23:16:40Z",
  "region": "CA-AVCAN-21A45ACD",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-48dff64c-8632-401a-8b9d-3fd6644abc2a-a6eaa6fc",
-   "publicationTime": "2026-12-23T23:00:00Z",
+   "bulletinID": "avcan-ba607011-43df-4e05-8bac-1ba4feaf2a4d-a6eaa6fc",
+   "publicationTime": "2026-12-24T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T23:00:00Z",
-    "endTime": "2026-12-24T23:00:00Z"
+    "startTime": "2026-12-24T23:00:00Z",
+    "endTime": "2026-12-25T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Make conservative terrain choices and give the storm snow time to settle.\nStorm slabs will be reactive to riders, potentially even at lower elevations.",
+   "highlights": "Step out carefully and assess conditions continuously as you travel.\nReactive wind slabs are still out there, especially in the alpine.",
    "regions": [
     {
      "regionID": "CA-AVCAN-21A45ACD",
@@ -79,7 +79,7 @@
      }
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -87,29 +87,30 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "new_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
       "NE",
       "E",
       "SE",
       "S",
-      "SW",
       "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 2,
-     "comment": "Storm slabs will grow larger and more reactive overnight Wednesday through Thursday morning. They'll be largest on northerly alpine slopes, but potentially most reactive where they overlie surface hoar at treeline.",
+     "comment": "Another 10 to 25 cm of fresh snow along with strong wind will keep the wind slab problem reactive to riders, especially at treeline and above, where recent wind loading has been extensive.",
      "customData": {
       "AVCAN": {
-       "name": "Storm Slab",
-       "likelihood": "veryLikely_likely",
+       "name": "Wind Slab",
+       "likelihood": "likely_possible",
        "size": {
         "min": "1.0",
         "max": "2.5"
        },
        "elevations": [
-        "btl",
         "tln",
         "alp"
        ]
@@ -118,32 +119,31 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "A few size 2.5 glide slab avalanches were reported on Tuesday. These avalanches released on steep, smooth rock slabs, they are only a concern on similar terrain features.\nNo other new avalanches were reported since last weekend, but observations in this region are limited in comparison to regions further south."
+    "comment": "A few size 2.5 glide slab avalanches were reported on Tuesday. These avalanches released on steep, smooth rock slabs, they are only a concern on similar terrain features. No other new avalanches have been reported recently, but visibility was limited during the storm on Wednesday. We suspect that a natural storm cycle occurred Wednesday night/Thursday morning, but at the time of publishing there were no reports of avalanches."
    },
    "snowpackStructure": {
-    "comment": "By Thursday afternoon, 20 to 40 cm of snow could accumulate at treeline. This new snow will be accompanied by strong to extreme southwest wind, creating deeper deposits on north and east slopes while scouring windward features and ridge tops. In sheltered treeline features a layer of small surface hoar could exist below this storm snow.\nA weak layer of facets around a crust buried in November should be found near the base of the snowpack. It isn't known to have produced recent avalanches.\nThe snowpack height ranges from about 150 to 200 cm at treeline down to 100 cm below treeline."
+    "comment": "By Friday afternoon, another 10 to 25 cm of new snow could accumulate at treeline. This new snow will be accompanied by strong southwest wind, adding to deep wind slabs on north and east facing slopes that were formed by previous moderate snowfall and extreme wind. Windward features and ridge tops are likely scoured.\nIn isolated, sheltered features at treeline a small layer of surface hoar could be found down 20 to 40 cm. deeper in the snowpack, a layer of facets and a crust buried in November is near the base. It isn't a concern currently.\nThe snowpack height ranges from about 150 to 200 cm at treeline down to 100 cm below treeline."
    },
    "travelAdvisory": {
-    "comment": "Don't let storm day fever lure you into consequential terrain.\nBe aware of the potential for larger than expected storm slabs due to buried surface hoar.\nRecent strong wind means wind slabs may be found farther downslope than expected."
+    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nRecent strong wind means wind slabs may be found farther downslope than expected."
    },
    "weatherForecast": {
-    "comment": "Wednesday Night\nCloudy with 10 to 30 cm of snow. 70 km/h southwest ridgetop wind. Treeline temperature -4 °C.\n\nThursday\nCloudy with 10 to 30 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -4 °C.\n\nFriday\nMostly cloudy with 2 to 15 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -4 °C.\n\nSaturday\nPartly cloudy with 2 cm of snow. 50 km/h south ridgetop wind. Treeline temperature -3 °C. Freezing level 1400 m.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Thursday Night\nMostly cloudy with 2 to 5 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nFriday\nMostly cloudy with 2 to 5 cm of snow. 60 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nSaturday\nPartly cloudy with 1 to 3 cm of snow. 50 km/h south ridgetop wind. Treeline temperature -4 °C. Freezing level 1400 m.\nSunday\nPartly cloudy with 3 to 15 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -3 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
       "alpine": "considerable",
-      "treeline": "considerable",
-      "below_treeline": "moderate"
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are confident the likelihood of avalanches will increase with the forecast weather.",
       "We are uncertain due to a limited number of field observations."
      ],
      "owner": "avalanche-canada",
      "title": "Coquihalla-Harrison-Fraser-Manning-Skagit",
-     "forecast": "https://avalanche.ca/forecasts/48dff64c-8632-401a-8b9d-3fd6644abc2a_a6eaa6fc749af511729c647e3225934acf3cc711efdc09d2e673515f4fa2ca62"
+     "forecast": "https://avalanche.ca/forecasts/ba607011-43df-4e05-8bac-1ba4feaf2a4d_a6eaa6fc749af511729c647e3225934acf3cc711efdc09d2e673515f4fa2ca62"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -158,18 +158,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Optez pour des itinéraires prudents et laissez le temps à la neige tombée sous l'orage de se tasser.\nLes plaques de neige de tempête réagiront au passage des skieurs, voire à des altitudes plus basses.",
+     "highlights": "Avancez prudemment et évaluez en permanence les conditions au fur et à mesure que vous avancez.\nDes plaques de neige soufflée réactives sont toujours présentes, en particulier en haute montagne.",
      "avalancheActivity": {
-      "comment": "Quelques avalanches de type « glide slab » de niveau 2,5 ont été signalées mardi. Ces avalanches se sont déclenchées sur des dalles rocheuses raides et lisses ; elles ne constituent un risque que sur des reliefs similaires.\nAucune autre nouvelle avalanche n'a été signalée depuis le week-end dernier, mais les observations dans cette région sont limitées par rapport à celles effectuées plus au sud."
+      "comment": "Quelques avalanches de type « glide slab » de niveau 2,5 ont été signalées mardi. Ces avalanches se sont déclenchées sur des plaques rocheuses raides et lisses ; elles ne constituent un risque que sur des reliefs similaires. Aucune autre nouvelle avalanche n’a été signalée récemment, mais la visibilité était réduite pendant la tempête de mercredi. Nous pensons qu'un cycle de tempête naturel s'est produit dans la nuit de mercredi à jeudi, mais au moment de la publication de ce bulletin, aucune avalanche n'avait été signalée."
      },
      "snowpackStructure": {
-      "comment": "D'ici jeudi après-midi, 20 à 40 cm de neige pourraient s'accumuler à la limite forestière. Ces nouvelles chutes de neige s'accompagneront d'un vent du sud-ouest fort à extrême, ce qui entraînera des dépôts plus importants sur les pentes exposées au nord et à l'est, tout en érodant les reliefs exposés au vent et les crêtes. Dans les zones abritées à la limite forestière, une couche de givre de surface pourrait se former sous cette neige de tempête.\nUne couche fragile de facettes, formée autour d’une croûte enfouie en novembre, devrait se trouver près de la base du manteau neigeux. Elle n’aurait pas provoqué d’avalanches récentes.\nL’épaisseur du manteau neigeux varie entre environ 150 et 200 cm à la limite forestière et descend jusqu’à 100 cm en dessous de cette limite."
+      "comment": "D’ici vendredi après-midi, 10 à 25 cm de neige fraîche pourraient s’accumuler à la limite forestière. Cette neige fraîche s’accompagnera d’un vent fort de sud-ouest, venant s’ajouter aux épaisses plaques de neige soufflée sur les pentes exposées au nord et à l’est, formées par les précédentes chutes de neige modérées et les vents extrêmes. Les reliefs exposés au vent et les crêtes sont susceptibles d’être dénudés.\nDans certaines zones isolées et abritées à la limite forestière, on pourrait observer une fine couche de givre de surface s'étendant jusqu'à 20 à 40 cm de profondeur. Plus en profondeur dans le manteau neigeux, une couche de facettes et une croûte enfouies en novembre se trouvent près de la base. Cela ne constitue pas un sujet de préoccupation pour le moment.\nL'épaisseur du manteau neigeux varie d'environ 150 à 200 cm à la limite forestière jusqu'à 100 cm en dessous de cette limite."
      },
      "travelAdvisory": {
-      "comment": "Ne laissez pas l'excitation de la tempête vous entraîner dans un terrain lourd de conséquence.\nSoyez conscient de la possibilité de plaques de tempête plus grandes que prévu en raison du givre du surface enfoui.\nLe vent fort récent signifie que des plaques à vent peuvent se trouver plus bas sur les pentes que prévu."
+      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nLe vent fort récent signifie que des plaques à vent peuvent se trouver plus bas sur les pentes que prévu."
      },
      "weatherForecast": {
-      "comment": "Mercredi soir\n, ciel couvert avec 10 à 30 cm de neige. Vent de sud-ouest soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\n\ndu jeudi: Ciel couvert avec 10 à 30 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\n\nVendredi\nCiel principalement couvert avec 2 à 15 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\n\nSamedi\nCiel partiellement nuageux avec 2 cm de neige. Vent de sud soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -3 °C. Niveau de gel : 1 400 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Jeudi soir\nCiel principalement nuageux avec 2 à 5 cm de neige. Vent de sud-ouest de 50 km/h au sommet de la crête. Température à la limite forestière : -6 °C.\nVendredi\nCiel principalement couvert avec 2 à 5 cm de neige. Vent de sud-ouest soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nSamedi\nCiel partiellement nuageux avec 1 à 3 cm de neige. Vent de sud soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -4 °C. Niveau de gel : 1 400 m.\nDimanche\nCiel partiellement nuageux avec 3 à 15 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -3 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-67D20657": "Coquihalla",
@@ -179,7 +179,7 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Les plaques de neige formées par la tempête vont s'étendre et devenir plus instables dans la nuit de mercredi à jeudi matin. Elles seront les plus étendues sur les versants alpins exposés au nord, mais pourraient s'avérer les plus instables là où elles recouvrent du givre de surface à la limite forestière."
+       "comment": "De nouveaux 10 à 25 cm de neige fraîche, associés à des vents violents, maintiendront le risque lié aux plaques de vent pour les pratiquants, en particulier à la limite forestière et au-dessus, où les accumulations récentes dues au vent ont été importantes."
       }
      ]
     }

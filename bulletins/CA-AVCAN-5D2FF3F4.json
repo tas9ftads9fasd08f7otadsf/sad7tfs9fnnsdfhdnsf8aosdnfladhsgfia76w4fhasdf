@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T18:42:46Z",
+ "generatedAt": "2026-12-24T23:16:40Z",
  "region": "CA-AVCAN-5D2FF3F4",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-e7dbebfe-db82-4b13-a09e-c401890b14b5-afe9ffd1",
-   "publicationTime": "2026-12-23T23:00:00Z",
+   "bulletinID": "avcan-a951de60-5269-4621-be47-78d796b73ddc-afe9ffd1",
+   "publicationTime": "2026-12-24T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T23:00:00Z",
-    "endTime": "2026-12-24T23:00:00Z"
+    "startTime": "2026-12-24T23:00:00Z",
+    "endTime": "2026-12-25T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Human-triggered avalanches remain likely due to a weak layer near the ground.\nPrepare to encounter wind slabs in the alpine, and down into treeline terrain.",
+   "highlights": "Human-triggered avalanches remain likely due to a weak layer near the ground.\nPrepare to encounter wind slabs at all elevations. If triggered, these slabs will likely step down to this deeper layer, causing large avalanches.",
    "regions": [
     {
      "regionID": "CA-AVCAN-1A35A20C",
@@ -148,11 +148,8 @@
       "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
-     "comment": "Recent storm snow and moderate to strong westerly winds have formed wind slabs in the alpine and at treeline. Watch for cross-loading, which can put slabs on all aspects. If triggered, these will likely step down to weak layers near the ground, causing a large avalanche.",
+     "comment": "Recent storm snow and moderate to strong south and west winds have formed wind slabs in specific locations in the alpine and at treeline, with isolated slabs below treeline. If triggered, these slabs will likely step down to weak layers near the ground, causing large avalanches.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
@@ -163,23 +160,24 @@
        },
        "elevations": [
         "alp",
-        "tln"
+        "tln",
+        "btl"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Avalanche control on Mt. Bosworth, Mount Stephen and Cathedral Dec 23rd produced results up to size 2.5, all of which failed near the ground."
+    "comment": "The ski hills are reporting explosive and human triggered avalanches up to size 1.5, failing near the ground at all elevations. Avalanche control on Mt. Bosworth, Stephen and Cathedral on Dec 23rd produced results up to size 2.5, all of which also failed at the base of the snowpack."
    },
    "snowpackStructure": {
-    "comment": "Up to 50 cm of new snow has accumulated over the past week and is beginning to settle. This snow has been redistributed by moderate to strong westerly winds, forming wind slabs down into treeline. This all overlies weak layers including the Dec. 8 surface hoar down 35–70 cm, and weak facets, crusts and depth hoar in the bottom 30 cm.\nSnow depths range from 20 cm in the valley bottoms, to 125 cm at treeline."
+    "comment": "Up to 50 cm of new snow has accumulated over the past week. Moderate to strong south and west winds have redistributed this snow, forming wind slabs at all elevations. All of this overlies weak layers, including the Dec. 8 surface hoar (down 35–70 cm) and weak facets, crusts and depth hoar in the bottom 30 cm of the snowpack.\nSnow depths range from 20 cm in the valley bottoms to 110 cm at treeline."
    },
    "travelAdvisory": {
     "comment": "Use conservative route selection. Choose simple, low angle terrain with no overhead hazard.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nAvoid freshly wind-loaded terrain features."
    },
    "weatherForecast": {
-    "comment": "Thursday\nMostly cloudy. Up to 5cm of snow at treeline. 45 km/h southwest ridgetop wind. Treeline temperature -12 to -9 C.\nThursday Night\nMostly cloudy. 30 km/h west-southwest ridgetop wind. Treeline temperature -11 C.\nFriday\nPartly cloudy. 35 km/h southwest ridgetop wind. Treeline temperature -13 to -10 C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Thursday Night\nPartly cloudy. 30 km/h west-southwest ridgetop wind. Treeline temperature -11 °C. Freezing level 1400 m.\nFriday\nPartly cloudy. 30 km/h west-southwest ridgetop wind. Treeline temperature -12 °C. Freezing level 1400 m.\nSaturday\nMostly sunny. 35 km/h south-southwest ridgetop wind. Treeline temperature -13 to -9 °C. Freezing level 1400 m.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -190,11 +188,11 @@
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain about how deep persistent slabs will react to the forecast weather."
+      "We are confident that there are deep persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
      ],
      "owner": "parks-byk",
      "title": "Banff-East Side 93N-Field-Kootenay-Lake Louise-Little Yoho-LLSA-Sunshine-West Side 93N",
-     "forecast": "https://avalanche.ca/forecasts/e7dbebfe-db82-4b13-a09e-c401890b14b5_afe9ffd14c0637d10e2530857f8e7a8cba0277f33351d3b31c8f37f4111c6ecf"
+     "forecast": "https://avalanche.ca/forecasts/a951de60-5269-4621-be47-78d796b73ddc_afe9ffd14c0637d10e2530857f8e7a8cba0277f33351d3b31c8f37f4111c6ecf"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -208,18 +206,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Le risque d'avalanches déclenchées par l'homme reste élevé en raison de la présence d'une couche fragile près du sol.\nPréparez-vous à rencontrer des plaques de vent en haute montagne et jusqu'à la limite forestière.",
+     "highlights": "Le risque d'avalanches déclenchées par l'homme reste élevé en raison de la présence d'une couche fragile près du sol.\nPréparez-vous à rencontrer des plaques de vent à toutes les altitudes. Si elles sont déclenchées, ces plaques risquent de se propager jusqu'à cette couche plus profonde, provoquant ainsi de grandes avalanches.",
      "avalancheActivity": {
-      "comment": "Les opérations de maîtrise des avalanches menées le 23 décembre sur le mont Bosworth, le mont Stephen et Cathedral ont donné lieu à des avalanches d'une taille allant jusqu'à 2,5, qui se sont toutes arrêtées près du sol."
+      "comment": "Les stations de ski signalent des avalanches explosives et déclenchées par l'homme pouvant atteindre une magnitude de 1,5, se produisant près du sol à toutes les altitudes. Les opérations de contrôle des avalanches menées les 23 décembre sur les monts Bosworth, Stephen et Cathedral ont donné lieu à des avalanches d'une magnitude allant jusqu'à 2,5, qui se sont toutes également déclenchées à la base du manteau neigeux."
      },
      "snowpackStructure": {
-      "comment": "Jusqu’à 50 cm de neige fraîche se sont accumulés au cours de la semaine dernière et commencent à se tasser. Cette neige a été redistribuée par des vents d’ouest modérés à forts, formant des plaques de vent jusqu’à la limite forestière. Tout cela recouvre des couches fragiles, notamment le givre de surface du 8 décembre situé entre 35 et 70 cm de profondeur, ainsi que des facettes fragiles, des croûtes et du givre de profondeur dans les 30 cm inférieurs.\nL'épaisseur de neige varie de 20 cm au fond des vallées à 125 cm à la limite forestière."
+      "comment": "Jusqu’à 50 cm de neige fraîche se sont accumulés au cours de la semaine dernière. Des vents modérés à forts soufflant du sud et de l'ouest ont redistribué cette neige, formant des plaques de vent à toutes les altitudes. Tout cela recouvre des couches fragiles, notamment le givre de surface du 8 décembre (à une profondeur de 35 à 70 cm) ainsi que des facettes fragiles, des croûtes et du givre de profondeur dans les 30 premiers centimètres du manteau neigeux.\nL'épaisseur de neige varie de 20 cm au fond des vallées à 110 cm à la limite forestière."
      },
      "travelAdvisory": {
       "comment": "Choisissez des itinéraires sûrs; choisissez un terrain simple, peu incliné et sans danger en surplomb.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nÉvitez les reliefs de terrain récemment chargés par le vent."
      },
      "weatherForecast": {
-      "comment": "Jeudi\nCiel principalement couvert. Jusqu'à 5 cm de neige à la limite forestière. Vent de sud-ouest soufflant à 45 km/h au sommet des crêtes. Température à la limite forestière : de -12 à -9 °C.\nJeudi soir\nCiel principalement nuageux. Vent de 30 km/h soufflant de l'ouest-sud-ouest au sommet des crêtes. Température à la limite forestière : -11 °C.\nVendredi\nPartiellement nuageux. Vent de sud-ouest de 35 km/h au sommet des crêtes. Température à la limite forestière comprise entre -13 et -10 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Jeudi soir\nCiel partiellement nuageux. Vent de 30 km/h soufflant de l'ouest-sud-ouest au sommet de la crête. Température à la limite forestière : -11 °C. Niveau de gel : 1 400 m.\nVendredi\nCiel partiellement nuageux. Vent de 30 km/h soufflant de l'ouest-sud-ouest au sommet des crêtes. Température à la limite forestière : -12 °C. Niveau de gel : 1 400 m.\nSamedi\nPrincipalement ensoleillé. Vent de 35 km/h soufflant du sud-sud-ouest au sommet des crêtes. Température à la limite forestière comprise entre -13 et -9 °C. Niveau de gel à 1 400 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-1A35A20C": "Banff",
@@ -234,10 +232,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Les récentes chutes de neige dues à la tempête ont alourdi un manteau neigeux déjà très fragile. Ces plaques peuvent être déclenchées par la présence de personnes et se propager sur de vastes zones."
+       "comment": "Les récentes chutes de neige dues à la tempête ont alourdi un manteau neigeux déjà très fragile. Ces glissements de neige en plaque peuvent être déclenchés par la présence de personnes et se propager sur de vastes zones."
       },
       {
-       "comment": "Les récentes chutes de neige liées à la tempête et les vents d'ouest modérés à forts ont formé des plaques de vent en haute montagne et à la limite forestière. Méfiez-vous des charges transversales, qui peuvent provoquer la formation de plaques sur toutes les expositions. Si elles se déclenchent, celles-ci risquent de se propager jusqu'aux couches fragiles proches du sol, provoquant une avalanche de grande ampleur."
+       "comment": "Les récentes chutes de neige liées à la tempête et les vents modérés à forts soufflant du sud et de l'ouest ont formé des plaques de vent à certains endroits en haute montagne et à la limite forestière, ainsi que des plaques isolées en dessous de cette limite. Si elles sont déclenchées, ces plaques risquent de se propager jusqu'aux couches fragiles proches du sol, provoquant ainsi de grandes avalanches."
       }
      ]
     }

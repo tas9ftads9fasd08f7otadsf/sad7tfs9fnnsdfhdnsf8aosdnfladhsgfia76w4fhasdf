@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T18:42:46Z",
+ "generatedAt": "2026-12-24T23:16:40Z",
  "region": "CA-AVCAN-9B76C9B8",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-ab34a75d-2b26-47d7-b0aa-068da63f4cbf-14cb3ee8",
-   "publicationTime": "2026-12-23T23:00:00Z",
+   "bulletinID": "avcan-56e60fb3-5b1c-4aa8-a916-f84dd7b2c108-14cb3ee8",
+   "publicationTime": "2026-12-24T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-23T23:00:00Z",
-    "endTime": "2026-12-24T23:00:00Z"
+    "startTime": "2026-12-24T23:00:00Z",
+    "endTime": "2026-12-25T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Make conservative terrain choices and give the storm snow time to settle.\nStorm slabs will be reactive to riders, these slabs could potentially step down to deeper layers.",
+   "highlights": "Ongoing light to moderate snowfall and strong wind will keep the storm slab problem reactive.\nChoose conservative routes and save the big terrain for another time.",
    "regions": [
     {
      "regionID": "CA-AVCAN-520D6595",
@@ -91,7 +91,7 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
       "N",
       "NE",
@@ -103,11 +103,11 @@
       "NW"
      ],
      "avalancheSize": 2,
-     "comment": "Storm slabs will grow larger and more reactive overnight Wednesday through Thursday morning. They'll be largest on northerly alpine slopes, but potentially most reactive where they overlie surface hoar at treeline.",
+     "comment": "Another 5 to 20 cm of fresh snow along with strong wind will keep the storm slab problem reactive to riders, especially at treeline and above, where recent wind loading has been extensive.",
      "customData": {
       "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "veryLikely_likely",
+       "name": "Storm Slab",
+       "likelihood": "likely",
        "size": {
         "min": "1.0",
         "max": "2.5"
@@ -154,16 +154,16 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "No new avalanches were reported since last weekend, but observations in this region are limited in comparison to regions further south."
+    "comment": "No new avalanches have been reported recently, but visibility was limited during the storm on Wednesday. We suspect that a natural storm cycle occurred Wednesday night/Thursday morning, but at the time of publishing there were no reports of avalanches."
    },
    "snowpackStructure": {
-    "comment": "By Thursday morning 10 to 30 cm of snow could accumulate at treeline, with the greatest amounts expected on the west side of the region. This new snow will be accompanied by strong to extreme southwest wind, creating deeper deposits on north and east slopes while scouring windward features and ridge tops. In sheltered treeline features a layer of surface hoar could be found below this storm snow.\nAbove about 1600 m, a layer of surface hoar can be found down 60 to 90 cm and then a surface hoar and facet combo down 90 to 100 cm.\nBelow this elevation, the snowpack depth decreases quickly and a thick crust is just below the recent snow. Some areas below treeline are still below the threshold for avalanches."
+    "comment": "By Friday afternoon, another 5 to 20 cm of new snow could accumulate at treeline. This new snow will be accompanied by strong southwest wind, adding to deep wind slabs on north and east facing slopes that were formed by previous moderate snowfall and extreme wind. Windward features and ridge tops are likely scoured.\nIn sheltered features at treeline a layer of surface hoar could be found down 20 to 40 cm. Above about 1600 m, another layer of surface hoar can be found down 60 to 100 cm and then a surface hoar and facet combo down 90 to 110 cm.\nBelow 1600 m, the snowpack depth decreases quickly, some areas below treeline are still below the threshold for avalanches."
    },
    "travelAdvisory": {
-    "comment": "Don't let storm day fever lure you into consequential terrain.\nAvoid shallow, rocky areas where the snowpack transitions from thick to thin.\nStorm slabs in motion may step down to deeper layers resulting in large avalanches.\nRecent strong wind means wind slabs may be found farther downslope than expected."
+    "comment": "Continue to make conservative terrain choices while the storm snow settles and stabilizes.\nAvoid shallow, rocky areas where the snowpack transitions from thick to thin.\nRecent strong wind means wind slabs may be found farther downslope than expected.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches."
    },
    "weatherForecast": {
-    "comment": "Wednesday Night\nCloudy with 10 to 30 cm of snow, with the greatest amounts expected on the western side of the region. 70 km/h south ridgetop wind. Treeline temperature -6 °C.\n\nThursday\nMostly cloudy with 5 to 20 cm of snow. 40 km/h southwest ridgetop wind. Treeline temperature -6 °C.\n\nFriday\nMostly cloudy with 10 to 20 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -6 °C.\n\nSaturday\nMostly cloudy with 5 to 10 cm of snow. 60 km/h south ridgetop wind. Treeline temperature -4 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Thursday Night\nMostly cloudy with 1 to 5 cm of snow. 40 km/h southwest ridgetop wind. Treeline temperature -8 °C.\n\nFriday\nMostly cloudy with 5 to 15 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -8 °C.\n\nSaturday\nMostly cloudy with 10 to 15 cm of snow. 60 km/h south ridgetop wind. Treeline temperature -5 °C.\n\nSunday\nPartly cloudy with 2 to 15 cm of snow. 60 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -174,12 +174,11 @@
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are confident the likelihood of avalanches will increase with the forecast weather.",
-      "We are uncertain about how persistent slabs will react to the forecast weather."
+      "We are uncertain due to a limited number of field observations."
      ],
      "owner": "avalanche-canada",
      "title": "Birkenhead-Duffey-South Chilcotin-Stein-Taseko",
-     "forecast": "https://avalanche.ca/forecasts/ab34a75d-2b26-47d7-b0aa-068da63f4cbf_14cb3ee8b3d2e2aa8f879077e43aaa6dd865c462104e7f5d161cfc9ba24927da"
+     "forecast": "https://avalanche.ca/forecasts/56e60fb3-5b1c-4aa8-a916-f84dd7b2c108_14cb3ee8b3d2e2aa8f879077e43aaa6dd865c462104e7f5d161cfc9ba24927da"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -194,18 +193,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Optez pour des itinéraires prudents et laissez le temps à la neige tombée sous la tempête de se tasser.\nLes plaques de neige formées par la tempête réagiront au passage des skieurs ; elles pourraient se détacher et descendre jusqu'aux couches plus profondes.",
+     "highlights": "Les chutes de neige légères à modérées en cours et les vents violents maintiendront le risque lié aux plaques de neige de tempête à un niveau élevé.\nOptez pour des itinéraires prudents et réservez les grands espaces pour une autre fois.",
      "avalancheActivity": {
-      "comment": "Aucune nouvelle avalanche n'a été signalée depuis le week-end dernier, mais les observations dans cette région sont limitées par rapport à celles effectuées plus au sud."
+      "comment": "Aucune nouvelle avalanche n'a été signalée récemment, mais la visibilité était réduite pendant la tempête de mercredi. Nous pensons qu'un cycle naturel de tempête s'est produit dans la nuit de mercredi à jeudi, mais au moment de la publication de ce communiqué, aucune avalanche n'avait été signalée."
      },
      "snowpackStructure": {
-      "comment": "D’ici jeudi matin, 10 à 30 cm de neige pourraient s’accumuler à la limite forestière, les chutes les plus importantes étant attendues dans la partie ouest de la région. Ces chutes de neige seront accompagnées d’un vent du sud-ouest fort à extrême, ce qui entraînera des dépôts plus épais sur les versants nord et est, tandis que les reliefs exposés au vent et les crêtes seront balayés. Dans les zones abritées à la limite forestière, une couche de givre de surface pourrait se former sous cette neige de tempête.\nAu-dessus d’environ 1 600 m, on trouve une couche de givre de surface jusqu’à 60 à 90 cm de profondeur, puis une combinaison de givre de surface et de facettes jusqu’à 90 à 100 cm.\nEn dessous de cette altitude, l’épaisseur du manteau neigeux diminue rapidement et une croûte épaisse se trouve juste sous la neige fraîche. Certaines zones situées en dessous de la limite forestière se situent encore en dessous du seuil de déclenchement des avalanches."
+      "comment": "D’ici vendredi après-midi, 5 à 20 cm de neige fraîche pourraient s’accumuler à la limite forestière. Cette neige fraîche s’accompagnera d’un vent fort de sud-ouest, venant s’ajouter aux épaisses plaques de neige soufflée déjà présentes sur les pentes exposées au nord et à l’est, formées par les précédentes chutes de neige modérées et les vents violents. Les reliefs exposés au vent et les crêtes sont susceptibles d’être balayés.\nSur les reliefs abrités à la limite forestière, on pourrait trouver une couche de givre de surface s'étendant sur 20 à 40 cm de profondeur. Au-dessus d’environ 1 600 m, on peut trouver une autre couche de givre de surface jusqu’à 60 à 100 cm de profondeur, puis une combinaison de givre de surface et de facettes jusqu’à 90 à 110 cm.\nEn dessous de 1 600 m, l’épaisseur du manteau neigeux diminue rapidement ; certaines zones situées en dessous de la limite forestière se trouvent encore en dessous du seuil de déclenchement des avalanches."
      },
      "travelAdvisory": {
-      "comment": "Ne laissez pas l'excitation de la tempête vous entraîner dans un terrain lourd de conséquence.\nÉvitez les secteurs peu enneigés avec des affleurements rocheux où le manteau neigeux progresse d'épais à mince.\nLes plaques de neige de tempête en mouvement peuvent déclencher des couches plus profondes et provoquer des avalanches de grande taille.\nLe vent fort récent signifie que des plaques à vent peuvent se trouver plus bas sur les pentes que prévu."
+      "comment": "Continuez d'opter pour du terrain sûr pendant que la neige de tempête se tasse et de stabilise.\nÉvitez les secteurs peu enneigés avec des affleurements rocheux où le manteau neigeux progresse d'épais à mince.\nLe vent fort récent signifie que des plaques à vent peuvent se trouver plus bas sur les pentes que prévu.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille."
      },
      "weatherForecast": {
-      "comment": "Mercredi soir\nCiel couvert avec 10 à 30 cm de neige, les chutes les plus importantes étant attendues dans la partie ouest de la région. Vent de sud soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\n\ndu jeudi: Ciel principalement couvert avec 5 à 20 cm de neige. Vent de sud-ouest soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\n\nVendredi\nCiel principalement nuageux avec 10 à 20 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\n\nSamedi\nCiel principalement nuageux avec 5 à 10 cm de neige. Vent de sud soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Jeudi soir\nCiel principalement couvert avec 1 à 5 cm de neige. Vent de sud-ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nVendredi\nCiel principalement couvert avec 5 à 15 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nSamedi\nCiel principalement couvert avec 10 à 15 cm de neige. Vent de sud soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\n\nDimanche\nCiel partiellement nuageux avec 2 à 15 cm de neige. Vent de sud-ouest de 60 km/h au sommet de la crête. Température à la limite forestière : -6 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-B756CBC5": "Birkenhead",
@@ -216,7 +215,7 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Les plaques de neige formées par la tempête vont s'étendre et devenir plus instables dans la nuit de mercredi à jeudi matin. Elles seront les plus étendues sur les versants alpins exposés au nord, mais pourraient s'avérer les plus instables là où elles recouvrent du givre de surface à la limite forestière."
+       "comment": "De nouveaux 5 à 20 cm de neige fraîche, associés à des vents violents, maintiendront le risque lié aux plaques de tempête pour les pratiquants, en particulier à la limite forestière et au-dessus, où les accumulations récentes dues au vent ont été importantes."
       },
       {
        "comment": "Les couches fragiles situées au milieu ou dans la partie inférieure du manteau neigeux pourraient rester réactives. Ces couches risquent surtout d'être déclenchées par un effet de « step-down » suite au détachement d'une plaque de tempête ou sur un terrain où le manteau neigeux est peu épais."
