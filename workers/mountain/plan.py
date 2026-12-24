@@ -89,10 +89,11 @@ def digest(path):
         return hashlib.sha256(f.read()).hexdigest()[:8]
 
 
-def plan(key, test_km2=0.0, test_at="", mountains=None, areas=None, regions=None):
+def plan(key, test_km2=0.0, test_at="", mountains=None, areas=None, regions=None, countries=None):
     mountains = registry("mountains") if mountains is None else mountains
     areas = registry("areas") if areas is None else areas
     regions = registry("regions") if regions is None else regions
+    countries = map_settings.mountain_countries() if countries is None else countries
     if key not in mountains:
         raise SystemExit(
             f"::error::Unknown mountain “{key}”. Known "
@@ -100,8 +101,10 @@ def plan(key, test_km2=0.0, test_at="", mountains=None, areas=None, regions=None
         )
     entry = mountains[key]
     country, cut = entry["country"], entry["area"]
-    if country not in regions:
-        raise SystemExit(f"::error::Mountain {key}: country “{country}” isn't in `regions`.")
+    if country not in countries:
+        raise SystemExit(f"::error::Mountain {key}: country “{country}” isn't in `maps.mountains.countries`.")
+    if not entry.get("osm") and country not in regions:
+        raise SystemExit(f"::error::Mountain {key}: names no `osm` extract, and “{country}” has no region map's.")
     if cut not in areas:
         raise SystemExit(f"::error::Mountain {key}: cut-out “{cut}” isn't in `areas`.")
     bbox = [float(v) for v in areas[cut]["bbox"]]
@@ -125,7 +128,7 @@ def plan(key, test_km2=0.0, test_at="", mountains=None, areas=None, regions=None
         # what the layers clip to: the outline's own key, so a new edge recomputes them
         "shapekey": bbox_key(bbox) + (f"_o{digest(drawn)}" if drawn else ""),
         "km2": f"{area.bbox_km2(*bbox):.0f}",
-        "osm": " ".join(osm_urls(entry, regions[country])),
+        "osm": " ".join(osm_urls(entry, regions.get(country))),
         "countries": ",".join(entry.get("countries") or []),
         # the EAWS micro-region it is, so the app can show its bulletin
         "eaws": entry.get("eaws") or "",

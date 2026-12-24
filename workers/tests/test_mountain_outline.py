@@ -243,6 +243,9 @@ class Microregions(unittest.TestCase):
                 # 734 tirol's two halves of the karwendel
                 "karwendel-west": "AT-07-04-01",
                 "karwendel-ost": "AT-07-04-02",
+                # 781 one swiss, one south tyrolean
+                "kandersteg": "CH-1231",
+                "grodner-dolomiten": "IT-32-BZ-18-02",
             },
         )
         for key, named in ids.items():
@@ -275,7 +278,7 @@ class Microregions(unittest.TestCase):
 
         shapes = {
             f["properties"]["id"]: shape(f["geometry"])
-            for country in ("SK", "AT")
+            for country in ("SK", "AT", "CH", "IT")  # 781
             for f in outline.read(outline.MICROREGIONS.format(country=country))["features"]
         }
         for key, entry in self.ranges.items():
@@ -286,7 +289,9 @@ class Microregions(unittest.TestCase):
                 lost = eaws.difference(edge)
                 self.assertLess(edge.difference(eaws).area, 1e-6, "nothing outside the micro-region")
                 self.assertLess(lost.area, 2e-3 * eaws.area, "all but the model's coverage")
-                self.assertTrue(edge.boundary.buffer(0.005).contains(lost), "lost only along its edge")
+                # 781 a model without `coverage_osm` cuts nothing off
+                along = lost.is_empty or edge.boundary.buffer(0.005).contains(lost)
+                self.assertTrue(along, "lost only along its edge")
 
     def test_the_names_are_the_eaws_names(self):
         # 679 a range is named as the EAWS names its micro-region (its dash typeset as ours)

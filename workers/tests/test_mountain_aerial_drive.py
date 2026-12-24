@@ -206,6 +206,15 @@ class AerialOnDrive(unittest.TestCase):
         for key in ("karwendel-west", "karwendel-ost"):
             self.assertEqual(settings["maps"]["mountains"]["ranges"][key]["settings"]["aerial_summer"], "bev_dop")
 
+    def test_south_tyrols_photos_are_where_the_import_puts_them(self):
+        # 781 a folder spelled otherwise would leave the range without photos
+        with open(os.path.join(REPO, "config", "map-settings.json"), encoding="utf-8") as f:
+            settings = json.load(f)
+        src = settings["sources"]["aerial"]["bz_ortho2023"]
+        self.assertEqual(src["drive"], ["Italy", "South Tyrol orthophoto 2023 20 cm"])
+        self.assertEqual((src["season"], src["covers"]), ("summer", ["IT"]))
+        self.assertIn(src["credits"][0], settings["credits"])
+
 
 class SettingsLintDrive(unittest.TestCase):
     def lint(self, change):

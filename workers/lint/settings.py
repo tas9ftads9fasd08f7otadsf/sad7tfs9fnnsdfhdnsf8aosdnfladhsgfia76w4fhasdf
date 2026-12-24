@@ -78,8 +78,14 @@ for key, node in maps.items():
                 error(SETTINGS, f"Range `{r}`: `area` {entry.get('area')!r} isn't in `areas`.")
             if not entry.get("countries") or not entry.get("osm"):
                 error(SETTINGS, f"Range `{r}` names no `countries` or `osm` extracts.")
-            if entry.get("country") not in regions:
-                error(SETTINGS, f"Range `{r}`: `country` {entry.get('country')!r} isn't in `regions`.")
+            home = (node.get("countries") or {}).get(entry.get("country"))
+            if home is None:
+                error(SETTINGS, f"Range `{r}`: `country` {entry.get('country')!r} isn't in `maps.mountains.countries`.")
+            elif home.get("iso") not in (entry.get("countries") or []):
+                error(SETTINGS, f"Range `{r}`: its country's `iso` {home.get('iso')!r} isn't among its `countries`.")
+        for c, home in (node.get("countries") or {}).items():
+            if not home.get("name") or not home.get("iso"):
+                error(SETTINGS, f"`maps.mountains.countries.{c}` needs a `name` and an `iso`.")
         continue
     if key not in regions or (regions[key].get("country") or key) != key:
         error(SETTINGS, f"`maps.{key}` isn't a country of `regions`.")

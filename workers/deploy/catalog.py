@@ -247,6 +247,12 @@ def move_mountains(data):
             category.setdefault(names.RANGES, {}).setdefault(slug, mountain)
 
 
+def name_mountain_countries(category, countries):
+    """The countries the category's ranges lie in, so an app can group them."""
+    used = {n.get("country") for n in (category.get(names.RANGES) or {}).values()}
+    category["countries"] = {k: dict(v) for k, v in countries.items() if k in used}
+
+
 def retire_ranges(ranges, known, building):
     """Drop the ranges, and their tests, that the settings no longer build; the one being written stays."""
     gone = [k for k in ranges if k != building and split_test(k)[0] not in known]
@@ -685,6 +691,8 @@ def write_catalog(
     node.clear()
     node.update(entry)
     node.update(keep)
+    if mountain:
+        name_mountain_countries(category, map_settings.mountain_countries())
 
     stamp_ids(data, regions)
     foreign = [k for k in entry["maps"] if k not in {(kind or "base") for kind, *_ in uploaded}]

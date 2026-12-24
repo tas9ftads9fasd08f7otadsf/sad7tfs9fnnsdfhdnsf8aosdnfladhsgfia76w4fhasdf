@@ -34,9 +34,9 @@ def band(feature):
     """One band of a micro-region, its properties named as the other layers name theirs."""
     props = feature.get("properties") or {}
     out = {"id": props.get("id"), "elevation": props.get("elevation")}
-    # EAWS draws the line between `low` and `high` at this height, in metres
+    # metres between `low` and `high`; switzerland has one `low_high` band and a line of 0
     line = props.get("elevation line_visualization")
-    if isinstance(line, (int, float)):
+    if isinstance(line, (int, float)) and line > 0:
         out["elevation_line"] = int(line)
     if isinstance(props.get("threshold"), (int, float)):
         out["threshold"] = int(props["threshold"])
@@ -45,7 +45,7 @@ def band(feature):
 
 
 def bands(eaws, load=None):
-    """The `low` and `high` bands of micro-region `eaws`, low first."""
+    """The `low` and `high` bands of micro-region `eaws`, low first; one `low_high` where EAWS draws no line."""
     path = ELEVATION.format(country=eaws.split("-")[0])
     if load is None:
         if not os.path.isfile(path):
