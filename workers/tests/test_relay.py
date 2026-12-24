@@ -143,7 +143,7 @@ QUEUED_THEN_CANCELLED = {"status": "completed", "conclusion": "cancelled", "step
 @needs_cmd("bash", "jq")
 class NeverStarted(unittest.TestCase):
     def ask(self, jobs, attempt=1):
-        src = "COUNTRY=x REPO=x REGION_WF=x . workers/state/relay-core.sh; printf %s \"$NEVER_STARTED_JQ\""
+        src = 'COUNTRY=x REPO=x REGION_WF=x . workers/state/relay-core.sh; printf %s "$NEVER_STARTED_JQ"'
         jq = subprocess.run(["bash", "-c", src], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         run = json.dumps({"attempt": attempt, "jobs": jobs})
         return subprocess.run(["jq", jq], input=run, capture_output=True, text=True, check=True).stdout.strip()
