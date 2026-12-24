@@ -533,6 +533,31 @@
         "credits": [
           "nodtm"
         ]
+      },
+      "dedgm": {
+        "label": "LDBV DGM1 1 m (Germany, Bavaria)",
+        "kind": "sklad",
+        "store": "dem-dedgm",
+        "store_area": "dem-dedgm-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "Bavaria's 1 m LiDAR terrain of the Bavarian Alps, warped by Data · LiDAR and aerial import to Drive",
+          "(`Germany, Bavarian Alps · LDBV DGM1 → 1 m grid`) into 9 cells of 50 km in EPSG:3035, those the",
+          "avalanche regions DE-BY touch. `Data · DMR 5.0` reads them with `model: dedgm`, like Austria's.",
+          "Heights are orthometric (DHHN2016), kept as they are. No German region uses it yet."
+        ],
+        "attribution": "© Bayerische Vermessungsverwaltung",
+        "verified": false,
+        "credits": [
+          "dedgm"
+        ]
       }
     },
     "aerial": {
@@ -1107,6 +1132,14 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://hoydedata.no",
+      "copyright": true
+    },
+    "dedgm": {
+      "holder": "Bayerische Vermessungsverwaltung",
+      "work": "Digitales Geländemodell 1 m (DGM1)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://geodaten.bayern.de/opengeodata/",
       "copyright": true
     },
     "basemap_at": {

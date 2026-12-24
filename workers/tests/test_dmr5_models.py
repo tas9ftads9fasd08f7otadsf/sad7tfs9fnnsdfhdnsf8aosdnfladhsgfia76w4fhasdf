@@ -304,6 +304,26 @@ class GridModels(unittest.TestCase):
                     self.assertEqual(target.target(key, "whole", (6.0, 61.0, 6.2, 61.1))["store"], "t")
                     self.assertEqual(target.target(key, "x", (6.0, 61.0, 6.2, 61.1))["store"], "t-area")
 
+    def test_bavarian_grid(self):
+        # 783 a tiled model under the root with every cell its adapter names, and its own stores
+        m = dmr5.MODELS["dedgm"]
+        names = worker("drive/bavaria.py", name="drive_bavaria").cell_names()
+        self.assertEqual(
+            (m.epsg, m.heights, m.place, m.env),
+            (3035, "orthometric", (dmr5.ROOT_ID, ("Germany", "DGM1 1 m grid")), "DEDGM_FOLDER"),
+        )
+        self.assertEqual((m.tile_prefix, m.tiles), ("DE_DGM1_", len(names)))
+        tiles = target.target("dedgm", "whole", (10.9, 47.4, 11.1, 47.5))
+        cut = target.target("dedgm", "x", (10.9, 47.4, 11.1, 47.5))
+        self.assertEqual((tiles["store"], cut["store"], cut["assets"]), ("dem-dedgm", "dem-dedgm-area", "dedgm-x.tif"))
+        meta = target.map_settings.dem_sources(None)["dedgm"]
+        self.assertEqual(
+            (meta["store"], meta["store_area"], meta["credits"]), ("dem-dedgm", "dem-dedgm-area", ["dedgm"])
+        )
+        with mock.patch.dict(os.environ, {"DEDGM_STORE": "t", "DEDGM_AREA_STORE": "t-area"}):
+            self.assertEqual(target.target("dedgm", "whole", (10.9, 47.4, 11.1, 47.5))["store"], "t")
+            self.assertEqual(target.target("dedgm", "x", (10.9, 47.4, 11.1, 47.5))["store"], "t-area")
+
 
 if __name__ == "__main__":
     unittest.main()

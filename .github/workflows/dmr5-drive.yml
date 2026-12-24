@@ -19,9 +19,9 @@ on:
     inputs:
       # dmr5 = Slovakia, bev = Austria, dmr5g = Czechia (2 m grid), nmtpl = Poland (1 m grid),
       # itdtm = Italy, Trentino and South Tyrol (1 m grid), lidarhd = France (1 m grid)
-      # nodtm = Norway, alti3d = Switzerland (1 m grids)
+      # nodtm = Norway, alti3d = Switzerland, dedgm = Germany, Bavaria (1 m grids)
       model:
-        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm)"
+        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm, dedgm)"
         required: false
         default: dmr5
         type: choice
@@ -34,6 +34,7 @@ on:
           - alti3d
           - lidarhd
           - nodtm
+          - dedgm
       area:
         description: "Area. A range goes to dem-ugkk, the whole country to dem-dmr5-v2"
         required: true
@@ -250,7 +251,9 @@ jobs:
                      NOTE='From IGN LiDAR HD MNT (France), read over HTTP Range. Source: IGN, Licence Ouverte 2.0.' ;;
             nodtm)   SRC_LABEL='Kartverket – DTM1, 1 m grid'; SRC_CRS='EPSG:3035'
                      NOTE='From Kartverket DTM1 (Norway), CC BY 4.0, read over HTTP Range.' ;;
-            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm)."; exit 1 ;;
+            dedgm)   SRC_LABEL='LDBV – DGM1, 1 m grid'; SRC_CRS='EPSG:3035'
+                     NOTE='From LDBV DGM1 (Bavaria), CC BY 4.0, read over HTTP Range.' ;;
+            *) echo "::error::Unknown model \"$MODEL\" (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm, dedgm)."; exit 1 ;;
           esac
           REL=$(python3 workers/dem/target.py --source="$MODEL" --area-key="$KEY" \
                 | sed -n 's/^store=//p')

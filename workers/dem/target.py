@@ -38,6 +38,7 @@ ENV_TILES = {
     "alti3d": "ALTI3D_STORE",
     "lidarhd": "LIDARHD_STORE",
     "nodtm": "NODTM_STORE",
+    "dedgm": "DEDGM_STORE",
 }
 ENV_AREA = {
     "dmr5": "UGKK_STORE",
@@ -48,6 +49,7 @@ ENV_AREA = {
     "alti3d": "ALTI3D_AREA_STORE",
     "lidarhd": "LIDARHD_AREA_STORE",
     "nodtm": "NODTM_AREA_STORE",
+    "dedgm": "DEDGM_AREA_STORE",
 }
 
 # sources with a cut-out shape too (one full-resolution COG per range), by asset prefix
@@ -60,6 +62,7 @@ HAS_AREA_FORM = {
     "alti3d": "alti3d",
     "lidarhd": "lidarhd",
     "nodtm": "nodtm",
+    "dedgm": "dedgm",
 }
 
 
