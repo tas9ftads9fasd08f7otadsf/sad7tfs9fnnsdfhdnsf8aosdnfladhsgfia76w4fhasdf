@@ -450,7 +450,7 @@
           "Two Italian provinces' LiDAR: Trentino's 0.5 m sheets over South Tyrol's 2.5 m and 0.5 m",
           "models, warped by Data · LiDAR and aerial import to Drive (`Italy · Trentino and South Tyrol → 1 m",
           "grid`) into 13 cells of 50 km in EPSG:3035. `Data · DMR 5.0` reads them with `model: itdtm`,",
-          "like Austria's. Heights are orthometric, kept as they are. No Italian region uses it yet."
+          "like Austria's. Heights are orthometric, kept as they are. Grödner Dolomiten is built from it."
         ],
         "attribution": "PAT – LiDAR, Provinz Bozen – DTM",
         "verified": false,
@@ -476,7 +476,7 @@
           "swisstopo's swissALTI3D of Switzerland and Liechtenstein, 0.5 m averaged to 1 m by Data · LiDAR",
           "and aerial import to Drive (`Switzerland · swisstopo swissALTI3D → 1 m grid`) into 34 cells of",
           "50 km in EPSG:3035. `Data · DMR 5.0` reads them with `model: alti3d`, like Austria's. Heights",
-          "are LN02's, kept as they are. No Swiss region uses it yet."
+          "are LN02's, kept as they are. Kandersteg is built from it."
         ],
         "attribution": "© swisstopo",
         "verified": false,
@@ -640,6 +640,26 @@
         "credits": [
           "swissimage"
         ]
+      },
+      "bz_ortho2023": {
+        "label": "South Tyrol orthophoto 2023, 20 cm (Italy, on Drive)",
+        "season": "summer",
+        "_comment": [
+          "The province's 2023 orthophoto in 20 km blocks, built by Data · LiDAR and aerial import to Drive",
+          "(`Italy · South Tyrol orthophoto 2023 → 20 cm grid`), read like `bev_dop`."
+        ],
+        "drive": [
+          "Italy",
+          "South Tyrol orthophoto 2023 20 cm"
+        ],
+        "minzoom": 8,
+        "maxzoom": 18,
+        "covers": [
+          "IT"
+        ],
+        "credits": [
+          "bz_ortho2023"
+        ]
       }
     }
   },
@@ -675,7 +695,7 @@
         "drawn from another; `dem_fill` goes on past it, under the box's edges.",
         "The key is the range's own id, dashed (`^[a-z0-9]+(-[a-z0-9]+)*$`) and used by no",
         "region, subregion or range twice; it names its folder and packages.",
-        "  country    key in `regions` whose data it is mostly made of",
+        "  country    key in `countries` here, whose data it is mostly made of; it needs no region map",
         "  area       the cut-out in `areas` – its name, bbox and its model at 1 m",
         "  countries  ISO codes of every country it lies in",
         "  osm        osm.fr extracts below `/extracts/`, cut to the bbox and merged",
@@ -697,6 +717,24 @@
         "size_limit_mb": 2000,
         "aerial_summer": "ofmozaika_sk",
         "dem_fill": "sonny"
+      },
+      "countries": {
+        "slovensko": {
+          "name": "Slovakia",
+          "iso": "SK"
+        },
+        "rakusko": {
+          "name": "Austria",
+          "iso": "AT"
+        },
+        "svajciarsko": {
+          "name": "Switzerland",
+          "iso": "CH"
+        },
+        "taliansko": {
+          "name": "Italy",
+          "iso": "IT"
+        }
       },
       "ranges": {
         "vysoke-tatry-vychod": {
@@ -856,6 +894,42 @@
             "dem_fill": "none",
             "aerial_summer": "bev_dop"
           }
+        },
+        "kandersteg": {
+          "country": "svajciarsko",
+          "area": "kandersteg",
+          "countries": [
+            "CH"
+          ],
+          "osm": [
+            "europe/switzerland-latest"
+          ],
+          "eaws": "CH-1231",
+          "settings": {
+            "contour_source": "alti3d",
+            "rock_source": "alti3d",
+            "shading_source": "alti3d",
+            "dem_fill": "none",
+            "aerial_summer": "swissimage"
+          }
+        },
+        "grodner-dolomiten": {
+          "country": "taliansko",
+          "area": "grodner_dolomiten",
+          "countries": [
+            "IT"
+          ],
+          "osm": [
+            "europe/italy/trentino_alto_adige-latest"
+          ],
+          "eaws": "IT-32-BZ-18-02",
+          "settings": {
+            "contour_source": "itdtm",
+            "rock_source": "itdtm",
+            "shading_source": "itdtm",
+            "dem_fill": "none",
+            "aerial_summer": "bz_ortho2023"
+          }
         }
       }
     }
@@ -1000,6 +1074,14 @@
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://geoservices9.civis.bz.it/geoserver/ows",
+      "copyright": false
+    },
+    "bz_ortho2023": {
+      "holder": "Autonome Provinz Bozen – Südtirol",
+      "work": "Orthofoto 2023, 20 cm",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://geoservices.buergernetz.bz.it",
       "copyright": false
     },
     "alti3d": {
@@ -2032,6 +2114,24 @@
         47.38,
         11.78,
         47.59
+      ]
+    },
+    "kandersteg": {
+      "name": "Kandersteg",
+      "bbox": [
+        7.63,
+        46.48,
+        7.84,
+        46.7
+      ]
+    },
+    "grodner_dolomiten": {
+      "name": "Grödner Dolomiten",
+      "bbox": [
+        11.44,
+        46.34,
+        11.97,
+        46.71
       ]
     }
   }

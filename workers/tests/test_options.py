@@ -114,6 +114,16 @@ class Options(unittest.TestCase):
             self.assertEqual((v["dem_fill"], v["aerial_summer"]), ("", "bev_dop"), key)
             self.assertEqual(v["aerial_summer_url"], "")
 
+    def test_the_swiss_and_italian_range_take_their_own_sources(self):
+        # 781 each from its country's LiDAR and photos on Drive, nothing filled beyond them
+        for key, model, photos in (
+            ("kandersteg", "alti3d", "swissimage"),
+            ("grodner-dolomiten", "itdtm", "bz_ortho2023"),
+        ):
+            v, _ = self.ok(f"--mountain={key}", **FROM_SETTINGS)
+            self.assertEqual((v["contour_source"], v["rock_source"], v["shading_source"]), (model,) * 3, key)
+            self.assertEqual((v["dem_fill"], v["aerial_summer"], v["aerial_summer_url"]), ("", photos, ""), key)
+
     def test_the_fill_beyond_a_range_is_checked(self):
         # 734 a slovak range keeps sonny past the border; none is empty; an unknown model stops
         cases = [

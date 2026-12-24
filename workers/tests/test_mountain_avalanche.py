@@ -143,7 +143,8 @@ class Bands(unittest.TestCase):
         for key, entry in map_settings.plain(map_settings.mountains()).items():
             if entry.get("eaws"):
                 got = avalanche.bands(entry["eaws"])
-                self.assertEqual(len(got["features"]), 2, key)
+                # 781 switzerland's regions aren't split by height: one band
+                self.assertEqual(len(got["features"]), 1 if entry["eaws"].startswith("CH-") else 2, key)
 
 
 class Vendored(unittest.TestCase):
@@ -166,6 +167,20 @@ class Vendored(unittest.TestCase):
         self.assertTrue(source["AT"]["elevation"].endswith("/AT-07_micro-regions_elevation.geojson.json"))
         bands = avalanche.bands("AT-07-04-02")["features"]
         self.assertEqual(sorted(b["properties"]["elevation"] for b in bands), ["high", "low"])
+
+    def test_the_swiss_and_italian_files_are_what_source_json_says(self):
+        # 781 kandersteg's and alta badia's shapes, looked up by country
+        with open(os.path.join(EAWS, "source.json"), encoding="utf-8") as f:
+            source = json.load(f)
+        for country, eaws, drawn in (("CH", "CH-1231", ["low_high"]), ("IT", "IT-32-BZ-18-02", ["low", "high"])):
+            for part in ("micro-regions", "micro-regions_elevation"):
+                name = f"{country}_{part}.geojson.json"
+                with self.subTest(name), open(os.path.join(EAWS, name), "rb") as f:
+                    self.assertEqual(source["sha256"][name], hashlib.sha256(f.read()).hexdigest())
+            bands = avalanche.bands(eaws)["features"]
+            self.assertEqual([b["properties"]["elevation"] for b in bands], drawn)
+            # 781 a line at 0 m would read as a height
+            self.assertEqual(["elevation_line" in b["properties"] for b in bands], [country == "IT"] * len(drawn))
 
 
 class Manifest(unittest.TestCase):

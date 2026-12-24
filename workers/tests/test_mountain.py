@@ -44,11 +44,12 @@ def registry(name):
 
 class Registry(unittest.TestCase):
     def test_every_mountain_has_a_country_and_a_cut_out(self):
-        areas, regions = registry("areas"), registry("regions")
+        # 781 a country of the mountains category; switzerland and italy have no region map
+        areas, countries = registry("areas"), registry("mountain_countries")
         for key, entry in registry("mountains").items():
             if key.startswith("_"):
                 continue
-            self.assertEqual(regions[entry["country"]]["admin_level"], 2, key)
+            self.assertIn(entry["country"], countries, key)
             self.assertIn(entry["area"], areas, key)
 
     def test_the_form_offers_every_mountain(self):
@@ -126,8 +127,9 @@ class Registry(unittest.TestCase):
             if key.startswith("_"):
                 continue
             got, _ = opts.resolve(settings, regions, mountain=key)
-            # 734 from its country's LiDAR: DMR 5.0 in slovakia, BEV in austria
-            model = {"SK": "dmr5", "AT": "bev"}[registry("mountains")[key]["countries"][0]]
+            # 734 from its country's LiDAR; 781 swissALTI3D in switzerland, the provinces' in italy
+            home = registry("mountains")[key]["countries"][0]
+            model = {"SK": "dmr5", "AT": "bev", "CH": "alti3d", "IT": "itdtm"}[home]
             self.assertEqual((got["contour_interval"], got["contour_source"]), ("5", model), key)
 
     def test_only_the_high_tatras_take_photos_to_z18(self):
@@ -274,13 +276,37 @@ class Plan(unittest.TestCase):
         )
 
     def test_every_range_names_its_countries_and_extracts(self):
-        # 734 the country it is mostly made of is among them, austria's as slovakia's
-        regions = registry("regions")
+        # 734 the country it is mostly made of is among them; 781 read from the category
+        countries = registry("mountain_countries")
         for key, entry in registry("mountains").items():
             if key.startswith("_"):
                 continue
-            self.assertIn(regions[entry["country"]]["iso"], entry["countries"], key)
+            self.assertIn(countries[entry["country"]]["iso"], entry["countries"], key)
             self.assertEqual(len(entry["osm"]), len(entry["countries"]), key)
+
+    def test_a_country_without_a_region_map(self):
+        # 781 kandersteg is swiss, alta badia italian: neither country is in `regions`
+        regions = registry("regions")
+        for key, country, eaws in (
+            ("kandersteg", "svajciarsko", "CH-1231"),
+            ("grodner-dolomiten", "taliansko", "IT-32-BZ-18-02"),
+        ):
+            with self.subTest(key):
+                self.assertNotIn(country, regions)
+                got = plan.plan(key)
+                self.assertEqual((got["country"], got["eaws"]), (country, eaws))
+                self.assertTrue(got["osm"].endswith("-latest.osm.pbf"))
+
+    def test_an_unknown_country_or_no_extract_stops(self):
+        # 781 a typo, and a country with no region map to take an extract from
+        entry = {"country": "svajciarsko", "area": "kandersteg"}
+        for name, countries, want in (
+            ("unknown", {}, "maps.mountains.countries"),
+            ("no extract", {"svajciarsko": {"iso": "CH"}}, "names no `osm`"),
+        ):
+            with self.subTest(name), self.assertRaises(SystemExit) as stop:
+                plan.plan("x", mountains={"x": entry}, countries=countries)
+            self.assertIn(want, str(stop.exception))
 
 
 class Manifest(unittest.TestCase):
@@ -464,6 +490,13 @@ class Catalog(unittest.TestCase):
         ]
         with env(MOUNTAIN_COUNTRY="slovensko"):
             return self.write(["mountains", "vysoke_tatry"], man, uploaded)
+
+    def test_the_category_names_the_countries_its_ranges_lie_in(self):
+        # 781 an app groups the ranges by them; a country without a range isn't listed
+        self.assertEqual(self.mountain()["mountains"]["countries"], {"slovensko": {"name": "Slovakia", "iso": "SK"}})
+        category = {"ranges": {"a": {"country": "taliansko"}, "b": {}}}
+        catalog.name_mountain_countries(category, registry("mountain_countries"))
+        self.assertEqual(category["countries"], {"taliansko": {"name": "Italy", "iso": "IT"}})
 
     def test_a_mountain_sits_in_its_own_category(self):
         data = self.mountain()

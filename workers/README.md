@@ -1135,7 +1135,9 @@ modelu by nebolo jemnejšie než jeho kraj.
 **V katalógu je to kategória sama pre seba, nie krajina** – `mountains.ranges.vysoke_tatry_zapad`
 (id `mountains-vysoke_tatry_zapad`), lebo pohorie môže krížiť hranicu krajov aj štátov
 (Tatry ležia v Prešovskom aj Žilinskom kraji a v Poľsku). Uzol má tvar kraja
-(`bbox`, zoomy, `tiles`, `maps`) a `country` – krajinu, z ktorej dát je. Základnú
+(`bbox`, zoomy, `tiles`, `maps`) a `country` – krajinu, z ktorej dát je. Krajiny pohorí
+sú v `maps.mountains.countries` (meno a ISO) a nemusia mať mapu krajov: Švajčiarsko
+a Taliansko sú len tu. Katalóg dá do `mountains.countries` tie, v ktorých pohorie je. Základnú
 mapu nemá: kreslí sa sám, alebo cez kraje, ktoré pretína. Na Drive leží
 v `mountains/<pohorie>/`. Pohorie, ktoré ešte visí pod krajinou
 (`slovensko.mountains`), presunie do kategórie každý zápis katalógu (`migrate`). Zápis pohoria
@@ -1181,6 +1183,8 @@ EAWS id (`eaws`) je údaj vedľa kľúča, nikdy kľúč; pohorie, ktoré EAWS n
 | `velka-fatra` | SK-06 Veľká Fatra |
 | `krivanska-mala-fatra` | SK-07 Krivánska Malá Fatra |
 | `lucanska-mala-fatra` | SK-08 Lúčanská Malá Fatra |
+| `kandersteg` | CH-1231 Kandersteg (Švajčiarsko) |
+| `grodner-dolomiten` | IT-32-BZ-18-02 Grödner Dolomiten, aj Alta Badia (Taliansko) |
 | `slovensky-raj` | – (okraj je bbox v pokrytí modelu) |
 | `pieniny` | – (okraj je bbox v pokrytí modelu) |
 
@@ -1201,7 +1205,7 @@ kolekcia CAAML v6, len bulletiny, ktoré ho menujú, a ich zdroje; mikroregión,
 svoju predpoveď, nie 2,7 MB celej Európy. `workers/mountain/avalanche.py` vloží do
 balíka `boundaries` vrstvu `avalanche_elevation`
 (`tiles/<pohorie>-avalanche-elevation.geojson`): mikroregión rozdelený na pásma `low`
-a `high` pri výškovej čiare EAWS (`elevation_line`, v Tatrách 1 800 m), tak ako ich
+a `high` pri výškovej čiare EAWS (`elevation_line`, v Tatrách 1 800 m); Švajčiarsko má jedno pásmo `low_high` bez čiary, tak ako ich
 publikuje regions.avalanches.org v `SK_micro-regions_elevation.geojson.json`, ktorý je
 v `config/eaws/` vedľa tvarov mikroregiónov (adresa a hash v `source.json`). Predpoveď
 hodnotí nebezpečenstvo zvlášť nad a pod touto čiarou (`treeline`), a tak pásma ukážu,
