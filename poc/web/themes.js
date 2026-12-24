@@ -187,6 +187,12 @@ export const DEM_SOURCES = {
     // Open Government Licence – Canada vyžaduje uvedenie zdroja
     attribution: '© <a href="https://natural-resources.canada.ca/">Natural Resources Canada</a>'
   },
+  us3dep: {
+    label: "USGS 3DEP (1 m LiDAR, USA)",
+    note: "americký LiDAR 1 m v lavínových oblastiach",
+    // verejné dielo, zdroj uvádzame zo slušnosti
+    attribution: '<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a>'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",

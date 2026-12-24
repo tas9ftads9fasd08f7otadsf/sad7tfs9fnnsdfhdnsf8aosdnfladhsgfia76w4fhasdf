@@ -608,6 +608,31 @@
         "credits": [
           "cahrdem"
         ]
+      },
+      "us3dep": {
+        "label": "USGS 3DEP 1 m (USA)",
+        "kind": "sklad",
+        "store": "dem-us3dep",
+        "store_area": "dem-us3dep-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "USGS 3DEP 1 m LiDAR terrain, warped by Data · LiDAR and aerial import to Drive",
+          "(`USA · USGS 3DEP 1 m → grid`) into 234 cells of 50 km in EPSG:6350, those where a US avalanche",
+          "centre's region has it, every project's tiles with the newest on top. `Data · DMR 5.0` reads them",
+          "with `model: us3dep`. Heights are orthometric (NAVD88), kept as they are. No US region uses it yet."
+        ],
+        "attribution": "USGS 3DEP",
+        "verified": false,
+        "credits": [
+          "us3dep"
+        ]
       }
     },
     "aerial": {
@@ -1207,6 +1232,14 @@
       "license_url": "https://open.canada.ca/en/open-government-licence-canada",
       "source_url": "https://open.canada.ca/data/en/dataset/957782bf-847c-4644-a757-e383c0057995",
       "copyright": true
+    },
+    "us3dep": {
+      "holder": "U.S. Geological Survey",
+      "work": "3D Elevation Program 1 meter DEM",
+      "license": "public domain",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_url": "https://www.usgs.gov/3d-elevation-program",
+      "copyright": false
     },
     "basemap_at": {
       "holder": "basemap.at",

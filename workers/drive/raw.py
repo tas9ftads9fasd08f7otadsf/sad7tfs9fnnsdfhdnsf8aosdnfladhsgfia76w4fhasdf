@@ -46,6 +46,7 @@ norway = load("drive_norway", "norway.py")
 bavaria = load("drive_bavaria", "bavaria.py")
 newzealand = load("drive_newzealand", "newzealand.py")
 canada = load("drive_canada", "canada.py")
+usa = load("drive_usa", "usa.py")
 
 
 @dataclass(frozen=True)
@@ -291,6 +292,17 @@ SOURCES = (
         300_000_000_000,
         "NRCan HRDEM mosaic 1 m (LiDAR DTM), 50 km cells in EPSG:3979, Open Government Licence – Canada",
         build=canada.build_cell,
+    ),
+    Source(
+        "usa-grid",
+        "USA · USGS 3DEP 1 m → grid",
+        "USA",
+        ("3DEP 1 m grid",),
+        lambda: [(n, "") for n in usa.cell_names()],
+        6_000_000_000,
+        1_000_000_000_000,
+        "USGS 3DEP 1 m DEM, every project's tiles, the newest on top, 50 km cells in EPSG:6350, public domain",
+        build=usa.build_cell,
     ),
 )
 
