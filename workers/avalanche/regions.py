@@ -22,6 +22,7 @@ import glob
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -43,6 +44,10 @@ EAWS_ARCHIVE = (
 EAWS_MEMBER = re.compile(r"/public/micro-regions/[^/]+_micro-regions\.geojson\.json$")
 # degrees, about 20 m: the app thins to that anyway
 TOLERANCE = 0.0002
+# metres past its border on every side, so a slope on the border falls in both regions
+MARGIN = 200
+# metres in a degree of latitude, and of longitude at the equator
+DEGREE = 111_320
 PLACES = 5
 MOST_LOST = 0.1
 
@@ -285,17 +290,37 @@ def _rounded(polygons):
     return out
 
 
+def widened(polygons):
+    """The shape MARGIN metres wider on every side, in metres about its own latitude; None if broken."""
+    from shapely import affinity  # noqa: PLC0415
+
+    if polygons.is_empty:
+        return None
+    centre = polygons.centroid
+    across = DEGREE * math.cos(math.radians(centre.y))
+    metres = affinity.affine_transform(polygons, [across, 0, 0, DEGREE, -centre.x * across, -centre.y * DEGREE])
+    # square corners, no longer than twice MARGIN: an arc's points would cost Europe a third more
+    wide = metres.buffer(MARGIN, join_style="mitre", mitre_limit=2)
+    if wide.is_empty:
+        return None
+    return affinity.affine_transform(wide, [1 / across, 0, 0, 1 / DEGREE, centre.x, centre.y])
+
+
 def thinned(geometry):
-    """A MultiPolygon thinned without breaking a ring or losing a hole, to PLACES decimals; else None."""
+    """A MultiPolygon MARGIN wider, thinned without breaking a ring, to PLACES decimals; else None."""
     # only the weekly run installs it
     from shapely.geometry import mapping, shape  # noqa: PLC0415
 
     whole = multipolygon(geometry)
-    if not whole:
+    # a speck below the rounding goes before it is widened, never drawn as a blob
+    kept = _rounded(whole["coordinates"]) if whole else []
+    if not kept:
         return None
-    thin = multipolygon(mapping(shape(whole).simplify(TOLERANCE, preserve_topology=True)))
-    polygons = _rounded((thin or whole)["coordinates"]) or _rounded(whole["coordinates"])
-    return {"type": "MultiPolygon", "coordinates": polygons} if polygons else None
+    base = {"type": "MultiPolygon", "coordinates": kept}
+    wide = widened(shape(base))
+    thin = multipolygon(mapping(wide.simplify(TOLERANCE, preserve_topology=True))) if wide else None
+    polygons = _rounded((thin or base)["coordinates"]) or kept
+    return {"type": "MultiPolygon", "coordinates": polygons}
 
 
 def published(feature):
