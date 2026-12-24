@@ -21,7 +21,7 @@ class CheckTests(unittest.TestCase):
     # 606 the checks moved from tools/ready_repo.py run what they ran there
     def test_the_checks_are_those_ready_repo_had(self):
         names = [check.name for check in checks.CHECKS]
-        expected = ["ruff", "format", "workers' lints", "catalogs", "unit tests", "unit tests, JavaScript"]
+        expected = ["ruff", "format", "workers' lints", "actionlint", "catalogs", "unit tests", "unit tests, JavaScript"]
         self.assertEqual(names, expected)
 
     # 606 the tests sit in the unit part, the lints and catalogs in lint
@@ -29,7 +29,7 @@ class CheckTests(unittest.TestCase):
         parts = {check.name: check.part for check in checks.CHECKS}
         self.assertEqual(parts["unit tests"], "unit")
         self.assertEqual(parts["unit tests, JavaScript"], "unit")
-        self.assertEqual({parts[name] for name in ("ruff", "format", "workers' lints", "catalogs")}, {"lint"})
+        self.assertEqual({parts[name] for name in ("ruff", "format", "workers' lints", "actionlint", "catalogs")}, {"lint"})
 
     # 606 a worker's change reaches its lints and both test runs
     def test_a_worker_runs_its_lints_and_tests(self):
@@ -44,7 +44,18 @@ class CheckTests(unittest.TestCase):
 
     # 606 a workflow runs the workers' lints, which read .github
     def test_a_workflow_runs_the_workers_lints(self):
-        self.assertEqual(reached(".github/workflows/tiles.yml"), ["workers' lints"])
+        self.assertEqual(reached(".github/workflows/tiles.yml"), ["workers' lints", "actionlint"])
+
+    # 789 a feature branch's workflow change went to master with actionlint red
+    def test_actionlint_runs_as_ci_runs_it(self):
+        root = os.path.dirname(os.path.dirname(READY))
+        with open(os.path.join(root, ".github", "workflows", "lint-workflows.yml")) as file:
+            ci = file.read()
+        self.assertIn(f"VER={checks.ACTIONLINT.split('==')[1].rsplit('.', 1)[0]}\n", ci)
+        self.assertIn(f'SHELLCHECK_OPTS: "{checks.SHELLCHECK_EXCUSES}"', ci)
+        command = next(check for check in checks.CHECKS if check.name == "actionlint").command
+        self.assertIn(checks.SHELLCHECK_EXCUSES, command[-1])
+        self.assertEqual(reached(".github/actionlint.yaml")[-1], "actionlint")
 
     # 606 ruff is pinned, so every machine formats alike
     def test_ruff_is_pinned(self):
