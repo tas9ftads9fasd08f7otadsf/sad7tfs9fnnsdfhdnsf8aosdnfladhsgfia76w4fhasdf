@@ -26,8 +26,9 @@ jobs:
       - name: Fetch
         env:
           URLS: ${{ inputs.urls }}
+        # an address that fails must not end the step before the others are tried
+        shell: bash --noprofile --norc -uo pipefail {0}
         run: |
-          set -uo pipefail
           mkdir -p probe
           agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
           urls="${URLS:-}"
