@@ -297,6 +297,10 @@ class Plan(unittest.TestCase):
                 self.assertEqual((got["country"], got["eaws"]), (country, eaws))
                 self.assertTrue(got["osm"].endswith("-latest.osm.pbf"))
 
+    def test_the_italian_extract_is_one_geofabrik_has(self):
+        # 781 osm.fr was down and geofabrik answered 404 for osm.fr's `trentino_alto_adige`
+        self.assertEqual(registry("mountains")["grodner-dolomiten"]["osm"], ["europe/italy/nord-est-latest"])
+
     def test_an_unknown_country_or_no_extract_stops(self):
         # 781 a typo, and a country with no region map to take an extract from
         entry = {"country": "svajciarsko", "area": "kandersteg"}

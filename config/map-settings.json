@@ -698,7 +698,8 @@
         "  country    key in `countries` here, whose data it is mostly made of; it needs no region map",
         "  area       the cut-out in `areas` – its name, bbox and its model at 1 m",
         "  countries  ISO codes of every country it lies in",
-        "  osm        osm.fr extracts below `/extracts/`, cut to the bbox and merged",
+        "  osm        osm.fr extracts below `/extracts/`, cut to the bbox and merged; Geofabrik's of the",
+        "             same path when osm.fr has none (`nord-est`: only Geofabrik spells Italy so)",
         "  eaws       the EAWS micro-region it is (lavíny.sk SK-01 …) and its edge, from",
         "             `config/eaws/`; its `area` box must hold it. Data beside the key,",
         "             absent where the EAWS draws no region",
@@ -920,7 +921,7 @@
             "IT"
           ],
           "osm": [
-            "europe/italy/trentino_alto_adige-latest"
+            "europe/italy/nord-est-latest"
           ],
           "eaws": "IT-32-BZ-18-02",
           "settings": {
