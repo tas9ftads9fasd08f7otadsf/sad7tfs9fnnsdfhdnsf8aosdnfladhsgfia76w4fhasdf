@@ -175,6 +175,12 @@ export const DEM_SOURCES = {
     // licencia CC BY 4.0 vyžaduje uvedenie zdroja
     attribution: '© <a href="https://geodaten.bayern.de/">Bayerische Vermessungsverwaltung</a>'
   },
+  nzdem: {
+    label: "LINZ LiDAR 1 m DEM (1 m LiDAR, Nový Zéland)",
+    note: "novozélandský národný LiDAR 1 m v horách",
+    // licencia CC BY 4.0 vyžaduje uvedenie zdroja
+    attribution: '© <a href="https://www.linz.govt.nz/">Toitū Te Whenua LINZ</a>'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",

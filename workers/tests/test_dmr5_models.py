@@ -324,6 +324,19 @@ class GridModels(unittest.TestCase):
             self.assertEqual(target.target("dedgm", "whole", (10.9, 47.4, 11.1, 47.5))["store"], "t")
             self.assertEqual(target.target("dedgm", "x", (10.9, 47.4, 11.1, 47.5))["store"], "t-area")
 
+    def test_new_zealand_targets(self):
+        # 784 new zealand's sheets have their own stores, which the settings name and credit
+        tiles = target.target("nzdem", "whole", (170.0, -43.6, 170.2, -43.5))
+        cut = target.target("nzdem", "x", (170.0, -43.6, 170.2, -43.5))
+        self.assertEqual((tiles["store"], cut["store"], cut["assets"]), ("dem-nzdem", "dem-nzdem-area", "nzdem-x.tif"))
+        meta = target.map_settings.dem_sources(None)["nzdem"]
+        self.assertEqual(
+            (meta["store"], meta["store_area"], meta["credits"]), ("dem-nzdem", "dem-nzdem-area", ["nzdem"])
+        )
+        with mock.patch.dict(os.environ, {"NZDEM_STORE": "t", "NZDEM_AREA_STORE": "t-area"}):
+            self.assertEqual(target.target("nzdem", "whole", (170.0, -43.6, 170.2, -43.5))["store"], "t")
+            self.assertEqual(target.target("nzdem", "x", (170.0, -43.6, 170.2, -43.5))["store"], "t-area")
+
 
 if __name__ == "__main__":
     unittest.main()
