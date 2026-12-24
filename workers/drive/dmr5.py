@@ -56,7 +56,7 @@ class Model:
     env: str = ""
 
 
-# the tiled models but New Zealand's share the 50 km EPSG:3035 grid of workers/drive/grid50.py
+# Europe's tiled models share the 50 km EPSG:3035 grid of workers/drive/grid50.py
 MODELS = {
     "dmr5": Model("dmr5", "ÚGKK DMR 5.0 (ETRS89)", 3046, "ellipsoidal", "ugkk"),
     "bev": Model(
@@ -158,6 +158,18 @@ MODELS = {
         66,
         (ROOT_ID, ("New Zealand", "LiDAR 1 m DEM")),
         "NZDEM_FOLDER",
+    ),
+    # the same 50 km cells, but in Canada's Lambert projection
+    "cahrdem": Model(
+        "cahrdem",
+        "NRCan HRDEM, 1 m grid (Canada, avalanche regions)",
+        3979,
+        "orthometric",
+        "cahrdem",
+        "CA_HRDEM_",
+        131,
+        (ROOT_ID, ("Canada", "HRDEM 1 m grid")),
+        "CAHRDEM_FOLDER",
     ),
 }
 MODEL = MODELS["dmr5"]

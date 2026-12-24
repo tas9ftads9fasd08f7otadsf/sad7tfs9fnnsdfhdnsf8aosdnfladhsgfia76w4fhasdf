@@ -45,6 +45,7 @@ france = load("drive_france", "france.py")
 norway = load("drive_norway", "norway.py")
 bavaria = load("drive_bavaria", "bavaria.py")
 newzealand = load("drive_newzealand", "newzealand.py")
+canada = load("drive_canada", "canada.py")
 
 
 @dataclass(frozen=True)
@@ -280,6 +281,17 @@ SOURCES = (
         stream_bytes=40_000_000_000,
         streams=8,
     ),
+    Source(
+        "canada-grid",
+        "Canada · NRCan HRDEM → 1 m grid",
+        "Canada",
+        ("HRDEM 1 m grid",),
+        lambda: [(n, "") for n in canada.cell_names()],
+        6_000_000_000,
+        300_000_000_000,
+        "NRCan HRDEM mosaic 1 m (LiDAR DTM), 50 km cells in EPSG:3979, Open Government Licence – Canada",
+        build=canada.build_cell,
+    ),
 )
 
 MAX_FILES = 500
@@ -421,8 +433,8 @@ def run(cmd):
     return done.stdout
 
 
-def warp_cell(parts, dest, n, e, res, src_epsg):
-    """Rasters → one 50 km EPSG:3035 COG on the cell's exact grid; later parts paint over earlier."""
+def warp_cell(parts, dest, n, e, res, src_epsg, grid=3035):
+    """Rasters → one 50 km COG on the cell's exact grid in `grid`; later parts paint over earlier."""
     srs = ["-s_srs", f"EPSG:{src_epsg}"] if src_epsg else []
     run(
         [
@@ -431,7 +443,7 @@ def warp_cell(parts, dest, n, e, res, src_epsg):
             "-overwrite",
             *srs,
             "-t_srs",
-            "EPSG:3035",
+            f"EPSG:{grid}",
             "-te",
             str(e),
             str(n),
