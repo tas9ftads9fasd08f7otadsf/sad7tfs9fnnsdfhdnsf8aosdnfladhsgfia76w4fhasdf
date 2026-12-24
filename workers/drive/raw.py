@@ -44,6 +44,7 @@ southtyrol = load("drive_southtyrol", "southtyrol.py")
 france = load("drive_france", "france.py")
 norway = load("drive_norway", "norway.py")
 bavaria = load("drive_bavaria", "bavaria.py")
+newzealand = load("drive_newzealand", "newzealand.py")
 
 
 @dataclass(frozen=True)
@@ -265,6 +266,19 @@ SOURCES = (
         40_000_000_000,
         "LDBV DGM1 1 m of Bavaria, EPSG:3035, CC BY 4.0 (© Bayerische Vermessungsverwaltung)",
         build=bavaria.build_cell,
+    ),
+    Source(
+        "new-zealand",
+        "New Zealand mountains · LINZ LiDAR 1 m DEM",
+        "New Zealand",
+        ("LiDAR 1 m DEM",),
+        newzealand.files,
+        1_700_000_000,
+        75_000_000_000,
+        "LINZ New Zealand LiDAR 1 m DEM, Topo50 sheets in NZTM, CC BY 4.0 (© Toitū Te Whenua LINZ)",
+        # the bucket answers Range, so sheets stream past the runner's disk
+        stream_bytes=40_000_000_000,
+        streams=8,
     ),
 )
 

@@ -39,6 +39,7 @@ ENV_TILES = {
     "lidarhd": "LIDARHD_STORE",
     "nodtm": "NODTM_STORE",
     "dedgm": "DEDGM_STORE",
+    "nzdem": "NZDEM_STORE",
 }
 ENV_AREA = {
     "dmr5": "UGKK_STORE",
@@ -50,6 +51,7 @@ ENV_AREA = {
     "lidarhd": "LIDARHD_AREA_STORE",
     "nodtm": "NODTM_AREA_STORE",
     "dedgm": "DEDGM_AREA_STORE",
+    "nzdem": "NZDEM_AREA_STORE",
 }
 
 # sources with a cut-out shape too (one full-resolution COG per range), by asset prefix
@@ -63,6 +65,7 @@ HAS_AREA_FORM = {
     "lidarhd": "lidarhd",
     "nodtm": "nodtm",
     "dedgm": "dedgm",
+    "nzdem": "nzdem",
 }
 
 

@@ -558,6 +558,31 @@
         "credits": [
           "dedgm"
         ]
+      },
+      "nzdem": {
+        "label": "LINZ LiDAR 1 m DEM (New Zealand)",
+        "kind": "sklad",
+        "store": "dem-nzdem",
+        "store_area": "dem-nzdem-area",
+        "workflow": "dmr5-drive.yml",
+        "for": [
+          "contours",
+          "rocks",
+          "shading"
+        ],
+        "cell_m": 5,
+        "cell_m_area": 1,
+        "_comment": [
+          "LINZ's national 1 m LiDAR terrain, copied by Data · LiDAR and aerial import to Drive",
+          "(`New Zealand mountains · LINZ LiDAR 1 m DEM`) as the 66 Topo50 sheets the avalanche regions",
+          "NZ-MSC touch, in NZTM (EPSG:2193). `Data · DMR 5.0` reads them with `model: nzdem`. Heights",
+          "are orthometric (NZVD2016), kept as they are. No New Zealand region uses it yet."
+        ],
+        "attribution": "© Toitū Te Whenua LINZ",
+        "verified": false,
+        "credits": [
+          "nzdem"
+        ]
       }
     },
     "aerial": {
@@ -1140,6 +1165,14 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://geodaten.bayern.de/opengeodata/",
+      "copyright": true
+    },
+    "nzdem": {
+      "holder": "Toitū Te Whenua Land Information New Zealand",
+      "work": "New Zealand LiDAR 1m DEM",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://registry.opendata.aws/nz-elevation/",
       "copyright": true
     },
     "basemap_at": {

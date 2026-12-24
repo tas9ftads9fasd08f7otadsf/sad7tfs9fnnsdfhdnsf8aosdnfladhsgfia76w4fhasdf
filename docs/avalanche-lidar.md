@@ -8,15 +8,15 @@ means a worker fetches it unattended; key means a free account or API key comes 
 
 Slovakia (`dmr5`), Austria (`bev`), Czechia (`dmr5g`), Poland (`nmtpl`), Switzerland and
 Liechtenstein (`alti3d`; swissALTI3D covers the principality), Italy's Trentino and South Tyrol
-(`itdtm`, the rest in `italy-lidar.md`), France (`lidarhd`), Norway (`nodtm`) and the Bavarian Alps
-(`dedgm`).
+(`itdtm`, the rest in `italy-lidar.md`), France (`lidarhd`), Norway (`nodtm`), the Bavarian Alps (`dedgm`) and New
+Zealand's mountains (`nzdem`).
 
 ## The others
 
 | Region | Model | Grid | Licence | Fetch | Verdict |
 |---|---|---|---|---|---|
 | Germany, Bavaria | LDBV DGM1 | 1 m | CC BY 4.0 | metalink per state or district: tiles with size and sha256 | **taken**, the DE-BY cells |
-| New Zealand | LINZ national LiDAR 1 m DEM | 1 m | CC BY 4.0 | public S3 `nz-elevation`, LERC COGs in NZTM | open, next |
+| New Zealand | LINZ national LiDAR 1 m DEM | 1 m | CC BY 4.0 | public S3 `nz-elevation`, LERC COGs in NZTM | **taken**, 66 sheets as they are |
 | Canada | NRCan HRDEM (by project, mosaic) | 1 m, 2 m | OGL Canada | public S3 `canelevation-dem`, STAC | open; the Rockies and BC in part |
 | USA | USGS 3DEP 1 m | 1 m | public domain | public S3 `prd-tnm/StagedProducts/Elevation/1m/` | open; the avalanche centres' areas only |
 | Sweden | Lantmäteriet Markhöjdmodell | 1 m COG | CC BY 4.0 | open STAC `api.lantmateriet.se/stac-hojd`, files behind a login | key |
