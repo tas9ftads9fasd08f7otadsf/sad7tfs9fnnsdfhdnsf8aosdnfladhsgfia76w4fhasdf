@@ -1750,14 +1750,15 @@ Vrstevnice, skaly a tieňovanie berú model z nastavení krajiny
 | (Nórsko, bez regiónu) | – | `nodtm`: Kartverket DTM1, 154 buniek (hory) 1 m v EPSG:3035 | `Norway/DTM1 1 m grid` pod koreňom |
 | (Bavorsko, bez regiónu) | – | `dedgm`: LDBV DGM1, 9 buniek (Alpy) 1 m v EPSG:3035 | `Germany/DGM1 1 m grid` pod koreňom |
 | (Nový Zéland, bez regiónu) | – | `nzdem`: LINZ LiDAR 1 m DEM, 66 listov Topo50 (hory) v NZTM, EPSG:2193 | `New Zealand/LiDAR 1 m DEM` pod koreňom |
+| (Kanada, bez regiónu) | – | `cahrdem`: NRCan HRDEM, 131 buniek 1 m v EPSG:3979 | `Canada/HRDEM 1 m grid` pod koreňom |
 
-`dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm` a `dedgm` sú mriežky, ktoré postaví
+`dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`, `dedgm` a `cahrdem` sú mriežky, ktoré postaví
 *Data · LiDAR and aerial import to Drive*
 (zdroje `… grid`); české bunky sú na Drive celé.
-Všetky dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`, `dedgm`, `nzdem`) sa čítajú rovnako, majú
+Všetky dlaždicové modely (`bev`, `dmr5g`, `nmtpl`, `itdtm`, `alti3d`, `lidarhd`, `nodtm`, `dedgm`, `nzdem`, `cahrdem`) sa čítajú rovnako, majú
 vlastné sklady (`dem-<model>`, `dem-<model>-area`, `dem-slope-<model>`) a
 premenné na iný priečinok (`BEV_FOLDER`, `DMR5G_FOLDER`, `NMTPL_FOLDER`, `ITDTM_FOLDER`,
-`ALTI3D_FOLDER`, `LIDARHD_FOLDER`, `NODTM_FOLDER`, `DEDGM_FOLDER`, `NZDEM_FOLDER`).
+`ALTI3D_FOLDER`, `LIDARHD_FOLDER`, `NODTM_FOLDER`, `DEDGM_FOLDER`, `NZDEM_FOLDER`, `CAHRDEM_FOLDER`).
 
 `bev` ide tou istou cestou ako `dmr5` (`workers/drive/dmr5.py --model=bev`,
 workflow *Data · DMR 5.0* so vstupom `model`): číta sa cez HTTP Range ako jedna
@@ -1796,6 +1797,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Norway mountains · Kartverket DTM1 → 1 m grid | 154 buniek 50 km v EPSG:3035, `NO_DTM1_CRS3035RES50000mN…E….tif`, CC BY 4.0, ~650 GB | `<koreň>/Norway/DTM1 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | Germany, Bavarian Alps · LDBV DGM1 → 1 m grid | 9 buniek 50 km v EPSG:3035, `DE_DGM1_CRS3035RES50000mN…E….tif`, CC BY 4.0, ~25 GB zdroja | `<koreň>/Germany/DGM1 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | New Zealand mountains · LINZ LiDAR 1 m DEM | 66 listov Topo50 (COG, LERC) v NZTM, `NZ_DEM1_<list>.tif`, CC BY 4.0, ~71 GB | `<koreň>/New Zealand/LiDAR 1 m DEM/` | ~40 GB na beh, prúdom na Drive |
+| Canada · NRCan HRDEM → 1 m grid | 131 buniek 50 km v EPSG:3979, `CA_HRDEM_CRS3979RES50000mN…E….tif`, Open Government Licence – Canada | `<koreň>/Canada/HRDEM 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 
 Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska len listy
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
@@ -1818,6 +1820,10 @@ a každá stiahnutá dlaždica sa ním overí.
 Z Nového Zélandu listy Topo50 celoštátneho 1 m DEM od LINZ (verejný S3 `nz-elevation`), tie, ktoré
 zasahujú do lavínových oblastí NZ-MSC; idú na Drive tak, ako sú, v NZTM, lebo mriežka 50 km
 v EPSG:3035 platí len v Európe. Asi 6 % oblastí ešte LiDAR nemá.
+
+Z Kanady mozaika HRDEM 1 m od NRCan (verejný S3 `canelevation-dem`): štvorce 500 km v EPSG:3979,
+z ktorých sa bunky 50 km v tej istej projekcii len vystrihnú (mriežka v EPSG:3035 platí len
+v Európe). Bunky sú tie, kde lavínové oblasti Avalanche Canada majú LiDAR; to je zatiaľ 13 % z nich.
 
 Z Francúzska zatiaľ len hory: bloky so zemou nad 1 000 m a bunky pod nimi, teda Alpy, Pyreneje,
 Korzika, Centrálny masív, Jura a Vogézy so všetkými lavínovými oblasťami (celá krajina by bola
@@ -1906,7 +1912,7 @@ bunky ako COG; výšky zostávajú (Bpv, PL-EVRF2007).
 
 Nová krajina je adaptér v `workers/drive/`, ktorý vráti zoznam `(meno, URL)`
 (ako [`austria.py`](drive/austria.py) či [`czech.py`](drive/czech.py)), záznam
-v `SOURCES` v [`raw.py`](drive/raw.py) a jej popis v ponuke `source`
+v `SOURCES` v [`sources.py`](drive/sources.py) (číta ho [`raw.py`](drive/raw.py)) a jej popis v ponuke `source`
 workflowu aj kontroly nižšie.
 
 **Je všetko stiahnuté?** Povie workflow *Data · Check LiDAR and aerial on Drive*

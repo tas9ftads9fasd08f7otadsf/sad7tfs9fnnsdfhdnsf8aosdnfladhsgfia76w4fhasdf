@@ -48,6 +48,27 @@ class Grid(unittest.TestCase):
         self.assertEqual(grid50.envelope(100, 200, 3035, transform=identity), (200, 100, 50200, 50100))
         self.assertEqual(grid50.envelope(100, 200, 3035, buffer=10, transform=identity), (190, 90, 50210, 50110))
 
+    def test_a_cell_in_another_projection(self):
+        # 785 a cell outside europe names its crs, west of the false origin its easting is negative
+        name = grid50.cell_name("CA_HRDEM", 450000, -1500000, 3979)
+        self.assertEqual(name, "CA_HRDEM_CRS3979RES50000mN450000E-1500000.tif")
+        self.assertEqual((grid50.parse(name), grid50.crs_of(name)), (("CA_HRDEM", 450000, -1500000), 3979))
+        self.assertEqual(grid50.crs_of(grid50.cell_name("CZ_DMR5G", 2950000, 4600000)), 3035)
+        with self.assertRaises(SystemExit):
+            grid50.crs_of("N49E019.tif")
+
+    def test_envelope_from_another_grid(self):
+        # 785 the cell's edges are read in the grid's own crs, not always in EPSG:3035
+        seen = []
+
+        def spy(points, src, dst):
+            seen.append((src, dst))
+            return points
+
+        grid50.envelope(0, 0, 4326, transform=spy, grid=3979)
+        grid50.envelope(0, 0, 25832, transform=spy)
+        self.assertEqual(seen, [(3979, 4326), (3035, 25832)])
+
     def test_intersects(self):
         # 691 boxes overlap only with area; touching edges don't count
         self.assertTrue(grid50.intersects((0, 0, 2, 2), (1, 1, 3, 3)))
@@ -603,6 +624,18 @@ class Engine(unittest.TestCase):
         with mock.patch.object(raw, "run") as run:
             raw.warp_cell(["a.vrt"], "o.tif", 0, 0, 1, None)
         self.assertNotIn("-s_srs", run.call_args.args[0])
+
+    def test_warp_cell_onto_another_grid(self):
+        # 785 a grid outside europe is warped into its own crs; europe's stays EPSG:3035
+        with mock.patch.object(raw, "run") as run:
+            raw.warp_cell(["a.tif"], "o.tif", 450000, -1500000, 1, 3979, 3979)
+        cmd = run.call_args.args[0]
+        self.assertEqual(cmd[cmd.index("-t_srs") + 1], "EPSG:3979")
+        te = cmd.index("-te")
+        self.assertEqual(cmd[te + 1 : te + 5], ["-1500000", "450000", "-1450000", "500000"])
+        with mock.patch.object(raw, "run") as run:
+            raw.warp_cell(["a.tif"], "o.tif", 0, 0, 1, None)
+        self.assertEqual(run.call_args.args[0][run.call_args.args[0].index("-t_srs") + 1], "EPSG:3035")
 
     def test_run_failure(self):
         # 691 a tool failing raises with the tail of what it said

@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""The 50 km EPSG:3035 grid BEV tiles Austria by, which every country's converted LiDAR shares."""
+"""The 50 km EPSG:3035 grid BEV tiles Austria by, which Europe's converted LiDAR shares; elsewhere
+the same 50 km cells lie in a projection of that continent."""
 
 import re
 import subprocess
 
 SIDE = 50_000
-_NAME = re.compile(r"^(?P<prefix>.+)_CRS3035RES50000mN(?P<n>\d+)E(?P<e>\d+)\.tif$")
+CRS = 3035
+# a projection's false origin can leave a cell's corner negative
+_NAME = re.compile(r"^(?P<prefix>.+)_CRS(?P<crs>\d+)RES50000mN(?P<n>-?\d+)E(?P<e>-?\d+)\.tif$")
 
 
-def cell_name(prefix, n, e):
-    return f"{prefix}_CRS3035RES50000mN{n}E{e}.tif"
+def cell_name(prefix, n, e, crs=CRS):
+    return f"{prefix}_CRS{crs}RES50000mN{n}E{e}.tif"
 
 
 def parse(name):
-    """`(prefix, north, east)` of a cell's file name; anything else is an error."""
+    """`(prefix, north, east)` of a cell's file name in any CRS; anything else is an error."""
     hit = _NAME.match(name)
     if not hit:
-        raise SystemExit(f'::error::"{name}" is no 50 km EPSG:3035 cell name.')
+        raise SystemExit(f'::error::"{name}" is no 50 km cell name.')
     return hit["prefix"], int(hit["n"]), int(hit["e"])
 
 
@@ -38,7 +41,13 @@ def gdaltransform(points, src, dst):
     return [(float(out[i]), float(out[i + 1])) for i in range(0, len(out), 2)]
 
 
-def envelope(n, e, epsg, buffer=0.0, transform=gdaltransform):
+def crs_of(name):
+    """The EPSG code of the projection a cell's name says it lies in."""
+    parse(name)
+    return int(_NAME.match(name)["crs"])
+
+
+def envelope(n, e, epsg, buffer=0.0, transform=gdaltransform, grid=CRS):
     """The cell's extent in another CRS, its edges sampled since a projected square bends there."""
     steps = [i * SIDE / 8 for i in range(9)]
     edge = (
@@ -47,7 +56,7 @@ def envelope(n, e, epsg, buffer=0.0, transform=gdaltransform):
         + [(e, n + s) for s in steps]
         + [(e + SIDE, n + s) for s in steps]
     )
-    pts = transform(edge, 3035, epsg)
+    pts = transform(edge, grid, epsg)
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     return (min(xs) - buffer, min(ys) - buffer, max(xs) + buffer, max(ys) + buffer)
 

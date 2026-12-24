@@ -40,6 +40,7 @@ ENV_TILES = {
     "nodtm": "NODTM_STORE",
     "dedgm": "DEDGM_STORE",
     "nzdem": "NZDEM_STORE",
+    "cahrdem": "CAHRDEM_STORE",
 }
 ENV_AREA = {
     "dmr5": "UGKK_STORE",
@@ -52,6 +53,7 @@ ENV_AREA = {
     "nodtm": "NODTM_AREA_STORE",
     "dedgm": "DEDGM_AREA_STORE",
     "nzdem": "NZDEM_AREA_STORE",
+    "cahrdem": "CAHRDEM_AREA_STORE",
 }
 
 # sources with a cut-out shape too (one full-resolution COG per range), by asset prefix
@@ -66,6 +68,7 @@ HAS_AREA_FORM = {
     "nodtm": "nodtm",
     "dedgm": "dedgm",
     "nzdem": "nzdem",
+    "cahrdem": "cahrdem",
 }
 
 
