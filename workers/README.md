@@ -1912,7 +1912,7 @@ bunky ako COG; výšky zostávajú (Bpv, PL-EVRF2007).
 
 Nová krajina je adaptér v `workers/drive/`, ktorý vráti zoznam `(meno, URL)`
 (ako [`austria.py`](drive/austria.py) či [`czech.py`](drive/czech.py)), záznam
-v `SOURCES` v [`raw.py`](drive/raw.py) a jej popis v ponuke `source`
+v `SOURCES` v [`sources.py`](drive/sources.py) (číta ho [`raw.py`](drive/raw.py)) a jej popis v ponuke `source`
 workflowu aj kontroly nižšie.
 
 **Je všetko stiahnuté?** Povie workflow *Data · Check LiDAR and aerial on Drive*
