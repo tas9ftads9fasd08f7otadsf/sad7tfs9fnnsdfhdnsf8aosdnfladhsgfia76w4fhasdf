@@ -21,7 +21,15 @@ class CheckTests(unittest.TestCase):
     # 606 the checks moved from tools/ready_repo.py run what they ran there
     def test_the_checks_are_those_ready_repo_had(self):
         names = [check.name for check in checks.CHECKS]
-        expected = ["ruff", "format", "workers' lints", "actionlint", "catalogs", "unit tests", "unit tests, JavaScript"]
+        expected = [
+            "ruff",
+            "format",
+            "workers' lints",
+            "actionlint",
+            "catalogs",
+            "unit tests",
+            "unit tests, JavaScript",
+        ]
         self.assertEqual(names, expected)
 
     # 606 the tests sit in the unit part, the lints and catalogs in lint
@@ -29,7 +37,9 @@ class CheckTests(unittest.TestCase):
         parts = {check.name: check.part for check in checks.CHECKS}
         self.assertEqual(parts["unit tests"], "unit")
         self.assertEqual(parts["unit tests, JavaScript"], "unit")
-        self.assertEqual({parts[name] for name in ("ruff", "format", "workers' lints", "actionlint", "catalogs")}, {"lint"})
+        self.assertEqual(
+            {parts[name] for name in ("ruff", "format", "workers' lints", "actionlint", "catalogs")}, {"lint"}
+        )
 
     # 606 a worker's change reaches its lints and both test runs
     def test_a_worker_runs_its_lints_and_tests(self):
