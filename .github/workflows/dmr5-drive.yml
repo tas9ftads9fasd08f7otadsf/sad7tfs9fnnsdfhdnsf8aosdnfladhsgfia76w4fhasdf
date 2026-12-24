@@ -22,7 +22,7 @@ on:
       # nodtm = Norway, alti3d = Switzerland, dedgm = Germany, Bavaria (1 m grids)
       # nzdem = New Zealand (LINZ sheets in NZTM), cahrdem = Canada (1 m grid in EPSG:3979)
       model:
-        description: "Which country's LiDAR on Drive (dmr5, bev, dmr5g, nmtpl, itdtm, alti3d, lidarhd, nodtm, dedgm, nzdem, cahrdem)"
+        description: "Which country's LiDAR on Drive (each code's country is in the workflow's comment)"
         required: false
         default: dmr5
         type: choice
