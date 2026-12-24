@@ -136,6 +136,17 @@ MODELS = {
         (ROOT_ID, ("Norway", "DTM1 1 m grid")),
         "NODTM_FOLDER",
     ),
+    "dedgm": Model(
+        "dedgm",
+        "LDBV DGM1, 1 m grid (Germany, Bavarian Alps)",
+        3035,
+        "orthometric",
+        "dedgm",
+        "DE_DGM1_",
+        9,
+        (ROOT_ID, ("Germany", "DGM1 1 m grid")),
+        "DEDGM_FOLDER",
+    ),
 }
 MODEL = MODELS["dmr5"]
 TIF_NAME = "dmr5_etrs89.tif"

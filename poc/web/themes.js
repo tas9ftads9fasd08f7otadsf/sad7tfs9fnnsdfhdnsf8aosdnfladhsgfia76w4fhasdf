@@ -169,6 +169,12 @@ export const DEM_SOURCES = {
     // licencia CC BY 4.0 vyžaduje uvedenie zdroja
     attribution: '© <a href="https://hoydedata.no/">Kartverket</a>'
   },
+  dedgm: {
+    label: "LDBV DGM1 (1 m LiDAR, Bavorsko)",
+    note: "bavorský LiDAR 1 m v Alpách",
+    // licencia CC BY 4.0 vyžaduje uvedenie zdroja
+    attribution: '© <a href="https://geodaten.bayern.de/">Bayerische Vermessungsverwaltung</a>'
+  },
   ugkk: {
     label: "ÚGKK DMR 5.0 (1 m LiDAR)",
     note: "slovenský 1 m LiDAR – najpodrobnejší dostupný model terénu",

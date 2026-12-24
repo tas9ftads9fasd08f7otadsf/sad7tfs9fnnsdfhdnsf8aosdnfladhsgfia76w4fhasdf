@@ -72,6 +72,8 @@ KNOWN = {
     "dem-lidarhd-area": "Elevation model – IGN LiDAR HD (France), a full 1 m cut-out",
     "dem-nodtm": "Elevation model – Kartverket DTM1 (Norway), tiles (5 m)",
     "dem-nodtm-area": "Elevation model – Kartverket DTM1 (Norway), a full 1 m cut-out",
+    "dem-dedgm": "Elevation model – LDBV DGM1 (Germany, Bavaria), tiles (5 m)",
+    "dem-dedgm-area": "Elevation model – LDBV DGM1 (Germany, Bavaria), a full 1 m cut-out",
     "dem-terrain": "Terrain (terrarium) tiles for hillshading and 3D terrain",
     "dem-rocks": "Rock areas computed from the elevation model's slope",
     "dem-rocks-img": "Rock areas from dark spots in hillshading tiles",
@@ -83,6 +85,7 @@ KNOWN = {
     "dem-slope-alti3d": "The slope raster in chunks from Switzerland's swissALTI3D grid",
     "dem-slope-lidarhd": "The slope raster in chunks from France's LiDAR HD grid",
     "dem-slope-nodtm": "The slope raster in chunks from Norway's DTM1 grid",
+    "dem-slope-dedgm": "The slope raster in chunks from Bavaria's DGM1 grid",
     "results": "Intermediate build results to look at (contours, rocks, trails)",
 }
 

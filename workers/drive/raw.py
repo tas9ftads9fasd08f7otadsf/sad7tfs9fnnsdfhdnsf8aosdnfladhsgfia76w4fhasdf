@@ -43,6 +43,7 @@ swiss = load("drive_swiss", "swiss.py")
 southtyrol = load("drive_southtyrol", "southtyrol.py")
 france = load("drive_france", "france.py")
 norway = load("drive_norway", "norway.py")
+bavaria = load("drive_bavaria", "bavaria.py")
 
 
 @dataclass(frozen=True)
@@ -253,6 +254,17 @@ SOURCES = (
         650_000_000_000,
         "Kartverket DTM1 (NHM) 1 m, EPSG:3035, CC BY 4.0 (© Kartverket)",
         build=norway.build_cell,
+    ),
+    Source(
+        "bavaria-grid",
+        "Germany, Bavarian Alps · LDBV DGM1 → 1 m grid",
+        "Germany",
+        ("DGM1 1 m grid",),
+        lambda: [(n, "") for n in bavaria.cell_names()],
+        6_000_000_000,
+        40_000_000_000,
+        "LDBV DGM1 1 m of Bavaria, EPSG:3035, CC BY 4.0 (© Bayerische Vermessungsverwaltung)",
+        build=bavaria.build_cell,
     ),
 )
 
