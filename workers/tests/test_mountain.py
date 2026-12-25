@@ -140,8 +140,7 @@ class Registry(unittest.TestCase):
                 continue
             got, _ = opts.resolve(settings, regions, mountain=key)
             # 665 both halves of the high tatras; 679 under their dashed keys; 800 and their demo
-            deep = key.startswith(("vysoke-tatry-", "lomnicky-stit-"))
-            self.assertEqual(got["aerial_maxzoom"], "18" if deep else "", key)
+            self.assertEqual(got["aerial_maxzoom"], "18" if key.startswith(("vysoke-tatry-", "lomnicky-")) else "", key)
 
     def test_exaggeration_is_the_styles(self):
         with open(os.path.join(ROOT, "poc", "web", "themes.js"), encoding="utf-8") as f:
@@ -232,13 +231,12 @@ class Plan(unittest.TestCase):
     def test_every_range_has_an_outline(self):
         # 665 every micro-region's range has an edge, not its box
         # 679 slovenský raj lies wholly in the model's coverage, so it keeps its box
-        boxed = ("slovensky-raj", "lomnicky-stit-demo")  # 800 the demo is a bare square
         for key, entry in registry("mountains").items():
-            if key in boxed:
+            if key in ("slovensky-raj", "lomnicky-stit-demo"):  # 800 the demo is a bare square
                 self.assertIsNone(plan.outline_file(key), key)
             else:
                 self.assertIsNotNone(plan.outline_file(key), key)
-            self.assertEqual(bool(entry.get("eaws")), key not in (*boxed, "pieniny"), key)
+            self.assertEqual(bool(entry.get("eaws")), key not in ("slovensky-raj", "pieniny", "lomnicky-stit-demo"), key)
 
     def test_the_ranges_are_cut_to_their_outlines(self):
         # 655 testflight abvy: boxes of belianske, západné and nízke tatry lay as rectangles over vysoké
