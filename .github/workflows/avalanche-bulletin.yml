@@ -72,7 +72,15 @@ jobs:
           ref: master
 
       - name: Download and merge
-        run: python3 -u workers/avalanche/collect.py
+        run: python3 -u workers/avalanche/collect.py --map-layer="$RUNNER_TEMP/map-layer.json"
+
+      # colorado numbers its zones with each forecast; a failure here still commits the bulletins
+      - name: Colorado's zones
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages shapely
+          python3 -u workers/avalanche/regions.py --zones="$RUNNER_TEMP/map-layer.json"
 
       - name: What changed
         id: diff
@@ -123,6 +131,7 @@ jobs:
             git checkout -- bulletins 2>/dev/null || true
           fi
           git add bulletin.json bulletins avalanche-regions
+          git add avalanche/index.json avalanche/north-america/regions.geojson.json
           for file in avalanche/*/bulletin.json; do
             if [ -f "$file" ]; then
               git add "$file"
