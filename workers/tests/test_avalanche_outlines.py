@@ -109,6 +109,13 @@ class Rated(unittest.TestCase):
         found = [f["properties"]["id"] for f in regions.eaws_features(out.getvalue())]
         self.assertEqual(found, ["IT-42", "IT-77"])
 
+    def test_polish_tatra_is_read_from_its_eaws_outline(self):
+        # 804 rated as one region that eaws had split, so its bulletin could not be placed
+        for rid, read in (("PL-12", True), ("PL", False), ("PL-12-01", False)):
+            with self.subTest(rid):
+                name = f"/public/outline/{rid}_outline.geojson.json"
+                self.assertEqual(bool(regions.EAWS_MEMBER.search(name)), read)
+
     def test_swedish_area_is_read_from_its_service(self):
         # 801 area 24 is rated and eaws has not drawn it
         ring = [[13.9, 63.9], [14.1, 63.9], [14.1, 64.0], [13.9, 63.9]]
@@ -123,8 +130,11 @@ class Rated(unittest.TestCase):
                 regions.naturvardsverket(bad)
 
     def test_every_rated_region_has_a_source_or_a_reason(self):
-        # 801 none is left without an outline and without a word why
-        for rid in self.RATED:
+        # 804 the last run's regions with no outline then: each is read now, or says why not
+        with open(os.path.join(FIXTURES, "avalanche", "rated-regions.json"), encoding="utf-8") as f:
+            run = json.load(f)
+        self.assertLessEqual(set(run["unoutlined"]), set(run["rated"]))
+        for rid in run["unoutlined"] + list(self.RATED):
             with self.subTest(rid):
                 sourced = regions.EAWS_MEMBER.search(f"/public/outline/{rid}_outline.geojson.json")
                 swedish = rid.startswith("SE-") and int(rid[3:]) in regions.SE_AREAS
