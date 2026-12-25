@@ -236,7 +236,8 @@ class Plan(unittest.TestCase):
                 self.assertIsNone(plan.outline_file(key), key)
             else:
                 self.assertIsNotNone(plan.outline_file(key), key)
-            self.assertEqual(bool(entry.get("eaws")), key not in ("slovensky-raj", "pieniny", "lomnicky-stit-demo"), key)
+            named = key not in ("slovensky-raj", "pieniny", "lomnicky-stit-demo")
+            self.assertEqual(bool(entry.get("eaws")), named, key)
 
     def test_the_ranges_are_cut_to_their_outlines(self):
         # 655 testflight abvy: boxes of belianske, západné and nízke tatry lay as rectangles over vysoké
