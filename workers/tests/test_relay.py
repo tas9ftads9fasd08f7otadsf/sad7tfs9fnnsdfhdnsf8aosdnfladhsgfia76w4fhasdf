@@ -29,8 +29,7 @@ def never_started(run, answer, times=None):
 
 
 def listed(*runs):
-    rows = [{"databaseId": i, "createdAt": at, "displayTitle": f"Map · Build map region · {r}"}
-            for i, r, at in runs]
+    rows = [{"databaseId": i, "createdAt": at, "displayTitle": f"Map · Build map region · {r}"} for i, r, at in runs]
     return {"match": r"^run list", "out": json.dumps(rows)}
 
 
@@ -42,9 +41,18 @@ class Relay(unittest.TestCase):
     def relay(self, baton, gh):
         self.out = tempfile.mkdtemp()
         with Stubs(gh=gh, sleep=[{"match": ".*"}]) as s:
-            r = s.run(["bash", "-c", CALLER], cwd=ROOT, env=s.env(
-                COUNTRY="slovensko", REPO="o/r", REGION_WF="build-map-region.yml",
-                CONTINUATION=baton, SUMMARY=os.path.join(self.out, "summary"), OUT=self.out))
+            r = s.run(
+                ["bash", "-c", CALLER],
+                cwd=ROOT,
+                env=s.env(
+                    COUNTRY="slovensko",
+                    REPO="o/r",
+                    REGION_WF="build-map-region.yml",
+                    CONTINUATION=baton,
+                    SUMMARY=os.path.join(self.out, "summary"),
+                    OUT=self.out,
+                ),
+            )
             self.gh = s.calls("gh")
         return r
 
@@ -88,9 +96,16 @@ class Relay(unittest.TestCase):
     def test_never_started_run_is_rerun_once(self):
         # fix 1681: the relay never re-ran a region whose jobs never started
         a, b = REGIONS[:2]
-        r = self.relay(f"111:{a}|{b}||1", [
-            view(111, "completed failure"), never_started(111, "true", times=1),
-            never_started(111, "false"), {"match": r"^run rerun 111"}, NEW_RUN])
+        r = self.relay(
+            f"111:{a}|{b}||1",
+            [
+                view(111, "completed failure"),
+                never_started(111, "true", times=1),
+                never_started(111, "false"),
+                {"match": r"^run rerun 111"},
+                NEW_RUN,
+            ],
+        )
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(sum(c[:2] == ["run", "rerun"] for c in self.gh), 1)
         self.assertIn(f"{a}:failure:111", self.read("baton"))
@@ -98,18 +113,32 @@ class Relay(unittest.TestCase):
     def test_rerun_repeats_only_the_jobs_that_never_started(self):
         # fix 401: a whole-run rerun rebuilt the region for an `.aar` job without a runner
         a, b = REGIONS[:2]
-        self.relay(f"111:{a}|{b}||1", [
-            view(111, "completed failure", times=1), never_started(111, "true"),
-            {"match": r"^run rerun 111"}, view(111, "completed success"), NEW_RUN])
+        self.relay(
+            f"111:{a}|{b}||1",
+            [
+                view(111, "completed failure", times=1),
+                never_started(111, "true"),
+                {"match": r"^run rerun 111"},
+                view(111, "completed success"),
+                NEW_RUN,
+            ],
+        )
         reruns = [c for c in self.gh if c[:2] == ["run", "rerun"]]
         self.assertEqual(len(reruns), 1)
         self.assertIn("--failed", reruns[0])
 
     def test_rerun_that_succeeds_counts_as_success(self):
         a, b = REGIONS[:2]
-        r = self.relay(f"111:{a}|{b}||1", [
-            view(111, "completed failure", times=1), never_started(111, "true"),
-            {"match": r"^run rerun 111"}, view(111, "completed success"), NEW_RUN])
+        r = self.relay(
+            f"111:{a}|{b}||1",
+            [
+                view(111, "completed failure", times=1),
+                never_started(111, "true"),
+                {"match": r"^run rerun 111"},
+                view(111, "completed success"),
+                NEW_RUN,
+            ],
+        )
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn(f"{a}:success:111", self.read("baton"))
 
@@ -121,8 +150,9 @@ class Relay(unittest.TestCase):
         self.assertEqual(self.gh, [])
 
     def test_a_newer_run_of_another_region_isnt_taken(self):
-        r = self.relay("", [listed((333, REGIONS[0], "2999-01-01T00:00:00Z"),
-                                   (444, REGIONS[1], "2999-01-01T00:00:09Z"))])
+        r = self.relay(
+            "", [listed((333, REGIONS[0], "2999-01-01T00:00:00Z"), (444, REGIONS[1], "2999-01-01T00:00:09Z"))]
+        )
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertTrue(self.read("baton").startswith(f"333:{REGIONS[0]}|"))
 
@@ -143,7 +173,7 @@ QUEUED_THEN_CANCELLED = {"status": "completed", "conclusion": "cancelled", "step
 @needs_cmd("bash", "jq")
 class NeverStarted(unittest.TestCase):
     def ask(self, jobs, attempt=1):
-        src = "COUNTRY=x REPO=x REGION_WF=x . workers/state/relay-core.sh; printf %s \"$NEVER_STARTED_JQ\""
+        src = 'COUNTRY=x REPO=x REGION_WF=x . workers/state/relay-core.sh; printf %s "$NEVER_STARTED_JQ"'
         jq = subprocess.run(["bash", "-c", src], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         run = json.dumps({"attempt": attempt, "jobs": jobs})
         return subprocess.run(["jq", jq], input=run, capture_output=True, text=True, check=True).stdout.strip()
@@ -165,6 +195,40 @@ class NeverStarted(unittest.TestCase):
         # 551: one rerun was not enough while no macOS runner was free
         self.assertEqual(self.ask([QUEUED_THEN_CANCELLED], attempt=3), "true")
         self.assertEqual(self.ask([QUEUED_THEN_CANCELLED], attempt=4), "false")
+
+
+@needs_cmd("bash")
+class RerunMountain(unittest.TestCase):
+    """794 a mountain run whose `.aar` job got no runner left last week's `.aar` in the catalog."""
+
+    def rerun(self, *gh):
+        with Stubs(gh=list(gh)) as s:
+            r = s.run(["bash", "workers/state/rerun.sh"], cwd=ROOT, env=s.env(REPO="o/r", RUN_ID="111"))
+            return r, [c for c in s.calls("gh") if c[:2] == ["run", "rerun"]]
+
+    def test_only_the_jobs_without_a_runner_run_again(self):
+        r, reruns = self.rerun(never_started(111, "true"), {"match": r"^run rerun 111"})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(len(reruns), 1)
+        self.assertIn("--failed", reruns[0])
+
+    def test_a_real_failure_or_a_third_rerun_stays(self):
+        r, reruns = self.rerun(never_started(111, "false"))
+        self.assertEqual((r.returncode, reruns), (0, []))
+
+    def test_a_run_that_cant_be_read_fails(self):
+        r, reruns = self.rerun(never_started(111, ""))
+        self.assertEqual((r.returncode, reruns), (1, []))
+
+    def test_a_refused_rerun_fails(self):
+        r, _ = self.rerun(never_started(111, "true"), {"match": r"^run rerun 111", "exit": 1})
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_the_workflow_follows_the_mountain_build_by_its_name(self):
+        with open(os.path.join(ROOT, ".github/workflows/mountain.yml"), encoding="utf-8") as f:
+            name = f.readline().removeprefix("name: ").strip()
+        with open(os.path.join(ROOT, ".github/workflows/rerun-mountain.yml"), encoding="utf-8") as f:
+            self.assertIn(f'workflows: ["{name}"]', f.read())
 
 
 if __name__ == "__main__":
