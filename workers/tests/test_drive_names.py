@@ -65,7 +65,7 @@ def full_account():
     pool = accounts.Pool([accounts.measure(creds()), accounts.measure(creds("secret DRIVE_REFRESH_2"))])
     print("\n".join(pool.report()))
     with contextlib.suppress(folder.AccountFull):
-        pool.upload(1, mock.Mock(side_effect=folder.AccountFull("Drive is full.")))
+        pool.upload(1, mock.Mock(side_effect=folder.AccountFull(f"Drive of {ADDRESS} is full.")))
 
 
 CASES = {

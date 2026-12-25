@@ -145,7 +145,7 @@ class Pool:
             except folder.AccountFull as exc:
                 with self._lock:
                     account.full = True
-                self.log(f"  {account.name}: {exc} Moving to the next account.")
+                self.log(f"  {account.name}: {tokens.no_address(exc)} Moving to the next account.")
             except BaseException:
                 self.give_back(account, size)
                 raise
@@ -191,7 +191,7 @@ def pool_from_env(log=print, env=None, now=None, measure=None):
             if i == 0:
                 raise
             log(
-                f"::warning::{creds.source} is left out, Drive refuses it: {exc} Sign it in again "
+                f"::warning::{creds.source} is left out, Drive refuses it: {tokens.no_address(exc)} Sign it in again "
                 "with Maintenance · Drive sign-in; the other accounts carry on."
             )
     return Pool(found, log)

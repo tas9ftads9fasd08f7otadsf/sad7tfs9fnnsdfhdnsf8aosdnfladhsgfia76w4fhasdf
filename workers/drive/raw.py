@@ -383,7 +383,8 @@ def folder_writable(account, fid):
             f"/drive/v3/files/{fid}?supportsAllDrives=true&fields=id,name,mimeType,trashed,capabilities(canAddChildren)",
         )
     except auth.AuthError as exc:
-        log(f"::error::{who} can't open Drive folder {fid}: {exc}. Share the folder with {who} as editor.")
+        why = accounts.tokens.no_address(exc)
+        log(f"::error::{who} can't open Drive folder {fid}: {why}. Share the folder with {who} as editor.")
         return False
     why = access_problem(info)
     if why:
