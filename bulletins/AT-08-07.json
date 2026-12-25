@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "AT-08-07",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "397d1fa6-79e5-43eb-84ba-63ac7e5f7455",
+   "bulletinID": "3ccd58f1-5987-49b5-a57c-5e04ce582e57",
    "lang": "de",
-   "publicationTime": "2026-12-24T16:00:00Z",
+   "publicationTime": "2026-12-25T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T16:00:00Z",
-    "endTime": "2026-12-25T16:00:00Z"
+    "startTime": "2026-12-25T16:00:00Z",
+    "endTime": "2026-12-26T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -68,14 +68,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "SE",
       "N",
-      "W",
+      "SW",
+      "SE",
+      "NE",
       "NW",
       "E",
-      "SW",
       "S",
-      "NE"
+      "W"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -94,18 +94,15 @@
     {
      "problemType": "wet_snow",
      "aspects": [
-      "SE",
       "N",
-      "W",
+      "SW",
+      "SE",
+      "NE",
       "NW",
       "E",
-      "SW",
       "S",
-      "NE"
+      "W"
      ],
-     "elevation": {
-      "upperBound": "1800"
-     },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
@@ -120,26 +117,26 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-25T16:00:00Z",
-      "endTime": "2026-12-26T16:00:00Z"
+      "startTime": "2026-12-26T16:00:00Z",
+      "endTime": "2026-12-27T16:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Frischen Triebschnee beachten",
-    "comment": "Durch Neuschnee und Windeinfluss bilden sich in höheren Lagen meist kleine, lokal jedoch störanfällige Triebschneeansammlungen. Rutsche und kleine Schneebrettauslösungen sind möglich. Neben einer Verschüttung ist auch die Absturzgefahr zu beachten. Durch den Regeneintrag sind in mittleren Lagen Gleitschneelawinen und nasse Rutsche möglich. Bereiche unter Gleitschneerissen sollten gemieden werden."
+    "highlights": "Triebschnee beachten",
+    "comment": "Der starke bis stürmische Wind hat den Neuschnee in höheren Lagen verfrachtet und kleine Triebschneeansammlungen gebildet. Durch den Regeneintrag und Erwärmung bleibt die Gefahr von Gleitschneelawinen und feuchten Rutschen in mittleren Höhenlagen bestehen. Bereiche unterhalb von Gleitschneerissen sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "Es fallen bis zu 5 cm Neuschnee, wobei die Schneefallgrenze variiert. Dieser wird in höheren Lagen verfrachtet. Neu- und frischer Triebschnee liegen auf einer kompakten, meist feuchten Altschneedecke. Durch den Regeneintrag ist die Schneedecke in mittleren Lagen feucht bzw. nass. Dadurch kann sie am Boden abgleiten. Abgesehen von kleinen Gleitschneelawinen wurde in den vergangenen Tagen keine Lawinenaktivität beobachtet."
+    "comment": "Starker bis stürmischer Wind hat den Neuschnee in höheren Lagen verfrachtet und dabei kleine Triebschneeansammlungen gebildet. Durch den Regeneintrag ist die Schneedecke in mittleren Lagen feucht bzw. nass. Dadurch kann sie am Boden abgleiten. In diesen Bereichen bildet sich über Nacht an der Schneeoberfläche eine Kruste."
    },
    "weatherForecast": {
-    "comment": "Weiterhin widrige Wetterbedingungen im Gebirge durch Nebel, starken Wind und mäßigen bis starken Schneefall. Die Schneefallgrenze steigt von 1200 bis 1400 auf 1500 bis 1700 Meter. Temperatur in 2000m: um -1 Grad, Temperatur in 3000m: um -4Grad; Höhenwind: starker bis stürmischer Nord- bis Nordwestwind, tendenziell nachlassend."
+    "comment": "Anfängliche Restwolken lösen sich auf. Der Tag bringt im Gebirge sonniges und ausgesprochen mildes Wetter, die Nullgradgrenze steigt vorübergehend über 3000 Meter! Temperatur in 2000m: um +4 Grad, Temperatur in 3000m: um +2 Grad; Höhenwind: im Hochgebirge mäßiger bis lebhafter Nordwind, tendenziell weiter nachlassend."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-25"
+     "mainDate": "2026-12-26"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -157,14 +154,14 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Be aware of fresh drift snow",
-      "comment": "Due to fresh snow and wind, small drifts of snow usually form at higher altitudes, although these are locally prone to instability. Snow slides and small snow slab avalanches are possible. In addition to the risk of being buried, the danger of falling should also be borne in mind. Due to rain, gliding snow avalanches and wet slides are possible at medium altitudes. Areas beneath gliding snow cracks should be avoided."
+      "highlights": "Be aware of drifting snow",
+      "comment": "Strong to gale-force winds have blown the fresh snow around at higher altitudes, forming small drifts. Due to rainfall and rising temperatures, the risk of snow slides and wet avalanches remains at medium altitudes. Areas below snow slide cracks should be avoided."
      },
      "snowpackStructure": {
-      "comment": "Up to 5 cm of fresh snow is falling, with the snow line varying. At higher altitudes, this snow is being drifted. New and fresh drift snow lies on top of a compact, mostly damp layer of old snow. Due to rain, the snowpack at medium altitudes is damp or wet. This means it can slide off the ground. Apart from small gliding snow avalanches, no avalanche activity has been observed in recent days."
+      "comment": "Strong to gale-force winds have blown the fresh snow around at higher altitudes, forming small drifts. Due to the rain, the snow cover at medium altitudes is damp or wet. This means it can slide off the ground. In these areas, a crust forms on the snow surface overnight."
      },
      "weatherForecast": {
-      "comment": "Adverse weather conditions are continuing in the mountains due to fog, strong winds and moderate to heavy snowfall. The snow line is rising from 1,200–1,400 to 1,500–1,700 metres. Temperature at 2,000 metres: around -1 degree; temperature at 3,000 metres: around -4 degrees; high-altitude wind: strong to gale-force north to north-westerly wind, tending to ease."
+      "comment": "Initial scattered clouds will clear. The day will bring sunny and exceptionally mild weather in the mountains, with the zero-degree line temporarily rising above 3,000 metres! Temperature at 2,000 metres: around +4 degrees; temperature at 3,000 metres: around +2 degrees; high-altitude wind: a moderate to brisk northerly wind in the high mountains, tending to ease further."
      },
      "regions": {
       "AT-08-07": "Pre Alps"

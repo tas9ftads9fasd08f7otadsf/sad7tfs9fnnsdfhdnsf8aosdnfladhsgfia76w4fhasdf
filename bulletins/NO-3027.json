@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "NO-3027",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -111,14 +111,75 @@
    }
   },
   {
-   "bulletinID": "nve-475162",
-   "publicationTime": "2026-12-24T14:29:50Z",
+   "bulletinID": "nve-475217",
+   "publicationTime": "2026-12-25T14:44:01Z",
    "validTime": {
     "startTime": "2026-12-25T23:00:00Z",
     "endTime": "2026-12-26T22:59:59Z"
    },
    "unscheduled": false,
    "highlights": "Over mildværsgrensen vil det legge seg opp fokksnø i leområder som kan være lett å løse ut. Der nedbøren kommer som regn vil det være fare for våte skred.",
+   "regions": [
+    {
+     "regionID": "NO-3027",
+     "name": "Indre Fjordane"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Høyt til fjells kan nedbøren komme som snø, og sammen med litt vind kan det legge seg opp flak av vindtransportert snø i leområder og forsenkninger. Selvom snøen vil stabilisere seg raskt, kan det være lett å løse ut skred når været er på sitt mest intense utover ettermiddagen.\n\nMildvær og nedbør som regn vil føre til at det kan løsne våte snøskred under mildværsgrensen. I utgangspunktet ventes skred som løsner å være små."
+   },
+   "snowpackStructure": {
+    "comment": "Der er generelt lite snø og tynt snødekke, med en del steiner og rygger som stikker opp fra snøen.\nMildvær de siste dagene har fuktet opp snøoverflaten og deler av snødekket, også i fjellet.\n\nI leområder i fjellet ligger det fokksnøflak av varierende hardhet, men det er avblåst på vindutsatte terrengformasjoner.\nLavere enn 600-800 moh er det bart.\n\nNoen steder i høyfjellet finnes det kantkorn i snødekket. Mange steder ligger dette under hard skare og er vanskelig å påvirke. Det har ikke vært observert skredaktivitet eller faretegn i forbindelse med dette laget den siste tiden. Det regnes ikke som et skredproblem per nå. Men vær varsom på de høyeste toppene."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs will form in lee areas in the alpine and may be easy to trigger. Where precipitation falls as rain, wet avalanches remain a concern.",
+     "avalancheActivity": {
+      "comment": "Høyt til fjells kan nedbøren komme som snø, og sammen med litt vind kan det legge seg opp flak av vindtransportert snø i leområder og forsenkninger. Selvom snøen vil stabilisere seg raskt, kan det være lett å løse ut skred når været er på sitt mest intense utover ettermiddagen.\n\nMildvær og nedbør som regn vil føre til at det kan løsne våte snøskred under mildværsgrensen. I utgangspunktet ventes skred som løsner å være små."
+     },
+     "snowpackStructure": {
+      "comment": "Der er generelt lite snø og tynt snødekke, med en del steiner og rygger som stikker opp fra snøen.\nMildvær de siste dagene har fuktet opp snøoverflaten og deler av snødekket, også i fjellet.\n\nI leområder i fjellet ligger det fokksnøflak av varierende hardhet, men det er avblåst på vindutsatte terrengformasjoner.\nLavere enn 600-800 moh er det bart.\n\nNoen steder i høyfjellet finnes det kantkorn i snødekket. Mange steder ligger dette under hard skare og er vanskelig å påvirke. Det har ikke vært observert skredaktivitet eller faretegn i forbindelse med dette laget den siste tiden. Det regnes ikke som et skredproblem per nå. Men vær varsom på de høyeste toppene."
+     },
+     "regions": {
+      "NO-3027": "Indre Fjordane"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475265",
+   "publicationTime": "2026-12-25T14:44:01Z",
+   "validTime": {
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "I høyfjellet kan det legge seg opp ferske flak av fokksnø som det kan være lett å løse ut skred i.",
    "regions": [
     {
      "regionID": "NO-3027",
@@ -144,7 +205,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Wind slabs will form in lee areas in the alpine and may be easy to trigger. Where precipitation falls as rain, wet avalanches remain a concern.",
+     "highlights": "At high elevations, fresh wind slabs may form and could be easily triggered.",
      "regions": {
       "NO-3027": "Indre Fjordane"
      }

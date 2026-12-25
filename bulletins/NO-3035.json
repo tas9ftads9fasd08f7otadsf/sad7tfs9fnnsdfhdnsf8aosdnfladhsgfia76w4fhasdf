@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "NO-3035",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -105,14 +105,72 @@
    }
   },
   {
-   "bulletinID": "nve-475171",
-   "publicationTime": "2026-12-24T14:29:51Z",
+   "bulletinID": "nve-475223",
+   "publicationTime": "2026-12-25T14:44:02Z",
    "validTime": {
     "startTime": "2026-12-25T23:00:00Z",
     "endTime": "2026-12-26T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Generelt lite snø i terrenget. Vær varsom i bratte heng med myk våt snø. Det finnes også vedvarande svake lag i høyden.",
+   "highlights": "Milde temperaturer og nedbør som regn gjør at det kan løsne små våte skred av seg selv i bratt terreng.",
+   "regions": [
+    {
+     "regionID": "NO-3035",
+     "name": "Vest-Telemark"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det er mulig å finne skjermede leområder med sammenhengende snødekke, særlig i vestlige deler av regionen. Høye temperaturer og regn vil føre til at snøen blir våt. Små, våte løssnøskred kan løsne av seg selv.\n\nI områder med tynt snødekke, mye oppstikkende terreng og steiner er snøskredfaren generelt lavere."
+   },
+   "snowpackStructure": {
+    "comment": "Tidligere i uken kom det 5-15 cm nysnø men mye av snøen har regnet bort. Dett er fortsatt begrenset skiføre mange plasser i regionen. Rygger og vind-eksponert terreng er avblåst og det ligger sammenhengende snø i søkk og renner over tregrensa.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare. Det er ingen faretegn eller skred observert på dette laget."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Mild temperatures and rain may cause small wet avalanches to release naturally in steep terrain.",
+     "avalancheActivity": {
+      "comment": "Det er mulig å finne skjermede leområder med sammenhengende snødekke, særlig i vestlige deler av regionen. Høye temperaturer og regn vil føre til at snøen blir våt. Små, våte løssnøskred kan løsne av seg selv.\n\nI områder med tynt snødekke, mye oppstikkende terreng og steiner er snøskredfaren generelt lavere."
+     },
+     "snowpackStructure": {
+      "comment": "Tidligere i uken kom det 5-15 cm nysnø men mye av snøen har regnet bort. Dett er fortsatt begrenset skiføre mange plasser i regionen. Rygger og vind-eksponert terreng er avblåst og det ligger sammenhengende snø i søkk og renner over tregrensa.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare. Det er ingen faretegn eller skred observert på dette laget."
+     },
+     "regions": {
+      "NO-3035": "Vest-Telemark"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475263",
+   "publicationTime": "2026-12-25T14:44:02Z",
+   "validTime": {
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det våte snødekket vil etter hvert stabiliseres. Vær oppmerksom i bratt terreng der snødekket fremdeles er vått.",
    "regions": [
     {
      "regionID": "NO-3035",
@@ -138,7 +196,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Generally thin snow cover in the terrain. Be cautious in steep slopes with soft, wet snow. Persistent weak layers are also present at higher elevations.",
+     "highlights": "The wet snowpack will gradually stabilize. Be cautious in steep terrain where the snowpack is still wet.",
      "regions": {
       "NO-3035": "Vest-Telemark"
      }

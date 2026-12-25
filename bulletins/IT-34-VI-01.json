@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "IT-34-VI-01",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "c0450387-c74c-4aa2-8877-0db7f3fd9ccb",
+   "bulletinID": "430e9b01-9df9-43dd-b49e-b9de2aed5e24",
    "lang": "it",
-   "publicationTime": "2026-12-24T16:00:00Z",
+   "publicationTime": "2026-12-25T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T23:00:00Z",
-    "endTime": "2026-12-25T23:00:00Z"
+    "startTime": "2026-12-25T23:00:00Z",
+    "endTime": "2026-12-26T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -108,14 +108,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
+      "N",
       "SE",
-      "NW",
+      "NE",
       "W",
       "SW",
-      "N",
-      "E",
-      "NE",
-      "S"
+      "S",
+      "NW",
+      "E"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -128,11 +128,11 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "NW",
-      "W",
       "N",
-      "E",
-      "NE"
+      "NE",
+      "W",
+      "NW",
+      "E"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -141,27 +141,47 @@
      "snowpackStability": "very_poor",
      "frequency": "few",
      "avalancheSize": 2
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "SE",
+      "SW",
+      "W",
+      "S",
+      "NW",
+      "E"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-25T23:00:00Z",
-      "endTime": "2026-12-26T23:00:00Z"
+      "startTime": "2026-12-26T23:00:00Z",
+      "endTime": "2026-12-27T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Attenzione alla neve ventata e alla neve vecchia a debole coesione.",
-    "comment": "Gli accumuli di neve ventata possono distaccarsi con un debole sovraccarico. Ciò soprattutto in prossimità delle cime. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza. Sui pendii ombreggiati ripidi i punti pericolosi sono più numerosi."
+    "highlights": "In molte regioni il tempo sarà mite.\nAttenzione alla neve ventata e alla neve vecchia a debole coesione.",
+    "comment": "Nel corso della giornata saranno possibili valanghe bagnate e per scivolamento di neve.\nGli accumuli di neve ventata possono distaccarsi con un debole sovraccarico. Ciò soprattutto in prossimità delle cime. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza."
    },
    "snowpackStructure": {
-    "comment": "In molte regioni, il vento sarà forte. Attenzione in quota. Sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nAlle quote di bassa e media montagna è presente piuttosto poca neve."
+    "comment": "In molte regioni, da giovedì il vento è stato forte. Il forte vento ha causato il trasporto di molta neve. Sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nAlle quote di bassa e media montagna è presente piuttosto poca neve."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-25"
+     "mainDate": "2026-12-26"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -179,11 +199,11 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Vorsicht vor Triebschnee und schwachem Altschnee.",
-      "comment": "Triebschneeansammlungen können mit geringer Belastung ausgelöst werden. Dies vor allem in Gipfellagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung. An steilen Schattenhängen sind die Gefahrenstellen häufiger."
+      "highlights": "Es ist verbreitet mild.\nVorsicht vor Triebschnee und schwachem Altschnee.",
+      "comment": "Im Tagesverlauf sind Nass- und Gleitschneelawinen möglich.\nTriebschneeansammlungen können mit geringer Belastung ausgelöst werden. Dies vor allem in Gipfellagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung."
      },
      "snowpackStructure": {
-      "comment": "Der Wind bläst verbreitet stark. Vorsicht in der Höhe. In der Altschneedecke sind an Schattenhängen Schwachschichten vorhanden.\nIn tiefen und mittleren Lagen liegt erst wenig Schnee."
+      "comment": "Seit Donnerstag blies der Wind verbreitet stark. Der starke Wind hat viel Schnee verfrachtet. In der Altschneedecke sind an Schattenhängen Schwachschichten vorhanden.\nIn tiefen und mittleren Lagen liegt erst wenig Schnee."
      },
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
@@ -194,11 +214,11 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Wind slabs and weakly bonded old snow require caution.",
-      "comment": "Wind slabs can be released by small loads. This applies in particular in the vicinity of peaks. Weak layers in the old snowpack necessitate caution and restraint. On steep shady slopes the avalanche prone locations are more prevalent."
+      "highlights": "The weather will be mild over a wide area.\nWind slabs and weakly bonded old snow require caution.",
+      "comment": "As the day progresses, wet and gliding avalanches are possible.\nWind slabs can be released by small loads. This applies in particular in the vicinity of peaks. Weak layers in the old snowpack necessitate caution and restraint."
      },
      "snowpackStructure": {
-      "comment": "The wind will be strong over a wide area. Caution is to be exercised at elevated altitudes. Weak layers exist in the old snowpack on shady slopes.\nAt low and intermediate altitudes thus far only a little snow is lying."
+      "comment": "Since Thursday the wind has been strong over a wide area. The strong wind has transported a lot of snow. Weak layers exist in the old snowpack on shady slopes.\nAt low and intermediate altitudes thus far only a little snow is lying."
      },
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
@@ -209,11 +229,11 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Attention à la neige soufflée et neige ancienne fragile.",
-      "comment": "Les accumulations de neige soufflée peuvent être déclenchées avec une surcharge faible. Ceci surtout à proximité des sommets. Des couches fragiles dans la neige ancienne demandent prudence et retenue. Sur les pentes raides à l'ombre les endroits dangereux sont plus fréquents."
+      "highlights": "Il fait doux en général.\nAttention à la neige soufflée et neige ancienne fragile.",
+      "comment": "En cours de journée, des avalanches de neige mouillée et de glissement sont possibles.\nLes accumulations de neige soufflée peuvent être déclenchées avec une surcharge faible. Ceci surtout à proximité des sommets. Des couches fragiles dans la neige ancienne demandent prudence et retenue."
      },
      "snowpackStructure": {
-      "comment": "Le vent souffle fortement en général. Prudence en altitude. Dans le manteau neigeux ancien des couches fragiles sont présentes sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a assez peu de neige."
+      "comment": "Depuis jeudi le vent a soufflé fortement en général. Le vent fort a transporté beaucoup de neige. Dans le manteau neigeux ancien des couches fragiles sont présentes sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a assez peu de neige."
      },
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",

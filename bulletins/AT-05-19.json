@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "AT-05-19",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "59245f35-61c8-46fa-86e2-059ada184fd3",
+   "bulletinID": "bb0f9995-79c6-477a-aaae-84b869099f5e",
    "lang": "de",
-   "publicationTime": "2026-12-24T16:00:00Z",
+   "publicationTime": "2026-12-25T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T16:00:00Z",
-    "endTime": "2026-12-25T16:00:00Z"
+    "startTime": "2026-12-25T16:00:00Z",
+    "endTime": "2026-12-26T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -74,14 +74,14 @@
     {
      "mainValue": "moderate",
      "elevation": {
-      "upperBound": "1800"
+      "upperBound": "1400"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "1400"
      },
      "validTimePeriod": "all_day"
     }
@@ -90,20 +90,20 @@
     {
      "problemType": "new_snow",
      "aspects": [
-      "N",
       "W",
+      "SW",
       "NW",
       "E",
-      "NE",
-      "SW",
       "SE",
-      "S"
+      "NE",
+      "S",
+      "N"
      ],
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "1400"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
+     "snowpackStability": "poor",
      "frequency": "many",
      "avalancheSize": 2,
      "dangerRatingValue": "considerable",
@@ -114,39 +114,16 @@
      }
     },
     {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "N",
-      "W",
-      "NW",
-      "E",
-      "NE"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
      "problemType": "wet_snow",
      "aspects": [
-      "N",
       "W",
+      "SW",
       "NW",
       "E",
-      "NE",
-      "SW",
       "SE",
-      "S"
+      "NE",
+      "S",
+      "N"
      ],
      "elevation": {
       "upperBound": "1600"
@@ -167,25 +144,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-25T16:00:00Z",
-      "endTime": "2026-12-26T16:00:00Z"
+      "startTime": "2026-12-26T16:00:00Z",
+      "endTime": "2026-12-27T16:00:00Z"
      },
-     "highlights": "Am ersten sonnigen Tag nach den intensiven Schneefällen ist weiter Zurückhaltung erforderlich."
+     "highlights": "Leichter Rückgang der Störanfälligkeit im überschneiten Triebschnee."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Viele Gefahrenstellen durch markante Neuschneemengen ab 1800 m",
-    "comment": "Oberhalb von 1800 m können Schneebrettlawinen sehr leicht ausgelöst werden. Die häufigen Gefahrenstellen sind schwer zu erkennen, sie befinden sich in Hängen aller Expositionen. Lawinen erreichen mittlere Größe.\nIm Altschnee können Schneebrettlawinen oberhalb von 1800 m noch an einigen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Vorsicht vor allem an steilen West-, Nord- und Osthängen und am Übergang von wenig zu viel Schnee. Die Gefahrenstellen im Altschnee sind schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin.\nUnterhalb von 1600 m weicht Regeneintrag die Schneedecke auf. Dort können sich häufig kleine Gleitschneelawinen oder nasse Rutsche lösen."
+    "highlights": "Viele Gefahrenstellen durch große Neuschneemengen bzw. durch Regeneintrag",
+    "comment": "Die Lawinengefahr ist oberhalb von etwa 1400 m ERHEBLICH. Schneebrettlawinen können an vielen Stellen leicht ausgelöst werden und mittlere Größe erreichen. Gefahrenstellen sind oft schwer zu erkennen und befinden sich in Hängen und Rinnen aller Expositionen, kammnah und kammfern. Heikel sind insbesondere auch die steilen Übergang von wenig zu mehr Schnee. Risse in der Schneedecke und Wummgeräusche weisen auf die Gefahr hin. Spontan sind bis in Höhen um1600 m vorwiegend kleine, nasse Lockerschneelawinen möglich. Auf sehr steilem Grasmattengelände können sich kleine bis mittelgroße Gleitschneelawinen lösen."
    },
    "snowpackStructure": {
-    "comment": "Seit Donnerstag fällt verbreitet Schnee, bis Freitagabend kommen oberhalb von 1800 m in Summe 60 bis 80 cm Neuschnee zusammen. Der Schnee wird durch den Wind unterschiedlich abgelagert und verfrachtet. Weiche Schichten unterhalb des Trieb- und Neuschnees bilden eine Schwachschicht. Unterhalb des lockeren Schnees befindet sich oft eine Regenkruste. Tiefer in der Schneedecke liegen kantig aufgebaute Schichten, welche als Schwachschichten fungieren können. Bodennaher Schwimmschnee ist oft kohäsionslos.\nDurch den Regeneintrag ist die Schneedecke in tiefen Lagen feucht bzw. nass, sie kann am Boden abgleiten."
+    "comment": "Bis Samstagfrüh kommen oberhalb etwa 1600 m 40 bis 80 cm Neuschnee zusammen, wobei die Schneehöhen ab dieser Höhe rasch zunehmen. Der Schnee wurde durch phasenweise stürmischen West-/Nordwestwind unterschiedlich abgelagert. Weiche Zwischenschichten im Neuschneepakte und kantige Kristalle am Übergang zur von einer Regenkruste abgeschlossenen Altschneedecke bilden mögliche Bruchflächen. Das Schneedeckenfundament bildet häufig kohäsionsloser Schwimmschnee. Durch den Regeneintrag ist die Schneedecke vielfacht feucht, teilweise auch nass und kann am Boden abgleiten."
    },
    "weatherForecast": {
-    "comment": "Am Freitag regnet und schneit es aus dichten Wolken anhaltend und ergiebig. Die Schneefallgrenze liegt anfangs um 1000 m, steigt aber relativ rasch auf 1500 m und darüber an. Der anfangs noch lebhafte Westwind lässt im Tagesverlauf nach. Die Temperaturen steigen im Tagesverlauf an, in 2000 m von -4 auf -1 Grad, in 3000 m von -9 auf -4 Grad."
+    "comment": "In der Nacht zum Samstag schneit es weiter. Die Intensität lässt allerdings nach und die Schneefallgrenze steigt gegen 1800 m. Tagsüber regnet oder schneit es bis zum Vormittag noch ein wenig, die Schneefallgrenze liegt um 1800 m. Im Lauf des Tages lockern die Wolken von Südwesten her auf und die Sonne kann sich etwas zeigen. Am sonnigsten wird es im Pinzgau, nur kurz Sonne dagegen am Tennengebirge und in den Niederen Tauern. Die Sicht bessert sich tagsüber. Der Wind weht in den Hochlagen der Tauern anfangs noch lebhaft aus Nordwest, lässt aber bald spürbar nach. Die Temperatur steigt in 2000 m von 0 auf +4 Grad, in 3000 m von -4 auf +2 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-25"
+     "mainDate": "2026-12-26"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -203,18 +180,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Many hazardous areas due to significant amounts of fresh snow above 1,800 metres",
-      "comment": "Above 1,800 m, snow slab avalanches can be triggered very easily. The numerous danger zones are difficult to spot; they are found on slopes of all aspects. Avalanches reach medium size.\nIn old snow, slab avalanches can still be easily triggered in some places above 1,800 m and reach medium size. Take particular care on steep west, north and east-facing slopes and at the transition from thin to deep snow. Hazardous areas in old snow are difficult to spot. Cracks in the snowpack and rumbling noises indicate a risk.\nBelow 1,600 m, rain is softening the snowpack. Small snow slides or wet slides can frequently occur there."
+      "highlights": "Many hazardous areas caused by large amounts of fresh snow or rainwater run-off",
+      "comment": "The avalanche risk is SIGNIFICANT above approximately 1,400 m. Snow slab avalanches can be easily triggered in many places and may reach medium size. Hazardous areas are often difficult to spot and are found on slopes and in gullies of all aspects, both close to and away from ridges. The steep transitions from areas with little snow to those with more snow are particularly tricky. Cracks in the snowpack and rumbling noises indicate the danger. Spontaneous avalanches, predominantly small, wet loose-snow avalanches, are possible down to altitudes of around 1,600 m. On very steep grassy slopes, small to medium-sized gliding snow avalanches may be triggered."
      },
      "snowpackStructure": {
-      "comment": "Snow has been falling widely since Thursday; by Friday evening, a total of 60 to 80 cm of fresh snow will have accumulated above 1,800 m. The snow is deposited and transported in varying ways by the wind. Soft layers beneath the wind-blown and fresh snow form a weak layer. Beneath the loose snow, there is often a rain crust. Deeper within the snowpack are angular layers which can act as weak layers. Floating snow near the ground is often non-cohesive.\nDue to the infiltration of rain, the snowpack at lower altitudes is damp or wet and may slide off the ground."
+      "comment": "By early Saturday morning, 40 to 80 cm of fresh snow will have accumulated above around 1,600 m, with snow depths increasing rapidly from this altitude. The snow has been deposited in varying patterns due to intermittent stormy westerly/north-westerly winds. Soft intermediate layers within the fresh snow pack and angular crystals at the transition to the old snow cover, which is sealed by a rain crust, form potential fracture surfaces. The base of the snowpack is often made up of non-cohesive loose snow. Due to the infiltration of rain, the snowpack is damp in many places, and in some areas even wet, and may slide off the ground."
      },
      "weatherForecast": {
-      "comment": "On Friday, there will be persistent and heavy rain and snow from thick clouds. The snow line will initially be around 1,000 m, but will rise relatively quickly to 1,500 m and above. The westerly wind, which will be brisk at first, will ease off as the day progresses. Temperatures will rise as the day progresses, from -4 to -1 degrees at 2,000 m, and from -9 to -4 degrees at 3,000 m."
+      "comment": "It will continue to snow during the night leading into Saturday. However, the intensity will ease off and the snow line will rise to around 1,800 metres. During the day, there will be a little rain or snow until mid-morning, with the snow line at around 1,800 metres. As the day progresses, the clouds will clear from the south-west and the sun may make a brief appearance. It will be sunniest in the Pinzgau, whilst there will only be brief spells of sunshine in the Tennengebirge and the Niedere Tauern. Visibility will improve during the day. In the higher elevations of the Tauern, the wind will initially be brisk from the north-west, but will soon ease noticeably. The temperature will rise from 0 to +4 degrees at 2,000 metres, and from -4 to +2 degrees at 3,000 metres."
      },
      "tendency": [
       {
-       "highlights": "On the first sunny day following the heavy snowfall, caution is still advised."
+       "highlights": "A slight reduction in the risk of accidents in compacted drift snow."
       }
      ],
      "regions": {

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "CA-AVCAN-22180593",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-2a3f9602-f788-4b3f-bec8-1a2a7c02c323-010016cb",
-   "publicationTime": "2026-12-06T14:00:00Z",
+   "bulletinID": "avcan-b3b8b3d5-30a7-4df5-8367-cd82f2a56174-010016cb",
+   "publicationTime": "2026-12-24T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-06T14:00:00Z",
-    "endTime": "2026-12-31T23:00:00Z"
+    "startTime": "2026-12-24T23:00:00Z",
+    "endTime": "2026-12-27T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Avalanche hazard may exist where there is snow. Consider winter conditions in your trip planning and pay close attention to weather forecasts.",
+   "highlights": "Keep an eye out for slab formation in unexpected terrain features.\nStrong wind accompanied by the recent extensive snowfall has produced reactive wind slabs at all elevations.",
    "regions": [
     {
      "regionID": "CA-AVCAN-22180593",
@@ -61,31 +61,75 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "no_rating",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "no_rating",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
     }
    ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "NW"
+     ],
+     "avalancheSize": 1,
+     "comment": "Moderate to strong winds, coupled with 45-60 cm of recent snowfall, are contributing to a reactive wind slab problem. While currently the typical size is small, this type of avalanche is being observed in many areas throughout the park.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "veryLikely",
+       "size": {
+        "min": "1.0",
+        "max": "1.5"
+       },
+       "elevations": [
+        "alp",
+        "tln",
+        "btl"
+       ]
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Wind slab avalanches have been observed at all elevation bands. While small in size, their distribution is widespread."
+   },
+   "snowpackStructure": {
+    "comment": "Upper snowpack: Wind slabs now sit a top the previous storm snow which, if not redistributed by the wind, is starting to become decomposing fragments.\nMiddle snowpack: is well consolidated.\nLower snowpack: is 20-45 cm comprised of several faceted layers to ground.\nSnowpack depths: 100-180 cm in the alpine and at treeline, and 85-120 cm below treeline."
+   },
+   "travelAdvisory": {
+    "comment": "Keep your guard up at all elevations. Wind slab formation has been extensive.\nRecent strong wind means wind slabs may be found farther downslope than expected."
+   },
    "weatherForecast": {
-    "comment": "Consult the Mountain Weather Forecast for the most up-to-date weather conditions.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Friday\nUp to 13 cm of snow. Mix of Sun and clouds with flurries throughout the day. Low of -7 °C, High of -6 °C. W wind at 50-70 km/hr.\nSaturday Mix of sun and clouds, up to 4 cm of during the night. Low of -8 °C, High of -4 °C. W wind at 60-75 km/hr.\nSunday Up to 4 cm of snow. Low of -8 °C, High of -5 °C. SW winds at 60 km/h.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alpine": "no_rating",
-      "treeline": "no_rating",
-      "below_treeline": "no_rating"
+      "alpine": "considerable",
+      "treeline": "considerable",
+      "below_treeline": "considerable"
      },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are uncertain about alpine conditions due to limited field observations."
+     ],
      "owner": "parks-waterton",
      "title": "Waterton",
-     "forecast": "https://avalanche.ca/forecasts/2a3f9602-f788-4b3f-bec8-1a2a7c02c323_010016cb778a7962e0174e68d5a278372db93924e19e450052de07b95eb72c85"
+     "forecast": "https://avalanche.ca/forecasts/b3b8b3d5-30a7-4df5-8367-cd82f2a56174_010016cb778a7962e0174e68d5a278372db93924e19e450052de07b95eb72c85"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -99,13 +143,27 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Il peut y avoir un risque d'avalanche là où il y a de la neige. Tenez compte des conditions hivernales lors de la préparation de votre voyage et suivez de près les prévisions météorologiques.",
+     "highlights": "Soyez attentifs à la formation de plaques de neige sur des reliefs inattendus.\nDes vents violents, associés aux récentes chutes de neige abondantes, ont donné lieu à la formation de plaques de vent réactives à toutes les altitudes.",
+     "avalancheActivity": {
+      "comment": "Des avalanches de plaques de vent ont été observées à toutes les altitudes. Bien que de petite taille, elles sont très répandues."
+     },
+     "snowpackStructure": {
+      "comment": "Couche supérieure du manteau neigeux : des plaques de vent recouvrent désormais la neige tombée lors de la tempête précédente qui, si elle n'est pas redistribuée par le vent, commence à se décomposer en fragments.\nManteau neigeux intermédiaire : bien consolidé.\nCouche inférieure du manteau neigeux : elle mesure entre 20 et 45 cm et se compose de plusieurs couches facettées jusqu'au sol.\nÉpaisseur du manteau neigeux : 100 à 180 cm en zone alpine et à la limite forestière, et 85 à 120 cm en dessous de la limite forestière."
+     },
+     "travelAdvisory": {
+      "comment": "Restez vigilants à toutes les altitudes. Des plaques à vent se sont formées de façon généralisée.\nLe vent fort récent signifie que des plaques à vent peuvent se trouver plus bas sur les pentes que prévu."
+     },
      "weatherForecast": {
-      "comment": "Consultez les prévisions météo en montagne pour connaître les conditions météorologiques les plus récentes.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Vendredi\nJusqu'à 13 cm de neige. Temps partiellement ensoleillé avec des averses de neige tout au long de la journée. Température minimale de -7 °C, maximale de -6 °C. Vent d'ouest de 50 à 70 km/h.\nsamedi Temps partiellement ensoleillé, jusqu'à 4 cm de neige pendant la nuit. Température minimale de -8 °C, maximale de -4 °C. Vent d'ouest soufflant entre 60 et 75 km/h.\ndimanche Jusqu'à 4 cm de neige. Température minimale de -8 °C, maximale de -5 °C. Vents du sud-ouest à 60 km/h.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-22180593": "Waterton"
-     }
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Des vents modérés à forts, associés à des chutes de neige récentes de 45 à 60 cm, favorisent la formation de plaques de neige éoliennes réactives. Bien que leur taille soit pour l'instant généralement réduite, ce type d'avalanche est observé dans de nombreuses zones du parc."
+      }
+     ]
     }
    }
   }

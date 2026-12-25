@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "IT-21-VB-02",
  "languages": [
   "de",
@@ -34,40 +34,40 @@
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 3
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 3
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "cd2d1c05-baf8-4294-b640-7843a19d7bd5",
+   "bulletinID": "ce5dc61c-1484-439e-aa30-5ed69673c333",
    "lang": "it",
-   "publicationTime": "2026-12-24T16:00:00Z",
+   "publicationTime": "2026-12-25T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T23:00:00Z",
-    "endTime": "2026-12-25T23:00:00Z"
+    "startTime": "2026-12-25T23:00:00Z",
+    "endTime": "2026-12-26T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -100,11 +100,11 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "SE",
-      "NW",
       "N",
-      "E",
-      "NE"
+      "SE",
+      "NE",
+      "NW",
+      "E"
      ],
      "elevation": {
       "lowerBound": "2300"
@@ -115,11 +115,11 @@
      "avalancheSize": 3
     },
     {
-     "problemType": "wind_slab",
+     "problemType": "wet_snow",
      "aspects": [
-      "NW",
-      "N",
-      "NE"
+      "SE",
+      "SW",
+      "S"
      ],
      "elevation": {
       "upperBound": "2300"
@@ -132,28 +132,29 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-25T23:00:00Z",
-      "endTime": "2026-12-26T23:00:00Z"
+      "startTime": "2026-12-26T23:00:00Z",
+      "endTime": "2026-12-27T23:00:00Z"
      },
-     "highlights": "Con il favonio da nord, nel corso della giornata il numero dei punti pericolosi aumenterà."
+     "highlights": "Il tempo sarà molto mite. Il pericolo di valanghe umide e bagnate aumenterà nel corso della giornata."
     }
    ],
    "avalancheActivity": {
-    "highlights": "La neve ventata è la principale fonte di pericolo. I punti pericolosi e la probabilità di distacco aumenteranno.",
-    "comment": "Gli accumuli di neve ventata sono per lo più grandi e possono facilmente subire un distacco. I punti pericolosi si trovano soprattutto nelle zone in prossimità delle creste, nelle conche e nei canaloni come pure nelle zone di passaggio da poca a molta neve. Lungo il confine con la Svizzera questi punti pericolosi sono più numerosi e grandi.\nNelle regioni più colpite dalle precipitazioni le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e raggiungere grandi dimensioni. Gli accumuli di neve ventata soffici degli ultimi giorni verranno in parte innevati e saranno quindi difficilmente individuabili.\nSono necessarie esperienza e prudenza."
+    "highlights": "La neve ventata recente deve essere valutata con attenzione. Con il rialzo termico, aumento del pericolo di valanghe umide e bagnate.",
+    "comment": "Gli accumuli di neve ventata in parte spessi degli ultimi giorni possono facilmente subire un distacco provocato o, a livello isolato, spontaneo a tutte le esposizioni alle quote medie e alte. I punti pericolosi si trovano soprattutto sui pendii carichi di neve ventata come pure nelle conche, nei canaloni e dietro ai cambi di pendenza. Lungo il confine con la Svizzera questi punti pericolosi sono più numerosi e grandi.\nÈ necessaria una prudente scelta dell'itinerario.\nSui pendii molto ripidi erbosi come pure alle basi di pareti rocciose: Con l'umidificazione, sono possibili valanghe per scivolamento di neve e colate umide di piccole e medie dimensioni."
    },
    "snowpackStructure": {
-    "comment": "Da sabato sono caduti diffusamente da 50 a 70 cm di neve al di sopra dei 1500 m circa, localmente anche di più. Soprattutto lungo il confine con la Svizzera, fino al mattino cadrà neve al di sopra dei 2000 m circa.\nSpecialmente ad alta quota l'innevamento è estremamente variabile su piccola scala. Il forte vento ha rimaneggiato intensamente la neve fresca e la neve vecchia.\nIl legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte ancora sfavorevole.\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati."
+    "comment": "Soprattutto lungo il confine con la Svizzera, nelle ultime ore è caduta neve al di sopra dei 2000 m circa.\nSpecialmente ad alta quota l'innevamento è estremamente variabile su piccola scala. Il Föhn da nord ha rimaneggiato intensamente la neve fresca e la neve vecchia.\nIl legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte ancora sfavorevole.\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati.\nLa superficie del manto nevoso si ammorbidirà nel corso della giornata."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-25"
+     "mainDate": "2026-12-26"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP6"
+      "DP6",
+      "DP4"
      ]
     },
     "RIKI": {
@@ -169,15 +170,15 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Triebschnee ist die Hauptgefahr. Gefahrenstellen und Auslösebereitschaft nehmen zu.",
-      "comment": "Die Triebschneeansammlungen sind meist groß und leicht auslösbar. Die Gefahrenstellen liegen vor allem in Kammlagen, Rinnen und Mulden sowie an Übergängen von wenig zu viel Schnee. Entlang der Grenze zur Schweiz sind diese Gefahrenstellen häufiger und größer.\nDie Lawinen können in den Hauptniederschlagsgebieten im kantig aufgebauten Altschnee ausgelöst werden und groß werden. Die weichen Triebschneeansammlungen der letzten Tage werden teils überschneit und damit schwierig zu erkennen.\nErfahrung und Zurückhaltung sind nötig."
+      "highlights": "Frischen Triebschnee vorsichtig beurteilen. Anstieg der Gefahr von feuchten und nassen Lawinen mit der Erwärmung.",
+      "comment": "Die teils dicken Triebschneeansammlungen der letzten Tage können an allen Expositionen in mittleren und hohen Lagen leicht ausgelöst werden oder vereinzelt spontan abgleiten. Die Gefahrenstellen liegen vor allem an Triebschneehängen sowie in Rinnen, Mulden und hinter Geländekanten. Entlang der Grenze zur Schweiz sind diese Gefahrenstellen häufiger und größer.\nEine vorsichtige Routenwahl ist nötig.\nSehr steile Grashänge sowie Felswandfüße: Mit der Anfeuchtung sind kleine und mittlere Gleitschneelawinen und feuchte Rutsche möglich."
      },
      "snowpackStructure": {
-      "comment": "Seit Samstag fielen oberhalb von rund 1500 m verbreitet 50 bis 70 cm Schnee, lokal auch mehr. Bis am Morgen fällt vor allem entlang der Grenze zur Schweiz Schnee oberhalb von rund 2000 m.\nV.a. in hohen Lagen liegen kleinräumig stark unterschiedliche Schneehöhen. Der starke Wind hat Neu- und Altschnee intensiv verfrachtet.\nDie Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen."
+      "comment": "In den letzten Stunden fiel vor allem entlang der Grenze zur Schweiz Schnee oberhalb von rund 2000 m.\nV.a. in hohen Lagen liegen kleinräumig stark unterschiedliche Schneehöhen. Der Nordföhn hat Neu- und Altschnee intensiv verfrachtet.\nDie Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden.\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen.\nDie Schneeoberfläche weicht im Tagesverlauf auf."
      },
      "tendency": [
       {
-       "highlights": "Mit dem Nordföhn nimmt die Anzahl der Gefahrenstellen im Tagesverlauf zu."
+       "highlights": "Es ist sehr mild. Die Gefahr von feuchten und nassen Lawinen steigt im Tagesverlauf an."
       }
      ],
      "regions": {
@@ -187,15 +188,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Wind slabs represent the main danger. The prevalence of avalanche prone locations and likelihood of triggering will increase.",
-      "comment": "The wind slabs are mostly large and can be released easily. The avalanche prone locations are to be found in particular adjacent to ridgelines and in gullies and bowls and at transitions from a shallow to a deep snowpack. Along the border with Switzerland these avalanche prone locations are more prevalent and larger.\nIn the regions exposed to heavier precipitation the avalanches can be triggered in the faceted old snow and reach large size. The soft wind slabs of the last few days will be covered with new snow in some cases and therefore difficult to recognise.\nExperience and restraint are required."
+      "highlights": "Fresh wind slabs are to be evaluated with care and prudence. Increase in danger of moist and wet avalanches as a consequence of warming.",
+      "comment": "The sometimes deep wind slabs of the last few days can be released easily. or in isolated cases naturally, in all aspects at intermediate and high altitudes. The avalanche prone locations are to be found in particular on wind-loaded slopes and in gullies and bowls, and behind abrupt changes in the terrain. Along the border with Switzerland these avalanche prone locations are more prevalent and larger.\nCareful route selection is required.\nVery steep grassy slopes as well as base of rock walls: Small and medium-sized gliding avalanches and moist snow slides are possible as the moisture increases."
      },
      "snowpackStructure": {
-      "comment": "Over a wide area 50 to 70 cm of snow, and even more in some localities, has fallen since Saturday above approximately 1500 m. Above approximately 2000 m snow will fall until the early morning in particular along the border with Switzerland.\nIn particular at high altitude the amount of snow is subject to significant local variations. The strong wind has transported the fresh and old snow significantly.\nIn some cases the wind slabs have bonded still only poorly with the old snowpack.\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes."
+      "comment": "Above approximately 2000 m snow fell in the past few hours in particular along the border with Switzerland.\nIn particular at high altitude the amount of snow is subject to significant local variations. The northerly foehn wind has transported the fresh and old snow significantly.\nIn some cases the wind slabs have bonded still only poorly with the old snowpack.\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nThe surface of the snowpack will soften during the day."
      },
      "tendency": [
       {
-       "highlights": "As a consequence of the foehn wind from the north the prevalence of the avalanche prone locations will increase as the day progresses."
+       "highlights": "The weather will be very mild. The danger of moist and wet avalanches will increase during the day."
       }
      ],
      "regions": {
@@ -205,15 +206,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige soufflée constituant le danger principal. Les endroits dangereux et la probabilité de déclenchement augmentent.",
-      "comment": "Les accumulations de neige soufflée sont généralement grosses et facilement déclenchables. Les endroits dangereux se situent surtout à proximité des crêtes, dans les combes et couloirs ainsi qu'aux transitions entre les endroits faiblement et fortement enneigés. Le long de la frontière suisse ces endroits dangereux sont plus fréquents et plus étendus.\nLes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux dans les régions concernées par les précipitations principales et atteindre une grande taille. Les accumulations de neige soufflée molles des derniers jours seront partiellement recouvertes de neige fraîche et donc difficilement identifiables.\nExpérience et retenue sont nécessaires."
+      "highlights": "Neige récemment soufflée à évaluer avec précaution. Augmentation du danger d'avalanches humides et mouillées avec le réchauffement.",
+      "comment": "Les accumulations de neige soufflée en partie épaisses des derniers jours peuvent être déclenchées facilement ou glisser spontanément de manière isolée à toutes les expositions à moyenne et haute altitude. Les endroits dangereux se situent surtout sur les versants où s'est accumulée la neige soufflée ainsi que dans les combes, couloirs et derrière les ruptures de terrain. Le long de la frontière suisse ces endroits dangereux sont plus fréquents et plus étendus.\nUn choix prudent des itinéraires est nécessaire.\nSur les pentes très raides herbeuses et aussi au pied des parois rocheuses: Des avalanches de glissement et coulées humides de petite et moyenne taille sont possibles avec l'humidification."
      },
      "snowpackStructure": {
-      "comment": "Depuis samedi il est tombé au-dessus d'environ 1500 m en général de 50 à 70 cm de neige, localement plus. Jusqu'au matin il tombera de la neige au-dessus d'environ 2000 m surtout le long de la frontière suisse.\nSurtout à haute altitude on trouve des hauteurs de neige très différentes à petite échelle. Le vent fort a transporté intensivement la neige fraîche et la neige ancienne.\nLes accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre."
+      "comment": "Au cours des dernières heures il est tombé de la neige au-dessus d'environ 2000 m surtout le long de la frontière suisse.\nSurtout à haute altitude on trouve des hauteurs de neige très différentes à petite échelle. Le foehn du nord a transporté intensivement la neige fraîche et la neige ancienne.\nLes accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne.\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nLa surface de la neige se ramollit en cours de journée."
      },
      "tendency": [
       {
-       "highlights": "Avec le foehn de nord le nombre des endroits dangereux augmente en cours de journée."
+       "highlights": "Il fait très doux. Le danger d'avalanches humides et mouillées augmente en cours de journée."
       }
      ],
      "regions": {

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "NO-3018",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,72 @@
    }
   },
   {
-   "bulletinID": "nve-475153",
-   "publicationTime": "2026-12-24T14:29:50Z",
+   "bulletinID": "nve-475240",
+   "publicationTime": "2026-12-25T14:44:00Z",
    "validTime": {
     "startTime": "2026-12-25T23:00:00Z",
     "endTime": "2026-12-26T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Nedbør som snø i høyden vil danne ferske fokksnøflak. Vær forsiktig i terreng som samler snø.",
+   "highlights": "Nysnø og vind i høyden vil føre til ferske fokksnøflak i leområder. Vær forsiktig i terreng som samler snø.",
+   "regions": [
+    {
+     "regionID": "NO-3018",
+     "name": "Helgeland"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "På fjellet vil nysnø og vind gi snøtransport inn i leområder. Det kan være lett å løse ut skred så lenge pålagringen pågår. Tidligere i uken er det observert dannelse av svake lag av kantkorn i snøoverflaten. Hvis disse lagene snør ned vil det bidra ytterligere til at fokksnøen blir ustabil."
+   },
+   "snowpackStructure": {
+    "comment": "Det er lite snø for årstiden, særlig langs kysten. I indre strøk er det noe mer snø. Etter et mildvær forrige uke er det i Vefsn et skarelag i snødekket opp til ca 600 moh. Skarelaget blir gradvis tynnere jo høyere i terrenget man kommer, med gradvis mer snø over. Over 600 moh var det på lille julaften meldt om mye løssnø og fint skiføre ved Kveldtuva.\n\nDet var 23.12. observert oppbyggende omvandling i snøoverflaten over 600 moh. Det har også vært observert kantkorn dypere i snødekket."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Snowfall at higher elevations will lead to the formation of fresh wind slabs. Be cautious in areas where snow accumulates.",
+     "avalancheActivity": {
+      "comment": "På fjellet vil nysnø og vind gi snøtransport inn i leområder. Det kan være lett å løse ut skred så lenge pålagringen pågår. Tidligere i uken er det observert dannelse av svake lag av kantkorn i snøoverflaten. Hvis disse lagene snør ned vil det bidra ytterligere til at fokksnøen blir ustabil."
+     },
+     "snowpackStructure": {
+      "comment": "Det er lite snø for årstiden, særlig langs kysten. I indre strøk er det noe mer snø. Etter et mildvær forrige uke er det i Vefsn et skarelag i snødekket opp til ca 600 moh. Skarelaget blir gradvis tynnere jo høyere i terrenget man kommer, med gradvis mer snø over. Over 600 moh var det på lille julaften meldt om mye løssnø og fint skiføre ved Kveldtuva.\n\nDet var 23.12. observert oppbyggende omvandling i snøoverflaten over 600 moh. Det har også vært observert kantkorn dypere i snødekket."
+     },
+     "regions": {
+      "NO-3018": "Helgeland"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475241",
+   "publicationTime": "2026-12-25T14:44:00Z",
+   "validTime": {
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Nysnø og vind gir transport av snø inn i leområder. Det kan være lett for en skiløper å løse ut skred på steder med fersk fokksnø.",
    "regions": [
     {
      "regionID": "NO-3018",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Snowfall at higher elevations will lead to the formation of fresh wind slabs. Be cautious in areas where snow accumulates.",
+     "highlights": "New snow and wind are transporting snow into lee areas. A skier may easily trigger avalanches in areas with fresh wind slabs.",
      "regions": {
       "NO-3018": "Helgeland"
      }

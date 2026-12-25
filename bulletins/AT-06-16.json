@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "AT-06-16",
  "languages": [
   "de",
@@ -32,33 +32,33 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "bf0977e6-7ca3-47aa-94d0-47fba9689704",
+   "bulletinID": "050303a9-48d9-4314-8c71-43dfa41dcc5e",
    "lang": "de",
-   "publicationTime": "2026-12-24T16:00:00Z",
+   "publicationTime": "2026-12-25T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T16:00:00Z",
-    "endTime": "2026-12-25T16:00:00Z"
+    "startTime": "2026-12-25T16:00:00Z",
+    "endTime": "2026-12-26T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -77,11 +77,11 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "SE",
-      "SW",
-      "NE",
       "S",
-      "E"
+      "SE",
+      "E",
+      "NE",
+      "SW"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -97,27 +97,27 @@
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-25T16:00:00Z",
-      "endTime": "2026-12-26T16:00:00Z"
+      "startTime": "2026-12-26T16:00:00Z",
+      "endTime": "2026-12-27T16:00:00Z"
      },
-     "highlights": "Die Lawinengefahr bleibt auch in den kommenden Tagen gering. Die Triebschneelinsen können sich aber mit der Erwärmung setzen."
+     "highlights": "Die Lawinengefahr bleibt auch in den kommenden Tagen gering. Die Triebschneelinsen können sich setzen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Frische Triebschneelinsen beachten.",
-    "comment": "Die Lawinengefahr ist gering, trotzdem können durch Neuschnee und Wind frische Triebschneelinsen entstehen. Vor allem in südlichen und östlichen Expositionen mit mehr Schnee, in steilen Rinnen und Mulden sowie im kammnahen Bereich besteht die Gefahr von kleinen Schneebrettlawinen, welche durch einen Tourengeher leicht ausgelöst werden können."
+    "highlights": "Triebschneelinsen beachten.",
+    "comment": "Die Lawinengefahr ist gering, trotzdem konnten sich durch etwas Neuschnee und Wind frische Triebschneelinsen bilden. Vor allem in südlichen und östlichen Expositionen mit mehr Schnee, in steilen Rinnen und Mulden sowie im kammnahen Bereich besteht die Gefahr von kleinen Schneebrettlawinen, welche durch einen Tourengeher leicht ausgelöst werden können."
    },
    "snowpackStructure": {
-    "comment": "Die meist dünne Schneedecke ist feucht oder nass. In höheren Lagen hat sich durch die nächtliche Abkühlung oberflächlich ein Harschdeckel gebildet. In der Christnacht fallen oberhalb von 1000 m Seehöhe wenige Zentimeter Neuschnee, der durch starken Wind verfrachtet werden."
+    "comment": "Triebschneelinsen liegen in Rinnen und Mulden auf einer dünnen Altschneedecke, welche meist aus Schmelzkrusten besteht. In höheren, schattigen Lagen sind auch kantige Kristalle im Schneefundament zu finden."
    },
    "weatherForecast": {
-    "comment": "Am Heiligabend und in der Nacht auf den Christtag schneit es im Norden anhaltend stark, auf der Koralm fallen aber maximal 10 cm. Am Freitag wird der Niederschlag auf der Koralm rasch nachlassen bzw. abklingen. Der Höhenwind weht stürmisch aus West bis Nordwest, in 2000 m Höhe hat es um -3 Grad, in 1500 m Höhe um 0 Grad."
+    "comment": "In der Nacht auf Samstag klingt der Niederschlag allmählich ab. Am Samstag setzt sich unter Hochdruckeinfluss niederschlagsfreies Wetter durch. Die Wolken lockern im Tagesverlauf auf. Der Wind weht am Freitagabend noch stürmisch aus Nord bis Nordwest, lässt aber im Lauf der Nacht nach. Tagsüber liegen die Böen bei etwa 50 km/h. Die Temperatur steigt in 2000 m von -3 auf +1 Grad an."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-25"
+     "mainDate": "2026-12-26"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -135,18 +135,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Look out for fresh shoots.",
-      "comment": "The avalanche risk is low; however, fresh drifts may form due to new snow and wind. Particularly on south- and east-facing slopes with deeper snow, in steep gullies and hollows, and near ridges, there is a risk of small snow slab avalanches, which can easily be triggered by a ski tourer."
+      "highlights": "Watch out for snowdrifts.",
+      "comment": "The avalanche risk is low; nevertheless, some fresh drift snow patches have formed due to a little fresh snow and wind. Particularly on south- and east-facing slopes with deeper snow, in steep gullies and hollows, and near ridges, there is a risk of small snow slab avalanches, which can easily be triggered by a ski tourer."
      },
      "snowpackStructure": {
-      "comment": "The snow cover, which is mostly thin, is damp or wet. At higher altitudes, a crust has formed on the surface due to the night-time cooling. On Christmas Eve, a few centimetres of fresh snow will fall above 1,000 metres above sea level, which will be blown about by strong winds."
+      "comment": "Drift snow lenses lie in gullies and hollows on a thin layer of old snow, which usually consists of melt crusts. In higher, shaded areas, angular crystals can also be found in the snow base."
      },
      "weatherForecast": {
-      "comment": "On Christmas Eve and during the night leading into Christmas Day, there will be persistent heavy snowfall in the north, though no more than 10 cm will fall on the Koralm. On Friday, the snowfall on the Koralm will rapidly ease off or come to a halt. The wind at higher altitudes will be stormy, blowing from the west to north-west; at an altitude of 2,000 metres, the temperature will be around -3 degrees, and at 1,500 metres around 0 degrees."
+      "comment": "During the night leading into Saturday, the rainfall will gradually ease off. On Saturday, under the influence of a high-pressure system, dry weather will prevail. The clouds will clear as the day progresses. On Friday evening, the wind will still be gale-force from the north to north-west, but will ease off during the night. During the day, gusts will be around 50 km/h. The temperature at 2,000 metres will rise from -3 to +1 degree."
      },
      "tendency": [
       {
-       "highlights": "The risk of avalanches will remain low over the coming days. However, the drifts of wind-blown snow may settle as temperatures rise."
+       "highlights": "The risk of avalanches will remain low over the coming days. The drifts of wind-blown snow may settle."
       }
      ],
      "regions": {
@@ -155,18 +155,18 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Prestare attenzione alle lenti di neve fresca sui rami.",
-      "comment": "Il pericolo di valanghe è basso, tuttavia la neve fresca e il vento possono causare la formazione di nuove lenti di neve trasportata dal vento. Soprattutto sulle esposizioni a sud e a est con maggiore accumulo di neve, nei canaloni e nelle conche ripide, nonché in prossimità delle creste, sussiste il pericolo di piccole valanghe a lastra, che possono essere facilmente provocate da uno scialpinista."
+      "highlights": "Prestare attenzione alle lenti di neve.",
+      "comment": "Il pericolo di valanghe è basso, tuttavia la neve fresca e il vento hanno favorito la formazione di nuove lenti di neve trasportata dal vento. Soprattutto sulle esposizioni a sud e a est con maggiore accumulo di neve, nei canaloni ripidi e nelle conche, nonché in prossimità delle creste, sussiste il pericolo di piccole valanghe a lastra, che possono essere facilmente provocate da uno sciatore alpinista."
      },
      "snowpackStructure": {
-      "comment": "Il manto nevoso, per lo più sottile, è umido o bagnato. Alle quote più elevate, a causa del raffreddamento notturno, si è formata in superficie una crosta. La notte di Natale, al di sopra dei 1000 m s.l.m., cadranno pochi centimetri di neve fresca, che verrà spostata dal vento forte."
+      "comment": "Le lenti di neve trasportate dal vento si trovano nei canaloni e nelle conche su un sottile strato di neve vecchia, costituito per lo più da croste di fusione. Nelle zone più elevate e ombreggiate si possono trovare anche cristalli angolari nella base nevosa."
      },
      "weatherForecast": {
-      "comment": "La vigilia di Natale e nella notte tra la vigilia e il giorno di Natale nevicherà intensamente e in modo persistente al nord, ma sulla Koralm si registreranno al massimo 10 cm di neve. Venerdì le precipitazioni sulla Koralm diminuiranno rapidamente fino a cessare del tutto. Il vento in quota soffierà impetuoso da ovest a nord-ovest; a 2000 m di altitudine la temperatura sarà di circa -3 gradi, mentre a 1500 m sarà di circa 0 gradi."
+      "comment": "Nella notte tra venerdì e sabato le precipitazioni diminuiranno gradualmente. Sabato, sotto l’influenza di un’alta pressione, prevarrà un tempo senza precipitazioni. Nel corso della giornata le nuvole si diraderanno. Venerdì sera il vento soffierà ancora in modo tempestoso da nord a nord-ovest, ma si attenuerà nel corso della notte. Durante il giorno le raffiche raggiungeranno circa 50 km/h. La temperatura a 2000 m salirà da -3 a +1 grado."
      },
      "tendency": [
       {
-       "highlights": "Il pericolo di valanghe rimarrà basso anche nei prossimi giorni. Tuttavia, con l’aumento delle temperature, le lenti di neve trasportata dal vento potrebbero assestarsi."
+       "highlights": "Il pericolo di valanghe rimarrà basso anche nei prossimi giorni. Le lenti di neve trasportata dal vento potrebbero assestarsi."
       }
      ],
      "regions": {

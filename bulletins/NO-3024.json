@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "NO-3024",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-475158",
-   "publicationTime": "2026-12-24T14:29:50Z",
+   "bulletinID": "nve-475216",
+   "publicationTime": "2026-12-25T14:44:01Z",
    "validTime": {
     "startTime": "2026-12-25T23:00:00Z",
     "endTime": "2026-12-26T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Utover dagen kan det komme nysnø i fjellet, som sammen med vind vil danne fokksnøflak i leområder. Nedbør som regn øker også sannsynligheten for våte skred.",
+   "highlights": "Utover dagen kan det komme nysnø i fjellet, som sammen med vind vil danne fokksnøflak i leområder.",
    "regions": [
     {
      "regionID": "NO-3024",
@@ -119,6 +119,64 @@
    "dangerRatings": [
     {
      "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Høyt til fjells kan nedbøren komme som snø, og sammen med litt vind kan det legge seg opp flak av vindtransportert snø i leområder og forsenkninger. Selv om snøen vil stabilisere seg raskt, kan det være lett å løse ut skred i enkelte leområder og forsenkninger.\n\nI utgangspunktet ventes skred som løsner å være små, men et og annet middels stort skred kan ikke utelukkes der det har samlet seg mest snø."
+   },
+   "snowpackStructure": {
+    "comment": "Mildværet har preget snødekket de siste dagene. Lavere enn 1000 moh er snødekket smelteomvandlet og ventes å tåle ytterligere mildvær godt. I høyden har nedbøren tidvis kommet som snø og det er fokksnø i nordvendte terrengformasjoner og forsenkninger.\n\nNoen steder i høyfjellet finnes det kantkorn i snødekket. Mange steder ligger dette under hard skare og er vanskelig å påvirke. Det har ikke vært observert skredaktivitet eller faretegn i forbindelse med dette laget den siste tiden. Det regnes ikke som et skredproblem per nå. Men vær varsom på de høyeste toppene."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "During the day, fresh snow and some wind may form wind slabs in leeward areas in the mountains.",
+     "avalancheActivity": {
+      "comment": "Høyt til fjells kan nedbøren komme som snø, og sammen med litt vind kan det legge seg opp flak av vindtransportert snø i leområder og forsenkninger. Selv om snøen vil stabilisere seg raskt, kan det være lett å løse ut skred i enkelte leområder og forsenkninger.\n\nI utgangspunktet ventes skred som løsner å være små, men et og annet middels stort skred kan ikke utelukkes der det har samlet seg mest snø."
+     },
+     "snowpackStructure": {
+      "comment": "Mildværet har preget snødekket de siste dagene. Lavere enn 1000 moh er snødekket smelteomvandlet og ventes å tåle ytterligere mildvær godt. I høyden har nedbøren tidvis kommet som snø og det er fokksnø i nordvendte terrengformasjoner og forsenkninger.\n\nNoen steder i høyfjellet finnes det kantkorn i snødekket. Mange steder ligger dette under hard skare og er vanskelig å påvirke. Det har ikke vært observert skredaktivitet eller faretegn i forbindelse med dette laget den siste tiden. Det regnes ikke som et skredproblem per nå. Men vær varsom på de høyeste toppene."
+     },
+     "regions": {
+      "NO-3024": "Sunnmøre"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475274",
+   "publicationTime": "2026-12-25T14:44:01Z",
+   "validTime": {
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Stort sett lite snø i regionen, men vær forsiktig i leområder som har samlet fokksnø. Husk at også små skred kan få store konsekvenser på grunn av oppstikkende stein.",
+   "regions": [
+    {
+     "regionID": "NO-3024",
+     "name": "Sunnmøre"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "During the day, fresh snow and some wind may form wind slabs in leeward areas in the mountains. Precipitation as rain increases the risk of wet avalanches.",
+     "highlights": "Generally thin snow cover, but be careful in areas with fresh wind deposited snow. Keep in mind that even small avalanches can have consequences if you fall into rocky terrain.",
      "regions": {
       "NO-3024": "Sunnmøre"
      }

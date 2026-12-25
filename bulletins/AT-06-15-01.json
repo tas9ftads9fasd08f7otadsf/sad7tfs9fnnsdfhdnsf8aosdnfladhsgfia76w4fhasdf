@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "AT-06-15-01",
  "languages": [
   "de",
@@ -32,33 +32,33 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 6
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "ed01233e-5dbe-4b20-b512-ee6a5e8722dd",
+   "bulletinID": "325c0a28-a9aa-4f80-b389-89c4287fc597",
    "lang": "de",
-   "publicationTime": "2026-12-24T16:00:00Z",
+   "publicationTime": "2026-12-25T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T16:00:00Z",
-    "endTime": "2026-12-25T16:00:00Z"
+    "startTime": "2026-12-25T16:00:00Z",
+    "endTime": "2026-12-26T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -75,16 +75,8 @@
      "name": "Seetaler Alpen"
     },
     {
-     "regionID": "AT-06-18-01",
-     "name": "Murberge West"
-    },
-    {
      "regionID": "AT-06-18-02",
      "name": "Gurktaler Alpen Ost"
-    },
-    {
-     "regionID": "AT-06-18-03",
-     "name": "Gurktaler Alpen West"
     }
    ],
    "dangerRatings": [
@@ -97,14 +89,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "W",
-      "NW",
-      "SE",
-      "N",
-      "SW",
-      "NE",
       "S",
-      "E"
+      "SE",
+      "NW",
+      "N",
+      "E",
+      "NE",
+      "SW",
+      "W"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -120,11 +112,11 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "W",
       "NW",
       "N",
+      "E",
       "NE",
-      "E"
+      "W"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -142,25 +134,25 @@
     {
      "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-25T16:00:00Z",
-      "endTime": "2026-12-26T16:00:00Z"
+      "startTime": "2026-12-26T16:00:00Z",
+      "endTime": "2026-12-27T16:00:00Z"
      },
-     "highlights": "Am Samstag wird es milder und es gibt kaum mehr Niederschlag. Die Triebschneepakte bleiben aber noch störanfällig."
+     "highlights": "Durch die Erwärmung kann sich die Schneedecke setzen. Am Sonntag kommt es daher zu einer leichten Entspannung, mit neuerlich auflebendem Nordwestwind können sich tagsüber aber frische, störanfällige Triebschneelinsen bilden."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Frischer Triebschnee und langlebige Schwachschichten sind zu beachten!",
-    "comment": "Oberhalb der Waldgrenze wird die Lawinengefahr mit mäßig (Stufe 2) beurteilt. Neuschnee und Wind führen zu frischen Triebschneepaketen in allen Expositionen. Diese sind störanfällig und können leicht ausgelöst werden. Die Gefahrenstellen für Schneebrettlawinen werden mit zunehmender Höhe rasch mehr. Vorsicht ist vor allem in Rinnen und Mulden sowie im Übergang von wenig zu viel Schnee geboten. Aufgrund des starken Windes sind auch kammfern Gefahrenstellen vorhanden. In schattigen Nordhängen können Schneebretter zudem in die schwache Altschneedecke durchreißen."
+    "highlights": "Triebschnee und langlebige Schwachschichten sind zu beachten!",
+    "comment": "Oberhalb der Waldgrenze wird die Lawinengefahr mit mäßig (Stufe 2) beurteilt. Die Triebschneepakete sind weiterhin störanfällig und können durch einzelne Wintersportler als Schneebrettlawinen ausgelöst werden. Die Gefahrenstellen für Schneebrettlawinen werden mit zunehmender Höhe rasch mehr. Vorsicht ist vor allem in Rinnen und Mulden sowie im Übergang von wenig zu mehr Schnee geboten. In schattigen Nordhängen können Schneebretter zudem in die schwache Altschneedecke durchreißen und mittlere Größe erreichen."
    },
    "snowpackStructure": {
-    "comment": "Bis Freitagabend fallen 10 bis 20 cm Neuschnee, im Bereich der Turracher Höhe sogar bis zu 30 cm. Durch den starken bis stürmischen Wind entstehen frische Triebschneeansammlungen in fast allen Expositionen. Diese kommen meist auf einer lockeren Schneeoberfläche bzw. auf der Südseite auf einer harten Schneeoberfläche zu liegen. Die Verbindung zwischen den Schichten der Schneedecke ist schlecht. Die bodennahe Altschneedecke besteht in höheren, schattigen Lagen aus kantigen Kristallen und ist somit schwach aufgebaut."
+    "comment": "Bis Freitagabend sind 10 bis 20 cm Neuschnee gefallen. Durch den starken bis stürmischen Wind sind frische Triebschneeansammlungen in fast allen Expositionen entstanden. Diese liegen meist auf einer lockeren Schicht von kantigen Kristallen, stellenweise auch Oberflächenreif. Die Verbindung zwischen den Schichten der Schneedecke ist schlecht. Den Übergang zum Altschnee bildet verbreitet eine Regen- oder Schmelzkruste."
    },
    "weatherForecast": {
-    "comment": "Am Heiligabend und in der Nacht auf den Christtag schneit es mäßig, zeitweise auch stark. Die Schneefallgrenze pendelt zwischen 800 und 1200 m und steigt am Freitag auf 1400 m an. Von den Nockbergen über die Murberge, den Seetaler Alpen bis zur Gleinalpe kommen 10 bis 20 cm zusammen, im Bereich der Turracher Höhe sind bis zu 30 cm möglich. Am Freitag wird der Niederschlag im Tagesverlauf nachlassen und im Laufe des Abends abklingen. Der Höhenwind weht stürmisch aus West bis Nordwest, in 2000 m Höhe hat es um -3 Grad, in 1500 m Höhe um 0 Grad."
+    "comment": "Am Abend schneit es noch leicht. Die Schneefallgrenze steigt gegen 1500 m. In der Nacht auf Samstag klingt der Niederschlag allmählich ab. Am Samstag setzt sich unter Hochdruckeinfluss trockenes Wetter durch. Die Wolken lockern am Vormittag auf. Die Sicht bessert sich tagsüber deutlich. Der Wind weht am Freitagabend noch stürmisch aus Nord bis Nordwest, lässt aber im Lauf der Nacht nach. Tagsüber liegen die Böen bei etwa 50 km/h. Die Temperatur steigt in 2000 m von -3 auf +1 Grad an."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-25"
+     "mainDate": "2026-12-26"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -178,51 +170,47 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Be aware of fresh drift snow and persistent weak layers!",
-      "comment": "Above the tree line, the avalanche risk is assessed as moderate (Level 2). Fresh snow and wind have led to the formation of fresh drifts in all aspects. These are unstable and can be easily triggered. The number of hazardous areas for snow slab avalanches increases rapidly with altitude. Caution is advised, particularly in gullies and hollows, as well as in areas where snow depth transitions from shallow to deep. Due to strong winds, hazardous areas are also present away from the ridges. On shaded north-facing slopes, snow slabs may also break through the weak old snow cover."
+      "highlights": "Be aware of drift snow and persistent weak layers!",
+      "comment": "Above the tree line, the avalanche risk is assessed as moderate (Level 2). Drift snow packs remain unstable and can be triggered by individual winter sports enthusiasts, resulting in snow slab avalanches. The number of areas at risk of snow slab avalanches increases rapidly with altitude. Caution is advised, particularly in gullies and hollows, as well as where the snow cover transitions from thin to deeper. On shaded north-facing slopes, snow slabs may also break through the weak old snow cover and reach medium size."
      },
      "snowpackStructure": {
-      "comment": "By Friday evening, 10 to 20 cm of fresh snow will have fallen, with up to 30 cm in the Turracher Höhe area. Strong to gale-force winds will cause fresh drifts to form on almost all aspects. These will mostly settle on a loose snow surface or, on the south-facing slopes, on a hard snow surface. The bond between the layers of the snowpack is poor. The old snowpack near the ground, in higher, shaded areas, consists of angular crystals and is therefore weakly bonded."
+      "comment": "Between 10 and 20 cm of fresh snow had fallen by Friday evening. Strong to gale-force winds have led to fresh drifts forming in almost all aspects. These are mostly lying on a loose layer of angular crystals, and in places also on surface hoar. The bond between the layers of the snowpack is poor. A rain or melt crust widely forms the transition to the old snow."
      },
      "weatherForecast": {
-      "comment": "On Christmas Eve and during the night leading into Christmas Day, there will be moderate snowfall, at times heavy. The snow line will fluctuate between 800 and 1,200 metres and rise to 1,400 metres on Friday. From the Nockberge Mountains via the Murberge and the Seetaler Alps to the Gleinalpe, 10 to 20 cm of snow is expected; in the Turracher Höhe area, up to 30 cm is possible. On Friday, the precipitation will ease off during the day and come to a halt in the course of the evening. The high-altitude wind will be stormy, blowing from the west to north-west; at an altitude of 2,000 metres, the temperature will be around -3 degrees, and at 1,500 metres around 0 degrees."
+      "comment": "There will still be light snowfall this evening. The snow line will rise to around 1,500 metres. Overnight into Saturday, the precipitation will gradually ease off. On Saturday, dry weather will prevail under the influence of high pressure. The clouds will clear in the morning. Visibility will improve significantly during the day. On Friday evening, the wind will still be blowing gale-force from the north to north-west, but will ease off during the night. During the day, gusts will be around 50 km/h. The temperature at 2,000 m will rise from -3 to +1 degrees."
      },
      "tendency": [
       {
-       "highlights": "On Saturday, the weather will become milder and there will be hardly any more rain. However, the snowdrifts will still be prone to collapse."
+       "highlights": "The warming temperatures may cause the snowpack to settle. On Sunday, conditions will therefore ease slightly; however, with the north-westerly wind picking up again, fresh drifts of snow that are prone to instability may form during the day."
       }
      ],
      "regions": {
       "AT-06-07-02": "Eastern Mur Mountains",
       "AT-06-18-02": "Eastern Gurktal Alps",
-      "AT-06-18-01": "Western Mur Mountains",
       "AT-06-17": "Seetaler Alps",
-      "AT-06-18-03": "Western Gurktal Alps",
       "AT-06-15-01": "Stub and Gleinalpe"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Occorre prestare attenzione alla neve fresca e agli strati deboli di lunga durata!",
-      "comment": "Al di sopra del limite del bosco, il pericolo di valanghe è valutato come moderato (livello 2). La neve fresca e il vento hanno dato origine a nuovi accumuli di neve trasportata dal vento su tutte le esposizioni. Questi sono instabili e possono essere facilmente innescati. I punti a rischio di valanghe da lastra di neve aumentano rapidamente con l’aumentare dell’altitudine. È necessaria particolare cautela soprattutto nei canaloni e nelle conche, nonché nei punti di transizione da una scarsa a un’abbondante quantità di neve. A causa del forte vento, sono presenti punti a rischio anche lontani dalle creste. Sui versanti nord in ombra, inoltre, i lastroni di neve possono lacerare il manto nevoso vecchio e debole."
+      "highlights": "Occorre prestare attenzione alla neve trasportata dal vento e agli strati fragili di lunga durata!",
+      "comment": "Al di sopra del limite del bosco, il pericolo di valanghe è valutato come moderato (livello 2). I pacchetti di neve accumulata sono ancora instabili e possono essere provocati da singoli praticanti di sport invernali sotto forma di valanghe a lastra. I punti a rischio di valanghe da lastra di neve aumentano rapidamente con l’aumentare dell’altitudine. Si raccomanda particolare cautela nei canaloni e nelle conche, nonché nei punti di transizione da zone con poca neve a zone con neve più abbondante. Sui versanti nord in ombra, inoltre, le lastre di neve possono lacerare il manto nevoso vecchio e debole, raggiungendo dimensioni medie."
      },
      "snowpackStructure": {
-      "comment": "Entro venerdì sera sono previsti da 10 a 20 cm di neve fresca, con accumuli fino a 30 cm nella zona della Turracher Höhe. A causa del vento forte o burrascoso, si formeranno nuovi accumuli di neve trasportata dal vento in quasi tutte le esposizioni. Questi si depositano per lo più su una superficie nevosa soffice o, sul versante sud, su una superficie nevosa compatta. L’adesione tra gli strati del manto nevoso è scarsa. Il manto di neve vecchia vicino al suolo, nelle zone più elevate e in ombra, è costituito da cristalli spigolosi ed è quindi di struttura fragile."
+      "comment": "Fino a venerdì sera sono caduti dai 10 ai 20 cm di neve fresca. A causa del vento forte, a tratti tempestoso, si sono formati nuovi accumuli di neve trasportata dal vento in quasi tutte le esposizioni. Questi si trovano per lo più su uno strato sciolto di cristalli spigolosi, in alcuni punti anche su brina superficiale. Il legame tra gli strati del manto nevoso è scarso. Il passaggio alla neve vecchia è costituito diffusamente da una crosta di pioggia o di fusione."
      },
      "weatherForecast": {
-      "comment": "La vigilia di Natale e nella notte tra la vigilia e il giorno di Natale nevicherà moderatamente, a tratti anche intensamente. Il limite delle nevicate oscillerà tra gli 800 e i 1200 m e venerdì salirà a 1400 m. Dai Nockberge ai Murberge, dalle Alpi del Seetal fino alla Gleinalpe si accumuleranno da 10 a 20 cm di neve; nella zona della Turracher Höhe sono possibili fino a 30 cm. Venerdì le precipitazioni diminuiranno nel corso della giornata per poi cessare nel corso della serata. Il vento in quota soffierà forte da ovest a nord-ovest; a 2000 m la temperatura sarà di circa -3 gradi, mentre a 1500 m sarà di circa 0 gradi."
+      "comment": "In serata continuerà a nevicare leggermente. Il limite delle nevicate salirà a circa 1500 m. Nella notte tra venerdì e sabato le precipitazioni diminuiranno gradualmente. Sabato, sotto l’influenza di un’alta pressione, prevarrà il tempo asciutto. Le nuvole si diraderanno in mattinata. La visibilità migliorerà notevolmente nel corso della giornata. Venerdì sera il vento soffia ancora impetuoso da nord a nord-ovest, ma si attenua nel corso della notte. Durante il giorno le raffiche raggiungono circa 50 km/h. A 2000 m la temperatura sale da -3 a +1 grado."
      },
      "tendency": [
       {
-       "highlights": "Sabato le temperature saranno più miti e le precipitazioni saranno quasi assenti. I cumuli di neve accumulata rimarranno tuttavia ancora instabili."
+       "highlights": "A causa del riscaldamento, il manto nevoso potrebbe assestarsi. Domenica si registrerà quindi un leggero miglioramento delle condizioni, ma con il vento da nord-ovest che riprenderà a soffiare nel corso della giornata potrebbero formarsi cumuli di neve fresca, soggetti a smottamenti."
       }
      ],
      "regions": {
       "AT-06-07-02": "Eastern Mur Mountains",
       "AT-06-18-02": "Eastern Gurktal Alps",
-      "AT-06-18-01": "Western Mur Mountains",
       "AT-06-17": "Alpi di Seetal",
-      "AT-06-18-03": "Western Gurktal Alps",
       "AT-06-15-01": "Stub- e Gleinalpe"
      }
     }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-24T23:16:40Z",
+ "generatedAt": "2026-12-25T18:42:00Z",
  "region": "CZ-04",
  "languages": [
   "cs"
@@ -18,26 +18,28 @@
    "regions": [
     "CZ"
    ],
-   "status": "out-of-season",
-   "languages": [],
+   "status": "ok",
+   "languages": [
+    "cs"
+   ],
    "documents": [
     {
      "language": "cs",
      "format": "hscr-json",
      "url": "https://www.horskasluzba.cz/cz/avalanche-json",
-     "status": "failed",
-     "error": "no bulletins in the document"
+     "status": "ok",
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "hscr-4545",
-   "publicationTime": "2026-12-24T06:28:00Z",
+   "bulletinID": "hscr-4548",
+   "publicationTime": "2026-12-25T06:43:00Z",
    "validTime": {
-    "startTime": "2026-12-24T06:28:00Z",
-    "endTime": "2026-12-25T06:28:00Z"
+    "startTime": "2026-12-25T06:43:00Z",
+    "endTime": "2026-12-26T06:43:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -52,7 +54,7 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Na hřebenech Krkonoš leží 60 až 100 cm sněhu, více sněhu je uloženo na závětrných svazích (SV,V, JV, J, JZ) a žlabech.\nPo oteplení a dešti se na hřebenech hor se ochladilo, čímž vznikla na povrchu ledová krusta, na kterou napadlo za posledních 24h cca 8cm nového sněhu v kombinaci s JZ větrem. Více sněhu je uloženo na závětrných svazích (S, SV, V, JV), žlabech a odtrhových zónách.\nBěhem dne budou srážky sněhové v kombinaci s JZ větrem. V polohách nad pásmem lesa se mohou tvořit desky z navátého sněhu.\nV polohách pod 1000m n. m. budou srážky přecházet ve smíšené až dešťové. Zde se mohou vyskytnout laviny z mokrého sněhu.\nUvolnění lavin je obecně možné jen při velkém dodatečném zatížení a to jen ojediněle ve velmi strmých až extrémních svazích. Možné jsou pouze malé a střední laviny.\n\nTendence lavinového nebezpečí je stoupající."
+    "comment": "Na hřebenech Krkonoš leží 60 až 100 cm sněhu, více sněhu je uloženo na závětrných svazích (SV,V, JV, J, JZ) a žlabech.\nPo oteplení a dešti se na hřebenech hor se ochladilo, čímž vznikla na povrchu ledová krusta, na kterou napadlo za posledních 48h cca 30cm nového sněhu v kombinaci zpočátku JZ později SZvětrem. Více sněhu je uloženo na závětrných svazích (S, SV, V, JV, J), žlabech a odtrhových zónách. V polohách pod 1000m n. m. byly srážky smíšené až dešťové, zde je sněhová pokrývka vlhá až podmáčená.\nBěhem dne budou srážky ustávat. Vát bude silný SZ vítr.\nV polohách nad pásmem lesa se mohou tvořit desky z navátého sněhu.\nV polohách pod 1000m n. m. budou se mohou vyskytnout laviny z mokrého sněhu.\nUvolnění lavin je obecně možné jen při velkém dodatečném zatížení a to jen ojediněle ve velmi strmých až extrémních svazích. Možné jsou pouze malé a střední laviny.\n\nTendence lavinového nebezpečí je stoupající."
    },
    "lang": "cs",
    "source": {
@@ -63,8 +65,7 @@
    },
    "customData": {
     "RIKI": {
-     "sourceID": "cz-hs-cr",
-     "stale": true
+     "sourceID": "cz-hs-cr"
     }
    }
   }
