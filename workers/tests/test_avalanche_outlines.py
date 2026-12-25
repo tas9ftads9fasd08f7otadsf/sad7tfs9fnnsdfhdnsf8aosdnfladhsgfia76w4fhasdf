@@ -130,8 +130,11 @@ class Rated(unittest.TestCase):
                 regions.naturvardsverket(bad)
 
     def test_every_rated_region_has_a_source_or_a_reason(self):
-        # 801 none is left without an outline and without a word why
-        for rid in self.RATED:
+        # 804 the last run's regions with no outline then: each is read now, or says why not
+        with open(os.path.join(FIXTURES, "avalanche", "rated-regions.json"), encoding="utf-8") as f:
+            run = json.load(f)
+        self.assertLessEqual(set(run["unoutlined"]), set(run["rated"]))
+        for rid in run["unoutlined"] + list(self.RATED):
             with self.subTest(rid):
                 sourced = regions.EAWS_MEMBER.search(f"/public/outline/{rid}_outline.geojson.json")
                 swedish = rid.startswith("SE-") and int(rid[3:]) in regions.SE_AREAS
