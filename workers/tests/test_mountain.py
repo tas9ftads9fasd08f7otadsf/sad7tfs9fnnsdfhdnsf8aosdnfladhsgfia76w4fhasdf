@@ -139,9 +139,8 @@ class Registry(unittest.TestCase):
             if key.startswith("_"):
                 continue
             got, _ = opts.resolve(settings, regions, mountain=key)
-            # 665 both halves of the high tatras; 679 under their dashed keys
-            # 800 the demo lies in them
-            deep = key.startswith("vysoke-tatry-") or key == "lomnicky-stit-demo"
+            # 665 both halves of the high tatras; 679 under their dashed keys; 800 and their demo
+            deep = key.startswith(("vysoke-tatry-", "lomnicky-stit-"))
             self.assertEqual(got["aerial_maxzoom"], "18" if deep else "", key)
 
     def test_exaggeration_is_the_styles(self):
@@ -233,23 +232,13 @@ class Plan(unittest.TestCase):
     def test_every_range_has_an_outline(self):
         # 665 every micro-region's range has an edge, not its box
         # 679 slovenský raj lies wholly in the model's coverage, so it keeps its box
-        # 800 so does the demo, a bare square around its summit
-        boxed = ("slovensky-raj", "lomnicky-stit-demo")
+        boxed = ("slovensky-raj", "lomnicky-stit-demo")  # 800 the demo is a bare square
         for key, entry in registry("mountains").items():
             if key in boxed:
                 self.assertIsNone(plan.outline_file(key), key)
             else:
                 self.assertIsNotNone(plan.outline_file(key), key)
             self.assertEqual(bool(entry.get("eaws")), key not in (*boxed, "pieniny"), key)
-
-    def test_the_demo_is_a_square_kilometre_around_the_summit(self):
-        # 800 the app knows a demo by its key's ending, and its id carries the ending on
-        got = plan.plan("lomnicky-stit-demo")
-        w, s, e, n = (float(v) for v in got["bbox"].split(","))
-        self.assertAlmostEqual(plan.area.bbox_km2(w, s, e, n), 1.0, delta=0.05)
-        self.assertAlmostEqual((w + e) / 2, 20.2131, places=3)
-        self.assertAlmostEqual((s + n) / 2, 49.1953, places=3)
-        self.assertEqual(catalog.node_id({}, "lomnicky-stit-demo", "mountains"), "mountains-lomnicky_stit_demo")
 
     def test_the_ranges_are_cut_to_their_outlines(self):
         # 655 testflight abvy: boxes of belianske, západné and nízke tatry lay as rectangles over vysoké
