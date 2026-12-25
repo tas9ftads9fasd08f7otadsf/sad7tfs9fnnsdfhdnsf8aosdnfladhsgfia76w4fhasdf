@@ -180,8 +180,9 @@ class Pool(unittest.TestCase):
         ):
             pool(account("a")).delete("F")
 
+    @mock.patch.dict("os.environ", {"GITHUB_ACTIONS": ""})
     def test_report(self):
-        # 720 the log says per account what it sent today and what it may still take
+        # 720, 796 the log says per account what it sent today and what it may still take
         lines = pool(account("a", uploaded=20 * GB, free=50 * GB)).report()
         self.assertEqual(lines, ["a@example.com: 20 GB uploaded in 24 h, 50 GB free, room 50 GB"])
 

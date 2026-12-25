@@ -640,7 +640,7 @@ def main():
     fid = folder_id(args.folder)
     who = auth.whoami(creds)
     print(f"Drive read mode: {auth.describe(creds)}")
-    print(f"  account  {who.get('emailAddress', '?')} ({who.get('displayName', '?')})")
+    print(f"  account  {auth.person(who, auth.account_name(creds))}")
     print(f"  details  from {creds.source}")
     print(f"  folder   {fid}")
 
@@ -652,7 +652,7 @@ def main():
         print(
             f"::error::Folder {fid} has not one downloadable file "
             f"({len(skipped)} items skipped, see above). Does account "
-            f"{who.get('emailAddress', '?')} see it? The folder must be "
+            f"{auth.account_name(creds, who.get('emailAddress'))} see it? The folder must be "
             f'shared at least "anyone with the link – viewer".'
         )
         return 1

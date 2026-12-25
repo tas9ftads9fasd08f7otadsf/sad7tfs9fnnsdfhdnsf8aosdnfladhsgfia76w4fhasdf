@@ -158,8 +158,7 @@ def plan(kids, countries):
 def migrate(creds, countries, dry_run=False):
     """Old layout → new; 0 = done or nothing to do, 1 = stopped, nothing changed."""
     root = info(creds, ROOT_ID)
-    owner = ", ".join(o.get("emailAddress", "?") for o in root.get("owners") or [])
-    log(f'Root: "{root.get("name")}" ({ROOT_ID}), owner {owner or "?"}')
+    log(f'Root: "{root.get("name")}" ({ROOT_ID}), owner {auth.owners_of(root)}')
     kids = folder.ids_in(creds, ROOT_ID)
     moves, unknown = plan(kids, countries)
     if unknown:
