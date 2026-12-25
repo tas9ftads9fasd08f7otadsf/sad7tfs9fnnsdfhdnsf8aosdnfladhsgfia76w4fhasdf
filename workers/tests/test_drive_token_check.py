@@ -1,4 +1,6 @@
+import contextlib
 import datetime
+import io
 import os
 import tempfile
 import unittest
@@ -46,27 +48,27 @@ class Age(unittest.TestCase):
 class Verdict(unittest.TestCase):
     def test_refused_is_red_and_says_how_to_renew(self):
         # 795 a refused token names the account to pick in the sign-in workflow
-        bad, line = check.verdict("DRIVE_REFRESH_2", "", "expired", None, 7)
+        bad, line = check.verdict("DRIVE_REFRESH_2", "expired", None, 7)
         self.assertTrue(bad)
         self.assertIn("Second uploading account (DRIVE_REFRESH_2)", line)
 
     def test_two_days_before_the_end_is_red(self):
         # 795 at day 5 of 7 the run turns red, before it there is time
-        self.assertEqual(check.verdict("DRIVE_REFRESH", "a", "", 4.9, 7)[0], False)
-        bad, line = check.verdict("DRIVE_REFRESH", "a", "", 5.0, 7)
+        self.assertEqual(check.verdict("DRIVE_REFRESH", "", 4.9, 7)[0], False)
+        bad, line = check.verdict("DRIVE_REFRESH", "", 5.0, 7)
         self.assertTrue(bad)
         self.assertIn("ends it in 2.0 days", line)
 
     def test_a_published_app_counts_only_refusals(self):
         # 795 with days at 0 an old token is fine as long as google takes it
         self.assertEqual(
-            check.verdict("DRIVE_REFRESH", "a", "", 40.0, 0),
-            (False, "✅ DRIVE_REFRESH: a signs in, signed in 40.0 days ago."),
+            check.verdict("DRIVE_REFRESH", "", 40.0, 0),
+            (False, "✅ DRIVE_REFRESH signs in, signed in 40.0 days ago."),
         )
 
     def test_an_undated_token_is_not_red(self):
         # 795 a token nothing dates is only reported
-        bad, line = check.verdict("DRIVE_REFRESH_2", "b", "", None, 7)
+        bad, line = check.verdict("DRIVE_REFRESH_2", "", None, 7)
         self.assertFalse(bad)
         self.assertIn("not known", line)
 
@@ -94,6 +96,32 @@ class Check(unittest.TestCase):
         ):
             self.assertEqual(check.main([]), 0)
             self.assertIn("## Drive sign-ins", summary.read())
+
+    def test_no_address_reaches_the_log_or_the_summary(self):
+        # 795 the repository's logs are public: only the slot is named, also when google's error names the account
+        def refusing(creds):
+            if creds.refresh_token == "dead":
+                raise AuthError("Google refused b@example.com (user%40example.com is <c@example.com>). More.")
+            return whoami(creds)
+
+        def unlisted(creds, parent, name):
+            raise AuthError("d@example.com may not list this.")
+
+        said = io.StringIO()
+        env = {**ENV, "DRIVE_REFRESH_2": "dead", "DRIVE_REFRESH_3": "three"}
+        with (
+            tempfile.NamedTemporaryFile("r", suffix=".md") as summary,
+            mock.patch.dict(os.environ, {**env, "GITHUB_STEP_SUMMARY": summary.name}, clear=True),
+            mock.patch.object(check.tokens.folder, "find_folder", unlisted),
+            mock.patch.object(check.auth, "whoami", refusing),
+            contextlib.redirect_stdout(said),
+        ):
+            self.assertEqual(check.main([]), 1)
+            told = said.getvalue() + summary.read()
+        for slot in ("DRIVE_REFRESH ", "DRIVE_REFRESH_2:", "DRIVE_REFRESH_3 ", "can't be listed"):
+            self.assertIn(slot, told)
+        self.assertNotIn("@", told)
+        self.assertNotIn("example.com", told)
 
     def test_no_sign_in(self):
         # 795 without the main account there is nothing to check

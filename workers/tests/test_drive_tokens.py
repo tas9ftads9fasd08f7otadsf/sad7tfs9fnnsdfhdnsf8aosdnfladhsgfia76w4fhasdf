@@ -1,5 +1,8 @@
+import contextlib
+import io
 import json
 import os
+import tempfile
 import unittest
 from unittest import mock
 
@@ -158,6 +161,25 @@ class Cli(unittest.TestCase):
         # 722 without the main account there is no Drive to keep the token on
         with mock.patch.dict(os.environ, {}, clear=True), self.assertRaises(SystemExit):
             tokens.main(["--put", "--slot=DRIVE_REFRESH_2", "--token-file=/nonexistent"])
+
+    def test_no_address_in_the_log(self):
+        # 795 the public log names the slot; the address stays in the note on the private drive
+        for args, slot in ((["--mark"], "DRIVE_REFRESH"), (["--put"], "DRIVE_REFRESH_2")):
+            said = io.StringIO()
+            with (
+                self.subTest(args),
+                Drive() as drive,
+                tempfile.NamedTemporaryFile("w") as token,
+                mock.patch.dict(os.environ, ENV, clear=True),
+                mock.patch.object(tokens.auth, "whoami", return_value={"emailAddress": "a@example.com"}),
+                contextlib.redirect_stdout(said),
+            ):
+                token.write("tok")
+                token.flush()
+                self.assertEqual(tokens.main([*args, f"--slot={slot}", f"--token-file={token.name}"]), 0)
+                self.assertEqual(drive.uploaded[0][2]["account"], "a@example.com")
+            self.assertIn(slot, said.getvalue())
+            self.assertNotIn("@", said.getvalue())
 
     def test_only_extra_slots(self):
         # 722 795 the main slot can't be put, and only the main slot is marked

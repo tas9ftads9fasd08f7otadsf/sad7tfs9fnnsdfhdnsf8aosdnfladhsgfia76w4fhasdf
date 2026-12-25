@@ -65,18 +65,18 @@ def age_of(slot, where, dates, now):
     return (now - when).total_seconds() / 86400
 
 
-def verdict(slot, who, error, age, days):
+def verdict(slot, error, age, days):
     """`(bad, line)` for one sign-in; bad when Google refuses it or its end is near."""
     sign_in = f"sign it in again with Maintenance · Drive sign-in, account “{ACCOUNT[slot]}”"
     if error:
         return True, f"❌ {slot}: Google refuses it ({error}); {sign_in}."
     if age is None:
-        return False, f"✅ {slot}: {who} signs in; when it signed in is not known."
-    told = f"{who} signs in, signed in {age:.1f} days ago"
+        return False, f"✅ {slot} signs in; when it signed in is not known."
+    told = f"{slot} signs in, signed in {age:.1f} days ago"
     if days and age >= days - LEFT:
-        return True, f"⚠️ {slot}: {told}, so Google ends it in {max(days - age, 0):.1f} days; {sign_in}."
+        return True, f"⚠️ {told}, so Google ends it in {max(days - age, 0):.1f} days; {sign_in}."
     left = f", {days - age:.1f} days left" if days else ""
-    return False, f"✅ {slot}: {told}{left}."
+    return False, f"✅ {told}{left}."
 
 
 def check(found, dates, days, now, log=print, whoami=None):
@@ -84,12 +84,13 @@ def check(found, dates, days, now, log=print, whoami=None):
     whoami, bad = whoami or auth.whoami, 0
     for slot, creds, where in found:
         try:
-            who, error = whoami(creds).get("emailAddress") or "?", ""
+            whoami(creds)
+            error = ""
         except auth.AuthError as exc:
-            who, error = "", str(exc).split(". ")[0]
-        failed, line = verdict(slot, who, error, age_of(slot, where, dates, now), days)
+            error = str(exc).split(". ")[0]
+        failed, line = verdict(slot, error, age_of(slot, where, dates, now), days)
         bad += failed
-        log(line)
+        log(tokens.no_address(line))
     return 1 if bad else 0
 
 
@@ -123,4 +124,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except auth.AuthError as exc:
+        print(tokens.no_address(f"::error::{exc}"))
+        sys.exit(1)

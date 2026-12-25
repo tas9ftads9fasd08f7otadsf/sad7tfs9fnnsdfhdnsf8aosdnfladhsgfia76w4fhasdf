@@ -8,6 +8,7 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,15 @@ SLOTS = ("DRIVE_REFRESH_2", "DRIVE_REFRESH_3")
 FOLDER = "Riki Maps sign-ins (encrypted, keep private)"
 # the client secret is the key: a token is useless without it anyway
 OPENSSL = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-a", "-A", "-pass", "env:TOKEN_KEY"]
+
+
+# a public repository's log is public too, so no account's address may reach it
+ADDRESS = re.compile(r"[^\s\"'<>()]+(?:@|%40)[^\s\"'<>()]+")
+
+
+def no_address(text):
+    """The text with every e-mail address taken out."""
+    return ADDRESS.sub("[address]", str(text))
 
 
 def _openssl(extra, data, key):
@@ -94,7 +104,7 @@ def signed_in(creds, log=print):
     try:
         fid = folder.find_folder(creds, "root", FOLDER)
     except auth.AuthError as exc:
-        log(f"::warning::The stored sign-ins can't be listed: {exc}")
+        log(no_address(f"::warning::The stored sign-ins can't be listed: {exc}"))
         return {}
     found = {}
     for slot in (MAIN, *SLOTS) if fid else ():
@@ -108,7 +118,7 @@ def stored(creds, key, log=print):
     try:
         fid = folder.find_folder(creds, "root", FOLDER)
     except auth.AuthError as exc:
-        log(f"::warning::The stored sign-ins can't be listed: {exc}")
+        log(no_address(f"::warning::The stored sign-ins can't be listed: {exc}"))
         return {}
     found = {}
     for slot in SLOTS if fid else ():
@@ -117,7 +127,7 @@ def stored(creds, key, log=print):
                 data = auth.api_get(creds, f"/drive/v3/files/{urllib.parse.quote(f['id'])}?alt=media")
                 found[slot] = unseal(data.get("sealed") or "", key)
             except auth.AuthError as exc:
-                log(f"::warning::{slot} on Drive can't be read: {exc} Sign that account in again.")
+                log(no_address(f"::warning::{slot} on Drive can't be read: {exc} Sign that account in again."))
     return found
 
 
@@ -150,15 +160,14 @@ def main(argv=None):
             fresh = auth.Credentials(client_id, secret, f.read().strip(), MAIN)
         who = auth.whoami(fresh).get("emailAddress") or "?"
         mark(fresh, MAIN, who)
-        print(f'{who} signed in as {MAIN}; the date is noted in "{FOLDER}" ✓')
+        print(f'{MAIN} signed in; the date is noted in "{FOLDER}" ✓')
         return 0
     with open(args.token_file) as f:
         token = f.read().strip()
     client_id, secret, _ = auth.client_from_env()
     who = auth.whoami(auth.Credentials(client_id, secret, token, args.slot)).get("emailAddress") or "?"
     put(main_creds, args.slot, token, key, who)
-    owner = auth.whoami(main_creds).get("emailAddress") or "?"
-    print(f'{who} is kept as {args.slot}, encrypted, in "{FOLDER}" on {owner}\'s Drive ✓')
+    print(f'{args.slot} is kept, encrypted, in "{FOLDER}" on the main account\'s Drive ✓')
     return 0
 
 
@@ -166,5 +175,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except auth.AuthError as exc:
-        print(f"::error::{exc}")
+        print(no_address(f"::error::{exc}"))
         sys.exit(1)
