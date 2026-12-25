@@ -1189,6 +1189,10 @@ EAWS id (`eaws`) je údaj vedľa kľúča, nikdy kľúč; pohorie, ktoré EAWS n
 | `grodner-dolomiten` | IT-32-BZ-18-02 Grödner Dolomiten, aj Alta Badia (Taliansko) |
 | `slovensky-raj` | – (okraj je bbox v pokrytí modelu) |
 | `pieniny` | – (okraj je bbox v pokrytí modelu) |
+| `lomnicky-stit-demo` | – (ukážka: 1 km² okolo Lomnického štítu) |
+
+Kľúč s koncovkou `-demo` je malá ukážka: appka ju ponúka len v režime ladenia a sama ju
+stiahne každému, koho mapa ju má v pokrytí (`coverage.regions`).
 
 Belianske Tatry ležia v SK-01, a tak nie sú pohorím. Výrezy (`areas`) ostávajú
 podčiarkovníkové (`vysoke_tatry_zapad`): sú to názvy výrezov, nie kľúče pohorí, a berú
