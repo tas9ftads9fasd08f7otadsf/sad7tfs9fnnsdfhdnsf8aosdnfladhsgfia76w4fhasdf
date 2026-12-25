@@ -39,9 +39,28 @@ FIRST = "2000-01-01"
 DIGITS = 6
 # one request for the whole folder: GitLab limits file by file after about thirty
 EAWS_ARCHIVE = (
-    "https://gitlab.com/eaws/eaws-regions/-/archive/master/eaws-regions-master.tar.gz?path=public/micro-regions"
+    "https://gitlab.com/eaws/eaws-regions/-/archive/master/eaws-regions-master.tar.gz?path=public"
 )
-EAWS_MEMBER = re.compile(r"/public/micro-regions/[^/]+_micro-regions\.geojson\.json$")
+# meteomont rates whole italian regions, which eaws draws beside its micro regions, not among them
+EAWS_MEMBER = re.compile(
+    r"/public/(?:micro-regions/[^/]+_micro-regions|outline/IT-(?:42|45|52|65|77)_outline)\.geojson\.json$"
+)
+# swedish areas eaws has not drawn yet, taken from the service that rates them
+SE_AREAS = {24}
+SE_PUBLISHED = (
+    "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0"
+    "&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json"
+    "&srsName=EPSG:4326&viewparams=lang:sv;"
+)
+# rated, with no official outline to read: never draw or guess a border
+MISSING = {
+    "CZ-07": "eaws has no beskydy and the czech mountain rescue publishes no border",
+    "IS-EY": "neither eaws nor the icelandic met office publishes its border",
+    **{
+        f"US-CAIC-{zone}": "colorado draws its zones with each forecast, the weekly run is too late"
+        for zone in (2628, 2702, 2738, 2742, 2750)
+    },
+}
 # degrees, about 20 m: the app thins to that anyway
 TOLERANCE = 0.0002
 # metres past its border on every side, so a slope on the border falls in both regions
@@ -131,11 +150,29 @@ def avalanche_canada(data):
     return found
 
 
+def naturvardsverket(data):
+    """The Swedish areas of SE_AREAS from the published forecasts' own polygons."""
+    root = json.loads(data)
+    if not isinstance(root, dict) or not isinstance(root.get("features"), list):
+        raise RegionsError("not a FeatureCollection")
+    found = {}
+    for feature in root["features"]:
+        props = feature.get("properties") if isinstance(feature, dict) else None
+        area = props.get("area_id") if isinstance(props, dict) else None
+        geometry = multipolygon(feature.get("geometry")) if area in SE_AREAS else None
+        if geometry:
+            found[f"SE-{area:02d}"] = geometry
+    if not found:
+        raise RegionsError("none of the areas with a polygon")
+    return found
+
+
 OUTLINES = {
     "GE": {"url": "https://avalanche.ge/api/v1/regions", "read": avalanche_ge},
     "US": {"url": "https://api.avalanche.org/v2/public/products/map-layer", "read": avalanche_org},
     "NZ": {"url": "https://www.avalanche.net.nz/api/region", "read": avalanche_net_nz},
     "CA": {"url": AVCAN_SUBREGIONS, "read": avalanche_canada},
+    "SE": {"url": SE_PUBLISHED, "read": naturvardsverket},
 }
 
 
