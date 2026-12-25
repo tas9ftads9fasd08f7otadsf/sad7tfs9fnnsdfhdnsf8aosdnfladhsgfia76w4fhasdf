@@ -86,6 +86,51 @@ class Archive(unittest.TestCase):
                 regions.eaws_features(data)
 
 
+class Rated(unittest.TestCase):
+    # 801 regions rated on 2026-12-25 that no outline held
+    RATED = ("CZ-07", "IS-EY", "IT-42", "IT-45", "IT-52", "IT-65", "IT-77", "SE-24") + tuple(
+        f"US-CAIC-{zone}" for zone in (2628, 2702, 2738, 2742, 2750)
+    )
+
+    def test_italian_regions_are_read_from_eaws_outlines(self):
+        # 801 meteomont's five regions had no outline, so the app could not place its bulletin
+        def outline(rid):
+            drawn = {"type": "Feature", "properties": {"id": rid, "aws": []}, "geometry": square(10)}
+            return json.dumps({"type": "FeatureCollection", "features": [drawn]}).encode()
+
+        out = io.BytesIO()
+        with tarfile.open(fileobj=out, mode="w:gz") as tar:
+            names = [f"outline/{rid}_outline" for rid in ("IT-42", "IT-77", "IT-21", "CZ")]
+            for name in names:
+                data = outline(name.split("/")[1].removesuffix("_outline"))
+                info = tarfile.TarInfo(f"eaws-regions-master-public/public/{name}.geojson.json")
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        found = [f["properties"]["id"] for f in regions.eaws_features(out.getvalue())]
+        self.assertEqual(found, ["IT-42", "IT-77"])
+
+    def test_swedish_area_is_read_from_its_service(self):
+        # 801 area 24 is rated and eaws has not drawn it
+        ring = [[13.9, 63.9], [14.1, 63.9], [14.1, 64.0], [13.9, 63.9]]
+        features = [
+            {"properties": {"area_id": area}, "geometry": {"type": "Polygon", "coordinates": [ring]}}
+            for area in (1, 24)
+        ]
+        found = regions.naturvardsverket(json.dumps({"features": features}).encode())
+        self.assertEqual(list(found), ["SE-24"])
+        for bad in (b"[]", b"{}", json.dumps({"features": features[:1] + [None]}).encode()):
+            with self.subTest(bad[:20]), self.assertRaises(regions.RegionsError):
+                regions.naturvardsverket(bad)
+
+    def test_every_rated_region_has_a_source_or_a_reason(self):
+        # 801 none is left without an outline and without a word why
+        for rid in self.RATED:
+            with self.subTest(rid):
+                sourced = regions.EAWS_MEMBER.search(f"/public/outline/{rid}_outline.geojson.json")
+                swedish = rid.startswith("SE-") and int(rid[3:]) in regions.SE_AREAS
+                self.assertNotEqual(bool(sourced or swedish), rid in regions.MISSING)
+
+
 class Merging(unittest.TestCase):
     def test_own_outline_beats_eaws(self):
         # 757 the service's drawing replaces every EAWS feature of that id, with a warning
