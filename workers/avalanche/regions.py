@@ -13,6 +13,9 @@ each service in OUTLINES
   → avalanche/<continent>/regions.geojson.json and avalanche/index.json, for continents
     with a bulletin service; one losing over 10 % of its regions is left as it was
 
+--zones=…: the daily run, from the map layer collect.py has just read its bulletins from
+  → colorado's zones, drawn anew with each forecast, into the US file and north-america
+
 python3 workers/avalanche/regions.py [--continents] [--out=…] [--avalanche=…] [--today=YYYY-MM-DD]
 """
 
@@ -50,14 +53,14 @@ SE_PUBLISHED = (
     "&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json"
     "&srsName=EPSG:4326&viewparams=lang:sv;"
 )
+# colorado numbers its zones anew with each forecast, so the weekly run never has them
+ZONES = "US-CAIC-"
+# days an ended zone is kept for a bulletin still in a phone, lest the file grow by ten a day
+ZONE_DAYS = 7
 # rated, with no official outline to read: never draw or guess a border
 MISSING = {
     "CZ-07": "eaws has no beskydy and the czech mountain rescue publishes no border",
     "IS-EY": "neither eaws nor the icelandic met office publishes its border",
-    **{
-        f"US-CAIC-{zone}": "colorado draws its zones with each forecast, the weekly run is too late"
-        for zone in (2628, 2702, 2738, 2742, 2750)
-    },
 }
 # degrees, about 20 m: the app thins to that anyway
 TOLERANCE = 0.0002
@@ -485,6 +488,40 @@ def summary(rows):
     return "\n".join(lines)
 
 
+def zoned(features, drawn, today):
+    """The file's features with today's zones, other centres' outlines as they were."""
+    mine = [f for f in features if f["properties"]["id"].startswith(ZONES)]
+    others = [f for f in features if not f["properties"]["id"].startswith(ZONES)]
+    cut = (datetime.date.fromisoformat(today) - datetime.timedelta(days=ZONE_DAYS)).isoformat()
+    held = merged(mine, {rid: g for rid, g in drawn.items() if rid.startswith(ZONES)}, today)
+    kept = [f for f in held if not f["properties"]["end_date"] or f["properties"]["end_date"] >= cut]
+    return sorted(others + kept, key=lambda f: (f["properties"]["id"], f["properties"]["start_date"]))
+
+
+def zones_run(config, args):
+    """0 once the US file and north-america hold the zones of the given map layer."""
+    try:
+        with open(args.zones, "rb") as f:
+            drawn = avalanche_org(f.read())
+        if not any(rid.startswith(ZONES) for rid in drawn):
+            log("avalanche zones: none drawn today, the files are left as they were")
+            return 0
+        path = path_of(args.out, "US")
+        text = dumps(zoned(existing(path), drawn, args.today))
+        if not write_if_changed(path, text):
+            return 0
+        # no eaws outline lies there, so the services' own files are the whole continent
+        services = served(config["sources"])
+        found = by_continent([p for p in map(published, recent(own_features(args.out), args.today)) if p])
+        write_if_changed(continent_file(args.avalanche, "north-america"), dumps(found.get("north-america", [])))
+        now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        write_index(args.avalanche, services, args.today, now)
+    except (OSError, ValueError, RegionsError, UnknownCountry) as exc:
+        log(f"::warning::avalanche zones: {str(exc)[:300]}")
+        return 1
+    return 0
+
+
 def continents_run(config, fetch, args):
     """0 when every continent was written; an unreadable source or unknown country writes none."""
     try:
@@ -506,12 +543,15 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--out", default=os.path.join(_ROOT, "avalanche-regions"))
     p.add_argument("--continents", action="store_true")
+    p.add_argument("--zones", help="the NAC map layer collect.py kept")
     p.add_argument("--avalanche", default=os.path.join(_ROOT, "avalanche"))
     p.add_argument("--today", default=datetime.datetime.now(datetime.timezone.utc).date().isoformat())
     p.add_argument("--config", default=os.path.join(_ROOT, "config", "avalanche-bulletins.json"))
     args = p.parse_args(argv)
     with open(args.config, encoding="utf-8") as f:
         config = json.load(f)
+    if args.zones:
+        return zones_run(config, args)
     fetch = Fetcher(config.get("settings", {}))
     changed = [file for file, service in OUTLINES.items() if update(file, service, args.out, fetch, args.today)]
     log(f"{len(changed)} of {len(OUTLINES)} outline files changed")
