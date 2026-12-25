@@ -21,6 +21,7 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -95,7 +96,7 @@ class Credentials:
 
     # safe to print to a log
     def __repr__(self):
-        return f"<Credentials {self.email or 'unknown account'} from {self.source}>"
+        return f"<Credentials {account_name(self) if self.email else 'unknown account'} from {self.source}>"
 
     def token(self):
         """A valid access token; renewed when running out."""
@@ -330,6 +331,33 @@ def whoami(creds):
     return user
 
 
+def in_github_run():
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def shown(text, instead):
+    """`text` naming a person or an account, or `instead` in a GitHub run."""
+    # a run's log is as public as its repository
+    return instead if in_github_run() else (text or "?")
+
+
+def account_name(creds, address=None):
+    """The account's address; in a GitHub run its slot, or "the main account"."""
+    slot = re.search(r"\bDRIVE_REFRESH_\d+\b", str(getattr(creds, "source", "")))
+    return shown(address or getattr(creds, "email", None), slot.group(0) if slot else "the main account")
+
+
+def person(user, instead):
+    """`address (name)` of a Drive user, or `instead` in a GitHub run."""
+    return shown(f"{user.get('emailAddress') or '?'} ({user.get('displayName') or '?'})", instead)
+
+
+def owners_of(info):
+    """A file's owners; a GitHub run says only that they aren't shown."""
+    names = ", ".join(o.get("emailAddress", "?") for o in info.get("owners") or [])
+    return shown(names or "unknown", "not shown here")
+
+
 FILE_FIELDS = "id,name,size,mimeType,ownedByMe,owners(emailAddress),capabilities(canDownload)"
 
 
@@ -343,7 +371,7 @@ def describe(creds):
     """A short description of the mode for the log – one sentence, token or not."""
     if creds is None:
         return "public link (not signed in) – a daily per-file download limit applies, shared with all clients"
-    return f"signed in as {creds.email or 'the owner (account unknown)'}"
+    return f"signed in as {account_name(creds) if creds.email else 'the owner (account unknown)'}"
 
 
 def scope_of(name):
@@ -484,7 +512,7 @@ def do_login(args):
     data = exchange(client_id, client_secret, code, redirect_uri)
     creds = Credentials(client_id, client_secret, data["refresh_token"], "sign-in")
     user = whoami(creds)
-    print(f"\nSigned in as {user.get('emailAddress')} ({user.get('displayName')}).")
+    print(f"\nSigned in as {person(user, 'the account you chose')}.")
     print("\nPut THIS into the secret GDRIVE_CREDENTIALS (Settings → Secrets and variables → Actions):\n")
     print(
         json.dumps(
@@ -493,7 +521,7 @@ def do_login(args):
     )
     print(
         '\nThen check it with a `Data · DMR 5.0` run in "probe only" mode – '
-        'the step "Drive sign-in" prints which account the run reads with.'
+        'the step "Drive sign-in" says whether the run is signed in.'
     )
     return 0
 
@@ -511,7 +539,7 @@ def do_check(args):
         return 0
     user = whoami(creds)
     print(f"Drive read mode: {describe(creds)}")
-    print(f"  account {user.get('emailAddress')} ({user.get('displayName')})")
+    print(f"  account {person(user, account_name(creds))}")
     print(f"  details from {creds.source}")
     # the scope belongs to every "who am I": readonly looks the same until something saves
     write = can_write(creds)
@@ -535,7 +563,7 @@ def do_check(args):
             continue
         size = int(info.get("size") or 0)
         owned = bool(info.get("ownedByMe"))
-        owner = ", ".join(o.get("emailAddress", "?") for o in info.get("owners") or []) or "unknown"
+        owner = owners_of(info)
         print(
             f"  {info.get('name', file_id)}: {size / 2**30:.2f} GiB, "
             f"owner {owner}" + (" – this account ✓" if owned else " – NOT this account")
@@ -593,7 +621,7 @@ def main():
                 print("::error::--exchange needs --out: the token isn't printed, so it doesn't end in the run's log.")
                 return 2
             creds, user = exchange_to_file(args.code, redirect_uri, args.out)
-            print(f"Signed in as {user.get('emailAddress')} ({user.get('displayName')}).")
+            print(f"Signed in as {person(user, 'the account you chose')}.")
             print(f"The refresh token is in {args.out} – nowhere else, never printed.")
             return 0
         if args.login:

@@ -647,8 +647,9 @@ class Check(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(any(raw.source_or_die("austria").base in p for p in paths))
 
+    @mock.patch.dict("os.environ", {"GITHUB_ACTIONS": ""})
     def test_folder_unseen(self):
-        # 683 a folder the account can't open fails naming the account to share it with
+        # 683, 796 a folder the account can't open fails naming the account to share it with
         code, out, _ = self.run_check(self.ABOUT, raw.auth.AuthError("HTTP 404"))
         self.assertEqual(code, 1)
         self.assertIn("owner@example.com as editor", out)

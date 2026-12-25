@@ -568,7 +568,7 @@ def do_check(args):
     creds = creds_or_die("checking access")
     who = auth.whoami(creds)
     print(f"Cache on Google Drive, folder {FOLDER_ID}")
-    print(f"  account {who.get('emailAddress', '?')} (details from {creds.source})")
+    print(f"  account {auth.account_name(creds, who.get('emailAddress'))} (details from {creds.source})")
     write = auth.can_write(creds)
     print(
         "  scope   "

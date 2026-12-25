@@ -86,6 +86,11 @@ class Account:
         self.taken = 0
         self.full = False
 
+    @property
+    def name(self):
+        """What a log calls it."""
+        return auth.account_name(self.creds, self.email)
+
     def room(self):
         """Bytes it may still take in this run."""
         if self.full:
@@ -140,7 +145,7 @@ class Pool:
             except folder.AccountFull as exc:
                 with self._lock:
                     account.full = True
-                self.log(f"  {account.email}: {exc} Moving to the next account.")
+                self.log(f"  {account.name}: {exc} Moving to the next account.")
             except BaseException:
                 self.give_back(account, size)
                 raise
@@ -160,7 +165,7 @@ class Pool:
         lines = []
         for a in self.accounts:
             free = "no storage limit" if a.free is None else f"{a.free / 1e9:.0f} GB free"
-            lines.append(f"{a.email}: {a.uploaded / 1e9:.0f} GB uploaded in 24 h, {free}, room {a.room() / 1e9:.0f} GB")
+            lines.append(f"{a.name}: {a.uploaded / 1e9:.0f} GB uploaded in 24 h, {free}, room {a.room() / 1e9:.0f} GB")
         return lines
 
 

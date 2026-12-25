@@ -234,7 +234,7 @@ def do_check(args):
         log(f"  {folder.folder_link(root)}")
     else:
         log(f"Store on Google Drive: {layout.CACHE}/{layout.STORES} isn't there yet – made at the first save.")
-    log(f"  account {who.get('emailAddress', '?')} (details from {creds.source})")
+    log(f"  account {auth.account_name(creds, who.get('emailAddress'))} (details from {creds.source})")
     write = auth.can_write(creds)
     log(
         "  scope   "

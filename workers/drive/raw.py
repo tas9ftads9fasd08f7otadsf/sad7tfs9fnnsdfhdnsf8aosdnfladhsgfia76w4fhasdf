@@ -375,7 +375,7 @@ def do_check(args):
 
 def folder_writable(account, fid):
     """Whether the account may put files into the folder, saying why not."""
-    who = account.email
+    who = account.name
     log(f"signed in as {who}")
     try:
         info = auth.api_get(
