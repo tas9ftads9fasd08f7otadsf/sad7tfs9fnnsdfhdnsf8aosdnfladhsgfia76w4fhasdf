@@ -1539,6 +1539,16 @@ Prihlásenie sa dá podať aj po kusoch — `client_id` ako repository **variabl
 lebo `client_secret` Google druhýkrát neukáže; nekompletná dvojica secretov
 je chyba a `Kontrola · lint workflowov` ju zachytí.
 
+Každé ráno workflow *Maintenance · Drive sign-in check*
+([`drive-token-check.yml`](../.github/workflows/drive-token-check.yml),
+[`token-check.py`](drive/token-check.py)) skúsi každé prihlásenie, hlavné aj extra účty.
+Beh zčervená (a GitHub ho pošle mailom), keď Google token odmietne, alebo keď má token
+5 dní, lebo v „Testing" ho Google o 2 dni ukončí; vek hlavného tokenu vie zo značky, ktorú
+po prihlásení nechá *Maintenance · Drive sign-in* na Drive (token v nej nie je), extra
+účtu z dátumu jeho uloženého tokenu. Keď je appka „In production", repository variable
+`DRIVE_TOKEN_DAYS=0` vypne stráženie veku a ostanú len odmietnutia. Extra účet, ktorý
+Google odmietne, import vynechá s varovaním a nahráva ďalej s ostatnými.
+
 Bez secretu beh spadne hneď a s návodom — nie po pol dni na vyčerpanom
 limite. Podrobne (aj kam všade sa ten secret musí dostať, aj postup z telefónu)
 v [`docs/pipeline.md`](../docs/pipeline.md#prihlásenie-ako-vlastník-dát-secret-gdrive_credentials).

@@ -1,5 +1,8 @@
+import contextlib
+import io
 import json
 import os
+import tempfile
 import unittest
 from unittest import mock
 
@@ -106,6 +109,26 @@ class Store(unittest.TestCase):
         self.assertEqual(tokens.key_from_env(ENV), "secret")
         self.assertEqual(tokens.key_from_env({}), "")
 
+    def test_mark_holds_no_token(self):
+        # 795 the main account's sign-in leaves only a dated note, replacing the one before
+        with Drive(files={"DRIVE_REFRESH": {}}) as drive:
+            tokens.mark("fresh", "DRIVE_REFRESH", "a@example.com")
+        self.assertEqual(drive.deleted, ["DRIVE_REFRESH"])
+        self.assertEqual(
+            drive.uploaded, [("DRIVE_REFRESH", "TOK", {"slot": "DRIVE_REFRESH", "account": "a@example.com"})]
+        )
+        with Drive(), self.assertRaises(AuthError):
+            tokens.mark("fresh", "DRIVE_REFRESH_2")
+
+    def test_signed_in(self):
+        # 795 each kept or marked sign-in dates itself by its file's creation
+        made = {"DRIVE_REFRESH": "2026-12-20T08:00:00.000Z", "DRIVE_REFRESH_3": "2026-12-22T09:30:00.000Z"}
+        named = lambda c, p, n: [{"id": n, "createdTime": made[n]}] if n in made else []  # noqa: E731
+        with Drive(folder="TOK"), mock.patch.object(tokens.folder, "files_named", named):
+            self.assertEqual(tokens.signed_in("main"), made)
+        with Drive():
+            self.assertEqual(tokens.signed_in("main"), {})
+
 
 class Accounts(unittest.TestCase):
     def test_kept_token_is_an_account(self):
@@ -139,10 +162,31 @@ class Cli(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=True), self.assertRaises(SystemExit):
             tokens.main(["--put", "--slot=DRIVE_REFRESH_2", "--token-file=/nonexistent"])
 
+    def test_no_address_in_the_log(self):
+        # 795 the public log names the slot; the address stays in the note on the private drive
+        for args, slot in ((["--mark"], "DRIVE_REFRESH"), (["--put"], "DRIVE_REFRESH_2")):
+            said = io.StringIO()
+            with (
+                self.subTest(args),
+                Drive() as drive,
+                tempfile.NamedTemporaryFile("w") as token,
+                mock.patch.dict(os.environ, ENV, clear=True),
+                mock.patch.object(tokens.auth, "whoami", return_value={"emailAddress": "a@example.com"}),
+                contextlib.redirect_stdout(said),
+            ):
+                token.write("tok")
+                token.flush()
+                self.assertEqual(tokens.main([*args, f"--slot={slot}", f"--token-file={token.name}"]), 0)
+                self.assertEqual(drive.uploaded[0][2]["account"], "a@example.com")
+            self.assertIn(slot, said.getvalue())
+            self.assertNotIn("@", said.getvalue())
+
     def test_only_extra_slots(self):
-        # 722 the main slot can't be picked
-        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
-            tokens.main(["--put", "--slot=DRIVE_REFRESH", "--token-file=t"])
+        # 722 795 the main slot can't be put, and only the main slot is marked
+        for args in (["--put", "--slot=DRIVE_REFRESH"], ["--mark", "--slot=DRIVE_REFRESH_2"]):
+            with self.subTest(args), mock.patch("sys.stderr"), self.assertRaises(SystemExit) as caught:
+                tokens.main([*args, "--token-file=t"])
+            self.assertEqual(caught.exception.code, 2)
 
 
 if __name__ == "__main__":

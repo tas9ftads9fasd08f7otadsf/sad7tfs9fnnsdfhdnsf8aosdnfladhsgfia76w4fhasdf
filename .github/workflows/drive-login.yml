@@ -142,6 +142,13 @@ jobs:
           gh secret set "$SECRET" --repo "$GITHUB_REPOSITORY" < refresh-token.txt
           echo "Secret $SECRET is set ✓"
 
+      # the daily sign-in check tells the token's age from this date; it holds no token
+      - name: Note when the main account signed in
+        if: ${{ inputs.code != '' && env.SECRET == 'DRIVE_REFRESH' && steps.save.outcome == 'success' }}
+        env:
+          DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+        run: python3 workers/drive/tokens.py --mark --slot=DRIVE_REFRESH --token-file=refresh-token.txt
+
       # the main account's own sign-in writes it, so no PAT is needed
       - name: Keep it on the main account's Drive, encrypted
         id: keep
