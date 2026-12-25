@@ -128,7 +128,27 @@ class Rated(unittest.TestCase):
             with self.subTest(rid):
                 sourced = regions.EAWS_MEMBER.search(f"/public/outline/{rid}_outline.geojson.json")
                 swedish = rid.startswith("SE-") and int(rid[3:]) in regions.SE_AREAS
-                self.assertNotEqual(bool(sourced or swedish), rid in regions.MISSING)
+                daily = rid.startswith(regions.ZONES)
+                self.assertNotEqual(bool(sourced or swedish or daily), rid in regions.MISSING)
+
+
+class Zones(unittest.TestCase):
+    def test_colorado_takes_todays_zones_and_drops_old_ones(self):
+        # 802 a zone drawn with today's forecast had no outline until the next monday
+        held = [
+            feature("US-CAIC-1", end="2026-12-01"),
+            feature("US-CAIC-2", end="2026-12-24"),
+            feature("US-CAIC-3"),
+            feature("US-NWAC-9"),
+        ]
+        drawn = {"US-CAIC-4": square(20), "US-NWAC-7": square(30)}
+        found = regions.zoned(held, drawn, "2026-12-25")
+        said = [(f["properties"]["id"], f["properties"]["end_date"]) for f in found]
+        self.assertEqual(
+            said,
+            [("US-CAIC-2", "2026-12-24"), ("US-CAIC-3", "2026-12-25"), ("US-CAIC-4", None), ("US-NWAC-9", None)],
+        )
+        self.assertEqual(found[2]["properties"]["start_date"], "2000-01-01")
 
 
 class Merging(unittest.TestCase):
@@ -439,6 +459,22 @@ class Run(unittest.TestCase):
                 self.assertEqual(status, 1)
                 self.assertIn("::error::", out)
                 self.assertFalse(os.path.exists(f"{self.root}/avalanche"))
+
+    def test_zones_run_writes_north_america(self):
+        # 802 the daily run puts today's zone into both files and the index, asking no one
+        layer = os.path.join(self.root, "layer.json")
+        ring = square(-106, 39)["coordinates"][0]
+        drawn = {"id": 2750, "properties": {"center_id": "CAIC"}, "geometry": {"type": "Polygon", "coordinates": ring}}
+        with open(layer, "w", encoding="utf-8") as f:
+            json.dump({"type": "FeatureCollection", "features": [drawn]}, f)
+        status, _, asked = self.run_main(b"", f"--zones={layer}")
+        self.assertEqual((status, asked), (0, []))
+        for path in (f"{self.root}/own/US_micro-regions.geojson.json", f"{self.root}/avalanche/north-america"):
+            path = path if path.endswith(".json") else f"{path}/regions.geojson.json"
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual([x["properties"]["id"] for x in json.load(f)["features"]], ["US-CAIC-2750"])
+        with open(f"{self.root}/avalanche/index.json", encoding="utf-8") as f:
+            self.assertEqual([c["key"] for c in json.load(f)["continents"]], ["north-america"])
 
     def test_without_the_flag_eaws_is_not_asked(self):
         # 757 the daily run keeps updating the services' own files alone

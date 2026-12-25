@@ -581,17 +581,37 @@ def summary(doc):
     return "\n".join(lines) + "\n"
 
 
+def kept_map_layer(fetch, config, path):
+    """`fetch`, writing NAC's map layer to `path`: the outlines its bulletins were read with."""
+    addresses_of_nac = {
+        doc["url"] for s in config["sources"] for doc in s.get("bulletins", []) if doc.get("format") == "nac-json"
+    }
+
+    def keeping(url):
+        data = fetch(url)
+        if url in addresses_of_nac:
+            with open(path, "wb") as f:
+                f.write(data)
+        return data
+
+    return keeping
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--config", default=os.path.join(_ROOT, "config", "avalanche-bulletins.json"))
     p.add_argument("--out", default=None, help="defaults to the config's `output`, in the repo's root")
     p.add_argument("--now", default=None, help="the run's time, UTC ISO 8601; defaults to now")
+    p.add_argument("--map-layer", help="keep NAC's answer here, for regions.py --zones")
     args = p.parse_args(argv)
     with open(args.config, encoding="utf-8") as f:
         config = json.load(f)
     out = args.out or os.path.join(_ROOT, config.get("output", "bulletin.json"))
     log(f"Config {args.config}: {len(config['sources'])} sources → {out}")
-    doc, any_ok = build(config, Fetcher(config.get("settings", {})), previous_of(out), args.now)
+    fetch = Fetcher(config.get("settings", {}))
+    if args.map_layer:
+        fetch = kept_map_layer(fetch, config, args.map_layer)
+    doc, any_ok = build(config, fetch, previous_of(out), args.now)
     if not any_ok:
         log("::error::No source gave a bulletin; bulletin.json is left as it was.")
         return 1
