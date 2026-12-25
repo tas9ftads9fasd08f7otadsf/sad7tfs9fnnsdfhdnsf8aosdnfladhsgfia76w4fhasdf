@@ -8,6 +8,7 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -30,10 +31,20 @@ def load(name, path):
 auth = load("drive_auth", "auth.py")
 folder = load("drive_folder", "folder.py")
 
+MAIN = "DRIVE_REFRESH"
 SLOTS = ("DRIVE_REFRESH_2", "DRIVE_REFRESH_3")
 FOLDER = "Riki Maps sign-ins (encrypted, keep private)"
 # the client secret is the key: a token is useless without it anyway
 OPENSSL = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-a", "-A", "-pass", "env:TOKEN_KEY"]
+
+
+# a public repository's log is public too, so no account's address may reach it
+ADDRESS = re.compile(r"[^\s\"'<>()]+(?:@|%40)[^\s\"'<>()]+")
+
+
+def no_address(text):
+    """The text with every e-mail address taken out."""
+    return ADDRESS.sub("[address]", str(text))
 
 
 def _openssl(extra, data, key):
@@ -72,12 +83,42 @@ def put(creds, slot, token, key, email=""):
     return fid
 
 
+def mark(creds, slot, email=""):
+    """Note on the account's Drive when the main account signed in; no token goes in it."""
+    if slot != MAIN:
+        raise auth.AuthError(f"Only {MAIN} is marked; an extra account's kept token dates itself.")
+    fid = folder.ensure_folder(creds, "root", FOLDER)
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        f.write(json.dumps({"slot": slot, "account": email}))
+    try:
+        for old in folder.files_named(creds, fid, slot):
+            auth.api_delete(creds, old["id"])
+        folder.upload(creds, f.name, slot, fid, "when the main account last signed in; no token in it")
+    finally:
+        os.remove(f.name)
+    return fid
+
+
+def signed_in(creds, log=print):
+    """`{slot: ISO time}` of each sign-in kept or marked on the account's Drive."""
+    try:
+        fid = folder.find_folder(creds, "root", FOLDER)
+    except auth.AuthError as exc:
+        log(no_address(f"::warning::The stored sign-ins can't be listed: {exc}"))
+        return {}
+    found = {}
+    for slot in (MAIN, *SLOTS) if fid else ():
+        for f in folder.files_named(creds, fid, slot)[:1]:
+            found[slot] = f.get("createdTime") or ""
+    return found
+
+
 def stored(creds, key, log=print):
     """`{slot: token}` kept on the account's Drive; what can't be read is left out, with a warning."""
     try:
         fid = folder.find_folder(creds, "root", FOLDER)
     except auth.AuthError as exc:
-        log(f"::warning::The stored sign-ins can't be listed: {exc}")
+        log(no_address(f"::warning::The stored sign-ins can't be listed: {exc}"))
         return {}
     found = {}
     for slot in SLOTS if fid else ():
@@ -86,7 +127,7 @@ def stored(creds, key, log=print):
                 data = auth.api_get(creds, f"/drive/v3/files/{urllib.parse.quote(f['id'])}?alt=media")
                 found[slot] = unseal(data.get("sealed") or "", key)
             except auth.AuthError as exc:
-                log(f"::warning::{slot} on Drive can't be read: {exc} Sign that account in again.")
+                log(no_address(f"::warning::{slot} on Drive can't be read: {exc} Sign that account in again."))
     return found
 
 
@@ -100,20 +141,33 @@ def key_from_env(env=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--put", action="store_true", required=True, help="keep a token on the main account's Drive")
-    ap.add_argument("--slot", required=True, choices=SLOTS)
+    what = ap.add_mutually_exclusive_group(required=True)
+    what.add_argument("--put", action="store_true", help="keep a token on the main account's Drive")
+    what.add_argument("--mark", action="store_true", help="note that the main account just signed in")
+    ap.add_argument("--slot", required=True, choices=(MAIN, *SLOTS))
     ap.add_argument("--token-file", required=True, help="the file holding the refresh token, never printed")
     args = ap.parse_args(argv)
+    # the main account's own token is a secret; only its date goes on Drive
+    if args.put == (args.slot == MAIN):
+        ap.error("--put takes an extra account's slot, --mark only DRIVE_REFRESH")
     main_creds, key = auth.from_env(), key_from_env()
     if main_creds is None or not key:
         raise SystemExit("::error::The main account's sign-in (DRIVE_CLIENT, DRIVE_SECRET, DRIVE_REFRESH) is missing.")
+    if args.mark:
+        # the new token signs in, since the secret in this run is still the one before
+        client_id, secret, _ = auth.client_from_env()
+        with open(args.token_file) as f:
+            fresh = auth.Credentials(client_id, secret, f.read().strip(), MAIN)
+        who = auth.whoami(fresh).get("emailAddress") or "?"
+        mark(fresh, MAIN, who)
+        print(f'{MAIN} signed in; the date is noted in "{FOLDER}" ✓')
+        return 0
     with open(args.token_file) as f:
         token = f.read().strip()
     client_id, secret, _ = auth.client_from_env()
     who = auth.whoami(auth.Credentials(client_id, secret, token, args.slot)).get("emailAddress") or "?"
     put(main_creds, args.slot, token, key, who)
-    owner = auth.whoami(main_creds).get("emailAddress") or "?"
-    print(f'{who} is kept as {args.slot}, encrypted, in "{FOLDER}" on {owner}\'s Drive ✓')
+    print(f'{args.slot} is kept, encrypted, in "{FOLDER}" on the main account\'s Drive ✓')
     return 0
 
 
@@ -121,5 +175,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except auth.AuthError as exc:
-        print(f"::error::{exc}")
+        print(no_address(f"::error::{exc}"))
         sys.exit(1)

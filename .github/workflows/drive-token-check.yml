@@ -1,0 +1,36 @@
+name: Maintenance · Drive sign-in check
+
+# Tries every Drive sign-in each morning: the main account and the extra uploading
+# ones, from their secrets or kept on Drive (workers/drive/token-check.py). The run
+# turns red, and GitHub mails it, when Google refuses a token, or when it is 5 days
+# old: while the OAuth app is "Testing" on Google's consent screen a token ends 7
+# days after its sign-in, and nothing but a new sign-in renews it. Once the app is
+# published, set the repository variable DRIVE_TOKEN_DAYS to 0 and only refusals count.
+
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Every Drive sign-in
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
+      DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
+      DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
+      DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+      DRIVE_REFRESH_2: ${{ secrets.DRIVE_REFRESH_2 }}
+      DRIVE_REFRESH_3: ${{ secrets.DRIVE_REFRESH_3 }}
+      DAYS: ${{ vars.DRIVE_TOKEN_DAYS || '7' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Try each sign-in
+        run: python3 workers/drive/token-check.py --days="$DAYS"
