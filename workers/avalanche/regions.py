@@ -38,9 +38,7 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 FIRST = "2000-01-01"
 DIGITS = 6
 # one request for the whole folder: GitLab limits file by file after about thirty
-EAWS_ARCHIVE = (
-    "https://gitlab.com/eaws/eaws-regions/-/archive/master/eaws-regions-master.tar.gz?path=public"
-)
+EAWS_ARCHIVE = "https://gitlab.com/eaws/eaws-regions/-/archive/master/eaws-regions-master.tar.gz?path=public"
 # meteomont rates whole italian regions, which eaws draws beside its micro regions, not among them
 EAWS_MEMBER = re.compile(
     r"/public/(?:micro-regions/[^/]+_micro-regions|outline/IT-(?:42|45|52|65|77)_outline)\.geojson\.json$"
