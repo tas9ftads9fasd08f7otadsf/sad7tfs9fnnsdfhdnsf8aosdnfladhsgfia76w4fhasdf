@@ -246,6 +246,8 @@ class Microregions(unittest.TestCase):
                 # 781 one swiss, one south tyrolean
                 "kandersteg": "CH-1231",
                 "grodner-dolomiten": "IT-32-BZ-18-02",
+                # 800 a sample inside sk-01, no region of its own
+                "lomnicky-stit-demo": None,
             },
         )
         for key, named in ids.items():

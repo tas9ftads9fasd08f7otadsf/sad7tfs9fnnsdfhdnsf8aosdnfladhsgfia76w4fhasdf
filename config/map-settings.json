@@ -795,6 +795,8 @@
         "drawn from another; `dem_fill` goes on past it, under the box's edges.",
         "The key is the range's own id, dashed (`^[a-z0-9]+(-[a-z0-9]+)*$`) and used by no",
         "region, subregion or range twice; it names its folder and packages.",
+        "A key ending `-demo` is a small sample to try: the app offers it in debug mode",
+        "alone, and downloads it for everyone whose map's coverage names it.",
         "  country    key in `countries` here, whose data it is mostly made of; it needs no region map",
         "  area       the cut-out in `areas` – its name, bbox and its model at 1 m",
         "  countries  ISO codes of every country it lies in",
@@ -848,6 +850,19 @@
             "europe/slovakia-latest"
           ],
           "eaws": "SK-01",
+          "settings": {
+            "aerial_maxzoom": 18
+          }
+        },
+        "lomnicky-stit-demo": {
+          "country": "slovensko",
+          "area": "lomnicky_stit_demo",
+          "countries": [
+            "SK"
+          ],
+          "osm": [
+            "europe/slovakia-latest"
+          ],
           "settings": {
             "aerial_maxzoom": 18
           }
@@ -2067,6 +2082,15 @@
         49.12,
         20.33,
         49.28
+      ]
+    },
+    "lomnicky_stit_demo": {
+      "name": "Lomnický štít – demo",
+      "bbox": [
+        20.2061,
+        49.1908,
+        20.2201,
+        49.1998
       ]
     },
     "vysoke_tatry_zapad": {
