@@ -6,6 +6,7 @@ from load import WORKERS, worker
 
 plan = worker("mountain/plan.py")
 catalog = worker("deploy/catalog.py")
+options = worker("plan/options.py")
 
 KEY = "lomnicky-stit-demo"
 
@@ -23,6 +24,13 @@ class DemoRange(unittest.TestCase):
         with open(os.path.join(os.path.dirname(WORKERS), "config", "map-settings.json"), encoding="utf-8") as f:
             ranges = json.load(f)["maps"]["mountains"]["ranges"]
         self.assertEqual(ranges[KEY]["settings"]["aerial_maxzoom"], 18)
+
+    def test_it_is_built_but_not_published_yet(self):
+        # 800 apps from before debug mode hid it would offer it to everyone
+        got, _ = options.resolve(options.load_settings(), {}, mountain=KEY)
+        self.assertEqual(got["publish"], "false")
+        other, _ = options.resolve(options.load_settings(), {}, mountain="pieniny")
+        self.assertEqual(other["publish"], "true")
 
     def test_its_id_keeps_the_ending_the_app_reads(self):
         # 800 the app offers an id ending `_demo` in debug mode alone
