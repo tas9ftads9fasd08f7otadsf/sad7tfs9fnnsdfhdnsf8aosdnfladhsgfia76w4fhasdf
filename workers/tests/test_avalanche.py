@@ -353,5 +353,19 @@ class Writing(unittest.TestCase):
                     self.assertTrue(d["url"].startswith("https://"))
 
 
+class KeptMapLayer(unittest.TestCase):
+    def test_only_nacs_answer_is_kept(self):
+        # 802 the outlines must be the ones the bulletins were read with
+        config = {"sources": [{"bulletins": [{"format": "nac-json", "url": "nac"}, {"format": "caaml", "url": "x"}]}]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "layer.json")
+            fetch = collect.kept_map_layer(lambda url: url.encode(), config, path)
+            self.assertEqual(fetch("x"), b"x")
+            self.assertFalse(os.path.exists(path))
+            self.assertEqual(fetch("nac"), b"nac")
+            with open(path, "rb") as f:
+                self.assertEqual(f.read(), b"nac")
+
+
 if __name__ == "__main__":
     sys.exit(unittest.main())
