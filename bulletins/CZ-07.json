@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T18:42:00Z",
+ "generatedAt": "2026-12-25T23:12:59Z",
  "region": "CZ-07",
  "languages": [
   "cs"
@@ -18,17 +18,15 @@
    "regions": [
     "CZ"
    ],
-   "status": "ok",
-   "languages": [
-    "cs"
-   ],
+   "status": "out-of-season",
+   "languages": [],
    "documents": [
     {
      "language": "cs",
      "format": "hscr-json",
      "url": "https://www.horskasluzba.cz/cz/avalanche-json",
-     "status": "ok",
-     "bulletins": 3
+     "status": "failed",
+     "error": "no bulletins in the document"
     }
    ]
   }
@@ -65,7 +63,8 @@
    },
    "customData": {
     "RIKI": {
-     "sourceID": "cz-hs-cr"
+     "sourceID": "cz-hs-cr",
+     "stale": true
     }
    }
   }

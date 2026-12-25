@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T18:42:00Z",
+ "generatedAt": "2026-12-25T23:12:59Z",
  "region": "CA-AVCAN-FA041512",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-46828fda-6bc4-4aa7-b9d5-f77a0987efe6-afaa5e95",
-   "publicationTime": "2026-12-24T23:00:00Z",
+   "bulletinID": "avcan-216bef68-d2a9-402b-a678-dc82c3f73eab-afaa5e95",
+   "publicationTime": "2026-12-25T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T23:00:00Z",
-    "endTime": "2026-12-25T23:00:00Z"
+    "startTime": "2026-12-25T23:00:00Z",
+    "endTime": "2026-12-26T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Choose low-angle, sheltered terrain without overhead hazard as deep weak layers and new wind slabs remain a serious concern.",
+   "highlights": "Stick to simple terrain and avoid overhead hazard.\nNew snow and wind are overloading deeply buried weak layers at upper elevations.",
    "regions": [
     {
      "regionID": "CA-AVCAN-2177E6E8",
@@ -119,15 +119,15 @@
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
-       "likelihood": "likely_possible",
+       "likelihood": "likely",
        "size": {
         "min": "2.0",
         "max": "3.5"
        },
        "elevations": [
-        "btl",
         "tln",
-        "alp"
+        "alp",
+        "btl"
        ]
       }
      }
@@ -139,13 +139,13 @@
       "NE",
       "E",
       "SE",
+      "S",
+      "SW",
+      "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
-     "comment": "Moderate to strong southwest wind continues to transport recent snow into reactive wind slabs in open terrain. If triggered, slabs may step down to deeper weak layers.",
+     "comment": "Moderate to strong southwest wind continues to transport recent snow into deep wind slabs in open terrain.\nReactive storm slabs may exist on all aspects and elevations; look for signs of instability!",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
@@ -156,23 +156,24 @@
        },
        "elevations": [
         "tln",
-        "alp"
+        "alp",
+        "btl"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "No recent human-triggered avalanches have been reported, but large natural deep persistent slabs continue to be observed. On Wednesday, several size 2.5 to 3 deep persistent slabs from earlier in the week were reported near Blue River and Valemount.\nHuman and remote triggering remains a serious concern, and wind slab avalanches could step down to the basal weak layer."
+    "comment": "Observations have been limited by stormy conditions, but we suspect a natural avalanche cycle occurred on Thursday with heavy loading from new snow and wind.\nOn Wednesday, several size 2.5 to 3 deep persistent slabs from earlier in the week were reported near Blue River and Valemount.\nHuman and remote triggering remain a serious concern, and wind slab avalanches could step down to the basal weak layer."
    },
    "snowpackStructure": {
-    "comment": "By Friday, recent storm snow totals will range from 20 to 40 cm across the region, with light snow continuing through Friday. Moderate to strong southwest wind has redistributed this snow into reactive slabs in open terrain, and it likely sits over weak facets observed on the surface last week.\nNear the base of the snowpack, a widespread persistent weak layer of facets and a crust remains the primary concern. Local professionals note this layer is unpredictable and dangerous, with large whumpfing propagating over long distances.\nSnowpack depths range from 80 to 150 cm at treeline and taper rapidly at lower elevations."
+    "comment": "In the past week, 20 to 40 cm of new snow fell across the region. Moderate to strong southwest wind has redistributed this snow into reactive slabs in open terrain, and it likely sits over weak facets observed on the surface last week.\nNear the base of the snowpack, a widespread persistent weak layer of facets and a crust remain the primary concern. Local professionals note this layer is unpredictable and dangerous, with large whumpfing propagating over long distances.\nSnowpack depths range from 80 to 150 cm at treeline and taper rapidly at lower elevations."
    },
    "travelAdvisory": {
-    "comment": "Choose low-angled, sheltered terrain where new snow hasn't been wind-affected.\nMake conservative terrain choices and avoid overhead hazard.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches.\nBe aware of the potential for large, destructive avalanches due to deeply buried weak layers."
+    "comment": "Be aware of the potential for large, destructive avalanches due to deeply buried weak layers.\nDon't let the desire for deep powder pull you into high consequence terrain.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible."
    },
    "weatherForecast": {
-    "comment": "Thursday Night\nMostly cloudy with 0 to 3 cm of snow. 30 km/h southwest ridgetop wind. Treeline temperature -10 °C.\nFriday\nMostly cloudy with 0 to 3 cm of snow. 40 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nSaturday\nPartly cloudy with 1 to 3 cm of snow. 60 km/h south ridgetop wind. Treeline temperature -6 °C.\nSunday\nMostly cloudy with 3 to 10 cm of snow. 50 km/h southwest ridgetop wind. Treeline temperature -7 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Friday Night\nMostly cloudy with flurries. 0 to 2 cm of new snow. 30 to 60 km/h southwest ridgetop wind. Treeline temperature -7 °C.\n\nSaturday\nPartly cloudy with flurries. 0 to 2 cm of new snow. 30 to 50 km/h south ridgetop wind. Treeline temperature -7 °C. Freezing level 200 m.\n\nSunday\nMostly cloudy with snow. 2 to 5 cm of new snow. 50 km/h south ridgetop wind. Treeline temperature -7 °C.\nMonday\nMostly sunny. 70 km/h south ridgetop wind. Treeline temperature -2 °C. Freezing level 600 m.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -188,7 +189,7 @@
      ],
      "owner": "avalanche-canada",
      "title": "Blue River-Clemina-McBride-North Monashee-Premier-Renshaw-Robson-Sugarbowl",
-     "forecast": "https://avalanche.ca/forecasts/46828fda-6bc4-4aa7-b9d5-f77a0987efe6_afaa5e952cda847f5f2282cdec47af2b8c4c87baaae73cde2aa9805a7ade7643"
+     "forecast": "https://avalanche.ca/forecasts/216bef68-d2a9-402b-a678-dc82c3f73eab_afaa5e952cda847f5f2282cdec47af2b8c4c87baaae73cde2aa9805a7ade7643"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -203,18 +204,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Optez pour des terrains à faible pente et abrités, sans danger en hauteur, car les couches fragiles profondes et les nouvelles plaques de neige soufflée restent un risque sérieux.",
+     "highlights": "Privilégiez les terrains simples et évitez les dangers en hauteur.\nLa neige fraîche et le vent surchargent les couches fragiles profondément enfouies en haute altitude.",
      "avalancheActivity": {
-      "comment": "Aucune avalanche déclenchée par l'homme n'a été signalée récemment, mais on continue d'observer d'importantes plaques profondes persistantes d'origine naturelle. Mercredi, plusieurs plaques profondes persistantes de niveau 2,5 à 3, formées en début de semaine, ont été signalées près de Blue River et de Valemount.\nLe déclenchement par l'homme ou à distance reste une préoccupation majeure, et les avalanches de plaques de vent pourraient se propager jusqu'à la couche fragile basale."
+      "comment": "Les observations ont été limitées en raison des conditions météorologiques orageuses, mais nous pensons qu'un cycle naturel d'avalanches s'est produit jeudi, sous l'effet d'une forte accumulation de neige fraîche et du vent.\nMercredi, plusieurs plaques profondes persistantes de niveau 2,5 à 3, datant du début de la semaine, ont été signalées près de Blue River et de Valemount.\nLe déclenchement par l'homme ou à distance reste une préoccupation majeure, et les avalanches de plaques de vent pourraient se propager jusqu'à la couche fragile basale."
      },
      "snowpackStructure": {
-      "comment": "D’ici vendredi, les cumuls de neige liés à la récente tempête varieront entre 20 et 40 cm dans toute la région, et de faibles chutes de neige se poursuivront jusqu’à vendredi. Un vent modéré à fort soufflant du sud-ouest a redistribué cette neige sous forme de plaques réactives en terrain dégagé, et celle-ci repose probablement sur des facettes fragiles observées en surface la semaine dernière.\nPrès de la base du manteau neigeux, une couche fragile étendue et persistante, composée de facettes et d’une croûte, reste la principale source de préoccupation. Les professionnels locaux soulignent que cette couche est imprévisible et dangereuse, pouvant provoquer d’importants « whumpfs » se propageant sur de longues distances.\nL'épaisseur du manteau neigeux varie entre 80 et 150 cm à la limite forestière et diminue rapidement à plus basse altitude."
+      "comment": "Au cours de la semaine dernière, 20 à 40 cm de neige fraîche sont tombés dans toute la région. Un vent modéré à fort soufflant du sud-ouest a redistribué cette neige sous forme de plaques réactives en terrain dégagé, et celle-ci repose probablement sur des facettes fragiles observées en surface la semaine dernière.\nPrès de la base du manteau neigeux, une couche fragile persistante et étendue, composée de facettes et d’une croûte, reste la principale source de préoccupation. Les professionnels locaux soulignent que cette couche est imprévisible et dangereuse, avec d’importants « whumpfs » se propageant sur de longues distances.\nL'épaisseur du manteau neigeux varie entre 80 et 150 cm à la limite forestière et diminue rapidement à plus basse altitude."
      },
      "travelAdvisory": {
-      "comment": "Optez pour du terrain peu incliné, abrité du vent où la neige fraîche n'a pas été affectée par le vent.\nFaites des choix de terrain sûrs et évitez les dangers en surplomb.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille.\nSoyez conscient de la possibilité d'avalanches de grande taille et destructrices en raison des couches fragiles profodémment enfouies."
+      "comment": "Soyez conscient de la possibilité d'avalanches de grande taille et destructrices en raison des couches fragiles profodémment enfouies.\nNe laissez pas le désir de la poudreuse vous entraîner en terrain aux conséquences importantes.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible."
      },
      "weatherForecast": {
-      "comment": "Jeudi soir\nCiel principalement nuageux avec 0 à 3 cm de neige. Vent de sud-ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -10 °C.\nVendredi\nCiel principalement nuageux avec 0 à 3 cm de neige. Vent de sud-ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nSamedi\nCiel partiellement nuageux avec 1 à 3 cm de neige. Vent de sud soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nDimanche\nCiel principalement nuageux avec 3 à 10 cm de neige. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Vendredi soir\nCiel principalement couvert avec des averses de neige. 0 à 2 cm de neige fraîche. Vent de sud-ouest de 30 à 60 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\n\nSamedi\nCiel partiellement nuageux avec des averses de neige. 0 à 2 cm de neige fraîche. Vent de sud soufflant entre 30 et 50 km/h au sommet des crêtes. Température à la limite forestière : -7 °C. Niveau de gel : 200 m.\n\nDimanche\nCiel principalement nuageux avec de la neige. 2 à 5 cm de neige fraîche. Vent de sud soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nLundi\nPrincipalement ensoleillé. Vent du sud soufflant à 70 km/h au sommet des crêtes. Température à la limite forestière : -2 °C. Niveau de gel : 600 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-9C8757D5": "Blue River",
@@ -231,7 +232,7 @@
        "comment": "Une couche fragile profonde est présente à toutes les altitudes et sur toutes les expositions. Le déclenchement est le plus probable dans les zones rocheuses et peu enneigées ou sur les terrains chargés par le vent, avec un risque de propagation à grande échelle pouvant donner lieu à de très grandes avalanches."
       },
       {
-       "comment": "Un vent du sud-ouest modéré à fort continue de transporter la neige fraîche, formant ainsi des plaques de vent réactives en terrain dégagé. Si elles sont déclenchées, ces plaques peuvent se propager jusqu'à des couches fragiles plus profondes."
+       "comment": "Un vent modéré à fort soufflant du sud-ouest continue de transporter la neige fraîche, formant ainsi d'épaisses plaques de neige soufflée sur les terrains dégagés.\nDes plaques de neige réactives dues à la tempête peuvent être présentes sur toutes les expositions et à toutes les altitudes ; soyez attentifs aux signes d’instabilité!"
       }
      ]
     }

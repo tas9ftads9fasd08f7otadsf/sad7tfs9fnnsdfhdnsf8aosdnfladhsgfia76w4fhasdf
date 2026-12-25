@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T18:42:00Z",
+ "generatedAt": "2026-12-25T23:12:59Z",
  "region": "CA-AVCAN-C0FF544D",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-d4e7c709-a541-4978-a4f2-db4d83a3b4a6-b2a14eb4",
-   "publicationTime": "2026-12-24T23:00:00Z",
+   "bulletinID": "avcan-2216dd33-37d2-47f0-bbc3-9b301823d632-b2a14eb4",
+   "publicationTime": "2026-12-25T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T23:00:00Z",
-    "endTime": "2026-12-25T23:00:00Z"
+    "startTime": "2026-12-25T23:00:00Z",
+    "endTime": "2026-12-26T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "T'is the season to be greedy at the holiday feast, avoid all servings of the surface hoar beast.\nBasal facets are unsupportive and squared, massive avalanches failing on them has got me scared.\nKeep your riding lines mild and mellow, have a safe backcountry holiday, from this forecasting fellow!",
+   "highlights": "New snow and winds have created a reactive storm slab. Carefully assess conditions if you venture into new terrain.\nPersistent weak layers in the snowpack remain a concern, continue to stick to conservative terrain and avoid overhead exposure.",
    "regions": [
     {
      "regionID": "CA-AVCAN-C0FF544D",
@@ -61,7 +61,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "high",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      }
@@ -116,6 +116,36 @@
       "W",
       "NW"
      ],
+     "avalancheSize": 3,
+     "comment": "100-150cms of recent snow sits on a buried weak layer of surface hoar. This layer is slowly gaining strength, but may still be triggerable by a skier/boarder on open convex slopes.",
+     "customData": {
+      "AVCAN": {
+       "name": "Persistent Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "2.0",
+        "max": "3.5"
+       },
+       "elevations": [
+        "btl",
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
      "elevation": {
       "lowerBound": "treeline"
      },
@@ -135,65 +165,30 @@
        ]
       }
      }
-    },
-    {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW",
-      "W",
-      "NW"
-     ],
-     "avalancheSize": 3,
-     "comment": "100-150cms of recent snow sits on a buried weak layer of surface hoar. This layer is slowly gaining strength, but may still be triggerable by a skier/boarder on open convex slopes.",
-     "customData": {
-      "AVCAN": {
-       "name": "Persistent Slab",
-       "likelihood": "possible",
-       "size": {
-        "min": "2.0",
-        "max": "3.5"
-       },
-       "elevations": [
-        "tln",
-        "alp",
-        "btl"
-       ]
-      }
-     }
     }
    ],
    "avalancheActivity": {
-    "comment": "A field team in the Fidelity zone was able to easily ski-cut soft slabs, 15-20cm deep, on any unsupported feature.\nNotable deep crown lines were visible on the Youngs Peak headwall, the Vaux glacier and Mt Rogers. Dispatchers bowl ran size 4 and crossed the skin track up Connaught creek (a good reminder to avoid this area during High hazard).\nOn Thursday, avalanche control at the west end of Glacier NP produced mixed results, with up to sz 4 avalanches failing on basal layers."
+    "comment": "A field team on the west end of the park was able to easily ski-cut soft slabs, 15-20cm deep on convex rolls.\nNotable deep crown lines were visible on the Youngs Peak headwall, the Vaux glacier & Mt Rogers.\nEarlier in the week in Connaught drainage, Dispatchers bowl ran size 4 and crossed the skin track. A good reminder to avoid this area during High hazard.\nOn Thursday, avalanche control at the west end of the park produced results up to sz 4, failing on the deep persistent layers."
    },
    "snowpackStructure": {
-    "comment": "Wind and new snow is building reactive storm slabs, which are particularly sensitive and seem to be failing on a new surface hoar layer (Dec 23).\nThe Dec 6th surface hoar (up to 10mm) is now down 100-150cm.\nThe mid-pack is generally settled, but a combo of weak facets & surface hoar at the snowpack's base remain reactive. Large avalanches have been failing in this layer recently."
+    "comment": "Wind and new snow are building reactive storm slabs. This layer is down 20cms and is sensitive to human triggering and seems to be failing on a new surface hoar & stellar layer (Dec 23).\nThe Dec 6th surface hoar (up to 10mm) is now down 100-150cm.\nThe mid-pack is generally settled, but a combo of weak facets & surface hoar at the snowpack's base remain reactive. Large avalanches have been failing in this layer recently."
    },
    "travelAdvisory": {
     "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nBe mindful that deep instabilities are still present in the snowpack.\nUncertainty is best managed through conservative terrain choices."
    },
    "weatherForecast": {
-    "comment": "Stormy weather the next few days, with ~12hr breaks in between each frontal passage.\nTonight: Isolated flurries, Alp low -10°C. Ridge wind S, 10 to 30km/h.\nFri: Flurries, 10-15cm, Alp high -9°C. Ridge wind SW, 20km/h gusting 60km/h. Freezing level (FZL) 800m.\nSat: Flurries, 5-10cm. Alp high -7°C. Ridge wind S 15km/h gusting 50km/h. FZL 1000m.\nSun: Flurries, 5cm. Alp high -8°C. Ridge wind SW, 30-50km/h. FZL 900m.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Unsettled weather the next few days with light snowfall and cool temps.\nTonight: Cloudy with clear periods. Alp low -11°C. Ridge wind SW, 25-45km/h. Freezing level (FZL) Valley Bottom\nSat: Cloudy with flurries, 5cms. Alp high -7°C. Ridge wind S 15km/h gusting 50. FZL 900m.\nSun: Cloudy with flurries, 5cm. Alp high -8°C. Ridge wind SW 35-50km/h. FZL 800m.\nMon: Cloudy with flurries, Nil precip. Light winds, FZL 1100m.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alpine": "high",
+      "alpine": "considerable",
       "treeline": "considerable",
       "below_treeline": "considerable"
      },
-     "confidence": "moderate",
-     "confidenceStatements": [
-      "We are uncertain about how the snowpack will react to the forecast weather.",
-      "Deep persistent slabs could become more likely with the forecast weather."
-     ],
      "owner": "parks-glacier",
      "title": "Glacier",
-     "forecast": "https://avalanche.ca/forecasts/d4e7c709-a541-4978-a4f2-db4d83a3b4a6_b2a14eb464567902bcdf5b0cf1efe870416fee4de1d80d5b1f6d9cbc1b3bd73a"
+     "forecast": "https://avalanche.ca/forecasts/2216dd33-37d2-47f0-bbc3-9b301823d632_b2a14eb464567902bcdf5b0cf1efe870416fee4de1d80d5b1f6d9cbc1b3bd73a"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -207,18 +202,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "C'est la saison où l'on peut se régaler sans modération lors des festins de fin d'année, mais évitez à tout prix les portions de « bête de givre de surface ».\nLes facettes basales ne sont pas stables et sont anguleuses ; les avalanches massives qui se déclenchent sur elles me font vraiment peur.\nChoisissez des lignes de descente douces et fluides, et passez de bonnes vacances en hors-piste en toute sécurité, de la part de votre prévisionniste !",
+     "highlights": "La neige fraîche et les vents ont formé une plaque de tempête réactive. Évaluez soigneusement les conditions si vous vous aventurez sur un terrain inconnu.\nLa persistance de couches fragiles dans le manteau neigeux reste préoccupante ; continuez à privilégier les terrains peu exposés et évitez toute exposition en hauteur.",
      "avalancheActivity": {
-      "comment": "Une équipe de terrain présente dans la zone de Fidelity a pu facilement tracer des sillons à ski dans des plaques de neige molle, d’une épaisseur de 15 à 20 cm, sur n’importe quelle formation non consolidée.\nDes lignes de couronne profondes étaient clairement visibles sur la paroi du Youngs Peak, le glacier Vaux et le mont Rogers. La cuvette de Dispatchers a enregistré une avalanche de niveau 4 qui a traversé la piste de montée le long du ruisseau Connaught (ce qui rappelle qu’il faut éviter cette zone en cas de risque élevé).\nJeudi, les opérations de contrôle des avalanches à l’extrémité ouest du parc national des Glaciers ont donné des résultats mitigés, avec des avalanches pouvant atteindre la taille 4 se déclenchant sur les couches de base."
+      "comment": "Une équipe de terrain, à l'extrémité ouest du parc, a pu facilement tracer des sillons à ski dans des plaques de neige molle de 15 à 20 cm d'épaisseur sur des renflements convexes.\nDes lignes de couronne profondes étaient bien visibles sur la paroi du Youngs Peak, le glacier Vaux et le mont Rogers.\nPlus tôt dans la semaine, dans le bassin versant de Connaught, le Dispatchers Bowl a provoqué une avalanche de niveau 4 qui a traversé la piste de montée. Cela nous rappelle qu'il faut éviter cette zone lorsque le niveau de risque est élevé.\nJeudi, les opérations de déclenchement d’avalanches menées à l’extrémité ouest du parc ont donné lieu à des avalanches de taille 4, se déclenchant sur les couches profondes et persistantes."
      },
      "snowpackStructure": {
-      "comment": "Le vent et la neige fraîche forment des plaques de tempête réactives, particulièrement instables, qui semblent se rompre au niveau d'une nouvelle couche de givre de surface (23 décembre).\nLe givre de surface du 6 décembre (jusqu'à 10 mm) se trouve désormais à une profondeur de 100 à 150 cm.\nLa partie centrale du manteau neigeux est globalement stabilisée, mais une combinaison de facettes fragiles et de givre de surface à la base du manteau reste réactive. De grandes avalanches se sont récemment déclenchées dans cette couche."
+      "comment": "Le vent et la neige fraîche forment des plaques de tempête réactives. Cette couche, située à 20 cm de profondeur, est sensible au déclenchement par l'homme et semble se rompre au niveau d'une nouvelle couche de givre de surface et d'une couche stellaire (23 décembre).\nLe givre de surface du 6 décembre (jusqu’à 10 mm) se trouve désormais à une profondeur de 100 à 150 cm.\nLa partie médiane du manteau neigeux est globalement stabilisée, mais une combinaison de facettes fragiles et de givre de surface à la base du manteau reste réactive. De grandes avalanches se sont récemment déclenchées dans cette couche."
      },
      "travelAdvisory": {
       "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux.\nLa meilleure façon de gérer l'incertitude est de faire des choix de terrain sûr."
      },
      "weatherForecast": {
-      "comment": "Le temps sera orageux ces prochains jours, avec des accalmies d'environ 12 heures entre chaque passage de front.\nCe soir: averses de neige isolées, minimum alpin de -10 °C. Vent de crête du sud, de 10 à 30 km/h.\nVendredi : averses de neige, 10 à 15 cm, minimum alpin de -9 °C. Vent de crête de sud-ouest, 20 km/h avec des rafales à 60 km/h. Niveau de gel (FZL) à 800 m.\nSamedi : averses de neige, 5 à 10 cm. Température maximale dans les Alpes : -7 °C. Vent de crête du sud à 15 km/h, avec des rafales à 50 km/h. Niveau de gel (FZL) : 1 000 m.\nDimanche : averses de neige, 5 cm. Température maximale dans les Alpes : -8 °C. Vent de crête de sud-ouest, 30 à 50 km/h. Niveau de gel : 900 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Temps instable ces prochains jours, avec de légères chutes de neige et des températures fraîches.\nCe soir: ciel nuageux avec des éclaircies. Température minimale en altitude : -11 °C. Vent de sud-ouest sur la crête, 25 à 45 km/h. Niveau de gel (FZL) au fond de la vallée\nSamedi : Ciel couvert avec des averses de neige, 5 cm. Température maximale en altitude : -7 °C. Vent de crête du sud à 15 km/h, avec des rafales à 50 km/h. Niveau de gel : 900 m.\nDimanche : Ciel couvert avec des averses de neige, 5 cm. Température maximale en altitude : -8 °C. Vent de sud-ouest sur la crête, 35 à 50 km/h. Niveau de gel : 800 m.\nLun : Ciel couvert avec des averses de neige, aucune précipitation. Vents faibles, niveau de gel à 1 100 m.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-C0FF544D": "Glacier"
@@ -228,10 +223,10 @@
        "comment": "Le vent et la neige fraîche ont formé des plaques de neige fraîche à toutes les altitudes. Ces plaques semblent se rompre au niveau d’une couche de givre de surface et de cristaux stellaires d’une épaisseur d’environ 15 à 20 cm. Elles risquent de se propager jusqu’aux couches fragiles persistantes, en particulier sur les pentes lisses et dégagées."
       },
       {
-       "comment": "Des facettes cristallines constituent la base de notre manteau neigeux et ont constitué le maillon faible des grandes avalanches de la semaine dernière. Le manteau neigeux étant peu épais pour cette période de l'année, ces facettes peuvent être déclenchées par l'homme dans les zones où la neige est fine. Il est essentiel de choisir soigneusement son itinéraire et de rester sur des pentes stables pour passer une journée en toute sécurité."
+       "comment": "Une couche de neige fraîche de 100 à 150 cm recouvre une couche fragile enfouie de givre de surface. Cette couche gagne lentement en résistance, mais peut encore être déclenchée par un skieur ou un snowboardeur sur des pentes ouvertes et convexes."
       },
       {
-       "comment": "Une couche de neige fraîche de 100 à 150 cm recouvre une couche fragile enfouie de givre de surface. Cette couche gagne lentement en résistance, mais peut encore être déclenchée par un skieur ou un snowboardeur sur des pentes ouvertes et convexes."
+       "comment": "Des facettes cristallines constituent la base de notre manteau neigeux et ont constitué le maillon faible des grandes avalanches de la semaine dernière. Le manteau neigeux étant peu épais pour cette période de l'année, ces facettes peuvent être déclenchées par l'action humaine dans les zones où la neige est peu épaisse. Il est essentiel de choisir son itinéraire avec soin et de rester sur des pentes stables pour passer une journée en toute sécurité."
       }
      ]
     }

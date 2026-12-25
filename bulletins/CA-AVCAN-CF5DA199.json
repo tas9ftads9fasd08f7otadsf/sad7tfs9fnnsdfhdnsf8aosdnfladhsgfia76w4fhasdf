@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T18:42:00Z",
+ "generatedAt": "2026-12-25T23:12:59Z",
  "region": "CA-AVCAN-CF5DA199",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-4f1f7d55-7639-42be-96bc-66a9fc2d1b3e-c232661b",
-   "publicationTime": "2026-12-24T23:00:00Z",
+   "bulletinID": "avcan-086d1eb4-e555-4ea0-9cd4-9e9ea3a78356-c232661b",
+   "publicationTime": "2026-12-25T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-24T23:00:00Z",
-    "endTime": "2026-12-25T23:00:00Z"
+    "startTime": "2026-12-25T23:00:00Z",
+    "endTime": "2026-12-26T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Reports of large avalanches failing on a weak layer at the base of the snowpack continue.\nMaintain very conservative terrain choices, with no overhead hazard.",
+   "highlights": "Maintain very conservative terrain choices, with no overhead hazard.\nWatch for wind and blowing snow; slab reactivity may increase throughout the day.",
    "regions": [
     {
      "regionID": "CA-AVCAN-0283AD29",
@@ -106,8 +106,11 @@
       "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 2,
-     "comment": "Moderate to strong SW wind continues to redistribute new and loose snow, with ongoing slab development at treeline and higher. If triggered, these slabs could step down to weak layers near the base of the snowpack.",
+     "comment": "Last week's storm snow is loose and available for transport. Watch for wind loading in open treeline areas and higher. If triggered, these slabs could step down to deeper weak layers, producing large avalanches.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
@@ -117,7 +120,6 @@
         "max": "2.0"
        },
        "elevations": [
-        "btl",
         "alp",
         "tln"
        ]
@@ -136,38 +138,36 @@
       "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 3,
      "comment": "The base of the snowpack is very weak, with unconsolidated facets and depth hoar. Very large avalanches have recently failed on this layer. Weak layers of surface hoar in the mid snowpack also remain a concern.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
-       "likelihood": "likely_possible",
+       "likelihood": "possible",
        "size": {
-        "min": "2.0",
+        "min": "2.5",
         "max": "3.5"
        },
        "elevations": [
         "alp",
-        "tln"
+        "tln",
+        "btl"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "On Wednesday, explosives triggered numerous deep persistent avalanches to size 2, and observations of very large natural avalanches continued; most were reported west of Invermere. Near Golden, reports of whumpfing and remote triggers into low-angle terrain continued.\nA fatal avalanche incident near Quartz Creek occurred on Dec 19th on the same deep persistent weak layer."
+    "comment": "On Thursday, riders reported shooting cracks and triggering small, thin storm slabs. Explosives triggered storm slab avalanches to size 1.5.\nOn Wednesday, explosives triggered numerous deep persistent avalanches to size 2, and observations of very large natural avalanches continued; most were reported west of Invermere. Near Golden, reports of whumpfing and remote triggers into low-angle terrain continued daily."
    },
    "snowpackStructure": {
-    "comment": "Overnight flurries are forecast to deposit up to 10 cm by Friday morning, with total snowfall reaching 30 to 60 cm over the last few days.\nThe mid and lower snowpack is faceted and weak, with large depth hoar crystals at the base. Large avalanches continue to fail on these weak facets.\nTreeline snow depths range from 90 to 110 cm."
+    "comment": "30 cm to 60 cm of fresh snow has accumulated in the region since Thursday. Southwest winds continue to redistribute loose snow in open terrain and at upper elevations.\nLarge facets and depth hoar crystals make up the base of the snowpack. Recent large avalanches have failed on these weak basal facets.\nOverall, the snowpack is shallow and weak. Treeline snow depths range from 90 to 110 cm."
    },
    "travelAdvisory": {
-    "comment": "It's critical to stay disciplined and stick to gentle, low consequence terrain.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nBe mindful that deep instabilities are still present and have produced recent large avalanches.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain."
+    "comment": "It's critical to stay disciplined and stick to gentle, low consequence terrain.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nBe mindful that deep instabilities are still present and have produced recent large avalanches."
    },
    "weatherForecast": {
-    "comment": "Thursday Night\nMostly cloudy with snow. 5 to 15 cm of new snow. 40 km/h west ridgetop wind. Treeline temperature -9 °C.\n\nFriday\nMostly cloudy with snow. Up to 5 cm of new snow. 40 km/h west ridgetop wind. Treeline temperature -9 °C.\n\nSaturday\nPartly cloudy with isolated flurries. 50 km/h west ridgetop wind. Treeline temperature -7 °C.\n\nSunday\nMostly cloudy with snow. 5 to 15 cm of new snow. 50 km/h west ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Friday Night\nMostly cloudy. 40 km/h west ridgetop wind. Treeline temperature -9 °C.\n\nSaturday\nPartly cloudy with afternoon flurries. Trace accumulation of new snow. 50 km/h southwest ridgetop wind. Treeline temperature -8 °C.\n\nSunday\nPartly cloudy with snow. Up to 10 cm of new snow. 50 km/h west ridgetop wind. Treeline temperature -8 °C.\n\nMonday\nMostly sunny. 50 km/h southwest ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -178,11 +178,12 @@
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain due to the variability of wind effect on the snowpack."
+      "We are uncertain due to the variability of wind effect on the snowpack.",
+      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
      ],
      "owner": "avalanche-canada",
      "title": "Bull-Crowsnest North-Dogtooth-East Purcell-Elkford East-Elkford West",
-     "forecast": "https://avalanche.ca/forecasts/4f1f7d55-7639-42be-96bc-66a9fc2d1b3e_c232661b7ebe1753fe3b6cc5534245551e4a1dac7ce6b7364312d273a57e4b84"
+     "forecast": "https://avalanche.ca/forecasts/086d1eb4-e555-4ea0-9cd4-9e9ea3a78356_c232661b7ebe1753fe3b6cc5534245551e4a1dac7ce6b7364312d273a57e4b84"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -197,18 +198,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "On continue de signaler de grandes avalanches se déclenchant au niveau d'une couche fragile à la base du manteau neigeux.\nOptez pour des choix de terrain très prudents, sans risque de chute de neige au-dessus de la tête.",
+     "highlights": "Optez pour des choix de terrain très prudents, sans risque de chute de neige en hauteur.\nFaites attention au vent et à la neige soufflée ; la réactivité des plaques de neige pourrait s'accentuer au fil de la journée.",
      "avalancheActivity": {
-      "comment": "Mercredi, des explosions ont déclenché de nombreuses avalanches profondes et persistantes de niveau 2, et les observations de très grandes avalanches naturelles se sont poursuivies ; la plupart ont été signalées à l'ouest d'Invermere. Près de Golden, des bruits de « whump » et des déclenchements à distance sur des terrains à faible pente ont continué d'être signalés.\nUn accident d'avalanche mortel s'est produit près de Quartz Creek le 19 décembre, sur cette même couche fragile profonde et persistante."
+      "comment": "Jeudi, des skieurs ont signalé des craquements et le déclenchement de petites plaques de neige fines dues à la tempête. Des explosifs ont provoqué des avalanches de plaques de neige dues à la tempête d’une ampleur de 1,5.\nMercredi, des explosifs ont déclenché de nombreuses avalanches profondes et persistantes d’ampleur 2, et les observations de très grandes avalanches naturelles se sont poursuivies ; la plupart ont été signalées à l’ouest d’Invermere. Près de Golden, des bruits de « whump » et des déclenchements à distance sur des terrains à faible pente ont continué d’être signalés quotidiennement."
      },
      "snowpackStructure": {
-      "comment": "Des averses de neige prévues pendant la nuit devraient apporter jusqu'à 10 cm d'ici vendredi matin, portant le cumul des chutes de neige à 30 à 60 cm au cours des derniers jours.\nLes couches intermédiaires et inférieures du manteau neigeux sont facettées et fragiles, avec de gros cristaux de givre de profondeur à la base. De grandes avalanches continuent de se déclencher sur ces facettes fragiles.\nL'épaisseur de neige à la limite forestière varie entre 90 et 110 cm."
+      "comment": "Entre 30 cm et 60 cm de neige fraîche se sont accumulés dans la région depuis jeudi. Les vents du sud-ouest continuent de redistribuer la neige meuble sur les terrains dégagés et en haute altitude.\nDe grandes facettes et des cristaux de givre de profondeur constituent la base du manteau neigeux. De récentes avalanches de grande ampleur se sont déclenchées sur ces facettes basales fragiles.\nDans l’ensemble, le manteau neigeux est peu épais et fragile. L’épaisseur de neige à la limite forestière varie entre 90 et 110 cm."
      },
      "travelAdvisory": {
-      "comment": "Il est essentiel de rester discipliné et de s'en tenir à un terrain peu incliné sans conséquence.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nRappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent."
+      "comment": "Il est essentiel de rester discipliné et de s'en tenir à un terrain peu incliné sans conséquence.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nRappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille."
      },
      "weatherForecast": {
-      "comment": "Jeudi soir\nCiel principalement couvert avec de la neige. 5 à 15 cm de neige fraîche. Vent d'ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\n\nVendredi\nCiel principalement nuageux avec de la neige. Jusqu’à 5 cm de neige fraîche. Vent d’ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\n\nSamedi\nCiel partiellement nuageux avec des averses isolées. Vent d'ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\n\nDimanche\nCiel principalement couvert avec de la neige. De 5 à 15 cm de neige fraîche. Vent d'ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Vendredi soir\nCiel principalement couvert. Vent d'ouest de 40 km/h au sommet de la crête. Température à la limite forestière : -9 °C.\n\nSamedi\nCiel partiellement nuageux avec des averses de neige l'après-midi. Accumulation négligeable de neige fraîche. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nDimanche\nCiel partiellement nuageux avec de la neige. Jusqu’à 10 cm de neige fraîche. Vent d’ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nLundi\nPrincipalement ensoleillé. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-636EAB5F": "Dogtooth",
@@ -220,7 +221,7 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Un vent du sud-ouest modéré à fort continue de redistribuer la neige fraîche et meuble, ce qui favorise la formation continue de plaques de neige à la limite forestière et au-dessus. Si elles sont déclenchées, ces plaques pourraient se propager jusqu’aux couches fragiles situées près de la base du manteau neigeux."
+       "comment": "La neige tombée lors de la tempête de la semaine dernière est meuble et susceptible de se déplacer. Soyez vigilants face à l'accumulation de neige sous l'effet du vent dans les zones ouvertes à la lisière de la forêt et en altitude. Si elles se déclenchent, ces plaques pourraient se propager jusqu'à des couches fragiles plus profondes, provoquant ainsi de grandes avalanches."
       },
       {
        "comment": "La base du manteau neigeux est très fragile, avec des facettes non consolidées et du givre de profondeur. De très grosses avalanches se sont récemment déclenchées sur cette couche. Les couches fragiles de givre de surface situées au milieu du manteau neigeux restent également préoccupantes."

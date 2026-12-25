@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T18:42:00Z",
+ "generatedAt": "2026-12-25T23:12:59Z",
  "region": "GE-MM-01",
  "languages": [
   "en"
@@ -35,12 +35,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "cbbee51f-f94d-53e2-8c04-97c08143b736",
+   "bulletinID": "c4d5e042-c9ae-51bb-be54-2402c452831a",
    "lang": "en",
-   "publicationTime": "2026-12-21T05:51:49Z",
+   "publicationTime": "2026-12-25T18:52:08Z",
    "validTime": {
-    "startTime": "2026-12-21T05:51:49Z",
-    "endTime": "2026-12-24T14:00:00Z"
+    "startTime": "2026-12-25T18:52:08Z",
+    "endTime": "2026-12-28T14:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -75,6 +75,67 @@
    ],
    "avalancheProblems": [
     {
+     "problemType": "wet_snow",
+     "aspects": [
+      "SE",
+      "S",
+      "SW",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "comment": "In the following days air temperatures in the afternoon are about to stay above 0C at the resort level.\nCurrent cloud cover can make it worse as it might create a greenhouse effect.\nAlso keep in mind that we have faceted snow at the base of the snowpack that might collapse under a load of a wet loose avalanche and cause a bigger avalanche.",
+     "customData": {
+      "avalancheGeorgia": {
+       "bands": [
+        "highAlpine",
+        "alpine"
+       ],
+       "priority": 0,
+       "problemType": "looseWet",
+       "confidence": "moderate",
+       "trend": "deteriorating"
+      }
+     }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "comment": "In the following days air temperatures in the afternoon are about to stay above 0C at the resort level.\nCurrent cloud cover can make it worse as it might create a greenhouse effect.\nAlso keep in mind that we have faceted snow at the base of the snowpack that might collapse under a load of a wet loose avalanche and cause a bigger avalanche.",
+     "customData": {
+      "avalancheGeorgia": {
+       "bands": [
+        "subAlpine"
+       ],
+       "priority": 0,
+       "problemType": "looseWet",
+       "confidence": "moderate",
+       "trend": "deteriorating"
+      }
+     }
+    },
+    {
      "problemType": "persistent_weak_layers",
      "aspects": [
       "N",
@@ -87,101 +148,40 @@
       "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "good",
-     "frequency": "few",
+     "snowpackStability": "poor",
+     "frequency": "some",
      "avalancheSize": 2,
-     "comment": "Even though the start of the season received a number of snowfalls and snowpack is quite thick at the higher elevations in the shaded areas, we can't yet exclude the main early season danger - persistent slab residing on early season faceted snow.",
+     "comment": "Our findings indicate that weak faceted layer is sitting at the bottom of the snowpack on shaded aspects in the high alpine and is likely to be there in the alpine as well.\nWith snowpack being more than 1 m. above this layer it is less likely to be triggered by a single rider, but in some areas with a shallower snowpack a load of a single rider can cause the collapse of this layer and a subsequent avalanche.\nSuch full profile (although natural) avalanches were spotted recently.\nStay further away from rocks above the snow surface as these might indicate shallower areas of the snowpack.",
      "customData": {
       "avalancheGeorgia": {
        "bands": [
         "highAlpine",
         "alpine"
        ],
-       "priority": 0,
+       "priority": 1,
        "problemType": "persistentSlab",
        "confidence": "low",
-       "trend": "noChange"
-      }
-     }
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW",
-      "W",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "2600"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 1,
-     "comment": "Watch out for the uncohesive dry top layer snow avalanches higher up on the mountain",
-     "customData": {
-      "avalancheGeorgia": {
-       "bands": [
-        "highAlpine"
-       ],
-       "priority": 1,
-       "problemType": "looseDry",
-       "confidence": "moderate",
-       "trend": "noChange"
-      }
-     }
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "2000",
-      "upperBound": "2600"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 1,
-     "comment": "Watch out for the uncohesive dry top layer snow avalanches higher up on the mountain",
-     "customData": {
-      "avalancheGeorgia": {
-       "bands": [
-        "alpine"
-       ],
-       "priority": 1,
-       "problemType": "looseDry",
-       "confidence": "moderate",
        "trend": "noChange"
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Season 2026-2027 in Gudauri area is finally on!\nStart of this season has been marked by a few consecutive significant snowfalls that created a rather well-bonded snowpack that further settled down after a last significant storm of December, 11.\n\nGudauri is now stuck in a high pressure ridge and this current prolonged period of fair, calm, dry weather is about to persist for at least another week.\nThese conditions are creating a quite bad base layer for the upcoming snow later in the season (as the snow surface is now being crystallized by daily solar radiation cycle) but for the time being this provides better possibilites to explore the area.\n\nBut remember: enough to ride - enough to slide!\nCurrent dangers are possible persistent slabs in isolated areas on shaded aspects, dry loose on steeper slopes in the high alpine.\n\nHelp us improve the forecast by providing observations about current conditions!"
+    "comment": "Danger rating stays at the same level,\nHowever, as the air temps will remain above 0C during the day time we have additional danger to keep an eye out - wet loose avalanches on steeper slopes in the afternoon.\n\nWe encourage you to use our new feature and submit observations - more information we have, the more precise our forecast will be!"
    },
    "snowpackStructure": {
-    "comment": "Total snow depth is now ranging from 30 cms at lower elevations to about 170 cms in the High Alpine.\nSnowpack is reported to be quite uniform across alpine and high alpine (with snow hardness being 1F/P) and no tests that had shown concerning weak layers were reported.\nNo widespread signs of instablity were reported as well.\nStrong solar radiation throughout the day with cold nights currently transform top layer of the snowpack into crystallized snow."
+    "comment": "Snowpack depth ranges from 50 cm in the Alpine to around 180 cm in the High alpine with much less in the Sub Alpine.\nMost of the snowpack is quite uniform (with hardness ranging from 4F to P with hardness gradually changing between layers)\nRecent snowpits in the high alpine indicate that at the very bottom of the snowpack sits a weak (although thin) faceted layer."
    },
    "travelAdvisory": {
-    "comment": "Snowpack is still quite thin in sun-exposed areas and rocks are still a hazard - avoid irregularities (bumps, small ridges) on the snow surface!"
+    "comment": "Flat light\nRocks"
    },
    "weatherForecast": {
-    "comment": "Sunny with temperatures ranging from -10C at night to -2C during the day at the resort level (2000 m.)\nSome light high altitude clouds will roll in on 21, 22 and 24 of December.\nNo precipitation is forecasted.\nLight S/SE winds."
+    "comment": "Warm with air temps as high as 4C on Saturday afternoon at the resort level. Slowly dropping to 0C mid-day through Monday.\nSlightly below 0C after the sunset.\nLight S winds throughout the forecast period with Moderate WSW winds on Friday night.\nLow cloud cover."
    },
    "customData": {
     "avalancheGeorgia": {
-     "expired": true,
-     "forecastId": 241
+     "expired": false,
+     "forecastId": 242
     },
     "RIKI": {
      "sourceID": "ge-avalanche-georgia"
