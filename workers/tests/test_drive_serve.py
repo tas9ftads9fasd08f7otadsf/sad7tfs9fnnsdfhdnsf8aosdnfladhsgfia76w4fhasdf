@@ -62,8 +62,7 @@ class PoolGet(unittest.TestCase):
             self.conns.append(c)
             return c
 
-        for p in (mock.patch.object(serve, "connect", connect),
-                  mock.patch.object(serve.time, "sleep")):
+        for p in (mock.patch.object(serve, "connect", connect), mock.patch.object(serve.time, "sleep")):
             p.start()
             self.addCleanup(p.stop)
 
@@ -79,12 +78,14 @@ class PoolGet(unittest.TestCase):
 
     def test_a_redirect_is_remembered_and_costs_no_try(self):
         pool = serve.Pool()
-        self.script += [Resp(302, headers={"Location": "https://cdn.example/x?sig=1"}),
-                        Resp(206, b"ab"), Resp(206, b"cd")]
+        self.script += [
+            Resp(302, headers={"Location": "https://cdn.example/x?sig=1"}),
+            Resp(206, b"ab"),
+            Resp(206, b"cd"),
+        ]
         pool.get("F", "bytes=0-1", want=2, tries=1)
         pool.get("F", "bytes=2-3", want=2, tries=1)
-        self.assertEqual([(h, p) for h, p, _ in self.seen[1:]],
-                         [("cdn.example", "/x?sig=1")] * 2)
+        self.assertEqual([(h, p) for h, p, _ in self.seen[1:]], [("cdn.example", "/x?sig=1")] * 2)
 
     def test_an_expired_redirect_goes_back_to_the_file(self):
         pool = serve.Pool()
@@ -140,6 +141,20 @@ class PoolGet(unittest.TestCase):
             self.assertEqual(pool.get("F", "bytes=0-0", want=1, tries=1)[2], b"a")
         self.assertGreater(pool.cooldown, 0)
 
+    def test_the_rate_limit_is_waited_out_for_half_an_hour(self):
+        # 826 a refill reads and writes beside an import that holds the limit
+        pool = serve.Pool()
+        self.script += [Resp(429)] * (serve.LIMIT_WAITS + 2)
+        waits = []
+        with (
+            mock.patch.object(pool, "_wait_out"),
+            mock.patch.object(pool, "_slow_down", lambda after, n: waits.append(min(2.0**n, serve.LIMIT_LONGEST))),
+            self.assertRaisesRegex(RuntimeError, "429"),
+        ):
+            pool.get("F", "bytes=0-0", want=1, tries=1)
+        self.assertGreater(sum(waits), 25 * 60)
+        self.assertLess(sum(waits), 40 * 60)
+
     def test_network_errors_use_up_the_tries(self):
         self.script += [OSError("reset")] * 3
         with self.assertRaisesRegex(RuntimeError, "3 tries.*reset"):
@@ -190,7 +205,7 @@ class FakePool:
         if file_id == "broken":
             raise RuntimeError("Drive said no")
         a, b = (int(v) for v in rng.split("=")[1].split("-"))
-        return 206, {}, self.data[a:b + 1]
+        return 206, {}, self.data[a : b + 1]
 
 
 class Handler(unittest.TestCase):
@@ -237,7 +252,7 @@ class Handler(unittest.TestCase):
         for part, (a, b) in zip(parts, ((0, 3), (100, 103))):
             head, payload = part.split(b"\r\n\r\n", 1)
             self.assertIn(f"Content-Range: bytes {a}-{b}/".encode(), head)
-            self.assertEqual(payload.rstrip(b"\r\n"), self.DATA[a:b + 1])
+            self.assertEqual(payload.rstrip(b"\r\n"), self.DATA[a : b + 1])
 
     def test_a_range_past_the_end_is_416_not_the_whole_file(self):
         resp, _ = self.ask("GET", "/dmr5.tif", "bytes=5000-6000")

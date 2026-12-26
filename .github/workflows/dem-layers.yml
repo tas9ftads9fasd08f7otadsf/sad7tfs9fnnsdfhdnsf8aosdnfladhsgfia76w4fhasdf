@@ -795,7 +795,7 @@ jobs:
     # the other half: the same script with `ONLY: rocks`; the steps are explained at `contours`
     name: Rocks
     needs: [keys, shading-rocks]
-    if: ${{ !cancelled() && inputs.opt_contours == 'true' }}
+    if: ${{ !cancelled() && inputs.opt_rocks == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -78,7 +78,7 @@ class Options(unittest.TestCase):
 
     def test_czechia_takes_dmr5g(self):
         # 700 Czechia's regions take terrain, rocks and contours from its DMR 5G grid
-        for region in ("cesko", "praha"):
+        for region in ("ustecky", "praha"):
             v, _ = self.ok(f"--region={region}", **FROM_SETTINGS)
             self.assertEqual(
                 (v["contour_source"], v["rock_source"], v["shading_source"]), ("dmr5g", "dmr5g", "dmr5g"), region
@@ -90,12 +90,49 @@ class Options(unittest.TestCase):
 
     def test_austria_takes_bev(self):
         # 690 Austria's regions take terrain, rocks and contours from BEV's LiDAR
-        for region in ("rakusko", "wien"):
+        for region in ("tirol", "wien"):
             v, _ = self.ok(f"--region={region}", **FROM_SETTINGS)
             self.assertEqual(
                 (v["contour_source"], v["rock_source"], v["shading_source"]), ("bev", "bev", "bev"), region
             )
             self.assertEqual((v["contours"], v["terrain"], v["rock_dem"]), ("true", "true", "bev"), region)
+
+    def test_a_country_skips_what_its_regions_carry(self):
+        # 826 run 51974147212: 1446 rock chunks over the cap of 600, and the 2 m cut filled the disk
+        for region, dem in (("slovensko", "dmr5"), ("cesko", "dmr5g"), ("rakusko", "bev")):
+            v, said = self.ok(f"--region={region}", **FROM_SETTINGS)
+            self.assertEqual((v["rocks"], v["rock_source"], v["rock_dem"]), ("false", "none", ""), region)
+            self.assertEqual(v["terrain_advanced"], "false", region)
+            self.assertEqual((v["contour_source"], v["contours"], v["terrain"]), (dem, "true", "true"), region)
+            self.assertIn(f"Rocks aren't made for {region}", said)
+            self.assertNotIn("::error::", said)
+
+    def test_a_region_of_a_country_keeps_both(self):
+        # 826
+        v, said = self.ok("--region=presovsky", **FROM_SETTINGS)
+        self.assertEqual((v["rocks"], v["rock_dem"], v["terrain_advanced"]), ("true", "dmr5", "true"))
+        self.assertNotIn("too large", said)
+
+    def test_a_piece_of_a_country_is_computed_whole(self):
+        # 826 a quick test or a crop of the country is as small as a region
+        for arg in ("--test=true", "--options=crop_bbox=17,48,18,49"):
+            v, said = self.ok("--region=slovensko", arg, **FROM_SETTINGS)
+            self.assertEqual((v["rocks"], v["terrain_advanced"]), ("true", "true"), arg)
+            self.assertNotIn("too large", said)
+
+    def test_the_run_page_says_what_a_country_skips(self):
+        # 826 only what was really skipped is said, once each
+        with tempfile.TemporaryDirectory() as folder:
+            page = os.path.join(folder, "summary.md")
+            self.ok("--region=slovensko", f"--summary={page}", **FROM_SETTINGS)
+            with open(page, encoding="utf-8") as f:
+                text = f.read()
+            self.assertEqual(text.count("too large for one run"), 2)
+            self.assertIn("its 8 regions have their own", text)
+            page = os.path.join(folder, "austria.md")
+            self.ok("--region=rakusko", f"--summary={page}", **FROM_SETTINGS)
+            with open(page, encoding="utf-8") as f:
+                self.assertEqual(f.read().count("too large for one run"), 1)
 
     def test_a_range_takes_the_mountain_category(self):
         # 665 the ranges are micro-regions now; 679 a range key is dashed
