@@ -1,8 +1,11 @@
+import contextlib
+import io
 import os
 import re
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from load import needs_cmd, worker
 
@@ -28,8 +31,36 @@ class CheckHeights(unittest.TestCase):
 
     def test_every_known_place_is_complete(self):
         for point in check.known():
-            self.assertTrue(16 < point["lon"] < 23 and 47 < point["lat"] < 50, point["name"])
-            self.assertTrue(100 < point["height"] < 2700, point["name"])
+            self.assertTrue(-180 < point["lon"] < 180 and -80 < point["lat"] < 80, point["name"])
+            self.assertTrue(10 < point["height"] < 4810, point["name"])
+
+    # 810 only Slovakia had places, so any other country's heights passed unchecked
+    def test_every_country_with_lidar_has_places(self):
+        places = check.known()
+        for country in ("SK", "CZ", "AT", "CH", "IT", "PL", "FR", "NO", "DE", "NZ", "CA", "US"):
+            self.assertGreaterEqual(sum(p["country"] == country for p in places), 3, country)
+        self.assertEqual(len({p["name"] for p in places}), len(places))
+        self.assertEqual(len({(p["lon"], p["lat"]) for p in places}), len(places))
+
+    def run_on(self, height):
+        said = io.StringIO()
+        with (
+            mock.patch.object(check, "tif_sample", lambda files: lambda point: height),
+            contextlib.redirect_stdout(said),
+        ):
+            return check.main(["--tif", "x.tif"]), said.getvalue()
+
+    # 810 a region with no known place said so only in a line nobody read
+    def test_heights_with_no_known_place_warn(self):
+        code, said = self.run_on(None)
+        self.assertEqual(code, 0)
+        self.assertIn("::warning::no place of known height", said)
+
+    def test_a_checked_height_does_not_warn(self):
+        code, said = self.run_on(5000.0)
+        self.assertEqual(code, 1)
+        self.assertNotIn("::warning::", said)
+        self.assertIn("::error::", said)
 
     def test_tile_of_the_known_tile(self):
         x, y = check.tile_of(20.19, 49.25, 13)

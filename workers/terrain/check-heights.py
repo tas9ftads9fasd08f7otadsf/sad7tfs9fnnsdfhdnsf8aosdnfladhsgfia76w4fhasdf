@@ -166,7 +166,11 @@ def main(argv):
             return height if height is None or height > -100 else None
 
     checked, missed = misses(points, sample)
-    print(f"known heights checked: {', '.join(checked) or 'none in this area'}")
+    if checked:
+        print(f"known heights checked: {', '.join(checked)}")
+    else:
+        # a wrong datum in a new country would otherwise pass in silence
+        print("::warning::no place of known height in this area – add one to config/known-heights.json, unchecked now")
     for line in missed:
         print(f"::error::heights miss a known place – {line}")
     return 1 if missed else 0
