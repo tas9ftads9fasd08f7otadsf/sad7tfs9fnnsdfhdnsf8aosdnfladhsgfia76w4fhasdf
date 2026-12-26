@@ -519,6 +519,34 @@ def name_range_outlines(data):
             node.pop("outline", None)
 
 
+# catalog fields of a layer beside `<layer>_maxzoom`
+LAYER_FIELDS = {
+    "contours": ("contour_interval", "dem_source"),
+    "rocks": ("rock_slope", "rock_source"),
+    "terrain": ("terrain_source",),
+}
+
+
+def keep_layers(entry, old, kept):
+    """The packages in `kept` stayed as published, so the entry says of them what it said."""
+    for layer in (k for key in kept for k in packages.package(key).get("manifest") or ()):
+        for field in (f"{layer}_maxzoom", *LAYER_FIELDS.get(layer, ())):
+            entry.pop(field, None)
+            if field in old:
+                entry[field] = old[field]
+        tiles = entry.setdefault("tiles", {})
+        tiles.pop(layer, None)
+        if layer in (old.get("tiles") or {}):
+            tiles[layer] = old["tiles"][layer]
+
+        def says(piece, layer=layer):
+            return piece in (layer, f"no_{layer}") or piece.startswith(f"{layer}_")
+
+        entry["layers"] = [p for p in entry["layers"] if not says(p)] + [p for p in old.get("layers") or () if says(p)]
+    if not entry.get("tiles"):
+        entry.pop("tiles", None)
+
+
 def write_catalog(
     path,
     parts,
@@ -534,6 +562,7 @@ def write_catalog(
     retired=(),
     live=None,
     drive=None,
+    kept=(),
 ):
     """Add (or overwrite) an entry in `maps.json`. True when it changed.
 
@@ -676,9 +705,10 @@ def write_catalog(
         entry["maps"] = {k: dict(v) for k, v in old_maps.items() if k not in decided}
     if merge:
         # what this run doesn't know it must not delete – with `merge` the catalog is the base
-        kept = {k: v for k, v in node.items() if k != "maps" and k not in NESTS}
-        kept.update(entry)
-        entry = kept
+        known = {k: v for k, v in node.items() if k != "maps" and k not in NESTS}
+        known.update(entry)
+        entry = known
+    keep_layers(entry, node, kept)
     for kind, name, size, fid, fmt, sha in uploaded:
         write_package(
             entry["maps"],

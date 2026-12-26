@@ -606,7 +606,7 @@ jobs:
     name: Package to Drive and the catalog
     needs: [plan, dem, transport, trails, points, water, ski, settlements, boundaries, aerial]
     # half a new range would be a lying package
-    if: ${{ !cancelled() && needs.dem.result == 'success' && needs.transport.result == 'success' && needs.trails.result == 'success' && needs.points.result == 'success' && needs.water.result == 'success' && needs.ski.result != 'failure' && needs.settlements.result == 'success' && needs.boundaries.result == 'success' && needs.aerial.result == 'success' && needs.plan.outputs.opt_publish == 'true' }}
+    if: ${{ !cancelled() && needs.dem.result == 'success' && needs.transport.result == 'success' && needs.trails.result == 'success' && needs.points.result == 'success' && needs.water.result == 'success' && (needs.ski.result == 'success' || needs.ski.result == 'skipped') && needs.settlements.result == 'success' && needs.boundaries.result == 'success' && needs.aerial.result == 'success' && needs.plan.outputs.opt_publish == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       # `maps.json`, the one place anything reaches the repository

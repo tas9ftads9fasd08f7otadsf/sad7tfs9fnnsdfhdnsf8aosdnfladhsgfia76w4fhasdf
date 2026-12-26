@@ -164,7 +164,7 @@ def network_heights(network):
 
 
 def sample_heights(network, dem, step_m=0.0):
-    """Heights from the model; when that fails, the archive goes without and says so."""
+    """Heights from the model; asked for and not got is an error, never a flat network."""
     import heights  # noqa: PLC0415
 
     t0 = time.time()
@@ -175,8 +175,9 @@ def sample_heights(network, dem, step_m=0.0):
             from_model, from_neighbours, none = heights.fill(network, dem)
             with_prof, no_prof = 0, len(network.edges)
     except Exception as e:  # noqa: BLE001
-        print(f"::warning::Heights from {dem} couldn't be sampled ({e}) – the archive goes without them.")
-        return
+        raise SystemExit(f"::error::Heights from {dem} couldn't be sampled ({e}) – no archive without them.") from e
+    if network.nodes and not from_model:
+        raise SystemExit(f"::error::Model {dem} gave none of {len(network.nodes)} nodes a height – no flat archive.")
     print(f"Heights: {from_model} nodes from the model, {from_neighbours} from neighbours ({time.time() - t0:.0f} s)")
     if step_m > 0:
         print(f"Profile every {step_m:g} m: {with_prof} edges, {no_prof} without")

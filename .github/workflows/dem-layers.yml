@@ -287,6 +287,12 @@ on:
       res_contours:
         description: "Result of the contours job (for the run summary)"
         value: ${{ jobs.results.outputs.contours }}
+      res_rocks:
+        description: "Result of the rocks job (a failed one keeps the published package)"
+        value: ${{ jobs.results.outputs.rocks }}
+      res_terrain_advanced:
+        description: "Result of the advanced height model job (a failed one keeps the published package)"
+        value: ${{ jobs.results.outputs.terrain_advanced }}
       res_terrain:
         description: "Result of the hillshading job (for the run summary)"
         value: ${{ jobs.results.outputs.terrain }}
@@ -1153,16 +1159,17 @@ jobs:
   # results (actionlint doesn't know `jobs.<id>.result` in outputs), `always()`
   results:
     name: Layer results
-    needs: [contours, rocks, terrain, shading-rocks]
+    needs: [contours, rocks, terrain, terrain-advanced, shading-rocks]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     outputs:
       contours: ${{ needs.contours.result }}
       rocks: ${{ needs.rocks.result }}
       terrain: ${{ needs.terrain.result }}
+      terrain_advanced: ${{ needs.terrain-advanced.result }}
       shading_rocks: ${{ needs.shading-rocks.result }}
     steps:
       - name: How the layers went
         run: |
           set -uo pipefail
-          echo "contours=${{ needs.contours.result }}, rocks=${{ needs.rocks.result }}, hillshading=${{ needs.terrain.result }}, rocks from hillshading=${{ needs.shading-rocks.result }}"
+          echo "contours=${{ needs.contours.result }}, rocks=${{ needs.rocks.result }}, hillshading=${{ needs.terrain.result }}, advanced height model=${{ needs.terrain-advanced.result }}, rocks from hillshading=${{ needs.shading-rocks.result }}"
