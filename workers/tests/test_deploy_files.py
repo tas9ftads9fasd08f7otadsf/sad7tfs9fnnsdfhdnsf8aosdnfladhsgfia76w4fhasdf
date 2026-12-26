@@ -407,6 +407,136 @@ class PublishUnchanged(unittest.TestCase):
         self.assertEqual((got["terrain"]["run"], got["water"]["run"]), ("9", "10"))
 
 
+class FailedLayers(unittest.TestCase):
+    """818: a failed layer job deleted the region's good package, as if the layer were off."""
+
+    def failed(self, *words):
+        return packages.failed_packages(" ".join(words))
+
+    def test_a_job_that_did_not_finish_is_failed(self):
+        self.assertEqual(self.failed("water=failure/true"), {"water"})
+        self.assertEqual(self.failed("water=cancelled/true"), {"water"})
+        # its own job is skipped or never ran when one before it failed
+        self.assertEqual(self.failed("terrain_advanced=skipped/true"), {"terrain_advanced"})
+        self.assertEqual(self.failed("contours=/true"), {"contours"})
+
+    def test_a_layer_off_or_empty_is_not_failed(self):
+        self.assertEqual(self.failed("water=skipped/false", "ski=/", "rocks=success/true"), set())
+        self.assertEqual(packages.failed_packages(""), set())
+
+    def test_a_job_fails_every_package_it_feeds(self):
+        self.assertEqual(self.failed("transport=failure/true"), {"roads", "paths"})
+        self.assertEqual(self.failed("features=failure/true"), {"landscape", "points"})
+        self.assertEqual(self.failed("routing=failure/true", "water=success/true"), {"roads"})
+
+    def test_an_unknown_job_stops_the_publish(self):
+        with self.assertRaises(SystemExit):
+            self.failed("lakes=failure/true")
+
+    def test_every_job_fills_a_known_layer(self):
+        known = {k for p in packages.listing() for k in p.get("manifest") or ()}
+        for job, layers in packages.LAYER_JOBS.items():
+            self.assertLessEqual(set(layers), known, job)
+
+    def test_both_publishing_jobs_hand_every_result_over(self):
+        path = os.path.join(os.path.dirname(WORKERS), ".github", "workflows", "build-map-region.yml")
+        with open(path, encoding="utf-8") as f:
+            told = f.read().split("LAYER_RESULTS: >-\n")[1:]
+        self.assertEqual(len(told), 2)
+        for block in told:
+            words = [line.strip() for line in block.splitlines()[: len(packages.LAYER_JOBS)]]
+            self.assertEqual([w.split("=")[0] for w in words], list(packages.LAYER_JOBS))
+            self.assertTrue(all(w.count("${{") == 2 and "}}/${{" in w for w in words), words)
+
+    def publish(self, results, fmt="zip"):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        site = os.path.join(tmp, "_site")
+        man = {"default_region": "trnavsky", "regions": {"trnavsky": {"history": "tiles/trnavsky-history.pmtiles"}}}
+        touch(site, "tiles/manifest.json", json.dumps(man).encode())
+        touch(site, "tiles/trnavsky-history.pmtiles", b"forts")
+
+        def published(key):
+            rec = {"file": f"trnavsky-{key}.{fmt}", "link": f"https://drive.google.com/file/d/{key}/view", "size": 7}
+            return dict(rec, formats={fmt: rec})
+
+        old = {
+            "maps": {"water": published("water"), "history": published("history")},
+            "water_maxzoom": 14,
+            "tiles": {"water": "tiles/trnavsky-water.pmtiles"},
+            "layers": ["no_rocks", "water", "history"],
+        }
+        maps, told = os.path.join(tmp, "maps.json"), os.path.join(tmp, "out")
+        with open(maps, "w") as f:
+            json.dump({"slovensko": {"regions": {"trnavsky": old}}}, f)
+        env = {
+            "REGION_KEY": "trnavsky",
+            "AREA_KEY": "whole",
+            "TEST_KM2": "0",
+            "MAP_LAYERS": "",
+            "MOUNTAIN_COUNTRY": "",
+            "HISTORY_ENABLED": "true",
+            "LAYER_RESULTS": results,
+            "GITHUB_RUN_NUMBER": "10",
+            "GITHUB_OUTPUT": told,
+            "RUNNER_TEMP": tmp,
+        }
+        with mock.patch.dict(os.environ, env):
+            publish = worker("deploy/publish-map.py")
+            drive = publish.folder
+            delete = mock.Mock(return_value=0)
+            live = {"water": "trnavsky-water.zip", "history": "trnavsky-history.zip"}
+            packer = mock.Mock(return_value=5)
+            with (
+                mock.patch.object(publish.auth, "from_env", return_value=object()),
+                mock.patch.object(publish.auth, "can_write", return_value=True),
+                mock.patch.object(drive, "folder_id", return_value="root"),
+                mock.patch.object(publish.layout, "package_folder", return_value="F"),
+                mock.patch.object(drive, "ids_in", return_value=live),
+                mock.patch.object(drive, "delete_named", delete),
+                mock.patch.object(drive, "upload_clobber", mock.Mock(return_value=("H2", True))),
+                mock.patch.dict(publish.PACKERS, {fmt: packer}),
+                mock.patch.object(publish, "has_aa", return_value=True),
+                mock.patch.object(
+                    sys, "argv", ["publish-map.py", f"--site={site}", f"--maps={maps}", f"--format={fmt}"]
+                ),
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(publish.main(), 0)
+        with open(maps) as f:
+            node = json.load(f)["slovensko"]["regions"]["trnavsky"]
+        with open(told) as f:
+            kept = dict(line.strip().split("=", 1) for line in f)["kept"]
+        return {c.args[2] for c in delete.call_args_list}, node, kept
+
+    def test_a_failed_layer_keeps_its_package_and_its_entry(self):
+        for fmt in ("zip", "aar"):
+            for result in ("failure", "cancelled", "skipped"):
+                with self.subTest(fmt=fmt, result=result):
+                    gone, node, kept = self.publish(f"water={result}/true history=success/true", fmt)
+                    self.assertNotIn(f"trnavsky-water.{fmt}", gone)
+                    self.assertEqual(node["maps"]["water"]["link"], "https://drive.google.com/file/d/water/view")
+                    self.assertEqual(
+                        (node["water_maxzoom"], node["tiles"]["water"]), (14, "tiles/trnavsky-water.pmtiles")
+                    )
+                    self.assertIn("water", node["layers"])
+                    self.assertEqual(kept, "water")
+
+    def test_a_layer_off_or_empty_still_goes(self):
+        for state in ("skipped/false", "success/true"):
+            with self.subTest(state=state):
+                gone, node, kept = self.publish(f"water={state} history=success/true")
+                self.assertIn("trnavsky-water.zip", gone)
+                self.assertNotIn("water", node["maps"])
+                self.assertNotIn("water_maxzoom", node)
+                self.assertEqual(kept, "")
+
+    def test_a_package_half_of_whose_jobs_failed_is_not_published(self):
+        _gone, node, kept = self.publish("history=failure/true")
+        self.assertEqual(kept, "history")
+        self.assertEqual(node["maps"]["history"]["link"], "https://drive.google.com/file/d/history/view")
+
+
 class PublishLiveIds(unittest.TestCase):
     def setUp(self):
         env = {

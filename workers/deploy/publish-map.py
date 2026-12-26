@@ -300,6 +300,15 @@ def main():
             f"publish. (Did the `deploy` job get as far as "
             f"assembling the site?)"
         )
+    # a job that failed looks like a layer that is off, whose old package is deleted
+    broken = registry.failed_packages(os.environ.get("LAYER_RESULTS", ""))
+    kept = sorted(b[0] for b in batch if b[0] in broken)
+    batch = [b for b in batch if b[0] not in broken]
+    for kind in kept:
+        log(f"::error::A job of package `{kind}` didn't finish – the published package and its catalog entry stay.")
+    if gh_out:
+        with open(gh_out, "a") as f:
+            f.write(f"kept={','.join(kept)}\n")
     # what this run decides – one list for deleting and for the catalog
     owns = [kind or "base" for kind, *_ in batch]
     for kind, description, _base, fs in batch:
@@ -434,6 +443,7 @@ def main():
             retired=RETIRED,
             live=live,
             drive=where,
+            kept=kept,
         )
         if args.summary and changed:
             with open(args.summary, "a") as f:

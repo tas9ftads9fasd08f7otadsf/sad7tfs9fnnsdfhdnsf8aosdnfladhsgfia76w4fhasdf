@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from types import SimpleNamespace
+from unittest import mock
 
 from load import needs, worker
 
@@ -173,6 +174,34 @@ class Crosscheck(unittest.TestCase):
 
     def test_air_m(self):
         self.assertAlmostEqual(self.c.air_m((480000000, 170000000), (490000000, 170000000)), 111195, delta=5)
+
+
+@needs("numpy")
+class AskedHeights(unittest.TestCase):
+    """818: heights that couldn't be sampled were a warning and the network went out flat."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tiles = worker("routing/tiles.py")
+        cls.heights = worker("routing/heights.py", name="heights")
+
+    def sample(self, network, **stub):
+        with mock.patch.multiple(self.heights, **stub), redirect_stdout(io.StringIO()):
+            self.tiles.sample_heights(network, "all.vrt", 5.0)
+
+    def test_a_failed_sampling_is_an_error(self):
+        with self.assertRaisesRegex(SystemExit, "::error::.*gdalwarp"):
+            self.sample(grid(2), fill_with_profiles=mock.Mock(side_effect=OSError("gdalwarp")))
+
+    def test_no_node_with_a_height_is_an_error(self):
+        with self.assertRaisesRegex(SystemExit, "::error::.*none of 4 nodes"):
+            self.sample(grid(2), fill_with_profiles=lambda *_: (0, 0, 4, 0, 4))
+
+    def test_some_nodes_without_a_height_go_out(self):
+        self.sample(grid(2), fill_with_profiles=lambda *_: (1, 2, 1, 3, 1))
+
+    def test_an_area_without_a_road_needs_no_height(self):
+        self.sample(SimpleNamespace(nodes={}, edges=[]), fill_with_profiles=lambda *_: (0, 0, 0, 0, 0))
 
 
 @needs("pmtiles")

@@ -1072,6 +1072,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      kept: ${{ steps.publish.outputs.kept }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -1339,6 +1341,23 @@ jobs:
           TEST_KM2: ${{ needs.plan.outputs.test_km2 }}
           TILES_MAXZOOM: ${{ needs.tiles.outputs.maxzoom }}
           TRAILS_ENABLED: ${{ needs.trails.outputs.enabled || 'false' }}
+          # `job=result/wanted`: a failed layer keeps its published package
+          LAYER_RESULTS: >-
+            contours=${{ needs.dem.outputs.res_contours }}/${{ needs.plan.outputs.opt_contours }}
+            rocks=${{ needs.dem.outputs.res_rocks }}/${{ needs.plan.outputs.opt_contours }}
+            terrain=${{ needs.dem.outputs.res_terrain }}/${{ needs.plan.outputs.opt_terrain }}
+            terrain_advanced=${{ needs.dem.outputs.res_terrain_advanced }}/${{ needs.plan.outputs.opt_terrain_advanced }}
+            trails=${{ needs.trails.result }}/${{ needs.plan.outputs.opt_trails }}
+            features=${{ needs.features.result }}/${{ needs.plan.outputs.opt_features }}
+            transport=${{ needs.transport.result }}/${{ needs.plan.outputs.opt_transport }}
+            boundaries=${{ needs.boundaries.result }}/${{ needs.plan.outputs.opt_boundaries }}
+            water=${{ needs.water.result }}/${{ needs.plan.outputs.opt_water }}
+            railways=${{ needs.railways.result }}/${{ needs.plan.outputs.opt_rail }}
+            history=${{ needs.history.result }}/${{ needs.plan.outputs.opt_history }}
+            names=${{ needs.names.result }}/${{ needs.plan.outputs.opt_names }}
+            ski=${{ needs.ski.result }}/${{ needs.plan.outputs.opt_ski }}
+            settlements=${{ needs.settlements.result }}/${{ needs.plan.outputs.opt_buildings }}
+            routing=${{ needs.routing.result }}/${{ needs.plan.outputs.opt_routing }}
         run: |
           set -euo pipefail
           python3 workers/deploy/publish-map.py --site=_site \
@@ -1402,6 +1421,21 @@ jobs:
           INPUTS_JSON: ${{ toJSON(inputs) }}
         run: bash workers/deploy/summary.sh
 
+  # a job of its own: a red `deploy` would hold back the other layers' `.aar`
+  kept-packages:
+    name: No layer kept its old package
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.outputs.kept != '' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Say which packages are old
+        env:
+          KEPT: ${{ needs.deploy.outputs.kept }}
+        run: |
+          echo "::error::Their jobs didn't finish, so these packages stay as published before: $KEPT. Run the failed jobs again."
+          exit 1
+
   # what no later run can restore, gone as soon as the map is out; age and the cap stay weekly
   drive-cleanup:
     name: Drop dead Drive cache entries
@@ -1423,7 +1457,7 @@ jobs:
   # After `deploy`, only when it published; a failure doesn't hurt the map.
   apple-archive:
     name: Packages as Apple Archive (.aar)
-    needs: [plan, deploy, dem, trails, features, transport, boundaries, water, railways, history, names, ski, settlements, tiles]
+    needs: [plan, deploy, dem, trails, features, transport, boundaries, water, railways, history, names, ski, settlements, routing, tiles]
     if: ${{ !cancelled() && needs.deploy.result == 'success' && needs.plan.outputs.opt_publish == 'true' && needs.plan.outputs.opt_apple_archive == 'true' }}
     # intel: arm runners left `.aar` jobs waiting for one
     runs-on: macos-15-intel
@@ -1486,6 +1520,23 @@ jobs:
           TEST_KM2: ${{ needs.plan.outputs.test_km2 }}
           TILES_MAXZOOM: ${{ needs.tiles.outputs.maxzoom }}
           TRAILS_ENABLED: ${{ needs.trails.outputs.enabled || 'false' }}
+          # `job=result/wanted`: a failed layer keeps its published package
+          LAYER_RESULTS: >-
+            contours=${{ needs.dem.outputs.res_contours }}/${{ needs.plan.outputs.opt_contours }}
+            rocks=${{ needs.dem.outputs.res_rocks }}/${{ needs.plan.outputs.opt_contours }}
+            terrain=${{ needs.dem.outputs.res_terrain }}/${{ needs.plan.outputs.opt_terrain }}
+            terrain_advanced=${{ needs.dem.outputs.res_terrain_advanced }}/${{ needs.plan.outputs.opt_terrain_advanced }}
+            trails=${{ needs.trails.result }}/${{ needs.plan.outputs.opt_trails }}
+            features=${{ needs.features.result }}/${{ needs.plan.outputs.opt_features }}
+            transport=${{ needs.transport.result }}/${{ needs.plan.outputs.opt_transport }}
+            boundaries=${{ needs.boundaries.result }}/${{ needs.plan.outputs.opt_boundaries }}
+            water=${{ needs.water.result }}/${{ needs.plan.outputs.opt_water }}
+            railways=${{ needs.railways.result }}/${{ needs.plan.outputs.opt_rail }}
+            history=${{ needs.history.result }}/${{ needs.plan.outputs.opt_history }}
+            names=${{ needs.names.result }}/${{ needs.plan.outputs.opt_names }}
+            ski=${{ needs.ski.result }}/${{ needs.plan.outputs.opt_ski }}
+            settlements=${{ needs.settlements.result }}/${{ needs.plan.outputs.opt_buildings }}
+            routing=${{ needs.routing.result }}/${{ needs.plan.outputs.opt_routing }}
           # which branch to fetch a fresh `maps.json` from
           BRANCH: ${{ github.ref_name }}
         run: workers/deploy/apple-archive.sh

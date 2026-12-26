@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Package list access – the one answer to "what gets published" (`config/packages.json`)."""
+
 import json
 import os
 import sys
@@ -41,14 +42,46 @@ def package(key):
     for p in listing():
         if p["key"] == key:
             return p
-    raise SystemExit(f"::error::Package `{key}` is not in {os.path.relpath(REGISTRY)}. "
-                     f"It has: {', '.join(keys())}.")
+    raise SystemExit(f"::error::Package `{key}` is not in {os.path.relpath(REGISTRY)}. It has: {', '.join(keys())}.")
+
+
+# build job → the manifest keys it fills
+LAYER_JOBS = {
+    "contours": ("contours",),
+    "rocks": ("rocks",),
+    "terrain": ("terrain",),
+    "terrain_advanced": ("terrain_advanced",),
+    "trails": ("trails",),
+    "features": ("features", "points"),
+    "transport": ("transport", "paths"),
+    "boundaries": ("boundaries",),
+    "water": ("water",),
+    "railways": ("rail",),
+    "history": ("history",),
+    "names": ("names",),
+    "ski": ("ski",),
+    "settlements": ("buildings",),
+    "routing": ("routing",),
+}
+
+
+def failed_packages(results):
+    """Keys of the packages a wanted but unfinished job feeds; `results` is `job=result/wanted` words."""
+    broken = set()
+    for word in results.split():
+        job, _, state = word.partition("=")
+        result, _, wanted = state.partition("/")
+        if job not in LAYER_JOBS:
+            raise SystemExit(f"::error::Layer job `{job}` in LAYER_RESULTS is unknown. Known: {', '.join(LAYER_JOBS)}.")
+        # a skipped job that was wanted waited for one that failed
+        if result != "success" and (wanted == "true" or result in ("failure", "cancelled")):
+            broken.update(LAYER_JOBS[job])
+    return {p["key"] for p in listing() if broken & set(p.get("manifest") or ())}
 
 
 def retired():
     """Stems nobody builds any more, former names too – their old file on Drive is deleted."""
-    return tuple(s for r in _read().get("retired") or ()
-                 for s in [r["key"], *(r.get("legacy") or ())])
+    return tuple(s for r in _read().get("retired") or () for s in [r["key"], *(r.get("legacy") or ())])
 
 
 def legacy():
@@ -64,10 +97,16 @@ def regenerable():
 
 def for_catalog():
     """Name, mark and line of every package for `maps.json`."""
-    return {p["key"]: {"app": p["app"], "symbol": p["symbol"],
-                       "detail": p["app_detail"], "description": p["description"],
-                       **({"part_of": p["part_of"]} if p.get("part_of") else {})}
-            for p in listing()}
+    return {
+        p["key"]: {
+            "app": p["app"],
+            "symbol": p["symbol"],
+            "detail": p["app_detail"],
+            "description": p["description"],
+            **({"part_of": p["part_of"]} if p.get("part_of") else {}),
+        }
+        for p in listing()
+    }
 
 
 def subpackages(key):
