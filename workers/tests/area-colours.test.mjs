@@ -4,9 +4,9 @@ import { readFileSync } from "node:fs";
 import { buildStyle, normalizeOverrides } from "../../poc/web/themes.js";
 
 const saved = JSON.parse(readFileSync(new URL("../../poc/web/style-overrides.json", import.meta.url)));
-const layersOf = (theme) => buildStyle({
+const layersOf = (theme, mapType = "turisticka") => buildStyle({
   theme,
-  mapType: "turisticka",
+  mapType,
   tilesUrl: "https://x/tiles.pmtiles",
   spriteUrl: "https://x/sprite",
   glyphsUrl: "https://x/fonts/{fontstack}/{range}.pbf",
@@ -24,7 +24,6 @@ const colour = (layers, id, z, prop = "fill-color") => {
 
 // 560 each colour brings our pixels to Mapy's on 59 tiles, at the zooms it is set for
 const WANT = {
-  "landcover-scrub": { 12: "#c9e0ad", 13: "#cde4b1", 14: "#cde4b1" },
   "landcover-wood": { 12: "#c3dea4", 13: "#c8e4a9", 14: "#d0ebb1", 15: "#ceebaf" },
   "landcover-golf": { 13: "#d6e9bb", 16: "#d6e9bb" },
   "landuse-industrial": { 13: "#dad4c5", 14: "#dddad4", 15: "#e5e1d9", 16: "#e5e1d9" },
@@ -47,20 +46,33 @@ test("industrial land is warmer and lighter from z15 than before", () => {
 
 test("the night colours are untouched", () => {
   const night = layersOf("tmava");
-  assert.equal(colour(night, "landcover-scrub", 12), "#272a1e");
   assert.equal(colour(night, "landuse-industrial", 15), "#2b2822");
   assert.equal(colour(night, "landcover-wood", 14), "#17251a");
 });
 
-// 736 Mapy draws scrub as its forest; ours was a strong green that vanished at zoom 12
-test("far out scrub takes the forest's colour and does not snap to a pale one", () => {
-  for (const z of [0, 7, 10, 11]) {
-    assert.equal(colour(day, "landcover-scrub", z), colour(day, "landcover-wood", z), `z${z}`);
+// 807 scrub was a strong green far out that paled at zoom 12
+const lightOf = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+for (const mapType of ["turisticka", "lyziarska"]) {
+  for (const [theme, step] of [["svetla", 12], ["tmava", 5]]) {
+    test(`scrub is darker than the forest at every zoom: ${mapType}, ${theme}`, () => {
+      const layers = layersOf(theme, mapType);
+      const light = (id, z) => lightOf(colour(layers, id, z));
+      for (let z = 0; z <= 20; z++) {
+        assert.ok(light("landcover-wood", z) - light("landcover-scrub", z) >= step, `z${z}`);
+        if (z) assert.ok(Math.abs(light("landcover-scrub", z) - light("landcover-scrub", z - 1)) < 8, `snap at z${z}`);
+      }
+    });
+
+    // 807 fell and tundra share scrub's layer, and are meadows
+    test(`alpine meadows do not turn dark with scrub: ${mapType}, ${theme}`, () => {
+      const layers = layersOf(theme, mapType);
+      const meadow = layers.find((l) => l.id.startsWith("landcover-scrub__var"));
+      assert.ok(JSON.stringify(meadow.filter).includes("tundra"));
+      const pale = (z) => lightOf(colour(layers, meadow.id, z)) - lightOf(colour(layers, "landcover-scrub", z));
+      for (const z of [0, 11, 12, 13, 15, 20]) assert.ok(pale(z) > 5, `z${z}`);
+    });
   }
-  const light = (z) => {
-    const hex = colour(day, "landcover-scrub", z);
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  for (let z = 1; z <= 20; z++) assert.ok(Math.abs(light(z) - light(z - 1)) < 12, `z${z - 1} to z${z}`);
-});
+}

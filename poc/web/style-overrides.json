@@ -29,7 +29,58 @@
       "buildingShadow": "#5d647f"
     }
   },
-  "layers": {},
+  "layers": {
+    "landcover-scrub": {
+      "paint": {
+        "fill-color": [
+          [
+            0,
+            11,
+            "#8db46a"
+          ],
+          [
+            12,
+            12,
+            "#93bb6e"
+          ],
+          [
+            13,
+            13,
+            "#99c272"
+          ],
+          [
+            14,
+            14,
+            "#a0ca77"
+          ],
+          [
+            15,
+            20,
+            "#a2cc78"
+          ]
+        ]
+      },
+      "paintDark": {
+        "fill-color": "#0d1f10"
+      },
+      "variants": [
+        {
+          "attr": "subclass",
+          "values": [
+            "fell",
+            "tundra"
+          ],
+          "label": "alpínske lúky",
+          "paint": {
+            "fill-color": "#c2d9a3"
+          },
+          "paintDark": {
+            "fill-color": "#272a1e"
+          }
+        }
+      ]
+    }
+  },
   "order": [
     {
       "id": "feature-embankment",
@@ -849,27 +900,32 @@
               [
                 0,
                 11,
-                "#bcd9a0"
+                "#8db46a"
               ],
               [
                 12,
                 12,
-                "#c9e0ad"
+                "#93bb6e"
               ],
               [
                 13,
+                13,
+                "#99c272"
+              ],
+              [
                 14,
-                "#cde4b1"
+                14,
+                "#a0ca77"
               ],
               [
                 15,
                 20,
-                "#cbe5ab"
+                "#a2cc78"
               ]
             ]
           },
           "paintDark": {
-            "fill-color": "#272a1e"
+            "fill-color": "#0d1f10"
           },
           "variants": [
             {
@@ -902,6 +958,9 @@
                     "#eff2e8"
                   ]
                 ]
+              },
+              "paintDark": {
+                "fill-color": "#272a1e"
               }
             }
           ]
