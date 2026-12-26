@@ -1811,6 +1811,8 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Switzerland · swisstopo SWISSIMAGE → 20 cm grid | ~140 blokov 20 km (COG, JPEG, maska mimo dlaždíc) v 20 cm ako Rakúsko, z 20 cm prehľadu dlaždíc 10 cm, najnovší let 2017–2026, EPSG:2056, voľne (© swisstopo), ~375 GB | `<koreň snímok>/Switzerland/SWISSIMAGE 20 cm/` | 1 blok (~50 min) na runner, `parallel` naraz |
 | Italy · South Tyrol orthophoto 2023 → 20 cm grid | 37 blokov 20 km (COG, JPEG, maska mimo provincie), `BZ_ORTHO2023_20cm_E…_N….tif`, let 2023, EPSG:25832, otvorené dáta (CC0 na portáli, CC BY 4.0 v metadátach), ~60 GB | `<koreň snímok>/Italy/South Tyrol orthophoto 2023 20 cm/` | 1 blok (~40 min) na runner, `parallel` naraz |
 | Slovakia · Ortofotomozaika → 20 cm grid | 166 blokov 20 km (COG, JPEG, maska kde niet listu), `SK_ORTHO_20cm_W…_S….tif`, lety 2020 (západ), 2021 (stred) a 2022 (východ), EPSG:5514, zadarmo s uvedením „GKÚ Bratislava, NLC“, do ~450 GB | `<koreň snímok>/Slovakia/Ortofotomozaika 2020-2022 20 cm/` | 1 blok na runner, `parallel` naraz |
+| Slovakia · Ortofotomozaika 2023–2025 → 15 cm grid | ~170 blokov 20 km ako vyššie, `SK_ORTHO2023_15cm_W…_S….tif`, lety 2023 (západ), 2024 (stred) a 2025 (východ), 15 cm, EPSG:5514, CC BY 4.0 (GKÚ Bratislava), zo šiestich ZIP-ov ~920 GB | `<koreň snímok>/Slovakia/Ortofotomozaika 2023-2025 15 cm/` | 1 blok na runner, `parallel` naraz |
+| Slovakia · Ortofotomozaika 2017–2019 → 25 cm grid | ~170 blokov 20 km ako vyššie, `SK_ORTHO2017_25cm_W…_S….tif`, lety 2017 (západ), 2018 (stred) a 2019 (východ), 25 cm, EPSG:5514, zadarmo s uvedením „GKÚ Bratislava, NLC“, z troch ZIP-ov ~290 GB | `<koreň snímok>/Slovakia/Ortofotomozaika 2017-2019 25 cm/` | 1 blok na runner, `parallel` naraz |
 | Switzerland · swisstopo swissALTI3D → 1 m grid | 34 buniek 50 km v EPSG:3035, `CH_ALTI3D_CRS3035RES50000mN…E….tif`, z 0,5 m, voľne (© swisstopo), ~120 GB | `<koreň>/Switzerland/swissALTI3D 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | France mountains · IGN LiDAR HD → 1 m grid | 91 buniek 50 km v EPSG:3035, `FR_LIDARHD_CRS3035RES50000mN…E….tif`, z 0,5 m, Licence Ouverte 2.0, do ~450 GB | `<koreň>/France/LiDAR HD 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | France mountains · IGN BD ORTHO → 20 cm grid | 297 blokov 20 km (COG, JPEG, maska za hranicou) v 20 cm, EPSG:2154, Licence Ouverte 2.0, ~0,9 TB | `<koreň snímok>/France/BD ORTHO 20 cm/` | 1 blok na runner, `parallel` naraz |
@@ -1831,6 +1833,10 @@ v `sources.aerial.ofmozaika_sk_drive.zips` v `config/map-settings.json`; novší
 sa dá vymeniť tam, spolu s novým menom priečinka v `drive`, lebo hotové bloky sa
 znova nestavajú. S-JTSK sa prevádza štátnou mriežkou posunov (`pipeline`, 5 cm); čo by
 GDAL zvolil sám, je vedľa až o 1,6 m.
+Každý cyklus je vlastný zdroj s vlastným záznamom v `sources.aerial`
+(`ofmozaika_sk_2017_drive`, `ofmozaika_sk_drive`, `ofmozaika_sk_2023_drive`), vlastným
+priečinkom a predponou blokov, podľa ktorej `slovakia.py` pozná, z ktorých ZIP-ov blok stavia.
+Rozlíšenie je vlastné listom cyklu: 25, 20 a 15 cm.
 
 Zo Švajčiarska najjemnejšie mriežky swisstopo zo STAC API (`data.geo.admin.ch`):
 swissALTI3D 0,5 m a SWISSIMAGE; každá dlaždica má položku za každý rok, berie sa

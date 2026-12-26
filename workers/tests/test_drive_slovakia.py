@@ -118,6 +118,21 @@ class Sheets(Zips):
         self.assertEqual(sk.cell_at(-387_500, -1_132_397.6), (-387_500, -1_134_000))
         self.assertEqual(sk.cell_at(-387_100, -1_132_000), (-387_500, -1_134_000))
 
+    def test_a_world_file_with_decimal_commas_is_read(self):
+        # 830 the 2017–2019 cycle writes `0,2500000000`, which stopped its listing
+        tfw = world(-385_000, -1_136_000, 0.25).decode().replace(".", ",")
+        self.assertEqual(sk.corner(tfw), (-385_000, -1_136_000))
+        found = self.listing({"A_0-0.tif": b"photo", "A_0-0.tfw": tfw.encode()})[1]
+        self.assertEqual(found[0].cell, (-385_000, -1_138_000))
+
+    def test_an_unpacked_world_file_has_decimal_points(self):
+        # 830 gdal is given the world file with points, whatever the zip wrote
+        tfw = world(-442_500, -1_160_000).decode().replace(".", ",").encode()
+        archives, found = self.listing({"A_0-0.tif": b"photo", "A_0-0.tfw": tfw})
+        path = sk.unpack(archives[0], found[0], self.work)
+        with open(path[: -len("tif")] + "tfw", "rb") as f:
+            self.assertNotIn(b",", f.read())
+
     def test_a_photo_without_a_place_stops(self):
         # 829 a photo that can't be placed would leave a hole nobody sees
         lone = {"ZILINA_0-0.tif": b"photo"}
@@ -156,6 +171,58 @@ class Blocks(Zips):
         self.assertEqual(len(conf["zips"]), 6)
         self.assertTrue(all(u.startswith("https://") and u.endswith(".zip") for u in conf["zips"]))
         self.assertEqual(sk.folder(), ("Ortofotomozaika 2020-2022 20 cm",))
+
+
+class Cycles(Zips):
+    def test_each_cycle_names_its_blocks_apart(self):
+        # 830 three cycles share Slovakia's cells, so only the prefix tells whose ZIPs a block needs
+        cell = (-460_000, -1_180_000)
+        names = {k: sk.block_of(cell, p) for k, p in sk.CYCLES.items()}
+        self.assertEqual(len(set(names.values())), 3)
+        for source, name in names.items():
+            self.assertEqual(sk.source_of(name), source)
+            self.assertEqual(sk.block_box(name), (-460_000, -1_180_000, -440_000, -1_160_000))
+        self.assertEqual(names["ofmozaika_sk_2023_drive"], "SK_ORTHO2023_15cm_W460_S1180.tif")
+
+    def test_a_prefix_of_no_cycle_stops(self):
+        # 830 a block of a cycle nobody set up would be built from the wrong ZIPs
+        for name in ("SK_ORTHO2021_20cm_W460_S1180.tif", "SK_ORTHO_W460_S1180.tif"):
+            with self.subTest(name), self.assertRaises(SystemExit):
+                sk.source_of(name)
+
+    def test_a_cycles_blocks_carry_its_prefix(self):
+        # 830 the listing of the newest cycle names its blocks with the newest prefix
+        listing = self.listing(sheet("A_0-0", -442_500, -1_160_000))
+        got = sk.block_files(listing, source="ofmozaika_sk_2023_drive")
+        self.assertEqual(got, [("SK_ORTHO2023_15cm_W460_S1180.tif", "")])
+
+    def test_every_cycle_has_its_own_folder_and_archives(self):
+        # 830 a shared folder would count one cycle's blocks as another's and skip them
+        folders, archives = set(), set()
+        for source in sk.CYCLES:
+            conf = sk.settings(source=source)
+            self.assertEqual(conf["drive"][0], "Slovakia")
+            folders.add(sk.folder(source))
+            self.assertTrue(conf["zips"] and all(u.startswith("https://") for u in conf["zips"]))
+            archives.update(conf["zips"])
+        self.assertEqual(len(folders), 3)
+        self.assertEqual(len(archives), 6 + 6 + 3)
+        newest = sk.settings(source="ofmozaika_sk_2023_drive")["zips"]
+        self.assertTrue(all("3_cyklus_2023-2025" in u for u in newest))
+
+    def test_a_block_is_built_from_its_own_cycles_archives(self):
+        # 830 a 2023 block given no listing reads the 2023 ZIPs from the settings
+        asked, listing = [], self.listing(sheet("A_0-0", -442_500, -1_160_000))
+
+        def sheets(urls=None, remote=None, source=sk.SOURCE):
+            asked.append(source)
+            return listing
+
+        real, sk.sheets = sk.sheets, sheets
+        self.addCleanup(setattr, sk, "sheets", real)
+        name = "SK_ORTHO2023_15cm_W460_S1180.tif"
+        self.assertEqual(sk.build_block(name, self.work, Net()), os.path.join(self.work, name))
+        self.assertEqual(asked, ["ofmozaika_sk_2023_drive"])
 
 
 class Build(Zips):
