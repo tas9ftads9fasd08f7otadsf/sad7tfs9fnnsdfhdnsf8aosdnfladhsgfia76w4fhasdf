@@ -1039,7 +1039,7 @@ jobs:
         run: workers/terrain/build.sh
       # only what was really computed is saved (see the contours job)
       - name: Height tile cache (save)
-        if: ${{ always() && inputs.opt_terrain == 'true' && steps.terrain.outputs.fell_back != 'true' && steps.done.outputs.compute == 'true' && hashFiles('terrain-out/**') != '' }}
+        if: ${{ always() && inputs.opt_terrain == 'true' && steps.terrain.outputs.fell_back != 'true' && steps.terrain.outputs.plane_abroad != 'true' && steps.done.outputs.compute == 'true' && hashFiles('terrain-out/**') != '' }}
         continue-on-error: true
         uses: ./.github/actions/cache-save
         with:

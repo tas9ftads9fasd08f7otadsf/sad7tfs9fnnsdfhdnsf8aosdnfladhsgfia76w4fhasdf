@@ -66,6 +66,13 @@ the region again.
 TEXT
 }
 
+# a flat network only where the settings say there is no model
+flat_is_fine() {
+  [ "$(python3 workers/dem/min-cover.py "$REGION_KEY")" = 0 ] && return 0
+  echo "::error::$1 – no flat network goes out. A region without any model says \`dem_min_cover_pct: 0\` in config/map-settings.json."
+  return 1
+}
+
 # returns 0 when the source downloaded
 try_dem() {
   local source="$1"
@@ -88,10 +95,12 @@ if [ -n "${DEM_BBOX:-}" ]; then
     from_fallback
     DEM=(--dem="dem/$DEM_FALLBACK/all.vrt" --profile-step="$PROFILE_STEP")
   else
+    flat_is_fine "The region's elevation model ($DEM_SOURCE nor $DEM_FALLBACK) didn't download"
     echo "::warning::The region's elevation model ($DEM_SOURCE nor $DEM_FALLBACK) didn't download – the archive goes without heights."
     no_heights
   fi
 else
+  flat_is_fine "The region has no elevation model bbox (DEM_BBOX)"
   echo "::warning::The region has no elevation model bbox (DEM_BBOX) – the archive goes without heights."
   no_heights
 fi

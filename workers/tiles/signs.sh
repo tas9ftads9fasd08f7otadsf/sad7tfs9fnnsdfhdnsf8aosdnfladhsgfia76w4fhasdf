@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Traffic signs into the base map: `signs.yml` at its zooms, spliced into `{region}.pmtiles`.
-# Called by `build.sh` with the maxzoom; a failure leaves the base map without signs.
+# Called by `build.sh` with the maxzoom; an area without a sign gets none.
 
 set -euo pipefail
 OUT="${1:?pmtiles}"

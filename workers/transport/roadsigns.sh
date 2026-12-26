@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Names the sign nodes in `data/transport.osm.pbf` and packs their images → sprite `{region}-roadsigns`.
-# Called by `build.sh` before the roads are tiled; a failure leaves roads without signs.
+# Called by `build.sh` before the roads are tiled; a region without a sign makes none, a failure stops the roads.
 
 set -euo pipefail
 SIGNS_REPO="${SIGNS_REPO:-https://github.com/skifahrer/traffic-signs}"
@@ -29,15 +29,17 @@ summary() {
 }
 trap summary EXIT
 
-FOLDERS=$([ -n "$COUNTRY" ] && python3 workers/transport/sprite.py --country="$COUNTRY" \
-  --used=data/roadsigns-used.txt --folders || true)
+FOLDERS=""
+if [ -n "$COUNTRY" ]; then
+  FOLDERS=$(python3 workers/transport/sprite.py --country="$COUNTRY" --used=data/roadsigns-used.txt --folders)
+fi
 if [ -z "$FOLDERS" ]; then
   echo "${REGION_KEY}: no sign here has an image for “${COUNTRY}” – the roads go without sign images."
   exit 0
 fi
 # only the folders this region's signs name: the collection is hundreds of MB
 rm -rf data/traffic-signs
-git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch "$SIGNS_REF" \
+workers/lib/retry.sh git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch "$SIGNS_REF" \
   "$SIGNS_REPO" data/traffic-signs
 {
   echo /names/
@@ -45,7 +47,7 @@ git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch "$SIGNS_RE
     printf '/signs/%s/%s/\n/signs/%s/%s.json\n' "$sign" "$COUNTRY" "$sign" "${sign#*/}"
   done <<<"$FOLDERS"
 } | git -C data/traffic-signs sparse-checkout set --no-cone --stdin
-git -C data/traffic-signs checkout --quiet
+workers/lib/retry.sh git -C data/traffic-signs checkout --quiet
 python3 workers/transport/sprite.py --signs=data/traffic-signs --country="$COUNTRY" \
   --used=data/roadsigns-used.txt --out="_site/tiles/${REGION_KEY}-roadsigns"
 ls -lh _site/tiles/"${REGION_KEY}"-roadsigns* 2>/dev/null || true

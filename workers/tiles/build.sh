@@ -104,9 +104,8 @@ while : ; do
   # protected and military areas' bands are wider than the base map's tile buffer
   python3 workers/tiles/area-borders.py "$OUT"
 
-  # traffic signs, as the roads carry them; without them the base map still draws
-  workers/tiles/signs.sh "$OUT" "$Z" "${CLIP[@]}" \
-    || echo "::warning::Traffic signs didn't get into the base map – it goes without them."
+  # traffic signs, as the roads carry them
+  workers/tiles/signs.sh "$OUT" "$Z" "${CLIP[@]}"
 
   # the region ends in the tiles, not in the style
   workers/lib/clip-tiles.sh "$OUT"

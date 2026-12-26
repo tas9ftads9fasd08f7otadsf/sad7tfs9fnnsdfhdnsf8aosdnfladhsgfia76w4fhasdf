@@ -16,6 +16,7 @@ set -euo pipefail
 T_TER=$(date +%s)
 TSRC="computed"
 FELL_BACK=false
+PLANE_ABROAD=false
 TZ="${TERRAIN_MAXZOOM:-}"
 case "$TZ" in ''|*[!0-9]*) TZ=13 ;; esac
 # a layer from the DEM, so it goes on `dem_bbox` – a square in a test
@@ -122,6 +123,7 @@ if ! have_tiles; then
     export GDAL_HTTP_MAX_RETRY=4 GDAL_HTTP_RETRY_DELAY=5 GDAL_DISABLE_READDIR_ON_OPEN=TRUE
     python3 workers/terrain/abroad.py --bbox="$BBOX" --out=dem/abroad.vrt \
       && ABROAD=(--state=data/state.geojson --abroad-dem=dem/abroad.vrt)
+    [ ${#ABROAD[@]} -gt 0 ] || PLANE_ABROAD=true
   fi
   echo "::group::Terrain tiles to z$TZ from model $TDEM, $FMT, fraction bits $BITS (cap ${TBUDGET_MB} MB)"
   # `--poly` stops shading at the region's edge; without a polygon the whole bbox
@@ -147,12 +149,16 @@ if ! have_tiles; then
 
   # store it so next time it isn't computed again; a failed save mustn't fail the run
   ASSET=$(asset_name "$TZ")
-  cp terrain-out/terrain.pmtiles "/tmp/$ASSET"
-  python3 workers/drive/store.py --put --store="$TERRAIN_STORE" \
-      --file="/tmp/$ASSET" \
-      --note="Terrarium PNG/WebP tiles from the elevation model as raster .pmtiles – one file per region, model and maxzoom (Build map)" \
-    && echo "Saved to store $TERRAIN_STORE as $ASSET" \
-    || echo "::warning::Terrain tiles couldn't be saved to store $TERRAIN_STORE – next time they will be computed again."
+  if [ "$PLANE_ABROAD" = true ]; then
+    echo "::warning::Beyond the state border is a plane for now, so $ASSET isn't stored – the next run tries again."
+  else
+    cp terrain-out/terrain.pmtiles "/tmp/$ASSET"
+    python3 workers/drive/store.py --put --store="$TERRAIN_STORE" \
+        --file="/tmp/$ASSET" \
+        --note="Terrarium PNG/WebP tiles from the elevation model as raster .pmtiles – one file per region, model and maxzoom (Build map)" \
+      && echo "Saved to store $TERRAIN_STORE as $ASSET" \
+      || echo "::warning::Terrain tiles couldn't be saved to store $TERRAIN_STORE – next time they will be computed again."
+  fi
 fi
 
 TZ=$(cat terrain-out/maxzoom.txt 2>/dev/null || echo "$TZ")
@@ -167,6 +173,7 @@ echo "maxzoom=$TZ" >> "$GITHUB_OUTPUT"
 echo "dem_source=$TDEM" >> "$GITHUB_OUTPUT"
 # after falling back to Sonny, the original model's cache key mustn't get these tiles
 echo "fell_back=$FELL_BACK" >> "$GITHUB_OUTPUT"
+echo "plane_abroad=$PLANE_ABROAD" >> "$GITHUB_OUTPUT"
 TER_MB=$(du -sm "_site/tiles/${REGION_KEY}-${STEM}.pmtiles" | cut -f1)
 echo "Terrain tiles: raster .pmtiles ($FMT, fraction bits $BITS) to z$TZ from model $TDEM, ${TER_MB} MB"
 printf '%s\t%s\t%s\t%s\n' "60" "Hillshading and 3D terrain" "$(( $(date +%s) - T_TER ))" \

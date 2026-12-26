@@ -19,6 +19,8 @@ esac
 WANT_CONTOURS=false; [ "$ONLY" != 'rocks' ] && [ "$OPT_CONTOUR_LINES" = 'true' ] && WANT_CONTOURS=true
 WANT_ROCKS=false;    [ "$ONLY" != 'contours' ] && [ "$OPT_ROCKS" = 'true' ] && WANT_ROCKS=true
 
+MISSING=""
+
 # rocks: their own .pmtiles and maxzoom, deployable without contours (and back)
 RPM=contours-out/rocks.pmtiles
 RZ=$(cat contours-out/rock-maxzoom.txt 2>/dev/null || echo '')
@@ -37,9 +39,9 @@ if [ "$OPT_ROCKS" = 'true' ] && [ "$FAILED" != 'true' ] && [ -s "$RPM" ]; then
 else
   echo "rocks_enabled=false" >> "$GITHUB_OUTPUT"
   if [ "$FAILED" = 'true' ]; then
-    echo "::warning::The rock computation failed – the map goes without rocks and no \`rocks\` package is made. The reason is in the Rocks job's log; the next run computes them again."
+    MISSING="The rock computation failed – the published rocks stay. The reason is in the Rocks job's log; the next run computes them again."
   elif [ "$WANT_ROCKS" = 'true' ]; then
-    echo "::warning::No rocks were made – the map goes without them."
+    MISSING="No rocks file was made, not even an empty one."
   fi
 fi
 echo "rocks_maxzoom=$RZ" >> "$GITHUB_OUTPUT"
@@ -63,8 +65,7 @@ if [ -s "$SRC" ]; then
 else
   CZ=''
   echo "enabled=false" >> "$GITHUB_OUTPUT"
-  [ "$WANT_CONTOURS" = 'true' ] \
-    && echo "::warning::No contours were made – the map goes without them."
+  [ "$WANT_CONTOURS" = 'true' ] && MISSING="No contours file was made, not even an empty one."
 fi
 
 # for both halves: written always, deploy builds the manifest from them
@@ -95,4 +96,9 @@ if [ "$CACHE_HIT" = 'true' ]; then
   [ -s "$MEASURED" ] && LABEL="$LABEL, $(du -h "$MEASURED" | cut -f1)"
   printf '%s\t%s\t%s\t%s\n' "50" "Contours and rocks" "0" "$LABEL" \
     >> steps-out/contours.tsv
+fi
+# last, so the outputs and the timing are written: a red job keeps the published package
+if [ -n "$MISSING" ]; then
+  echo "::error::$MISSING"
+  exit 1
 fi

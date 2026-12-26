@@ -49,17 +49,14 @@ while read -r id url; do
     continue
   fi
   if node workers/assets/sprite.mjs --in="/tmp/icons/$id" --out="_site/sprites/$id"; then
-    # our own images; each missing one degrades the map, so warnings only
-    node workers/assets/shields.mjs --sprite="_site/sprites/$id" \
-      || echo "::warning::Road shields couldn't be baked into set $id – road numbers will have no base."
-    node workers/assets/route-shields.mjs --sprite="_site/sprites/$id" \
-      || echo "::warning::Network shields couldn't be baked into set $id – road numbers get the classic shield."
-    node workers/assets/marks.mjs --sprite="_site/sprites/$id" \
-      || echo "::warning::Trail marks couldn't be baked into set $id – trails get the kind icon, not the mark."
-    node workers/assets/arrows.mjs --sprite="_site/sprites/$id" \
-      || echo "::warning::One-way arrows couldn't be baked into set $id – one-way roads will have no arrows."
-    node workers/assets/custom-icons.mjs --sprite="_site/sprites/$id" \
-      || echo "::warning::Custom icons couldn't be baked into set $id – layers using them stay without an icon."
+    # our own images; a set without one would be cached and drawn without it
+    for bake in workers/assets/shields.mjs workers/assets/route-shields.mjs workers/assets/marks.mjs \
+      workers/assets/arrows.mjs workers/assets/custom-icons.mjs; do
+      node "$bake" --sprite="_site/sprites/$id" || {
+        echo "::error::$bake couldn't bake its images into set $id – the map would miss them."
+        exit 1
+      }
+    done
     ok="$ok $id"
   else
     echo "::warning::Icon set $id couldn't be converted to SDF – skipping."
