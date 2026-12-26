@@ -237,7 +237,7 @@
       "dmr5": {
         "label": "ÚGKK DMR 5.0 (LiDAR)",
         "kind": "sklad",
-        "store": "dem-dmr5-v2",
+        "store": "dem-dmr5-v3",
         "store_area": "dem-ugkk",
         "workflow": "dmr5-drive.yml",
         "for": [
@@ -255,7 +255,7 @@
           "ONE SOURCE, TWO FORMS – and the EXTENT decides, not a second form choice:",
           "",
           "  with a cutout (`area`)   ugkk-<cutout>.tif in release dem-ugkk, full 1 m",
-          "  whole region             tiles N49E019.tif in dem-dmr5-v2, resampled to 5 m",
+          "  whole region             tiles N49E019.tif in dem-dmr5-v3, resampled to 5 m",
           "",
           "WHY `-v2` IN THE STORE NAME. Tiles are read from the 4 m pyramid into 5 m",
           "cells – a 1.25 ratio, at which `-r average` skips source cells in a rhythm",

@@ -59,6 +59,8 @@ if [ "$CUT_KEY" != whole ] && [ -s data/region.geojson ]; then
 fi
 # a stored filled cut-out from before `-f…2` holds the fill alone
 [ -n "${DEM_FILL:-}" ] && ENC_OPT="${ENC_OPT}-f${DEM_FILL}2"
+# whole-region DMR 5.0 files without this mark hold ellipsoidal heights
+[ "$CUT_KEY" = whole ] && [ "$TDEM" = dmr5 ] && ENC_OPT="${ENC_OPT}-egm2008"
 # the overlap with the neighbouring region changes the tiles, so it is in the name too
 BORDER_M=$(python3 -c "import sys; sys.path.insert(0, 'workers/plan'); import area; print(int(area.BORDER_BUFFER_M))")
 asset_name() { echo "${STEM}-${REGION_KEY}-${TDEM}-z${1}-${ENC_VER}${ENC_OPT}-o${BORDER_M}.pmtiles"; }
@@ -141,6 +143,8 @@ if ! have_tiles; then
   rm -rf terrain-png
   echo "::endgroup::"
 
+  workers/terrain/check-built.sh terrain-out/terrain.pmtiles
+
   # store it so next time it isn't computed again; a failed save mustn't fail the run
   ASSET=$(asset_name "$TZ")
   cp terrain-out/terrain.pmtiles "/tmp/$ASSET"
@@ -152,6 +156,8 @@ if ! have_tiles; then
 fi
 
 TZ=$(cat terrain-out/maxzoom.txt 2>/dev/null || echo "$TZ")
+# a stored or cached file is checked too
+[ "$TSRC" = computed ] || workers/terrain/check-built.sh terrain-out/terrain.pmtiles
 # among the other `.pmtiles`: to the client the same thing as the map, only raster
 mkdir -p _site/tiles
 cp terrain-out/terrain.pmtiles "_site/tiles/${REGION_KEY}-${STEM}.pmtiles"

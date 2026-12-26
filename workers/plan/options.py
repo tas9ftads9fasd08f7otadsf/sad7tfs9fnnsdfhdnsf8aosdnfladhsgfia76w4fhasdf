@@ -196,7 +196,7 @@ REBUILD_OUTSIDE = [
     (
         "the height model (DEM)",
         "read from Drive once and kept in the store; its shape is carried by the "
-        "STORE NAME (today `dem-dmr5-v2`), so a changed rule changes the name and "
+        "STORE NAME (today `dem-dmr5-v3`), so a changed rule changes the name and "
         "`check-dem` refills it itself",
     ),
     (

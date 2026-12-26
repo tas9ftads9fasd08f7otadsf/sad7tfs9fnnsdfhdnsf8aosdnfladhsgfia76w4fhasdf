@@ -15,7 +15,7 @@ BACKFILL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
                         "dem", "backfill.py")
 
 SOURCES = {"sonny": {"label": "Sonny", "store": "dem-sonny"},
-           "dmr5": {"label": "DMR 5.0", "store": "dem-dmr5-v2", "store_area": "dem-ugkk"}}
+           "dmr5": {"label": "DMR 5.0", "store": "dem-dmr5-v3", "store_area": "dem-ugkk"}}
 
 
 class Names(unittest.TestCase):
@@ -89,7 +89,7 @@ class Target(unittest.TestCase):
     def test_whole_is_tiles(self):
         for key in ("whole", "cely", ""):
             r = target.target("dmr5", key, (19.5, 49.1, 20.5, 49.4), self.tmp.name)
-            self.assertEqual((r["form"], r["store"], r["degrees"]), ("tiles", "dem-dmr5-v2", "19,49,21,50"))
+            self.assertEqual((r["form"], r["store"], r["degrees"]), ("tiles", "dem-dmr5-v3", "19,49,21,50"))
             self.assertEqual(r["assets"], "N49E019.tif N49E020.tif")
 
     def test_sonny_never_area(self):

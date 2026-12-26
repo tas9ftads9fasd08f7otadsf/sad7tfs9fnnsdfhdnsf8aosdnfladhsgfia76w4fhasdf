@@ -25,7 +25,7 @@ a zahadzuje topológiu; presne to robí `-transport.pmtiles` nepoužiteľným na
 smerovanie. PMTiles ostáva ako obálka, lebo katalóg, fronta sťahovania,
 účtovanie miesta aj maska regiónu ten formát už vedia.
 
-**Výšky nie sú z OSM** – PBF ich nemá – ale z DMR 5.0 (sklad `dem-dmr5-v2`,
+**Výšky nie sú z OSM** – PBF ich nemá – ale z DMR 5.0 (sklad `dem-dmr5-v3`,
 prevzorkovaný na 5 m): `build.sh` si ho pre bbox kraja stiahne a `heights.py`
 odoberie bilineárne výšku pod cestou. Keď ho pre kraj v sklade ešte nikto
 nevyrobil, spadne sa na Sonnyho 20 m a beh to napíše do súhrnu.

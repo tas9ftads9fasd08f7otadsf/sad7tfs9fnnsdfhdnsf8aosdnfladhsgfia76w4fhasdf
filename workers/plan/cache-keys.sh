@@ -46,6 +46,11 @@ if [ -n "${DEM_FILL:-}" ]; then
   T_OPT="${T_OPT}-f${DEM_FILL}2"
   R_OPT="-f${DEM_FILL}"
 fi
+# whole-region DMR 5.0 layers without this mark were built from ellipsoidal heights
+if [ "${TERRAIN_CUTOUT:-false}" = false ]; then
+  if [ "$CS" = dmr5 ]; then C_OPT="${C_OPT}-egm2008"; fi
+  if [ "$TS" = dmr5 ]; then T_OPT="${T_OPT}-egm2008"; fi
+fi
 # v11: contours no longer carry rock settings; smoothing is in the key too,
 # the values live in dem-layers.yml `env:`, not in hashed files; v12: smoothing along the line
 C_SETTINGS="contours-v12-c$CS-$B-i${CONTOUR_INTERVAL}-z${OPT_CONTOUR_MAXZOOM}-s${OPT_CONTOUR_SMOOTHING}h${CONTOUR_DEM_LOWPASS}t${CONTOUR_SIMPLIFY}x${CONTOUR_SMOOTH}l${CONTOUR_LINE_SMOOTH:-1}${C_OPT}-a$RA"

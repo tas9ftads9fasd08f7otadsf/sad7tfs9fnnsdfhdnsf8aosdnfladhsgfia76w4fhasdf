@@ -5,7 +5,7 @@ DMR 5.0 has two shapes, decided by the cut-out key alone: contours and rocks
 pass `AREA_KEY`, hillshading doesn't (the whole region, where 1 m doesn't exist).
 
     cut-out key (`area`)   ugkk-<cutout>.tif in dem-ugkk      full 1 m
-    no cut-out (`whole`)   N49E019.tif … in dem-dmr5-v2       resampled to 5 m
+    no cut-out (`whole`)   N49E019.tif … in dem-dmr5-v3       resampled to 5 m
 
 `sonny` and `dmr35` are always tiles. Output is `key=value` (like GITHUB_OUTPUT):
 form, store, assets, mirror, degrees, label.

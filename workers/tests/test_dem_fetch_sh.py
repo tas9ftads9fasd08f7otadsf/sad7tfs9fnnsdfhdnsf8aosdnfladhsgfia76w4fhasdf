@@ -78,8 +78,8 @@ class Fetch(unittest.TestCase):
         self.assertEqual(gone, [])
 
     def test_a_tile_short_of_its_degree_is_deleted(self):
-        self.tile("dem-dmr5-v2", "N49E019.tif", (19, 49, 20, 50))
-        self.tile("dem-dmr5-v2", "N49E020.tif", (20, 49, 20.5, 49.5), cells=25)
+        self.tile("dem-dmr5-v3", "N49E019.tif", (19, 49, 20, 50))
+        self.tile("dem-dmr5-v3", "N49E020.tif", (20, 49, 20.5, 49.5), cells=25)
         r, gone = self.fetch(source="dmr5")
         self.assertEqual(gone, ["N49E020.tif"])
         self.assertEqual(r.returncode, 3, "dmr5 short of the area stops the build")
@@ -96,10 +96,10 @@ class Fetch(unittest.TestCase):
         self.assertEqual(self.fetch(source="dmr35")[0].returncode, 3)
 
     def test_empty_tile_from_an_old_check_is_dishonest(self):
-        self.tile("dem-dmr5-v2", "N49E019.tif", (19, 49, 20, 50))
+        self.tile("dem-dmr5-v3", "N49E019.tif", (19, 49, 20, 50))
         tiles = worker("dem/tiles.py")
-        os.makedirs(os.path.join(self.store, "dem-dmr5-v2"), exist_ok=True)
-        dst = os.path.join(self.store, "dem-dmr5-v2", "N49E020.tif")
+        os.makedirs(os.path.join(self.store, "dem-dmr5-v3"), exist_ok=True)
+        dst = os.path.join(self.store, "dem-dmr5-v3", "N49E020.tif")
         with redirect_stdout(io.StringIO()):
             self.assertTrue(tiles.empty_tile(dst, 20, 49, "Float32", None))
         subprocess.run(["gdal_translate", "-q", "-mo", f"{tiles.EMPTY_TAG}=v1", dst, dst + ".v1.tif"], check=True)

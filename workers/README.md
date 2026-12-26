@@ -327,7 +327,7 @@ Trails) preto kombinuje OSM s externým DEM. Robíme to rovnako:
 |---|---|---|
 | výšky vrcholov | OSM tag `ele` | už v dlaždiciach, vrstva `mountain_peak` |
 | **vrstevnice a skaly** | **Sonny's LiDAR DTM, model 20m** | náš sklad `dem-sonny` na Drive (napĺňa ho workflow *Dáta · výškové modely*) |
-| **výšky v smerovacej sieti** | **DMR 5.0 prevzorkované na 5 m** | `<kraj>-routing.pmtiles`: výška každých 5 m každej cesty aj chodníka, odoberá [`workers/routing/heights.py`](routing/heights.py) zo skladu `dem-dmr5-v2`, zálohou je Sonny 20 m; iný model cez `ROUTING_DEM_SOURCE` |
+| **výšky v smerovacej sieti** | **DMR 5.0 prevzorkované na 5 m** | `<kraj>-routing.pmtiles`: výška každých 5 m každej cesty aj chodníka, odoberá [`workers/routing/heights.py`](routing/heights.py) zo skladu `dem-dmr5-v3`, zálohou je Sonny 20 m; iný model cez `ROUTING_DEM_SOURCE` |
 | **tieňovanie reliéfu, 3D terén** | **ten istý Sonny DEM** | vlastný raster `.pmtiles` (terrarium WebP bez strát vnútri, `terrain_format=png` vráti PNG), uložený v sklade `dem-terrain` |
 | tieňovanie a 3D – záloha | AWS Terrain Tiles (Terrarium) | [registry.opendata.aws](https://registry.opendata.aws/terrain-tiles/), keď sa vlastné nevyrobia |
 
@@ -2449,7 +2449,7 @@ s 30- až 90-dňovou retenciou. Oboje je teraz v **sklade na Google Drive** —
 na tom istom účte, ktorý drží DMR 5.0, cache buildu aj hotové mapy.
 
 ```
-<koreň>/dem-dmr5-v2/N49E020.tif          <koreň> = `fricomaps-sklad`
+<koreň>/dem-dmr5-v3/N49E020.tif          <koreň> = `fricomaps-sklad`
 <koreň>/dem-ugkk/ugkk-vysoke_tatry.tif   v My Drive vlastníka tokenu
 <koreň>/results/teren-…-r73.tar.zst  
          sklad     meno — to isté, aké mal asset releasu

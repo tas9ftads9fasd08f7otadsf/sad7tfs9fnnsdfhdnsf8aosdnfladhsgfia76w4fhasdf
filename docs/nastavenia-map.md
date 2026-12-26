@@ -48,7 +48,7 @@ A voľné pole `options` dovolilo beh, ktorého nastavenia neboli nikde zapísan
   // zdroje, z ktorých si mapa vyberá; každý menuje svojich autorov
   "sources": {
     "dem": {
-      "dmr5":  { "label": "DMR 5.0", "store": "dem-dmr5-v2", "for": ["contours", "rocks", "shading"], "credits": ["dmr5"], "…": "…" },
+      "dmr5":  { "label": "DMR 5.0", "store": "dem-dmr5-v3", "for": ["contours", "rocks", "shading"], "credits": ["dmr5"], "…": "…" },
       "sonny": { "label": "Sonny's LiDAR DTM 20m", "for": ["contours", "rocks", "shading"], "credits": ["sonny"], "…": "…" }
     },
     "aerial": {

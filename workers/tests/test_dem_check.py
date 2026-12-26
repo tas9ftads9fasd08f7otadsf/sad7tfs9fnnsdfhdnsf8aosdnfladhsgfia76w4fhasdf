@@ -79,7 +79,7 @@ class DemCheck(unittest.TestCase):
         self.assertIn("refilled by another layer already", said)
 
     def test_dmr5_missing_degree(self):
-        got, _ = self.check(terrain="dmr5", stores={"dem-dmr5-v2": [f"N49E019.tif:{BIG}"]})
+        got, _ = self.check(terrain="dmr5", stores={"dem-dmr5-v3": [f"N49E019.tif:{BIG}"]})
         self.assertEqual(got["mirror_dmr5_tiles"], "20,49,21,50")
         self.assertEqual(got["mirror_dmr5_area"], "")
 
@@ -100,7 +100,7 @@ class DemCheck(unittest.TestCase):
         got, _ = self.check(
             terrain="dmr5",
             AREA_KEY="vysoke_tatry",
-            stores={"dem-dmr5-v2": [f"N49E019.tif:{BIG}", f"N49E020.tif:{BIG}"]},
+            stores={"dem-dmr5-v3": [f"N49E019.tif:{BIG}", f"N49E020.tif:{BIG}"]},
         )
         self.assertEqual((got["mirror_dmr5_area"], got["mirror_dmr5_tiles"]), ("", ""))
 
@@ -168,7 +168,7 @@ class BevCheck(unittest.TestCase):
 
     def test_dmr5_names_its_model(self):
         # 690 a DMR 5.0 refill says which model refills it, so the reader opens the right one
-        got, _ = self.check(terrain="dmr5", stores={"dem-dmr5-v2": [f"N49E019.tif:{BIG}"]})
+        got, _ = self.check(terrain="dmr5", stores={"dem-dmr5-v3": [f"N49E019.tif:{BIG}"]})
         self.assertEqual(got["mirror_dmr5_model"], "dmr5")
 
     def test_all_there(self):

@@ -145,7 +145,7 @@ jobs:
               # DMR 5.0 doesn't belong here and it's an error, not a signpost: this
               # downloads the archive to the runner (145 GB against ~60 GB free).
               # A refill that refills nothing must be red at once.
-              echo "::error::DMR 5.0 can't be filled in through “Data · elevation models” (145 GB, the runner has ~60 GB). Use the “Data · DMR 5.0” workflow: area: <range> → dem-ugkk, or area: <degree bbox> with tiles: true → dem-dmr5-v2. Build map calls it itself (the “Refill DMR 5.0 …” jobs)."
+              echo "::error::DMR 5.0 can't be filled in through “Data · elevation models” (145 GB, the runner has ~60 GB). Use the “Data · DMR 5.0” workflow: area: <range> → dem-ugkk, or area: <degree bbox> with tiles: true → dem-dmr5-v3. Build map calls it itself (the “Refill DMR 5.0 …” jobs)."
               exit 1 ;;
             vlastné|vlastne|custom)
               URL="$CUSTOM"; REL=dem-dmr35; LABEL="custom URL" ;;
