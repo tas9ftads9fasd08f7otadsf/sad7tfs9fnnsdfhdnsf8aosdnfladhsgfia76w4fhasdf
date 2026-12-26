@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Slovakia's Ortofotomozaika at 20 cm, built into 20 km blocks from sheets inside the state's ZIPs for `raw.py`."""
+"""Slovakia's Ortofotomozaika cycles, built into 20 km blocks from sheets inside the state's ZIPs for `raw.py`."""
 
 import importlib.util
 import json
@@ -29,12 +29,18 @@ zips = _load("drive_zip_remote", "zip-remote.py")
 
 SETTINGS = os.path.join(os.path.dirname(os.path.dirname(_HERE)), "config", "map-settings.json")
 SOURCE = "ofmozaika_sk_drive"
+# each cycle's entry of `sources.aerial` and the prefix of its blocks, which tells them apart
+CYCLES = {
+    "ofmozaika_sk_2017_drive": "SK_ORTHO2017_25cm",
+    SOURCE: "SK_ORTHO_20cm",
+    "ofmozaika_sk_2023_drive": "SK_ORTHO2023_15cm",
+}
 SRC_EPSG = 5514
 # a sheet's cell; at the border the sheet itself is cut shorter
 CELL = (2500, 2000)
 BLOCK_KM = 20
-PREFIX = "SK_ORTHO_20cm"
-_BLOCK = re.compile(rf"^{PREFIX}_W(\d+)_S(\d+)\.tif$")
+PREFIX = CYCLES[SOURCE]
+_BLOCK = re.compile(r"^(SK_ORTHO\w*?)_W(\d+)_S(\d+)\.tif$")
 # `ZILINA_7-5` is the 8th cell west and the 6th south of ZILINA's north-east corner
 _SHEET = re.compile(r"^(.+)_(\d+)-(\d+)\.tif$")
 JOBS = 8
@@ -52,15 +58,15 @@ class Sheet:
     tfw: dict
 
 
-def settings(path=SETTINGS):
-    """The source's entry of `sources.aerial`, whose `zips` and `drive` folder belong together."""
+def settings(path=SETTINGS, source=SOURCE):
+    """A cycle's entry of `sources.aerial`, whose `zips` and `drive` folder belong together."""
     with open(path, encoding="utf-8") as f:
-        return json.load(f)["sources"]["aerial"][SOURCE]
+        return json.load(f)["sources"]["aerial"][source]
 
 
-def folder():
+def folder(source=SOURCE):
     """The Drive folder below the country's; other ZIPs need another, or old blocks would stay."""
-    return tuple(settings()["drive"][1:])
+    return tuple(settings(source=source)["drive"][1:])
 
 
 def corner(tfw):
@@ -118,9 +124,9 @@ def origins(archive, found):
     return out
 
 
-def sheets(urls=None, remote=zips.RemoteZip):
+def sheets(urls=None, remote=zips.RemoteZip, source=SOURCE):
     """`(archives, every sheet of them)`; only the ZIPs' directories and some world files are read."""
-    archives = [remote(u, verbose=False) for u in (settings()["zips"] if urls is None else urls)]
+    archives = [remote(u, verbose=False) for u in (settings(source=source)["zips"] if urls is None else urls)]
     out = []
     for order, archive in enumerate(archives):
         found = pairs(archive)
@@ -129,24 +135,31 @@ def sheets(urls=None, remote=zips.RemoteZip):
     return archives, out
 
 
-def block_of(cell):
+def block_of(cell, prefix=PREFIX):
     step = BLOCK_KM * 1000
-    return f"{PREFIX}_W{-(cell[0] // step) * BLOCK_KM}_S{-(cell[1] // step) * BLOCK_KM}.tif"
+    return f"{prefix}_W{-(cell[0] // step) * BLOCK_KM}_S{-(cell[1] // step) * BLOCK_KM}.tif"
 
 
 def block_box(name):
     """A block's `(west, south, east, north)` in EPSG:5514 metres, which are negative in Slovakia."""
     m = _BLOCK.match(name)
-    if not m:
+    if not m or m[1] not in CYCLES.values():
         raise SystemExit(f"::error::{name} is no Slovak orthophoto block.")
-    w, s = (-int(v) * 1000 for v in m.groups())
+    w, s = (-int(v) * 1000 for v in m.groups()[1:])
     return (w, s, w + BLOCK_KM * 1000, s + BLOCK_KM * 1000)
 
 
-def block_files(listing=None):
-    """Every block with a sheet, as `(name, "")` sorted, for `raw.py` to build."""
-    _archives, found = sheets() if listing is None else listing
-    return [(b, "") for b in sorted({block_of(s.cell) for s in found})]
+def source_of(name):
+    """The cycle a block belongs to, by its prefix."""
+    block_box(name)
+    prefix = _BLOCK.match(name)[1]
+    return next(k for k, v in CYCLES.items() if v == prefix)
+
+
+def block_files(listing=None, source=SOURCE):
+    """Every block of a cycle with a sheet, as `(name, "")` sorted, for `raw.py` to build."""
+    _archives, found = sheets(source=source) if listing is None else listing
+    return [(b, "") for b in sorted({block_of(s.cell, CYCLES[source]) for s in found})]
 
 
 def unpack(archive, sheet, into):
@@ -176,11 +189,11 @@ def unpack(archive, sheet, into):
 
 
 def build_block(name, work, net, listing=None):
-    """One block at 20 cm in S-JTSK, masked where no sheet lies, as a JPEG cloud-optimized GeoTIFF."""
-    block_box(name)
-    archives, found = sheets() if listing is None else listing
+    """One block at its cycle's resolution in S-JTSK, masked where no sheet lies, as a JPEG COG."""
+    source = source_of(name)
+    archives, found = sheets(source=source) if listing is None else listing
     # a later ZIP of the settings paints over an earlier one
-    todo = sorted((s for s in found if block_of(s.cell) == name), key=lambda s: (s.order, s.name))
+    todo = sorted((s for s in found if block_of(s.cell, CYCLES[source]) == name), key=lambda s: (s.order, s.name))
     if not todo:
         raise SystemExit(f"::error::Block {name} has no sheet, though the block list says it does.")
     net.log(f"{name}: {len(todo)} sheets, {sum(s.tif['csize'] for s in todo) / 1e9:.1f} GB")

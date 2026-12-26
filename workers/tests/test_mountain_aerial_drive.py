@@ -233,6 +233,24 @@ class AerialOnDrive(unittest.TestCase):
         self.assertIn("+grids=sk_gku_JTSK03_to_JTSK.tif +step", way)
         self.assertTrue(way.startswith("+proj=pipeline") and "+proj=webmerc" in way)
 
+    def test_every_slovak_cycle_is_where_its_import_puts_it(self):
+        # 830 each cycle's entry matches its source's folder and warps by the same shift grid
+        with open(os.path.join(REPO, "config", "map-settings.json"), encoding="utf-8") as f:
+            settings = json.load(f)
+        aerial = settings["sources"]["aerial"]
+        sources = worker("drive/sources.py", name="drive_sources")
+        keys = {
+            "ofmozaika_sk_2017_drive": "slovakia-aerial-2017",
+            "ofmozaika_sk_drive": "slovakia-aerial",
+            "ofmozaika_sk_2023_drive": "slovakia-aerial-2023",
+        }
+        for entry, key in keys.items():
+            src, found = aerial[entry], next(s for s in sources.SOURCES if s.key == key)
+            self.assertEqual(src["drive"], [found.country, *found.path], entry)
+            self.assertEqual((src["season"], src["covers"], src["credits"]), ("summer", ["SK"], ["ortofoto"]))
+            self.assertEqual(src["pipeline"], aerial["ofmozaika_sk_drive"]["pipeline"], entry)
+            self.assertEqual((found.kind, found.build), ("aerial", sources.slovakia.build_block))
+
     @needs_cmd("cs2cs", "cct")
     def test_slovakias_helmert_step_is_projs_own(self):
         # 829 a sign turned in the settings would shift every photo by hundreds of metres
