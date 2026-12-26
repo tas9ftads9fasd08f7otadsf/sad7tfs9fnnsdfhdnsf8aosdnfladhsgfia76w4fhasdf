@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildStyle } from "../../poc/web/themes.js";
-import { OVERVIEW_DETAIL_Z } from "../../poc/web/map-types.js";
+import { OVERVIEW_DETAIL_Z, TRAILS_FROM_Z } from "../../poc/web/map-types.js";
+import { valueAtZoom } from "../../poc/web/layer-style.js";
 import { styleSpec, NEEDS_SPEC } from "./spec.mjs";
 
 const spec = styleSpec();
@@ -20,10 +21,28 @@ const shown = (id, zoom, properties) =>
   spec.featureFilter(byId(id).filter).filter({ zoom }, { type: 2, properties });
 
 // 483 long-distance routes alone still covered the overview (TestFlight ABcm)
-test("no trail shows below the detail zoom", () => {
+test("no trail shows below its zoom", () => {
   for (const layer of style.layers.filter((l) => l.id.startsWith("trail-"))) {
-    assert.ok(layer.minzoom >= OVERVIEW_DETAIL_Z, layer.id);
+    assert.ok(layer.minzoom >= TRAILS_FROM_Z, layer.id);
   }
+});
+
+// 825 at z10.8 the map looked empty: no trail, four peaks (TestFlight AAix)
+test("trails are drawn from z10.5, thin, the regional ones too, the local ones later", () => {
+  assert.equal(TRAILS_FROM_Z, 10.5);
+  const hiking = byId("trail-hiking");
+  assert.equal(hiking.minzoom, TRAILS_FROM_Z);
+  assert.ok(valueAtZoom(hiking.paint["line-width"], TRAILS_FROM_Z) <= 2.2, "thin");
+  const opacity = (tier, zoom) => {
+    const stops = hiking.paint["line-opacity"].slice(3);
+    const at = stops.indexOf(zoom);
+    assert.ok(at >= 0, `a stop at ${zoom}`);
+    const cases = stops[at + 1];
+    const held = cases.findIndex((part) => Array.isArray(part) && part[2] === tier);
+    return cases[held + 1];
+  };
+  assert.ok(opacity("regional", TRAILS_FROM_Z) > 0.7);
+  assert.equal(opacity("local", TRAILS_FROM_Z), 0);
 });
 
 // 476 Mapy names only the main peaks from afar
@@ -32,7 +51,8 @@ test("minor peaks wait for the detail zoom", { skip: !spec && NEEDS_SPEC }, () =
     .filter({ zoom }, { type: 1, properties: { class: "peak", rank, name: "x" } });
   assert.equal(peak(1, 9), true);
   assert.equal(peak(4, 9), false);
-  assert.equal(peak(4, OVERVIEW_DETAIL_Z), true);
+  assert.equal(peak(4, 10.4), false);
+  assert.equal(peak(4, TRAILS_FROM_Z), true);
 });
 
 // 476 paths, tracks, district borders and topic icons aren't on the overview

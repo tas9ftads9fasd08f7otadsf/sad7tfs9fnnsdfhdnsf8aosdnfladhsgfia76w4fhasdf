@@ -88,6 +88,8 @@ export const AIRSTRIP_NAME_Z = 14;
 const NEVER_Z = 25;
 /** Style zoom (Mapy's z12) where the default map adds paths, local trails and minor peaks. */
 export const OVERVIEW_DETAIL_Z = 11;
+/** Style zoom from which the default map draws marked trails and minor peaks. */
+export const TRAILS_FROM_Z = 10.5;
 /** Style zoom (Mapy's z11) from which the default map draws railways. */
 export const RAIL_MIN_Z = 10;
 /**
@@ -153,7 +155,7 @@ export const MAP_TYPES = [
       { match: { id: "road-cycleway" }, minzoom: 11 },
       { match: { id: "road-footway" }, minzoom: 12 },
       // ABcm: even the long-distance routes alone covered the overview
-      { match: { id: ALL_TRAILS }, minzoom: OVERVIEW_DETAIL_Z },
+      { match: { id: ALL_TRAILS }, minzoom: TRAILS_FROM_Z },
       // …ale značky nie: pásik má zmysel aj ako čiara z prehľadu, značka až
       // vtedy, keď je z nej vidieť, čo na nej je.
       { match: { id: TRAIL_MARKS }, minzoomFloor: MARK_MINZOOM },
@@ -177,7 +179,7 @@ export const MAP_TYPES = [
       // Vrcholy, chaty a studničky sú tu to hlavné.
       { match: { id: "poi-major" }, minzoom: 13 },
       { match: { id: "mountain-peak" }, minzoom: 9 },
-      { match: { id: "mountain-peak" }, rankFrom: { minzoom: OVERVIEW_DETAIL_Z, maxRank: 2 } },
+      { match: { id: "mountain-peak" }, rankFrom: { minzoom: TRAILS_FROM_Z, maxRank: 2 } },
       { match: { id: POI_LAYERS }, classesFrom: { minzoom: TOWN_POI_Z, classes: TOWN_CLASSES } },
       // district borders and names, castles and fuel aren't on Mapy's overview
       { match: { id: TOPIC_LAYERS }, minzoomFloor: OVERVIEW_DETAIL_Z + 1 },

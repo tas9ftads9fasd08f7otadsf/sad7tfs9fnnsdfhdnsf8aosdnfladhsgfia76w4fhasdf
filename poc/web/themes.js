@@ -1221,6 +1221,11 @@ export const EARLY_STREETS = {
   classes: ["residential", "living_street", "unclassified", "road"],
   minzoom: 11, maxzoom: 12, width: [[11, 0.5], [12, 0.8]]
 };
+/** The base tiles carry third-class roads and most road numbers from z11, the transport package before. */
+export const EARLY_ROADS = {
+  maxzoom: 11, tertiary: ["tertiary", "tertiary_link"],
+  shields: { primary: ["primary"], secondary: ["secondary"] }
+};
 /** A bridge's shadow: px beyond the casing each side, blur, opacity, shift; Mapy's from z14. */
 export const BRIDGE_SHADOW = { spread: 1.5, blur: 2, opacity: 0.15, translate: [1, 1.5], minzoom: 14 };
 const RAMP_FACTOR = ["case", ["==", ["get", "ramp"], 1], RAMP_SCALE, 1];
@@ -1471,6 +1476,8 @@ export const PARK_BAND_DAY = {
   fadeOpacity: [[12, 0.21], [13, 0.3], [16, 0.3]]
 };
 export const PARK_BAND_BLUR = [[12, 0], [16, 0]];
+/** Until the bands start, a thin pale line marks the area; the tiles hold borders from z11. */
+export const PARK_EARLY = { minzoom: 11, width: [[11, 1], [12, 2]], opacity: [[11, 0.35], [12, 0.5]] };
 /** Mapy.com draws the bands from its z13 and a reserve's ticked line from its z14. */
 export const PARK_BAND_MIN_Z = 12;
 export const PARK_RESERVE_MIN_Z = 13;
@@ -1534,7 +1541,7 @@ export const TRAIL_GAP_ZOOM = 16;
 const atZoom = (stops, z) => (stops.find(([sz]) => sz === z) || [, 0])[1];
 
 /** Zoom a tier's routes start at; long-distance ones show from the overview. */
-export const TRAIL_TIER_MINZOOM = { regional: 11, local: 12 };
+export const TRAIL_TIER_MINZOOM = { regional: 10.5, local: 12 };
 
 /** One stripe per route (`route`), or one per mark colour, as Mapy.com draws them. */
 export const TRAIL_LANES = ["route", "colour"];
@@ -4514,6 +4521,23 @@ export function buildStyle({
     },
     ["uzemie", "Park (pás pri hranici)", "line", { "line-color": "park" }]
   );
+  add(
+    {
+      id: "park-early",
+      type: "line",
+      "source-layer": "park_border",
+      filter: PARK_LANDSCAPE,
+      minzoom: PARK_EARLY.minzoom,
+      maxzoom: PARK_BAND_MIN_Z,
+      layout: { "line-join": "round" },
+      paint: {
+        "line-color": c.park,
+        "line-width": zl(PARK_EARLY.width),
+        "line-opacity": zl(PARK_EARLY.opacity)
+      }
+    },
+    ["uzemie", "Park (hranica z prehľadu)", "line", { "line-color": "park" }]
+  );
   // a reserve is a thin line with ticks pointing inside
   hachure({
     id: "park-outline",
@@ -5177,6 +5201,27 @@ export function buildStyle({
       },
       ["cesty", "Miestne cesty – pred z12", "line", { "line-color": "roadCasing" }]
     );
+  }
+
+  if (transportUrl) {
+    const [id, , , colorKey, casingKey, stops, extra] = ROAD_DEFS.find(([road]) => road === "tertiary");
+    for (const casing of [true, false]) {
+      const paletteKey = casing ? casingKey : colorKey;
+      add(
+        {
+          id: `road-tertiary-early${casing ? "-casing" : ""}`,
+          type: "line",
+          source: "transport",
+          "source-layer": "transport",
+          minzoom: CASING_MIN_Z,
+          maxzoom: EARLY_ROADS.maxzoom,
+          filter: ["all", ["in", str("class"), ["literal", EARLY_ROADS.tertiary]], ["!", ["has", "tunnel"]]],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": c[paletteKey], "line-width": zw(casing ? casingStops(id, stops, extra) : stops) }
+        },
+        ["cesty", `Cesty III. triedy – pred z11${casing ? " – obrys" : ""}`, "line", { "line-color": paletteKey }]
+      );
+    }
   }
 
   // --- povrchové cesty ---
@@ -6808,67 +6853,83 @@ export function buildStyle({
         textColor = farba || c[textKey];
       }
     }
-    add(
-      {
-        id: `road-shield-${id}`,
-        type: "symbol",
-        "source-layer": "transportation_name",
-        minzoom: mz,
-        filter: network
-          ? routeFilter(network)
-          : [
-              "all",
-              ["has", "ref"],
-              id === "motorway" ? ["all", ["in", str("class"), ["literal", classes]], ["!", PLAIN_TRUNK]]
-                : id === "primary" ? ["any", ["in", str("class"), ["literal", classes]], PLAIN_TRUNK]
-                  : ["in", str("class"), ["literal", classes]],
-              // `subclass: junction` je mimoúrovňová križovatka a jej `ref` je
-              // číslo výjazdu, nie cesty
-              ["!=", ["get", "subclass"], "junction"]
-            ],
-        layout: {
-          "symbol-placement": "line",
-          // číslo cesty je značka – má sa dať prečítať kdekoľvek na nej
-          // 605 a wider spacing puts the E-road number between the national ones, as on Mapy
-          "symbol-spacing": network ? zl(EURO_SHIELD_SPACING) : zl(SHIELD_SPACING),
-          "text-field": network ? routeRef(network) : FIRST_REF,
-          "text-font": BOLD,
-          "text-size": zl([[7, 9], [12, 10], [16, 12]]),
-          "text-rotation-alignment": "viewport",
-          "text-pitch-alignment": "viewport",
-          "text-padding": 2,
-          ...(shieldIcon
-            ? {
-                "icon-image": shieldIcon,
-                "icon-text-fit": "both",
-                // hore/dole menej, po stranách viac – rovnako miesta na oko
-                "icon-text-fit-padding": SHIELD_PADDING,
-                "icon-rotation-alignment": "viewport",
-                "icon-pitch-alignment": "viewport"
-              }
-            : {})
-        },
-        paint: shieldIcon
+    const shield = {
+      id: `road-shield-${id}`,
+      type: "symbol",
+      "source-layer": "transportation_name",
+      minzoom: mz,
+      filter: network
+        ? routeFilter(network)
+        : [
+            "all",
+            ["has", "ref"],
+            id === "motorway" ? ["all", ["in", str("class"), ["literal", classes]], ["!", PLAIN_TRUNK]]
+              : id === "primary" ? ["any", ["in", str("class"), ["literal", classes]], PLAIN_TRUNK]
+                : ["in", str("class"), ["literal", classes]],
+            // `subclass: junction` je mimoúrovňová križovatka a jej `ref` je
+            // číslo výjazdu, nie cesty
+            ["!=", ["get", "subclass"], "junction"]
+          ],
+      layout: {
+        "symbol-placement": "line",
+        // číslo cesty je značka – má sa dať prečítať kdekoľvek na nej
+        // 605 a wider spacing puts the E-road number between the national ones, as on Mapy
+        "symbol-spacing": network ? zl(EURO_SHIELD_SPACING) : zl(SHIELD_SPACING),
+        "text-field": network ? routeRef(network) : FIRST_REF,
+        "text-font": BOLD,
+        "text-size": zl([[7, 9], [12, 10], [16, 12]]),
+        "text-rotation-alignment": "viewport",
+        "text-pitch-alignment": "viewport",
+        "text-padding": 2,
+        ...(shieldIcon
           ? {
-              // obrázok nie je SDF, farbu má v sebe; zafarbiť sa dá len číslo
-              "text-color": textColor
+              "icon-image": shieldIcon,
+              "icon-text-fit": "both",
+              // hore/dole menej, po stranách viac – rovnako miesta na oko
+              "icon-text-fit-padding": SHIELD_PADDING,
+              "icon-rotation-alignment": "viewport",
+              "icon-pitch-alignment": "viewport"
             }
-          : {
-              // bez obrázka aspoň hrubé halo vo farbe štítka
-              "text-color": c[textKey],
-              "text-halo-color": c[colorKey],
-              "text-halo-width": 2.5
-            }
+          : {})
       },
-      [
-        "popisky",
-        label,
-        "text",
-        shieldIcon
-          ? { "text-color": textKey }
-          : { "text-color": textKey, "text-halo-color": colorKey }
-      ]
-    );
+      paint: shieldIcon
+        ? {
+            // obrázok nie je SDF, farbu má v sebe; zafarbiť sa dá len číslo
+            "text-color": textColor
+          }
+        : {
+            // bez obrázka aspoň hrubé halo vo farbe štítka
+            "text-color": c[textKey],
+            "text-halo-color": c[colorKey],
+            "text-halo-width": 2.5
+          }
+    };
+    const about = [
+      "popisky",
+      label,
+      "text",
+      shieldIcon
+        ? { "text-color": textKey }
+        : { "text-color": textKey, "text-halo-color": colorKey }
+    ];
+    add(shield, about);
+    const early = EARLY_ROADS.shields[id];
+    if (early && transportUrl) {
+      add(
+        {
+          ...shield,
+          id: `road-shield-${id}-early`,
+          source: "transport",
+          "source-layer": "transport",
+          maxzoom: EARLY_ROADS.maxzoom,
+          filter: ["all", ["has", "ref"], ["in", str("class"), ["literal", early]]],
+          // these tiles name no road network, so the plain shield
+          layout: { ...shield.layout, ...(classicIcon ? { "icon-image": classicIcon } : {}) },
+          paint: { ...shield.paint, "text-color": c[textKey] }
+        },
+        [about[0], `${label} – pred z11`, ...about.slice(2)]
+      );
+    }
   }
 
   // obmedzenia na ceste z vlastného .pmtiles. Kreslia sa za štítkami s číslom
