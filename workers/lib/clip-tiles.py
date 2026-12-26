@@ -19,8 +19,8 @@ from shapely.prepared import prep
 MARGIN_M = 100
 
 
-def region_polygon(path, margin_m):
-    """The region polygon, grown by the margin."""
+def region_polygon(path, margin_m=None):
+    """The region polygon grown by its margin, and that margin in metres."""
     from shapely.ops import unary_union
 
     with open(path) as f:
@@ -39,8 +39,12 @@ def region_polygon(path, margin_m):
     if not own:
         raise SystemExit(f"{path}: no region polygon in it (kinds {sorted(map(str, kinds))})")
     polygon = unary_union([shape(f["geometry"]).buffer(0) for f in own])
+    if margin_m is None:
+        # a cut-out with no neighbour says 0 in its own outline
+        margin_m = (own[0].get("properties") or {}).get("margin_m", MARGIN_M)
     lat = polygon.centroid.y
-    return polygon.buffer(margin_m / (111_320 * math.cos(math.radians(lat))))
+    grown = polygon.buffer(margin_m / (111_320 * math.cos(math.radians(lat)))) if margin_m else polygon
+    return grown, margin_m
 
 
 def tile_bounds(z, x, y):
@@ -132,7 +136,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("archive")
     ap.add_argument("--region", default="data/region.geojson")
-    ap.add_argument("--margin-m", type=float, default=MARGIN_M)
+    ap.add_argument("--margin-m", type=float, default=None, help="metres past the region; the outline's own, else 100")
     args = ap.parse_args()
     if not os.path.exists(args.region):
         print(
@@ -141,8 +145,8 @@ def main():
             file=sys.stderr,
         )
         return
-    region = region_polygon(args.region, args.margin_m)
-    inside = prep(region.buffer(-2 * args.margin_m / 111_320))
+    region, margin_m = region_polygon(args.region, args.margin_m)
+    inside = prep(region.buffer(-2 * margin_m / 111_320))
     near = prep(region)
 
     tmp = args.archive + ".clipping"
@@ -177,7 +181,7 @@ def main():
     before = os.path.getsize(args.archive)
     os.replace(tmp, args.archive)
     print(
-        f"Cut to the region ({args.margin_m:.0f} m beyond): {kept} tiles untouched, "
+        f"Cut to the region ({margin_m:.0f} m beyond): {kept} tiles untouched, "
         f"{cut} cut, {dropped} wholly outside dropped; "
         f"{before / 1048576:.1f} → {os.path.getsize(args.archive) / 1048576:.1f} MB",
         file=sys.stderr,

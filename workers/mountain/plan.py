@@ -35,13 +35,20 @@ def bbox_key(bbox):
     return "".join("_" if ch in ",.-" else ch for ch in text)
 
 
-def outline(bbox):
-    """The cut-out as the region polygon the DEM layers clip to."""
+def is_cut_out(mountain):
+    """Whether the range is a bare sample with no neighbour to meet, as the demo is."""
+    return mountain.endswith("-demo")
+
+
+def outline(bbox, margin_m=None):
+    """The cut-out as the region polygon the DEM layers clip to; `margin_m` for clip-tiles.py."""
     w, s, e, n = bbox
     ring = [[w, s], [e, s], [e, n], [w, n], [w, s]]
+    properties = {} if margin_m is None else {"margin_m": margin_m}
+    geometry = {"type": "Polygon", "coordinates": [ring]}
     return {
         "type": "FeatureCollection",
-        "features": [{"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [ring]}}],
+        "features": [{"type": "Feature", "properties": properties, "geometry": geometry}],
     }
 
 
@@ -50,11 +57,11 @@ def outline_file(key):
     return path if os.path.isfile(path) else None
 
 
-def shape(key, bbox):
+def shape(key, bbox, margin_m=None):
     """The range's own outline where it has one, else its box."""
     path = outline_file(key)
     if not path:
-        return outline(bbox)
+        return outline(bbox, margin_m)
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
@@ -160,7 +167,7 @@ def main():
     got = plan(args.mountain, args.test_km2, args.test_at)
     os.makedirs(os.path.dirname(args.geojson) or ".", exist_ok=True)
     bbox = [float(v) for v in got["bbox"].split(",")]
-    drawn = shape(got["key"], bbox)
+    drawn = shape(got["key"], bbox, 0 if is_cut_out(args.mountain) else None)
     with open(args.geojson, "w") as f:
         json.dump(drawn, f)
     with open(args.poly, "w") as f:
