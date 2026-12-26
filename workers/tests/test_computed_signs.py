@@ -109,6 +109,21 @@ class TownSigns(unittest.TestCase):
         self.assertEqual(speed.town_sides(self.ways, {2: ("end", "forward")}, self.nowhere), {2: 270})
         self.assertEqual(speed.town_sides(self.ways, {2: ("begin", None)}, self.nowhere), {})
 
+    # 821 a sign at a way's end that points past it stopped the whole region's roads (KeyError)
+    def test_a_sign_where_the_road_is_split(self):
+        west = way((1, 2), [(17.08, 48.202), (17.1, 48.202)])
+        east = way((2, 3), [(17.1, 48.202), (17.12, 48.202)])
+        for ways in ({300: west, 301: east}, {301: east, 300: west}):
+            self.assertEqual(speed.town_sides(ways, {2: ("begin", "forward")}, self.nowhere), {2: 90})
+            self.assertEqual(speed.town_sides(ways, {2: ("begin", "backward")}, self.nowhere), {2: 270})
+
+    # 821 a road that ends at its sign has no way into the village to point along
+    def test_a_sign_where_the_road_ends(self):
+        west = {300: way((1, 2), [(17.08, 48.202), (17.1, 48.202)])}
+        self.assertEqual(speed.town_sides(west, {2: ("begin", "forward")}, self.nowhere), {})
+        self.assertEqual(speed.town_sides(west, {2: ("end", "backward")}, self.nowhere), {})
+        self.assertEqual(speed.town_sides(west, {2: ("begin", "backward")}, self.nowhere), {2: 270})
+
     def test_town_sign_tags(self):
         self.assertEqual(speed.town_sign({"traffic_sign": "city_limit"}), ("begin", None))
         self.assertEqual(
