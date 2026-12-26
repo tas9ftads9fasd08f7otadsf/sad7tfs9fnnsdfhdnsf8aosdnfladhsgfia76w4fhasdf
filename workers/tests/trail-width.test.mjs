@@ -51,7 +51,8 @@ test("cycle routes are short dashes at every zoom", () => {
 });
 
 // 508 at z11 the map showed every local route; only long-distance and regional ones belong there
-test("local routes start at z12 and regional ones at z11", () => {
+// 825 the regional ones from z10.5, below which none is drawn at all
+test("local routes start at z12 and regional ones at z10.5", () => {
   const at = (expr, zoom, tier) => {
     const stopsAt = expr.slice(3);
     let out;
@@ -64,8 +65,8 @@ test("local routes start at z12 and regional ones at z11", () => {
     const opacity = byId(`trail-${id}`).paint["line-opacity"];
     assert.equal(at(opacity, 11.5, "local"), 0, `${id} local at z11.5`);
     assert.ok(at(opacity, 12, "local") > 0.7, `${id} local at z12`);
-    assert.equal(at(opacity, 10.5, "regional"), 0, `${id} regional at z10.5`);
-    assert.ok(at(opacity, 11, "regional") > 0.7, `${id} regional at z11`);
+    assert.equal(at(opacity, 10.49, "regional"), 0, `${id} regional below z10.5`);
+    assert.ok(at(opacity, 10.5, "regional") > 0.7, `${id} regional at z10.5`);
     assert.ok(at(opacity, 9, "national") > 0.7, `${id} national at z9`);
   }
   assert.equal(at(byId("trail-halo").paint["line-opacity"], 11.5, "local"), 0);
