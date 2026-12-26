@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "AT-05-09",
  "languages": [
   "de",
@@ -44,39 +44,18 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "45772182-797b-4d42-932d-3561c54b307c",
+   "bulletinID": "eb292491-b70a-4d02-a9c6-fe180813bd63",
    "lang": "de",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T16:00:00Z",
-    "endTime": "2026-12-26T16:00:00Z"
+    "startTime": "2026-12-26T16:00:00Z",
+    "endTime": "2026-12-27T16:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Hohe Störanfälligkeit und spontane Lawinen",
    "regions": [
-    {
-     "regionID": "AT-05-02",
-     "name": "Niedere Tauern Süd"
-    },
-    {
-     "regionID": "AT-05-03",
-     "name": "Weisseck, Muhrtal"
-    },
     {
      "regionID": "AT-05-04",
      "name": "Niedere Tauern Alpenhauptkamm"
-    },
-    {
-     "regionID": "AT-05-05",
-     "name": "Goldberggruppe Mitte"
-    },
-    {
-     "regionID": "AT-05-06",
-     "name": "Glocknergruppe Mitte"
-    },
-    {
-     "regionID": "AT-05-07",
-     "name": "Venedigergruppe Mitte"
     },
     {
      "regionID": "AT-05-08",
@@ -95,6 +74,10 @@
      "name": "Venedigergruppe Nord"
     },
     {
+     "regionID": "AT-05-12",
+     "name": "Pongauer Grasberge"
+    },
+    {
      "regionID": "AT-05-13",
      "name": "Dientner Grasberge"
     },
@@ -111,57 +94,29 @@
      "name": "Tennengebirge, Gosaukamm"
     },
     {
-     "regionID": "AT-05-17",
-     "name": "Steinernes Meer, Hochkönig, Hagengebirge, Göllstock"
-    },
-    {
      "regionID": "AT-05-18",
      "name": "Loferer und Leoganger Steinberge"
+    },
+    {
+     "regionID": "AT-05-19",
+     "name": "Osterhorngruppe, Gamsfeldgruppe"
+    },
+    {
+     "regionID": "AT-05-20",
+     "name": "Untersbergstock"
+    },
+    {
+     "regionID": "AT-05-21",
+     "name": "Chiemgauer Alpen Süd"
     }
    ],
    "dangerRatings": [
     {
      "mainValue": "considerable",
-     "elevation": {
-      "upperBound": "1800"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
-     "mainValue": "high",
-     "elevation": {
-      "lowerBound": "1800"
-     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "W",
-      "SW",
-      "NW",
-      "E",
-      "SE",
-      "NE",
-      "S",
-      "N"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "many",
-     "avalancheSize": 3,
-     "dangerRatingValue": "high",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -172,7 +127,7 @@
       "N"
      ],
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -186,7 +141,7 @@
      }
     },
     {
-     "problemType": "wet_snow",
+     "problemType": "gliding_snow",
      "aspects": [
       "W",
       "SW",
@@ -198,7 +153,7 @@
       "N"
      ],
      "elevation": {
-      "upperBound": "1800"
+      "upperBound": "2000"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
@@ -207,55 +162,48 @@
      "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
-       "avalancheType": "loose"
+       "avalancheType": "glide"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-26T16:00:00Z",
-      "endTime": "2026-12-27T16:00:00Z"
+      "startTime": "2026-12-27T16:00:00Z",
+      "endTime": "2026-12-28T16:00:00Z"
      },
-     "highlights": "Trotz leichtem Rückgang der Auslösebereitschaft am Sonntag weiterhin heikle Situation und zumindest ERHEBLICHE Gefährdung. Frische Gefahrenstellen entstehen in den Hochlagen durch neuerlich auflebenden Nordwestwind."
+     "highlights": "Am Montag Zunahme der Gefahrenstellen durch Neuschnee und Windeinfluss."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Gefährliche Lawinensituation durch große Neuschneemengen.",
-    "comment": "Heikle Lawinensituation - oberhalb etwa 1800 m herrscht GROßE Lawinengefahr, darunter ist sie ERHEBLICH! Schneebrett- und Lockerschneelawinen können sich spontan lösen oder an einigen Stellen sehr leicht künstlich durch Personen ausgelöst und gefährlich groß werden. Exponierte Verkehrswege können dadurch bedroht sein. Es gibt zahlreiche Gefahrenstellen in Hängen und Rinnen aller Expositionen, kammnah und kammfern. Sie sind oft schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche können auf die Gefahr hinweisen. Fernauslösungen sind weiterhin möglich. Unterhalb etwa 1800 m können sich an einigen Stellen kleine bis mittelgroße Gleitschnee- oder nasse Lockerschneelawinen lösen."
+    "highlights": "ERHEBLICHE Schneebrettgefahr in den Hochlagen",
+    "comment": "Die Lawinengefahr ist verbreitet ERHEBLICH! Schneebrettlawinen können an einigen Stellen bereits durch einzelne Personen ausgelöst und gefährlich groß werden. Gefahrenstellen befinden sich in Rinnen aller Expositionen, kammnah und kammfern, vermehrt oberhalb von etwa 2000 m im West über Nord bis Ost schauenden Steilhängen. Sie sind oft schwer zu erkennen. Risse in der Schneedecke und Wummgeräusche können auf die Gefahr hinweisen. Unterhalb etwa 2000 m können sich an einigen Stellen kleine bis mittelgroße Gleitschneelawinen lösen."
    },
    "snowpackStructure": {
-    "comment": "Bis Samstagfrüh kommen verbreitet 70 bis 130 cm Neuschnee zusammen, in Staulagen der Hohen Tauern teilweise auch über 150 cm. Die Neuschneemengen nehmen insbesondere ab etwa 1500 m mit der Höhe sehr rasch zu. Der Schnee wurde phasenweise durch stürmischen Wind aus überwiegend West/Nordwest, hochalpin auch aus Nord, umfangreich verfrachtet und dann wieder ruhiger überschneit. Weiche Zwischenschichten (Neuschnee/Filz oder kantige Kristalle, teilweise auch Reif) bilden eine mögliche Schwachschicht für Lawinen. Unterhalb von etwa 2000 m bildet eine Regenkruste den Übergang zum Altschnee. In hohen und hochalpinen Lagen ist dieser durch Schichten aus großen kantigen Kristallen ebenfalls geschwächt. Durch Regeneintrag ist die Schneedecke bis in Höhen um 1800 m nass oder zumindest oberflächlich angefeuchtet und gleitet teilweise am Boden."
+    "comment": "Der ergiebige Schneefall (Neuschneesummen von 70 bis 130 cm seit 24.12.) hat sich deutlich gesetzt und wurde durch Regeneintrag kurzzeitig bis gegen 2300 m hinauf angefeuchtet. In den Hochlagen sind die Oberflächen teilweise eisig verkrustet. Der Schnee wurde phasenweise durch stürmischen Wind aus überwiegend West/Nordwest, hochalpin auch aus Nord, umfangreich verfrachtet und dann wieder ruhiger überschneit. Weiche Zwischenschichten (Neuschnee/Filz oder kantige Kristalle, teilweise auch Reif) bilden eine mögliche Schwachschicht für Lawinen. Unterhalb von etwa 2000 m bildet eine Regenkruste den Übergang zum Altschnee. In hohen und hochalpinen Lagen ist dieser durch Schichten aus großen kantigen Kristallen ebenfalls geschwächt. Auf steilen, wenig strukturierten Hängen gleitet die gesamte Schneedecke teilweise am Boden."
    },
    "weatherForecast": {
-    "comment": "In der Nacht zum Samstag schneit es weiter. Die Intensität lässt allerdings nach und die Schneefallgrenze steigt gegen 1800 m. Tagsüber regnet oder schneit es bis zum Vormittag noch ein wenig, die Schneefallgrenze liegt um 1800 m. Im Lauf des Tages lockern die Wolken von Südwesten her auf und die Sonne kann sich etwas zeigen. Am sonnigsten wird es im Pinzgau, nur kurz Sonne dagegen am Tennengebirge und in den Niederen Tauern. Die Sicht bessert sich tagsüber. Der Wind weht in den Hochlagen der Tauern anfangs noch lebhaft aus Nordwest, lässt aber bald spürbar nach. Die Temperatur steigt in 2000 m von 0 auf +4 Grad, in 3000 m von -4 auf +2 Grad."
+    "comment": "Die Nacht ist niederschlagsfrei und anfangs klar, nach Mitternacht ziehen hohe Wolken durch. Am Sonntag verdichten sich die Wolken bald. Die Sicht verschlechtert sich tagsüber und es kühlt in allen Höhen deutlich ab. Auch einzelne Schneeschauer ziehen durch, die Schneefallgrenze sinkt auf etwa 800 m ab. In 2000 m +2 bis -6 Grad, in 3000 m -3 bis -12 Grad. Der Wind aus West bis Nord weht lebhaft, in den Hochlagen der Tauern werden Spitzen um 60 km/h erreicht."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26",
+     "mainDate": "2026-12-27",
      "bulletinPhotos": [
       {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/b4778d0a-7fd4-4efc-afac-538742825254.webp",
-       "copyright": "Peter Gamsjäger",
-       "date": "2026-12-25",
-       "microRegionId": "AT-05-13",
-       "locationName": "Hochkeil"
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/4eeffbcf-00da-4dc8-9d38-c9b4c5531853.webp",
+       "copyright": "Dietmar Steiner",
+       "date": "2026-12-26",
+       "microRegionId": "AT-05-14",
+       "locationName": "Schmittenhöhe"
       },
       {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/57402328-48e2-41c1-83c0-76f5befbc2c1.webp",
-       "copyright": "Moritz Thomaser",
-       "date": "2026-12-25",
-       "microRegionId": "AT-05-02",
-       "locationName": "Großeck"
-      },
-      {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/b9c99029-c26f-4f41-ac76-81caa4fcf619.webp",
-       "copyright": "Christoph Wieser",
-       "date": "2026-12-25",
-       "microRegionId": "AT-05-17",
-       "locationName": "Freieck"
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/abde67f9-8666-40fd-a696-721d805e1cf6.webp",
+       "copyright": "Dominik Trimmel",
+       "date": "2026-12-26",
+       "microRegionId": "AT-05-10",
+       "locationName": "Kitzsteinhorn"
       }
      ]
     },
@@ -274,39 +222,36 @@
    },
    "translations": {
     "en": {
-     "highlights": "High susceptibility to disruption and spontaneous avalanches",
      "avalancheActivity": {
-      "highlights": "Dangerous avalanche conditions due to heavy fresh snowfall.",
-      "comment": "Tricky avalanche conditions – above approximately 1,800 m, there is a HIGH risk of avalanches; below this altitude, the risk is SIGNIFICANT! Snow slab and loose snow avalanches may start spontaneously or, in some places, be very easily triggered artificially by people and grow to dangerous sizes. Exposed transport routes may therefore be at risk. There are numerous danger spots on slopes and in gullies of all aspects, both near and far from the ridge. These are often difficult to spot. Cracks in the snowpack and rumbling noises may indicate the danger. Distant avalanches are still possible. Below approximately 1,800 m, small to medium-sized snow slides or wet loose-snow avalanches may be triggered in some places."
+      "highlights": "SIGNIFICANT risk of snow slabs at high altitudes",
+      "comment": "The avalanche risk is WIDESPREAD and SIGNIFICANT! Snow slab avalanches can already be triggered in some places by a single person and can reach dangerous sizes. Hazardous areas are found in gullies of all aspects, both near and far from ridges, and are more prevalent above around 2,000 m on steep slopes facing west, north and east. They are often difficult to spot. Cracks in the snowpack and rumbling noises may indicate a risk. Below around 2,000 m, small to medium-sized snow slides may occur in some places."
      },
      "snowpackStructure": {
-      "comment": "By Saturday morning, widespread accumulations of 70 to 130 cm of fresh snow are expected, with some areas in the Hohe Tauern mountain range seeing over 150 cm. The amount of fresh snow increases very rapidly with altitude, particularly from around 1,500 m upwards. At times, the snow was extensively drifted by stormy winds, predominantly from the west/north-west and, in the high Alps, also from the north, before being covered by a layer of fresher snow as conditions calmed. Soft intermediate layers (fresh snow/felt or angular crystals, and in some places hoar frost) form a potential weak layer for avalanches. Below around 2,000 m, a rain crust marks the transition to old snow. At high and high-alpine altitudes, this is also weakened by layers of large, angular crystals. Due to rain infiltration, the snowpack is wet or at least moistened on the surface down to altitudes of around 1,800 m and, in places, slides along the ground."
+      "comment": "The heavy snowfall (total fresh snow accumulation of 70 to 130 cm since 24 December) has settled considerably and was briefly moistened by rain up to an altitude of around 2,300 metres. At high altitudes, the surfaces are in places covered with an icy crust. The snow was, at times, extensively drifted by stormy winds predominantly from the west/north-west – and in the high Alps also from the north – before being covered again by calmer snowfall. Soft intermediate layers (fresh snow/felt or angular crystals, and in some places hoarfrost) form a potential weak layer for avalanches. Below around 2,000 m, a rain crust marks the transition to old snow. At high and high-alpine altitudes, this is also weakened by layers of large, angular crystals. On steep, poorly structured slopes, the entire snowpack sometimes slides along the ground."
      },
      "weatherForecast": {
-      "comment": "It will continue to snow during the night leading into Saturday. However, the intensity will ease off and the snow line will rise to around 1,800 metres. During the day, there will be a little rain or snow until mid-morning, with the snow line at around 1,800 metres. As the day progresses, the clouds will clear from the south-west and the sun may make a brief appearance. It will be sunniest in the Pinzgau, whilst there will only be brief spells of sunshine in the Tennengebirge and the Niedere Tauern. Visibility will improve during the day. In the higher elevations of the Tauern, the wind will initially be brisk from the north-west, but will soon ease noticeably. The temperature will rise from 0 to +4 degrees at 2,000 metres, and from -4 to +2 degrees at 3,000 metres."
+      "comment": "The night will be dry and clear to begin with, but high clouds will move in after midnight. On Sunday, the clouds will soon thicken. Visibility will deteriorate during the day and temperatures will drop significantly at all altitudes. There will also be isolated snow showers, with the snow line dropping to around 800 m. At 2,000 m, temperatures will range from +2 to -6 degrees; at 3,000 m, from -3 to -12 degrees. The wind will be brisk, blowing from the west to the north, with gusts reaching around 60 km/h in the higher elevations of the Tauern."
      },
      "tendency": [
       {
-       "highlights": "Despite a slight decline in avalanche risk on Sunday, the situation remains precarious and there is at least a SIGNIFICANT risk. Newly dangerous areas are emerging at higher altitudes due to the north-westerly wind picking up again."
+       "highlights": "On Monday, the number of hazardous areas is set to increase due to fresh snow and wind."
       }
      ],
      "regions": {
       "AT-05-09": "Goldberg Group North",
       "AT-05-08": "Lower Tauern North",
-      "AT-05-07": "Venediger Group Central",
+      "AT-05-19": "Osterhorn Group,Gamsfeld Group",
       "AT-05-18": "Lofer and Leogang Mountains",
-      "AT-05-06": "Glockner Group Central",
-      "AT-05-17": "Steinernes Meer, Hochkönig, Hagen Mountains, Göll massif",
-      "AT-05-05": "Goldberg Group Central",
       "AT-05-16": "Tennen Mountains, Gosaukamm",
       "AT-05-15": "Kitzbühel Alps Upper Pinzgau",
       "AT-05-04": "Lower Tauern Central ",
-      "AT-05-03": "Weisseck, Muhr Valley",
       "AT-05-14": "Kitzbühel Alps Glemmtal",
-      "AT-05-02": "Lower Tauern South ",
       "AT-05-13": "Dienten Mountains",
+      "AT-05-12": "Pongau Grass Mountains",
       "AT-05-11": "Venediger Group North",
-      "AT-05-10": "Glockner Group North"
+      "AT-05-10": "Glockner Group North",
+      "AT-05-21": "Chiemgau Alps South",
+      "AT-05-20": "Untersberg Massif"
      }
     }
    }

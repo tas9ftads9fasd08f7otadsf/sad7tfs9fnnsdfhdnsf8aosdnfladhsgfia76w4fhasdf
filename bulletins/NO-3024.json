@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "NO-3024",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-475274",
-   "publicationTime": "2026-12-25T14:44:01Z",
+   "bulletinID": "nve-475309",
+   "publicationTime": "2026-12-26T14:39:33Z",
    "validTime": {
     "startTime": "2026-12-26T23:00:00Z",
     "endTime": "2026-12-27T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Stort sett lite snø i regionen, men vær forsiktig i leområder som har samlet fokksnø. Husk at også små skred kan få store konsekvenser på grunn av oppstikkende stein.",
+   "highlights": "Generelt stabile forhold. Vær forsiktig i leområder hvor det legger seg opp små, ferske flak av fokksnø.",
    "regions": [
     {
      "regionID": "NO-3024",
@@ -119,6 +119,64 @@
    "dangerRatings": [
     {
      "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Generelt stabile forhold. I enkelte leområder kan det være lett å løse ut små flak i fokksnøen. Følg med på hvor vinden legger igjen snø, her kan det danne seg små, ustabile flak. Husk at selv små skred kan få større konsekvenser når det er så lite snø som nå.\n\nFokksnøen fra 2. juledag har fått tid til å stabilisere seg, og skredfaren er i hovedsak knyttet til det som kommer av ny snø."
+   },
+   "snowpackStructure": {
+    "comment": "Det er svært lite snø sammenliknet med hva som er vanlig for årsiden. Mildvær har preget snødekket de siste dagene, og lavere enn ca 1000 moh har nedbøren kommet som regn. Snøgrensen ligger mellom 500-800 moh. Lavest i indre deler av regionen.\n\nI fjellet har snøen samlet seg i leområder og forsenkninger, mens det er bart over rygger og topper.\n\nHøyt til fjells har det tidligere vært observert vedvarende svake lag av kantkorn i snødekket. Antagelig må du nå svært høyt til fjells for at dette skal være et problem."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "General stable conditions. Be careful in areas with fresh wind deposited snow. Keep in mind that even small avalanches can have consequences if you fall into rocky terrain.",
+     "avalancheActivity": {
+      "comment": "Generelt stabile forhold. I enkelte leområder kan det være lett å løse ut små flak i fokksnøen. Følg med på hvor vinden legger igjen snø, her kan det danne seg små, ustabile flak. Husk at selv små skred kan få større konsekvenser når det er så lite snø som nå.\n\nFokksnøen fra 2. juledag har fått tid til å stabilisere seg, og skredfaren er i hovedsak knyttet til det som kommer av ny snø."
+     },
+     "snowpackStructure": {
+      "comment": "Det er svært lite snø sammenliknet med hva som er vanlig for årsiden. Mildvær har preget snødekket de siste dagene, og lavere enn ca 1000 moh har nedbøren kommet som regn. Snøgrensen ligger mellom 500-800 moh. Lavest i indre deler av regionen.\n\nI fjellet har snøen samlet seg i leområder og forsenkninger, mens det er bart over rygger og topper.\n\nHøyt til fjells har det tidligere vært observert vedvarende svake lag av kantkorn i snødekket. Antagelig må du nå svært høyt til fjells for at dette skal være et problem."
+     },
+     "regions": {
+      "NO-3024": "Sunnmøre"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475332",
+   "publicationTime": "2026-12-26T14:39:33Z",
+   "validTime": {
+    "startTime": "2026-12-27T23:00:00Z",
+    "endTime": "2026-12-28T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Nysnø og vind vil danne fokksnøflak i leområder som kan være lette å løse ut.",
+   "regions": [
+    {
+     "regionID": "NO-3024",
+     "name": "Sunnmøre"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Generally thin snow cover, but be careful in areas with fresh wind deposited snow. Keep in mind that even small avalanches can have consequences if you fall into rocky terrain.",
+     "highlights": "Locally unstable conditions. New snow and wind will form wind slabs in lee areas that may be easy to trigger.",
      "regions": {
       "NO-3024": "Sunnmøre"
      }

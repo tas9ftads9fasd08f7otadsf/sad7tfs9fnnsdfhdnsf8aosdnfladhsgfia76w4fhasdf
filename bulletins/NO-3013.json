@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "NO-3013",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,72 @@
    }
   },
   {
-   "bulletinID": "nve-475262",
-   "publicationTime": "2026-12-25T14:43:59Z",
+   "bulletinID": "nve-475328",
+   "publicationTime": "2026-12-26T14:39:32Z",
    "validTime": {
     "startTime": "2026-12-26T23:00:00Z",
     "endTime": "2026-12-27T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Ferske fokksnøflak kan være lette å løse ut i leområder høyt til fjells, men eventuelle skred ventes å være små.",
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med mye fokksnø, særlig i eller nært terrengfeller.",
+   "regions": [
+    {
+     "regionID": "NO-3013",
+     "name": "Indre Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Ferske fokksnøflak kan dannes i leområder og være lette å løse ut mens de er ferske. De fleste skred ventes å være små, men i leheng høyt til fjells med store henteområder kan mer tilgjengelig løs snø gi middels store skred.\n\nDersom overflatenære kantkorn blir dekket av fokksnø, kan flakene forbli ustabile over lengre tid."
+   },
+   "snowpackStructure": {
+    "comment": "Generelt er det mer snø nord i regionen, for eksempel i Tamokdalen, enn lenger sør.\n\nI fjellet er snøoverflaten tydelig preget av vind og snøen er ujevnt fordelt i terrenget.\n\nEn lengre periode med tynt snødekke har dannet kantkorn. Men enn så lenge skal det trolig mye til for å løse ut skred på dette."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. Be cautious of lee areas with fresh wind slabs, particularly in proximity to terrain traps.",
+     "avalancheActivity": {
+      "comment": "Ferske fokksnøflak kan dannes i leområder og være lette å løse ut mens de er ferske. De fleste skred ventes å være små, men i leheng høyt til fjells med store henteområder kan mer tilgjengelig løs snø gi middels store skred.\n\nDersom overflatenære kantkorn blir dekket av fokksnø, kan flakene forbli ustabile over lengre tid."
+     },
+     "snowpackStructure": {
+      "comment": "Generelt er det mer snø nord i regionen, for eksempel i Tamokdalen, enn lenger sør.\n\nI fjellet er snøoverflaten tydelig preget av vind og snøen er ujevnt fordelt i terrenget.\n\nEn lengre periode med tynt snødekke har dannet kantkorn. Men enn så lenge skal det trolig mye til for å løse ut skred på dette."
+     },
+     "regions": {
+      "NO-3013": "Indre Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475348",
+   "publicationTime": "2026-12-26T14:39:32Z",
+   "validTime": {
+    "startTime": "2026-12-27T23:00:00Z",
+    "endTime": "2026-12-28T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Kraftig vind og snøfall kan danne ustabile fokksnøflak i leområder. Unngå områder med fersk fokksnø. Det er stor usikkerhet knyttet til forventede nedbørsmengdene.",
    "regions": [
     {
      "regionID": "NO-3013",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Fresh wind slabs may be easy to trigger in lee areas at higher elevations, but any resulting avalanches are expected to be small.",
+     "highlights": "Strong winds and snowfall may form unstable wind slabs in lee areas. Avoid areas with fresh wind slabs. Forecast snowfall amounts remain highly uncertain.",
      "regions": {
       "NO-3013": "Indre Troms"
      }

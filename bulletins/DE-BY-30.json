@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "DE-BY-30",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "ce9a8f7e-7097-4713-b239-c179b346ff4b",
+   "bulletinID": "dc084542-e30a-47ea-87ee-d9565afc7c1f",
    "lang": "de",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T16:00:00Z",
-    "endTime": "2026-12-26T16:00:00Z"
+    "startTime": "2026-12-26T16:00:00Z",
+    "endTime": "2026-12-27T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -92,36 +92,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wet_snow",
-     "aspects": [
-      "W",
-      "SW",
-      "NW",
-      "SE",
-      "S",
-      "NE",
-      "E",
-      "N"
-     ],
-     "elevation": {
-      "upperBound": "2000"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "loose"
-      }
-     }
-    },
-    {
-     "problemType": "new_snow",
+     "problemType": "persistent_weak_layers",
      "aspects": [
       "W",
       "SW",
@@ -136,10 +113,33 @@
       "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "W",
+      "SW",
+      "NW",
+      "SE",
+      "S",
+      "NE",
+      "E",
+      "N"
+     ],
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "glide"
       }
      }
     }
@@ -147,36 +147,49 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-26T16:00:00Z",
-      "endTime": "2026-12-27T16:00:00Z"
+      "startTime": "2026-12-27T16:00:00Z",
+      "endTime": "2026-12-28T16:00:00Z"
      },
-     "highlights": "Das Nassschneeproblem geht mit kälteren Temperaturen zurück."
+     "highlights": "Mit den angekündigten Niederschlägen kann die Lawinengefahr zu Wochenbeginn wieder etwas ansteigen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Ausgeprägtes Nassschneeproblem bis in die Hochlagen",
-    "comment": "Die Lawinengefahr ist oberhalb 1500 m erheblich, unterhalb davon mäßig.\nNassschnee ist verbreitet das Hauptproblem. Nasse und feuchte Lockerschneelawinen lösen sich besonders mit Sonneneinstrahlung im sehr steilen Gelände von selbst. Auf noch nicht entladenen Steilhängen mit glattem Untergrund rutschen Gleitschneelawinen am Boden ab. Nasse Lawinen erreichen je nach verbliebener Schneemächtigkeit mittlere Größe.\nZudem ist Neuschnee problematisch. Schneebrettlawinen können durch geringe Zusatzbelastung ausgelöst werden und vereinzelt groß werden. Gefahrenstellen finden sich vor allem in den Hochlagen im kammnahen Steilgelände sowie in Rinnen und Mulden."
+    "comment": "Die Lawinengefahr ist oberhalb 1500 m mäßig, darunter gering.\nIn den Hochlagen ist Altschnee das Hauptproblem. Schneebrettlawinen können insbesondere durch große Zusatzbelastung ausgelöst werden. Dies besonders an Übergängen von wenig zu viel Schnee. Schneebrettlawinen können vereinzelt groß werden.\nIn mittleren Lagen ist Gleitschnee problematisch. Auf noch nicht entladenen Steilhängen mit glattem Untergrund rutschen Gleitschneelawinen am Boden ab. Sie erreichen mittlere Größe."
    },
    "snowpackStructure": {
-    "comment": "Der Neuschnee der letzten Tage wurde von starkem Wind aus westlichen Richtungen verfrachtet und hat sich in windberuhigten Bereichen abgelagert. Schwache Zwischenschichten finden sich im Neuschneepaket und im Bereich von Triebschneeansammlungen, die teils überdeckt und schwer zu erkennen sind. In den Hochlagen sind schattseitig vereinzelt bodennahe Schneeschichten bestehend aus großen, kantigen Kristallen erhalten geblieben. Mit steigenden Temperaturen und Sonneneinstrahlung wird die Schneedecke bis in die Hochlagen feucht und setzt sich deutlich. Weiter unten ist die verbliebene Schneedecke vollständig durchnässt und verliert jegliche Bindung."
+    "comment": "Wenige Zentimeter Neuschnee fallen auf die vorhandene Schneedecke, in tieferen Lagen auf den ausgeaperten Boden. Der Neu- und Triebschnee der letzten Tage hat sich deutlich gesetzt und ist kompakt. An der Schneeoberfläche dominieren Schmelz- und ganz oben Windharschdeckel. Tiefer in der Schneedecke finden sich in höheren Lagen stellenweise störanfällige Schichten aus kantigen Kristallen, dies oft im Bereich von Schmelzharschdeckeln. Tendenziell ist der Schneedeckenaufbau schattseitig schlechter als sonnseitig. In mittleren Lagen ist die verbliebene Schneedecke zum Boden hin nass und kann ins Rutschen kommen."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26",
+     "mainDate": "2026-12-27",
      "bulletinPhotos": [
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-25-lolaSimpleObservation-545be310-3ebc-44dd-95dd-7069a552e740.jpg",
-       "copyright": "C. Remlinger",
-       "date": "2026-12-25",
-       "microRegionId": "DE-BY-52",
-       "locationName": "kammnah ausgelöstes Schneebrett, Dürrnbachhorn, 1750 m"
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-26-lolaAvalancheEvent-8f10f55d-566f-46f5-9d84-cc60c77e2f69.jpg",
+       "copyright": "R. Seibt",
+       "date": "2026-12-26",
+       "microRegionId": "DE-BY-43",
+       "locationName": "Wasserrillen und Harschdeckel, Lacherspitz, 1650m, O"
       },
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-25-lolaSnowProfile-4d2033dc-e1a4-47f7-a14b-9a00cfeb95ab.jpeg",
-       "copyright": "T. Alkofer",
-       "date": "2026-12-25",
-       "microRegionId": "DE-BY-42",
-       "locationName": "Gleitschneeaktivität, Fürstenriesen, 1550m, O"
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-26-lolaSnowProfile-2afb3c43-e7b4-41f4-881b-07d653e5a5d6.jpg",
+       "copyright": "S. Hümmer",
+       "date": "2026-12-26",
+       "microRegionId": "DE-BY-30",
+       "locationName": "Alpspitze, 2100m, NO"
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/AllgaeuerHauptkamm-2026-12-26-lolaSimpleObservation-86c82df0-1e74-496d-8a90-16f8d6adfe7d.jpeg",
+       "copyright": "M. Blanz",
+       "date": "2026-12-26",
+       "microRegionId": "DE-BY-12",
+       "locationName": "Gleitschneelawinen, Laufbichler Kirche, S"
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-26-lolaAvalancheEvent-08af5222-0dff-4fad-ae1d-237947f863d1.jpeg",
+       "copyright": "T. Bräckle",
+       "date": "2026-12-26",
+       "microRegionId": "DE-BY-30",
+       "locationName": "Variable Schneedecke, Brunnthal, Zugspitze, 2020m, O"
       }
      ]
     },
@@ -186,17 +199,6 @@
        "validTimePeriod": "all_day",
        "mountainExpositionAspects": {
         "top": {
-         "E": "considerable",
-         "N": "considerable",
-         "NE": "considerable",
-         "NW": "considerable",
-         "S": "considerable",
-         "SE": "considerable",
-         "SW": "considerable",
-         "W": "considerable"
-        },
-        "middle": {},
-        "bottom": {
          "E": "moderate",
          "N": "moderate",
          "NE": "moderate",
@@ -205,6 +207,17 @@
          "SE": "moderate",
          "SW": "moderate",
          "W": "moderate"
+        },
+        "middle": {},
+        "bottom": {
+         "E": "low",
+         "N": "low",
+         "NE": "low",
+         "NW": "low",
+         "S": "low",
+         "SE": "low",
+         "SW": "low",
+         "W": "low"
         }
        },
        "elevationLow": "1500"
@@ -231,15 +244,14 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "A significant problem with wet snow extending right up to the higher altitudes",
-      "comment": "The avalanche risk is considerable above 1,500 metres and moderate below that altitude.\nWet snow is the main problem in many areas. Wet and damp loose-snow avalanches are likely to start spontaneously, particularly when exposed to sunshine on very steep slopes. On steep slopes with a smooth surface that have not yet been cleared of snow, gliding snow avalanches slide along the ground. Depending on the remaining snow depth, wet avalanches can reach medium size.\nFurthermore, fresh snow is problematic. Snow slab avalanches can be triggered by even a slight additional load and may occasionally become large. Hazardous areas are found primarily at high altitudes on steep terrain close to ridges, as well as in gullies and hollows."
+      "comment": "The avalanche risk is moderate above 1,500 metres and low below that.\nAt higher altitudes, old snow is the main problem. Snow slab avalanches can be triggered in particular by a heavy additional load. This is especially the case at transitions from areas with little snow to those with a lot. Snow slab avalanches may occasionally be large.\nAt medium altitudes, gliding snow is a problem. On steep slopes with a smooth surface that have not yet been cleared of snow, gliding snow avalanches slide along the ground. They reach medium size."
      },
      "snowpackStructure": {
-      "comment": "The fresh snow that has fallen over the last few days has been blown in by strong westerly winds and has settled in areas sheltered from the wind. Weak intermediate layers are present within the fresh snow pack and in areas of drifted snow, some of which are covered over and difficult to detect. At higher altitudes, isolated layers of snow close to the ground, consisting of large, angular crystals, have remained on the shaded side. As temperatures rise and the sun shines, the snowpack is becoming wet even at higher altitudes and is settling significantly. Further down, the remaining snowpack is completely saturated and loses all cohesion."
+      "comment": "A few centimetres of fresh snow are falling onto the existing snowpack; at lower altitudes, it is falling onto bare ground. The fresh and drift snow from the last few days has settled considerably and is compact. The snow surface is dominated by melt crusts and, at the very top, wind-hardened crusts. Deeper within the snowpack, at higher altitudes, there are patches of unstable layers consisting of angular crystals, often in the vicinity of melt crusts. Generally speaking, the snowpack structure is poorer on the shaded side than on the sunny side. At medium altitudes, the remaining snowpack is wet near the ground and may start to slide."
      },
      "tendency": [
       {
-       "highlights": "The problem with wet snow is easing as temperatures drop."
+       "highlights": "With the forecast rainfall, the risk of avalanches may rise slightly again at the start of the week."
       }
      ],
      "regions": {

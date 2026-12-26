@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "AT-04-02",
  "languages": [
   "de",
@@ -44,18 +44,30 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "0e196487-178c-41f0-96eb-42f0d1f9f37e",
+   "bulletinID": "8e270e56-25ea-4a44-af82-edab6f445c74",
    "lang": "de",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T16:00:00Z",
-    "endTime": "2026-12-26T16:00:00Z"
+    "startTime": "2026-12-26T16:00:00Z",
+    "endTime": "2026-12-27T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
+     "regionID": "AT-04-01",
+     "name": "Dachstein, Gosaukamm"
+    },
+    {
      "regionID": "AT-04-02",
      "name": "Kalmberg, Katergebirge"
+    },
+    {
+     "regionID": "AT-04-03",
+     "name": "Totes Gebirge Nord"
+    },
+    {
+     "regionID": "AT-04-04",
+     "name": "Phyrgas, Haller Mauern"
     },
     {
      "regionID": "AT-04-05",
@@ -72,33 +84,36 @@
     {
      "regionID": "AT-04-08",
      "name": "Sengsengebirge"
-    },
-    {
-     "regionID": "AT-04-09",
-     "name": "Ennstaler Voralpen"
     }
    ],
    "dangerRatings": [
     {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "persistent_weak_layers",
      "aspects": [
-      "S",
       "W",
       "E",
-      "SW",
       "NE",
-      "SE",
       "NW",
       "N"
      ],
      "elevation": {
-      "lowerBound": "1400"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "considerable",
@@ -109,25 +124,22 @@
      }
     },
     {
-     "problemType": "wet_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "S",
-      "W",
       "E",
       "SW",
       "NE",
-      "SE",
-      "NW",
-      "N"
+      "SE"
      ],
      "elevation": {
-      "upperBound": "1800"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
-       "avalancheType": "loose"
+       "avalancheType": "slab"
       }
      }
     }
@@ -136,25 +148,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-26T16:00:00Z",
-      "endTime": "2026-12-27T16:00:00Z"
+      "startTime": "2026-12-27T16:00:00Z",
+      "endTime": "2026-12-28T16:00:00Z"
      },
-     "highlights": "Die Gefahr für spontane Lawinen geht etwas zurück. Schneebrettlawinen können weiterhin leicht ausgelöst werden und Zurückhaltung ist unbedingt erforderlich."
+     "highlights": "Schneebrettlawinen können stellenweise noch leicht ausgelöt werden. Durch etwas Neuschnee können sich am Montag lokal frische Verfrachtungen bilden."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neuschnee, Sturm, Anstieg der Schneefallgrenze und umfangreicher Triebschnee - heikle Lawinensituation!",
-    "comment": "Die Lawinengefahr wird über rund 1400 m als erheblich eingestuft. Durch viel Neuschnee und starken bis stürmischen Wind haben sich umfangreiche sehr störanfällige große Triebschneeablagerungen gebildet. Schneebrett- und Lockerschneelawinen können sehr leicht ausgelöst werden oder spontan abgehen und können mittelgroß bis teils groß werden. Eine Auslösung vom Lawinen ist bereits durch geringe Zusatzbelastung wahrscheinlich. Gefahrenstellen gibt es kammnah, kammfern und auch unter der Waldgrenze in allen Expositionen. Mit dem Anstieg der Temperatur und dem Regeneintrag ist unter der Schneefallgrenze mit spontanen Nass- und Gleitschneelawinen zu rechnen."
+    "highlights": "Die erhebliche Lawinengefahr in den höheren Lagen ist unbedingt zu beachten!",
+    "comment": "Die Lawinengefahr wird über der Waldgrenze als erheblich eingestuft. Eine Auslösung von Schneebrettlawinen ist bereits bei geringer Zusatzbelastung möglich. Es gibt noch immer einige Gefahrenstellen im Steilgelände kammnah, als auch kammfern, in verfüllten Mulden und Rinnen in fast allen Sektoren. Wenn tiefer liegende Schichten mit angesprochen werden, können Lawinen auch groß werden. Die Gefahr für spontane Lawinen ist zurück gegangen. Einzelne Gleitschneelawinen aus sehr steilen Hängen mit glattem Boden sind möglich."
    },
    "snowpackStructure": {
-    "comment": "Anhaltender starker Schneefall brachte bisher rund 60 - 80 cm Neuschnee. Durch stürmischen Wind haben sich umfangreiche große labile Triebschneeablagerungen gebildet. Neu- und Triebschnee binden mit der Altschneedecke nur sehr schlecht. Kantige Kristalle, überdeckter Oberflächenreif und unterschiedlich harte Schichten treten als Schwachschichten auf. Das Schneedeckenfundament ist vor allem hochgelegen und schattseitig geschwächt. Mit der steigenden Schneefallgrenze ab Freitagabend und Regeneintrag wird die Schneedecke feucht bis nass und instabil."
+    "comment": "Der ergiebige Schneefall dieser Woche erreicht hochgelegen in neuschneereichen Regionen in Summe deutlich über 100 cm. Durch den Temperaturanstieg und bis weit hinauf auch Regeneintrag, konnte sich die Schneedecke schon deutlich setzten. Die Schneedecke ist durch den stürmischen Wind während der Schneefallperiode sehr unregelmäßig verteilt. Die Triebschneepakete können in den Hochlagen noch Schwachschichten enthalt und das Fundament ist durch die aufbauende Umwandlung geschwächt. An der Oberfläche haben sich oft unterschiedlich dicke Eis- und Harschschichten gebildet."
    },
    "weatherForecast": {
-    "comment": "In der Nacht auf Samstag hält der Schneefall und Regen noch an. Am Samstag regnet es noch bis in den Vormittag hinein, Schnee fällt erst oberhalb von ca. 1700 m. Ansonsten halten sich dichte Wolken bei eingeschränkter Sicht. Am Nachmittag lockern die Wolken von Westen her auf, die Sicht bessert sich. Der Wind weht zunächst noch mäßig aus West, lässt dann aber nach. Die Temperaturen liegen in 1000 m um 5 Grad, in 2000 m um 1 Grad.\nDer Sonntag startet mit passabler Sicht und teilweise scheint auch die Sonne. Am Nachmittag zieht eine Kaltfront durch, die Sicht verschlechtert sich rasch und es kühlt in allen Höhen deutlich ab. Auch einzelne Schneeschauer ziehen durch, die Schneefallgrenze sinkt auf etwa 800 m ab. In 1000 m 7 bis 1 Grad, in 2000 m +3 bis -5 Grad. Der Wind aus West bis Nordwest weht mäßig bis lebhaft."
+    "comment": "Am Sonntag verdichten sich die Wolken bald. Die Sicht verschlechtert sich tagsüber und es kühlt in allen Höhen deutlich ab. Auch einzelne Schneeschauer ziehen durch, die Schneefallgrenze sinkt auf etwa 800 m ab. In 1000 m 5 bis 0 Grad, in 2000 m 0 bis -7 Grad. Der Wind aus West bis Nordwest weht lebhaft.\nAm Montag ist die Sicht schlecht. Wolken und Nebel dominieren. Es regnet und schneit zeitweise. Die Schneefallgrenze steigt auf 1400 m an. Der Westwind weht kräftig und erreicht Spitzen um 80 km/h. In 1000 m um 2 Grad, in 2000 m um -4 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26"
+     "mainDate": "2026-12-27"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -172,26 +184,28 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Fresh snow, stormy conditions, a rise in the snow line and extensive drift snow – a tricky avalanche situation!",
-      "comment": "The avalanche risk is classified as considerable above around 1,400 metres. Heavy fresh snow and strong to gale-force winds have led to the formation of extensive, very unstable drifts of wind-blown snow. Snow slab and loose snow avalanches can be triggered very easily or may start spontaneously, and can range from medium to large in size. Even a small additional load is likely to trigger an avalanche. Hazardous areas are present near ridges, away from ridges and also below the tree line in all aspects. As temperatures rise and rain falls, spontaneous wet and gliding snow avalanches are to be expected below the snow line."
+      "highlights": "It is essential to be aware of the significant risk of avalanches at higher altitudes!",
+      "comment": "The avalanche risk above the tree line is classified as considerable. Snow slab avalanches can be triggered even by a small additional load. There are still some hazardous areas on steep terrain, both near and far from the ridges, in filled-in hollows and gullies in almost all sectors. If deeper layers are also involved, avalanches can become large. The risk of spontaneous avalanches has decreased. Isolated snow slide avalanches from very steep slopes with smooth ground are possible."
      },
      "snowpackStructure": {
-      "comment": "Persistent heavy snowfall has so far brought around 60–80 cm of fresh snow. Stormy winds have led to the formation of extensive, large and unstable drifts of wind-blown snow. Fresh snow and wind-blown snow bond very poorly with the existing snowpack. Angular crystals, concealed surface hoar and layers of varying hardness are present as weak layers. The snowpack’s foundation is particularly weakened at high altitudes and on the shaded side. As the snow line rises from Friday evening onwards and rain is added to the mix, the snowpack will become damp to wet and unstable."
+      "comment": "This week’s heavy snowfall has totalled well over 100 cm at high altitudes in regions with abundant fresh snow. Due to the rise in temperature and, even at high altitudes, the addition of rain, the snowpack has already settled considerably. The snowpack is very unevenly distributed due to the stormy winds during the snowfall period. Drifted snow deposits at high altitudes may still contain weak layers, and the base is weakened by metamorphic processes. Layers of ice and crusted snow of varying thicknesses have often formed on the surface."
      },
      "weatherForecast": {
-      "comment": "Snow and rain will continue through the night into Saturday. On Saturday, it will continue to rain into the morning, with snow falling only above approximately 1,700 metres. Otherwise, thick cloud cover will persist, resulting in limited visibility. In the afternoon, the clouds will clear from the west and visibility will improve. The wind will initially be moderate from the west but will then ease off. Temperatures will be around 5 degrees at 1,000 m and around 1 degree at 2,000 m.\nSunday begins with reasonable visibility and there will be some sunshine. In the afternoon, a cold front will move through, visibility will deteriorate rapidly and temperatures will drop significantly at all altitudes. There will also be isolated snow showers, with the snow line dropping to around 800 m. Temperatures will range from 7 to 1 degree at 1,000 metres and from +3 to -5 degrees at 2,000 metres. The wind will be moderate to brisk, blowing from the west to north-west."
+      "comment": "On Sunday, the clouds will soon thicken. Visibility will deteriorate during the day and temperatures will drop significantly at all altitudes. There will also be isolated snow showers, with the snow line dropping to around 800 m. At 1,000 m, temperatures will range from 5 to 0 degrees; at 2,000 m, from 0 to -7 degrees. A brisk westerly to north-westerly wind will be blowing.\nOn Monday, visibility will be poor. Cloud and fog will dominate. There will be intermittent rain and snow. The snow line will rise to 1,400 metres. A strong westerly wind will blow, reaching gusts of around 80 km/h. Temperatures will be around 2 degrees at 1,000 metres and around -4 degrees at 2,000 metres."
      },
      "tendency": [
       {
-       "highlights": "The risk of spontaneous avalanches is decreasing slightly. Snow slab avalanches can still be triggered easily, and caution is absolutely essential."
+       "highlights": "Snow slab avalanches can still be triggered easily in some places. A little fresh snow may lead to fresh snow drifts forming locally on Monday."
       }
      ],
      "regions": {
-      "AT-04-09": "Ennstaler Voralpen",
       "AT-04-07": "Kasbergblock",
       "AT-04-08": "Sengsengebirge",
       "AT-04-05": "Zimnitzmassiv, Höllengebirge",
       "AT-04-06": "Traunstein, Eibenberg",
+      "AT-04-03": "Totes Gebirge North",
+      "AT-04-04": "Phyrgas, Haller Mauern",
+      "AT-04-01": "Dachstein, Gosaukamm",
       "AT-04-02": "Kalmberg, Katergebirge"
      }
     }

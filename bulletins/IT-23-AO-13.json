@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "IT-23-AO-13",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "635faa1e-a203-4308-a7c5-5a1be49e46e3",
+   "bulletinID": "298a99ca-9d23-4d4f-814a-90949d43d627",
    "lang": "it",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T23:00:00Z",
-    "endTime": "2026-12-26T23:00:00Z"
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -154,63 +154,73 @@
    ],
    "dangerRatings": [
     {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2500"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2500"
+     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wet_snow",
+     "problemType": "wind_slab",
      "aspects": [
-      "SE",
-      "SW",
-      "W",
       "S",
-      "E"
-     ],
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "some",
-     "avalancheSize": 1
-    },
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "SE",
       "SW",
-      "W",
-      "S",
-      "E"
+      "E",
+      "SE"
      ],
      "elevation": {
-      "upperBound": "2500"
+      "lowerBound": "2500"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
      "avalancheSize": 2
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "S",
+      "SW",
+      "SE"
+     ],
+     "elevation": {
+      "upperBound": "2300"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 1
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-26T23:00:00Z",
-      "endTime": "2026-12-27T23:00:00Z"
+      "startTime": "2026-12-27T23:00:00Z",
+      "endTime": "2026-12-28T23:00:00Z"
      },
-     "highlights": "Con il raffreddamento, l'attività di valanghe umide e bagnate spontanee diminuirà."
+     "highlights": "Con il riazo termico, l'attività di valanghe spontanee aumenterà solo lentamente."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Con il riazo termico, l'attività di valanghe umide di piccole e medie dimensioni spontanee aumenterà.",
-    "comment": "Con l'umidificazione, sono previste valanghe umide e bagnate per lo più di piccole dimensioni. Ciò soprattutto sui pendii soleggiati ripidi.\nSui pendii molto ripidi erbosi come pure alle basi di pareti rocciose: Sono possibili valanghe per scivolamento di neve.\n\nGli accumuli di neve ventata degli ultimi due giorni possono in parte ancora subire un distacco provocato e per lo più in quota. Aspetto positivo: gli accumuli sono ben visibili; aspetto negativo: sono molto diffusi a tutte le esposizioni.\nSi è tentati di sciare nei canaloni sede di accumulo, perché spesso hanno la neve migliore, ma sono anche le zone potenzialmente più instabili e trappole morfologiche."
+    "highlights": "Vento proveniente da nord ovest di forte intensità a livello locale.",
+    "comment": "Gli accumuli di neve ventata degli ultimi due giorni possono in parte ancora subire un distacco provocato e per lo più ad alta quota. Sono molto diffusi a tutte le esposizioni ma in via di stabilizzazione. Saranno meno visibili a causa delle condizioni meteo.\nSi è tentati di sciare nei canaloni sede di accumulo, perché spesso hanno un discreto innevamento e la neve migliore, ma sono anche le zone potenzialmente più instabili e possibili trappole morfologiche.\nCon il raffreddamento, sono possibili solo più isolate valanghe umide e bagnate di piccole dimensioni. Ciò soprattutto sui pendii soleggiati ripidi estremi.\nSui pendii molto ripidi erbosi come pure alle basi di pareti rocciose: Sono possibili solo isolate valanghe per scivolamento di neve di piccole dimensioni."
    },
    "snowpackStructure": {
-    "comment": "Le condizioni meteo hanno consentito un graduale consolidamento degli accumuli di neve ventata principalmente sui pendii soleggiati ripidi. Con le alte temperature e il vento da forte a tempestoso, sabato si formerà una crosta superficiale. Il manto nevoso è estremamente variabile a distanza di pochi metri. Attenzione ai sassi affioranti solo in parte ricoperti dalla nevicata. A bassa quota non c'è neve."
+    "comment": "Le condizioni meteo hanno consentito un graduale consolidamento degli accumuli di neve ventata principalmente sui pendii soleggiati ripidi. Con le alte temperature e il vento da forte a tempestoso, sabato si è formata una crosta superficiale. Il manto nevoso è estremamente variabile a distanza di pochi metri. Attenzione ai sassi e dossi sempre più affioranti a causa delle alte temperature e dell'erosione da parte del vento. Il calore ha causato al di sotto dei 2600 m circa diffusamente un progressivo assestamento del manto nevoso. A bassa quota non c'è neve."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26"
+     "mainDate": "2026-12-27"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -231,15 +241,15 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Die spontane Aktivität von kleinen und mittleren feuchten Lawinen nimmt mit der Erwärmung zu.",
-      "comment": "Mit der Anfeuchtung sind meist kleine feuchte und nasse Lawinen zu erwarten. Dies vor allem an steilen Sonnenhängen.\nSehr steile Grashänge sowie Felswandfüße: Es sind Gleitschneelawinen möglich.\n\nDie Triebschneeansammlungen der letzten zwei Tage können und allgemein in der Höhe teilweise noch ausgelöst werden. Positiv: Die Ansammlungen sind gut sichtbar; negativ: Sie sind in allen Lagen sehr verbreitet.\nMan ist versucht, in den Rinnen zu fahren, in denen sich Schnee ansammelt, da dort oft der beste Schnee liegt, doch sind dies auch die potenziell instabilsten Bereiche und morphologische Fallen."
+      "highlights": "Lokal starker Nordwestwind.",
+      "comment": "Die Triebschneeansammlungen der letzten zwei Tage können und allgemein in hohen Lagen teilweise noch ausgelöst werden. Sie sind in allen Expositionen weit verbreitet, stabilisieren sich jedoch allmählich. Aufgrund der Wetterbedingungen werden sie weniger sichtbar sein.\nMan ist versucht, in den Rinnen zu fahren, in denen sich Schnee ansammelt, da dort oft der beste Schnee liegt, doch sind dies auch die potenziell instabilsten Bereiche und morphologische Fallen.\nMit der Abkühlung sind nur noch vereinzelt kleine feuchte und nasse Lawinen möglich. Dies vor allem an extrem steilen Sonnenhängen.\nSehr steile Grashänge sowie Felswandfüße: Es sind erst vereinzelt kleine Gleitschneelawinen möglich."
      },
      "snowpackStructure": {
-      "comment": "Die Wetterbedingungen erlaubten besonders an steilen Sonnenhängen eine allmähliche Verfestigung der Triebschneeansammlungen. Mit hohen Temperaturen und starkem bis stürmischem Wind bildet sich am Samstag eine Oberflächenkruste. Die Schneedecke ist kleinräumig sehr unterschiedlich. Achtung vor herausragenden Steinen, die nur teilweise vom Schneefall bedeckt sind. In tiefen Lagen liegt kein Schnee."
+      "comment": "Die Wetterbedingungen erlaubten besonders an steilen Sonnenhängen eine allmähliche Verfestigung der Triebschneeansammlungen. Mit hohen Temperaturen und starkem bis stürmischem Wind bildete sich am Samstag eine Oberflächenkruste. Die Schneedecke ist kleinräumig sehr unterschiedlich. Achten Sie auf Steine ​​und Bodenwellen, die aufgrund der hohen Temperaturen und der windbedingten Erosion zunehmend zum Vorschein kommen. Die Wärme führte unterhalb von rund 2600 m verbreitet zu einer zunehmenden Setzung der Schneedecke. In tiefen Lagen liegt kein Schnee."
      },
      "tendency": [
       {
-       "highlights": "Die spontane Aktivität von feuchten und nassen Lawinen nimmt mit der Abkühlung ab."
+       "highlights": "Die spontane Lawinenaktivität nimmt mit der Erwärmung nur langsam zu."
       }
      ],
      "regions": {
@@ -267,15 +277,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "As a consequence of warming, the natural activity of small and medium moist avalanches will increase.",
-      "comment": "As the moisture increases mostly small moist and wet avalanches are to be expected. This applies in particular on steep sunny slopes.\nVery steep grassy slopes as well as base of rock walls: Gliding avalanches are possible.\n\nThe wind slabs of the last two days can still be released in some cases and generally at elevated altitudes. On the plus side: the accumulations are clearly visible; on the downside: they are widespread across all aspects.\nIt is tempting to ski in the gullies where snow accumulates, as they often have the best snow, but they are also the areas that are potentially the most unstable and can act as terrain traps."
+      "highlights": "In some localities strong northwesterly wind.",
+      "comment": "The wind slabs of the last two days can still be released in some cases and generally at high altitude. They are widespread across all aspects, but are in the process of stabilizing. They will be less visible due to weather conditions.\nIt is tempting to ski in the gullies where snow accumulates, as they often have the best snow, but they are also the areas that are potentially the most unstable and can act as terrain traps.\nAs the temperature drops only isolated small moist and wet avalanches are possible. This applies in particular on extremely steep sunny slopes.\nVery steep grassy slopes as well as base of rock walls: Thus far only isolated small gliding avalanches are possible."
      },
      "snowpackStructure": {
-      "comment": "The weather conditions facilitated a gradual strengthening of the snow drift accumulations especially on steep sunny slopes. As a consequence of high temperatures and the strong to storm force wind, a crust will form on the surface on Saturday. The snowpack will be subject to considerable local variations. Watch out for rocks that are only partially covered by the snowfall. At low altitude no snow is lying."
+      "comment": "The weather conditions facilitated a gradual strengthening of the snow drift accumulations especially on steep sunny slopes. As a consequence of high temperatures and the strong to storm force wind, a crust formed on the surface on Saturday. The snowpack will be subject to considerable local variations. Watch out for rocks and bumps that are increasingly emerging due to high temperatures and wind erosion. The high temperatures gave rise to increasing settling of the snowpack over a wide area below approximately 2600 m. At low altitude no snow is lying."
      },
      "tendency": [
       {
-       "highlights": "As a consequence of falling temperatures, the natural activity of moist and wet avalanches will decrease."
+       "highlights": "As a consequence of warming, the natural avalanche activity will only slowly increase."
       }
      ],
      "regions": {
@@ -303,15 +313,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Avec le radoucissement l'activité des petites et moyennes avalanches humides spontanées augmente.",
-      "comment": "Des avalanches humides et mouillées en général de petite taille sont à attendre avec l'humidification. Ceci surtout sur les pentes raides ensoleillées.\nSur les pentes très raides herbeuses et aussi au pied des parois rocheuses: Des avalanches de glissement sont possibles.\n\nLes accumulations de neige soufflée des deux derniers jours peuvent parfois encore être déclenchées et en général en altitude. Point positif : les accumulations sont bien visibles ; point négatif : elles sont très répandues, quelle que soit l'exposition.\nOn est tenté de skier dans les couloirs où la neige s'accumule, car c'est souvent là que la neige est la meilleure, mais ce sont aussi les zones potentiellement les plus instables et les pièges morphologiques."
+      "highlights": "Localement vent de nord-ouest fort.",
+      "comment": "Les accumulations de neige soufflée des deux derniers jours peuvent parfois encore être déclenchées et en général à haute altitude. Ils sont très répandus, quelle que soit l'exposition, mais en voie de stabilisation. Ils seront moins visibles en raison des conditions météorologiques.\nOn est tenté de skier dans les couloirs où la neige s'accumule, car c'est souvent là que la neige est la meilleure, mais ce sont aussi les zones potentiellement les plus instables et les pièges morphologiques.\nDes avalanches humides et mouillées seulement encore isolées de petite taille sont possibles avec le refroidissement. Ceci surtout sur les pentes extrêmement raides ensoleillées.\nSur les pentes très raides herbeuses et aussi au pied des parois rocheuses: Seulement des avalanches de glissement isolées de petite taille sont possibles."
      },
      "snowpackStructure": {
-      "comment": "Les conditions météorologiques ont permis une progressive solidification des accumulations de neige soufflée spécialement sur les pentes raides au soleil. Avec les températures élevées et le vent fort à tempétueux, une croûte de surface se forme samedi. Le manteau neigeux est très variable à petite échelle. Attention aux rochers affleurants, seulement partiellement recouverts par la neige. À basse altitude il n'y a pas de neige."
+      "comment": "Les conditions météorologiques ont permis une progressive solidification des accumulations de neige soufflée spécialement sur les pentes raides au soleil. Avec les températures élevées et le vent fort à tempétueux, une croûte de surface s'est formée samedi. Le manteau neigeux est très variable à petite échelle. Attention aux pierres et aux bosses qui affleurent de plus en plus en raison des températures élevées et de l'érosion due au vent. La chaleur a entraîné en dessous d'environ 2600 m généralement un tassement croissant du manteau neigeux. À basse altitude il n'y a pas de neige."
      },
      "tendency": [
       {
-       "highlights": "Avec le refroidissement l'activité des avalanches humides et mouillées spontanées diminue."
+       "highlights": "Avec le radoucissement l'activité des avalanches spontanées augmente seulement lentement."
       }
      ],
      "regions": {

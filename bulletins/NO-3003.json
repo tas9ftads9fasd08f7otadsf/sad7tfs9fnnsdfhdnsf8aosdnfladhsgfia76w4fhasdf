@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "NO-3003",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -105,8 +105,8 @@
    }
   },
   {
-   "bulletinID": "nve-475250",
-   "publicationTime": "2026-12-25T14:43:58Z",
+   "bulletinID": "nve-475295",
+   "publicationTime": "2026-12-26T14:39:32Z",
    "validTime": {
     "startTime": "2026-12-26T23:00:00Z",
     "endTime": "2026-12-27T22:59:59Z"
@@ -121,7 +121,68 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Kraftig vind de siste dagene har transportert snø inn i leheng og dannet ferske fokksnøflak. Dette har gitt økt belastning på vedvarende svake lag, som dermed kan være lettere å påvirke\n\nVær ekstra oppmerksom i og nær fjellsider der det samler seg mye snø og hvor du finner fersk fokksnø. Skytende sprekker eller drønn i snødekket er tydelige tegn på ustabilitet."
+   },
+   "snowpackStructure": {
+    "comment": "Det er varierende snødekke, og generelt er snøoverflaten i stor grad vindpåvirket. I enkelte skjermede områder finnes det 20–30 cm løssnø. Før mandagens snøfall ble det observert kantkorn i den eldre snøoverflaten, som nå kan være føyket ned og skjult under den nye snøen. Snømengdene begynner å nærme seg normalen for årstiden, og terrenget er flere steder i ferd med å jevnes ut.\n\nDypere i det eldre snødekket finnes kantkornlag, både ved bakken og høyere i snødekket i forbindelse med et skarelag. Det har vært få observasjoner i det siste, noe som gjør det vanskelig å vurdere hvor aktivt laget er."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Avoid wind-loaded areas where fresh wind slabs are accumulating. Persistent weak layers are present in the snowpack.",
+     "avalancheActivity": {
+      "comment": "Kraftig vind de siste dagene har transportert snø inn i leheng og dannet ferske fokksnøflak. Dette har gitt økt belastning på vedvarende svake lag, som dermed kan være lettere å påvirke\n\nVær ekstra oppmerksom i og nær fjellsider der det samler seg mye snø og hvor du finner fersk fokksnø. Skytende sprekker eller drønn i snødekket er tydelige tegn på ustabilitet."
+     },
+     "snowpackStructure": {
+      "comment": "Det er varierende snødekke, og generelt er snøoverflaten i stor grad vindpåvirket. I enkelte skjermede områder finnes det 20–30 cm løssnø. Før mandagens snøfall ble det observert kantkorn i den eldre snøoverflaten, som nå kan være føyket ned og skjult under den nye snøen. Snømengdene begynner å nærme seg normalen for årstiden, og terrenget er flere steder i ferd med å jevnes ut.\n\nDypere i det eldre snødekket finnes kantkornlag, både ved bakken og høyere i snødekket i forbindelse med et skarelag. Det har vært få observasjoner i det siste, noe som gjør det vanskelig å vurdere hvor aktivt laget er."
+     },
+     "regions": {
+      "NO-3003": "Nordenskiöld Land"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury a car or destroy a small house (size 3). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475366",
+   "publicationTime": "2026-12-26T14:39:32Z",
+   "validTime": {
+    "startTime": "2026-12-27T23:00:00Z",
+    "endTime": "2026-12-28T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Unngå leområder hvor det samler seg fersk fokksnø. Det finnes vedvarende svake lag i snødekket.",
+   "regions": [
+    {
+     "regionID": "NO-3003",
+     "name": "Nordenskiöld Land"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
     }
    ],
    "lang": "no",

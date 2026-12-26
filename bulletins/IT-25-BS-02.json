@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "IT-25-BS-02",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "bf201f5e-7242-463f-8051-2a2c19df9f7b",
+   "bulletinID": "d345636c-463c-4f2e-b119-c0fd62bcb922",
    "lang": "it",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T23:00:00Z",
-    "endTime": "2026-12-26T23:00:00Z"
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -86,7 +86,17 @@
    ],
    "dangerRatings": [
     {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1600"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1600"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -94,14 +104,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "N",
-      "SE",
-      "NE",
-      "W",
       "SW",
       "S",
       "NW",
-      "E"
+      "NE",
+      "W",
+      "E",
+      "N",
+      "SE"
      ],
      "elevation": {
       "lowerBound": "1600"
@@ -114,27 +124,27 @@
     {
      "problemType": "gliding_snow",
      "aspects": [
-      "SE",
-      "W",
       "SW",
       "S",
-      "E"
+      "W",
+      "E",
+      "SE"
      ],
      "elevation": {
       "lowerBound": "1400"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "fair",
      "frequency": "few",
      "avalancheSize": 2
     }
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-26T23:00:00Z",
-      "endTime": "2026-12-27T23:00:00Z"
+      "startTime": "2026-12-27T23:00:00Z",
+      "endTime": "2026-12-28T23:00:00Z"
      }
     }
    ],
@@ -147,7 +157,7 @@
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26"
+     "mainDate": "2026-12-27"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [

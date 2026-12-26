@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "AT-07-29-02",
  "languages": [
   "ca",
@@ -9,73 +9,87 @@
   "en",
   "es",
   "fr",
-  "it"
+  "it",
+  "oc",
+  "sl"
  ],
  "sources": [
   {
-   "id": "avalanche-report",
-   "name": "Avalanche.report",
-   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
-   "website": "https://avalanche.report",
-   "licence": "CC BY 4.0",
+   "id": "at-02-lwd-karnten",
+   "name": "LWD Kärnten",
+   "provider": "LWD Kärnten",
+   "website": "https://lawinenwarndienst.ktn.gv.at",
    "countries": [
-    "AT",
-    "IT"
+    "AT"
    ],
    "regions": [
-    "AT-07",
-    "IT-32-BZ",
-    "IT-32-TN"
+    "AT-02"
    ],
    "status": "ok",
    "languages": [
+    "ca",
     "de",
-    "it",
     "en",
-    "fr",
     "es",
-    "ca"
+    "fr",
+    "it",
+    "oc",
+    "sl"
    ],
    "documents": [
     {
-     "language": "de",
+     "language": "ca",
      "format": "caaml6-json",
-     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
      "bulletins": 6
     },
     {
-     "language": "it",
+     "language": "de",
      "format": "caaml6-json",
-     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
      "bulletins": 6
     },
     {
      "language": "en",
      "format": "caaml6-json",
-     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
-     "status": "ok",
-     "bulletins": 6
-    },
-    {
-     "language": "fr",
-     "format": "caaml6-json",
-     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
      "bulletins": 6
     },
     {
      "language": "es",
      "format": "caaml6-json",
-     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
      "bulletins": 6
     },
     {
-     "language": "ca",
+     "language": "fr",
      "format": "caaml6-json",
-     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "it",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "oc",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 6
+    },
+    {
+     "language": "sl",
+     "format": "caaml6-json",
+     "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
      "bulletins": 6
     }
@@ -84,90 +98,46 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "33a5f942-9f77-48c5-a350-9222b852adbe",
-   "lang": "en",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "bulletinID": "27ba2901-5bcc-41a4-aeca-1d96e83e2d7a",
+   "lang": "de",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T16:00:00Z",
-    "endTime": "2026-12-26T16:00:00Z"
+    "startTime": "2026-12-26T16:00:00Z",
+    "endTime": "2026-12-27T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
+     "regionID": "AT-02-10",
+     "name": "Gailtaler Alpen West"
+    },
+    {
+     "regionID": "AT-02-14",
+     "name": "Karnische Alpen Lesachtal"
+    },
+    {
+     "regionID": "AT-02-15-01",
+     "name": "Karnische Alpen Plöckenpass"
+    },
+    {
      "regionID": "AT-07-29-01",
-     "name": "Carnic Alps East Tirol"
+     "name": "Karnische Alpen Osttirol"
     },
     {
      "regionID": "AT-07-29-02",
-     "name": "Lienz Dolomites"
-    },
-    {
-     "regionID": "AT-07-29-03",
-     "name": "Kreuzeck Group East Tirol"
-    },
-    {
-     "regionID": "IT-32-BZ-01-01",
-     "name": "Sesvenna Group North"
-    },
-    {
-     "regionID": "IT-32-BZ-01-02",
-     "name": "Sesvenna Group South"
-    },
-    {
-     "regionID": "IT-32-BZ-02-02",
-     "name": "Planeil Mountains"
-    },
-    {
-     "regionID": "IT-32-BZ-06",
-     "name": "Saldurn-Mastaun Ridge"
-    },
-    {
-     "regionID": "IT-32-BZ-07-02",
-     "name": "Texel Mountains"
-    },
-    {
-     "regionID": "IT-32-BZ-08-01",
-     "name": "Hirzer Range"
-    },
-    {
-     "regionID": "IT-32-BZ-08-02",
-     "name": "Mount Saint Jakob Range"
-    },
-    {
-     "regionID": "IT-32-BZ-14",
-     "name": "Ortler Range"
-    },
-    {
-     "regionID": "IT-32-BZ-15",
-     "name": "Ulten Valley"
-    },
-    {
-     "regionID": "IT-32-BZ-18-01",
-     "name": "Lüsner Mountains"
-    },
-    {
-     "regionID": "IT-32-BZ-18-02",
-     "name": "Gröden Dolomites"
-    },
-    {
-     "regionID": "IT-32-BZ-19",
-     "name": "Prags Dolomites"
-    },
-    {
-     "regionID": "IT-32-BZ-20",
-     "name": "Sexten Dolomites"
+     "name": "Lienzer Dolomiten"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "low",
      "elevation": {
       "upperBound": "2000"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "2000"
      },
@@ -188,36 +158,10 @@
       "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "some",
+     "snowpackStability": "poor",
+     "frequency": "few",
      "avalancheSize": 3,
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "W",
-      "E",
-      "S",
-      "NW",
-      "SW",
-      "SE",
-      "NE",
-      "N"
-     ],
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "some",
-     "avalancheSize": 2,
-     "dangerRatingValue": "considerable",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -229,198 +173,184 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-26T16:00:00Z",
-      "endTime": "2026-12-27T16:00:00Z"
+      "startTime": "2026-12-27T16:00:00Z",
+      "endTime": "2026-12-28T16:00:00Z"
      },
-     "highlights": "The conditions are precarious for backcountry touring and other off-piste activities. Single winter sport participants can release avalanches easily."
+     "highlights": "Die Lawinengefahr bleibt bestehen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Wind slabs and weakly bonded old snow represent the main danger. The conditions are precarious for backcountry touring and other off-piste activities.",
-    "comment": "The fresh wind slabs can be released easily in all aspects above approximately 2000 m. The avalanche prone locations are quite prevalent. Such avalanche prone locations are to be found in particular in gullies and bowls, and behind abrupt changes in the terrain. Avalanches can in some cases penetrate deep layers and reach large size in isolated cases, especially on steep west, north and east facing slopes above approximately 2000 m. In regions neighbouring those that are subject to danger level 4 (high) the avalanche prone locations are more prevalent and the danger is greater.\nWhumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. Remotely triggered avalanches are possible."
+    "highlights": "Schwachen Altschnee beachten.",
+    "comment": "Einzelne Wintersportler können vereinzelt Lawinen auslösen. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 2000 m. Ungünstig sind Übergänge von wenig zu viel Schnee. Lawinen können vereinzelt in tiefe Schichten durchreißen und recht groß werden.\n\nEinzelne Wummgeräusche können auf die Gefahr hinweisen."
    },
    "snowpackStructure": {
-    "comment": "15 to 30 cm of snow fell from Thursday afternoon until Friday evening,, and locally even larger amounts. The strong wind has transported the new snow. In gullies and bowls and behind abrupt changes in the terrain avalanche prone wind slabs formed.\nTowards its base, the snowpack is faceted and weak. This applies in particular on west, north and east facing slopes above approximately 2000 m."
+    "comment": "In den letzten Tagen fielen gebietsweise 15 bis 25 cm Schnee. Der teilweise starke Wind hat Schnee verfrachtet.\n\nDie harten Triebschneeansammlungen liegen an steilen West-, Nord- und Osthängen oberhalb von rund 2000 m auf einer ungünstigen Altschneeoberfläche. In der Altschneedecke sind vor allem dort kantig aufgebaute Schwachschichten vorhanden.\n\nSteile Sonnenhänge: Die nächtliche Abstrahlung ist gut. Mit der Abkühlung bildet sich eine Oberflächenkruste."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26"
+     "mainDate": "2026-12-27"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP1",
-      "DP6"
+      "DP1"
      ]
     },
     "RIKI": {
-     "sourceID": "avalanche-report"
+     "sourceID": "at-02-lwd-karnten"
     }
    },
    "source": {
     "provider": {
-     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
-     "website": "https://avalanche.report"
+     "name": "LWD Kärnten",
+     "website": "https://lawinenwarndienst.ktn.gv.at"
     }
    },
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Neu ventada i capes febles persistents són la principal font de perill. Les condicions són precàries per les excursions i les activitats forapista.",
-      "comment": "Les noves acumulacions de neu ventada poden fàcilment desencadenar-se en totes les orientacions per sobre dels 2000 m aproximadament. Els indrets perillosos són força freqüents. Tals indrets perillosos es troben sobretot en cubetes, canals i darrere de canvis abruptes de pendent. Les allaus poden, en alguns casos, implicar capes més profundes i atènyer mides grans de manera aïllada, sobretot en vessants inclinats orientats a oest, nord i est per sobre dels 2000 m aproximadament. Als sectors que limiten amb els afectats per grau de perill 4 (fort), els indrets perillosos són més freqüents i el perill és més gran.\nEls \"whumpfs\" i les fissures que propaguen al passar són possibles senyals de perill Són possibles desencadenaments a distància."
+      "highlights": "El problema de capes febles persistents requereix atenció.",
+      "comment": "Un sol practicant d'esports d'hivern pot de manera aïllada desencadenar allaus. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 2000 m aproximadament. Són desfavorables els indrets de pas de poca a molta neu,. Les allaus poden, de manera aïllada, implicar capes més profundes i atènyer mides força grans.\n\nEls sons aïllats de \"whumpf\" són possibles senyals de perill"
      },
      "snowpackStructure": {
-      "comment": "Da giovedì pomeriggio fino a venerdì sera sono caduti 15-30 cm di neve, localmente anche di più. El vent fort ha transportat la neu recent. En canals i cubetes i darrere canvis abruptes de pendent s'han format plaques de vent inestables.\nLa part inferior del mantell s'ha facetat i és feble. Això es dona especialment en vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament."
+      "comment": "Negli ultimi giorni sono caduti in alcune aree 15-25 cm di neve. El vent amb ratxes fortes ha transportat poca neu.\n\nLes plaques de vent dures descansen a sobre d'una superfície desfavorable del mantell de neu vella en vessants inclinats orientats a oest, nord i est per sobre dels 2000 m aproximadament. Al mantell de neu vella hi ha capes febles de cristalls facetats sobretot aquí.\n\nAls vessants inclinats assolellats: El refredament nocturn serà bo. Amb el refredament, es formarà una crosta superficial."
      },
      "tendency": [
       {
-       "highlights": "Les condicions són precàries per les excursions i les activitats forapista. Un sol practicant d'esports d'hivern pot fàcilment desencadenar allaus."
+       "highlights": "El perill d'allaus romandrà invariable."
       }
      ],
      "regions": {
+      "AT-02-14": "Alps càrnics de Lesachtal",
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-15-01": "Alps càrnics de Plöckenpass",
       "AT-07-29-02": "Dolomites de Lienz",
-      "AT-07-29-03": "Grup del Kreuzeck Tirol oriental",
-      "AT-07-29-01": "Alps càrnics Tirol oriental",
-      "IT-32-BZ-18-02": "Gröden Dolomites",
-      "IT-32-BZ-18-01": "Muntanyes de Lüsner",
-      "IT-32-BZ-20": "Sexten Dolomites",
-      "IT-32-BZ-01-02": "Grup del Sesvenna meridional",
-      "IT-32-BZ-14": "Serralada d'Ortler",
-      "IT-32-BZ-15": "Vall d'Ulten",
-      "IT-32-BZ-01-01": "Grup del Sesvenna septentrional",
-      "IT-32-BZ-02-02": "Muntanyes de Planeil",
-      "IT-32-BZ-06": "Carena Saldurn-Mastaun ",
-      "IT-32-BZ-19": "Prags Dolomites",
-      "IT-32-BZ-08-01": "Serra de Hirzer",
-      "IT-32-BZ-08-02": "Serra de Mount Saint Jakob",
-      "IT-32-BZ-07-02": "Texel Mountains"
+      "AT-07-29-01": "Alps càrnics Tirol oriental"
      }
     },
-    "de": {
+    "en": {
      "avalancheActivity": {
-      "highlights": "Triebschnee und schwacher Altschnee sind die Hauptgefahr. Für Touren und Variantenabfahrten sind die Verhältnisse heikel.",
-      "comment": "Die frischen Triebschneeansammlungen können an allen Expositionen oberhalb von rund 2000 m leicht ausgelöst werden. Die Gefahrenstellen sind recht häufig. Solche Gefahrenstellen liegen vor allem in Rinnen, Mulden und hinter Geländekanten. Lawinen können teilweise in tiefe Schichten durchreißen und vereinzelt groß werden, besonders an steilen West-, Nord- und Osthängen oberhalb von rund 2000 m. In den an die Gefahrenstufe 4, \"groß\" angrenzenden Gebieten sind die Gefahrenstellen häufiger und die Gefahr höher.\nWummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Fernauslösungen sind möglich."
+      "highlights": "Weakly bonded old snow requires caution.",
+      "comment": "Single winter sport participants can release avalanches in isolated cases. This applies in particular on steep west, north and east facing slopes above approximately 2000 m. Transitions from a shallow to a deep snowpack are unfavourable. Avalanches can in isolated cases penetrate deep layers and reach quite a large size.\n\nIsolated whumpfing sounds can indicate the danger."
      },
      "snowpackStructure": {
-      "comment": "Vom Donnerstagnachmittag bis am Freitagabend fielen 15 bis 30 cm Schnee, lokal auch mehr. Der starke Wind hat den Neuschnee verfrachtet. In Rinnen, Mulden und hinter Geländekanten entstanden störanfällige Triebschneeansammlungen.\nDer untere Teil der Schneedecke ist kantig aufgebaut und schwach. Dies vor allem an West-, Nord- und Osthängen oberhalb von rund 2000 m."
+      "comment": "In some regions 15 to 25 cm of snow fell over the last few days,. The sometimes strong wind has transported some snow.\n\nThe hard wind slabs are lying on the unfavourable surface of an old snowpack on steep west, north and east facing slopes above approximately 2000 m. Faceted weak layers exist in the old snowpack in particular here.\n\nSteep sunny slopes: Outgoing longwave radiation during the night will be good. As a consequence of falling temperatures a crust will form on the surface."
      },
      "tendency": [
       {
-       "highlights": "Für Touren und Variantenabfahrten sind die Verhältnisse heikel. Einzelne Wintersportler können leicht Lawinen auslösen."
+       "highlights": "The avalanche danger will persist."
       }
      ],
      "regions": {
-      "AT-07-29-02": "Lienzer Dolomiten",
-      "AT-07-29-03": "Kreuzeckgruppe Osttirol",
-      "AT-07-29-01": "Karnische Alpen Osttirol",
-      "IT-32-BZ-18-02": "Grödner Dolomiten",
-      "IT-32-BZ-18-01": "Lüsner Berge",
-      "IT-32-BZ-20": "Sextner Dolomiten",
-      "IT-32-BZ-01-02": "Sesvenna Gruppe Süd",
-      "IT-32-BZ-14": "Ortlergruppe",
-      "IT-32-BZ-15": "Ultental",
-      "IT-32-BZ-01-01": "Sesvenna Gruppe Nord",
-      "IT-32-BZ-02-02": "Planeilerberge",
-      "IT-32-BZ-06": "Saldurn-Mastaun Kamm",
-      "IT-32-BZ-19": "Pragser Dolomiten",
-      "IT-32-BZ-08-01": "Hirzergruppe",
-      "IT-32-BZ-08-02": "Jakobspitzegruppe",
-      "IT-32-BZ-07-02": "Texelgruppe"
+      "AT-02-14": "Carnic Alps Lesachtal",
+      "AT-02-10": "Gailtal Alps West",
+      "AT-02-15-01": "Carnic Alps Plöckenpass",
+      "AT-07-29-02": "Lienz Dolomites",
+      "AT-07-29-01": "Carnic Alps East Tirol"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Nieve venteada y capas débiles persistentes son la principal fuente de peligro. Las condiciones son precarias para las excursiones y las actividades fuera pista.",
-      "comment": "Las nuevas acumulaciones de nieve venteada pueden fácilmente desencadenarse en todas las orientaciones por encima de los 2000 m aproximadamente. Los lugares peligrosos son bastante frecuentes. Tales lugares peligrosos se encuentran sobre todo en cubetas, canales y detrás de los cambios abruptos de pendiente. Los aludes pueden, en algunos casos, desencadenarse en capas más profundas y alcanzar tamaños grandes de manera aislada, sobre todo en las laderas inclinadas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. En los sectores que limitan con los afectados por grado de peligro 4 (fuerte), los lugares peligrosos son más frecuentes y el peligro es mayor.\nLos \"whumpfs\" y las fisuras que propagan al pasar son posibles señales de peligro Son posibles desencadenamientos a distancia."
+      "highlights": "El problema de capas débiles persistentes requiere atención.",
+      "comment": "Un solo practicante de deportes de invierno puede de manera aislada desencadenar aludes. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. Son desfavorables las zonas de transición de poca a mucha nieve,. Los aludes pueden, de manera aislada, desencadenarse en capas más profundas y alcanzar tamaños bastante grandes.\n\nLos sonidos puntuales de \"whumpf\" son posibles señales de peligro"
      },
      "snowpackStructure": {
-      "comment": "Da giovedì pomeriggio fino a venerdì sera sono caduti 15-30 cm di neve, localmente anche di più. El viento fuerte ha transportado la nieve reciente. En canales y cubetas y detrás cambios abruptos de pendiente se han formado placas de viento inestables.\nLa parte inferior del manto se ha facetado y es débil. Esto se da especialmente en las laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente."
+      "comment": "Negli ultimi giorni sono caduti in alcune aree 15-25 cm di neve. El viento con rachas fuertes ha transportado poca nieve.\n\nLas duras placas de viento descansan encima de una superficie desfavorable del manto de nieve antigua en laderas inclinadas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. En el manto de nieve antigua hay capas débiles de cristales facetados sobre todo aquí.\n\nEn las laderas inclinadas solanas: El enfriamiento nocturno será bueno. Con el enfriamiento, se formará una costra superficial."
      },
      "tendency": [
       {
-       "highlights": "Las condiciones son precarias para las excursiones y las actividades fuera pista. Un solo practicante de deportes de invierno puede fácilmente desencadenar aludes."
+       "highlights": "El peligro de aludes permanecerá invariable."
       }
      ],
      "regions": {
+      "AT-02-14": "Alpes carnícas de Lesachtal",
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-15-01": "Alpes cárnicos de Plöckenpass",
       "AT-07-29-02": "Dolomitas de Lienz",
-      "AT-07-29-03": "Grupo del Kreuzeck Tirol oriental",
-      "AT-07-29-01": "Alpes cárnicos Tirol oriental",
-      "IT-32-BZ-18-02": "Gröden Dolomites",
-      "IT-32-BZ-18-01": "Montañas de Lüsner",
-      "IT-32-BZ-20": "Sexten Dolomites",
-      "IT-32-BZ-01-02": "Grupo de Sesvenna meridional",
-      "IT-32-BZ-14": "Cordillera de Ortler",
-      "IT-32-BZ-15": "Valle de Ulten",
-      "IT-32-BZ-01-01": "Grupo del Sesvenna septentrional",
-      "IT-32-BZ-02-02": "Montañas de Planeil",
-      "IT-32-BZ-06": "Cordal de Saldurn-Mastaun",
-      "IT-32-BZ-19": "Prags Dolomites",
-      "IT-32-BZ-08-01": "Sierra de Hirzer",
-      "IT-32-BZ-08-02": "Sierra del Monte de Saint Jakob",
-      "IT-32-BZ-07-02": "Texel Mountains"
+      "AT-07-29-01": "Alpes cárnicos Tirol oriental"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige soufflée et neige ancienne fragile constituant le danger principal. Pour des randonnées et descentes hors-piste les conditions sont délicates.",
-      "comment": "Les accumulations récentes de neige soufflée peuvent être facilement déclenchées à toutes les expositions au-dessus d'environ 2000 m. Les endroits dangereux sont assez fréquents. De tels endroits dangereux se situent surtout dans les combes, couloirs et derrière les ruptures de terrain. Des avalanches peuvent parfois entraîner avec elles les couches plus profondes du manteau neigeux et atteindre une grande taille de manière isolée, notamment sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Dans les régions adjacentes au degré de danger 4, \"fort\" les endroits dangereux sont plus fréquents et le danger plus élevé.\nDes bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Des déclenchements à distance sont possibles."
+      "highlights": "Neige ancienne fragile à surveiller.",
+      "comment": "Des amateurs de sports d'hiver seuls peuvent de manière isolée déclencher des avalanches. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont défavorables. Des avalanches peuvent de manière isolée entraîner avec elles les couches plus profondes du manteau neigeux et atteindre une taille assez importante.\n\nDes bruits sourds isolés peuvent attirer l'attention sur le danger."
      },
      "snowpackStructure": {
-      "comment": "De jeudi après-midi jusqu'à vendredi soir il est tombé entre 15 et 30 cm de neige, localement aussi plus. Le vent fort a transporté la neige fraîche. Des accumulations de neige soufflée susceptibles d'être déclenchées se sont formées dans les combes, couloirs et derrière les ruptures de terrain.\nLa partie inférieure du manteau neigeux a subi une métamorphose constructive à grains anguleux et est fragile. Ceci surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m."
+      "comment": "Ces derniers jours il est tombé par régions entre 15 et 25 cm de neige. Le vent parfois fort a transporté de la neige.\n\nLes accumulations de neige soufflée dures reposent sur une surface de neige ancienne défavorable sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Dans le manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout dans ces endroits.\n\nSur les pentes raides ensoleillées: Le rayonnement nocturne est bon. Avec le refroidissement une croûte de surface se forme."
      },
      "tendency": [
       {
-       "highlights": "Pour des randonnées et descentes hors-piste les conditions sont délicates. Des amateurs de sports d'hiver seuls peuvent facilement déclencher des avalanches."
+       "highlights": "Le danger d'avalanches subsiste."
       }
      ],
      "regions": {
+      "AT-02-14": "Alpes carniques de Lesachtal",
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-15-01": "Alpes carniques de Plöckenpass",
       "AT-07-29-02": "Dolomites du Lienz",
-      "AT-07-29-03": "Groupe du Kreuzeck Tyrol oriental",
-      "AT-07-29-01": "Alpes carniques Tyrol oriental",
-      "IT-32-BZ-18-02": "Dolomites du Gröden",
-      "IT-32-BZ-18-01": "Monts du Lüsen",
-      "IT-32-BZ-20": "Dolomites du Sexten",
-      "IT-32-BZ-01-02": "Groupe du Sesvenna méridional",
-      "IT-32-BZ-14": "Groupe du Ortler",
-      "IT-32-BZ-15": "Vallée d'Ulten",
-      "IT-32-BZ-01-01": "Groupe du Sesvenna septentrional",
-      "IT-32-BZ-02-02": "Monts de Planeil",
-      "IT-32-BZ-06": "Crête du Saldurn-Mastaun",
-      "IT-32-BZ-19": "Dolomites du Prags",
-      "IT-32-BZ-08-01": "Groupe du Hirzer",
-      "IT-32-BZ-08-02": "Groupe du Jakobspitze",
-      "IT-32-BZ-07-02": "Montagnes Texel"
+      "AT-07-29-01": "Alpes carniques Tyrol oriental"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Neve ventata e neve vecchia con strati deboli persistenti sono la principale fonte di pericolo. Per le escursioni e le discese fuori pista, le condizioni sono insidiose.",
-      "comment": "I nuovi accumuli di neve ventata possono facilmente subire un distacco a tutte le esposizioni al di sopra dei 2000 m circa. I punti pericolosi sono piuttosto frequenti. Tali punti pericolosi si trovano soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza. Le valanghe possono in parte coinvolgere gli strati più profondi e raggiungere grandi dimensioni a livello isolato, soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2000 m circa. Nelle aree confinanti con quelle interessate dal grado di pericolo 4 \"forte\", i punti pericolosi sono più frequenti e il pericolo superiore.\nI rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo. Sono possibili distacchi a distanza."
+      "highlights": "La neve vecchia con strati deboli persistenti richiede attenzione.",
+      "comment": "Un singolo appassionato di sport invernali può a livello isolato provocare il distacco di valanghe. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2000 m circa. Sfavorevoli sono i punti di passaggio da poca a molta neve, (--). Le valanghe possono a livello isolato coinvolgere gli strati più profondi e raggiungere dimensioni piuttosto grandi.\n\nIsolati rumori di \"whum\" sono possibili segnali di pericolo."
      },
      "snowpackStructure": {
-      "comment": "Da giovedì pomeriggio fino a venerdì sera sono caduti 15-30 cm di neve, localmente anche di più. Il forte vento ha causato il trasporto della neve fresca. Nelle conche, nei canaloni e dietro ai cambi di pendenza si sono formati accumuli di neve ventata instabili.\nLa parte basale del manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole. Ciò soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa."
+      "comment": "Negli ultimi giorni sono caduti in alcune aree 15-25 cm di neve. Il vento a tratti forte ha causato il trasporto della neve.\n\nGli accumuli di neve ventata duri poggiano su una sfavorevole superficie del manto di neve vecchia sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2000 m circa. Soprattutto qui, all'interno del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati.\n\nSui pendii ripidi esposti al sole: L'irraggiamento notturno sarà buono. Con il raffreddamento, si formerà una crosta superficiale."
      },
      "tendency": [
       {
-       "highlights": "Per le escursioni e le discese fuori pista, le condizioni sono insidiose. Un singolo appassionato di sport invernali può facilmente provocare il distacco di valanghe."
+       "highlights": "Il pericolo di valanghe rimarrà invariato."
       }
      ],
      "regions": {
+      "AT-02-14": "Alpi carniche Lesachtal",
+      "AT-02-10": "Alpi della Gailtal occidentali",
+      "AT-02-15-01": "Alpi carniche Plöckenpass",
       "AT-07-29-02": "Dolomiti di Lienz",
-      "AT-07-29-03": "Gruppo del Kreuzeck Tirolo Orientale",
-      "AT-07-29-01": "Alpi carniche Tirolo Orientale",
-      "IT-32-BZ-18-02": "Dolomiti di Gardena",
-      "IT-32-BZ-18-01": "Costiera di Luson",
-      "IT-32-BZ-20": "Dolomiti di Sesto",
-      "IT-32-BZ-01-02": "Gruppo Sesvenna meridionale",
-      "IT-32-BZ-14": "Gruppo dell'Ortles",
-      "IT-32-BZ-15": "Val d'Ultimo",
-      "IT-32-BZ-01-01": "Gruppo Sesvenna settentrionale",
-      "IT-32-BZ-02-02": "Monti di Pianol",
-      "IT-32-BZ-06": "Gruppo Saldura-Mastaun",
-      "IT-32-BZ-19": "Dolomiti di Braies",
-      "IT-32-BZ-08-01": "Gruppo della Punta Cervina",
-      "IT-32-BZ-08-02": "Gruppo della Cima San Giacomo",
-      "IT-32-BZ-07-02": "Gruppo Tessa"
+      "AT-07-29-01": "Alpi carniche Tirolo Orientale"
+     }
+    },
+    "oc": {
+     "avalancheActivity": {
+      "highlights": "Eth problèma de coches febles persistentes requerís atencion.",
+      "comment": "Un solet practicant d'espòrts d'iuèrn pòt de manèra isolada desencadenar lauegi. Açò se da especiaument enes pales arribentes orientades a oèst, nòrd e èst per dessús des 2000 m aproximativament. Desfavorables son es endrets de pas de pòca a molta nhèu,. Es lauegi pòden, de manèra isolada, implicar coches mès pregones e arténher mides fòrça granes.\n\nEs sons isoladi de \"whumpf\" son possibles senhaus de perilh"
+     },
+     "snowpackStructure": {
+      "comment": "Negli ultimi giorni sono caduti in alcune aree 15-25 cm di neve. Eth vent damb bohades fòrtes a transportat pòca nhèu.\n\nEs plaques de vent dures repòsen ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha en pales arribentes orientades ath oèst, nòrd e èst per dessús des 2000 m aproximativament. Sustot ací, ath laguens deth mantèth de nhèu vielha se tròben coches febles de cristalhs angulosi.\n\nEnes pales arribentes soleienques: Eth heiredament nocturn serà bon. Damb eth heiredament, se formarà ua crosta superficiau."
+     },
+     "tendency": [
+      {
+       "highlights": "Eth perilh de lauegi demorarà invariable."
+      }
+     ],
+     "regions": {
+      "AT-02-14": "Alps càrnics de Lesachtal",
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-15-01": "Alps càrnics de Plöckenpass",
+      "AT-07-29-02": "Dolomites de Lienz",
+      "AT-07-29-01": "Alps càrnics Tirol oriental"
+     }
+    },
+    "sl": {
+     "avalancheActivity": {
+      "highlights": "Šibki stari sneg upoštevati.",
+      "comment": "Posamezni zimski športniki lahko prožiti snežne plazove posamično.. To predvsem na strmih zahodnih, severnih in vzhodnih pobočjih nad približno 2000 m. Na prehodih od malo k veliko snega. so neugodno. Plazovi se lahko posamično predrejo v globoke plasti in postanejo precej veliki.\n\nPosamezni zvoki rušenja »vuuuf« lahko opozarjajo na nevarnost."
+     },
+     "snowpackStructure": {
+      "comment": "{⚠ Območje} območno 15 do 25 cm sneg. v zadnjih dneh so padale {⚠ nad višino}. Deloma močan veter je prenašal sneg.\n\nNapihan sneg trdih snežni zameti ležijo na neugodni površini stare snežne odeje na strmih zahodnih, severnih in vzhodnih pobočjih nad približno 2000 m. Oglato preoblikovane šibke plasti so v stare snežne odeje predvsem tukaj.\n\nStrme prisojna pobočja: Nočno izsevanje je dobra. Z ohladitvi na površini se bo oblikovala skorja."
+     },
+     "tendency": [
+      {
+       "highlights": "Nevarnost plazov ostaja nespremenjena."
+      }
+     ],
+     "regions": {
+      "AT-02-14": "Karnijske Alpe - Lesna dolina",
+      "AT-02-10": "Gailtaler Alpen West",
+      "AT-02-15-01": "Karnijske Alpe - Plöckenpass",
+      "AT-07-29-02": "Lienz Dolomites",
+      "AT-07-29-01": "Karnijske Alpe - Vzhodna Tirolska"
      }
     }
    }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "ES-AR-06",
  "languages": [
   "en",
@@ -32,47 +32,39 @@
      "format": "caaml6-json",
      "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static-aludes.aragon.es/bulletins/latest/ES-AR_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 4
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "09b0d84f-f8c3-4f61-aedd-19907015b067",
+   "bulletinID": "5fcf1a16-c72c-4021-8e83-cb1b3ed4fe8d",
    "lang": "es",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T16:00:00Z",
-    "endTime": "2026-12-26T16:00:00Z"
+    "startTime": "2026-12-26T16:00:00Z",
+    "endTime": "2026-12-27T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "ES-AR-01",
-     "name": "Franja norte de los Valles Occidentales"
-    },
-    {
      "regionID": "ES-AR-02",
      "name": "Franja sur de los Valles Occidentales"
-    },
-    {
-     "regionID": "ES-AR-03",
-     "name": "Aspe-Somport"
     },
     {
      "regionID": "ES-AR-04",
@@ -105,14 +97,14 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "low",
      "elevation": {
       "upperBound": "2000"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "2000"
      },
@@ -126,7 +118,11 @@
       "N",
       "E",
       "NW",
-      "NE"
+      "SE",
+      "SW",
+      "NE",
+      "S",
+      "W"
      ],
      "elevation": {
       "lowerBound": "2000"
@@ -134,81 +130,55 @@
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "some",
-     "avalancheSize": 3,
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "wet_snow",
-     "aspects": [
-      "E",
-      "SE",
-      "SW",
-      "S",
-      "W"
-     ],
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "few",
      "avalancheSize": 2,
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "loose"
+       "avalancheType": "slab"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-26T16:00:00Z",
-      "endTime": "2026-12-27T16:00:00Z"
+      "startTime": "2026-12-27T16:00:00Z",
+      "endTime": "2026-12-28T16:00:00Z"
      },
-     "highlights": "Con la radiación y el calentamiento, la actividad de aludes ha disminuido solo lentamente."
+     "highlights": "El viento soplará en muchos sectores fuerte. El peligro de aludes de placa no disminuirá aún."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Con el aumento de la temperatura, la probabilidad de desencadenamiento de aludes de nieve húmeda aumentará sobre todo en las laderas solanas inclinadas.",
-    "comment": "Con el aumento de la temperatura diurna y la radiación solar, en el transcurso de la jornada el peligro de aludes de nieve húmeda aumentará al grado 3 (notable). En particular en las laderas solanas inclinadas, son probables avalanchas de placa húmeda de tamaño mediano en todas las cotas. Además son de esperar aludes de deslizamiento basal en cualquier momento.\n\nLas acumulaciones de nieve venteada deben evaluarse con cautela sobre todo en laderas umbrías inclinadas por encima de los 2000 m aproximadamente. Las placas de viento pueden ser desencadenadas al paso de un montañero y alcanzar un tamaño mediano. Los aludes pueden, de manera aislada, desprenderse por las capas más profundas y alcanzar tamaños bastante grandes en particular en las zonas umbrías y protegidas del viento. Los lugares peligrosos por aludes de nieve seca se encuentran sobre todo en las transiciones de manto delgado a grueso, como por ejemplo en la entrada de canales y cubetas y cerca de collados y cordales."
+    "highlights": "Las nuevas y las antiguas acumulaciones de nieve venteada representan la principal fuente de peligro.",
+    "comment": "En el transcurso de la jornada , con la nieve reciente y el viento fuerte del noroeste , se formarán pequeñas placas de viento sobre todo en las laderas orientadas a sur y este. Estas deberían evaluarse con cautela especialmente en laderas donde hay peligro de caída. Los aludes en estos sectores son solo de tamaño pequeño pero fácilmente pueden ser desencadenados por un solo montañero.\nPor encima de los 2300 m aproximadamente, en las zonas umbrías y protegidas del viento: Las placas de viento más antiguas descansan encima de capas débiles. De manera aislada, los aludes pueden desprenderse por las capas más profundas y alcanzar tamaños medianos. Los lugares peligrosos por aludes de nieve seca se encuentran sobre todo en las transiciones de manto delgado a grueso, como por ejemplo en la entrada de canales y cubetas y cerca de collados y cordales."
    },
    "snowpackStructure": {
-    "comment": "El manto de nieve es continuo desde los 1000m, encontramos espesores de 70-90cm a 1500m, mientras que en cotas altas es muy irregular debido al efecto el viento. Podemos encontrar acumulaciones de 150cm en sotaventos, aunque el espesor medio ronda los 100cm.\nLa gran cantidad de nieve reciente de los últimos episodios ha sido redistribuida por el viento fuerte de componente norte, especialmente por encima de los 1800 m, formándose placas de viento en todas las orientaciones. Las placas situadas en laderas soleadas, tienden a la estabilización, aunque aun pueden permanecer reactivas en laderas umbrías y producir aludes de nieve seca. Aquí, localmente, estas placas reposan sobre costras degradadas que presentan cristales angulosos bajo la misma. Las podemos encontrar preferentemente en aquellos lugares de mantos muy delgados de base lisa.\nCon la subida de temperaturas, la nieve en laderas soleadas ha iniciado los procesos de fusión-rehielo, y encontramos costras poco portantes y nieve húmeda en las horas centrales del día."
+    "comment": "El manto de nieve es continuo desde los 1000m, encontramos espesores de 70-90cm a 1500m, mientras que en cotas altas es muy irregular debido al efecto el viento. Podemos encontrar acumulaciones de 150cm en sotaventos, aunque el espesor medio ronda los 100cm.\nLa gran cantidad de nieve reciente de los últimos episodios ha sido redistribuida por el viento fuerte de componente norte, especialmente por encima de los 1800 m, formándose placas de viento en todas las orientaciones. Las placas antiguas situadas en laderas soleadas se han estabilizado ya, aquí la nieve se ha humedecido los últimos días y tenderá a encostrarse mañana. En las laderas umbrías, las placas localmente reposan sobre niveles inestables persistentes, preferentemente en lugares de mantos muy delgados de base lisa.\nLas pequeñas placas de viento que se irán formando durante la jornada se depositarán sobre un manto en proceso de rehielo, y de forma más localizada sobre las antiguas placas todavía potencialmente reactivas."
    },
    "travelAdvisory": {
-    "comment": "Presta especial atención en los cambios de manto fino a manto grueso en terrenos umbríos.\nEvita exponerte a laderas inclinadas y soleadas, sobre todo cuando la radiación solar sea intensa."
+    "comment": "Evita acumulaciones recientes , especialmente cerca de crestas, cambios de pendiente y terreno inclinado.\nPresta especial atención en los cambios de manto fino a manto grueso en terrenos umbríos."
    },
    "weatherForecast": {
-    "comment": "Estado del cielo: poco nuboso o despejado, con velos de nubes altas.\nPrecipitaciones: no se esperan.\nViento: flojo de dirección variable, tendiendo a moderado del oeste y noroeste en cotas medias y altas por la tarde, con rachas fuertes en zonas expuestas al final.\nTemperatura: mínimas en ligero o moderado descenso, con pocos cambios en áreas del sur. Máximas en moderado ascenso. Isocero en torno a 3800 m.\nFondo de valle (1200 m). Entre -1 ºC y 17 ºC. Viento VRB 5-15 km/h.\nCotas medias (2200 m). Entre 6 ºC y 13 ºC. Viento NW 10-40 km/h.\nCotas altas (3000 m). Entre 1 ºC y 5 ºC. Viento VRB-NW 10-40 km/h."
+    "comment": "FENÓMENOS SIGNIFICATIVOS: Rachas de viento muy fuertes o huracanadas, con ventiscas.\nEstado del cielo: Nubes altas, aumentando rápidamente a muy nuboso o cubierto, con nubes bajas que reducirán la visibilidad.\nPrecipitaciones: Se esperan precipitaciones débiles desde primeras horas de la mañana, que podrán dejar entre 10 y 20 mm en 24 horas. Cota de nieve: bajando de 2.000 a unos 1.400 metros en horas centrales, para volver a ascender a unos 1.800 metros al final del día, con espesores acumulados de nieve nueva entre 2 y 10 cm por encima de 2.000 metros.\nViento: Moderados o fuertes del norte y noroeste, con rachas muy fuertes o huracanadas en cotas altas y zonas expuestas.\nTemperatura: En descenso, notable de las máximas. Isocero en rápido descenso hasta unos 2.000 metros y volviendo a ascender hasta unos 2.600 al final del día.\nFondo de valle (1200 m). Entre 0 ºC y 9 ºC. Viento N y NW 30 a 40 km/h.\nCotas medias (2200 m). Entre -3 ºC y 7 ºC. Viento N y NW 40 a 70 km/h.\nCotas altas (3000 m). Entre -7 ºC y 2 ºC. Viento NW-N-NE 70- 100 km/h."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26",
+     "mainDate": "2026-12-27",
      "bulletinPhotos": [
       {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/64b68150-25e0-45cd-b928-bc2bae07ad14.webp",
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/85273984-db17-46af-8158-4587596c95b5.webp",
        "copyright": "Iban González",
-       "date": "2026-12-23",
-       "microRegionId": "ES-AR-03",
-       "locationName": "Astun"
+       "date": "2026-12-26",
+       "microRegionId": "ES-AR-06",
+       "locationName": "Escarra"
       },
       {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/db86d806-240e-4b68-84e2-30fffe8936cd.webp",
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/13344568-393f-4c12-808e-47ab9404f9bf.webp",
        "copyright": "Ruper Unzué",
-       "date": "2026-12-23",
-       "microRegionId": "ES-AR-08"
-      },
-      {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/1b9b7146-d026-440a-bb30-c9fb17f36e08.webp",
-       "copyright": "Iban González",
-       "date": "2026-12-24",
-       "microRegionId": "ES-AR-03",
-       "locationName": "pico Astún"
+       "date": "2026-12-26",
+       "microRegionId": "ES-AR-04",
+       "locationName": "Anayet"
       }
      ]
     },
@@ -228,27 +198,28 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "As a consequence of warming, the likelihood of moist avalanches being released will increase in particular on steep sunny slopes.",
-      "comment": "As the day progresses as a consequence of warming during the day and solar radiation there will be an increase in the danger of moist avalanches to level 3 (considerable). In particular on steep sunny slopes medium-sized moist slab avalanches are to be expected in all altitude zones. Gliding avalanches are also to be expected at any time.\n\nThe wind slabs must be evaluated with care and prudence in particular on steep shady slopes above approximately 2000 m. Wind slabs can be released by a single winter sport participant and reach medium size. Avalanches can in isolated cases be triggered in deep layers and reach quite a large size in particular in shady places that are protected from the wind. The avalanche prone locations for dry avalanches are to be found in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example and adjacent to ridgelines and in pass areas."
+      "highlights": "The fresh and older wind slabs represent the main danger.",
+      "comment": "As a consequence of new snow and strong northwesterly winds, small wind slabs will form in the course of the day in particular on south and east facing slopes. They are to be evaluated with care and prudence especially in terrain where there is a danger of falling. The avalanches in these regions are only small but can be released easily by a single winter sport participant.\nAbove approximately 2300 m, in shady places that are protected from the wind: The older wind slabs are lying on weak layers. In isolated cases avalanches can be triggered in deep layers and reach medium size. The avalanche prone locations for dry avalanches are to be found in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example and adjacent to ridgelines and in pass areas."
      },
      "snowpackStructure": {
-      "comment": "The snowpack is continuous from 1,000 m; at 1,500 m, snow depths range from 70 to 90 cm, while at higher elevations it is very uneven due to wind effects. Snow accumulations of 150 cm can be found in leeward areas, although the average depth is around 100 cm.\nThe large amount of fresh snow from recent storms has been redistributed by strong northerly winds, especially above 1,800 m, forming wind slabs on all aspects. Wind slabs on sunny slopes tend to stabilize, although they may still remain reactive on shaded slopes and trigger dry-snow avalanches. Locally, these slabs rest on degraded crusts that contain angular crystals beneath them. They are most commonly found in areas with very thin snowpack layers and smooth bases.\nAs temperatures rise, the snow on sunny slopes has begun to melt and refreeze, resulting in crusts with low load-bearing capacity and wet snow during the middle of the day.\n\nTranslated with DeepL.com (free version)"
+      "comment": "The snow cover is continuous from 1,000 m; at 1,500 m, depths of 70–90 cm are found, whilst at higher altitudes it is very patchy due to the effect of the wind. Accumulations of 150 cm can be found in leeward areas, although the average depth is around 100 cm.\nThe large amount of fresh snow from recent snowfalls has been redistributed by strong northerly winds, particularly above 1,800 m, forming wind slabs on all aspects. Older slabs on sunny slopes have now stabilised; here, the snow has become wet over the last few days and will tend to form a crust tomorrow. On north-facing slopes, the snow slabs locally rest on persistent unstable layers, particularly in areas with very thin snowpack and a smooth base.\nThe small wind-drifted slabs that will form throughout the day will settle on a snowpack that is in the process of refreezing, and, more locally, on the old slabs that are still potentially reactive."
      },
      "travelAdvisory": {
-      "comment": "Pay special attention to areas where the snowpack transitions from thin to deep on shaded terrain.\nAvoid steep, sun-exposed slopes, especially when the sun is strong."
+      "comment": "Avoid recent snow drifts, particularly near ridges, changes in gradient and on sloping ground.\nPay particular attention to areas where the snow cover changes from thin to deep on shaded terrain."
+     },
+     "weatherForecast": {
+      "comment": "SIGNIFICANT WEATHER PHENOMENA: Very strong or gale-force gusts, with blizzards.\nSky conditions: High clouds, rapidly increasing to very cloudy or overcast, with low clouds reducing visibility.\nPrecipitation: Light rainfall is expected from the early hours of the morning, which may bring between 10 and 20 mm over 24 hours. Snow line: Falling from 2,000 to around 1,400 metres during the middle of the day, before rising again to around 1,800 metres by the end of the day, with accumulated depths of fresh snow between 2 and 10 cm above 2,000 metres.\nWind: Moderate to strong northerly and north-westerly winds, with very strong or gale-force gusts at high altitudes and in exposed areas.\nTemperature: Falling, with a marked drop in maximum temperatures. The isocero will fall rapidly to around 2,000 metres and rise again to around 2,600 metres by the end of the day.\nValley floor (1,200 m). Between 0 °C and 9 °C. North and north-westerly winds 30 to 40 km/h.\nMid-altitudes (2,200 m). Between -3 °C and 7 °C. North and north-westerly winds 40 to 70 km/h.\nHigh altitudes (3,000 m). Between -7 °C and 2 °C. Winds from the NW, N and NE at 70–100 km/h."
      },
      "tendency": [
       {
-       "highlights": "As a consequence of warming and solar radiation, the avalanche activity will only slowly decrease."
+       "highlights": "The wind will be strong over a wide area. The danger of slab avalanches will not decrease for the time being."
       }
      ],
      "regions": {
-      "ES-AR-01": "Valles Occidentales North",
       "ES-AR-02": "Valles Occidentales South",
       "ES-AR-10": "Ara Headwaters-Bujaruelo",
       "ES-AR-05": "Canfranc-Formigal",
       "ES-AR-06": "Collarada-Telera",
-      "ES-AR-03": "Aspe-Somport",
       "ES-AR-04": "Canal Roya-Portalet",
       "ES-AR-09": "Tendeñera-Cotefablo",
       "ES-AR-07": "La Sarra-Respomuso",
@@ -257,21 +228,19 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Avec le réchauffement la probabilité de déclenchement d'avalanches humides augmente surtout sur les pentes raides au soleil.",
-      "comment": "Avec le réchauffement diurne et le rayonnement solaire le danger d'avalanches humides augmente en cours de journée jusqu'au degré 3, \"marqué\". Des avalanches de plaque de neige humide de moyenne taille sont à attendre surtout sur les pentes raides au soleil à toutes les altitudes. En outre, des avalanches de glissement sont à attendre à tout moment.\n\nLes accumulations de neige soufflée doivent être évaluées avec précaution surtout sur les pentes raides à l'ombre au-dessus d'environ 2000 m. Les accumulations de neige soufflée peuvent être déclenchées par un seul amateur de sports d'hiver et atteindre une taille moyenne. Des avalanches peuvent de manière isolée se déclencher dans les couches profondes du manteau neigeux et surtout aux endroits à l'ombre et abrités du vent atteindre une taille assez importante. Les endroits dangereux pour les avalanches sèches se situent surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, et particulièrement à l'entrée des combes et des couloirs ainsi que près des crêtes et des cols."
+      "highlights": "Les accumulations récentes et anciennes de neige soufflée constituent le danger principal.",
+      "comment": "De petites accumulations de neige soufflée se forment avec la neige fraîche et vent de nord-ouest fort en cours de journée sur les pentes exposées au sud et à l'est principalement. Elles devraient être évaluées avec prudence spécialement en terrain où la chute est dangereuse. Dans ces régions les avalanches sont uniquement petites mais facilement déclenchables par un seul amateur de sports d'hiver.\nAu-dessus d'environ 2300 m, aux endroits à l'ombre et abrités du vent: Les accumulations de neige soufflée relativement anciennes reposent sur des couches fragiles. Des avalanches peuvent de manière isolée se déclencher dans les couches profondes du manteau neigeux et atteindre une taille moyenne. Les endroits dangereux pour les avalanches sèches se situent surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, et particulièrement à l'entrée des combes et des couloirs ainsi que près des crêtes et des cols."
      },
      "tendency": [
       {
-       "highlights": "Avec le radoucissement et le rayonnement solaire l'activité des avalanches diminue seulement lentement."
+       "highlights": "Le vent souffle en général fortement. Le danger d'avalanches de plaque de neige ne diminue pas encore."
       }
      ],
      "regions": {
-      "ES-AR-01": "Valles Occidentales - Nord",
       "ES-AR-02": "Valles Occidentales - Sud",
       "ES-AR-10": "Haut Ara et Bujaruelo",
       "ES-AR-05": "Canfranc-Formigal",
       "ES-AR-06": "Collarada-Telera",
-      "ES-AR-03": "Aspe-Somport",
       "ES-AR-04": "Canal Roya-Portalet",
       "ES-AR-09": "Tendeñera-Cotefablo",
       "ES-AR-07": "La Sarra-Respomuso",

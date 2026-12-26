@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "NO-3011",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-475268",
-   "publicationTime": "2026-12-25T14:43:59Z",
+   "bulletinID": "nve-475327",
+   "publicationTime": "2026-12-26T14:39:32Z",
    "validTime": {
     "startTime": "2026-12-26T23:00:00Z",
     "endTime": "2026-12-27T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Ferske fokksnøflak kan være lette å løse ut i leområder høyt til fjells, men eventuelle skred ventes å være små.",
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med mye fokksnø, særlig i eller nært terrengfeller.",
    "regions": [
     {
      "regionID": "NO-3011",
@@ -118,7 +118,65 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low"
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Ferske fokksnøflak kan dannes i leområder og være lette å løse ut mens de er ferske. De fleste skred ventes å være små, men i leheng høyt til fjells med store henteområder kan mer tilgjengelig løs snø gi middels store skred.\n\nDersom overflatenære kantkorn blir dekket av fokksnø, kan flakene forbli ustabile over lengre tid."
+   },
+   "snowpackStructure": {
+    "comment": "Det er stor variasjon i snøoverflaten, som for det meste består av fokksnø og skare. Stedvis er det små myke flak etter et lett snøfall i starten av uken.\nOpp til ca 5-600 moh. er det et tynt snødekke med mye fukt etter mildvær i flere runder.\n\nPerioder med kaldt og klart vær har trolig ført til begynnende kantkorndannelse nær snøoverflaten. Foreløpig er dette ikke et utpreget skredproblem på grunn av mangel på overliggende flak.\nDet er også blitt observert kantkorn over skarelaget fra 5.12. dypere i snødekket, men dette antas å ikke være et skredproblem nå."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. Be cautious of lee areas with fresh wind slabs, particularly in proximity to terrain traps.",
+     "avalancheActivity": {
+      "comment": "Ferske fokksnøflak kan dannes i leområder og være lette å løse ut mens de er ferske. De fleste skred ventes å være små, men i leheng høyt til fjells med store henteområder kan mer tilgjengelig løs snø gi middels store skred.\n\nDersom overflatenære kantkorn blir dekket av fokksnø, kan flakene forbli ustabile over lengre tid."
+     },
+     "snowpackStructure": {
+      "comment": "Det er stor variasjon i snøoverflaten, som for det meste består av fokksnø og skare. Stedvis er det små myke flak etter et lett snøfall i starten av uken.\nOpp til ca 5-600 moh. er det et tynt snødekke med mye fukt etter mildvær i flere runder.\n\nPerioder med kaldt og klart vær har trolig ført til begynnende kantkorndannelse nær snøoverflaten. Foreløpig er dette ikke et utpreget skredproblem på grunn av mangel på overliggende flak.\nDet er også blitt observert kantkorn over skarelaget fra 5.12. dypere i snødekket, men dette antas å ikke være et skredproblem nå."
+     },
+     "regions": {
+      "NO-3011": "Tromsø"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475346",
+   "publicationTime": "2026-12-26T14:39:32Z",
+   "validTime": {
+    "startTime": "2026-12-27T23:00:00Z",
+    "endTime": "2026-12-28T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Kraftig vind og snøfall gir økt skredfare. Unngå leområder der det samler seg fersk fokksnø. Det er stor usikkerhet knyttet til forventede nedbørsmengder.",
+   "regions": [
+    {
+     "regionID": "NO-3011",
+     "name": "Tromsø"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Fresh wind slabs may be easy to trigger in lee areas at higher elevations, but any resulting avalanches are expected to be small.",
+     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates. There is considerable uncertainty regarding the forecast precipitation amounts.",
      "regions": {
       "NO-3011": "Tromsø"
      }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "AT-06-18-03",
  "languages": [
   "de",
@@ -32,39 +32,67 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 3
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "94422436-e759-45aa-8256-5f40f7e9e8bf",
+   "bulletinID": "8bdb387c-54bf-4fa8-b640-716a62d0edbf",
    "lang": "de",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T16:00:00Z",
-    "endTime": "2026-12-26T16:00:00Z"
+    "startTime": "2026-12-26T16:00:00Z",
+    "endTime": "2026-12-27T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "AT-06-18-01",
-     "name": "Murberge West"
+     "regionID": "AT-06-07-01",
+     "name": " Wölzer Tauern Süd"
+    },
+    {
+     "regionID": "AT-06-08-01",
+     "name": "Triebener Tauern"
+    },
+    {
+     "regionID": "AT-06-08-02",
+     "name": "Gaaler Alpen"
+    },
+    {
+     "regionID": "AT-06-09",
+     "name": "Eisenerzer Alpen"
+    },
+    {
+     "regionID": "AT-06-10-01",
+     "name": "Steirische Ybbstaler Alpen"
+    },
+    {
+     "regionID": "AT-06-10-02",
+     "name": "Hochschwabgebiet"
+    },
+    {
+     "regionID": "AT-06-11",
+     "name": "Mürzsteger Alpen"
+    },
+    {
+     "regionID": "AT-06-17",
+     "name": "Seetaler Alpen"
     },
     {
      "regionID": "AT-06-18-03",
@@ -74,22 +102,51 @@
    "dangerRatings": [
     {
      "mainValue": "moderate",
-     "elevation": {
-      "upperBound": "1600"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
-     "mainValue": "considerable",
-     "elevation": {
-      "lowerBound": "1600"
-     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "new_snow",
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NW",
+      "N",
+      "E",
+      "NE"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "SW"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
      "aspects": [
       "S",
       "SE",
@@ -101,33 +158,13 @@
       "W"
      ],
      "elevation": {
-      "lowerBound": "1600"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "NW",
-      "N",
-      "E",
-      "NE",
-      "W"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
+      "upperBound": "2000"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "slab"
+       "avalancheType": "glide"
       }
      }
     }
@@ -136,25 +173,25 @@
     {
      "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-26T16:00:00Z",
-      "endTime": "2026-12-27T16:00:00Z"
+      "startTime": "2026-12-27T16:00:00Z",
+      "endTime": "2026-12-28T16:00:00Z"
      },
-     "highlights": "Am Sonntag kommt es zu einer leichten Entspannung, mit neuerlich auflebendem Nordwestwind bilden sich tagsüber aber frische, störanfällige Triebschneeansammlungen."
+     "highlights": "Der Montag bleibt in der Obersteiermark trüb und es sind immer wieder Schneeschauer zu erwarten, die teilweise auf die südlicheren Gebirgsgruppen übergreifen können. Die Lawinengefahr sinkt ein wenig."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neuschnee überdeckt störanfällige Triebschneepakete!",
-    "comment": "Die Lawinengefahr ist oberhalb von etwa 1600 m erheblich (Stufe 3). Schneebrettlawinen können an einigen Stellen sehr leicht ausgelöst werden und mittlere Größe erreichen. Gefahrenstellen befinden sich in allen Expositionen, in Rinnen und Mulden, kammnah und auch kammfern. Sie sind oft überschneit und damit schwer zu erkennen. Auslösepunkte liegen vermehrt auch am Übergang von wenig zu mehr Schnee, also etwa in den Einfahrtsbereichen zu steilen Mulden."
+    "highlights": "Mäßige Lawinengefahr durch Triebschnee in den Hochlagen und Gleitschnee in tieferen Lagen.",
+    "comment": "Die Lawinengefahr ist mäßig. Oberhalb von 2000 m gibt es einige Gefahrenstellen in steilen, eingewehten Bereichen der Sektoren Nord über Ost bis Süd, wo teilweise Schneebrettlawinen ausgelöst werden können. Besondere Vorsicht ist beim Übergang von wenig zu viel Schnee geboten.\nZusätzlich ist in allen Expositionen aus steilen Grashängen mit spontanen Gleitschneelawinen zu rechnen. Bereiche unter Gleitschneemäulern sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "Oberhalb von etwa 1600 m sind von Donnerstag bis Samstagfrüh insgesamt 20 bis 50 cm Neuschnee zusammengekommen. Während des Schneefalls hat Wind aus Nordwest bis Nordost den Neuschnee verfrachtet, der letzte Schnee fällt bei geringerem Windeinfluss. Die Unterlage ist lockerer, teilweise kantig aufgebauter Schnee, teilweise auch Oberflächenreif. Den Übergang zum Altschnee bildet verbreitet eine Regenkruste. Durch Regeneintrag ist die Schneedecke teilweise bis in mittlere Lagen feucht bzw. nass."
+    "comment": "In den letzten Tagen sind verbreitet bis zu 50 cm Neuschnee bei starkem West- bis Nordwestwind gefallen. Zuletzt ist die Schneefallgrenze bis über 2000 m gestiegen und die Schneedecke ist bis in hohe Lagen feucht. Mit der Abstrahlung in der Nacht auf Sonntag und der darauffolgenden Abkühlung bildet sich oberflächlich eine Schmelzharschkruste. Schwachschichten innerhalb der neuen Schneeauflage haben sich in Lagen unter etwa 2000 m bereits abgebaut. Allerdings sind in den Hochlagen, insbesondere in den Expositionen Nord bis Ost weiterhin Schwachschichten im Übergang zur Altschneedecke oder bodennah im Altschnee zu finden.\nIn allen Expositionen sind auf steilen Grashängen Gleitschneemäuler zu beobachten und die Schneedecke kann dort jederzeit abrutschen."
    },
    "weatherForecast": {
-    "comment": "Am Abend schneit es noch leicht. Die Schneefallgrenze steigt gegen 1500 m. In der Nacht auf Samstag klingt der Niederschlag allmählich ab. Am Samstag setzt sich unter Hochdruckeinfluss trockenes Wetter durch. Die Wolken lockern am Vormittag auf. Die Sicht bessert sich tagsüber deutlich. Der Wind weht in den Hochlagen am Freitagabend noch lebhaft aus Nordwest, lässt aber im Lauf der Nacht spürbar nach. Tagsüber liegen die Böen bei etwa 40 km/h. Die Temperatur steigt in 2000 m von -3 auf +1 Grad an."
+    "comment": "Die Nacht auf Sonntag bleibt niederschlagsfrei und der Himmel klart auf. Die Temperatur in 2000 m bleibt vorerst bei milden +4 Grad. In der zweiten Nachthälfte setzt in den Nordalpen und am Alpenostrand starker West- bis Nordwestwind ein. Am Sonntagvormittag beginnt es abzukühlen, der Wind wird stürmisch und greift teilweise auch auf südlichere Gebirgsgruppen über. Zu Mittag setzt im Nordstau Niederschlag ein und die Schneefallgrenze sinkt auf etwa 1000 m. Die Gipfel stecken in den Wolken, die Sichtbedingungen sind eingeschränkt. Die Temperatur in 2000 m beträgt am Nachmittag etwa -5 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26"
+     "mainDate": "2026-12-27"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -172,43 +209,57 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Fresh snow covers drifts that are prone to collapse!",
-      "comment": "The avalanche risk is considerable (Level 3) above approximately 1,600 metres. Snow slab avalanches can be triggered very easily in some places and may reach medium size. Hazardous areas are found on all aspects, in gullies and hollows, both close to and away from ridges. They are often covered by fresh snow and therefore difficult to spot. Trigger points are also increasingly found at the transition from areas with little snow to those with more, for example in the entry areas to steep hollows."
+      "highlights": "Moderate avalanche risk due to drift snow at higher altitudes and snow slippage at lower altitudes.",
+      "comment": "The avalanche risk is moderate. Above 2,000 metres, there are a number of hazardous areas on steep, wind-drifted slopes in the northern, eastern and southern sectors, where snow slab avalanches may be triggered in some places. Particular caution is advised where the snow cover transitions from thin to deep.\nIn addition, spontaneous snow slides are to be expected on steep grassy slopes in all aspects. Areas below the starting points of snow slides should be avoided."
      },
      "snowpackStructure": {
-      "comment": "Above around 1,600 m, a total of 20 to 50 cm of fresh snow has accumulated between Thursday and early Saturday morning. During the snowfall, winds from the north-west to north-east drifted the fresh snow; the latest snowfall is occurring with less wind. The underlying layer consists of loose snow, in places with an angular structure, and in some areas also surface hoar. A rain crust forms the transition to the old snow in many places. Due to rain infiltration, the snowpack is damp or wet in places, even down to medium altitudes."
+      "comment": "Over the last few days, up to 50 cm of fresh snow has fallen across a wide area, accompanied by strong westerly to north-westerly winds. Most recently, the snow line has risen to over 2,000 m and the snowpack is wet even at high altitudes. Overnight on Sunday, as the ground radiated heat and temperatures subsequently dropped, a hard, melted crust formed on the surface. Weak layers within the fresh snow cover have already broken down at altitudes below around 2,000 m. However, at high altitudes – particularly on north- to east-facing slopes – weak layers can still be found at the interface with the old snowpack or close to the ground within the old snow.\nOn steep grassy slopes in all aspects, snow slippage zones can be observed, and the snowpack there could slide at any time."
      },
      "weatherForecast": {
-      "comment": "There will still be light snowfall this evening. The snow line will rise to around 1,500 metres. Overnight into Saturday, the precipitation will gradually ease off. On Saturday, dry weather will prevail under the influence of high pressure. The clouds will clear in the morning. Visibility will improve significantly during the day. The wind will still be brisk from the north-west at higher altitudes on Friday evening, but will ease noticeably during the night. During the day, gusts will be around 40 km/h. The temperature at 2,000 m will rise from -3 to +1 degrees."
+      "comment": "The night leading into Sunday will remain dry and the sky will clear. The temperature at 2,000 metres will remain a mild +4 degrees for the time being. In the second half of the night, strong westerly to north-westerly winds will set in across the Northern Alps and along the eastern edge of the Alps. On Sunday morning, it will start to cool down; the wind will become gale-force and will in some places also spread to more southerly mountain ranges. By midday, precipitation will set in on the northern leeward side and the snow line will drop to around 1,000 metres. The peaks will be shrouded in cloud, and visibility will be limited. The temperature at 2,000 metres will be around -5 degrees in the afternoon."
      },
      "tendency": [
       {
-       "highlights": "On Sunday, conditions will ease slightly; however, with the north-westerly wind picking up again, fresh, unstable drifts of wind-blown snow will form during the day."
+       "highlights": "Monday will remain overcast in Upper Styria, with occasional snow showers expected, some of which may extend to the more southerly mountain ranges. The avalanche risk will decrease slightly."
       }
      ],
      "regions": {
-      "AT-06-18-01": "Western Mur Mountains",
+      "AT-06-11": "Mürzsteg Alps",
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-09": "Eisenerzer Alps",
+      "AT-06-08-02": "Gaal Alps",
+      "AT-06-08-01": "Triebener Tauern",
+      "AT-06-10-01": "Styrian Ybbstaler Alps",
+      "AT-06-17": "Seetaler Alps",
+      "AT-06-10-02": "Hochschwab Mountains",
       "AT-06-18-03": "Western Gurktal Alps"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "La neve fresca ricopre i cumuli di neve accumulata dal vento, che sono soggetti a cedimenti!",
-      "comment": "Il pericolo di valanghe è considerevole al di sopra dei 1600 m circa (livello 3). In alcuni punti le valanghe a lastra possono essere innescate molto facilmente e raggiungere dimensioni medie. I punti pericolosi si trovano su tutte le esposizioni, nei canaloni e nelle conche, sia in prossimità delle creste che più lontano da esse. Spesso sono ricoperti da neve fresca e quindi difficili da individuare. I punti di distacco si trovano sempre più spesso anche nel passaggio da zone con poca neve a zone con neve più abbondante, ad esempio nelle zone di accesso alle conche ripide."
+      "highlights": "Pericolo moderato di valanghe dovuto alla neve trasportata dal vento nelle zone di alta quota e alla neve che scivola nelle zone più basse.",
+      "comment": "Il pericolo di valanghe è moderato. Al di sopra dei 2000 m vi sono alcuni punti a rischio in zone ripide e ricoperte di neve nei settori che vanno da nord a est fino a sud, dove in alcuni casi possono verificarsi valanghe a lastra. È necessaria particolare cautela nei punti di transizione da un manto nevoso sottile a uno più consistente.\nInoltre, su tutte le esposizioni è da prevedersi la formazione di valanghe spontanee di neve scivolante dai ripidi pendii erbosi. È consigliabile evitare le zone situate sotto i punti di origine di tali valanghe."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1600 m circa, da giovedì a sabato mattina si sono accumulati complessivamente da 20 a 50 cm di neve fresca. Durante la nevicata, il vento da nord-ovest a nord-est ha spostato la neve fresca; l’ultima nevicata si sta verificando con un’influenza del vento più debole. Lo strato sottostante è costituito da neve più soffice, in parte con struttura a spigoli, in parte anche da brina superficiale. Il passaggio alla neve vecchia è costituito diffusamente da una crosta di pioggia. A causa dell’apporto di pioggia, il manto nevoso è in parte umido o bagnato fino alle quote medie."
+      "comment": "Negli ultimi giorni sono caduti diffusamente fino a 50 cm di neve fresca, accompagnati da forti venti da ovest a nord-ovest. Di recente il limite delle nevicate è salito oltre i 2000 m e il manto nevoso risulta umido anche alle quote più elevate. A causa del raffreddamento notturno tra sabato e domenica e del conseguente abbassamento delle temperature, in superficie si formerà una crosta dura da fusione. Gli strati deboli all’interno del manto nevoso fresco si sono già ridotti a quote inferiori ai 2000 m circa. Tuttavia, alle quote elevate, in particolare sulle esposizioni da nord a est, si riscontrano ancora strati deboli nella zona di transizione verso il manto nevoso pregresso o a livello del suolo nella neve pregressa.\nSu tutti i versanti si osservano bocche di valanghe da scivolamento sui ripidi pendii erbosi e il manto nevoso può scivolare in qualsiasi momento."
      },
      "weatherForecast": {
-      "comment": "In serata continuerà a nevicare leggermente. Il limite delle nevicate salirà a circa 1500 m. Nella notte tra venerdì e sabato le precipitazioni diminuiranno gradualmente. Sabato, sotto l’influenza di un’alta pressione, prevarrà il tempo asciutto. Le nuvole si diraderanno in mattinata. La visibilità migliorerà notevolmente nel corso della giornata. Venerdì sera, in quota, il vento soffia ancora vivace da nord-ovest, ma nel corso della notte si attenua sensibilmente. Durante il giorno le raffiche si attestano intorno ai 40 km/h. A 2000 m la temperatura sale da -3 a +1 grado."
+      "comment": "La notte tra sabato e domenica sarà priva di precipitazioni e il cielo si schiarirà. La temperatura a 2000 m rimarrà per il momento a +4 gradi. Nella seconda metà della notte, sulle Alpi settentrionali e sul versante orientale delle Alpi si alzerà un forte vento da ovest a nord-ovest. Domenica mattina inizierà a rinfrescarsi, il vento diventerà burrascoso e si estenderà in parte anche ai gruppi montuosi più a sud. A mezzogiorno, nella zona di stau settentrionale, inizieranno le precipitazioni e il limite delle nevicate scenderà a circa 1000 m. Le cime saranno avvolte dalle nuvole e la visibilità sarà limitata. Nel pomeriggio la temperatura a 2000 m sarà di circa -5 gradi."
      },
      "tendency": [
       {
-       "highlights": "Domenica la situazione si alleggerirà leggermente, ma con il vento da nord-ovest che riprenderà a soffiare nel corso della giornata si formeranno accumuli di neve trasportata dal vento, freschi e instabili."
+       "highlights": "Lunedì il tempo rimarrà nuvoloso nell’Alta Stiria e sono previste continue raffiche di neve, che in alcuni casi potrebbero estendersi anche alle catene montuose più a sud. Il pericolo di valanghe diminuisce leggermente."
       }
      ],
      "regions": {
-      "AT-06-18-01": "Western Mur Mountains",
+      "AT-06-11": "Alpi di Mürzsteg",
+      "AT-06-07-01": "Southern Wölz Tauern",
+      "AT-06-09": "Alpi dell'Eisenerz",
+      "AT-06-08-02": "Alpi di Gaal",
+      "AT-06-08-01": "Tauri di Trieben",
+      "AT-06-10-01": "Styrian Ybbstaler Alps",
+      "AT-06-17": "Alpi di Seetal",
+      "AT-06-10-02": "Monti del Hochschwab",
       "AT-06-18-03": "Western Gurktal Alps"
      }
     }

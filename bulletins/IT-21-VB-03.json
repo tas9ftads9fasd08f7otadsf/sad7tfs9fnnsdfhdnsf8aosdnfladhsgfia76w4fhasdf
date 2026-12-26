@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "IT-21-VB-03",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "535b2a84-8e4c-44ab-96d2-ad7067f457c8",
+   "bulletinID": "9b8955ee-3a4d-4694-a9f5-6a7332bdf0ef",
    "lang": "it",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T23:00:00Z",
-    "endTime": "2026-12-26T23:00:00Z"
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -128,14 +128,11 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "N",
-      "SE",
-      "NE",
-      "SW",
-      "W",
-      "S",
       "NW",
-      "E"
+      "NE",
+      "E",
+      "N",
+      "SE"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -148,39 +145,38 @@
     {
      "problemType": "wet_snow",
      "aspects": [
-      "SE",
-      "SW",
-      "S"
+      "S",
+      "SW"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2
+     "frequency": "few",
+     "avalancheSize": 1
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-26T23:00:00Z",
-      "endTime": "2026-12-27T23:00:00Z"
+      "startTime": "2026-12-27T23:00:00Z",
+      "endTime": "2026-12-28T23:00:00Z"
      },
-     "highlights": "Il tempo sarà eccezionalmente caldo. Con il rialzo termico e l'irradiazione solare diurni, la probabilità di distacco di valanghe umide e bagnate aumenterà progressivamente soprattutto sui pendii soleggiati."
+     "highlights": "Il pericolo di valanghe rimarrà invariato."
     }
    ],
    "avalancheActivity": {
-    "highlights": "La neve ventata deve essere valutata con attenzione. Con il rialzo termico, aumento del pericolo di valanghe umide e bagnate.",
-    "comment": "Gli accumuli di neve ventata degli ultimi giorni possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi si trovano soprattutto al di sopra del limite del bosco. Lungo il confine con la Francia, questi punti pericolosi sono più frequenti.\nLe valanghe possono coinvolgere il manto di neve vecchia e, soprattutto nelle regioni con tanta neve, raggiungere grandi dimensioni a livello isolato.\n\nCon il rialzo termico e l'irradiazione solare diurni, la probabilità di distacco di valanghe umide e bagnate aumenterà progressivamente soprattutto sui pendii soleggiati molto ripidi al di sotto dei 2300 m circa.\nSui pendii molto ripidi erbosi come pure alle basi di pareti rocciose: Con l'umidificazione, sono possibili valanghe per scivolamento di neve e colate umide di piccole e medie dimensioni."
+    "highlights": "Neve ventata al di sopra del limite del bosco.",
+    "comment": "Gli accumuli di neve ventata degli ultimi giorni possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali. I punti pericolosi si trovano soprattutto al di sopra del limite del bosco. Lungo il confine con la Francia, questi punti pericolosi sono più frequenti.\nLe valanghe possono coinvolgere il manto di neve vecchia e, soprattutto nelle regioni con tanta neve, raggiungere dimensioni medie.\n\nCon il raffreddamento, sono possibili solo isolate valanghe umide e bagnate di piccole dimensioni."
    },
    "snowpackStructure": {
-    "comment": "Il vento proveniente da nord ha rimaneggiato intensamente la neve fresca e la neve vecchia. Il legame con la neve vecchia de(-) i vari accumuli di neve ventata è in parte ancora sfavorevole. Con le temperature miti, nei prossimi giorni gli accumuli di neve ventata si stabilizzeranno.\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili a cristalli angolari, principalmente sui pendii ombreggiati.\n\nLa superficie del manto nevoso si ammorbidirà nel corso della giornata."
+    "comment": "Il vento proveniente da nord ha rimaneggiato intensamente la neve fresca e la neve vecchia. Con le temperature miti, negli ultimi due giorni gli accumuli di neve ventata si sono stabilizzati. Con le forti oscillazioni di temperatura e il vento da forte a tempestoso, si è formata una crosta superficiale. Ciò soprattutto sui pendii soleggiati ripidi come pure alle quote di bassa e media montagna.\nIl calore ha causato al di sotto dei 2400 m circa diffusamente un progressivo assestamento del manto nevoso.\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili a cristalli angolari, principalmente sui pendii ombreggiati.\n\nSpecialmente al di sopra del limite del bosco l'innevamento è estremamente variabile a seconda dell'azione del vento. Soprattutto sulle Prealpi è presente solo poca neve."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26"
+     "mainDate": "2026-12-27"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -201,15 +197,15 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Triebschnee vorsichtig beurteilen. Anstieg der Gefahr von feuchten und nassen Lawinen mit der Erwärmung.",
-      "comment": "Die Triebschneeansammlungen der letzten Tage können schon von einzelnen Wintersportlern ausgelöst werden. Die Gefahrenstellen liegen vor allem oberhalb der Waldgrenze. Entlang der Grenze zu Frankreich sind diese Gefahrenstellen häufiger.\nLawinen können im Altschnee anbrechen und vor allem in den schneereichen Gebieten vereinzelt groß werden.\n\nMit der tageszeitlichen Erwärmung und der Sonneneinstrahlung steigt die Auslösebereitschaft von feuchten und nassen Lawinen vor allem an sehr steilen Sonnenhängen unterhalb von rund 2300 m allmählich an.\nSehr steile Grashänge sowie Felswandfüße: Mit der Anfeuchtung sind kleine und mittlere Gleitschneelawinen und feuchte Rutsche möglich."
+      "highlights": "Triebschnee oberhalb der Waldgrenze.",
+      "comment": "Die Triebschneeansammlungen der letzten Tage können schon von einzelnen Wintersportlern ausgelöst werden. Die Gefahrenstellen liegen vor allem oberhalb der Waldgrenze. Entlang der Grenze zu Frankreich sind diese Gefahrenstellen häufiger.\nLawinen können im Altschnee anbrechen und vor allem in den schneereichen Gebieten mittlere Größe erreichen.\n\nMit der Abkühlung sind erst vereinzelt kleine feuchte und nasse Lawinen möglich."
      },
      "snowpackStructure": {
-      "comment": "Der Nordwind hat Neu- und Altschnee intensiv verfrachtet. Die verschiedenen Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden. Mit milden Temperaturen stabilisieren sich die Triebschneeansammlungen in den nächsten Tagen.\nIn der Schneedecke sind in mittleren und hohen Lagen kantig aufgebaute Schwachschichten vorhanden, v.a. an Schattenhängen.\n\nDie Schneeoberfläche weicht im Tagesverlauf auf."
+      "comment": "Der Nordwind hat Neu- und Altschnee intensiv verfrachtet. Mit milden Temperaturen stabilisierten sich die Triebschneeansammlungen in den letzten zwei Tagen. Mit starken Temperaturschwankungen und starkem bis stürmischem Wind bildete sich eine Oberflächenkruste. Dies vor allem an steilen Sonnenhängen sowie in tiefen und mittleren Lagen.\nDie Wärme führte unterhalb von rund 2400 m verbreitet zu einer zunehmenden Setzung der Schneedecke.\nIn der Schneedecke sind in mittleren und hohen Lagen kantig aufgebaute Schwachschichten vorhanden, v.a. an Schattenhängen.\n\nV.a. oberhalb der Waldgrenze liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen. Vor allem in den Voralpen liegt nur wenig Schnee."
      },
      "tendency": [
       {
-       "highlights": "Es ist außergewöhnlich warm. Mit der tageszeitlichen Erwärmung und der Sonneneinstrahlung steigt die Auslösebereitschaft von feuchten und nassen Lawinen vor allem an Sonnenhängen allmählich an."
+       "highlights": "Die Lawinengefahr bleibt bestehen."
       }
      ],
      "regions": {
@@ -226,15 +222,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Wind slabs are to be evaluated with care and prudence. Increase in danger of moist and wet avalanches as a consequence of warming.",
-      "comment": "The wind slabs of the last few days can be released even by a single winter sport participant. The avalanche prone locations are to be found in particular above the tree line. Along the border with France these avalanche prone locations are more prevalent.\nAvalanches can be triggered in the old snowpack and reach large size in isolated cases in particular in the regions with a lot of snow.\n\nAs a consequence of warming during the day and the solar radiation, the likelihood of moist and wet avalanches being released will increase gradually in particular on very steep sunny slopes below approximately 2300 m.\nVery steep grassy slopes as well as base of rock walls: Small and medium-sized gliding avalanches and moist snow slides are possible as the moisture increases."
+      "highlights": "Wind slabs above the tree line.",
+      "comment": "The wind slabs of the last few days can be released even by a single winter sport participant. The avalanche prone locations are to be found in particular above the tree line. Along the border with France these avalanche prone locations are more prevalent.\nAvalanches can be triggered in the old snowpack and reach medium size in particular in the regions with a lot of snow.\n\nThus far only isolated small moist and wet avalanches are possible as the temperature drops."
      },
      "snowpackStructure": {
-      "comment": "The northerly wind has transported the fresh and old snow significantly. In some cases the various wind slabs have bonded still only poorly with the old snowpack. As a consequence of mild temperatures the snow drift accumulations will stabilise during the next few days.\nFaceted weak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\n\nThe surface of the snowpack will soften during the day."
+      "comment": "The northerly wind has transported the fresh and old snow significantly. As a consequence of mild temperatures the snow drift accumulations stabilised during the last two days. As a consequence of highly fluctuating temperatures and the strong to storm force wind, a crust formed on the surface. This applies in particular on steep sunny slopes as well as at low and intermediate altitudes.\nThe high temperatures gave rise to increasing settling of the snowpack over a wide area below approximately 2400 m.\nFaceted weak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\n\nIn particular above the tree line snow depths vary greatly, depending on the infuence of the wind. In particular in the Prealps only a little snow is lying."
      },
      "tendency": [
       {
-       "highlights": "The weather will be exceptionally warm. As a consequence of warming during the day and the solar radiation, the likelihood of moist and wet avalanches being released will increase gradually in particular on sunny slopes."
+       "highlights": "The avalanche danger will persist."
       }
      ],
      "regions": {
@@ -251,15 +247,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige soufflée à évaluer avec précaution. Augmentation du danger d'avalanches humides et mouillées avec le réchauffement.",
-      "comment": "Les accumulations de neige soufflée des derniers jours peuvent déjà être déclenchées par un seul amateur de sports d'hiver. Les endroits dangereux se situent surtout au-dessus de la limite de la forêt. Le long de la frontière française ces endroits dangereux sont plus fréquents.\nDes avalanches peuvent se déclencher dans la neige ancienne et surtout dans les régions bien enneigées atteindre une grande taille de manière isolée.\n\nAvec le réchauffement diurne et le rayonnement solaire la probabilité de déclenchement d'avalanches humides et mouillées augmente progressivement surtout sur les pentes très raides au soleil en dessous d'environ 2300 m.\nSur les pentes très raides herbeuses et aussi au pied des parois rocheuses: Des avalanches de glissement et coulées humides de petite et moyenne taille sont possibles avec l'humidification."
+      "highlights": "Neige soufflée au-dessus de la limite de la forêt.",
+      "comment": "Les accumulations de neige soufflée des derniers jours peuvent déjà être déclenchées par un seul amateur de sports d'hiver. Les endroits dangereux se situent surtout au-dessus de la limite de la forêt. Le long de la frontière française ces endroits dangereux sont plus fréquents.\nDes avalanches peuvent se déclencher dans la neige ancienne et surtout dans les régions bien enneigées atteindre une taille moyenne.\n\nSeulement des avalanches humides et mouillées isolées de petite taille sont possibles avec le refroidissement."
      },
      "snowpackStructure": {
-      "comment": "Le vent du nord a transporté intensivement la neige fraîche et la neige ancienne. Les différentes accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne. Avec les températures douces les accumulations de neige soufflée se stabilisent dans les prochains jours.\nDans le manteau neigeux des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\n\nLa surface de la neige se ramollit en cours de journée."
+      "comment": "Le vent du nord a transporté intensivement la neige fraîche et la neige ancienne. Avec les températures douces les accumulations de neige soufflée se sont stabilisées dans les deux derniers jours. Avec les fortes variations de température et le vent fort à tempétueux, une croûte de surface s'est formée. Ceci surtout sur les pentes raides ensoleillées comme à basse et moyenne altitude.\nLa chaleur a entraîné en dessous d'environ 2400 m généralement un tassement croissant du manteau neigeux.\nDans le manteau neigeux des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\n\nSurtout au-dessus de la limite de la forêt on trouve suivant l'influence du vent des hauteurs de neiges très différentes. Surtout dans les Préalpes il n'y a que peu de neige."
      },
      "tendency": [
       {
-       "highlights": "Il fait exceptionnellement chaud. Avec le réchauffement diurne et le rayonnement solaire la probabilité de déclenchement d'avalanches humides et mouillées augmente progressivement surtout sur les pentes au soleil."
+       "highlights": "Le danger d'avalanches subsiste."
       }
      ],
      "regions": {

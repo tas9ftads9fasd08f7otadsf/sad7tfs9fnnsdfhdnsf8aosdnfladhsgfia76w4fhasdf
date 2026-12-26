@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "NO-3012",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-475231",
-   "publicationTime": "2026-12-25T14:43:59Z",
+   "bulletinID": "nve-475339",
+   "publicationTime": "2026-12-26T14:39:32Z",
    "validTime": {
     "startTime": "2026-12-26T23:00:00Z",
     "endTime": "2026-12-27T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Nysnø og vind gir økt skredfare. Vær forsiktig i leområder med fersk fokksnø.",
+   "highlights": "Nysnø og vind gir transport av snø inn i leområder. Det kan være lett for en skiløper å løse ut skred på steder med fersk fokksnø.",
    "regions": [
     {
      "regionID": "NO-3012",
@@ -119,6 +119,64 @@
    "dangerRatings": [
     {
      "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Nysnø og vind gir transport av snø inn i leområder. I heng med fersk fokksnø kan det være lett å løse ut skred. Skredfaren er størst på de stedene det er sammenhengende snø fra før, og der det kommer mest nysnø og vind."
+   },
+   "snowpackStructure": {
+    "comment": "Det er lite eller ingen snø i lavlandet, særlig ut mot kysten. I indre deler av regionen og høyere i terrenget er det generelt mer snø og skiføre. Vedvarende vind fra sørlige retninger har ført til at snøen i fjellet har samlet seg i nordvendte leområder og i forsenkninger i terrenget. Fredag og lørdag har det kommet noe nedbør som snø til fjells og regn i lavlandet.\n\nOver 700 moh finnes det trolig et svakt lag i forbindelse med skarelag. Det kan ikke utelukkes at det er mulig å løse ut skred på dette der det er flak over laget. Det er få observasjoner fra høyfjellet den siste tiden, så det er usikkerhet rundt laget."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Fresh snow and wind are transporting snow into lee areas. It may be easy for a skier to trigger avalanches in areas with fresh wind slabs.",
+     "avalancheActivity": {
+      "comment": "Nysnø og vind gir transport av snø inn i leområder. I heng med fersk fokksnø kan det være lett å løse ut skred. Skredfaren er størst på de stedene det er sammenhengende snø fra før, og der det kommer mest nysnø og vind."
+     },
+     "snowpackStructure": {
+      "comment": "Det er lite eller ingen snø i lavlandet, særlig ut mot kysten. I indre deler av regionen og høyere i terrenget er det generelt mer snø og skiføre. Vedvarende vind fra sørlige retninger har ført til at snøen i fjellet har samlet seg i nordvendte leområder og i forsenkninger i terrenget. Fredag og lørdag har det kommet noe nedbør som snø til fjells og regn i lavlandet.\n\nOver 700 moh finnes det trolig et svakt lag i forbindelse med skarelag. Det kan ikke utelukkes at det er mulig å løse ut skred på dette der det er flak over laget. Det er få observasjoner fra høyfjellet den siste tiden, så det er usikkerhet rundt laget."
+     },
+     "regions": {
+      "NO-3012": "Sør-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475343",
+   "publicationTime": "2026-12-26T14:39:32Z",
+   "validTime": {
+    "startTime": "2026-12-27T23:00:00Z",
+    "endTime": "2026-12-28T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Kraftig vind og nysnø gir økt skredfare. Unngå leområder der det samler seg fersk fokksnø.",
+   "regions": [
+    {
+     "regionID": "NO-3012",
+     "name": "Sør-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "New snow and wind are increasing the avalanche danger. Be cautious in lee areas with fresh wind slabs.",
+     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
      "regions": {
       "NO-3012": "Sør-Troms"
      }

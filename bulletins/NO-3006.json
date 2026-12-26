@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "NO-3006",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-475252",
-   "publicationTime": "2026-12-25T14:43:58Z",
+   "bulletinID": "nve-475296",
+   "publicationTime": "2026-12-26T14:39:32Z",
    "validTime": {
     "startTime": "2026-12-26T23:00:00Z",
     "endTime": "2026-12-27T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Generelt stabile forhold, men enkelte steder kan små flakskred løses ut der dagens snøfall er nok til å danne ferske fokksnøflak.",
+   "highlights": "Vær forsiktig i leområder som samler fokksnø. Husk at også små skred kan få store konsekvenser pga. oppstikkende stein.",
    "regions": [
     {
      "regionID": "NO-3006",
@@ -119,6 +119,64 @@
    "dangerRatings": [
     {
      "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "I leområder kan litt nysnø og kraftig vind danne ferske, ustabile fokksnøflak. Begrensede nysnømengder og lite tilgjengelig snø for vindtransport gjør at eventuelle skred stort sett ventes å være små."
+   },
+   "snowpackStructure": {
+    "comment": "Det er lite snø og generelt usammenhengende snødekke, særlig langs kysten. Noe mer snø i indre strøk og i lesider og forsenkninger mot nord og vest. Snødekket er generelt hardt og påvirket av sterk vind fra sør den siste tiden.\n\nKaldt og klart vær den siste tiden har trolig gitt utvikling av kantkorn i snødekket. Dette er ikke et skredproblem før det kommer nedbør av betydning."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in areas with fresh wind deposited snow. Keep in mind that even small avalanches can have consequences if you fall into rocky terrain.",
+     "avalancheActivity": {
+      "comment": "I leområder kan litt nysnø og kraftig vind danne ferske, ustabile fokksnøflak. Begrensede nysnømengder og lite tilgjengelig snø for vindtransport gjør at eventuelle skred stort sett ventes å være små."
+     },
+     "snowpackStructure": {
+      "comment": "Det er lite snø og generelt usammenhengende snødekke, særlig langs kysten. Noe mer snø i indre strøk og i lesider og forsenkninger mot nord og vest. Snødekket er generelt hardt og påvirket av sterk vind fra sør den siste tiden.\n\nKaldt og klart vær den siste tiden har trolig gitt utvikling av kantkorn i snødekket. Dette er ikke et skredproblem før det kommer nedbør av betydning."
+     },
+     "regions": {
+      "NO-3006": "Finnmarkskysten"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475335",
+   "publicationTime": "2026-12-26T14:39:32Z",
+   "validTime": {
+    "startTime": "2026-12-27T23:00:00Z",
+    "endTime": "2026-12-28T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Kraftig vind og litt nysnø kan danne ustabile fokksnøflak i leområder. Unngå områder med fersk fokksnø. Det er stor usikkerhet knyttet til nedbørsmengdene.",
+   "regions": [
+    {
+     "regionID": "NO-3006",
+     "name": "Finnmarkskysten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Generally stable conditons, but there may be pockets of unstable windslabs in those parts of the region which receive the most snowfall today.",
+     "highlights": "Strong winds and some fresh snow may form unstable wind slabs in lee areas. Avoid areas with fresh wind slabs. Forecast snowfall amounts remain highly uncertain.",
      "regions": {
       "NO-3006": "Finnmarkskysten"
      }

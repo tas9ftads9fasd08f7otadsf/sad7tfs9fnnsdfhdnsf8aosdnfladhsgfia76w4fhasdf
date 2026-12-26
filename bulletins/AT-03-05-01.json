@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "AT-03-05-01",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "e07404f3-bc62-4217-8abb-6212e68782ee",
+   "bulletinID": "67937c03-42fc-48b6-854a-f2a696ddfd0a",
    "lang": "de",
-   "publicationTime": "2026-12-25T16:00:00Z",
+   "publicationTime": "2026-12-26T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T16:00:00Z",
-    "endTime": "2026-12-26T16:00:00Z"
+    "startTime": "2026-12-26T16:00:00Z",
+    "endTime": "2026-12-27T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -65,42 +65,12 @@
    "dangerRatings": [
     {
      "mainValue": "low",
-     "elevation": {
-      "upperBound": "1200"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "1200"
-     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
-     "aspects": [
-      "SE",
-      "SW",
-      "E",
-      "NE",
-      "S"
-     ],
-     "elevation": {
-      "lowerBound": "1200"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "wet_snow",
+     "problemType": "gliding_snow",
      "aspects": [
       "N",
       "NW",
@@ -115,34 +85,34 @@
      "dangerRatingValue": "low",
      "customData": {
       "ALBINA": {
-       "avalancheType": "loose"
+       "avalancheType": "glide"
       }
      }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-26T16:00:00Z",
-      "endTime": "2026-12-27T16:00:00Z"
+      "startTime": "2026-12-27T16:00:00Z",
+      "endTime": "2026-12-28T16:00:00Z"
      },
-     "highlights": "Der Sonntag beginnt sonnig, schon am Nachmittag trifft aber eine Kaltfront ein, die spürbare Abkühlung, etwas Niederschlag und kräftigen Wind bringt. Die Lawinengefahr nimmt etwas ab."
+     "highlights": "Am Montag fallen bei kräftigem Nordwestwind nur wenige Zentimeter Neuschnee. Die Lawinengefahr bleibt gering."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Stürmischer Wind und mäßige Lawinengefahr durch frischen Triebschnee!",
-    "comment": "Die Lawinengefahr ist oberhalb von 1200 m mäßig. Hier können frische Triebschneeansammlungen durch einzelne Tourengeher als kleine bis mittelgroße Schneebrettlawinen ausgelöst werden. Zusätzlich sind durch Regeneintrag in allen Expositionen spontane Nass- oder Gleitschneelawinen möglich."
+    "highlights": "Geringe Lawinengefahr – nasse Rutsche aus steilem Gelände möglich!",
+    "comment": "Die Lawinengefahr ist gering. Am Vormittag sind aus sehr steilen Grashängen höherer Lagen vereinzelt kleine, spontane Nass- und Gleitschneerutsche möglich. In kammnahen Rinnen können einzelne Wintersportler kleine Triebschneeansammlungen auslösen."
    },
    "snowpackStructure": {
-    "comment": "Das vergangene Niederschlagsereignis hat bis zu 25 cm Neuschnee gebracht, der durch starken Nordwestwind verfrachtet wurde und zu Triebschneeablagerungen geführt hat. In der Nacht auf Samstag können Erwärmung und Regeneintrag die Schneedecke teilweise destabilisieren."
+    "comment": "Der Neuschnee von Donnerstag und Freitag hat sich durch die milde Witterung gesetzt. Er ist feucht, in tieferen Lagen nass. Unterhalb von etwa 1000 m liegt vielerorts kaum noch Schnee."
    },
    "weatherForecast": {
-    "comment": "In der Nacht auf Samstag läßt der Niederschlag nach und die Schneefallgrenze steigt auf 1500 bis 2000 m. In den Ybbstaler Alpen kann es am Morgen noch bis 2000 m hinauf regnen. Der Stefanitag verläuft dann mild, aber recht trüb mit immer wieder Schnee- oder Regenschauern. In den östlichen und südlichen Berggruppen Niederösterreichs bleibt es großteils trocken. Der Wind dreht auf Nord, bleibt aber im Osten kräftig. Die Temperatur in 1500 m liegt zu Mittag bei etwa +2 Grad."
+    "comment": "Die Nacht ist sehr mild und klar. Der Sonntag beginnt sonnig, in den Niederungen hält sich zunächst Nebel. Am Vormittag zieht eine Kaltfront durch, danach wird es wolkig. Der Nordwestwind weht auf den Bergen kräftig bis stürmisch. Niederschlag fällt kaum. Die Temperatur in 1500 m sinkt bis zum Abend auf etwa -2 Grad, die Schneefallgrenze auf 600 bis 1000 m."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-26"
+     "mainDate": "2026-12-27"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -160,18 +130,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Gale-force winds and a moderate risk of avalanches due to fresh drift snow!",
-      "comment": "The avalanche risk is moderate above 1,200 metres. Here, fresh drifts of snow can be triggered by individual ski tourers, resulting in small to medium-sized snow slab avalanches. In addition, spontaneous wet or slush avalanches are possible on all aspects due to rainfall."
+      "highlights": "Low avalanche risk – wet slides from steep terrain are possible!",
+      "comment": "The avalanche risk is low. During the morning, isolated small, spontaneous wet snow and snow slide avalanches are possible on very steep grassy slopes at higher altitudes. In gullies close to ridges, individual winter sports enthusiasts may trigger small accumulations of drift snow."
      },
      "snowpackStructure": {
-      "comment": "The recent snowfall brought up to 25 cm of fresh snow, which was blown about by a strong north-westerly wind, leading to drifts. Overnight on Saturday, rising temperatures and rain may cause the snowpack to become partially destabilised."
+      "comment": "The fresh snow that fell on Thursday and Friday has settled due to the mild weather. It is damp, and wet at lower altitudes. Below around 1,000 metres, there is hardly any snow left in many places."
      },
      "weatherForecast": {
-      "comment": "During the night leading into Saturday, the precipitation will ease off and the snow line will rise to between 1,500 and 2,000 metres. In the Ybbstal Alps, rain may still fall up to 2,000 metres in the morning. St Stephen’s Day will then be mild but rather overcast, with frequent snow or rain showers. In the eastern and southern mountain ranges of Lower Austria, it will remain largely dry. The wind will veer north, but will remain strong in the east. The temperature at 1,500 metres will be around +2 degrees at midday."
+      "comment": "The night is very mild and clear. Sunday starts off sunny, with fog lingering in the lowlands at first. A cold front will pass through in the morning, after which it will become cloudy. The north-westerly wind will be strong to gale-force in the mountains. There will be hardly any precipitation. The temperature at 1,500 metres will drop to around -2 degrees by the evening, with the snow line at 600 to 1,000 metres."
      },
      "tendency": [
       {
-       "highlights": "Sunday will start off sunny, but a cold front will arrive as early as the afternoon, bringing a noticeable drop in temperature, some rain and strong winds. The avalanche risk will decrease slightly."
+       "highlights": "On Monday, only a few centimetres of fresh snow will fall, accompanied by a strong north-westerly wind. The risk of avalanches remains low."
       }
      ],
      "regions": {

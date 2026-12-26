@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-25T23:12:59Z",
+ "generatedAt": "2026-12-26T17:39:18Z",
  "region": "NO-3016",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,11 +102,69 @@
    }
   },
   {
-   "bulletinID": "nve-475238",
-   "publicationTime": "2026-12-25T14:44:00Z",
+   "bulletinID": "nve-475305",
+   "publicationTime": "2026-12-26T14:39:32Z",
    "validTime": {
     "startTime": "2026-12-26T23:00:00Z",
     "endTime": "2026-12-27T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vind og nysnø gir økt skredfare. I leområder som samler snø kan skred løsne av seg selv.",
+   "regions": [
+    {
+     "regionID": "NO-3016",
+     "name": "Salten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det er en god del løs snø i terrenget som sammen med nysnø og vind vil gi snøtransport inn i leområder. Der det samles mye snø kan skred løsne av seg selv. På grunn av dreiende vindretning kan skredproblemet finnes i flere himmelretninger.\n\nDersom fokksnøen legger seg over områder med svake lag av kantkorn kan flakene være ustabile lenger."
+   },
+   "snowpackStructure": {
+    "comment": "Langs kysten og i lavlandet er det lite snø etter flere runder med mildvær den siste tiden. Over mildværsgrensen har det kommet nysnø, og i Fauske var det lørdag (26.12) mye tørr løs snø og fint skiføre over 500 moh.\n\nEtter perioder med klarvær i starten av uken kan det ha vært noe oppbyggende omvandling i overflaten.\n\nDet er tidligere observert vedvarende svake lag av kantkorn lenger ned i snødekket. Mildvær har tatt knekken på det i lavlandet, men over ca 700-800 moh er det få observasjoner. Laget kan derfor fortsatt være intakt her."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind and new snow are increasing the avalanche danger. Natural avalanches may release in lee areas where snow accumulates.",
+     "avalancheActivity": {
+      "comment": "Det er en god del løs snø i terrenget som sammen med nysnø og vind vil gi snøtransport inn i leområder. Der det samles mye snø kan skred løsne av seg selv. På grunn av dreiende vindretning kan skredproblemet finnes i flere himmelretninger.\n\nDersom fokksnøen legger seg over områder med svake lag av kantkorn kan flakene være ustabile lenger."
+     },
+     "snowpackStructure": {
+      "comment": "Langs kysten og i lavlandet er det lite snø etter flere runder med mildvær den siste tiden. Over mildværsgrensen har det kommet nysnø, og i Fauske var det lørdag (26.12) mye tørr løs snø og fint skiføre over 500 moh.\n\nEtter perioder med klarvær i starten av uken kan det ha vært noe oppbyggende omvandling i overflaten.\n\nDet er tidligere observert vedvarende svake lag av kantkorn lenger ned i snødekket. Mildvær har tatt knekken på det i lavlandet, men over ca 700-800 moh er det få observasjoner. Laget kan derfor fortsatt være intakt her."
+     },
+     "regions": {
+      "NO-3016": "Salten"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475349",
+   "publicationTime": "2026-12-26T14:39:32Z",
+   "validTime": {
+    "startTime": "2026-12-27T23:00:00Z",
+    "endTime": "2026-12-28T22:59:59Z"
    },
    "unscheduled": false,
    "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med fersk fokksnø.",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Locally unstable conditions. A skier or a snow mobile may trigger avalanches in the fresh wind slabs.",
+     "highlights": "Locally unstable conditions. Be cautious of lee areas with fresh wind slabs, particularly in proximity to terrain traps.",
      "regions": {
       "NO-3016": "Salten"
      }
