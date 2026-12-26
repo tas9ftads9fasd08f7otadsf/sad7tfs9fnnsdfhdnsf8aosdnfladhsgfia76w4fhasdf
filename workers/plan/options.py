@@ -20,6 +20,7 @@ MOUNTAINS = "mountains"
 
 sys.path.insert(0, os.path.join(_WORKERS, "lib"))
 import map_settings  # noqa: E402
+import region_rocks  # noqa: E402
 from cell import terrain_zoom_for, tile_m_per_px  # noqa: E402
 
 SETTINGS_NAME = map_settings.NAME
@@ -162,6 +163,8 @@ NONE = "none"
 
 # rocks have one more source that reads no DEM: polygons from hillshading
 ROCK_FROM_SHADING = "shading"
+# a country's rocks, joined from what its regions published; never set by hand
+ROCK_FROM_REGIONS = "regions"
 
 # the only model with a 2 m form for a whole region
 ADVANCED_SOURCE = "dmr5"
@@ -271,9 +274,13 @@ def resolve(settings, regions, region="", mountain=""):
     return values, origin
 
 
-def children(regions, region):
-    """The regions cut from `region`, which carry the layers too large for it."""
-    return sorted(k for k, r in regions.items() if region and (r.get("osmfr") or {}).get("parent") == region)
+def rocks_of_regions(path, regions, region):
+    """The regions of `region` without published rocks, by the catalog at `path`."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return region_rocks.published(json.load(f), regions, region)[1]
+    except (OSError, ValueError):
+        return region_rocks.children(regions, region)
 
 
 def skip_text(region, key, kids):
@@ -372,6 +379,7 @@ def main():
     ap.add_argument(
         "--contour-source", default="", help="height source for contours, or `none` (empty = the settings')"
     )
+    ap.add_argument("--maps", default=region_rocks.CATALOG, help="the catalog the regions' rocks are looked up in")
     ap.add_argument("--rock-source", default="", help="rock source: a height model, `shading`, or `none`")
     ap.add_argument("--shading-source", default="", help="height source for hillshading and 3D terrain, or `none`")
     ap.add_argument("--test", default="false", help="quick test switch: true = compute only a square of `test_km2` km²")
@@ -476,11 +484,14 @@ def main():
         return 1
 
     # a square or a crop of the country is as small as a region
-    kids = [] if test_on or values["crop_bbox"].strip() else children(regions, args.region)
+    kids = [] if test_on or values["crop_bbox"].strip() else region_rocks.children(regions, args.region)
     skipped = []
+    lacking = []
     if kids and rock_src != NONE:
-        rock_src = NONE
-        skipped.append("rock_source")
+        lacking = rocks_of_regions(args.maps, regions, args.region)
+        rock_src = NONE if lacking else ROCK_FROM_REGIONS
+        if lacking:
+            skipped.append("rock_source")
 
     values["contour_source"] = contour_src
     values["rock_source"] = rock_src
@@ -692,6 +703,10 @@ def main():
         print(f"::warning::{text}" if args.summary else text)
 
     skips = [skip_text(args.region, k, kids) for k in skipped]
+    if lacking:
+        skips.append(f"The rocks of {args.region} wait for those of {', '.join(lacking)}, then they are joined.")
+    if rock_src == ROCK_FROM_REGIONS:
+        skips.append(f"The rocks of {args.region} are joined from its {len(kids)} regions.")
     for text in skips:
         print(f"::notice::{text}" if args.summary else text)
 

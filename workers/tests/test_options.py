@@ -97,15 +97,46 @@ class Options(unittest.TestCase):
             )
             self.assertEqual((v["contours"], v["terrain"], v["rock_dem"]), ("true", "true", "bev"), region)
 
-    def test_a_country_skips_what_its_regions_carry(self):
-        # 826 run 51974147212: 1446 rock chunks over the cap of 600, and the 2 m cut filled the disk
+    def catalog(self, region, without=()):
+        """A catalog where the regions of `region` have rocks, but those in `without`."""
+        rocks = {"download": "https://drive.google.com/uc?export=download&id=" + "a" * 25, "size": 9}
+        regions = OPTS.map_settings.regions()
+        entries = {
+            k: {"rock_source": "dmr5", "rock_slope": 50, "maps": {"rocks": rocks}}
+            for k in OPTS.region_rocks.children(regions, region)
+            if k not in without
+        }
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = os.path.join(folder.name, "maps.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({regions[region].get("country") or region: {"regions": entries}}, f)
+        return f"--maps={path}"
+
+    def test_a_country_joins_the_rocks_of_its_regions(self):
+        # 828 no height model is asked for: `rock_dem` stays empty
         for region, dem in (("slovensko", "dmr5"), ("cesko", "dmr5g"), ("rakusko", "bev")):
-            v, said = self.ok(f"--region={region}", **FROM_SETTINGS)
-            self.assertEqual((v["rocks"], v["rock_source"], v["rock_dem"]), ("false", "none", ""), region)
+            v, said = self.ok(f"--region={region}", self.catalog(region), **FROM_SETTINGS)
+            self.assertEqual((v["rocks"], v["rock_source"], v["rock_dem"]), ("true", "regions", ""), region)
             self.assertEqual(v["terrain_advanced"], "false", region)
             self.assertEqual((v["contour_source"], v["contours"], v["terrain"]), (dem, "true", "true"), region)
-            self.assertIn(f"Rocks aren't made for {region}", said)
+            self.assertIn(f"The rocks of {region} are joined from its", said)
+            self.assertNotIn("Rocks aren't made", said)
+
+    def test_a_country_waits_for_a_region_without_rocks(self):
+        # 826 run 51974147212: 1446 rock chunks over the cap of 600; 828 a hole would pass as no rock
+        for maps in (self.catalog("slovensko", ("zilinsky",)), "--maps=/nowhere/maps.json"):
+            v, said = self.ok("--region=slovensko", maps, **FROM_SETTINGS)
+            self.assertEqual((v["rocks"], v["rock_source"], v["rock_dem"]), ("false", "none", ""))
+            self.assertIn("Rocks aren't made for slovensko", said)
+            self.assertRegex(said, "wait for those of .*zilinsky, then they are joined")
             self.assertNotIn("::error::", said)
+
+    def test_a_country_without_rocks_joins_none(self):
+        # 828 `rock_source: none` turns them off for a country too
+        v, said = self.ok("--region=slovensko", self.catalog("slovensko"), **{**FROM_SETTINGS, "--rock-source": "none"})
+        self.assertEqual((v["rocks"], v["rock_source"]), ("false", "none"))
+        self.assertNotIn("joined", said)
 
     def test_a_region_of_a_country_keeps_both(self):
         # 826
@@ -124,13 +155,14 @@ class Options(unittest.TestCase):
         # 826 only what was really skipped is said, once each
         with tempfile.TemporaryDirectory() as folder:
             page = os.path.join(folder, "summary.md")
-            self.ok("--region=slovensko", f"--summary={page}", **FROM_SETTINGS)
+            lacking = self.catalog("slovensko", ("zilinsky",))
+            self.ok("--region=slovensko", lacking, f"--summary={page}", **FROM_SETTINGS)
             with open(page, encoding="utf-8") as f:
                 text = f.read()
             self.assertEqual(text.count("too large for one run"), 2)
             self.assertIn("its 8 regions have their own", text)
             page = os.path.join(folder, "austria.md")
-            self.ok("--region=rakusko", f"--summary={page}", **FROM_SETTINGS)
+            self.ok("--region=rakusko", self.catalog("rakusko", ("wien",)), f"--summary={page}", **FROM_SETTINGS)
             with open(page, encoding="utf-8") as f:
                 self.assertEqual(f.read().count("too large for one run"), 1)
 

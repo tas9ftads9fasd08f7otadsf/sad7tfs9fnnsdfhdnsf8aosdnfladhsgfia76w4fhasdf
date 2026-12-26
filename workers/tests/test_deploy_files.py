@@ -462,6 +462,18 @@ class FailedLayers(unittest.TestCase):
         self.assertEqual(self.failed("contours=success/true", "rocks=skipped/false"), set())
         self.assertEqual(self.failed("rocks=failure/true"), self.failed("rocks=skipped/true"))
 
+    def test_joined_rocks_neither_compute_nor_touch_a_cache(self):
+        # 828 the key says nothing of the regions' packages, so a stored join would never renew
+        flow = os.path.join(os.path.dirname(WORKERS), ".github", "workflows", "dem-layers.yml")
+        with open(flow, encoding="utf-8") as f:
+            job = f.read().split("\n  rocks:\n")[1].split("\n  terrain:\n")[0]
+        steps = {s.split("\n")[0]: s for s in job.split("\n      - name: ")[1:]}
+        for name in ("Rock cache (restore)", "Rock cache (save)", "Contours and rocks from the DEM"):
+            self.assertIn("inputs.opt_rock_source != 'regions'", steps[name].split("if:")[1].split("\n")[0], name)
+        join = steps["Rocks joined from the regions"]
+        self.assertIn("inputs.opt_rock_source == 'regions'", join)
+        self.assertIn("workers/contours-rocks/join-rocks.sh", join)
+
     def publish(self, results, fmt="zip"):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)

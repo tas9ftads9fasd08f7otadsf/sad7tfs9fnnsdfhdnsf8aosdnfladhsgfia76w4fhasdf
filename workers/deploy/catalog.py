@@ -347,6 +347,18 @@ def write_package(maps, kind, name, size, fid, fmt, at_ts=None, sha="", models=N
         entry["credits"] = credits
 
 
+def name_finer_heights(node):
+    """A country without the 2 m heights says that its regions bring them."""
+    maps = node.get("maps") or {}
+    regions = (node.get("regions") or {}).values()
+    if "terrain" not in maps or "terrain_advanced" in maps:
+        return
+    if any("terrain_advanced" in (r.get("maps") or {}) for r in regions if isinstance(r, dict)):
+        maps["terrain"]["detail"] = (
+            packages.package("terrain")["app_detail"] + "; the 2 m heights come with its regions"
+        )
+
+
 def link_id(record):
     """File id from `download`/`link` of one package record, or ""."""
     if not isinstance(record, dict):
@@ -626,6 +638,7 @@ def write_catalog(
                 maps, kind, name, size, fid, fmt, at_ts=data["_updated_ts"], sha=sha, models=region_models(man, reg)
             )
         tidy(maps, retired, live, {fid for _k, _n, _v, fid, _f, _s in uploaded})
+        name_finer_heights(node)
         stamp_ids(data, regions)
         return write(path, data, f"added package {only} to {'/'.join(cat)}")
     entry = {
@@ -737,6 +750,7 @@ def write_catalog(
     node.clear()
     node.update(entry)
     node.update(keep)
+    name_finer_heights(node)
     if mountain:
         name_mountain_countries(category, map_settings.mountain_countries())
     # every build, or a range waits for its own next one

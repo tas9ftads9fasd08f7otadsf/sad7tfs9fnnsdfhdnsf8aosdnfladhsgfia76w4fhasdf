@@ -80,7 +80,7 @@ on:
         required: true
         type: string
       opt_rock_source:
-        description: "Rock source – a model, or `shading`"
+        description: "Rock source – a model, `shading`, or `regions` (joined from them)"
         required: true
         type: string
       # empty for `shading` and `none` – then nobody touches a model
@@ -831,7 +831,7 @@ jobs:
         run: workers/lib/planetiler.sh
       - name: Rock cache (restore)
         id: contours-cache
-        if: ${{ inputs.opt_contours == 'true' && inputs.opt_rocks_rebuild != 'true' }}
+        if: ${{ inputs.opt_contours == 'true' && inputs.opt_rocks_rebuild != 'true' && inputs.opt_rock_source != 'regions' }}
         uses: ./.github/actions/cache-restore
         with:
           path: contours-out
@@ -859,7 +859,7 @@ jobs:
       # `opt_rocks_rebuild` stays here: the slope is to be read anew
       - name: Slope part cache (restore)
         id: slope-cache
-        if: ${{ inputs.opt_contours == 'true' && inputs.opt_rocks_rebuild != 'true' && steps.done.outputs.compute == 'true' }}
+        if: ${{ inputs.opt_contours == 'true' && inputs.opt_rocks_rebuild != 'true' && inputs.opt_rock_source != 'regions' && steps.done.outputs.compute == 'true' }}
         uses: ./.github/actions/cache-restore
         with:
           path: slope-chunks
@@ -867,8 +867,19 @@ jobs:
           restore-keys: |
             ${{ needs.keys.outputs.slope }}
 
+      # a country is too large to compute; its regions have published theirs
+      - name: Rocks joined from the regions
+        if: ${{ inputs.opt_rock_source == 'regions' }}
+        env:
+          REGION_KEY: ${{ inputs.region_key }}
+          GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
+          DRIVE_CLIENT: ${{ vars.DRIVE_CLIENT }}
+          DRIVE_SECRET: ${{ secrets.DRIVE_SECRET }}
+          DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+        run: workers/contours-rocks/join-rocks.sh
+
       - name: Contours and rocks from the DEM
-        if: ${{ inputs.opt_contours == 'true' && steps.done.outputs.compute == 'true' }}
+        if: ${{ inputs.opt_contours == 'true' && inputs.opt_rock_source != 'regions' && steps.done.outputs.compute == 'true' }}
         env:
           ONLY: rocks
           GH_TOKEN: ${{ github.token }}
@@ -913,7 +924,7 @@ jobs:
       # only a finished layer is saved: without `rocks.pmtiles` or with
       # `rock-failed.txt` a failure would pass as done under today's key
       - name: Rock cache (save)
-        if: ${{ always() && inputs.opt_contours == 'true' && steps.done.outputs.compute == 'true' && hashFiles('contours-out/rocks.pmtiles') != '' && hashFiles('contours-out/rock-failed.txt') == '' }}
+        if: ${{ always() && inputs.opt_contours == 'true' && inputs.opt_rock_source != 'regions' && steps.done.outputs.compute == 'true' && hashFiles('contours-out/rocks.pmtiles') != '' && hashFiles('contours-out/rock-failed.txt') == '' }}
         continue-on-error: true
         uses: ./.github/actions/cache-save
         with:
