@@ -79,6 +79,8 @@ const SKI_TRAILS = /^trail-ski(-icon|-mark|-label)?$/;
 const ALL_TRAILS = /^trail-/;
 /** Style zoom (Mapy's z16) from which the hiking map draws fences. */
 export const FENCE_MIN_Z = 15;
+/** A wall and its ticks: ticks without their line look like dirt on the forest. */
+const WALL = ["feature-wall", "feature-wall-teeth"];
 /** Style zooms, one below Mapy's, from which the default map names these. */
 export const CAVE_NAME_Z = 13;
 export const SPRING_NAME_Z = 14;
@@ -111,7 +113,7 @@ const ROCKS = /^rock-/;
 /** Zjazdovky a bežky z vlastných dlaždíc (workers/features/features.yml). */
 const PISTES = /^piste-/;
 /** Prekážky: múry, ploty, živé ploty, zábradlia. */
-const BARRIERS = /^feature-(wall|fence|hedge)$/;
+const BARRIERS = /^feature-(wall|wall-teeth|fence|fence-ticks|hedge)$/;
 /** Technická infraštruktúra: vedenia, potrubia, prieseky. */
 const INFRA = /^feature-(power|power-minor|pipeline|cutline)$/;
 
@@ -137,9 +139,9 @@ export const MAP_TYPES = [
       // na turistickej mape patria k tomu najužitočnejšiemu, takže ostávajú
       // tak, ako ich dáva štýl. Ploty naopak až celkom zblízka, inak by
       // z okrajov obcí bola šeď.
-      { match: { id: ["feature-wall", "feature-hedge"] }, minzoomFloor: 16 },
+      { match: { id: "feature-hedge" }, minzoomFloor: 16 },
       // Mapy draws fences from its z16, thin and dark enough to read on a town's ground
-      { match: { id: ["feature-fence", "feature-fence-ticks"] }, minzoomFloor: FENCE_MIN_Z },
+      { match: { id: ["feature-fence", "feature-fence-ticks", ...WALL] }, minzoomFloor: FENCE_MIN_Z },
       // a power line across open country isn't Mapy's overview
       { match: { id: INFRA }, minzoomFloor: 13 },
       // Chodníky sa objavia skôr než na základnej mape. Skaly tu pravidlo
@@ -276,7 +278,7 @@ export const MAP_TYPES = [
       { match: { id: PISTES }, visible: false },
       // Hradby, staré štôlne a haldy sú tu pamiatka, nie prekážka –
       // preto sú vidieť skôr než na ostatných mapách.
-      { match: { id: "feature-wall" }, minzoom: 13 },
+      { match: { id: WALL }, minzoom: 14 },
       { match: { id: "feature-landfill" }, minzoom: 10 },
       { match: { id: ["feature-fence", "feature-fence-ticks", "feature-hedge"] }, visible: false },
       { match: { id: INFRA }, visible: false },
