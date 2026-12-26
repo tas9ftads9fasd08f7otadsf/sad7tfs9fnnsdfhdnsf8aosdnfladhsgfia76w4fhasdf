@@ -116,7 +116,7 @@ class JoinRocks(unittest.TestCase):
         east = self.archive("e", {b: [square(0, 0, 9, 9)]}, top=14, lon=(18, 23))
         (tiles, _, top), got, header = self.join(west, east)
         self.assertEqual((tiles, top, set(got)), (2, 14, {a, b}))
-        self.assertEqual((header["max_zoom"], header["center_zoom"]), (14, 11))
+        self.assertEqual(header["max_zoom"], 14)
         self.assertEqual((header["min_lon_e7"], header["max_lon_e7"]), (16 * 10**7, 23 * 10**7))
 
     def test_an_unpacked_archive_is_packed(self):

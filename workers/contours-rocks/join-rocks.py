@@ -131,7 +131,6 @@ def join(paths, out):
             header[key] = pick(h[key] for h in headers)
         header["center_lon_e7"] = (header["min_lon_e7"] + header["max_lon_e7"]) // 2
         header["center_lat_e7"] = (header["min_lat_e7"] + header["max_lat_e7"]) // 2
-        header["center_zoom"] = min(h["min_zoom"] for h in headers)
         writer.finalize(header, readers[0].metadata())
     return tiles, seams, top
 
