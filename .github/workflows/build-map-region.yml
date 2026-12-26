@@ -877,6 +877,7 @@ jobs:
     needs: plan
     if: ${{ !cancelled() && needs.plan.outputs.opt_routing == 'true' }}
     uses: ./.github/workflows/navigation-region.yml
+    secrets: inherit                      # heights on Drive; `env` isn't inherited
     with:
       region_key: ${{ needs.plan.outputs.key }}
       region_name: ${{ needs.plan.outputs.name }}
