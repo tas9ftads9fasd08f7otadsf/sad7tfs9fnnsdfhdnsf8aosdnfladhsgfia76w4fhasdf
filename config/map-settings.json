@@ -665,6 +665,48 @@
           "ortofoto"
         ]
       },
+      "ofmozaika_sk_drive": {
+        "label": "Ortofotomozaika SR 20 cm, 2020–2022 (on Drive)",
+        "season": "summer",
+        "_comment": [
+          "The state's 2.5 × 2 km sheets in 20 km blocks, built by Data · LiDAR and aerial import to Drive",
+          "(`Slovakia · Ortofotomozaika → 20 cm grid`), read like `bev_dop`.",
+          "`zips` are the state's archives, a later one painted over an earlier. Put newer ones in together",
+          "with a new `drive` folder name: blocks already in the folder are not built again.",
+          "`pipeline` takes S-JTSK to web mercator by the state's own shift grid (EPSG:8364, 5 cm);",
+          "GDAL's choice without it is up to 1.6 m off. PROJ downloads the grid from cdn.proj.org."
+        ],
+        "drive": [
+          "Slovakia",
+          "Ortofotomozaika 2020-2022 20 cm"
+        ],
+        "zips": [
+          "https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/2_cyklus_2020-2022/Ortofoto_2020_zapad_jtsk_rgb_1.zip",
+          "https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/2_cyklus_2020-2022/Ortofoto_2020_zapad_jtsk_rgb_2.zip",
+          "https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/2_cyklus_2020-2022/Ortofoto_2021_stred_jtsk_rgb_1.zip",
+          "https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/2_cyklus_2020-2022/Ortofoto_2021_stred_jtsk_rgb_2.zip",
+          "https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/2_cyklus_2020-2022/orto_nova_farba_2022_vychod_rgb_1.zip",
+          "https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/2_cyklus_2020-2022/orto_nova_farba_2022_vychod_rgb_2.zip"
+        ],
+        "pipeline": [
+          "+proj=pipeline +step +inv +proj=krovak +lat_0=49.5 +lon_0=24.8333333333333",
+          "+alpha=30.2881397527778 +k=0.9999 +x_0=0 +y_0=0 +ellps=bessel",
+          "+step +inv +proj=hgridshift +grids=sk_gku_JTSK03_to_JTSK.tif",
+          "+step +proj=push +v_3 +step +proj=cart +ellps=bessel",
+          "+step +proj=helmert +x=485.021 +y=169.465 +z=483.839 +rx=-7.786342 +ry=-4.397554",
+          "+rz=-4.102655 +s=0 +convention=coordinate_frame",
+          "+step +inv +proj=cart +ellps=GRS80 +step +proj=pop +v_3",
+          "+step +proj=webmerc +lat_0=0 +lon_0=0 +x_0=0 +y_0=0 +ellps=WGS84"
+        ],
+        "minzoom": 8,
+        "maxzoom": 18,
+        "covers": [
+          "SK"
+        ],
+        "credits": [
+          "ortofoto"
+        ]
+      },
       "basemap_at": {
         "label": "basemap.at Orthofoto (Austria)",
         "season": "summer",

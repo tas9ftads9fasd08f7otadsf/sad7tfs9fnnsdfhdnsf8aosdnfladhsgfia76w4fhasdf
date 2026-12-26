@@ -121,6 +121,12 @@ for key, src in aerial.items():
         error(SETTINGS, f"Aerial source `{key}` needs a `url` or a `drive` path, one of them.")
     if drive and not (isinstance(drive, list) and all(isinstance(p, str) and p for p in drive)):
         error(SETTINGS, f"Aerial source `{key}` has `drive` {drive!r}, not a list of folder names.")
+    for field in ("zips", "pipeline"):
+        listed = src.get(field, [])
+        if not isinstance(listed, list) or not all(isinstance(v, str) and v for v in listed):
+            error(SETTINGS, f"Aerial source `{key}` has `{field}` {listed!r}, not a list of texts.")
+        elif listed and not drive:
+            error(SETTINGS, f"Aerial source `{key}` has `{field}`, which only a source on `drive` reads.")
     if not src.get("credits"):
         error(SETTINGS, f"Aerial source `{key}` names no `credits` – the photos' authors.")
     for c in src.get("credits") or []:

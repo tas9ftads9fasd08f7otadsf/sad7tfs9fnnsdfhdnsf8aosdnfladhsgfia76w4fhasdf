@@ -1810,6 +1810,7 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 | Switzerland · swisstopo swissALTI3D 0.5 m | ~43 600 dlaždíc 1 km (COG), z každej najnovší rok 2019–2026, EPSG:2056, voľne (© swisstopo), ~760 GB | `<koreň>/Switzerland/swissALTI3D 0.5 m/` | ≤ 40 GB, 16 prúdov, jeden runner |
 | Switzerland · swisstopo SWISSIMAGE → 20 cm grid | ~140 blokov 20 km (COG, JPEG, maska mimo dlaždíc) v 20 cm ako Rakúsko, z 20 cm prehľadu dlaždíc 10 cm, najnovší let 2017–2026, EPSG:2056, voľne (© swisstopo), ~375 GB | `<koreň snímok>/Switzerland/SWISSIMAGE 20 cm/` | 1 blok (~50 min) na runner, `parallel` naraz |
 | Italy · South Tyrol orthophoto 2023 → 20 cm grid | 37 blokov 20 km (COG, JPEG, maska mimo provincie), `BZ_ORTHO2023_20cm_E…_N….tif`, let 2023, EPSG:25832, otvorené dáta (CC0 na portáli, CC BY 4.0 v metadátach), ~60 GB | `<koreň snímok>/Italy/South Tyrol orthophoto 2023 20 cm/` | 1 blok (~40 min) na runner, `parallel` naraz |
+| Slovakia · Ortofotomozaika → 20 cm grid | 166 blokov 20 km (COG, JPEG, maska kde niet listu), `SK_ORTHO_20cm_W…_S….tif`, lety 2020 (západ), 2021 (stred) a 2022 (východ), EPSG:5514, zadarmo s uvedením „GKÚ Bratislava, NLC“, do ~450 GB | `<koreň snímok>/Slovakia/Ortofotomozaika 2020-2022 20 cm/` | 1 blok na runner, `parallel` naraz |
 | Switzerland · swisstopo swissALTI3D → 1 m grid | 34 buniek 50 km v EPSG:3035, `CH_ALTI3D_CRS3035RES50000mN…E….tif`, z 0,5 m, voľne (© swisstopo), ~120 GB | `<koreň>/Switzerland/swissALTI3D 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | France mountains · IGN LiDAR HD → 1 m grid | 91 buniek 50 km v EPSG:3035, `FR_LIDARHD_CRS3035RES50000mN…E….tif`, z 0,5 m, Licence Ouverte 2.0, do ~450 GB | `<koreň>/France/LiDAR HD 1 m grid/` | 1 bunka na runner, `parallel` naraz |
 | France mountains · IGN BD ORTHO → 20 cm grid | 297 blokov 20 km (COG, JPEG, maska za hranicou) v 20 cm, EPSG:2154, Licence Ouverte 2.0, ~0,9 TB | `<koreň snímok>/France/BD ORTHO 20 cm/` | 1 blok na runner, `parallel` naraz |
@@ -1823,6 +1824,13 @@ Z Česka len DMR 5G: DMR 4G je iba 5 m mriežka z tých istých bodov. Z Poľska
 z laserového skenovania (chyba výšky 0,1–0,2 m; listy z leteckých snímok majú
 0,5 m), z každého najnovšia verzia; zoznam dáva WFS skorowidz GUGiK, každý
 rok vlastná vrstva.
+
+Zo Slovenska štátna Ortofotomozaika zo šiestich ZIP-ov po 77–89 GB: číta sa ich
+obsah a potom len listy jedného bloku (HTTP Range), každý overený podľa CRC. ZIP-y sú
+v `sources.aerial.ofmozaika_sk_drive.zips` v `config/map-settings.json`; novší cyklus
+sa dá vymeniť tam, spolu s novým menom priečinka v `drive`, lebo hotové bloky sa
+znova nestavajú. S-JTSK sa prevádza štátnou mriežkou posunov (`pipeline`, 5 cm); čo by
+GDAL zvolil sám, je vedľa až o 1,6 m.
 
 Zo Švajčiarska najjemnejšie mriežky swisstopo zo STAC API (`data.geo.admin.ch`):
 swissALTI3D 0,5 m a SWISSIMAGE; každá dlaždica má položku za každý rok, berie sa

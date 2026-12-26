@@ -129,6 +129,11 @@ class AerialDrive(unittest.TestCase):
             drive.render({"drive": ["Austria"]}, BOX, 2, 3, cache, [(3, 2, 2)], None, aerial.tile_range)
         warp.assert_called_once()
 
+    def test_a_source_names_its_own_way_from_its_datum(self):
+        # 829 S-JTSK by PROJ's own choice put Slovak photos up to 1.6 m off; others warp as before
+        self.assertEqual(drive.conversion({"drive": ["Austria"]}), [])
+        self.assertEqual(drive.conversion({"pipeline": ["+proj=pipeline", "+step"]}), ["-ct", "+proj=pipeline +step"])
+
     def test_a_fresh_runner_has_no_cache_folder(self):
         # 738 karwendel-west crashed: mkdtemp beside aerial-cache/summer before aerial-cache existed
         cache = os.path.join(self.tmp, "aerial-cache", "summer")
@@ -215,6 +220,33 @@ class AerialOnDrive(unittest.TestCase):
         self.assertEqual((src["season"], src["covers"]), ("summer", ["IT"]))
         self.assertIn(src["credits"][0], settings["credits"])
 
+    def test_slovakias_photos_are_where_the_import_puts_them(self):
+        # 829 the import and the maps read one entry, and a missing shift grid stops the warp
+        with open(os.path.join(REPO, "config", "map-settings.json"), encoding="utf-8") as f:
+            settings = json.load(f)
+        src = settings["sources"]["aerial"]["ofmozaika_sk_drive"]
+        sources = worker("drive/sources.py", name="drive_sources")
+        found = next(s for s in sources.SOURCES if s.key == "slovakia-aerial")
+        self.assertEqual(src["drive"], [found.country, *found.path])
+        self.assertEqual((src["season"], src["covers"], src["credits"]), ("summer", ["SK"], ["ortofoto"]))
+        way = drive.conversion(src)[1]
+        self.assertIn("+grids=sk_gku_JTSK03_to_JTSK.tif +step", way)
+        self.assertTrue(way.startswith("+proj=pipeline") and "+proj=webmerc" in way)
+
+    @needs_cmd("cs2cs", "cct")
+    def test_slovakias_helmert_step_is_projs_own(self):
+        # 829 a sign turned in the settings would shift every photo by hundreds of metres
+        with open(os.path.join(REPO, "config", "map-settings.json"), encoding="utf-8") as f:
+            steps = json.load(f)["sources"]["aerial"]["ofmozaika_sk_drive"]["pipeline"]
+        way = " ".join(s for s in steps if "hgridshift" not in s).split()
+        point = "-443000 -1172000 0\n"
+        ours = subprocess.run(["cct", *way], input=point, capture_output=True, text=True, check=True).stdout.split()
+        theirs = subprocess.run(
+            ["cs2cs", "EPSG:8353", "EPSG:3857"], input=point, capture_output=True, text=True, check=True
+        ).stdout.split()
+        for a, b in zip(ours[:2], theirs[:2]):
+            self.assertAlmostEqual(float(a), float(b), delta=0.1)
+
 
 class SettingsLintDrive(unittest.TestCase):
     def lint(self, change):
@@ -242,6 +274,21 @@ class SettingsLintDrive(unittest.TestCase):
         self.assertIn("needs a `url` or a `drive` path", both.stdout)
         flat = self.lint(lambda s: s.update(drive="Austria/BEV DOP 20 cm"))
         self.assertIn("not a list of folder names", flat.stdout)
+
+    @needs("yaml")
+    def test_zips_and_a_pipeline_are_lists_of_a_drive_source(self):
+        # 829 a text instead of a list would be read letter by letter
+        self.assertEqual(self.lint(lambda s: s.update(zips=["https://x/a.zip"], pipeline=["+proj"])).returncode, 0)
+        for field in ("zips", "pipeline"):
+            with self.subTest(field):
+                self.assertIn("not a list of texts", self.lint(lambda s: s.update({field: "+proj"})).stdout)
+                self.assertIn("not a list of texts", self.lint(lambda s: s.update({field: [""]})).stdout)
+
+        def served(s):
+            s.pop("drive")
+            s.update(url="https://x/{z}/{x}/{y}.jpg", zips=["https://x/a.zip"])
+
+        self.assertIn("only a source on `drive` reads", self.lint(served).stdout)
 
 
 if __name__ == "__main__":

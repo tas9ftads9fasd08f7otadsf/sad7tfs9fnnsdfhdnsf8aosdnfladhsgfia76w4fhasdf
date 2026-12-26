@@ -169,6 +169,12 @@ def scratch(cache):
     return tempfile.TemporaryDirectory(dir=parent)
 
 
+def conversion(conf):
+    """gdalwarp's own way from the mosaics to web mercator, for a source whose datum PROJ guesses badly."""
+    steps = conf.get("pipeline")
+    return ["-ct", " ".join(steps)] if steps else []
+
+
 def warp(conf, bbox, maxzoom, cache, rings, tile_range, env=None):
     """The box at `maxzoom` warped from the mosaics on Drive, through the shim, into the cache."""
     serve = _load("drive_serve", os.path.join(_DRIVE, "serve.py"))
@@ -190,7 +196,8 @@ def warp(conf, bbox, maxzoom, cache, rings, tile_range, env=None):
         raise SystemExit(f"::error::Drive folder {fid} ({'/'.join(conf['drive'])}) holds no GeoTIFF.")
     log(f"{len(ids)} mosaics in {'/'.join(conf['drive'])}")
     base, _sizes, stats = serve.serve(ids, 0, creds=creds)
-    env = serve.gdal_env(env)
+    # the shift grid a pipeline names is downloaded by PROJ; other sources stay as PROJ has them
+    env = serve.gdal_env({**(env or {}), **({"PROJ_NETWORK": "ON"} if conf.get("pipeline") else {})})
     extents = extents_of(base, sorted(ids), env)
     names = pick(extents, bbox)
     points = [p for ring, hole in (rings or []) if not hole for p in ring] or [
@@ -210,7 +217,7 @@ def warp(conf, bbox, maxzoom, cache, rings, tile_range, env=None):
         out = os.path.join(tmp, "warp.mbtiles")
         run(
             [
-                "gdalwarp", "-q", "-multi", "-wo", "NUM_THREADS=ALL_CPUS", "-t_srs", "EPSG:3857",
+                "gdalwarp", "-q", "-multi", "-wo", "NUM_THREADS=ALL_CPUS", "-t_srs", "EPSG:3857", *conversion(conf),
                 "-te", *map(repr, grid(x0, y0, x1, y1, maxzoom)), "-tr", repr(res), repr(res),
                 "-r", "bilinear", "-of", "MBTiles", "-co", "TILE_FORMAT=JPEG", "-co", "QUALITY=85",
                 *(f"/vsicurl/{base}/{n}" for n in names), out,
