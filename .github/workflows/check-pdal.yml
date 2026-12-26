@@ -1,0 +1,47 @@
+name: Check · PDAL
+
+# the Czech grid's PDAL pipelines on made-up points; `tests.yml` has no PDAL
+
+on:
+  push:
+    paths:
+      - "workers/drive/czech.py"
+      - "workers/drive/raw.py"
+      - "workers/tests/pdal_czech.py"
+      - ".github/workflows/check-pdal.yml"
+  pull_request:
+    paths:
+      - "workers/drive/czech.py"
+      - "workers/drive/raw.py"
+      - "workers/tests/pdal_czech.py"
+      - ".github/workflows/check-pdal.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-pdal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  czech:
+    name: Czech grid
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      # as `lidar-aerial-drive.yml` installs it: Ubuntu 26.04 packages no PDAL
+      - name: Install PDAL
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mamba"
+          curl -fsSL --retry 4 https://micro.mamba.pm/api/micromamba/linux-64/latest \
+            | tar -xj -C "$RUNNER_TEMP/mamba" bin/micromamba
+          "$RUNNER_TEMP/mamba/bin/micromamba" create -y -q -r "$RUNNER_TEMP/mamba" \
+            -p "$RUNNER_TEMP/pdal" -c conda-forge pdal
+          sudo ln -sf "$RUNNER_TEMP/pdal/bin/pdal" /usr/local/bin/pdal
+          pdal --version | head -3
+      - name: Real pipelines on made-up points
+        run: python3 workers/tests/pdal_czech.py
