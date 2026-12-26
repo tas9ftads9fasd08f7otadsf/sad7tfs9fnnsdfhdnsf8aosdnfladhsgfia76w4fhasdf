@@ -213,6 +213,16 @@ def empty_tile(dst, lon, lat, dtype, nodata, px=EMPTY_PX):
     return True
 
 
+def warp_args(lon, lat, cell, how, predictor):
+    """gdalwarp cutting one 1° tile, its heights left as they are."""
+    west_south, east_north = (str(lon), str(lat)), (str(lon + 1), str(lat + 1))
+    cmd = ["gdalwarp", "-q", "-overwrite", "-t_srs", "EPSG:4326"]
+    # from heights over EGM2008 gdalwarp would go back to the ellipsoid, 42 m up
+    cmd += ["-novshift"]
+    cmd += ["-te", *west_south, *east_north, "-tr", *map(repr, cell), "-r", how]
+    return cmd + ["-co", "COMPRESS=DEFLATE", "-co", f"PREDICTOR={predictor}", "-co", "TILED=YES", "-multi"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="+", help="input rasters")
@@ -325,30 +335,7 @@ def main():
                 empty.append(name)
                 print(f"  ○ {name} (in the window, but the model doesn't reach it)")
             continue
-        cmd = [
-            "gdalwarp",
-            "-q",
-            "-overwrite",
-            "-t_srs",
-            "EPSG:4326",
-            "-te",
-            str(lon),
-            str(lat),
-            str(lon + 1),
-            str(lat + 1),
-            "-tr",
-            repr(dlon),
-            repr(dlat),
-            "-r",
-            "near" if same_grid else how,
-            "-co",
-            "COMPRESS=DEFLATE",
-            "-co",
-            f"PREDICTOR={predictor}",
-            "-co",
-            "TILED=YES",
-            "-multi",
-        ]
+        cmd = warp_args(lon, lat, (dlon, dlat), "near" if same_grid else how, predictor)
         if nodata is not None:
             cmd += ["-dstnodata", repr(nodata)]
         subprocess.run(cmd + [src, dst], check=True)
