@@ -77,6 +77,8 @@ const OTHER_TRAILS = /^trail-(hiking|bicycle|mtb|horse)(-icon|-mark|-label)?$/;
 const SKI_TRAILS = /^trail-ski(-icon|-mark|-label)?$/;
 /** Všetky značené trasy vrátane podkladu pod pásikmi. */
 const ALL_TRAILS = /^trail-/;
+/** Cycle and mountain bike routes, far denser near a town than the hiking ones. */
+const CYCLE_TRAILS = /^trail-(bicycle|mtb)/;
 /** Style zoom (Mapy's z16) from which the hiking map draws fences. */
 export const FENCE_MIN_Z = 15;
 /** A wall and its ticks: ticks without their line look like dirt on the forest. */
@@ -88,10 +90,12 @@ export const AIRPORT_NAME_Z = 12;
 export const AIRSTRIP_NAME_Z = 14;
 /** Past the deepest zoom any map draws: a class gated from here never shows. */
 const NEVER_Z = 25;
-/** Style zoom (Mapy's z12) where the default map adds paths, local trails and minor peaks. */
+/** Style zoom (Mapy's z12) where the default map adds paths, cycle routes and local trails. */
 export const OVERVIEW_DETAIL_Z = 11;
-/** Style zoom from which the default map draws marked trails and minor peaks. */
+/** Style zoom from which the default map draws marked hiking trails. */
 export const TRAILS_FROM_Z = 10.5;
+/** Zoom from which the default map names minor peaks: a filter reads a tile's whole zoom. */
+export const MINOR_PEAKS_FROM_Z = 10;
 /** Style zoom (Mapy's z11) from which the default map draws railways. */
 export const RAIL_MIN_Z = 10;
 /**
@@ -158,6 +162,7 @@ export const MAP_TYPES = [
       { match: { id: "road-footway" }, minzoom: 12 },
       // ABcm: even the long-distance routes alone covered the overview
       { match: { id: ALL_TRAILS }, minzoom: TRAILS_FROM_Z },
+      { match: { id: CYCLE_TRAILS }, minzoom: OVERVIEW_DETAIL_Z },
       // …ale značky nie: pásik má zmysel aj ako čiara z prehľadu, značka až
       // vtedy, keď je z nej vidieť, čo na nej je.
       { match: { id: TRAIL_MARKS }, minzoomFloor: MARK_MINZOOM },
@@ -181,7 +186,7 @@ export const MAP_TYPES = [
       // Vrcholy, chaty a studničky sú tu to hlavné.
       { match: { id: "poi-major" }, minzoom: 13 },
       { match: { id: "mountain-peak" }, minzoom: 9 },
-      { match: { id: "mountain-peak" }, rankFrom: { minzoom: TRAILS_FROM_Z, maxRank: 2 } },
+      { match: { id: "mountain-peak" }, rankFrom: { minzoom: MINOR_PEAKS_FROM_Z, maxRank: 2 } },
       { match: { id: POI_LAYERS }, classesFrom: { minzoom: TOWN_POI_Z, classes: TOWN_CLASSES } },
       // district borders and names, castles and fuel aren't on Mapy's overview
       { match: { id: TOPIC_LAYERS }, minzoomFloor: OVERVIEW_DETAIL_Z + 1 },

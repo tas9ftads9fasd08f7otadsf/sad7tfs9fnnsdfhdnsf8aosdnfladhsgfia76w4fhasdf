@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildStyle } from "../../poc/web/themes.js";
-import { OVERVIEW_DETAIL_Z, TRAILS_FROM_Z } from "../../poc/web/map-types.js";
+import { MAP_TYPES, OVERVIEW_DETAIL_Z, TRAILS_FROM_Z } from "../../poc/web/map-types.js";
 import { valueAtZoom } from "../../poc/web/layer-style.js";
 import { styleSpec, NEEDS_SPEC } from "./spec.mjs";
 
@@ -45,14 +45,37 @@ test("trails are drawn from z10.5, thin, the regional ones too, the local ones l
   assert.equal(opacity("local", TRAILS_FROM_Z), 0);
 });
 
-// 476 Mapy names only the main peaks from afar
-test("minor peaks wait for the detail zoom", { skip: !spec && NEEDS_SPEC }, () => {
+// 827 at z10.8 the cycle routes covered the forest above Bratislava
+test("cycle routes wait for the detail zoom, hiking ones do not", () => {
+  const cycle = style.layers.filter((l) => /^trail-(bicycle|mtb)/.test(l.id));
+  assert.ok(cycle.length >= 2);
+  for (const layer of cycle) assert.ok(layer.minzoom >= OVERVIEW_DETAIL_Z, layer.id);
+  assert.ok(byId("trail-hiking").minzoom < OVERVIEW_DETAIL_Z);
+});
+
+// 476 Mapy names only the main peaks from afar; 827 a gate at 10.5 opened at 11 only
+test("minor peaks wait for zoom 10", { skip: !spec && NEEDS_SPEC }, () => {
   const peak = (rank, zoom) => spec.featureFilter(byId("mountain-peak").filter)
-    .filter({ zoom }, { type: 1, properties: { class: "peak", rank, name: "x" } });
+    .filter({ zoom: Math.floor(zoom) }, { type: 1, properties: { class: "peak", rank, name: "x" } });
   assert.equal(peak(1, 9), true);
-  assert.equal(peak(4, 9), false);
-  assert.equal(peak(4, 10.4), false);
-  assert.equal(peak(4, TRAILS_FROM_Z), true);
+  assert.equal(peak(4, 9.9), false);
+  assert.equal(peak(4, 10.8), true);
+});
+
+// 827 MapLibre gives a filter the tile's whole zoom, so a gate at 10.5 opens at 11
+test("no filter waits for a part of a zoom", () => {
+  const parts = (e) => {
+    if (!Array.isArray(e)) return [];
+    const zoomed = (x) => Array.isArray(x) && x[0] === "zoom";
+    const own = !e.some(zoomed) ? []
+      : e[0] === "step" ? e.slice(3).filter((_, i) => i % 2 === 0)
+        : e.filter((x) => typeof x === "number");
+    return [...own.filter((x) => typeof x === "number" && !Number.isInteger(x)), ...e.flatMap(parts)];
+  };
+  assert.deepEqual(parts(["any", [">=", ["zoom"], 10.5]]), [10.5]);
+  for (const { id } of MAP_TYPES) {
+    for (const layer of styleOf(id).layers) assert.deepEqual(parts(layer.filter), [], `${id} ${layer.id}`);
+  }
 });
 
 // 476 paths, tracks, district borders and topic icons aren't on the overview
