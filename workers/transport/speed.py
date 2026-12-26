@@ -254,7 +254,8 @@ def town_sides(ways, towns, built_up):
             sides = {"forward": way["line"][i:], "backward": way["line"][: i + 1][::-1]}
             sides = {k: v for k, v in sides.items() if len(v) > 1}
             village = village_side(towns[ref], sides, built_up)
-            if village is not None:
+            # a sign at a way's end may point past it: the way that carries on says the side
+            if village in sides:
                 out[ref] = along(sides[village], SIGN_M)[1]
     return out
 
