@@ -42,6 +42,12 @@ definitions:
     - key: street
       value:
         tag_value: "addr:street"
+    # what the apps search and draw it by; `building=yes` says nothing of a hut
+    - key: subclass
+      value:
+        tag_value: tourism
+      include_when:
+        tourism: [alpine_hut, wilderness_hut, chalet, hotel, hostel, guest_house, motel, apartment]
     - key: amenity
     - key: shop
     - key: wikidata
@@ -210,6 +216,53 @@ examples:
           name: Bratislavský hrad
           name:de: Burg Pressburg
           area: 4800
+
+  # 805 a mountain hut is `building=yes` or `building=hotel` in OSM, only `tourism` says hut
+  - name: A mountain hut says so, whatever building it is
+    input:
+      source: osm
+      geometry: polygon
+      tags:
+        building: hotel
+        tourism: alpine_hut
+        name: Chata pod Rysmi
+        area_m2: "203"
+        addr:housenumber: "24096"
+    output:
+      - layer: building
+        geometry: polygon
+        min_zoom: 12
+        tags:
+          class: hotel
+          subclass: alpine_hut
+          name: Chata pod Rysmi
+          area: 203
+          housenumber: "24096"
+      - layer: building_name
+        geometry: point
+        min_zoom: 14
+        tags:
+          class: hotel
+          subclass: alpine_hut
+          name: Chata pod Rysmi
+          area: 203
+          housenumber: "24096"
+
+  - name: A museum or an information board is no lodging
+    input:
+      source: osm
+      geometry: polygon
+      tags:
+        building: "yes"
+        tourism: museum
+        area_m2: "96"
+    output:
+      - layer: building
+        geometry: polygon
+        min_zoom: 12
+        tags:
+          class: "yes"
+          area: 96
 
   - name: A building without a name is just an area
     input:
