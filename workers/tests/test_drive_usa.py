@@ -83,9 +83,33 @@ class Usa(unittest.TestCase):
         )
         self.assertEqual(len(pages.asked), 3)
 
-    def test_an_empty_answer_ends_the_pages(self):
-        # 788 a total larger than what comes doesn't loop forever
-        self.assertEqual(usa.products((0, 0, 1, 1), lambda url: json.dumps({"total": 9, "items": []})), [])
+    def test_an_empty_page_is_asked_for_again(self):
+        # 822 a busy server's empty or broken answer stopped a cell that has 81 tiles
+        items = [item("CO_A_2016", f"x4{i}y438", "2020-03-30") for i in range(3)]
+        for bad in ('{"total": 0, "items": []}', '{"total": 3, "items": []}', "", "<html>busy</html>"):
+            for at in (1, 2):
+                pages, asked, waits = Pages(items), [], []
+
+                def fetch(url, pages=pages, asked=asked, bad=bad, at=at):
+                    asked.append(url)
+                    return bad if len(asked) == at else pages(url)
+
+                self.assertEqual(len(usa.products((0, 0, 1, 1), fetch, waits.append)), 3, (bad, at))
+                self.assertEqual((len(asked), waits), (3, [2]))
+
+    def test_a_list_that_breaks_off_stops(self):
+        # 822 half a list would build and keep a cell with tiles missing; it doesn't loop either
+        items = [item("CO_A_2016", f"x4{i}y438", "2020-03-30") for i in range(3)]
+        pages, waits = Pages(items), []
+
+        def fetch(url):
+            return pages(url) if not pages.asked else '{"total": 0, "items": []}'
+
+        with self.assertRaisesRegex(SystemExit, "0 of 9"):
+            usa.products((0, 0, 1, 1), lambda url: json.dumps({"total": 9, "items": []}), waits.append)
+        self.assertEqual(len(waits), usa.TRIES - 1)
+        with self.assertRaisesRegex(SystemExit, "2 of 3"):
+            usa.products((0, 0, 1, 1), fetch, waits.append)
 
     def test_a_cell_paints_the_newest_project_last(self):
         # 788 every project's tiles are read over range, oldest first, into the cell's own crs
@@ -103,7 +127,7 @@ class Usa(unittest.TestCase):
     def test_a_cell_without_tiles_stops(self):
         # 788 a cell the list names but no tile reaches is an error, not an empty cell
         with self.assertRaisesRegex(SystemExit, "no 3DEP 1 m tile"):
-            usa.build_cell(CELL, "/tmp", Net(), Pages([]), lambda n, e, epsg, grid: (0, 0, 1, 1))
+            usa.build_cell(CELL, "/tmp", Net(), Pages([]), lambda n, e, epsg, grid: (0, 0, 1, 1), lambda s: None)
 
     def test_a_cell_of_another_grid_is_refused(self):
         # 788 a cell of the EPSG:3035 grid would be read from the wrong place
