@@ -1,5 +1,3 @@
-import contextlib
-import io
 import os
 import re
 import subprocess
@@ -58,7 +56,9 @@ class ReuseKeys(unittest.TestCase):
             self.assertIn("-egm2008", keys[name], name)
 
     def test_a_cut_out_and_another_model_keep_their_keys(self):
-        for given in ({"TERRAIN_CUTOUT": "true", "OPT_CONTOUR_SOURCE": "dmr5", "OPT_SHADING_SOURCE": "dmr5"},
-                      {"OPT_CONTOUR_SOURCE": "sonny", "OPT_SHADING_SOURCE": "sonny"}):
+        for given in (
+            {"TERRAIN_CUTOUT": "true", "OPT_CONTOUR_SOURCE": "dmr5", "OPT_SHADING_SOURCE": "dmr5"},
+            {"OPT_CONTOUR_SOURCE": "sonny", "OPT_SHADING_SOURCE": "sonny"},
+        ):
             keys = self.keys(**given)
             self.assertNotIn("-egm2008", keys["contours"] + keys["terrain"])

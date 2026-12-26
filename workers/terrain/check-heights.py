@@ -55,7 +55,8 @@ def tif_sample(files):
         for path in files:
             answer = subprocess.run(
                 ["gdallocationinfo", "-wgs84", "-valonly", path, str(point["lon"]), str(point["lat"])],
-                capture_output=True, text=True,
+                capture_output=True,
+                text=True,
             ).stdout.strip()
             # outside the file, or one of the nodata values
             if answer and -100 < float(answer) < 9000:

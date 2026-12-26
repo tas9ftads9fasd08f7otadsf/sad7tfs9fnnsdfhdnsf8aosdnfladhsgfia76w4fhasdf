@@ -14,6 +14,7 @@ Usage (stdin gets `name:size`, the output of `store.py --index`):
 
 Stdout gets the untrustworthy names (one a line); explanations go to stderr.
 """
+
 import argparse
 import importlib.util
 import os
@@ -27,8 +28,7 @@ _WORKERS = os.path.dirname(_HERE)
 
 def load(name, filename, where=_HERE):
     """A module with a dash in its name can't be imported – loaded by path."""
-    spec = importlib.util.spec_from_file_location(
-        name, os.path.join(where, filename))
+    spec = importlib.util.spec_from_file_location(name, os.path.join(where, filename))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -56,22 +56,36 @@ def suspects(index_lines, wanted):
 def download(store, names, where):
     """Download the suspect tiles into `where`. Returns those that came."""
     subprocess.run(
-        [sys.executable, os.path.join(_WORKERS, "drive", "store.py"), "--get",
-         "--store", store, "--dir", where, "--missing-ok",
-         "--name", " ".join(names)],
-        check=False, stdout=sys.stderr, stderr=sys.stderr)
+        [
+            sys.executable,
+            os.path.join(_WORKERS, "drive", "store.py"),
+            "--get",
+            "--store",
+            store,
+            "--dir",
+            where,
+            "--missing-ok",
+            "--name",
+            " ".join(names),
+        ],
+        check=False,
+        stdout=sys.stderr,
+        stderr=sys.stderr,
+    )
     return [m for m in names if os.path.exists(os.path.join(where, m))]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--store", required=True, help="the store to download from")
-    ap.add_argument("--names", default="",
-                    help="the tile names in question (space separated)")
-    ap.add_argument("--only-suspect", action="store_true",
-                    help="only print the suspiciously small ones (no GDAL, no "
-                         "download) – so the caller decides whether GDAL is "
-                         "worth installing")
+    ap.add_argument("--names", default="", help="the tile names in question (space separated)")
+    ap.add_argument(
+        "--only-suspect",
+        action="store_true",
+        help="only print the suspiciously small ones (no GDAL, no "
+        "download) – so the caller decides whether GDAL is "
+        "worth installing",
+    )
     args = ap.parse_args()
 
     wanted = set(args.names.split())
@@ -85,10 +99,12 @@ def main():
             print(name)
         return 0
 
-    print(f"Suspiciously small tiles in store {args.store} "
-          f"(≤ {tiles.EMPTY_MAX_BYTES // 1024} kB, not an elevation model but "
-          f"a \"we looked there\" record): {' '.join(small)}",
-          file=sys.stderr)
+    print(
+        f"Suspiciously small tiles in store {args.store} "
+        f"(≤ {tiles.EMPTY_MAX_BYTES // 1024} kB, not an elevation model but "
+        f'a "we looked there" record): {" ".join(small)}',
+        file=sys.stderr,
+    )
 
     with tempfile.TemporaryDirectory() as tmp:
         for name in download(args.store, small, tmp):
@@ -96,17 +112,20 @@ def main():
             stamp = coverage.empty_stamp(info) if info else None
             if stamp is None:
                 # small but no empty tile by its grid – `coverage.py` judges it by extent
-                print(f"  ? {name}: small, but not an empty tile – "
-                      f"leaving it to coverage.py", file=sys.stderr)
+                print(f"  ? {name}: small, but not an empty tile – leaving it to coverage.py", file=sys.stderr)
                 continue
             if stamp == tiles.EMPTY_CHECK:
-                print(f"  ✓ {name}: an empty tile with today's stamp "
-                      f"\"{stamp}\" – that degree needn't be read again",
-                      file=sys.stderr)
+                print(
+                    f"  ✓ {name}: an empty tile with today's stamp \"{stamp}\" – that degree needn't be read again",
+                    file=sys.stderr,
+                )
                 continue
-            print(f"  ✗ {name}: an empty tile from check "
-                  f"\"{stamp or 'v1 (unsigned)'}\", today it is "
-                  f"\"{tiles.EMPTY_CHECK}\" – it will be refilled", file=sys.stderr)
+            print(
+                f"  ✗ {name}: an empty tile from check "
+                f'"{stamp or "v1 (unsigned)"}", today it is '
+                f'"{tiles.EMPTY_CHECK}" – it will be refilled',
+                file=sys.stderr,
+            )
             print(name)
     return 0
 
