@@ -118,6 +118,21 @@ class Sheets(Zips):
         self.assertEqual(sk.cell_at(-387_500, -1_132_397.6), (-387_500, -1_134_000))
         self.assertEqual(sk.cell_at(-387_100, -1_132_000), (-387_500, -1_134_000))
 
+    def test_a_world_file_with_decimal_commas_is_read(self):
+        # 830 the 2017–2019 cycle writes `0,2500000000`, which stopped its listing
+        tfw = world(-385_000, -1_136_000, 0.25).decode().replace(".", ",")
+        self.assertEqual(sk.corner(tfw), (-385_000, -1_136_000))
+        found = self.listing({"A_0-0.tif": b"photo", "A_0-0.tfw": tfw.encode()})[1]
+        self.assertEqual(found[0].cell, (-385_000, -1_138_000))
+
+    def test_an_unpacked_world_file_has_decimal_points(self):
+        # 830 gdal is given the world file with points, whatever the zip wrote
+        tfw = world(-442_500, -1_160_000).decode().replace(".", ",").encode()
+        archives, found = self.listing({"A_0-0.tif": b"photo", "A_0-0.tfw": tfw})
+        path = sk.unpack(archives[0], found[0], self.work)
+        with open(path[: -len("tif")] + "tfw", "rb") as f:
+            self.assertNotIn(b",", f.read())
+
     def test_a_photo_without_a_place_stops(self):
         # 829 a photo that can't be placed would leave a hole nobody sees
         lone = {"ZILINA_0-0.tif": b"photo"}

@@ -71,7 +71,8 @@ def folder(source=SOURCE):
 
 def corner(tfw):
     """A sheet's west and north edge from its world file, which gives the first pixel's centre."""
-    a, _d, _b, e, x, y = (float(v) for v in tfw.split())
+    # the 2017–2019 cycle writes some with decimal commas
+    a, _d, _b, e, x, y = (float(v.replace(",", ".")) for v in tfw.split())
     return round(x - a / 2, 2), round(y - e / 2, 2)
 
 
@@ -182,7 +183,7 @@ def unpack(archive, sheet, into):
             continue
         if crc == sheet.tif["crc"]:
             with open(path[: -len("tif")] + "tfw", "wb") as f:
-                f.write(archive.head(sheet.tfw))
+                f.write(archive.head(sheet.tfw).replace(b",", b"."))
             return path
         print(f"  {sheet.name}: attempt {attempt} came broken", flush=True)
     raise SystemExit(f"::error::Sheet {sheet.name} came broken {TRIES} times from {archive.url}.")
