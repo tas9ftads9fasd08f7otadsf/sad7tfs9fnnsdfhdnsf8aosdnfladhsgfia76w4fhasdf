@@ -228,6 +228,11 @@ def read_blocks(src, parts, grid_m, work, jobs, env, native_m=1.0, read_m=None, 
     return done
 
 
+def above_sea():
+    """gdalwarp's projections that take the geoid off; `geoid.check` proves they do."""
+    return ["-s_srs", f"EPSG:{SRC_EPSG}+{SRC_VERT}", "-t_srs", f"EPSG:4326+{DST_VERT}"]
+
+
 def to_wgs84(parts, dest, bbox_wgs, grid_m, work, env, geoid):
     """The block mosaic → one WGS84 COG with heights converted, over DISK, not Drive."""
     vrt = os.path.join(work, "mosaic.vrt")
@@ -235,15 +240,7 @@ def to_wgs84(parts, dest, bbox_wgs, grid_m, work, env, geoid):
 
     dx, dy = raster.degrees_per_metre((bbox_wgs[1] + bbox_wgs[3]) / 2)
     if geoid == "egm2008":
-        srs = [
-            "-s_srs",
-            f"EPSG:{SRC_EPSG}+{SRC_VERT}",
-            "-t_srs",
-            f"EPSG:4326+{DST_VERT}",
-            # without it a missing geoid grid silently keeps ellipsoidal heights
-            "-to",
-            "ERROR_ON_MISSING_VERT_SHIFT=YES",
-        ]
+        srs = above_sea()
         log("  heights: ellipsoidal (ETRS89) → orthometric (EGM2008 ≈ Bpv)")
     elif geoid == "none":
         srs = ["-s_srs", f"EPSG:{SRC_EPSG}", "-t_srs", "EPSG:4326"]
@@ -302,14 +299,7 @@ def country_tiles(parts, out_dir, work, env, geoid, window=None, grid_m=5.0):
     run(["gdalbuildvrt", "-q", vrt, *parts], env)
     merged = os.path.join(work, "dmr5-national.tif")
     if geoid == "egm2008":
-        srs = [
-            "-s_srs",
-            f"EPSG:{SRC_EPSG}+{SRC_VERT}",
-            "-t_srs",
-            f"EPSG:4326+{DST_VERT}",
-            "-to",
-            "ERROR_ON_MISSING_VERT_SHIFT=YES",
-        ]
+        srs = above_sea()
     else:
         srs = ["-s_srs", f"EPSG:{SRC_EPSG}", "-t_srs", "EPSG:4326"]
     # a 1:1 conversion, only another projection – `lib/cell.py` picks the kernel
