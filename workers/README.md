@@ -213,7 +213,8 @@ Mapa · úpravy štýlu          style-overrides.json z developer módu
   `.pmtiles` prežene cez
   [`workers/lib/clip-tiles.sh`](lib/clip-tiles.sh): **čiary a plochy sa na
   hranici odstrihnú** (100 m za ňou, aby susedné kraje na seba nadväzovali bez
-  škáry), **nič sa nezahodí celé**; body za tým okrajom sa vynechajú. Dlaždice
+  škáry; ukážka `…-demo` suseda nemá a končí presne na svojom štvorci), **nič sa
+  nezahodí celé**; body za tým okrajom sa vynechajú. Dlaždice
   celé vnútri kraja sa len skopírujú. Po oreze nesiaha v tom istom balíku nič
   ďalej než 100 m plus jeden dielik dlaždice (pod pixel na obrazovke). Štýl
   preto masku ani hranicu regiónu nenesie – tá v ňom bola celá inline a každé
