@@ -4,11 +4,28 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 from geo import hill, write_dem
 from load import needs_cmd, worker
 
 BBOX = (19.95, 49.15, 20.05, 49.25)
+
+
+class SlopeWarp(unittest.TestCase):
+    # 816 a geoid's own lean went into the slope of a model that names it
+    def test_the_warp_never_shifts_heights(self):
+        slope = worker("contours-rocks/slope-chunks.py")
+        failed = subprocess.CompletedProcess([], 1, "", "stop here")
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            unittest.mock.patch.object(slope.subprocess, "run", return_value=failed) as run,
+        ):
+            with self.assertRaises(RuntimeError):
+                slope.slope_chunk("dem.vrt", (0, 0, 0, 0, 10, 10), 5.0, os.path.join(tmp, "out.tif"), tmp)
+        cmd = run.call_args_list[0].args[0]
+        self.assertEqual(cmd[0], "gdalwarp")
+        self.assertIn("-novshift", cmd)
 
 
 @needs_cmd("gdaltransform", "gdalwarp", "gdaldem", "gdal_translate")

@@ -173,6 +173,8 @@ def warp_level(dem, path, minx, miny, maxx, maxy, width, height, resample):
             "-overwrite",
             "-t_srs",
             "EPSG:3857",
+            # heights over a geoid would go back to the ellipsoid, 42 m up
+            "-novshift",
             "-te",
             *map(repr, (minx, miny, maxx, maxy)),
             "-ts",
