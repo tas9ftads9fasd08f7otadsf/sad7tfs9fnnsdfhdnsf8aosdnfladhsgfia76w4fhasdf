@@ -47,12 +47,33 @@ SHORTCUT_MIME = "application/vnd.google-apps.shortcut"
 # big enough for request overhead, small enough to resume a cancelled run
 CHUNK = 16 * 1024 * 1024
 
+# the account's disk is full; only this answer means it
+DISK_FULL = "storageQuotaExceeded"
 # Drive's answers when an account may take no more today, or holds no more at all
-FULL_REASONS = ("userRateLimitExceeded", "uploadLimitExceeded", "dailyLimitExceeded", "storageQuotaExceeded")
+FULL_REASONS = ("userRateLimitExceeded", "uploadLimitExceeded", "dailyLimitExceeded", DISK_FULL)
+# also said for a day used up, so another account is tried after a short wait
+USER_LIMIT = "userRateLimitExceeded"
+USER_LIMIT_BUDGET = 90
 
 
 class AccountFull(RuntimeError):
     """The signed-in account may upload no more: its daily limit or its storage is used up."""
+
+
+class Limits:
+    """The waits of one upload for Drive's rate limits."""
+
+    def __init__(self):
+        self.shared, self.user = auth.LimitWait(), auth.LimitWait(USER_LIMIT_BUDGET)
+
+    def waited(self, status, headers, name):
+        """Whether the refusal was a rate limit that was waited for, so the request may be repeated."""
+        reason = drive.api_error(headers.get("_body") or b"")
+        if status in (403, 429) and reason == USER_LIMIT:
+            return self.user.again(name)
+        if (status == 403 and reason == "rateLimitExceeded") or (status == 429 and reason not in FULL_REASONS):
+            return self.shared.again(name)
+        return False
 
 
 # a starting estimate until measured; the script prints the measured MB/s
@@ -423,6 +444,7 @@ def _send_blocks(creds, size, name, open_session, tries, read):
     progress = Progress(size)
     sent = 0
     attempt = 0
+    limits = Limits()
     while sent < size:
         body = read(sent, min(UPLOAD_CHUNK, size - sent))
         end = sent + len(body) - 1
@@ -445,6 +467,8 @@ def _send_blocks(creds, size, name, open_session, tries, read):
             sent = _resume_from(headers, sent + len(body))
             progress.add(len(body), name)
             attempt = 0
+            continue
+        if limits.waited(status, headers, name):
             continue
         if status in (401, 403) and attempt < tries:
             # replace an expired token and try the same block again
@@ -491,10 +515,8 @@ def _upload_failure(status, headers, where):
     """The exception for a refused upload: `AccountFull` when another account could take it."""
     reason = drive.api_error(headers.get("_body") or b"")
     if status in (403, 429) and reason in FULL_REASONS:
-        return AccountFull(
-            f'Drive takes no more from this account ({reason}) for "{where}": its daily '
-            "upload limit (about 750 GB) is reached or its disk is full."
-        )
+        why = "its disk is full" if reason == DISK_FULL else "its upload limit for today (about 750 GB) is reached"
+        return AccountFull(f'Drive takes no more from this account ({reason}) for "{where}": {why}.')
     return RuntimeError(_upload_error(status, headers, where))
 
 
@@ -506,8 +528,7 @@ def _upload_error(status, headers, where):
     if status == 403:
         return (
             f"Drive refused the write ({reason or f'HTTP {status}'}) for "
-            f'"{where}". Most often the account\'s disk is full or the '
-            f"right is read-only."
+            f'"{where}". Most often the account may only read there.'
         )
     detail = f" ({reason})" if reason else ""
     return f"Drive returned HTTP {status} while uploading{detail}"
@@ -533,8 +554,9 @@ def _request(host, method, path, body, headers, timeout=300):
 def _post_session(creds, meta, size, method="POST", path=UPLOAD_PATH):
     """Open an upload session; returns the answer headers (with `Location`)."""
     # `POST` makes a new file, `PATCH` overwrites one; a 401 renews the token once
-    last = 4
-    for attempt in range(last + 1):
+    last, attempt, renewed = 4, 0, False
+    limits = Limits()
+    while True:
         status, head, _ = _request(
             auth.API_HOST,
             method,
@@ -550,15 +572,20 @@ def _post_session(creds, meta, size, method="POST", path=UPLOAD_PATH):
         )
         if status in (200, 201):
             return head
-        if status == 401 and attempt == 0:
+        if status == 401 and not renewed:
             creds.renew(None)
+            renewed = True
+            continue
+        if limits.waited(status, head, json.loads(meta).get("name", "the upload")):
+            # the wait may outlast the token
+            renewed = False
             continue
         if status in RETRY_STATUS and attempt < last:
             print(f"  (HTTP {status} opening the session) – trying again", flush=True)
-            time.sleep(min(2 ** (attempt + 1), 20))
+            attempt += 1
+            time.sleep(min(2**attempt, 20))
             continue
-        raise _upload_failure(status, head, "?")
-    raise RuntimeError("Drive didn't start the upload")
+        raise _upload_failure(status, head, json.loads(meta).get("name", "an existing file"))
 
 
 def _put_chunk(host, path, body, start, end, size, creds):

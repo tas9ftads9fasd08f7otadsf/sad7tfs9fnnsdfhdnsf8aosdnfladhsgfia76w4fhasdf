@@ -34,6 +34,10 @@ API_HOST = "www.googleapis.com"
 # multi-range parts fetched at once per process (measured best at 24; over ~32 Drive 403s)
 FETCH_WORKERS = 24
 
+# Drive's rate limit may last while an import writes: waits double to five minutes, half an hour in all
+LIMIT_WAITS = 13
+LIMIT_LONGEST = 300.0
+
 _FETCH = None
 _FETCH_LOCK = threading.Lock()
 
@@ -228,7 +232,7 @@ class Pool:
 
     def _slow_down(self, retry_after, n):
         """Drive's limit stops the whole Pool, not just the thread that hit it."""
-        wait = min(2.0**n, 60.0)
+        wait = min(2.0**n, LIMIT_LONGEST)
         try:
             wait = max(wait, float(retry_after))
         except (TypeError, ValueError):
@@ -256,7 +260,7 @@ class Pool:
         attempt = 0
         # redirects and token renewals aren't failures – they don't eat network retries
         extra, EXTRA_MAX = 0, 6
-        slow, SLOW_MAX = 0, 8
+        slow = 0
         renewed = False
         while attempt < tries:
             # a limit won't lift in twenty seconds: hitting it once a run is enough
@@ -340,7 +344,7 @@ class Pool:
                     raise RuntimeError(hard)
             # the limit has its own budget, or it uses up the network retries
             if status == 429 or reason in ("rateLimitExceeded", "userRateLimitExceeded"):
-                if slow < SLOW_MAX:
+                if slow < LIMIT_WAITS:
                     slow += 1
                     self._slow_down(hdrs.get("Retry-After"), slow)
                     continue

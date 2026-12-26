@@ -110,12 +110,33 @@ class RateLimit(unittest.TestCase):
         self.assertEqual(self.sleep.call_count, 2)
         self.assertGreater(sum(c.args[0] for c in self.sleep.call_args_list), 5)
 
-    def test_waits_pass_a_minute_then_give_up(self):
-        # 484
+    def waited(self):
+        return sum(c.args[0] for c in self.sleep.call_args_list)
+
+    def test_waits_half_an_hour_then_gives_up(self):
+        # 484 826 a refill died after 35 s while an import held the limit
         with self.assertRaises(api.AuthError) as err:
-            self.call([self.LIMIT] * (api.LIMIT_WAITS + 1))
+            self.call([self.LIMIT] * 100)
         self.assertIn("rateLimitExceeded", str(err.exception))
-        self.assertGreater(sum(c.args[0] for c in self.sleep.call_args_list), 60)
+        self.assertAlmostEqual(self.waited(), api.LIMIT_BUDGET, delta=1)
+        self.assertLessEqual(max(c.args[0] for c in self.sleep.call_args_list), 1.5 * api.LIMIT_LONGEST)
+
+    def test_a_token_that_ran_out_while_waiting_is_renewed(self):
+        # 826 half an hour of waiting may outlast the token
+        self.creds.renew = mock.Mock(return_value="t2")
+        self.assertEqual(self.call([self.LIMIT, (401, {}), (200, {"id": "x"})]), {"id": "x"})
+        self.creds.renew.assert_called_once()
+
+    def test_the_waits_double(self):
+        # 826 with no chance in them they are 4, 8, 16 s and on to the longest
+        with mock.patch.object(api.random, "uniform", lambda a, b: a), mock.patch("sys.stderr"):
+            wait = api.LimitWait()
+            while wait.again("x"):
+                pass
+        waits = [c.args[0] for c in self.sleep.call_args_list]
+        self.assertEqual(waits[:7], [4, 8, 16, 32, 64, 128, 256])
+        self.assertEqual(set(waits[7:-1]), {api.LIMIT_LONGEST})
+        self.assertEqual(sum(waits), api.LIMIT_BUDGET)
 
     def test_a_refusal_for_good_doesnt_wait(self):
         # 484
@@ -131,7 +152,7 @@ class RateLimit(unittest.TestCase):
     def test_a_read_gives_up_on_a_lasting_error(self):
         # 770 the error is still said when it doesn't pass
         with self.assertRaisesRegex(api.AuthError, "HTTP 500"):
-            self.call([(500, {})] * (api.LIMIT_WAITS + 1))
+            self.call([(500, {})] * (api.ERROR_WAITS + 1))
 
     def test_a_write_isnt_repeated_after_an_internal_error(self):
         # 770 the write may have gone through, and a second one would double the file

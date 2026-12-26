@@ -140,6 +140,20 @@ class PoolGet(unittest.TestCase):
             self.assertEqual(pool.get("F", "bytes=0-0", want=1, tries=1)[2], b"a")
         self.assertGreater(pool.cooldown, 0)
 
+    def test_the_rate_limit_is_waited_out_for_half_an_hour(self):
+        # 826 a refill reads and writes beside an import that holds the limit
+        pool = serve.Pool()
+        self.script += [Resp(429)] * (serve.LIMIT_WAITS + 2)
+        waits = []
+        with (
+            mock.patch.object(pool, "_wait_out"),
+            mock.patch.object(pool, "_slow_down", lambda after, n: waits.append(min(2.0**n, serve.LIMIT_LONGEST))),
+            self.assertRaisesRegex(RuntimeError, "429"),
+        ):
+            pool.get("F", "bytes=0-0", want=1, tries=1)
+        self.assertGreater(sum(waits), 25 * 60)
+        self.assertLess(sum(waits), 40 * 60)
+
     def test_network_errors_use_up_the_tries(self):
         self.script += [OSError("reset")] * 3
         with self.assertRaisesRegex(RuntimeError, "3 tries.*reset"):

@@ -166,6 +166,12 @@ ROCK_FROM_SHADING = "shading"
 # the only model with a 2 m form for a whole region
 ADVANCED_SOURCE = "dmr5"
 
+# a parent region's children carry these; computed for a whole country they outgrow a runner
+PARENT_SKIPS = {
+    "rock_source": "Rocks aren't",
+    "terrain_advanced": "The advanced height model (2 m) isn't",
+}
+
 # one choice instead of three checkboxes – the form holds ten inputs at most
 REBUILD = {
     "nothing": (),
@@ -263,6 +269,18 @@ def resolve(settings, regions, region="", mountain=""):
     if missing:
         raise SettingsError(f"{SETTINGS_NAME} `defaults` lacks {', '.join(missing)}.")
     return values, origin
+
+
+def children(regions, region):
+    """The regions cut from `region`, which carry the layers too large for it."""
+    return sorted(k for k, r in regions.items() if region and (r.get("osmfr") or {}).get("parent") == region)
+
+
+def skip_text(region, key, kids):
+    return (
+        f"{PARENT_SKIPS[key]} made for {region}: a whole country is too large for one run, "
+        f"its {len(kids)} regions have their own."
+    )
 
 
 def photo_gaps(settings, mountain, values):
@@ -457,6 +475,13 @@ def main():
     if contour_src is None or rock_src is None or shading_src is None:
         return 1
 
+    # a square or a crop of the country is as small as a region
+    kids = [] if test_on or values["crop_bbox"].strip() else children(regions, args.region)
+    skipped = []
+    if kids and rock_src != NONE:
+        rock_src = NONE
+        skipped.append("rock_source")
+
     values["contour_source"] = contour_src
     values["rock_source"] = rock_src
     values["shading_source"] = shading_src
@@ -525,6 +550,9 @@ def main():
     advanced = values["terrain_advanced"].strip().lower()
     if advanced == "auto":
         advanced = "true" if shading_src == ADVANCED_SOURCE and not args.mountain else "false"
+    if kids and advanced == "true":
+        advanced = "false"
+        skipped.append("terrain_advanced")
     values["terrain_advanced"] = advanced
     if not check_bool(values, "terrain_advanced", "the advanced height model"):
         return 1
@@ -648,6 +676,9 @@ def main():
     for k in changed:
         origin[k] = "command line"
 
+    for k in skipped:
+        origin[k] = "skipped for a country"
+
     def came_from(key):
         return origin.get(key, "worked out from the settings above")
 
@@ -660,8 +691,14 @@ def main():
         text = gap_text(args.mountain, season, source, known_photos[source]["covers"], missing)
         print(f"::warning::{text}" if args.summary else text)
 
+    skips = [skip_text(args.region, k, kids) for k in skipped]
+    for text in skips:
+        print(f"::notice::{text}" if args.summary else text)
+
     if args.summary:
         with open(args.summary, "a") as f:
+            for text in skips:
+                f.write(f"> [!NOTE]\n> {text}\n\n")
             for season, missing in gaps.items():
                 source = values[f"aerial_{season}"]
                 f.write(

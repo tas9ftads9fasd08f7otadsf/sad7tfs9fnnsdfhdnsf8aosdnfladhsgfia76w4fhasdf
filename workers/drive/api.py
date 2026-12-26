@@ -51,9 +51,31 @@ TRIOS = (
     ("DRIVE_CLIENT", "DRIVE_SECRET", "DRIVE_REFRESH"),
 )
 
-# the quota is per minute and a build's parallel jobs share it, so waits pass a minute
 LIMIT_REASONS = ("rateLimitExceeded", "userRateLimitExceeded")
-LIMIT_WAITS = 6
+# an import to Drive holds the limit for minutes, and a build waiting is cheaper than one lost
+LIMIT_BUDGET = 30 * 60
+LIMIT_LONGEST = 5 * 60
+# how often a read is repeated after a 5xx
+ERROR_WAITS = 6
+
+
+class LimitWait:
+    """Waits that double up to `LIMIT_LONGEST` until `budget` seconds are spent."""
+
+    def __init__(self, budget=LIMIT_BUDGET):
+        self.left, self.times = budget, 0
+
+    def again(self, what):
+        """Wait and return True, or False with nothing left to wait."""
+        if self.left <= 0:
+            return False
+        self.times += 1
+        # jitter, or jobs that met the limit together retry together
+        wait = min(min(2.0 ** (self.times + 1), LIMIT_LONGEST) * random.uniform(1.0, 1.5), self.left)
+        self.left -= wait
+        print(f"  Drive limit on {what} – waiting {wait:.0f} s", file=sys.stderr, flush=True)
+        time.sleep(wait)
+        return True
 
 
 class AuthError(RuntimeError):
@@ -150,15 +172,23 @@ def api_call(creds, method, path, body=None, ctype="application/json", ok=(200, 
         # the token may have expired just now – renew it once
         head["Authorization"] = "Bearer " + creds.renew(None)
         status, data = request_json(method, API_HOST, path, raw, head)
-    waits = 0
-    # only a read is repeated after a 5xx: a write may have gone through and would double the file
-    while (limited(status, data) or (method == "GET" and status >= 500)) and waits < LIMIT_WAITS:
-        waits += 1
-        # jitter, or jobs that met the limit together retry together
-        wait = min(2.0**waits, 60.0) * random.uniform(1.0, 1.5)
-        why = "limit" if limited(status, data) else f"answered {status}"
-        print(f"  Drive {why} on {path.split('?')[0]} – waiting {wait:.0f} s", file=sys.stderr, flush=True)
-        time.sleep(wait)
+    limit, errors, where = LimitWait(), 0, path.split("?")[0]
+    while True:
+        if limited(status, data):
+            if not limit.again(where):
+                break
+        # only a read is repeated after a 5xx: a write may have gone through and would double the file
+        elif method == "GET" and status >= 500 and errors < ERROR_WAITS:
+            errors += 1
+            wait = min(2.0**errors, 60.0) * random.uniform(1.0, 1.5)
+            print(f"  Drive answered {status} on {where} – waiting {wait:.0f} s", file=sys.stderr, flush=True)
+            time.sleep(wait)
+        elif status == 401 and limit.times:
+            # the wait may outlast the token
+            head["Authorization"] = "Bearer " + creds.renew(None)
+            limit.times = 0
+        else:
+            break
         status, data = request_json(method, API_HOST, path, raw, head)
     if status not in ok:
         raise AuthError(api_hint(status, data, creds, path))
