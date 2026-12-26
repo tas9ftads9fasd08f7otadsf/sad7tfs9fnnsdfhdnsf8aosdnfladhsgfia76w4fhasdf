@@ -247,7 +247,7 @@ def failing_workers(work):
 
 
 def rocks_side(work, stubs):
-    """Rocks from the hill, then the same with a failing computation in a copy of `work`."""
+    """Rocks from the hill, then the same with a failing computation, which ends `site.sh` red."""
     fail = os.path.join(work, "rocks-failed")
     os.makedirs(fail, exist_ok=True)
     for name in ("data", "dem", "stubs", "planetiler.jar", "config"):
@@ -279,7 +279,7 @@ def rocks_side(work, stubs):
                 f"{' (failing computation)' if where == fail else ''}",
                 flush=True,
             )
-            ok &= r.returncode == 0
+            ok &= (r.returncode == 0) != (where == fail and script == "site.sh")
             logs.append(r.stdout + r.stderr)
     return ok, "\n".join(logs)
 

@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from unittest import mock
 
 from geo import hill, write_dem
 from load import needs_cmd, worker
@@ -85,11 +86,19 @@ class Fetch(unittest.TestCase):
         self.assertEqual(r.returncode, 3, "dmr5 short of the area stops the build")
         self.assertIn("covers only", r.stdout)
 
-    def test_sonny_short_only_warns(self):
+    def test_sonny_short_of_the_region_stops_the_build(self):
+        # 819 only warned, and the terrain went out with a hole
         self.tile("dem-sonny", "N49E019.tif", (19, 49, 20, 50))
         r, _ = self.fetch()
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("::error::The Sonny mosaic covers only", r.stdout)
+
+    def test_a_region_may_say_how_much_its_model_covers(self):
+        # 819 a region partly at sea has less land than 95 %
+        self.tile("dem-sonny", "N49E019.tif", (19, 49, 20, 50))
+        with mock.patch.dict(os.environ, {"DEM_MIN_COVER_PCT": "40"}):
+            r, _ = self.fetch()
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("::warning::The Sonny mosaic covers only", r.stdout)
 
     def test_empty_store(self):
         self.assertEqual(self.fetch()[0].returncode, 1, "without Sonny there is nothing to fall back to")

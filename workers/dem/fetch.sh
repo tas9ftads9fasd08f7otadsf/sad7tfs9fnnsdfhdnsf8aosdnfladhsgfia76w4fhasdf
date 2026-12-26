@@ -108,13 +108,15 @@ if [ "$have" -lt "$WANT" ]; then
 fi
 echo "$SRC_LABEL: $have of $WANT tiles from store $SRC_STORE ✓"
 
+# a region partly at sea or without a model says so in map-settings.json (`dem_min_cover_pct`)
+MIN_COVER="${DEM_MIN_COVER_PCT:-$(python3 "$HERE/min-cover.py" "${REGION_KEY:-}")}"
 # does it cover the area? a file count can't tell: tiles with a few hundred metres
 # of data under a whole degree's name let gdal_contour through at 48 % of a region
 COV="$DIR/coverage.txt"
 set +e
 # `--data-pct`: a tile with the right extent but almost no heights is reported
 python3 "$HERE/coverage.py" --bbox="$BBOX" --dir="$DIR/tiles" \
-  --min-pct="${DEM_MIN_COVER_PCT:-95}" \
+  --min-pct="$MIN_COVER" \
   --data-pct="${DEM_MIN_DATA_PCT:-2}" --out="$COV"
 COV_RC=$?
 set -e
@@ -143,9 +145,10 @@ fi
 
 if [ "$COV_RC" -ne 0 ]; then
   # enough tiles, too little area – for the caller the same as code 3; Sonny has no fallback
-  echo "Area coverage $BBOX: ${COV_PCT:-0} % (at least ${DEM_MIN_COVER_PCT:-95} % wanted)"
+  echo "Area coverage $BBOX: ${COV_PCT:-0} % (at least ${MIN_COVER} % wanted)"
   if [ "$SOURCE" = "sonny" ]; then
-    echo "::warning::The Sonny mosaic covers only ${COV_PCT:-0} % of the area – missing degrees: ${COV_MISS:-?}. No terrain in the rest."
+    echo "::error::The Sonny mosaic covers only ${COV_PCT:-0} % of the area – missing degrees: ${COV_MISS:-?}. Run 'Data · elevation models' with source sonny over them; where there is no land or no model, give the region \`dem_min_cover_pct\` in config/map-settings.json."
+    exit 1
   else
     echo "::error::The $SRC_LABEL mosaic covers only ${COV_PCT:-0} % of the area (missing degrees: ${COV_MISS:-?}), so contours, rocks and hillshading would be missing in the rest of the region – and the map would look finished. If dishonest tiles were deleted above, just run the build again: it refills the missing ones. Otherwise refill them by hand (workflow 'Data · DMR 5.0', area: $(python3 "$HERE/target.py" --source="$SOURCE" --bbox="$BBOX" | sed -n 's/^degrees=//p'), tiles: true, grid 5 m) or pick a source covering the whole area."
     exit 3

@@ -1,4 +1,5 @@
 import io
+import json
 import os
 import tempfile
 import unittest
@@ -135,6 +136,11 @@ class CzechGrid(unittest.TestCase):
 
             @staticmethod
             def run(cmd):
+                if "--metadata" in cmd:
+                    # 819 a failed block's points are counted: these border blocks hold two
+                    with open(cmd[-1], "w") as f:
+                        json.dump({"stages": {"filters.stats": {"statistic": [{"count": 2}]}}}, f)
+                    return
                 calls["pdal"].append(cmd[2])
                 if any(f"block-{i}.json" in cmd[2] for i in fail_blocks):
                     raise RuntimeError("pdal failed: Not enough points to triangulate")

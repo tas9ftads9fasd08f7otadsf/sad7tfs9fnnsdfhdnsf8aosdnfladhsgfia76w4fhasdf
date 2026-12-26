@@ -53,6 +53,9 @@ tiles = load("shading_tiles", "tiles.py")
 raster = load("shading_raster", "raster.py")
 vector = load("shading_vector", "vector.py")
 
+# more tiles than this share failing is a server fault, not a few lost squares
+MAX_FAILED = 0.02
+
 # what this file takes from which phase
 WEBMERC, R, TILE = tiles.WEBMERC, tiles.R, tiles.TILE
 TILES_PER_S, CONTOUR_CELLS_PER_S = tiles.TILES_PER_S, tiles.CONTOUR_CELLS_PER_S
@@ -368,6 +371,13 @@ def main():
         dl_s = fetcher.fetch_all(z, x0, y0, x1, y1)
         if fetcher.n_ok + fetcher.n_cached == 0:
             print("::error::Not a single tile downloaded – without data nothing can be vectorised.", file=sys.stderr)
+            return 1
+        if fetcher.n_fail > n_tiles * MAX_FAILED:
+            print(
+                f"::error::{fetcher.n_fail} of {n_tiles} tiles couldn't be downloaded – the rocks would have blank "
+                f"spots. Run it again: the downloaded ones are cached.",
+                file=sys.stderr,
+            )
             return 1
         dl = write_downloaded(args.cache_dir, fetcher, n_tiles)
 

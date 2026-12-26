@@ -165,6 +165,22 @@ def pipeline(lazs, block, out, res=GRID_M, overlap=OVERLAP_M):
     ]
 
 
+# under this many points a block may lie outside the state, and not triangulate
+FEW_POINTS = 100
+
+
+def points_in(stages, spec, net):
+    """How many points the crop leaves for the triangulation."""
+    crop = next(i for i, stage in enumerate(stages) if stage["type"] == "filters.crop")
+    meta = f"{spec}.meta"
+    with open(spec, "w") as f:
+        json.dump([*stages[: crop + 1], {"type": "filters.stats", "dimensions": "Z"}, {"type": "writers.null"}], f)
+    net.run(["pdal", "pipeline", spec, "--metadata", meta])
+    with open(meta) as f:
+        stats = json.load(f).get("stages", {}).get("filters.stats") or {}
+    return max((s.get("count", 0) for s in stats.get("statistic") or ()), default=0)
+
+
 def build_cell(name, work, net):
     """One 50 km cell: its sheets downloaded, triangulated block by block, warped to a 2 m COG."""
     _prefix, n, e = grid50.parse(name)
@@ -198,12 +214,15 @@ def build_cell(name, work, net):
             continue
         out = os.path.join(work, f"block-{i}.tif")
         spec = os.path.join(work, f"block-{i}.json")
+        stages = pipeline(near, block, out)
         with open(spec, "w") as f:
-            json.dump(pipeline(near, block, out), f)
+            json.dump(stages, f)
         try:
             net.run(["pdal", "pipeline", spec])
         except Exception as exc:  # noqa: BLE001
-            # a block at the border may crop to too few points to triangulate
+            # a block at the border may crop to too few points; any other hole would be stored
+            if points_in(stages, spec, net) >= FEW_POINTS:
+                raise
             net.log(f"::warning::{name}: block {i} left empty ({str(exc).strip().splitlines()[-1][:160]})")
             continue
         # PDAL finishes without a raster when the block's overlap holds no point

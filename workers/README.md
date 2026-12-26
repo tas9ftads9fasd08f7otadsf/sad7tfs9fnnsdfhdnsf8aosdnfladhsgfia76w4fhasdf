@@ -1614,6 +1614,7 @@ Držia to teraz tri veci, každá na inom mieste:
 | [`dem/tiles.py`](dem/tiles.py) `--window` | ukladá LEN stupne, ktoré volajúci prečítal celé; stupeň v okne bez výšok uloží **prázdny** (záznam „pozerali sme sa a nič tu nie je") |
 | [`dem/check.sh`](dem/check.sh) | pri `dmr5` dopĺňa **každú** chýbajúcu dlaždicu, nie „až keď nie je ani jedna" – a pýta si obálku chýbajúcich stupňov, nie celý bbox |
 | [`dem/coverage.py`](dem/coverage.py) | pri sťahovaní meria **rozsah** dlaždíc oproti územiu; nepoctivú dlaždicu vymaže zo skladu (ďalší beh ju doplní celú) a pod 95 % pokrytia vráti „tento model pre toto územie nemáme" (kód 3) namiesto polovičnej mapy |
+| [`dem/min-cover.py`](dem/min-cover.py) | koľko percent kraja musí jeho výškový model pokryť: pole `dem_min_cover_pct` kraja alebo krajiny v `config/map-settings.json`, inak 95; menej **zastaví build aj pri Sonnym** a `0` (kraj bez modelu) jediná dovolí navigačnú sieť bez výšok |
 
 Prečo rozsah a nie počet platných buniek: poctivá dlaždica má rozsah presne
 celého stupňa aj vtedy, keď je v nej terén len na pätine plochy (pohraničný
@@ -2741,7 +2742,7 @@ ide v balíku `roads` aj v základnej mape (časť `roadsigns`), takže značky
 kreslí každá z nich sama; štýl má `road-sign` zo základnej mapy
 a `road-sign-roads` z ciest a keď sú obe, druhá kópia značky sa pre kolíziu
 nenakreslí. Cesty pripravuje [`roadsigns.sh`](transport/roadsigns.sh) pred
-dlaždicovaním; keď niečo zlyhá, mapa ide bez značiek. **Súhrn jobu ciest vypíše značky kraja**
+dlaždicovaním; keď niečo zlyhá, job padne a ostane posledný vydaný balík. **Súhrn jobu ciest vypíše značky kraja**
 ([`signs-summary.py`](transport/signs-summary.py)): ako sú v OSM otagované,
 koľko ich je, na aký obrázok a priečinok zbierky sa mapujú a či sa kreslia
 (`not mapped` – chýba v `road-signs.json`, `no image` – zbierka ho pre krajinu
