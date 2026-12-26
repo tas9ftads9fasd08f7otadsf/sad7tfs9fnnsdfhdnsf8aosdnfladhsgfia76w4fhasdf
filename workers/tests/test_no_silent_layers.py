@@ -58,6 +58,23 @@ class MinCover(unittest.TestCase):
         self.assertEqual(cover("ustecky_test4km2", regions), 0)
         self.assertEqual((cover("trnavsky", regions), cover("", regions), cover("tatry", regions)), (95, 95, 95))
 
+    # 823 the box of all of Slovakia reaches abroad, and the country's file stopped at 92.2 %
+    def test_slovakia_goes_on_without_its_corners_abroad_alone(self):
+        settings = worker("lib/map_settings.py").regions()
+        west, south, east, north = settings["slovensko"]["bbox"]
+
+        def share(lat, lon):
+            high = min(lat + 1, north) - max(lat, south)
+            return 100 * high * (min(lon + 1, east) - max(lon, west)) / ((east - west) * (north - south))
+
+        abroad = {(47, 20), (47, 21), (47, 22), (49, 16)}
+        land = {(47, 17), (47, 18), *((48, x) for x in range(16, 23)), *((49, x) for x in range(17, 23))}
+        limit = worker("dem/min-cover.py").min_cover("slovensko", settings)
+        covered = 100 - sum(share(*tile) for tile in abroad)
+        self.assertGreaterEqual(covered, limit)
+        for tile in land:
+            self.assertLess(covered - share(*tile), limit, tile)
+
 
 @needs_cmd("bash")
 class SonnyShort(Work):

@@ -1343,6 +1343,7 @@
       "osm_name": "Slovensko",
       "admin_level": 2,
       "iso": "SK",
+      "dem_min_cover_pct": 92,
       "bbox": [
         16.815,
         47.71,
@@ -1355,7 +1356,7 @@
           "slovakia-latest"
         ]
       },
-      "note": "All of Slovakia as one region – and the PARENT of its regions: each has `osmfr.parent: slovensko` and `workers/plan/pbf.sh` cuts it out of this extract (`osmium extract -s smart`). osm.fr's ready `{region}-latest.osm.pbf` is NOT USED – it isn't referentially complete, so an area reaching into a neighbouring region (CHKO Malé Karpaty, CHKO Záhorie, the Záhorie forests) lacks members and Planetiler drops it WHOLE, the in-region part too. Measured, with figures in the pbf.sh header. `iso` is the two-letter country code, here for ROUTING: an archive edge carries its country, or the vignette has nothing to stand on (the `vignettes` of `config/routing.json`). Regions take it through their `country`, so it's written once."
+      "note": "All of Slovakia as one region – and the PARENT of its regions: each has `osmfr.parent: slovensko` and `workers/plan/pbf.sh` cuts it out of this extract (`osmium extract -s smart`). osm.fr's ready `{region}-latest.osm.pbf` is NOT USED – it isn't referentially complete, so an area reaching into a neighbouring region (CHKO Malé Karpaty, CHKO Záhorie, the Záhorie forests) lacks members and Planetiler drops it WHOLE, the in-region part too. Measured, with figures in the pbf.sh header. `iso` is the two-letter country code, here for ROUTING: an archive edge carries its country, or the vignette has nothing to stand on (the `vignettes` of `config/routing.json`). Regions take it through their `country`, so it's written once. `dem_min_cover_pct`: the box's corners N47E020 to N47E022 and N49E016 lie abroad and have no DMR 5.0, which leaves 92.2 %; one tile more missing is less than 92."
     },
     "bratislavsky": {
       "id": "slovakia-bratislavsky",
