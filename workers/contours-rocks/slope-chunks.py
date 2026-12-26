@@ -210,6 +210,8 @@ def slope_chunk(dem, chunk, res, out_path, work, env=None):
                 "-overwrite",
                 "-t_srs",
                 METRIC,
+                # heights over a geoid would lean with it on the way to the ellipsoid
+                "-novshift",
                 "-te",
                 repr(x0 - m),
                 repr(y0 - m),

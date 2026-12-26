@@ -462,6 +462,15 @@ class TilesOnEveryCore(unittest.TestCase):
         self.assertIn("-multi", cmd)
         self.assertEqual(cmd[cmd.index("-wo") + 1], "NUM_THREADS=ALL_CPUS")
 
+    # 816 a model that names its geoid was lifted 42 m on the way to the map's projection
+    @needs("numpy")
+    def test_the_warp_never_shifts_heights(self):
+        tiles = worker("terrain/tiles.py")
+        done = subprocess.CompletedProcess([], 0, "", "")
+        with unittest.mock.patch.object(tiles.subprocess, "run", return_value=done) as run:
+            tiles.warp_level("dem.tif", "/tmp/x.raw", 0, 0, 1, 1, 8, 8, "average")
+        self.assertIn("-novshift", run.call_args.args[0])
+
     @needs("numpy", "PIL")
     def test_a_tile_is_written_with_its_size(self):
         import numpy as np
