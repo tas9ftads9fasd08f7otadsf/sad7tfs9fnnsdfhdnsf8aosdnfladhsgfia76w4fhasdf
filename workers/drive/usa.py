@@ -121,28 +121,47 @@ def page_url(box, offset):
     return f"{TNM}?{urllib.parse.urlencode(query)}"
 
 
-def products(box, fetch=read):
+def page_of(box, offset, fetch, sleep):
+    """`(items, total)` of one page; an empty one is asked for again, as a busy server sends it too."""
+    total = 0
+    for attempt in range(1, TRIES + 1):
+        try:
+            page = json.loads(fetch(page_url(box, offset)))
+        except ValueError:
+            page = {}
+        items, total = page.get("items") or [], max(total, int(page.get("total") or 0))
+        if items:
+            break
+        if attempt < TRIES:
+            sleep(min(2**attempt, 60))
+    return items, total
+
+
+def products(box, fetch=read, sleep=time.sleep):
     """`[{url, date}]` of every 1 m tile meeting the box in degrees, page by page, each once."""
-    out, seen, offset = [], set(), 0
+    out, seen, offset, total = [], set(), 0, 0
     while True:
-        page = json.loads(fetch(page_url(box, offset)))
-        items = page.get("items") or []
+        items, said = page_of(box, offset, fetch, sleep)
+        # a broken page says a total of 0
+        total = max(total, said)
+        if not items and offset < total:
+            raise SystemExit(f"::error::The National Map gave {offset} of {total} products and no more.")
         for item in items:
             url = item.get("downloadURL") or ""
             if url.endswith(".tif") and url not in seen:
                 seen.add(url)
                 out.append({"url": url, "date": item.get("publicationDate") or ""})
         offset += len(items)
-        if not items or offset >= int(page.get("total") or 0):
+        if not items or offset >= total:
             return out
 
 
-def build_cell(name, work, net, fetch=read, envelope=grid50.envelope):
+def build_cell(name, work, net, fetch=read, envelope=grid50.envelope, sleep=time.sleep):
     """One 50 km cell from every project's tiles over it, oldest first so the newest wins."""
     _prefix, n, e = grid50.parse(name)
     if grid50.crs_of(name) != GRID_EPSG:
         raise SystemExit(f"::error::{name} is no EPSG:{GRID_EPSG} cell.")
-    found = products(envelope(n, e, 4326, grid=GRID_EPSG), fetch)
+    found = products(envelope(n, e, 4326, grid=GRID_EPSG), fetch, sleep)
     if not found:
         raise SystemExit(f"::error::Cell {name} has no 3DEP 1 m tile, though the cell list says it does.")
     # an older project fills where the newest one over a tile has no ground
