@@ -25,12 +25,10 @@ class DemoRange(unittest.TestCase):
             ranges = json.load(f)["maps"]["mountains"]["ranges"]
         self.assertEqual(ranges[KEY]["settings"]["aerial_maxzoom"], 18)
 
-    def test_it_is_built_but_not_published_yet(self):
-        # 800 apps from before debug mode hid it would offer it to everyone
+    def test_it_is_published(self):
+        # 806 the app offers it in debug mode alone since dev-0.26.15
         got, _ = options.resolve(options.load_settings(), {}, mountain=KEY)
-        self.assertEqual(got["publish"], "false")
-        other, _ = options.resolve(options.load_settings(), {}, mountain="pieniny")
-        self.assertEqual(other["publish"], "true")
+        self.assertEqual(got["publish"], "true")
 
     def test_its_id_keeps_the_ending_the_app_reads(self):
         # 800 the app offers an id ending `_demo` in debug mode alone
