@@ -37,11 +37,25 @@ def sheet(points, path):
     subprocess.run(["pdal", "pipeline", "--stdin"], input=json.dumps(stages), text=True, check=True)
 
 
+def highest(raster):
+    """A raster's highest value; one of holes alone has the nodata."""
+    stages = [
+        {"type": "readers.gdal", "filename": raster, "header": "Z"},
+        {"type": "filters.stats", "dimensions": "Z"},
+        {"type": "writers.null"},
+    ]
+    meta = f"{raster}.meta"
+    command = ["pdal", "pipeline", "--stdin", "--metadata", meta]
+    subprocess.run(command, input=json.dumps(stages), text=True, check=True)
+    with open(meta) as f:
+        return json.load(f)["stages"]["filters.stats"]["statistic"][0]["maximum"]
+
+
 class Net:
     """`raw.py`'s side of a build: PDAL for real, the download and the warp made up."""
 
     def __init__(self, points):
-        self.points, self.warped, self.said = points, [], []
+        self.points, self.warped, self.said, self.highest = points, [], [], {}
 
     run = staticmethod(raw.run)
 
@@ -57,6 +71,7 @@ class Net:
 
     def warp_cell(self, parts, *_):
         self.warped = [os.path.basename(p) for p in parts]
+        self.highest = {os.path.basename(p): highest(p) for p in parts}
 
     def log(self, message):
         self.said.append(message)
@@ -109,15 +124,21 @@ class Cell(unittest.TestCase):
 
     # 820
     def test_enough_points_make_a_raster(self):
-        self.assertEqual(self.build(ground(BLOCKS[0], 5)).warped, ["block-0.tif", "block-1.tif"])
+        net = self.build(ground(BLOCKS[0], 5))
+        self.assertEqual(net.warped, ["block-0.tif", "block-1.tif"])
+        self.assertGreater(min(net.highest.values()), 200)
 
-    # 820 a block at the state's edge stays empty and says so
-    def test_too_few_and_none_leave_the_block_empty(self):
-        for points in (ground(BLOCKS[0], 5)[:2] + FAR, FAR):
-            with self.subTest(points=len(points)):
-                net = self.build(points)
-                self.assertEqual(net.warped, ["block-1.tif"])
-                self.assertTrue(any("block 0" in said and "empty" in said for said in net.said), net.said)
+    # 820 PDAL makes two points a raster of holes and no fault: the warp paints nothing with it
+    def test_too_few_points_give_no_height(self):
+        net = self.build(ground(BLOCKS[0], 5)[:2] + FAR)
+        self.assertEqual(net.highest["block-0.tif"], -9999)
+        self.assertGreater(net.highest["block-1.tif"], 200)
+
+    # 820 a block beyond the state has no raster at all, and says so
+    def test_no_point_leaves_the_block_out(self):
+        net = self.build(FAR)
+        self.assertEqual(net.warped, ["block-1.tif"])
+        self.assertTrue(any("block 0 has no point" in said for said in net.said), net.said)
 
     # 820 any other fault of a block full of points stops the cell before it is stored
     def test_a_fault_with_enough_points_stops_the_cell(self):

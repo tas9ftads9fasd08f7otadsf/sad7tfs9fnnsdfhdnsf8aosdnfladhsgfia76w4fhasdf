@@ -4,13 +4,17 @@ name: Check · PDAL
 
 on:
   push:
-    paths: &paths
+    paths:
       - "workers/drive/czech.py"
       - "workers/drive/raw.py"
       - "workers/tests/pdal_czech.py"
       - ".github/workflows/check-pdal.yml"
   pull_request:
-    paths: *paths
+    paths:
+      - "workers/drive/czech.py"
+      - "workers/drive/raw.py"
+      - "workers/tests/pdal_czech.py"
+      - ".github/workflows/check-pdal.yml"
   workflow_dispatch:
 
 permissions:
