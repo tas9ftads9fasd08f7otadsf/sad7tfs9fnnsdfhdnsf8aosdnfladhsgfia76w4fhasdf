@@ -448,6 +448,20 @@ class FailedLayers(unittest.TestCase):
             self.assertEqual([w.split("=")[0] for w in words], list(packages.LAYER_JOBS))
             self.assertTrue(all(w.count("${{") == 2 and "}}/${{" in w for w in words), words)
 
+    def test_rocks_follow_their_own_switch(self):
+        # 826 a country makes contours without rocks: the job must neither run nor count as failed
+        folder = os.path.join(os.path.dirname(WORKERS), ".github", "workflows")
+        with open(os.path.join(folder, "build-map-region.yml"), encoding="utf-8") as f:
+            words = [line.strip() for line in f if line.strip().startswith("rocks=${{")]
+        self.assertEqual(len(words), 2)
+        for word in words:
+            self.assertTrue(word.endswith("/${{ needs.plan.outputs.opt_rocks }}"), word)
+        with open(os.path.join(folder, "dem-layers.yml"), encoding="utf-8") as f:
+            job = f.read().split("\n  rocks:\n")[1].split("runs-on:")[0]
+        self.assertIn("inputs.opt_rocks == 'true'", job)
+        self.assertEqual(self.failed("contours=success/true", "rocks=skipped/false"), set())
+        self.assertEqual(self.failed("rocks=failure/true"), self.failed("rocks=skipped/true"))
+
     def publish(self, results, fmt="zip"):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
