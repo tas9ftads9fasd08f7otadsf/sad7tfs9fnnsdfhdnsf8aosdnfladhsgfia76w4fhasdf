@@ -241,6 +241,30 @@ class NewCountries(unittest.TestCase):
         )
         self.assertNotIn("features-dev", cloud.records)
 
+    def test_a_new_demo_range_starts_on_dev_only(self):
+        # 806 a beta from before the app's demo rule would offer it to everyone
+        demo = "mountains-lomnicky_stit_demo"
+        cloud = FakeCloud()
+        wide = catalog()
+        wide["mountains"] = {
+            "id": "mountains",
+            "name": "Mountains",
+            "ranges": {"tatry": region("Tatry", id="mountains-tatry")},
+        }
+        quiet(cloudkit.publish, wide, cloud, now=100)
+        self.assertNotIn("features-beta", cloud.records)
+        wide["mountains"]["ranges"]["stit-demo"] = region("Demo", id=demo)
+        wide["mountains"]["ranges"]["fatra"] = region("Fatra", id="mountains-fatra")
+        quiet(cloudkit.publish, wide, cloud, now=200)
+        off = {f"country:{demo}": False}
+        self.assertEqual(json.loads(cloud.field("features-beta", "switches")), off)
+        self.assertEqual(json.loads(cloud.field("features-prod", "switches")), off)
+        # switched on by an admin, it stays on
+        cloud.records["features-beta"]["fields"]["switches"]["value"] = json.dumps({f"country:{demo}": True})
+        wide["mountains"]["ranges"]["stit-demo"]["name"] = "Demo two"
+        quiet(cloudkit.publish, wide, cloud, now=300)
+        self.assertEqual(json.loads(cloud.field("features-beta", "switches")), {f"country:{demo}": True})
+
     def test_an_admin_switch_is_never_overwritten(self):
         cloud = FakeCloud()
         cloud.records["features-beta"] = {

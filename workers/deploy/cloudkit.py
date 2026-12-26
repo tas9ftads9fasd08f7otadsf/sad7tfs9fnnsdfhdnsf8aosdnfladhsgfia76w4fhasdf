@@ -343,6 +343,11 @@ def write_operation(node_id, fields, tag):
     return {"operationType": "update" if tag else "create", "record": record}
 
 
+def new_demos(tree, published):
+    """The demo ranges, ids ending `_demo`, this publish lists for the first time."""
+    return [n for n in tree if n.startswith("mountains-") and n.endswith("_demo") and n not in published]
+
+
 def switch_off(call, countries):
     """A country published for the first time starts on Dev only."""
     if not countries:
@@ -378,6 +383,8 @@ def publish(catalog, call, now=None, force=False, dry_run=False):
         if dry_run:
             return writes, deletes
         try:
+            # before the nodes: betas older than the demo rule would list one at once
+            switch_off(call, new_demos(tree, published))
             modify(call, [write_operation(*w) for w in with_assets(call, writes)])
             modify(call, [{"operationType": "forceDelete", "record": {"recordName": n}} for n in deletes])
             switch_off(call, new_countries)
