@@ -212,6 +212,7 @@ drive = load("drive_serve", "serve.py")
 auth = load("drive_auth", "auth.py")
 folder = load("drive_folder", "folder.py")
 raster = load("dmr5_raster", "dmr5-raster.py")
+geoid = load("drive_geoid", "geoid.py")
 
 # cutting is in `dmr5-cut.py`; this file asks how to reach the data, at what cost, in
 # which stages; `LOG` is one journal, so it comes from there
@@ -443,6 +444,15 @@ def auth_check():
         return 2
 
 
+def geoid_env(env, work):
+    """`env` with the geoid grid on disk, tried on a tiny raster."""
+    os.makedirs(work, exist_ok=True)
+    env = geoid.add(env, os.path.join(work, "proj"))
+    drop = geoid.check(cut.above_sea(), SRC_EPSG, env, work)
+    log(f"  geoid grid: flat ground drops by {drop:.1f} m")
+    return env
+
+
 def open_source(args):
     """The Drive shim + the opened raster: (src, env, info, native_m, stats, creds)."""
     log(f"Opening {MODEL.label} on Drive through a local shim…")
@@ -454,8 +464,8 @@ def open_source(args):
         log(f"  … {len(sizes)} files, {sum(sizes.values()) / 2**30:.1f} GiB in all")
     env = drive.gdal_env()
     if args.geoid == "egm2008":
-        # PROJ downloads the geoid grid from its CDN when it hasn't one locally
-        env["PROJ_NETWORK"] = "ON"
+        # before the hour of reading: a warp without the grid keeps the heights, silently
+        env = geoid_env(env, args.work)
     src = source_path(base, sizes, args.work, env)
 
     t0 = time.time()
@@ -626,7 +636,7 @@ def stage_finish(args, state):
     """Blocks on disk → a COG or 1° tiles, off the network."""
     env = drive.gdal_env()
     if state["geoid"] == "egm2008":
-        env["PROJ_NETWORK"] = "ON"
+        env = geoid_env(env, args.work)
     parts = sorted(
         os.path.join(args.work, f)
         for f in os.listdir(args.work)
