@@ -1,6 +1,9 @@
 import math
+import os
+import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
 from load import needs, worker
 
@@ -26,6 +29,24 @@ class Heights(unittest.TestCase):
         got = self.h.bilinear(grid, np.array([0.5, 0.0]), np.array([0.0, 1.0]))
         self.assertEqual(got[0], 10.0)
         self.assertTrue(math.isnan(got[1]))
+
+    # 817 gdalwarp got `np.float64(19.96)`, so every network went out without heights
+    def test_the_window_is_told_in_plain_numbers(self):
+        np = self.np
+        told = []
+
+        def run(command, **_):
+            told.extend(command)
+            np.full((4, 5), 700, dtype="<f4").tofile(command[-1])
+            with open(os.path.splitext(command[-1])[0] + ".hdr", "w") as header:
+                header.write("samples = 5\nlines = 4\n")
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(self.h.subprocess, "run", run):
+            grid = self.h._grid("all.vrt", os.path.join(folder, "cut.raw"), *np.array([19.5, 48.5, 20.5, 49.5]),
+                                np.float64(0.25), np.float64(0.25))
+        self.assertEqual(grid.shape, (4, 5))
+        self.assertEqual(told[told.index("-te") + 1:told.index("-r")],
+                         ["19.5", "48.5", "20.5", "49.5", "-tr", "0.25", "0.25"])
 
     def test_fill_from_neighbours(self):
         heights = {1: 100}
