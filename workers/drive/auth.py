@@ -52,6 +52,7 @@ api_get, api_delete = api.api_get, api.api_delete
 granted_scopes, can_write = api.granted_scopes, api.can_write
 api_hint, api_reason, scope_hint = api.api_hint, api.api_reason, api.scope_hint
 project_of = api.project_of
+LimitWait = api.LimitWait
 
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 TOKEN_HOST = "oauth2.googleapis.com"

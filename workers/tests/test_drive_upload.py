@@ -144,6 +144,54 @@ class Send(unittest.TestCase):
         with self.assertRaisesRegex(folder.AccountFull, "750 GB"):
             self.send(Drive(len(self.DATA), [(403, limit)] * 9), tries=1)
 
+    def refusal(self, reason):
+        return json.dumps({"error": {"errors": [{"reason": reason}]}}).encode()
+
+    def slept(self):
+        return sum(c.args[0] for c in folder.time.sleep.call_args_list)
+
+    def test_a_rate_limit_is_waited_out(self):
+        # 826 N49E018.tif was lost to rateLimitExceeded after 35 s; the block is sent again
+        drive = Drive(len(self.DATA), [(403, self.refusal("rateLimitExceeded"))] * 6 + [(429, b"")])
+        self.assertEqual(self.send(drive, tries=1), "F")
+        self.assertEqual(drive.got, self.DATA)
+
+    def test_a_lasting_rate_limit_gives_up_and_says_nothing_of_a_full_disk(self):
+        # 826 only storageQuotaExceeded means full, and another account would meet the same limit
+        with self.assertRaises(RuntimeError) as ctx:
+            self.send(Drive(len(self.DATA), [(403, self.refusal("rateLimitExceeded"))] * 99), tries=1)
+        self.assertIn("rateLimitExceeded", str(ctx.exception))
+        self.assertNotIn("full", str(ctx.exception))
+        self.assertNotIsInstance(ctx.exception, folder.AccountFull)
+        self.assertGreater(self.slept(), 25 * 60)
+
+    def test_the_users_limit_waits_shortly_before_the_next_account(self):
+        # 826 it is a limit per minute or a day used up: a minute tells
+        with self.assertRaises(folder.AccountFull) as ctx:
+            self.send(Drive(len(self.DATA), [(403, self.refusal("userRateLimitExceeded"))] * 99), tries=1)
+        self.assertNotIn("disk", str(ctx.exception))
+        self.assertAlmostEqual(self.slept(), folder.USER_LIMIT_BUDGET, delta=1)
+
+    def test_a_full_disk_is_said_at_once(self):
+        # 826
+        with self.assertRaisesRegex(folder.AccountFull, "disk is full"):
+            self.send(Drive(len(self.DATA), [(403, ERR_FULL)] * 9), tries=1)
+        self.assertEqual(self.slept(), 0)
+
+    def test_opening_an_upload_waits_out_the_limit(self):
+        # 826 the refill failed here, before its first block
+        meta = json.dumps({"name": "N49E018.tif"})
+        limit = (429, {"_body": self.refusal("rateLimitExceeded")}, b"")
+        answers = [limit] * 8 + [(200, {"Location": "https://u.example/s"}, b"")]
+        with mock.patch.object(folder, "_request", lambda *a, **kw: answers.pop(0)):
+            self.assertEqual(folder._post_session(Creds(), meta, 3)["Location"], "https://u.example/s")
+        self.assertGreater(self.slept(), 5 * 60)
+        with (
+            mock.patch.object(folder, "_request", lambda *a, **kw: limit),
+            self.assertRaisesRegex(RuntimeError, "rateLimitExceeded"),
+        ):
+            folder._post_session(Creds(), meta, 3)
+
     def test_other_refusals_are_no_full_account(self):
         # 720 a missing right still fails as before, so no other account is tried for it
         with self.assertRaises(RuntimeError) as ctx:

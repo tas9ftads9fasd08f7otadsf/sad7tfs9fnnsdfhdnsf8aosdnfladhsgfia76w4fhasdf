@@ -1344,7 +1344,7 @@ jobs:
           # `job=result/wanted`: a failed layer keeps its published package
           LAYER_RESULTS: >-
             contours=${{ needs.dem.outputs.res_contours }}/${{ needs.plan.outputs.opt_contours }}
-            rocks=${{ needs.dem.outputs.res_rocks }}/${{ needs.plan.outputs.opt_contours }}
+            rocks=${{ needs.dem.outputs.res_rocks }}/${{ needs.plan.outputs.opt_rocks }}
             terrain=${{ needs.dem.outputs.res_terrain }}/${{ needs.plan.outputs.opt_terrain }}
             terrain_advanced=${{ needs.dem.outputs.res_terrain_advanced }}/${{ needs.plan.outputs.opt_terrain_advanced }}
             trails=${{ needs.trails.result }}/${{ needs.plan.outputs.opt_trails }}
@@ -1523,7 +1523,7 @@ jobs:
           # `job=result/wanted`: a failed layer keeps its published package
           LAYER_RESULTS: >-
             contours=${{ needs.dem.outputs.res_contours }}/${{ needs.plan.outputs.opt_contours }}
-            rocks=${{ needs.dem.outputs.res_rocks }}/${{ needs.plan.outputs.opt_contours }}
+            rocks=${{ needs.dem.outputs.res_rocks }}/${{ needs.plan.outputs.opt_rocks }}
             terrain=${{ needs.dem.outputs.res_terrain }}/${{ needs.plan.outputs.opt_terrain }}
             terrain_advanced=${{ needs.dem.outputs.res_terrain_advanced }}/${{ needs.plan.outputs.opt_terrain_advanced }}
             trails=${{ needs.trails.result }}/${{ needs.plan.outputs.opt_trails }}
