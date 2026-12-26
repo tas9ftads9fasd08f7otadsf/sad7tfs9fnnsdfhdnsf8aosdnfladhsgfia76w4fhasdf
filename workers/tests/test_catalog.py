@@ -186,6 +186,25 @@ class Write(unittest.TestCase):
         self.assertEqual((base["file"], base["run"]), ("t.zip", "7"), "the top mirrors the ZIP")
         self.assertEqual(base["app"], packages.package("base")["app"])
 
+    def test_a_country_says_who_brings_the_2_m_heights(self):
+        # 828 said once however often it is written, and never where it isn't true
+        plain = catalog.packages.package("terrain")["app_detail"]
+        finer = {"maps": {"terrain_advanced": {}}}
+
+        def detail(maps, regions):
+            node = {"maps": {"terrain": {"detail": plain}, **maps}, "regions": regions}
+            catalog.name_finer_heights(node)
+            catalog.name_finer_heights(node)
+            return node["maps"]["terrain"]["detail"]
+
+        self.assertEqual(detail({}, {"a": {}, "b": finer}), plain + "; the 2 m heights come with its regions")
+        self.assertEqual(detail({}, {"a": {"maps": {}}}), plain)
+        self.assertEqual(detail({}, {}), plain)
+        self.assertEqual(detail({"terrain_advanced": {}}, {"b": finer}), plain)
+        node = {"maps": {"contours": {}}, "regions": {"b": finer}}
+        catalog.name_finer_heights(node)
+        self.assertEqual(node["maps"], {"contours": {}})
+
     def test_dates_are_unix_seconds_only(self):
         # 562: a catalog dated twice carried an ISO text that had to agree with the seconds
         maps = {}
