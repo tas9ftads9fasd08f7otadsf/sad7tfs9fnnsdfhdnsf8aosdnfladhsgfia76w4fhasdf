@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-26T17:39:18Z",
+ "generatedAt": "2026-12-26T21:05:20Z",
  "region": "JP-JAN-HAKUBA",
  "languages": [
   "en"
@@ -35,14 +35,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "jan-11695",
-   "publicationTime": "2026-12-25T21:00:00Z",
+   "bulletinID": "jan-11728",
+   "publicationTime": "2026-12-26T21:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T21:00:00Z",
-    "endTime": "2026-12-26T13:00:00Z"
+    "startTime": "2026-12-26T21:00:00Z",
+    "endTime": "2026-12-27T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/26 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11695?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/27 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11728?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-HAKUBA",
@@ -80,7 +80,7 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "As the amount of snow on the ground increases, the danger also rises.",
+     "comment": "Choose terrain with a gentle slope.",
      "customData": {
       "JAN": {
        "name": "Storm slab",
@@ -91,24 +91,24 @@
        ],
        "sectors": {
         "alpine": {
-         "N": "a",
-         "NE": "a",
+         "N": "b",
+         "NE": "b",
          "E": "a",
          "SE": "a",
          "S": "a",
          "SW": "a",
          "W": "a",
-         "NW": "a"
+         "NW": "b"
         },
         "treeline": {
-         "N": "a",
-         "NE": "a",
+         "N": "b",
+         "NE": "b",
          "E": "a",
          "SE": "a",
          "S": "a",
          "SW": "a",
          "W": "a",
-         "NW": "a"
+         "NW": "b"
         }
        }
       }
@@ -117,39 +117,33 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "NE",
       "E",
       "SE",
-      "S",
-      "SW"
+      "S"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Please pay attention to the tracks left by the snow.",
+     "comment": "Watch out for tracks left by the snow.",
      "customData": {
       "JAN": {
        "name": "Wind slab",
-       "likelihood": "likely",
+       "likelihood": "possible",
        "size": [
         1.0,
         2.5
        ],
        "sectors": {
         "alpine": {
-         "NE": "a",
          "E": "a",
          "SE": "a",
-         "S": "a",
-         "SW": "b"
+         "S": "a"
         },
         "treeline": {
-         "NE": "a",
          "E": "a",
          "SE": "a",
-         "S": "a",
-         "SW": "b"
+         "S": "a"
         }
        }
       }
@@ -157,16 +151,16 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Yesterday (the 25th), visibility was poor due to severe weather, and since there were few people in the mountains, no new avalanches were observed."
+    "comment": "Yesterday (the 26th), visibility was poor due to severe weather, and since there were few people in the mountains, no new avalanches were observed."
    },
    "snowpackStructure": {
-    "comment": "Due to a low-pressure system and a front moving eastward, snowfall that began yesterday morning has accumulated to approximately 40 cm below treeline and is still continuing. In areas with high elevation, winds were blowing very strongly from the southwest to west at the onset of the snowfall but shifted to the northwest to north after midnight. Consequently, it is presumed that wind slabs are forming in complex patterns."
+    "comment": "The severe weather that began on the 25th brought approximately 50 cm of fresh snow to the area below treeline. Although the snowfall temporarily subsided on the afternoon of the 25th, it resumed gradually early this morning. The new snow is settling gradually and becoming firmer. Furthermore, we have received no reports of problems with the bond between the new and old snow."
    },
    "travelAdvisory": {
-    "comment": "Conditions are dangerous.\nAt high elevations, there is a risk of large avalanches. Since large avalanches can travel long distances, you must ensure you stay clear of avalanche pass even below treeline in forested areas surrounded by thickets.\n\nWe recommend that less experienced groups ski only within the ski resort. When doing so, please carefully check the designated skiing areas. The area outside the ski resort boundaries is “unmanaged mountain terrain.” It is important to understand that even a location just 1 meter beyond the boundary rope presents dangers completely different from those within the ski resort."
+    "comment": "Dangerous avalanche conditions continue.\n\nToday calls for careful route planning and conservative decision-making. Due to low temperatures, it will take time for the snow to stabilize after severe weather. Please avoid steep slopes with features such as overhangs or a lack of underlying support. Carefully select safe locations—such as rest stops or places to wait for companions—that are well clear of avalanche-prone terrain.\nDue to the low snowpack, there are holes in the gullys and thickets on the slopes. As a result, some routes that would normally be passable are currently impassable. It is important to gather information in advance and manage your time with plenty of leeway, assuming you may need to turn back.\n\nWe recommend that groups with limited experience ski within designated ski resorts. When doing so, please be sure to stay within the designated skiing areas."
    },
    "weatherForecast": {
-    "comment": "The Japan Meteorological Agency forecasts that northern Nagano Prefecture will experience a strong winter-type pressure pattern and be affected by cold air, with cloudy skies and snow at night, northerly winds, and a high of 2°C (at an elevation of 418 m).\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was -2.0°C (as of 5:00 a.m.), and snowfall over the past 12 hours totaled 12 cm. On the main ridge (elevation 2,400 m), the temperature is -14.6°C (as of 5:00 a.m.), with a southwesterly wind blowing at an average speed of 16.8 m/s and a maximum gust of 19.6 m/s."
+    "comment": "The Japan Meteorological Agency forecasts that a winter-type pressure pattern will continue in northern Nagano Prefecture, with cloudy skies at times, southerly winds, and a high of 2°C (at an elevation of 418 m).\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was -9.3°C (as of 5:00 a.m.), and 4 cm of snow had fallen over the past 12 hours."
    },
    "customData": {
     "JAN": {
@@ -179,7 +173,7 @@
       "alpine": "Fair",
       "treeline": "Fair"
      },
-     "url": "https://data.nadare.jp/avalanche_informations/11695?locale=en"
+     "url": "https://data.nadare.jp/avalanche_informations/11728?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -187,7 +181,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzMzNjIsInB1ciI6ImJsb2JfaWQifX0=--c50b3127fa88dac8814cbe316dcaee3f30a61fd1/11695.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzMzOTUsInB1ciI6ImJsb2JfaWQifX0=--658ef68cf04323b86e5eac7541ff71743a88aa25/11728.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "Hakuba",
        "microRegionId": "JP-JAN-HAKUBA"
@@ -199,7 +193,7 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11695?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11728?locale=en"
     }
    }
   }
