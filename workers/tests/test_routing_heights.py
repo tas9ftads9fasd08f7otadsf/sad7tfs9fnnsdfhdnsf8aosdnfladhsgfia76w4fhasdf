@@ -13,6 +13,7 @@ class Heights(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import numpy as np
+
         cls.np = np
         cls.h = worker("routing/heights.py")
         cls.fmt = worker("routing/format.py", name="format")
@@ -42,11 +43,17 @@ class Heights(unittest.TestCase):
                 header.write("samples = 5\nlines = 4\n")
 
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(self.h.subprocess, "run", run):
-            grid = self.h._grid("all.vrt", os.path.join(folder, "cut.raw"), *np.array([19.5, 48.5, 20.5, 49.5]),
-                                np.float64(0.25), np.float64(0.25))
+            grid = self.h._grid(
+                "all.vrt",
+                os.path.join(folder, "cut.raw"),
+                *np.array([19.5, 48.5, 20.5, 49.5]),
+                np.float64(0.25),
+                np.float64(0.25),
+            )
         self.assertEqual(grid.shape, (4, 5))
-        self.assertEqual(told[told.index("-te") + 1:told.index("-r")],
-                         ["19.5", "48.5", "20.5", "49.5", "-tr", "0.25", "0.25"])
+        self.assertEqual(
+            told[told.index("-te") + 1 : told.index("-r")], ["19.5", "48.5", "20.5", "49.5", "-tr", "0.25", "0.25"]
+        )
 
     def test_fill_from_neighbours(self):
         heights = {1: 100}
@@ -63,8 +70,12 @@ class Heights(unittest.TestCase):
     def test_profiles_meet_at_nodes(self):
         # fix 814: edges met a node at different heights
         e7 = self.h.E7
-        nodes = {1: (48.0 * e7, 19.0 * e7), 2: (48.001 * e7, 19.0 * e7),
-                 3: (48.002 * e7, 19.001 * e7), 4: (48.0 * e7, 19.002 * e7)}
+        nodes = {
+            1: (48.0 * e7, 19.0 * e7),
+            2: (48.001 * e7, 19.0 * e7),
+            3: (48.002 * e7, 19.001 * e7),
+            4: (48.0 * e7, 19.002 * e7),
+        }
         edges = [
             {"from": 1, "to": 2, "geom": [], "length_cm": 11132, "tags": {}},
             {"from": 2, "to": 3, "geom": [], "length_cm": 13500, "tags": {"bridge": "yes"}},
@@ -80,6 +91,7 @@ class Heights(unittest.TestCase):
             # a hole at the node: each edge bridges it from its own samples
             near = np.hypot(lat - node2[0], lon - node2[1]) < 1e-4
             return np.where(near, np.nan, v)
+
         real, self.h.sample = self.h.sample, stub
         try:
             result = self.h.fill_with_profiles(network, dem=None)
@@ -89,8 +101,7 @@ class Heights(unittest.TestCase):
         at_node = {}
         for e in edges:
             # the profile is laid out by the edge length, not a flat-plane distance
-            self.assertEqual(len(e["profile"]),
-                             self.fmt.sample_count(e["length_cm"] / 100, self.h.STEP_M))
+            self.assertEqual(len(e["profile"]), self.fmt.sample_count(e["length_cm"] / 100, self.h.STEP_M))
             at_node.setdefault(e["from"], set()).add(e["profile"][0])
             at_node.setdefault(e["to"], set()).add(e["profile"][-1])
         for node, ends in at_node.items():
