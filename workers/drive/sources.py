@@ -31,6 +31,7 @@ bavaria = load("drive_bavaria", "bavaria.py")
 newzealand = load("drive_newzealand", "newzealand.py")
 canada = load("drive_canada", "canada.py")
 usa = load("drive_usa", "usa.py")
+slovakia = load("drive_slovakia", "slovakia.py")
 
 
 @dataclass(frozen=True)
@@ -195,6 +196,18 @@ SOURCES = (
         "Orthofoto 2023 of the Provincia autonoma di Bolzano at 20 cm, 20 km blocks, EPSG:25832, "
         "open data (CC0 1.0 on its portal, CC BY 4.0 in its metadata)",
         build=southtyrol.build_block,
+        kind="aerial",
+    ),
+    Source(
+        "slovakia-aerial",
+        "Slovakia · Ortofotomozaika → 20 cm grid",
+        "Slovakia",
+        slovakia.folder(),
+        slovakia.block_files,
+        5_000_000_000,
+        450_000_000_000,
+        "Ortofotomozaika SR 20 cm, 20 km blocks, EPSG:5514, free with its authors named (GKÚ Bratislava, NLC)",
+        build=slovakia.build_block,
         kind="aerial",
     ),
     Source(
