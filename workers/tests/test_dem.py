@@ -11,11 +11,12 @@ tiles = worker("dem/tiles.py")
 target = worker("dem/target.py")
 coverage = worker("dem/coverage.py")
 trust = worker("dem/trust.py")
-BACKFILL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "dem", "backfill.py")
+BACKFILL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dem", "backfill.py")
 
-SOURCES = {"sonny": {"label": "Sonny", "store": "dem-sonny"},
-           "dmr5": {"label": "DMR 5.0", "store": "dem-dmr5-v2", "store_area": "dem-ugkk"}}
+SOURCES = {
+    "sonny": {"label": "Sonny", "store": "dem-sonny"},
+    "dmr5": {"label": "DMR 5.0", "store": "dem-dmr5-v3", "store_area": "dem-ugkk"},
+}
 
 
 class Names(unittest.TestCase):
@@ -31,8 +32,10 @@ class Names(unittest.TestCase):
         self.assertIsNone(coverage.degree_of("NxxE019.tif"))
 
     def test_tiles_for(self):
-        self.assertEqual(target.tiles_for((19.9, 48.5, 21.1, 49.2)),
-                         ["N48E019", "N48E020", "N48E021", "N49E019", "N49E020", "N49E021"])
+        self.assertEqual(
+            target.tiles_for((19.9, 48.5, 21.1, 49.2)),
+            ["N48E019", "N48E020", "N48E021", "N49E019", "N49E020", "N49E021"],
+        )
 
     def test_degrees_box(self):
         self.assertEqual(target.degrees_box((19.9, 48.5, 21.1, 49.2)), (19, 48, 22, 50))
@@ -70,8 +73,7 @@ class Target(unittest.TestCase):
         self.tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
         json.dump({"sources": {"dem": SOURCES}}, self.tmp)
         self.tmp.close()
-        self.env = {k: os.environ.pop(k) for k in ("DEM_STORE", "DMR5_STORE", "UGKK_STORE")
-                    if k in os.environ}
+        self.env = {k: os.environ.pop(k) for k in ("DEM_STORE", "DMR5_STORE", "UGKK_STORE") if k in os.environ}
 
     def tearDown(self):
         os.remove(self.tmp.name)
@@ -79,17 +81,15 @@ class Target(unittest.TestCase):
 
     def test_area_form(self):
         r = target.target("dmr5", "vysoke_tatry", None, self.tmp.name)
-        self.assertEqual((r["form"], r["store"], r["assets"]),
-                         ("area", "dem-ugkk", "ugkk-vysoke_tatry.tif"))
+        self.assertEqual((r["form"], r["store"], r["assets"]), ("area", "dem-ugkk", "ugkk-vysoke_tatry.tif"))
 
     def test_cutout_spelled_as_stored(self):
-        self.assertEqual(target.target("dmr5", "cutout_x", None, self.tmp.name)["assets"],
-                         "ugkk-vyrez_x.tif")
+        self.assertEqual(target.target("dmr5", "cutout_x", None, self.tmp.name)["assets"], "ugkk-vyrez_x.tif")
 
     def test_whole_is_tiles(self):
         for key in ("whole", "cely", ""):
             r = target.target("dmr5", key, (19.5, 49.1, 20.5, 49.4), self.tmp.name)
-            self.assertEqual((r["form"], r["store"], r["degrees"]), ("tiles", "dem-dmr5-v2", "19,49,21,50"))
+            self.assertEqual((r["form"], r["store"], r["degrees"]), ("tiles", "dem-dmr5-v3", "19,49,21,50"))
             self.assertEqual(r["assets"], "N49E019.tif N49E020.tif")
 
     def test_sonny_never_area(self):
@@ -111,23 +111,26 @@ class Coverage(unittest.TestCase):
 
     def test_covered_pct(self):
         self.assertAlmostEqual(coverage.covered_pct((19, 49, 21, 50), [(19, 49, 20, 50)]), 50, delta=0.5)
-        self.assertAlmostEqual(coverage.covered_pct((19, 49, 21, 50),
-                                                    [(19, 49, 20, 50), (20, 49, 21, 50)]), 100)
+        self.assertAlmostEqual(coverage.covered_pct((19, 49, 21, 50), [(19, 49, 20, 50), (20, 49, 21, 50)]), 100)
         self.assertEqual(coverage.covered_pct((19, 49, 21, 50), []), 0.0)
 
     def test_empty_stamp(self):
         px = tiles.EMPTY_PX
         self.assertIsNone(coverage.empty_stamp({"size": [3601, 3601]}))
         self.assertEqual(coverage.empty_stamp({"size": [px, px]}), "")
-        self.assertEqual(coverage.empty_stamp({"size": [px, px],
-                                               "metadata": {"": {tiles.EMPTY_TAG: "v2-presne"}}}),
-                         "v2-presne")
+        self.assertEqual(
+            coverage.empty_stamp({"size": [px, px], "metadata": {"": {tiles.EMPTY_TAG: "v2-presne"}}}), "v2-presne"
+        )
 
     def test_suspects(self):
-        index = [f"N49E019.tif:{tiles.EMPTY_MAX_BYTES}", "N49E020.tif:90000000",
-                 "N48E019.tif:4000", "junk", "N48E020.tif:x"]
-        self.assertEqual(trust.suspects(index, {"N49E019.tif", "N49E020.tif", "N48E020.tif"}),
-                         ["N49E019.tif"])
+        index = [
+            f"N49E019.tif:{tiles.EMPTY_MAX_BYTES}",
+            "N49E020.tif:90000000",
+            "N48E019.tif:4000",
+            "junk",
+            "N48E020.tif:x",
+        ]
+        self.assertEqual(trust.suspects(index, {"N49E019.tif", "N49E020.tif", "N48E020.tif"}), ["N49E019.tif"])
 
 
 class ElevationRange(unittest.TestCase):
@@ -141,8 +144,7 @@ class ElevationRange(unittest.TestCase):
 
     def test_no_valid_pixel_is_no_range_even_with_min_max(self):
         # fix 379: GDAL on ubuntu 26.04 reports min/max for an all-nodata band
-        band = {"minimum": -9999.0, "maximum": -9999.0,
-                "metadata": {"": {"STATISTICS_VALID_PERCENT": "0"}}}
+        band = {"minimum": -9999.0, "maximum": -9999.0, "metadata": {"": {"STATISTICS_VALID_PERCENT": "0"}}}
         self.assertIsNone(self.range_of(band))
 
     def test_nan_is_no_range(self):
@@ -152,8 +154,7 @@ class ElevationRange(unittest.TestCase):
         self.assertIsNone(self.range_of({"metadata": {"": {"STATISTICS_VALID_PERCENT": "0"}}}))
 
     def test_heights_are_a_range(self):
-        band = {"minimum": 120.5, "maximum": 2654.0,
-                "metadata": {"": {"STATISTICS_VALID_PERCENT": "37.5"}}}
+        band = {"minimum": 120.5, "maximum": 2654.0, "metadata": {"": {"STATISTICS_VALID_PERCENT": "37.5"}}}
         self.assertEqual(self.range_of(band), (120.5, 2654.0))
 
 
@@ -174,15 +175,40 @@ class EmptyTile(unittest.TestCase):
 @needs_cmd("gdal_create", "gdalbuildvrt", "gdallocationinfo")
 class Backfill(unittest.TestCase):
     def raster(self, path, srs, ullr, size, height):
-        subprocess.run(["gdal_create", "-q", "-of", "GTiff", "-outsize", *map(str, size),
-                        "-bands", "1", "-ot", "Float32", "-burn", str(height),
-                        "-a_nodata", "-9999", "-a_srs", srs, "-a_ullr", *map(str, ullr), path],
-                       check=True)
+        subprocess.run(
+            [
+                "gdal_create",
+                "-q",
+                "-of",
+                "GTiff",
+                "-outsize",
+                *map(str, size),
+                "-bands",
+                "1",
+                "-ot",
+                "Float32",
+                "-burn",
+                str(height),
+                "-a_nodata",
+                "-9999",
+                "-a_srs",
+                srs,
+                "-a_ullr",
+                *map(str, ullr),
+                path,
+            ],
+            check=True,
+        )
 
     def height(self, path, lon, lat):
-        return float(subprocess.run(["gdallocationinfo", "-valonly", "-wgs84", path,
-                                     str(lon), str(lat)],
-                                    check=True, capture_output=True, text=True).stdout)
+        return float(
+            subprocess.run(
+                ["gdallocationinfo", "-valonly", "-wgs84", path, str(lon), str(lat)],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+        )
 
     def test_cut_with_egm2008_heights_stays_over_the_fill(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -190,8 +216,11 @@ class Backfill(unittest.TestCase):
             out = os.path.join(tmp, "all.vrt")
             self.raster(fill, "EPSG:4326", (19.8, 49.4, 20.4, 49.0), (60, 40), 1000)
             self.raster(cut, "EPSG:4326+3855", (19.9, 49.32, 20.32, 49.09), (420, 230), 2000)
-            subprocess.run([sys.executable, BACKFILL, f"--cut={cut}", f"--fill={fill}",
-                            f"--out={out}"], check=True, capture_output=True)
+            subprocess.run(
+                [sys.executable, BACKFILL, f"--cut={cut}", f"--fill={fill}", f"--out={out}"],
+                check=True,
+                capture_output=True,
+            )
             self.assertEqual(self.height(out, 20.1, 49.2), 2000)
             self.assertEqual(self.height(out, 19.85, 49.35), 1000)
 

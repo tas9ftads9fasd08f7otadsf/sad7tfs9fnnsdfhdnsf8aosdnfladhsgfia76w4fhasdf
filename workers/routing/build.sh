@@ -48,7 +48,7 @@ no_heights() {
 \`${REGION_KEY}\` goes with \`height: false\` – bicycle and walker cost as if the
 region were flat, and the route shows a dash instead of the climb.
 
-To fix: **Data · DMR 5.0** (5 m, store \`dem-dmr5-v2\`) or **Data · elevation
+To fix: **Data · DMR 5.0** (5 m, store \`dem-dmr5-v3\`) or **Data · elevation
 models**, source \`sonny\` (20 m, all of Slovakia), then build the region again.
 TEXT
 }

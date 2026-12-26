@@ -4,7 +4,7 @@ name: Data · DMR 5.0
 # The only way to DMR 5.0:
 #
 #   area: <range>          →  ugkk-<range>.tif     →  store `dem-ugkk`
-#   area: whole_country    →  tiles N49E019.tif    →  store `dem-dmr5-v2`
+#   area: whole_country    →  tiles N49E019.tif    →  store `dem-dmr5-v3`
 #
 # Build map calls it twice – both shapes may be missing at once. Stores are
 # Drive folders (`workers/drive/store.py`), not GitHub releases.
@@ -41,7 +41,7 @@ on:
           - cahrdem
           - us3dep
       area:
-        description: "Area. A range goes to dem-ugkk, the whole country to dem-dmr5-v2"
+        description: "Area. A range goes to dem-ugkk, the whole country to dem-dmr5-v3"
         required: true
         default: vysoke_tatry
         type: choice
@@ -104,7 +104,7 @@ on:
       # tiles for a smaller area too: the window widens to whole degrees.
       # Exactly what Build map refills for hillshading, which can't use a cut-out.
       tiles:
-        description: "Make 1° tiles into dem-dmr5-v2 for a range too (otherwise one cut-out)"
+        description: "Make 1° tiles into dem-dmr5-v3 for a range too (otherwise one cut-out)"
         required: false
         default: false
         type: boolean
@@ -144,7 +144,7 @@ on:
         default: ""
         type: string
       tiles:
-        # true = 1° tiles into dem-dmr5-v2, false = one COG into dem-ugkk
+        # true = 1° tiles into dem-dmr5-v3, false = one COG into dem-ugkk
         required: false
         default: false
         type: boolean
@@ -384,6 +384,10 @@ jobs:
             --summary=model-summary.md
           echo "Made:"
           ls -lh out/*.tif
+          # the refilled tiles are checked before any region is built from them
+          if [ '${{ steps.cfg.outputs.geoid }}' = egm2008 ] && [ '${{ steps.cfg.outputs.tiles }}' = true ]; then
+            python3 workers/terrain/check-heights.py --tif out/*.tif
+          fi
 
       # its own step: this rejects the request, it isn't a failed computation
       - name: Asset size check

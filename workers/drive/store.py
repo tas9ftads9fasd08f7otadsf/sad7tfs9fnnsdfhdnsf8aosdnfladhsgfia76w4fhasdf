@@ -12,8 +12,8 @@ the first write, `DRIVE_STORE_FOLDER` puts it elsewhere. "Clobber" uploads the n
 then deletes the old; the newest file of a name wins when reading. Without a
 sign-in it fails loudly – "nothing stored" and "no token" must differ.
 
-    python3 workers/drive/store.py --check | --list --store=dem-dmr5-v2
-    python3 workers/drive/store.py --get --store=dem-dmr5-v2 --dir=dem/tiles \
+    python3 workers/drive/store.py --check | --list --store=dem-dmr5-v3
+    python3 workers/drive/store.py --get --store=dem-dmr5-v3 --dir=dem/tiles \
         --name=N49E019.tif --missing-ok
     python3 workers/drive/store.py --put --store=dem-terrain --file=/tmp/x.tar.zst
     python3 workers/drive/store.py --retire [--dry-run]
@@ -56,7 +56,7 @@ KNOWN = {
     "dem-sonny1": "Elevation model – Sonny's LiDAR DTM 1″ (.hgt, 1 m height step)",
     "dem-dmr35": "Elevation model – ÚGKK DMR 3.5 (open data, 10 m)",
     # `-v2` carries the resampling fix, since `N49E020.tif` must not be renamed
-    "dem-dmr5-v2": "Elevation model – ÚGKK DMR 5.0, tiles (5 m)",
+    "dem-dmr5-v3": "Elevation model – ÚGKK DMR 5.0, tiles (5 m)",
     "dem-ugkk": "Elevation model – ÚGKK DMR 5.0, a full 1 m cut-out",
     "dem-bev": "Elevation model – BEV ALS DTM 1 m (Austria), tiles (5 m)",
     "dem-bev-area": "Elevation model – BEV ALS DTM 1 m (Austria), a full 1 m cut-out",
