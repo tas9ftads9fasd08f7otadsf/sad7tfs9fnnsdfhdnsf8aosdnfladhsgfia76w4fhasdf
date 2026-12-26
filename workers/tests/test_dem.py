@@ -68,6 +68,16 @@ class PlanTiles(unittest.TestCase):
         self.assertEqual([(w[2], w[3]) for w in write], [("N48E019", True), ("N48E020", False)])
 
 
+class WarpArgs(unittest.TestCase):
+    # 813 bug: Slovakia's converted heights went back up 42 m as they were cut into tiles
+    def test_heights_are_not_shifted_back(self):
+        cmd = tiles.warp_args(20, 49, (0.25, 0.5), "near", 3)
+        self.assertIn("-novshift", cmd)
+        self.assertEqual(cmd[cmd.index("-te") + 1 : cmd.index("-te") + 5], ["20", "49", "21", "50"])
+        self.assertEqual(cmd[cmd.index("-tr") + 1 : cmd.index("-tr") + 3], ["0.25", "0.5"])
+        self.assertEqual(cmd[cmd.index("-r") + 1], "near")
+
+
 class Target(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
