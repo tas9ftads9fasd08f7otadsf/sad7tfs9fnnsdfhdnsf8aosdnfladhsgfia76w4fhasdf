@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildStyle, THEMES, FENCE_TICK } from "../../poc/web/themes.js";
-import { FENCE_MIN_Z } from "../../poc/web/map-types.js";
+import { FENCE_MIN_Z, MAP_TYPES } from "../../poc/web/map-types.js";
 import { valueAtZoom } from "../../poc/web/layer-style.js";
 
 const style = buildStyle({
@@ -23,7 +23,7 @@ test("fences show from Mapy's z16 as a thin grey line", () => {
   // 657 Mapy's fence is #838581 at its core, so ours went darker
   assert.equal(THEMES.svetla.fence, "#858585");
   assert.ok(valueAtZoom(fence.paint["line-width"], 15) >= 0.75, "about a pixel");
-  assert.ok(byId("feature-wall").minzoom >= 16, "walls keep their own zoom");
+  assert.ok(byId("feature-hedge").minzoom >= 16, "hedges keep their own zoom");
 });
 
 // 657 owner: Mapy ticks a fence on one side; ours was a bare line
@@ -57,4 +57,19 @@ test("the historic map draws no fence ticks", () => {
   });
   const ticks = base.layers.find((l) => l.id === "feature-fence-ticks");
   assert.ok(!ticks || ticks.layout?.visibility === "none");
+});
+
+// 824 bug: from z14 to z16 the hiking map drew a wall's ticks without its line
+test("on every map a wall and its ticks start together or are both hidden", () => {
+  for (const { id: mapType } of MAP_TYPES) {
+    const built = buildStyle({
+      theme: "svetla", mapType, tilesUrl: "https://x/tiles.pmtiles", spriteUrl: "https://x/sprite",
+      glyphsUrl: "https://x/fonts/{fontstack}/{range}.pbf", featuresUrl: "https://x/features.pmtiles"
+    });
+    const [line, ticks] = ["feature-wall", "feature-wall-teeth"].map((id) => built.layers.find((l) => l.id === id));
+    const hidden = (l) => !l || l.layout?.visibility === "none";
+    assert.equal(hidden(line), hidden(ticks), `${mapType}: both or neither`);
+    if (!hidden(line)) assert.equal(line.minzoom, ticks.minzoom, `${mapType}: from one zoom`);
+    if (mapType === "turisticka") assert.equal(line.minzoom, 15);
+  }
 });
