@@ -10,7 +10,9 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "terrain"))
+WORKERS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(WORKERS, "terrain"), os.path.join(WORKERS, "lib")]
+import range_outlines  # noqa: E402
 from plane import plane  # noqa: E402
 
 # the style's own number (`poc/web/themes.js`), so the client never invents another
@@ -18,7 +20,6 @@ TERRAIN_EXAGGERATION = 1.3
 # the bulletin job's file of one micro-region (`workers/avalanche/collect.py`)
 BULLETIN = "https://raw.githubusercontent.com/{repo}/master/bulletins/{eaws}.json"
 REPOSITORY = "tas9ftads9fasd08f7otadsf/sad7tfs9fnnsdfhdnsf8aosdnfladhsgfia76w4fhasdf"
-OUTLINES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "outlines")
 
 
 def env(name, default=""):
@@ -35,16 +36,6 @@ def pmtiles_zooms(path):
 def number(text):
     value = float(text)
     return int(value) if value.is_integer() else value
-
-
-def outline(key):
-    """The range's outline as MultiPolygon coordinates, or None for its box."""
-    path = os.path.join(OUTLINES, f"{key}.geojson")
-    if not os.path.isfile(path):
-        return None
-    with open(path, encoding="utf-8") as f:
-        geoms = [feat["geometry"] for feat in json.load(f)["features"]]
-    return [poly for g in geoms for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"])]
 
 
 def manifest(site):
@@ -74,8 +65,9 @@ def manifest(site):
         "mountain": True,
     }
     # the app stands the range in for its regions inside this line, not the box
-    if outline(key):
-        region["outline"] = outline(key)
+    outline = range_outlines.read(key)
+    if outline:
+        region["outline"] = outline
     if has["contours"]:
         region.update(
             contours=f"tiles/{key}-contours.pmtiles",

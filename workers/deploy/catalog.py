@@ -13,6 +13,7 @@ _WORKERS = os.path.dirname(_HERE)
 _DATA = os.path.join(os.path.dirname(_WORKERS), "config")
 sys.path.insert(0, os.path.join(_WORKERS, "lib"))
 import map_settings  # noqa: E402
+import range_outlines  # noqa: E402
 
 _DRIVE = os.path.join(_WORKERS, "drive")
 
@@ -504,6 +505,20 @@ def name_online_aerial(data, sources):
         category.pop("aerial_sources", None)
 
 
+def name_range_outlines(data):
+    """Each range's cut-out, thinned; one cut by its box has none."""
+    category = data.get(names.MOUNTAINS)
+    if not isinstance(category, dict):
+        return
+    for key, node in (category.get(names.RANGES) or {}).items():
+        # a quick test covers a few km² of the range, which its box says
+        outline = None if split_test(key)[1] else range_outlines.for_catalog(key)
+        if outline:
+            node["outline"] = outline
+        else:
+            node.pop("outline", None)
+
+
 def write_catalog(
     path,
     parts,
@@ -694,6 +709,8 @@ def write_catalog(
     node.update(keep)
     if mountain:
         name_mountain_countries(category, map_settings.mountain_countries())
+    # every build, or a range waits for its own next one
+    name_range_outlines(data)
 
     stamp_ids(data, regions)
     foreign = [k for k in entry["maps"] if k not in {(kind or "base") for kind, *_ in uploaded}]
@@ -715,7 +732,9 @@ if __name__ == "__main__":
         for p in sys.argv[2:]:
             with open(p) as f:
                 d = json.load(f)
-            write(p, stamp_ids(migrate(d), known), "migrated to today's keys")
+            d = stamp_ids(migrate(d), known)
+            name_range_outlines(d)
+            write(p, d, "migrated to today's keys")
     else:
         raise SystemExit(
             "::error::workers/deploy/catalog.py alone answers only `--file` (which "
