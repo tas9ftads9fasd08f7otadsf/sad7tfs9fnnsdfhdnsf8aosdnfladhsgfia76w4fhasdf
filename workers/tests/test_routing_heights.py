@@ -108,6 +108,65 @@ class Heights(unittest.TestCase):
         self.assertEqual([r["via"] for r in network.restrictions], [1, 2])
         self.assertTrue(all("beyond" not in e and "taken" not in e for e in network.edges))
 
+    def ridge(self, abroad):
+        """A road up 1 km to a border on a ridge and 1 km down the far side, in 500 m pieces."""
+        e7, deg = self.h.E7, self.h.DEGREE_M
+        nodes = {i: ((48.0 + i * 500 / deg) * e7, 19.0 * e7) for i in range(5)}
+        edges = [{"from": i, "to": i + 1, "geom": [], "length_cm": 50000, "tags": {}} for i in range(4)]
+        network = SimpleNamespace(nodes=nodes, edges=edges, restrictions=[], heights={})
+        np, border = self.np, 48.0 + 1000 / deg
+        asked = []
+
+        def model(dem, lat, lon):
+            asked.append((dem, len(lat)))
+            north = (lat - 48.0) * deg
+            if dem == "own":
+                return np.where(lat <= border, 600 + 0.2 * north, np.nan)
+            # the neighbour lies half a metre off, and has the border strip too
+            return np.where(north > 900, 800.5 - 0.2 * (north - 1000), np.nan)
+
+        with mock.patch.object(self.h, "sample", model):
+            self.h.fill_with_profiles(network, "own", 5.0, 5000.0, abroad)
+        return network, asked
+
+    # 833 past a border on a ridge the road stayed 221 m above the ground
+    def test_a_road_over_a_ridge_border_comes_down(self):
+        network, _ = self.ridge(["other"])
+        self.assertEqual([network.heights[i] for i in (0, 1, 3)], [600, 700, 700])
+        self.assertAlmostEqual(network.heights[2], 800, delta=1)
+        self.assertAlmostEqual(network.heights[4], 600, delta=1)
+        down = network.edges[3]["profile"]
+        self.assertAlmostEqual((down[0] - down[-1]) / 10, 100, delta=1)
+        climbs = [max(0, b - a) for e in network.edges[2:] for a, b in zip(e["profile"], e["profile"][1:])]
+        self.assertLess(sum(climbs) / 10, 1, "the seam of two models is no hill")
+
+    # 833
+    def test_inside_the_own_model_nothing_changes(self):
+        alone, _ = self.ridge([])
+        both, asked = self.ridge(["other"])
+        self.assertEqual(alone.edges[0]["profile"], both.edges[0]["profile"])
+        self.assertEqual([alone.heights[i] for i in (0, 1)], [both.heights[i] for i in (0, 1)])
+        self.assertEqual(alone.heights[4], alone.heights[2], "without the neighbour it stays level")
+        self.assertLess(asked[1][1], asked[0][1], "only the points the own model lacks are asked for")
+
+    # 833 the first neighbour that has the ground gives it, and none is asked in vain
+    def test_neighbours_are_asked_in_turn(self):
+        np = self.np
+        has = {"own": [1, np.nan, np.nan, np.nan], "b": [9, 2, np.nan, np.nan], "c": [9, 9, 3, np.nan]}
+        asked = []
+
+        def model(dem, lat, lon):
+            asked.append(dem)
+            return np.array([has[dem][int(i)] for i in lat], dtype=float)
+
+        at = np.arange(4.0)
+        with mock.patch.object(self.h, "sample", model):
+            got = self.h.sample_over_border("own", ["b", "c"], at, at)
+            self.h.sample_over_border("own", ["b"], at[:1], at[:1])
+        self.assertEqual(got[:3].tolist(), [1, 2, 3])
+        self.assertTrue(np.isnan(got[3]))
+        self.assertEqual(asked, ["own", "b", "c", "own"])
+
     # 832 one long edge took its last height along all of it
     def test_a_long_edge_past_the_reach_goes(self):
         network, _ = self.border(1000, 8000)
