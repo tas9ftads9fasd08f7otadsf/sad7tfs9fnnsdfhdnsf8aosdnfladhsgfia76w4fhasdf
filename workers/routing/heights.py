@@ -27,6 +27,8 @@ STEP_M = 5.0
 # how far past the model's edge its last height may be taken; a z12 tile is 6.4 km wide
 REACH_M = 5000.0
 NO_LIMIT = math.inf
+# along how much road a neighbour's model leaves ours: they lie decimetres apart
+JOIN_M = 100.0
 # bridges and tunnels don't stand on the terrain, so their profile is a straight line
 ABOVE_TERRAIN = ("bridge", "tunnel")
 
@@ -139,15 +141,105 @@ def sample_over_border(dem, abroad, lat, lon):
     return out
 
 
-def fill_from_neighbours(heights, edges, nodes, taken=None, reach_m=NO_LIMIT):
+def past_border(path):
+    """`(lat, lon)` → which points lie outside the state whose outline `path` holds."""
+    import shapely  # noqa: PLC0415
+
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    parts = [shapely.from_geojson(json.dumps(p["geometry"])) for p in data.get("features") or [{"geometry": data}]]
+    state = shapely.union_all(shapely.make_valid(parts))
+    shapely.prepare(state)
+    return lambda lat, lon: ~shapely.contains_xy(state, lon, lat)
+
+
+def _beside(mask):
+    """The mask with the point before and after each of its own."""
+    out = mask.copy()
+    out[1:] |= mask[:-1]
+    out[:-1] |= mask[1:]
+    return out
+
+
+class Ground:
+    """Heights along edges: inside the state its own model first, past it the neighbours'."""
+
+    def __init__(self, dem, abroad, past, coarse, lat, lon):
+        self.own = sample(dem, lat, lon)
+        self.past = past(lat, lon)
+        self.next_door = np.full(len(lat), np.nan)
+        # the last points at home too: there both models tell how far apart they lie
+        wanted = _beside(self.past) | np.isnan(self.own)
+        for other in abroad:
+            ask = wanted & np.isnan(self.next_door)
+            if ask.any():
+                self.next_door[ask] = sample(other, lat[ask], lon[ask])
+        known = ~np.isnan(self.next_door)
+        self.theirs = np.where(self.past, known, np.isnan(self.own) & known)
+        self.height = np.where(self.theirs, self.next_door, self.own)
+        self.coarse = np.full(len(lat), np.nan)
+        empty = np.isnan(self.height) & self.past
+        if coarse and empty.any():
+            ask = _beside(empty)
+            try:
+                self.coarse[ask] = sample(coarse, lat[ask], lon[ask])
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::{coarse} couldn't be read ({e}) – roads no other model covers stay level.")
+        self.used = int((empty & ~np.isnan(self.coarse)).sum())
+
+    def _apart(self, i, j):
+        """Ours minus theirs at the seam from `i` to `j`; 0 where no point has both."""
+        for at in (i, j):
+            gap = self.own[at] - self.next_door[at]
+            if not np.isnan(gap):
+                return gap
+        return 0.0
+
+    def piece(self, start, end, step_m):
+        """One edge's heights joined at the border, and which of them GLO-30 may fill."""
+        v = self.height[start:end].copy()
+        theirs, past = self.theirs[start:end], self.past[start:end]
+        fix = np.zeros(len(v))
+        for i in np.flatnonzero(theirs[1:] != theirs[:-1]):
+            forward = past[i + 1] and (not past[i] or not theirs[i + 1])
+            near, far, way = (i, i + 1, 1) if forward else (i + 1, i, -1)
+            if not past[far]:
+                continue
+            gap = self._apart(start + near, start + far) * (1 if theirs[far] else -1)
+            k = far
+            while 0 <= k < len(v) and theirs[k] == theirs[far] and past[k]:
+                left = 1 - abs(k - far) * step_m / JOIN_M
+                if left <= 0:
+                    break
+                fix[k] += gap * left
+                k += way
+        return v + fix, self.coarse[start:end]
+
+
+def _fill_coarse(v, coarse, may):
+    """Holes of a profile from the coarse model, moved to meet the ground at their ends."""
+    out = v.copy()
+    holes = np.isnan(v) & ~np.isnan(coarse) & may
+    edges = np.flatnonzero(np.diff(np.concatenate([[0], holes.view(np.int8), [0]])))
+    for a, b in zip(edges[::2], edges[1::2]):
+        ends = [(i, v[i] - coarse[i]) for i in (a - 1, b) if 0 <= i < len(v) and not np.isnan(v[i] - coarse[i])]
+        if ends:
+            at, moved = zip(*ends)
+            out[a:b] = coarse[a:b] + np.interp(np.arange(a, b), at, moved)
+    return out
+
+
+def fill_from_neighbours(heights, edges, nodes, taken=None, reach_m=NO_LIMIT, coarse=None):
     """A node without a height takes the nearest one along the roads, `reach_m` at most.
 
-    `taken` says how far a node's own height already came from.
+    `taken` says how far a node's own height already came from, and learns it for the
+    filled ones; `coarse` has heights in the same unit whose differences are added on the way.
     """
+    coarse = coarse or {}
+    taken = {} if taken is None else taken
     missing = set(nodes) - set(heights)
     if not missing:
         return 0
-    taken = taken or {}
     roads = {}
     for h in edges:
         a, b, metres = h["from"], h["to"], h["length_cm"] / 100
@@ -160,12 +252,13 @@ def fill_from_neighbours(heights, edges, nodes, taken=None, reach_m=NO_LIMIT):
         far, u, height = heapq.heappop(queue)
         if u in missing:
             missing.discard(u)
-            heights[u] = height
+            heights[u], taken[u] = height, far
         elif far > taken.get(u, 0.0):
             continue
         for v, metres in roads.get(u, []):
             if v in missing and far + metres <= reach_m:
-                heapq.heappush(queue, (far + metres, v, height))
+                rise = coarse[v] - coarse[u] if far + metres <= REACH_M and u in coarse and v in coarse else 0
+                heapq.heappush(queue, (far + metres, v, height + rise))
     return len(missing)
 
 
@@ -252,7 +345,7 @@ def _straight(v):
     return np.linspace(v[0], v[-1], len(v))
 
 
-def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=()):
+def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=(), past=None, coarse=None):
     """`edge["profile"]` – heights in dm every `step_m`; returns (with profile, without)."""
     lat, lon, pieces = [], [], []
     for h in network.edges:
@@ -262,27 +355,40 @@ def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=()):
         lon.append(lo)
     if not pieces:
         return 0, 0
-    v = sample_over_border(dem, abroad, np.concatenate(lat), np.concatenate(lon))
+    lat, lon = np.concatenate(lat), np.concatenate(lon)
+    ground = Ground(dem, abroad, past, coarse, lat, lon) if past else None
+    v = ground.height if ground else sample_over_border(dem, abroad, lat, lon)
+    network.coarse = ground.used if ground else 0
     del lat, lon
 
     with_profile = 0
-    for h, piece in zip(network.edges, np.split(v, np.cumsum(pieces)[:-1])):
+    ends = np.cumsum(pieces)
+    for h, end, count in zip(network.edges, ends, pieces):
+        piece, rough = v[end - count : end], None
+        if ground:
+            piece, rough = ground.piece(end - count, end, step_m)
         whole = _no_holes(piece)
         if whole is None or len(whole) < 2:
             h["profile"] = []
+            if rough is not None and count > 1 and not np.isnan(rough).any():
+                h["rough"] = rough
             continue
         far = _far(piece, step_m)
         if far.max() > reach_m:
             h["profile"], h["beyond"] = [], True
             continue
         h["taken"] = (float(far[0]), float(far[-1]))
-        if any(h["tags"].get(k, "no") not in ("no", "") for k in ABOVE_TERRAIN):
-            whole = _straight(whole)
-        else:
-            whole = _smoothed(whole)
-        h["profile"] = [int(round(x * 10)) for x in whole]
+        if rough is not None:
+            whole = _no_holes(_fill_coarse(piece, rough, far <= REACH_M))
+        h["profile"] = _profile(h, whole)
         with_profile += 1
     return with_profile, len(network.edges) - with_profile
+
+
+def _profile(h, v):
+    """An edge's heights as the archive keeps them, in dm."""
+    above = any(h["tags"].get(k, "no") not in ("no", "") for k in ABOVE_TERRAIN)
+    return [int(round(x * 10)) for x in (_straight(v) if above else _smoothed(v))]
 
 
 def _to_nodes(h, from_dm, to_dm):
@@ -294,9 +400,9 @@ def _to_nodes(h, from_dm, to_dm):
         h["profile"] = [int(round(v + o)) for v, o in zip(p, fix)]
 
 
-def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=()):
+def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=(), past=None, coarse=None):
     """Edge profiles, and node heights from their ends – one sampling for both."""
-    with_profile, without_profile = profiles(network, dem, step_m, reach_m, abroad)
+    with_profile, without_profile = profiles(network, dem, step_m, reach_m, abroad, past, coarse)
     ends, taken = {}, {}
     for h in network.edges:
         p = h.get("profile")
@@ -309,11 +415,21 @@ def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=())
     for h in network.edges:
         if h.get("profile"):
             _to_nodes(h, node_dm[h["from"]], node_dm[h["to"]])
-    heights = {u: int(round(dm / 10)) for u, dm in node_dm.items()}
-    from_model = len(heights)
-    if not heights:
+    from_model = len(node_dm)
+    if not node_dm:
         return 0, 0, len(network.nodes), with_profile, without_profile
-    none = fill_from_neighbours(heights, network.edges, list(network.nodes), taken, reach_m)
+    rough = {}
+    for h in network.edges:
+        if "rough" in h:
+            rough[h["from"]], rough[h["to"]] = (int(round(x * 10)) for x in (h["rough"][0], h["rough"][-1]))
+    none = fill_from_neighbours(node_dm, network.edges, list(network.nodes), taken, reach_m, rough)
+    for h in network.edges:
+        v = h.pop("rough", None)
+        if v is not None and all(u in node_dm and taken.get(u, 0) <= REACH_M for u in (h["from"], h["to"])):
+            h["profile"] = _profile(h, v)
+            _to_nodes(h, node_dm[h["from"]], node_dm[h["to"]])
+            with_profile, without_profile = with_profile + 1, without_profile - 1
+    heights = {u: int(round(dm / 10)) for u, dm in node_dm.items()}
     if reach_m < NO_LIMIT:
         drop_beyond(network, heights)
     network.heights = heights

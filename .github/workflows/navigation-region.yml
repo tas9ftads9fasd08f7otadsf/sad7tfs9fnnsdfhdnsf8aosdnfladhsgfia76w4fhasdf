@@ -95,6 +95,14 @@ jobs:
           name: pbf
           path: data
 
+      # the state's outline: past it a road takes the neighbour's ground
+      - name: Download the region polygon
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: region-poly
+          path: data
+
       # described in `workers/routing/build.sh`
       - name: Routing network from OSM → PMTiles
         id: routing

@@ -37,9 +37,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bbox", required=True, help="west,south,east,north")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--pad", type=float, default=PAD_DEG, help="degrees around the bbox")
     args = ap.parse_args()
     w, s, e, n = (float(v) for v in args.bbox.split(","))
-    urls = tile_urls(w, s, e, n)
+    urls = tile_urls(w, s, e, n, args.pad)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     # a missing tile (sea) is skipped by `gdalbuildvrt` with a warning
     env = dict(os.environ, GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="5",

@@ -100,6 +100,16 @@ abroad() {
       echo "::warning::No tiles of the neighbour's model $source here – roads over that border stay level past it."
     fi
   done
+  if [ ! -s data/state.geojson ]; then
+    echo "::warning::No outline of the state (data/state.geojson) – past the border our own model is asked first, and roads towards countries without a model stay level."
+    return 0
+  fi
+  DEM+=(--state=data/state.geojson)
+  # TRUE, not EMPTY_DIR: that hides gdalwarp's own ENVI header
+  export GDAL_HTTP_MAX_RETRY=4 GDAL_HTTP_RETRY_DELAY=5 GDAL_DISABLE_READDIR_ON_OPEN=TRUE
+  if python3 workers/terrain/abroad.py --bbox="$DEM_BBOX" --pad=0.1 --out=dem/abroad.vrt; then
+    DEM+=(--dem-coarse=dem/abroad.vrt)
+  fi
 }
 
 DEM=()

@@ -9,8 +9,10 @@ import os
 import sys
 import time
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lib"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import format as fmt  # noqa: E402
+import map_settings  # noqa: E402
 import tags as tags_mod  # noqa: E402
 
 # the map's grid, so neighbouring regions' border tiles line up by z/x/y
@@ -160,12 +162,17 @@ def build(zxy, edges, restrictions, network, dictionary, country, order):
     return d
 
 
+def copernicus_credit():
+    """The notice GLO-30 asks for, from the settings' `credits`."""
+    return map_settings.credits()["copernicus"]["work"]
+
+
 def network_heights(network):
     """Node heights when the network has them – else no column is written."""
     return getattr(network, "heights", None) or {}
 
 
-def sample_heights(network, dem, step_m=0.0, own_model=False, abroad=()):
+def sample_heights(network, dem, step_m=0.0, own_model=False, abroad=(), state="", coarse=""):
     """Heights from the model; asked for and not got is an error, never a flat network."""
     import heights  # noqa: PLC0415
 
@@ -175,7 +182,7 @@ def sample_heights(network, dem, step_m=0.0, own_model=False, abroad=()):
     try:
         if step_m > 0:
             from_model, from_neighbours, none, with_prof, no_prof = heights.fill_with_profiles(
-                network, dem, step_m, reach, abroad
+                network, dem, step_m, reach, abroad, heights.past_border(state) if state else None, coarse
             )
         else:
             from_model, from_neighbours, none = heights.fill(network, dem, reach, abroad)
@@ -185,6 +192,9 @@ def sample_heights(network, dem, step_m=0.0, own_model=False, abroad=()):
     if network.nodes and not from_model:
         raise SystemExit(f"::error::Model {dem} gave none of {len(network.nodes)} nodes a height – no flat archive.")
     print(f"Heights: {from_model} nodes from the model, {from_neighbours} from neighbours ({time.time() - t0:.0f} s)")
+    used = getattr(network, "coarse", 0)
+    if used:
+        print(f"Past the border {used} samples come from Copernicus GLO-30, joined to the ground at the border")
     if step_m > 0:
         print(f"Profile every {step_m:g} m: {with_prof} edges, {no_prof} without")
     beyond = getattr(network, "beyond", 0)
@@ -261,6 +271,8 @@ def main():
     ap.add_argument(
         "--dem-abroad", action="append", default=[], help="a neighbour's model, for points `--dem` has nothing at"
     )
+    ap.add_argument("--state", default="", help="the state's outline: past it `--dem-abroad` is asked before `--dem`")
+    ap.add_argument("--dem-coarse", default="", help="a surface model for points past `--state` no other model has")
     ap.add_argument("--own-model", action="store_true", help="the country's own `--dem`: roads far past it go")
     ap.add_argument("--dictionary", default="", help="`rail` for the track graph's tag dictionary, else the road's")
     ap.add_argument(
@@ -289,7 +301,7 @@ def main():
     )
 
     if args.dem:
-        sample_heights(network, args.dem, args.profile_step, args.own_model, args.dem_abroad)
+        sample_heights(network, args.dem, args.profile_step, args.own_model, args.dem_abroad, args.state, args.dem_coarse)
     else:
         print(
             "::warning::The archive goes WITHOUT NODE HEIGHTS (`--dem`): bicycle "
@@ -378,6 +390,7 @@ def main():
                 "format": "rtil",
                 "description": "Routing network with tags – the phone computes the cost",
                 "graph": graph,
+                **({"attribution": copernicus_credit()} if getattr(network, "coarse", 0) else {}),
             },
         )
 
