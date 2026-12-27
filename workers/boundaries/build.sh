@@ -27,9 +27,20 @@ osmium tags-filter --overwrite -o data/boundaries.osm.pbf \
   data/region.osm.pbf --expressions="$FILTER"
 
 # the state border relation comes whole from `plan/pbf.sh`, so cut it to the region
-workers/lib/region-cut.sh data/boundaries.osm.pbf "$REGION_BBOX"
+# districts nest in a region, but a range cuts municipalities: left incomplete they make no area
+if [ "$SCHEMA_NAME" = range ]; then
+  CUT_WHOLE=multipolygon,boundary workers/lib/region-cut.sh data/boundaries.osm.pbf "$REGION_BBOX"
+  LABELS=(--region=data/region.geojson)
+  python3 -c 'import shapely' 2>/dev/null \
+    || python3 -m pip install --quiet --break-system-packages shapely \
+    || python3 -m pip install --quiet shapely
+else
+  workers/lib/region-cut.sh data/boundaries.osm.pbf "$REGION_BBOX"
+  LABELS=()
+fi
 
-python3 workers/boundaries/labels.py --pbf=data/boundaries.osm.pbf --out=data/boundaries-labels.osm.pbf
+python3 workers/boundaries/labels.py --pbf=data/boundaries.osm.pbf --out=data/boundaries-labels.osm.pbf \
+  ${LABELS[@]+"${LABELS[@]}"}
 mv data/boundaries-labels.osm.pbf data/boundaries.osm.pbf
 
 BEFORE=$(stat -c%s data/region.osm.pbf)

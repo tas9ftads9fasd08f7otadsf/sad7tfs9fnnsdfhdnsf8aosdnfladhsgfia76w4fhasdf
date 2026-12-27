@@ -62,7 +62,8 @@ class RangeSchema(unittest.TestCase):
         for layer in schema("range").values():
             for feature in layer["features"]:
                 for key, value in wanted(feature["include_when"]):
-                    if key == "admin_level":
+                    # `labels.py` makes the part's label after the prefilter
+                    if key in ("admin_level", "part_label"):
                         continue
                     kinds = {"r", "w"} if feature["geometry"] != "point" else {"n"}
                     with self.subTest(layer=layer["id"], tag=f"{key}={value}"):
@@ -76,6 +77,16 @@ class RangeBuild(unittest.TestCase):
             src = f.read()
         self.assertIn("range) FILTER=workers/boundaries/range-filter.txt; SUFFIX=range-boundaries", src)
         self.assertIn('OUT="_site/tiles/${REGION_KEY}-${SUFFIX}.pmtiles"', src)
+
+    # 836 the second cut dropped 9 of Krivánska Malá Fatra's 17 municipalities
+    def test_only_a_range_keeps_the_borders_it_cuts_whole(self):
+        with open(os.path.join(BOUNDARIES, "build.sh"), encoding="utf-8") as f:
+            src = f.read()
+        ranged, other = src.split('if [ "$SCHEMA_NAME" = range ]; then', 1)[1].split("\nfi\n", 1)[0].split("\nelse\n")
+        self.assertIn("CUT_WHOLE=multipolygon,boundary workers/lib/region-cut.sh", ranged)
+        self.assertIn("--region=data/region.geojson", ranged)
+        self.assertIn("workers/lib/region-cut.sh", other)
+        self.assertNotIn("CUT_WHOLE", other)
 
 
 if __name__ == "__main__":

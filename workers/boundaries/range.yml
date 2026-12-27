@@ -190,6 +190,29 @@ layers:
             - admin_level: ["9", "10", "11"]
         attributes: *area_attrs
 
+      # a municipality the range cuts, named inside its part (`labels.py`)
+      - source: osm
+        geometry: point
+        min_zoom: 8
+        include_when:
+          part_label: "yes"
+        attributes:
+          - key: name
+          - key: name_en
+            value:
+              tag_value: "name:en"
+          - key: admin_level
+          - key: ref
+          - key: wikidata
+          - key: wikipedia
+          - key: osm_id
+            value:
+              tag_value: part_of_id
+            type: long
+          - key: osm_type
+            value:
+              tag_value: part_of_type
+
   # 3. where the name is drawn – the settlement point, better than a polygon centroid
   - id: place
     features:
@@ -377,6 +400,26 @@ examples:
         tags:
           name: Vysoké Tatry
           admin_level: 8
+
+  - name: A municipality the range cuts is named inside its part, as the municipality it is
+    input:
+      source: osm
+      geometry: point
+      tags:
+        part_label: "yes"
+        part_of_id: "1861135"
+        part_of_type: relation
+        admin_level: "8"
+        name: Terchová
+    output:
+      - layer: boundary_label
+        geometry: point
+        min_zoom: 8
+        tags:
+          name: Terchová
+          admin_level: 8
+          osm_id: 1861135
+          osm_type: relation
 
   - name: A settlement part is an area from z12 with its name
     input:

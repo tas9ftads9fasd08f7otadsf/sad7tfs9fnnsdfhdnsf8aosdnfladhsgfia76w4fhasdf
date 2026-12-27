@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -119,12 +120,54 @@ class RegionCut(unittest.TestCase):
         box = calls[0].split("-b ", 1)[1].split()[0]
         self.assertEqual([round(float(v), 6) for v in box.split(",")], [17.1, 48.1, 17.2, 48.2])
 
+    def test_types_are_kept_whole_only_when_asked(self):
+        calls, _ = self.cut("17.1,48.1,17.2,48.2", self.poly)
+        self.assertNotIn("types=", calls[0])
+        calls, _ = self.cut("17.1,48.1,17.2,48.2", self.poly, CUT_WHOLE="multipolygon,boundary")
+        self.assertIn("-S types=multipolygon,boundary", calls[-1])
+
     def test_nothing_to_cut_by_keeps_the_pbf(self):
         calls, log = self.cut("", os.path.join(self.dir.name, "none.poly"))
         self.assertEqual(calls, [])
         self.assertIn("::warning::", log)
         with open(self.pbf) as f:
             self.assertEqual(f.read(), "uncut data")
+
+
+# a municipality with one border way inside the box, two reaching out and one wholly beyond
+CUT_THROUGH = """<?xml version="1.0"?><osm version="0.6">
+<node id="1" version="1" lon="17.0" lat="48.0"/><node id="2" version="1" lon="17.0" lat="48.1"/>
+<node id="3" version="1" lon="17.4" lat="48.1"/><node id="4" version="1" lon="17.4" lat="48.0"/>
+<way id="1" version="1"><nd ref="1"/><nd ref="2"/></way>
+<way id="2" version="1"><nd ref="2"/><nd ref="3"/></way>
+<way id="3" version="1"><nd ref="3"/><nd ref="4"/></way>
+<way id="4" version="1"><nd ref="4"/><nd ref="1"/></way>
+<relation id="1" version="1"><member type="way" ref="1" role="outer"/><member type="way" ref="2" role="outer"/>
+<member type="way" ref="3" role="outer"/><member type="way" ref="4" role="outer"/><tag k="type" v="boundary"/>
+<tag k="boundary" v="administrative"/><tag k="admin_level" v="8"/><tag k="name" v="Terchová"/></relation>
+</osm>
+"""
+
+
+# 836 Terchová's border left the range's box, so the range had no Terchová
+@unittest.skipUnless(shutil.which("osmium"), "needs osmium")
+class RealCut(unittest.TestCase):
+    def ways(self, whole):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, pbf = os.path.join(tmp, "a.osm"), os.path.join(tmp, "a.osm.pbf")
+            with open(source, "w", encoding="utf-8") as f:
+                f.write(CUT_THROUGH)
+            subprocess.run(["osmium", "cat", source, "-o", pbf], check=True, capture_output=True)
+            r = run(["bash", CUT, pbf, "16.95,47.95,17.05,48.15", os.path.join(tmp, "none.poly")], {"CUT_WHOLE": whole})
+            self.assertEqual(r.returncode, 0, r.stderr)
+            out = subprocess.run(["osmium", "cat", pbf, "-t", "way", "-f", "opl"], check=True, capture_output=True, text=True)
+        return [line.split()[0] for line in out.stdout.splitlines()]
+
+    def test_a_border_the_cut_goes_through_stays_closed(self):
+        self.assertEqual(self.ways("multipolygon,boundary"), ["w1", "w2", "w3", "w4"])
+
+    def test_without_it_the_far_piece_is_lost(self):
+        self.assertNotIn("w3", self.ways(""))
 
 
 if __name__ == "__main__":
