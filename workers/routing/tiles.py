@@ -174,7 +174,9 @@ def sample_heights(network, dem, step_m=0.0, own_model=False):
     roads = len(network.edges)
     try:
         if step_m > 0:
-            from_model, from_neighbours, none, with_prof, no_prof = heights.fill_with_profiles(network, dem, step_m, reach)
+            from_model, from_neighbours, none, with_prof, no_prof = heights.fill_with_profiles(
+                network, dem, step_m, reach
+            )
         else:
             from_model, from_neighbours, none = heights.fill(network, dem, reach)
             with_prof, no_prof = 0, len(network.edges)
