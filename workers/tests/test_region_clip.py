@@ -160,7 +160,9 @@ class RealCut(unittest.TestCase):
             subprocess.run(["osmium", "cat", source, "-o", pbf], check=True, capture_output=True)
             r = run(["bash", CUT, pbf, "16.95,47.95,17.05,48.15", os.path.join(tmp, "none.poly")], {"CUT_WHOLE": whole})
             self.assertEqual(r.returncode, 0, r.stderr)
-            out = subprocess.run(["osmium", "cat", pbf, "-t", "way", "-f", "opl"], check=True, capture_output=True, text=True)
+            out = subprocess.run(
+                ["osmium", "cat", pbf, "-t", "way", "-f", "opl"], check=True, capture_output=True, text=True
+            )
         return [line.split()[0] for line in out.stdout.splitlines()]
 
     def test_a_border_the_cut_goes_through_stays_closed(self):

@@ -231,16 +231,29 @@ class BoundaryLabels(unittest.TestCase):
         west = [[17.18, 48.22], [17.205, 48.22], [17.205, 48.30], [17.18, 48.30], [17.18, 48.22]]
         far = [[17.29, 48.22], [17.35, 48.22], [17.35, 48.30], [17.29, 48.30], [17.29, 48.22]]
         sliver = [[17.4399, 48.22], [17.45, 48.22], [17.45, 48.30], [17.4399, 48.30], [17.4399, 48.22]]
-        region = {"type": "Feature", "properties": {"kind": "outline", "margin_m": 0},
-                  "geometry": {"type": "MultiPolygon", "coordinates": [[west], [far], [sliver]]}}
+        region = {
+            "type": "Feature",
+            "properties": {"kind": "outline", "margin_m": 0},
+            "geometry": {"type": "MultiPolygon", "coordinates": [[west], [far], [sliver]]},
+        }
         with tempfile.TemporaryDirectory() as tmp:
             out, outline = os.path.join(tmp, "m.osm.pbf"), os.path.join(tmp, "region.geojson")
             with open(outline, "w") as f:
                 json.dump(region, f)
             r = subprocess.run(
-                [sys.executable, os.path.join(WORKERS, "boundaries/labels.py"), "--pbf",
-                 os.path.join(FIXTURES, "municipalities.osm"), "--out", out, "--region", outline],
-                capture_output=True, text=True)
+                [
+                    sys.executable,
+                    os.path.join(WORKERS, "boundaries/labels.py"),
+                    "--pbf",
+                    os.path.join(FIXTURES, "municipalities.osm"),
+                    "--out",
+                    out,
+                    "--region",
+                    outline,
+                ],
+                capture_output=True,
+                text=True,
+            )
             self.assertEqual(r.returncode, 0, r.stderr)
             tags = read(out)
             places = nodes(out)
@@ -249,8 +262,10 @@ class BoundaryLabels(unittest.TestCase):
         self.assertNotIn("named_by_place", tags[("r", 303)], "a sliver has no room for a name")
         parts = {k: t for k, t in tags.items() if t.get("part_label") == "yes"}
         self.assertEqual(list(parts), [("n", 26)], "one label, after the last node")
-        self.assertEqual({k: parts[("n", 26)][k] for k in ("name", "admin_level", "part_of_id", "part_of_type")},
-                         {"name": "Svätý Jur", "admin_level": "8", "part_of_id": "301", "part_of_type": "relation"})
+        self.assertEqual(
+            {k: parts[("n", 26)][k] for k in ("name", "admin_level", "part_of_id", "part_of_type")},
+            {"name": "Svätý Jur", "admin_level": "8", "part_of_id": "301", "part_of_type": "relation"},
+        )
         lon, lat = places[26]
         self.assertTrue(17.19 < lon < 17.205 and 48.24 < lat < 48.28, (lon, lat))
 

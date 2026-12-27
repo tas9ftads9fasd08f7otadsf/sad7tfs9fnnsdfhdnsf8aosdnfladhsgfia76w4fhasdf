@@ -3,6 +3,7 @@
 
 `--region`: only a point the region keeps counts; a municipality it cuts gets a label inside.
 """
+
 import argparse
 import os
 import sys
@@ -34,8 +35,7 @@ class Collect(osmium.SimpleHandler):
     def node(self, n):
         self.last_node = max(self.last_node, n.id)
         if "place" in n.tags and n.location.valid():
-            self.points.append((n.id, n.tags.get("name"), n.tags.get("wikidata"),
-                                n.location.lon, n.location.lat))
+            self.points.append((n.id, n.tags.get("name"), n.tags.get("wikidata"), n.location.lon, n.location.lat))
 
     def area(self, a):
         t = a.tags
@@ -100,14 +100,17 @@ def parts(rings, region):
 def km2(polygon):
     import math
 
-    return polygon.area * 111.32 ** 2 * math.cos(math.radians(polygon.centroid.y)) if polygon.area else 0
+    return polygon.area * 111.32**2 * math.cos(math.radians(polygon.centroid.y)) if polygon.area else 0
 
 
 def label(key, tags, lonlat, number):
     kind, osm_id = key
     return osmium.osm.mutable.Node(
-        id=number, version=1, location=lonlat,
-        tags={**tags, PART: "yes", "part_of_id": str(osm_id), "part_of_type": "way" if kind == "w" else "relation"})
+        id=number,
+        version=1,
+        location=lonlat,
+        tags={**tags, PART: "yes", "part_of_id": str(osm_id), "part_of_type": "way" if kind == "w" else "relation"},
+    )
 
 
 def main():
@@ -140,8 +143,10 @@ def main():
         write.flush()
     finally:
         writer.close()
-    print(f"Municipalities: {len(seen.areas)}, {len(marked) - len(labels)} named by their settlement point, "
-          f"{len(labels)} by a label in their part")
+    print(
+        f"Municipalities: {len(seen.areas)}, {len(marked) - len(labels)} named by their settlement point, "
+        f"{len(labels)} by a label in their part"
+    )
 
 
 if __name__ == "__main__":
