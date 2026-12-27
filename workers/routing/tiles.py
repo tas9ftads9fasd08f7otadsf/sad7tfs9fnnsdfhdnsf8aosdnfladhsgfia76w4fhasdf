@@ -15,6 +15,8 @@ import tags as tags_mod  # noqa: E402
 
 # the map's grid, so neighbouring regions' border tiles line up by z/x/y
 ZOOM = 9
+# roads past the height model that may be left out: the ends of ways over the border
+BEYOND_SHARE = 0.01
 # a dense city won't fit the budget, so its tile is cut deeper
 ZOOM_MAX = 13
 E7 = 1e7
@@ -168,6 +170,7 @@ def sample_heights(network, dem, step_m=0.0):
     import heights  # noqa: PLC0415
 
     t0 = time.time()
+    roads = len(network.edges)
     try:
         if step_m > 0:
             from_model, from_neighbours, none, with_prof, no_prof = heights.fill_with_profiles(network, dem, step_m)
@@ -181,11 +184,16 @@ def sample_heights(network, dem, step_m=0.0):
     print(f"Heights: {from_model} nodes from the model, {from_neighbours} from neighbours ({time.time() - t0:.0f} s)")
     if step_m > 0:
         print(f"Profile every {step_m:g} m: {with_prof} edges, {no_prof} without")
-    if none:
+    beyond = getattr(network, "beyond", 0)
+    if beyond > roads * BEYOND_SHARE:
+        raise SystemExit(
+            f"::error::{beyond} of {roads} edges lie over {heights.REACH_M / 1000:g} km past model {dem} – "
+            f"it lacks a part of the region, and no archive goes out with made-up climbs."
+        )
+    if beyond:
         print(
-            f"::warning::{none} of {len(network.nodes)} nodes have no height, "
-            f"not even from a neighbour – model {dem} doesn't cover them; they "
-            f"are 0 m in the archive."
+            f"::warning::{beyond} of {roads} edges ({none} nodes) lie over {heights.REACH_M / 1000:g} km past "
+            f"model {dem}, so they aren't in the archive."
         )
     if step_m > 0 and no_prof:
         print(

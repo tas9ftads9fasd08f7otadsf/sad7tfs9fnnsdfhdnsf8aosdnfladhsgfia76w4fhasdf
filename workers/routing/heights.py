@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Heights from the model – a profile along each edge at a fixed step, bilinear from the mosaic."""
 
+import heapq
 import json
 import math
 import os
@@ -23,6 +24,8 @@ WINDOW_PX = 4096
 DEGREE_M = 111320.0
 # distance between profile samples
 STEP_M = 5.0
+# how far past the model's edge its last height may be taken; a z12 tile is 6.4 km wide
+REACH_M = 5000.0
 # bridges and tunnels don't stand on the terrain, so their profile is a straight line
 ABOVE_TERRAIN = ("bridge", "tunnel")
 
@@ -124,22 +127,48 @@ def sample(dem, lat, lon, tmp="/tmp/routing-heights"):
     return out
 
 
-def fill_from_neighbours(heights, edges, nodes):
-    """A node without a height takes a graph neighbour's – while there is one."""
+def fill_from_neighbours(heights, edges, nodes, taken=None):
+    """A node without a height takes the nearest one along the roads, `REACH_M` at most.
+
+    `taken` says how far a node's own height already came from.
+    """
     missing = set(nodes) - set(heights)
-    while missing:
-        new = {}
-        for h in edges:
-            a, b = h["from"], h["to"]
-            if a in missing and b in heights:
-                new[a] = heights[b]
-            elif b in missing and a in heights:
-                new[b] = heights[a]
-        if not new:
-            break
-        heights.update(new)
-        missing -= set(new)
+    if not missing:
+        return 0
+    taken = taken or {}
+    roads = {}
+    for h in edges:
+        a, b, metres = h["from"], h["to"], h["length_cm"] / 100
+        if a in missing or b in missing:
+            roads.setdefault(a, []).append((b, metres))
+            roads.setdefault(b, []).append((a, metres))
+    queue = [(taken.get(u, 0.0), u, heights[u]) for u in roads if u in heights]
+    heapq.heapify(queue)
+    while queue:
+        far, u, height = heapq.heappop(queue)
+        if u in missing:
+            missing.discard(u)
+            heights[u] = height
+        elif far > taken.get(u, 0.0):
+            continue
+        for v, metres in roads.get(u, []):
+            if v in missing and far + metres <= REACH_M:
+                heapq.heappush(queue, (far + metres, v, height))
     return len(missing)
+
+
+def drop_beyond(network, heights):
+    """Edges past the model's reach go: at 0 m or a far height they would climb falsely."""
+    kept = [h for h in network.edges if not h.pop("beyond", False) and h["from"] in heights and h["to"] in heights]
+    network.beyond = len(network.edges) - len(kept)
+    if not network.beyond:
+        return
+    network.edges = kept
+    pairs = {(h["from"], h["to"]) for h in kept}
+    pairs |= {(b, a) for a, b in pairs}
+    network.restrictions = [r for r in network.restrictions if all(tuple(e) in pairs for e in r["edges"])]
+    used = {u for pair in pairs for u in pair}
+    network.nodes = {u: at for u, at in network.nodes.items() if u in used}
 
 
 def fill(network, dem):
@@ -154,6 +183,7 @@ def fill(network, dem):
     if not heights:
         return 0, 0, len(ids)
     none = fill_from_neighbours(heights, network.edges, ids)
+    drop_beyond(network, heights)
     network.heights = heights
     return from_model, len(heights) - from_model, none
 
@@ -185,6 +215,15 @@ def _no_holes(v):
         return v
     at = np.flatnonzero(valid)
     return np.interp(np.arange(len(v)), at, v[at])
+
+
+def _far(v, step_m):
+    """How far each sample is from the nearest one the model has, in metres."""
+    at = np.flatnonzero(~np.isnan(v))
+    i = np.arange(len(v))
+    after = np.searchsorted(at, i)
+    before = at[np.clip(after - 1, 0, None)]
+    return np.minimum(np.abs(i - before), np.abs(at[np.clip(after, None, len(at) - 1)] - i)) * step_m
 
 
 def _smoothed(v):
@@ -219,6 +258,11 @@ def profiles(network, dem, step_m=STEP_M):
         if whole is None or len(whole) < 2:
             h["profile"] = []
             continue
+        far = _far(piece, step_m)
+        if far.max() > REACH_M:
+            h["profile"], h["beyond"] = [], True
+            continue
+        h["taken"] = (float(far[0]), float(far[-1]))
         if any(h["tags"].get(k, "no") not in ("no", "") for k in ABOVE_TERRAIN):
             whole = _straight(whole)
         else:
@@ -240,9 +284,11 @@ def _to_nodes(h, from_dm, to_dm):
 def fill_with_profiles(network, dem, step_m=STEP_M):
     """Edge profiles, and node heights from their ends – one sampling for both."""
     with_profile, without_profile = profiles(network, dem, step_m)
-    ends = {}
+    ends, taken = {}, {}
     for h in network.edges:
         p = h.get("profile")
+        for node, metres in zip((h["from"], h["to"]), h.pop("taken", ())):
+            taken[node] = min(metres, taken.get(node, metres))
         if p:
             ends.setdefault(h["from"], []).append(p[0])
             ends.setdefault(h["to"], []).append(p[-1])
@@ -254,6 +300,7 @@ def fill_with_profiles(network, dem, step_m=STEP_M):
     from_model = len(heights)
     if not heights:
         return 0, 0, len(network.nodes), with_profile, without_profile
-    none = fill_from_neighbours(heights, network.edges, list(network.nodes))
+    none = fill_from_neighbours(heights, network.edges, list(network.nodes), taken)
+    drop_beyond(network, heights)
     network.heights = heights
     return (from_model, len(heights) - from_model, none, with_profile, without_profile)

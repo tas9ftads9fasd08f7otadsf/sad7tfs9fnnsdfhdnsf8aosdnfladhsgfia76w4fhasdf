@@ -36,8 +36,14 @@ if [ "$AFTER" -lt 2000 ]; then
 fi
 
 # a height every 5 m along the road; Sonny 20 m is the fallback where DMR is missing
-DEM_SOURCE="${ROUTING_DEM_SOURCE:-dmr5}"
-DEM_FALLBACK="${ROUTING_DEM_FALLBACK:-sonny}"
+DEM_SOURCE=$(python3 workers/routing/dem-source.py "$REGION_KEY")
+if [ -n "$DEM_SOURCE" ]; then
+  # abroad there is no second model: Sonny's tiles are Slovakia's
+  DEM_FALLBACK="$DEM_SOURCE"
+else
+  DEM_SOURCE="${ROUTING_DEM_SOURCE:-dmr5}"
+  DEM_FALLBACK="${ROUTING_DEM_FALLBACK:-sonny}"
+fi
 PROFILE_STEP="${ROUTING_PROFILE_STEP_M:-5}"
 
 # on the run page, since a log warning gets missed
@@ -98,7 +104,7 @@ elif [ -n "${DEM_BBOX:-}" ]; then
     from_fallback
     DEM=(--dem="dem/$DEM_FALLBACK/all.vrt" --profile-step="$PROFILE_STEP")
   else
-    no_flat_network "The region's elevation model ($DEM_SOURCE nor $DEM_FALLBACK) didn't download"
+    no_flat_network "The region's elevation model ($DEM_SOURCE, else $DEM_FALLBACK) didn't download"
   fi
 else
   no_flat_network "The region has no elevation model bbox (DEM_BBOX)"
