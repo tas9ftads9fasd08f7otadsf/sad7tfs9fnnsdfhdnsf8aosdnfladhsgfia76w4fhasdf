@@ -89,6 +89,19 @@ try_dem() {
   [ "$rc" -eq 0 ] && [ -s "dem/$source/all.vrt" ]
 }
 
+# roads over the border: without the neighbour's ground they'd stay at the ridge's height
+abroad() {
+  local source
+  for source in $(python3 workers/routing/dem-source.py "$REGION_KEY" "$DEM_BBOX"); do
+    # any share will do; 0 would mean the whole default
+    if DEM_MIN_COVER_PCT=0.01 try_dem "$source"; then
+      DEM+=(--dem-abroad="dem/$source/all.vrt")
+    else
+      echo "::warning::No tiles of the neighbour's model $source here – roads over that border stay level past it."
+    fi
+  done
+}
+
 DEM=()
 MIN_COVER=$(python3 workers/dem/min-cover.py "$REGION_KEY")
 if [ "$MIN_COVER" = 0 ]; then
@@ -101,6 +114,7 @@ elif [ -n "${DEM_BBOX:-}" ]; then
     || python3 -m pip install --quiet --break-system-packages numpy
   if try_dem "$DEM_SOURCE"; then
     DEM=(--dem="dem/$DEM_SOURCE/all.vrt" --profile-step="$PROFILE_STEP" "${OWN_MODEL[@]}")
+    abroad
   elif [ "$DEM_FALLBACK" != "$DEM_SOURCE" ] && try_dem "$DEM_FALLBACK"; then
     echo "::warning::$DEM_SOURCE isn't in the store for this region – the profile comes from $DEM_FALLBACK."
     from_fallback
