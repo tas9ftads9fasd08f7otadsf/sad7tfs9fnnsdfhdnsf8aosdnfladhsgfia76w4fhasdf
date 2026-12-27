@@ -26,6 +26,7 @@ DEGREE_M = 111320.0
 STEP_M = 5.0
 # how far past the model's edge its last height may be taken; a z12 tile is 6.4 km wide
 REACH_M = 5000.0
+NO_LIMIT = math.inf
 # bridges and tunnels don't stand on the terrain, so their profile is a straight line
 ABOVE_TERRAIN = ("bridge", "tunnel")
 
@@ -127,8 +128,8 @@ def sample(dem, lat, lon, tmp="/tmp/routing-heights"):
     return out
 
 
-def fill_from_neighbours(heights, edges, nodes, taken=None):
-    """A node without a height takes the nearest one along the roads, `REACH_M` at most.
+def fill_from_neighbours(heights, edges, nodes, taken=None, reach_m=NO_LIMIT):
+    """A node without a height takes the nearest one along the roads, `reach_m` at most.
 
     `taken` says how far a node's own height already came from.
     """
@@ -152,7 +153,7 @@ def fill_from_neighbours(heights, edges, nodes, taken=None):
         elif far > taken.get(u, 0.0):
             continue
         for v, metres in roads.get(u, []):
-            if v in missing and far + metres <= REACH_M:
+            if v in missing and far + metres <= reach_m:
                 heapq.heappush(queue, (far + metres, v, height))
     return len(missing)
 
@@ -171,7 +172,7 @@ def drop_beyond(network, heights):
     network.nodes = {u: at for u, at in network.nodes.items() if u in used}
 
 
-def fill(network, dem):
+def fill(network, dem, reach_m=NO_LIMIT):
     """`network.heights` from the model; returns (from model, from neighbours, none)."""
     ids = list(network.nodes)
     lat = np.array([network.nodes[u][0] for u in ids], dtype=np.float64) / E7
@@ -182,8 +183,9 @@ def fill(network, dem):
     from_model = len(heights)
     if not heights:
         return 0, 0, len(ids)
-    none = fill_from_neighbours(heights, network.edges, ids)
-    drop_beyond(network, heights)
+    none = fill_from_neighbours(heights, network.edges, ids, reach_m=reach_m)
+    if reach_m < NO_LIMIT:
+        drop_beyond(network, heights)
     network.heights = heights
     return from_model, len(heights) - from_model, none
 
@@ -239,7 +241,7 @@ def _straight(v):
     return np.linspace(v[0], v[-1], len(v))
 
 
-def profiles(network, dem, step_m=STEP_M):
+def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT):
     """`edge["profile"]` – heights in dm every `step_m`; returns (with profile, without)."""
     lat, lon, pieces = [], [], []
     for h in network.edges:
@@ -259,7 +261,7 @@ def profiles(network, dem, step_m=STEP_M):
             h["profile"] = []
             continue
         far = _far(piece, step_m)
-        if far.max() > REACH_M:
+        if far.max() > reach_m:
             h["profile"], h["beyond"] = [], True
             continue
         h["taken"] = (float(far[0]), float(far[-1]))
@@ -281,9 +283,9 @@ def _to_nodes(h, from_dm, to_dm):
         h["profile"] = [int(round(v + o)) for v, o in zip(p, fix)]
 
 
-def fill_with_profiles(network, dem, step_m=STEP_M):
+def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT):
     """Edge profiles, and node heights from their ends – one sampling for both."""
-    with_profile, without_profile = profiles(network, dem, step_m)
+    with_profile, without_profile = profiles(network, dem, step_m, reach_m)
     ends, taken = {}, {}
     for h in network.edges:
         p = h.get("profile")
@@ -300,7 +302,8 @@ def fill_with_profiles(network, dem, step_m=STEP_M):
     from_model = len(heights)
     if not heights:
         return 0, 0, len(network.nodes), with_profile, without_profile
-    none = fill_from_neighbours(heights, network.edges, list(network.nodes), taken)
-    drop_beyond(network, heights)
+    none = fill_from_neighbours(heights, network.edges, list(network.nodes), taken, reach_m)
+    if reach_m < NO_LIMIT:
+        drop_beyond(network, heights)
     network.heights = heights
     return (from_model, len(heights) - from_model, none, with_profile, without_profile)

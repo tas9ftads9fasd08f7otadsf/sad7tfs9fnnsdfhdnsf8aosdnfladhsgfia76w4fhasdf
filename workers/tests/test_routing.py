@@ -214,6 +214,14 @@ class AskedHeights(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "::error::3 of 200 edges"):
             self.sample(network, fill_with_profiles=beyond(3))
 
+    # 832
+    def test_only_a_country_s_own_model_has_a_reach(self):
+        for own, reach in ((False, self.heights.NO_LIMIT), (True, self.heights.REACH_M)):
+            fill = mock.Mock(return_value=(4, 0, 0, 4, 0))
+            with mock.patch.object(self.heights, "fill_with_profiles", fill), redirect_stdout(io.StringIO()):
+                self.tiles.sample_heights(grid(2), "all.vrt", 5.0, own)
+            self.assertEqual(fill.call_args.args[3], reach)
+
     def test_an_area_without_a_road_needs_no_height(self):
         self.sample(SimpleNamespace(nodes={}, edges=[]), fill_with_profiles=lambda *_: (0, 0, 0, 0, 0))
 

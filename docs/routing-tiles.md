@@ -34,8 +34,9 @@ nevyrobil, spadne sa na Sonnyho 20 m a beh to napíše do súhrnu.
 
 **Výška uzla** je meter nad morom pod križovatkou a berie sa z konca profilu
 susednej hrany, takže sa tie dve čísla nemôžu rozísť. Uzol, pod ktorým model
-nič nemá, vezme výšku najbližšieho uzla po cestách, najviac z 5 km (`REACH_M`
-v `heights.py`). Cesty ešte ďalej za okrajom modelu (konce ciest za hranicou)
+nič nemá, vezme výšku najbližšieho uzla po cestách; keď ani ten nie je, má 0 m
+a beh to povie. V Česku a Rakúsku (`routing_dem`) sa výška berie najviac z 5 km
+(`REACH_M` v `heights.py`). Cesty ešte ďalej za okrajom modelu (konce ciest za hranicou)
 v archíve nie sú; keď je ich viac ako 1 %, modelu chýba kus kraja a beh skončí
 chybou.
 

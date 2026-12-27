@@ -249,6 +249,7 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
         r = self.build(95, "17,48,18,49")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("--dem=dem/dmr5/all.vrt", self.read("tiles-args.txt"))
+        self.assertNotIn("--own-model", self.read("tiles-args.txt"))
 
     # 832 Sonny's corner tiles would have stood in for Austria's own model
     @needs("osmium", "pmtiles", "shapely", "numpy")
@@ -267,6 +268,7 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(self.read("fetched.txt").split(), ["bev"])
         self.assertIn("--dem=dem/bev/all.vrt", self.read("tiles-args.txt"))
+        self.assertIn("--own-model", self.read("tiles-args.txt"))
 
     # 831 the app shows a dash for the climb by this word, not a measured zero
     @needs("osmium", "pmtiles", "shapely", "numpy")

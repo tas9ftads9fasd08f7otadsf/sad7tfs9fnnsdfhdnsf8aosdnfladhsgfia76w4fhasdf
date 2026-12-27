@@ -70,11 +70,11 @@ class Heights(unittest.TestCase):
             {"from": 3, "to": 4, "length_cm": 100},
         ]
         heights = {1: 100}
-        self.assertEqual(self.h.fill_from_neighbours(heights, edges, [1, 2, 3, 4]), 1)
+        self.assertEqual(self.h.fill_from_neighbours(heights, edges, [1, 2, 3, 4], reach_m=5000.0), 1)
         self.assertEqual(heights, {1: 100, 2: 100, 3: 100})
         # a height that already came 1 km has 4 km left
         heights = {1: 100}
-        self.assertEqual(self.h.fill_from_neighbours(heights, edges, [1, 2, 3, 4], {1: 1000.0}), 2)
+        self.assertEqual(self.h.fill_from_neighbours(heights, edges, [1, 2, 3, 4], {1: 1000.0}, 5000.0), 2)
 
     # 832 the nearest height wins, whatever the order of the edges
     def test_the_nearest_height_is_taken(self):
@@ -84,7 +84,7 @@ class Heights(unittest.TestCase):
             self.assertEqual(self.h.fill_from_neighbours(heights, order, [1, 2, 3]), 0)
             self.assertEqual(heights[2], 500)
 
-    def border(self, *lengths_m, step_m=100.0):
+    def border(self, *lengths_m, step_m=100.0, reach_m=5000.0):
         """A road north from 48.0° in pieces; the model ends at 48.01°, 1.1 km on."""
         e7, at, nodes, edges = self.h.E7, 48.0, {0: (48.0 * self.h.E7, 19.0 * self.h.E7)}, []
         for i, metres in enumerate(lengths_m):
@@ -95,7 +95,7 @@ class Heights(unittest.TestCase):
         network = SimpleNamespace(nodes=nodes, edges=edges, restrictions=restrictions, heights={})
         model = lambda dem, lat, lon: self.np.where(lat < 48.01, 300 + 1000 * (lat - 48), self.np.nan)  # noqa: E731
         with mock.patch.object(self.h, "sample", model):
-            return network, self.h.fill_with_profiles(network, None, step_m)
+            return network, self.h.fill_with_profiles(network, None, step_m, reach_m)
 
     # 832 past the border a road stays level, and further on it isn't in the archive
     def test_a_road_over_the_border_never_climbs_falsely(self):
@@ -113,6 +113,14 @@ class Heights(unittest.TestCase):
         network, _ = self.border(1000, 8000)
         self.assertEqual([(e["from"], e["to"]) for e in network.edges], [(0, 1)])
         self.assertEqual(network.beyond, 1)
+
+    # 832 Slovakia's regions lose no road: the limit is for a country's own model alone
+    def test_without_a_limit_every_road_stays(self):
+        network, result = self.border(1000, 8000, 2000, reach_m=self.h.NO_LIMIT)
+        self.assertEqual([len(network.edges), len(network.restrictions), len(network.nodes)], [3, 2, 4])
+        self.assertFalse(hasattr(network, "beyond"))
+        self.assertEqual(set(network.heights), {0, 1, 2, 3})
+        self.assertEqual(result[2], 0)
 
     # 832
     def test_a_network_inside_the_model_keeps_every_edge(self):

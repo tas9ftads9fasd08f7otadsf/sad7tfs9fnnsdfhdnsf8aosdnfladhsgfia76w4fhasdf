@@ -36,10 +36,12 @@ if [ "$AFTER" -lt 2000 ]; then
 fi
 
 # a height every 5 m along the road; Sonny 20 m is the fallback where DMR is missing
+OWN_MODEL=()
 DEM_SOURCE=$(python3 workers/routing/dem-source.py "$REGION_KEY")
 if [ -n "$DEM_SOURCE" ]; then
   # abroad there is no second model: Sonny's tiles are Slovakia's
   DEM_FALLBACK="$DEM_SOURCE"
+  OWN_MODEL=(--own-model)
 else
   DEM_SOURCE="${ROUTING_DEM_SOURCE:-dmr5}"
   DEM_FALLBACK="${ROUTING_DEM_FALLBACK:-sonny}"
@@ -98,7 +100,7 @@ elif [ -n "${DEM_BBOX:-}" ]; then
   python3 -c 'import numpy' 2>/dev/null \
     || python3 -m pip install --quiet --break-system-packages numpy
   if try_dem "$DEM_SOURCE"; then
-    DEM=(--dem="dem/$DEM_SOURCE/all.vrt" --profile-step="$PROFILE_STEP")
+    DEM=(--dem="dem/$DEM_SOURCE/all.vrt" --profile-step="$PROFILE_STEP" "${OWN_MODEL[@]}")
   elif [ "$DEM_FALLBACK" != "$DEM_SOURCE" ] && try_dem "$DEM_FALLBACK"; then
     echo "::warning::$DEM_SOURCE isn't in the store for this region – the profile comes from $DEM_FALLBACK."
     from_fallback
