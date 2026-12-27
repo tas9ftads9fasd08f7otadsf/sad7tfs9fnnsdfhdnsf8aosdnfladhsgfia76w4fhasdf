@@ -4,6 +4,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -75,6 +76,14 @@ class MinCover(unittest.TestCase):
         for tile in land:
             self.assertLess(covered - share(*tile), limit, tile)
 
+    # 831 their regions stopped at the routing network: it has no height model there
+    def test_countries_without_a_model_say_so(self):
+        settings = worker("lib/map_settings.py").regions()
+        cover = worker("dem/min-cover.py").min_cover
+        flat = {key for key in settings if cover(key, settings) == 0}
+        self.assertEqual(flat, {k for k, v in settings.items() if v.get("country") in ("cesko", "rakusko")})
+        self.assertLessEqual({"cesko", "jihocesky", "rakusko", "burgenland", "wien"}, flat)
+
 
 @needs_cmd("bash")
 class SonnyShort(Work):
@@ -111,6 +120,12 @@ sys.exit(60 < float(args["--min-pct"]))
     def test_a_region_that_says_so_goes_on(self):
         r = self.fetch(50)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 831 a flat network's 0 let contours and hillshading through with a corner of a model
+    def test_no_model_for_routing_lets_no_partial_mosaic_through(self):
+        r = self.fetch(0)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("(at least 95 % wanted)", r.stdout)
 
 
 @needs_cmd("bash")
@@ -151,13 +166,24 @@ class RocksAndContours(Work):
 
 @needs_cmd("bash")
 class FlatNetwork(Work):
-    def build(self, cover):
-        shadow_workers(self.work, {"dem/min-cover.py": f"print({cover})\n", "routing/tiles.py": ""})
+    FETCH = """#!/usr/bin/env bash
+echo "$4" >> fetched.txt
+[ -f model ] || exit 1
+mkdir -p "$2" && echo x > "$2/all.vrt"
+"""
+    TILES = "import sys\nopen('tiles-args.txt', 'w').write(' '.join(sys.argv[1:]))\n"
+
+    def build(self, cover, bbox=""):
+        shadow_workers(
+            self.work,
+            {"dem/min-cover.py": f"print({cover})\n", "dem/fetch.sh": self.FETCH, "routing/tiles.py": self.TILES},
+        )
+        os.chmod(os.path.join(self.work, "workers/dem/fetch.sh"), 0o755)
         self.put("data/region.osm.pbf")
         self.put("data/routing.osm.pbf")
         # GNU's `stat -c%s`, which macOS lacks
         with Stubs(sudo=OK, osmium=OK, stat=[{"match": ".*", "out": "5000\n"}]) as s:
-            return self.bash(s, "workers/routing/build.sh", DEM_BBOX="", ROUTING_COUNTRY="sk", REGION_NAME="Trnava")
+            return self.bash(s, "workers/routing/build.sh", DEM_BBOX=bbox, ROUTING_COUNTRY="sk", REGION_NAME="Trnava")
 
     @needs("osmium", "pmtiles", "shapely", "numpy")
     def test_no_model_stops_the_network(self):
@@ -169,7 +195,69 @@ class FlatNetwork(Work):
     def test_a_region_without_any_model_may_be_flat(self):
         r = self.build(0)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("::warning::The region has no elevation model bbox", r.stdout)
+        self.assertIn("::warning::Routing has no height model for this region", r.stdout)
+
+    def read(self, rel):
+        path = os.path.join(self.work, rel)
+        if not os.path.exists(path):
+            return ""
+        with open(path) as f:
+            return f.read()
+
+    # 831 a neighbour's tiles in the corner spread their heights over the whole region
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_a_region_without_a_model_takes_no_neighbours_corner(self):
+        for corner in (False, True):
+            with self.subTest(corner=corner):
+                if corner:
+                    self.put("model")
+                r = self.build(0, "15.995,46.83,17.162,48.12")
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertEqual(self.read("fetched.txt"), "")
+                self.assertIn("--region-key=", self.read("tiles-args.txt"))
+                self.assertNotIn("--dem", self.read("tiles-args.txt"))
+                shutil.rmtree(os.path.join(self.work, "workers"))
+
+    # 831
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_a_region_with_a_model_still_stops_without_it(self):
+        r = self.build(95, "17,48,18,49")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertEqual(self.read("fetched.txt").split(), ["dmr5", "sonny"])
+        self.assertIn("no flat network goes out", r.stdout)
+        self.assertEqual(self.read("tiles-args.txt"), "")
+
+    # 831
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_a_region_with_a_model_has_its_heights(self):
+        self.put("model")
+        r = self.build(95, "17,48,18,49")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("--dem=dem/dmr5/all.vrt", self.read("tiles-args.txt"))
+
+    # 831 the app shows a dash for the climb by this word, not a measured zero
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_a_flat_archive_says_it_has_no_heights(self):
+        self.put(
+            "roads.osm",
+            '<osm version="0.6">'
+            '<node id="1" version="1" lat="47.50" lon="16.50"/><node id="2" version="1" lat="47.51" lon="16.51"/>'
+            '<way id="3" version="1"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/></way></osm>',
+        )
+        out = os.path.join(self.work, "flat.pmtiles")
+        script = os.path.join(WORKERS, "routing/tiles.py")
+        pbf = "--pbf=" + os.path.join(self.work, "roads.osm")
+        subprocess.run(
+            [sys.executable, script, pbf, "--out=" + out, "--region-key=burgenland", "--country=AT"],
+            check=True,
+            capture_output=True,
+        )
+        from pmtiles.reader import MmapSource, Reader
+
+        with open(out, "rb") as f:
+            text = json.dumps(Reader(MmapSource(f)).metadata())
+        self.assertIn('"height": false', text.replace("\\", ""))
+        self.assertIn('"profile": false', text.replace("\\", ""))
 
 
 @needs_cmd("bash", "node")

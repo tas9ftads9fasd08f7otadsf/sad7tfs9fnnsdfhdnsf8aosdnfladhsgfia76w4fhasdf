@@ -48,8 +48,8 @@ no_heights() {
 \`${REGION_KEY}\` goes with \`height: false\` – bicycle and walker cost as if the
 region were flat, and the route shows a dash instead of the climb.
 
-To fix: **Data · DMR 5.0** (5 m, store \`dem-dmr5-v3\`) or **Data · elevation
-models**, source \`sonny\` (20 m, all of Slovakia), then build the region again.
+Routing has no height model for it. Once it has one, take \`dem_min_cover_pct: 0\` off the region or
+its country in \`config/map-settings.json\` and build the region again.
 TEXT
 }
 
@@ -66,11 +66,9 @@ the region again.
 TEXT
 }
 
-# a flat network only where the settings say there is no model
-flat_is_fine() {
-  [ "$(python3 workers/dem/min-cover.py "$REGION_KEY")" = 0 ] && return 0
+no_flat_network() {
   echo "::error::$1 – no flat network goes out. A region without any model says \`dem_min_cover_pct: 0\` in config/map-settings.json."
-  return 1
+  exit 1
 }
 
 # returns 0 when the source downloaded
@@ -84,7 +82,12 @@ try_dem() {
 }
 
 DEM=()
-if [ -n "${DEM_BBOX:-}" ]; then
+MIN_COVER=$(python3 workers/dem/min-cover.py "$REGION_KEY")
+if [ "$MIN_COVER" = 0 ]; then
+  # no model is tried: a neighbour's corner tile would spread its heights over the region
+  echo "::warning::Routing has no height model for this region (\`dem_min_cover_pct: 0\`) – the archive goes without heights."
+  no_heights
+elif [ -n "${DEM_BBOX:-}" ]; then
   sudo apt-get install -y -qq gdal-bin
   python3 -c 'import numpy' 2>/dev/null \
     || python3 -m pip install --quiet --break-system-packages numpy
@@ -95,14 +98,10 @@ if [ -n "${DEM_BBOX:-}" ]; then
     from_fallback
     DEM=(--dem="dem/$DEM_FALLBACK/all.vrt" --profile-step="$PROFILE_STEP")
   else
-    flat_is_fine "The region's elevation model ($DEM_SOURCE nor $DEM_FALLBACK) didn't download"
-    echo "::warning::The region's elevation model ($DEM_SOURCE nor $DEM_FALLBACK) didn't download – the archive goes without heights."
-    no_heights
+    no_flat_network "The region's elevation model ($DEM_SOURCE nor $DEM_FALLBACK) didn't download"
   fi
 else
-  flat_is_fine "The region has no elevation model bbox (DEM_BBOX)"
-  echo "::warning::The region has no elevation model bbox (DEM_BBOX) – the archive goes without heights."
-  no_heights
+  no_flat_network "The region has no elevation model bbox (DEM_BBOX)"
 fi
 
 COUNTRY="${ROUTING_COUNTRY:-}"

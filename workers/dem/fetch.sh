@@ -108,8 +108,10 @@ if [ "$have" -lt "$WANT" ]; then
 fi
 echo "$SRC_LABEL: $have of $WANT tiles from store $SRC_STORE ✓"
 
-# a region partly at sea or without a model says so in map-settings.json (`dem_min_cover_pct`)
+# a region partly at sea says so in map-settings.json (`dem_min_cover_pct`)
 MIN_COVER="${DEM_MIN_COVER_PCT:-$(python3 "$HERE/min-cover.py" "${REGION_KEY:-}")}"
+# 0 is for a flat routing network alone: no other layer goes out from a corner
+[ "$MIN_COVER" = 0 ] && MIN_COVER=95
 # does it cover the area? a file count can't tell: tiles with a few hundred metres
 # of data under a whole degree's name let gdal_contour through at 48 % of a region
 COV="$DIR/coverage.txt"
