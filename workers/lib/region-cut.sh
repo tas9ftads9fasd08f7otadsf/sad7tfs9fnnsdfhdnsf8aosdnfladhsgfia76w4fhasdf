@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Drop from the PBF what lies wholly outside the region, so it can't get into a tile.
 # By rectangle: a feature on the border itself has nodes right on the polygon line.
+# `CUT_WHOLE`: relation types kept whole, for borders the region cuts through.
 #
 #   workers/lib/region-cut.sh data/water.osm.pbf "$REGION_BBOX"
 set -euo pipefail
@@ -33,6 +34,8 @@ if [ -z "$BOX" ]; then
 fi
 
 BEFORE=$(wc -c < "$PBF")  # not GNU `stat -c`: the tests run this on a Mac too
-osmium extract --overwrite -s smart -b "$BOX" -o "${PBF%.osm.pbf}-cut.osm.pbf" "$PBF"
+WHOLE=()
+[ -z "${CUT_WHOLE:-}" ] || WHOLE=(-S "types=$CUT_WHOLE")
+osmium extract --overwrite -s smart ${WHOLE[@]+"${WHOLE[@]}"} -b "$BOX" -o "${PBF%.osm.pbf}-cut.osm.pbf" "$PBF"
 mv "${PBF%.osm.pbf}-cut.osm.pbf" "$PBF"
 echo "Cut to region ($BOX): $(( BEFORE / 1048576 )) MB → $(( $(wc -c < "$PBF") / 1048576 )) MB" >&2

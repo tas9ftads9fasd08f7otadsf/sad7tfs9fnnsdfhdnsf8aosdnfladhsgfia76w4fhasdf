@@ -2836,6 +2836,12 @@ po Užhorod, na každom zoome vyše tisíc čiar hraníc celého Slovenska a bod
 sídel až po Banskú Bystricu. Okres sa rezom nerozpadne: obec leží v okrese
 a okres v kraji, takže hranica kraja nepretína ani jeden z nich.
 
+**Pohorie obce pretína**, preto si jeho hranice nechajú relácie celé
+(`CUT_WHOLE` v `region-cut.sh`): bez toho chýbalo v Krivánskej Malej Fatre
+9 zo 17 obcí, aj Terchová, a polovica pohoria neležala v žiadnej. Presah odreže
+`clip-tiles.sh`. Obec, ktorej bod sídla leží za obrysom, dostane od `labels.py
+--region` popis vnútri svojej časti (`part_label`).
+
 **Body majú VLASTNÝ `.pmtiles`** (`workers/features/points.yml`) presne kvôli
 balíku `body`: `feature_line`, `feature_area` aj `feature_point` kedysi
 vznikali v jednom súbore (`features.yml`) a appka ich nemala ako rozdeliť bez

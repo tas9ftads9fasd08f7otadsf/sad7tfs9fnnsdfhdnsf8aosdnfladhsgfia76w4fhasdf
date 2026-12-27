@@ -9,6 +9,7 @@ REGIONAL = ("boundary", "boundary_line", "boundary_label", "place")
 
 def schema(name):
     import yaml
+
     with open(os.path.join(BOUNDARIES, f"{name}.yml"), encoding="utf-8") as f:
         return {layer["id"]: layer for layer in yaml.safe_load(f)["layers"]}
 
@@ -47,13 +48,13 @@ class RangeSchema(unittest.TestCase):
         regional, ranged = schema("boundaries"), schema("range")
         for layer in REGIONAL:
             with self.subTest(layer=layer):
-                self.assertEqual(ranged[layer]["features"][:len(regional[layer]["features"])],
-                                 regional[layer]["features"])
+                self.assertEqual(
+                    ranged[layer]["features"][: len(regional[layer]["features"])], regional[layer]["features"]
+                )
 
     def test_settlement_parts_and_nature_are_in(self):
         ranged = schema("range")
-        levels = [v for f in ranged["boundary"]["features"] for k, v in wanted(f["include_when"])
-                  if k == "admin_level"]
+        levels = [v for f in ranged["boundary"]["features"] for k, v in wanted(f["include_when"]) if k == "admin_level"]
         self.assertIn("11", levels)
         self.assertTrue({"nature_area", "nature_label", "ridge", "valley"} <= set(ranged))
 
@@ -62,12 +63,18 @@ class RangeSchema(unittest.TestCase):
         for layer in schema("range").values():
             for feature in layer["features"]:
                 for key, value in wanted(feature["include_when"]):
-                    if key == "admin_level":
+                    # `labels.py` makes the part's label after the prefilter
+                    if key in ("admin_level", "part_label"):
                         continue
                     kinds = {"r", "w"} if feature["geometry"] != "point" else {"n"}
                     with self.subTest(layer=layer["id"], tag=f"{key}={value}"):
-                        self.assertTrue(any(value in rules.get((kind, key), ()) or "*" in rules.get((kind, key), ())
-                                            for kind in kinds), f"{key}={value} isn't in range-filter.txt")
+                        self.assertTrue(
+                            any(
+                                value in rules.get((kind, key), ()) or "*" in rules.get((kind, key), ())
+                                for kind in kinds
+                            ),
+                            f"{key}={value} isn't in range-filter.txt",
+                        )
 
 
 class RangeBuild(unittest.TestCase):
@@ -76,6 +83,16 @@ class RangeBuild(unittest.TestCase):
             src = f.read()
         self.assertIn("range) FILTER=workers/boundaries/range-filter.txt; SUFFIX=range-boundaries", src)
         self.assertIn('OUT="_site/tiles/${REGION_KEY}-${SUFFIX}.pmtiles"', src)
+
+    # 836 the second cut dropped 9 of Krivánska Malá Fatra's 17 municipalities
+    def test_only_a_range_keeps_the_borders_it_cuts_whole(self):
+        with open(os.path.join(BOUNDARIES, "build.sh"), encoding="utf-8") as f:
+            src = f.read()
+        ranged, other = src.split('if [ "$SCHEMA_NAME" = range ]; then', 1)[1].split("\nfi\n", 1)[0].split("\nelse\n")
+        self.assertIn("CUT_WHOLE=multipolygon,boundary workers/lib/region-cut.sh", ranged)
+        self.assertIn("--region=data/region.geojson", ranged)
+        self.assertIn("workers/lib/region-cut.sh", other)
+        self.assertNotIn("CUT_WHOLE", other)
 
 
 if __name__ == "__main__":
