@@ -170,13 +170,15 @@ class Heights(unittest.TestCase):
         self.assertTrue(np.isnan(got[3]))
         self.assertEqual(asked, ["own", "b", "c", "own"])
 
-    def crossing(self, own, other=None, coarse=None, pieces=(500,) * 4, reach_m=5000.0):
+    def crossing(self, own, other=None, coarse=None, pieces=(500,) * 4, reach_m=5000.0, lone=False, back=math.inf):
         """A road north from 48.0° over a border 1 km on; each model is metres north → height."""
         np, deg, at = self.np, self.h.DEGREE_M, [0]
         for metres in pieces:
             at.append(at[-1] + metres)
         nodes = {i: ((48.0 + m / deg) * self.h.E7, 19.0 * self.h.E7) for i, m in enumerate(at)}
         edges = [{"from": i, "to": i + 1, "geom": [], "length_cm": m * 100, "tags": {}} for i, m in enumerate(pieces)]
+        if lone:
+            del edges[2]
         network = SimpleNamespace(nodes=nodes, edges=edges, restrictions=[], heights={})
         models = {"own": own, "other": other, "coarse": coarse}
 
@@ -185,7 +187,10 @@ class Heights(unittest.TestCase):
                 raise OSError("no answer")
             return np.array([models[dem]((x - 48.0) * deg) for x in lat], dtype=float)
 
-        past = lambda lat, lon: (lat - 48.0) * deg > 1000.5  # noqa: E731
+        def past(lat, lon):
+            north = (lat - 48.0) * deg
+            return (north > 1000.5) & (north < back)
+
         with mock.patch.object(self.h, "sample", model), redirect_stdout(io.StringIO()) as said:
             result = self.h.fill_with_profiles(
                 network, "own", 5.0, reach_m, ["other"] if other else [], past, "coarse" if coarse else None
@@ -209,8 +214,23 @@ class Heights(unittest.TestCase):
         self.assertLessEqual(max(steps), 4, "in dm")
         self.assertEqual(network.heights[4], 304)
 
-    # 834 a neighbour without the ground here leaves our own, bent or not
-    def test_our_own_is_second_past_the_border(self):
+    # 834 past the Krkonoše ridge our own model rose 40 m where the ground falls
+    def test_our_bent_end_moves_no_coarse_model(self):
+        def own(m):
+            return 300 if m < 1001 else 340 if m < 1300 else math.nan
+
+        network, _, _ = self.crossing(own, coarse=lambda m: 320 - max(0, m - 1000) * 0.1)
+        for i, height in enumerate((300, 300, 300, 250, 200)):
+            self.assertAlmostEqual(network.heights[i], height, delta=1)
+        self.assertLess(self.climb(network), 0.5)
+
+    # 834 a road past the border that meets none from home has only our own model
+    def test_a_lone_road_past_the_border_keeps_our_own(self):
+        network, _, _ = self.crossing(lambda m: 300 + m / 100, coarse=lambda m: 500, lone=True)
+        self.assertEqual([network.heights[i] for i in range(5)], [300, 305, 310, 315, 320])
+
+    # 834 without a neighbour or a coarse model our own is what is left, bent or not
+    def test_our_own_is_last_past_the_border(self):
         network, _, _ = self.crossing(lambda m: 300 + m / 100, lambda m: math.nan)
         self.assertEqual(network.heights[4], 320)
 
@@ -244,7 +264,10 @@ class Heights(unittest.TestCase):
     # 834 a road that leaves and comes back joins at both ends
     def test_a_road_that_comes_back_joins_at_both_ends(self):
         network, _, _ = self.crossing(
-            lambda m: 300 if m < 1001 else 310 if m > 1500 else math.nan, coarse=lambda m: 330, pieces=(2000,)
+            lambda m: 300 if m < 1001 else 310 if m > 1500 else math.nan,
+            coarse=lambda m: 330,
+            pieces=(2000,),
+            back=1500.5,
         )
         self.assertAlmostEqual(self.climb(network), 10, delta=0.3)
 

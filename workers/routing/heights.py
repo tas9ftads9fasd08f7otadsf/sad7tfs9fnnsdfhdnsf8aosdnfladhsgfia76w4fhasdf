@@ -162,7 +162,10 @@ def _beside(mask):
 
 
 class Ground:
-    """Heights along edges: inside the state its own model first, past it the neighbours'."""
+    """Heights along edges: at home the state's own model first, past the border the neighbours'.
+
+    Past it our own comes last, after GLO-30: it is bent there, tens of metres off.
+    """
 
     def __init__(self, dem, abroad, past, coarse, lat, lon):
         self.own = sample(dem, lat, lon)
@@ -178,14 +181,16 @@ class Ground:
         self.theirs = np.where(self.past, known, np.isnan(self.own) & known)
         self.height = np.where(self.theirs, self.next_door, self.own)
         self.coarse = np.full(len(lat), np.nan)
-        empty = np.isnan(self.height) & self.past
+        empty = self.past & ~known
         if coarse and empty.any():
             ask = _beside(empty)
             try:
                 self.coarse[ask] = sample(coarse, lat[ask], lon[ask])
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::{coarse} couldn't be read ({e}) – roads no other model covers stay level.")
-        self.used = int((empty & ~np.isnan(self.coarse)).sum())
+        rough = empty & ~np.isnan(self.coarse)
+        self.height[rough] = np.nan
+        self.used = int(rough.sum())
 
     def _apart(self, i, j):
         """Ours minus theirs at the seam from `i` to `j`; 0 where no point has both."""
@@ -213,7 +218,7 @@ class Ground:
                     break
                 fix[k] += gap * left
                 k += way
-        return v + fix, self.coarse[start:end]
+        return v + fix, self.coarse[start:end], self.own[start:end]
 
 
 def _fill_coarse(v, coarse, may):
@@ -364,14 +369,14 @@ def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=(), past=None
     with_profile = 0
     ends = np.cumsum(pieces)
     for h, end, count in zip(network.edges, ends, pieces):
-        piece, rough = v[end - count : end], None
+        piece, rough, own = v[end - count : end], None, None
         if ground:
-            piece, rough = ground.piece(end - count, end, step_m)
+            piece, rough, own = ground.piece(end - count, end, step_m)
         whole = _no_holes(piece)
         if whole is None or len(whole) < 2:
             h["profile"] = []
-            if rough is not None and count > 1 and not np.isnan(rough).any():
-                h["rough"] = rough
+            if ground and count > 1 and ground.past[end - count : end].all() and not np.isnan(rough).any():
+                h["rough"], h["own"] = rough, own
             continue
         far = _far(piece, step_m)
         if far.max() > reach_m:
@@ -400,6 +405,18 @@ def _to_nodes(h, from_dm, to_dm):
         h["profile"] = [int(round(v + o)) for v, o in zip(p, fix)]
 
 
+def _own_ends(edges, node_dm):
+    """Roads past the border that touch no road from home keep our own model's heights."""
+    lone = {}
+    for h in edges:
+        if "own" in h and h["from"] not in node_dm and h["to"] not in node_dm:
+            for node, x in ((h["from"], h["own"][0]), (h["to"], h["own"][-1])):
+                if not np.isnan(x):
+                    lone[node] = int(round(x * 10))
+    node_dm.update(lone)
+    return bool(lone)
+
+
 def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=(), past=None, coarse=None):
     """Edge profiles, and node heights from their ends – one sampling for both."""
     with_profile, without_profile = profiles(network, dem, step_m, reach_m, abroad, past, coarse)
@@ -422,9 +439,12 @@ def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=(),
     for h in network.edges:
         if "rough" in h:
             rough[h["from"]], rough[h["to"]] = (int(round(x * 10)) for x in (h["rough"][0], h["rough"][-1]))
-    none = fill_from_neighbours(node_dm, network.edges, list(network.nodes), taken, reach_m, rough)
+    nodes = list(network.nodes)
+    none = fill_from_neighbours(node_dm, network.edges, nodes, taken, reach_m, rough)
+    if none and _own_ends(network.edges, node_dm):
+        none = fill_from_neighbours(node_dm, network.edges, nodes, taken, reach_m, rough)
     for h in network.edges:
-        v = h.pop("rough", None)
+        v, _ = h.pop("rough", None), h.pop("own", None)
         if v is not None and all(u in node_dm and taken.get(u, 0) <= REACH_M for u in (h["from"], h["to"])):
             h["profile"] = _profile(h, v)
             _to_nodes(h, node_dm[h["from"]], node_dm[h["to"]])
