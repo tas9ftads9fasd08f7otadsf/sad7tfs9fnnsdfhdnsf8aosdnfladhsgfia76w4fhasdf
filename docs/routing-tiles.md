@@ -42,8 +42,12 @@ chybou.
 
 **Za hranicou** Slovenska, Česka a Rakúska berie cesta zem z modelu suseda
 (`routing_neighbours` v nastaveniach), ale len tam, kde vlastný model nič nemá,
-takže výšky vnútri krajiny sa tým nemenia. Keď sa model suseda nestiahne, beh to
-povie a cesta za hranicou ostane v poslednej výške.
+takže výšky vnútri krajiny sa tým nemenia. Za obrysom štátu (`data/state.geojson`)
+sa pýta najprv sused, až potom vlastný model, ktorý je za hranicou skreslený, a nakoniec
+Copernicus GLO-30, najviac 5 km od poslednej vlastnej výšky. GLO-30 je model povrchu,
+v lese stojí na stromoch, preto sa na každej ceste posunie tak, aby na hranici
+nadviazal bez schodu. Archív, ktorý ho použil, to povie v `attribution`. Čo sa
+nestiahne, to beh povie a cesta za hranicou ostane v poslednej výške.
 
 **Výškový profil hrany** je to, čo z výšok robí stúpanie. Do verzie s ním
 niesla hrana len výšku svojich dvoch koncov, a medzi dvomi križovatkami je aj

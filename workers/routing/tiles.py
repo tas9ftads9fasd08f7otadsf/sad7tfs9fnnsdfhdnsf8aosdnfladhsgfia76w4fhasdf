@@ -164,7 +164,10 @@ def build(zxy, edges, restrictions, network, dictionary, country, order):
 
 def copernicus_credit():
     """The notice GLO-30 asks for, from the settings' `credits`."""
-    return map_settings.credits()["copernicus"]["work"]
+    return (
+        map_settings.credits()["copernicus"]["work"] + ". The organisations in charge of the Copernicus programme "
+        "by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30."
+    )
 
 
 def network_heights(network):
@@ -301,7 +304,9 @@ def main():
     )
 
     if args.dem:
-        sample_heights(network, args.dem, args.profile_step, args.own_model, args.dem_abroad, args.state, args.dem_coarse)
+        sample_heights(
+            network, args.dem, args.profile_step, args.own_model, args.dem_abroad, args.state, args.dem_coarse
+        )
     else:
         print(
             "::warning::The archive goes WITHOUT NODE HEIGHTS (`--dem`): bicycle "
