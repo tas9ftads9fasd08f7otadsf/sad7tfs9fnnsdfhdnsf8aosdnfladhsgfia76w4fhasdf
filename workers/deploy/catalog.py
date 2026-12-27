@@ -174,11 +174,15 @@ def now():
 
 
 def region_models(man, reg):
-    """Which source each layer of the region comes from – height models and photos."""
+    """Which source each layer of the region comes from – height models and photos.
+
+    A layer rebuilt alone has no manifest, only the run's environment.
+    """
     return {
-        "contours": reg.get("dem_source"),
-        "rocks": reg.get("rock_source"),
-        "shading": man.get("dem_source"),
+        "contours": reg.get("dem_source") or env("CONTOURS_SOURCE"),
+        "rocks": reg.get("rock_source") or env("ROCKS_SOURCE"),
+        "shading": man.get("dem_source") or env("TERRAIN_SOURCE"),
+        "abroad": env("TERRAIN_ABROAD_SOURCE"),
         "aerial_summer": reg.get("aerial_summer_source"),
         "aerial_winter": reg.get("aerial_winter_source"),
     }

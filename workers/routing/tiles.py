@@ -164,10 +164,7 @@ def build(zxy, edges, restrictions, network, dictionary, country, order):
 
 def copernicus_credit():
     """The notice GLO-30 asks for, from the settings' `credits`."""
-    return (
-        map_settings.credits()["copernicus"]["work"] + ". The organisations in charge of the Copernicus programme "
-        "by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30."
-    )
+    return map_settings.credits()["copernicus"]["work"]
 
 
 def network_heights(network):

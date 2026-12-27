@@ -174,6 +174,13 @@ echo "dem_source=$TDEM" >> "$GITHUB_OUTPUT"
 # after falling back to Sonny, the original model's cache key mustn't get these tiles
 echo "fell_back=$FELL_BACK" >> "$GITHUB_OUTPUT"
 echo "plane_abroad=$PLANE_ABROAD" >> "$GITHUB_OUTPUT"
+# whose ground lies past the state border, for the catalog: low zooms show it in every
+# whole region, and an archive without it is never stored
+ABROAD_SOURCE=""
+if [ "$CUT_KEY" = whole ] && [ -s data/state.geojson ] && [ "$PLANE_ABROAD" != true ]; then
+  ABROAD_SOURCE=copernicus
+fi
+echo "abroad_source=$ABROAD_SOURCE" >> "$GITHUB_OUTPUT"
 TER_MB=$(du -sm "_site/tiles/${REGION_KEY}-${STEM}.pmtiles" | cut -f1)
 echo "Terrain tiles: raster .pmtiles ($FMT, fraction bits $BITS) to z$TZ from model $TDEM, ${TER_MB} MB"
 printf '%s\t%s\t%s\t%s\n' "60" "Hillshading and 3D terrain" "$(( $(date +%s) - T_TER ))" \

@@ -278,6 +278,9 @@ on:
       terrain_dem_source:
         description: "Which model hillshading REALLY comes from"
         value: ${{ jobs.terrain.outputs.dem_source }}
+      terrain_abroad_source:
+        description: "Whose heights the hillshading shows past the state border (empty = none)"
+        value: ${{ jobs.terrain.outputs.abroad_source }}
       terrain_advanced_enabled:
         description: "Was the advanced height model made?"
         value: ${{ jobs.terrain-advanced.outputs.enabled }}
@@ -995,6 +998,7 @@ jobs:
       enabled: ${{ steps.terrain.outputs.enabled }}
       maxzoom: ${{ steps.terrain.outputs.maxzoom }}
       dem_source: ${{ steps.terrain.outputs.dem_source }}
+      abroad_source: ${{ steps.terrain.outputs.abroad_source }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
