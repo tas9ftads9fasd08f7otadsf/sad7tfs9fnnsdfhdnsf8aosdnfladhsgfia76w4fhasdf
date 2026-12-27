@@ -40,6 +40,11 @@ a beh to povie. V Česku a Rakúsku (`routing_dem`) sa výška berie najviac z 5
 v archíve nie sú; keď je ich viac ako 1 %, modelu chýba kus kraja a beh skončí
 chybou.
 
+**Za hranicou** Slovenska, Česka a Rakúska berie cesta zem z modelu suseda
+(`routing_neighbours` v nastaveniach), ale len tam, kde vlastný model nič nemá,
+takže výšky vnútri krajiny sa tým nemenia. Keď sa model suseda nestiahne, beh to
+povie a cesta za hranicou ostane v poslednej výške.
+
 **Výškový profil hrany** je to, čo z výšok robí stúpanie. Do verzie s ním
 niesla hrana len výšku svojich dvoch koncov, a medzi dvomi križovatkami je aj
 desať kilometrov cesty: sedlo, na ktoré sa vyšlo a z ktorého sa zišlo, nebolo

@@ -94,6 +94,22 @@ class MinCover(unittest.TestCase):
         self.assertEqual(source("wien_test4km2", settings), "bev")
         self.assertEqual((source("", settings), source("tatry", settings)), ("", ""))
 
+    # 833
+    def test_a_region_asks_the_neighbours_its_box_meets(self):
+        settings = worker("lib/map_settings.py").regions()
+        abroad = worker("routing/dem-source.py").abroad
+        met = {
+            "jihomoravsky": ["dmr5", "bev"],
+            "trnavsky": ["dmr5g", "bev"],
+            "burgenland": ["dmr5"],
+            "praha": [],
+            "kosicky": [],
+        }
+        for key, models in met.items():
+            self.assertEqual(abroad(key, settings[key]["bbox"], settings), models, key)
+        self.assertEqual(abroad("jihomoravsky_test4", [17.6, 48.8, 17.7, 48.9], settings), ["dmr5"])
+        self.assertEqual(abroad("tatry", [20, 49, 20.1, 49.1], settings), [])
+
 
 @needs_cmd("bash")
 class SonnyShort(Work):
@@ -178,18 +194,18 @@ class RocksAndContours(Work):
 class FlatNetwork(Work):
     FETCH = """#!/usr/bin/env bash
 echo "$4" >> fetched.txt
-[ -f model ] || exit 1
+[ -f model ] && [ ! -f "lacks-$4" ] || exit 1
 mkdir -p "$2" && echo x > "$2/all.vrt"
 """
     TILES = "import sys\nopen('tiles-args.txt', 'w').write(' '.join(sys.argv[1:]))\n"
 
-    def build(self, cover, bbox="", own=""):
+    def build(self, cover, bbox="", own="", abroad=""):
         shadow_workers(
             self.work,
             {
                 "dem/min-cover.py": f"print({cover})\n",
                 "dem/fetch.sh": self.FETCH,
-                "routing/dem-source.py": f"print({own!r})\n",
+                "routing/dem-source.py": f"import sys\nprint({abroad!r} if len(sys.argv) > 2 else {own!r})\n",
                 "routing/tiles.py": self.TILES,
             },
         )
@@ -269,6 +285,28 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
         self.assertEqual(self.read("fetched.txt").split(), ["bev"])
         self.assertIn("--dem=dem/bev/all.vrt", self.read("tiles-args.txt"))
         self.assertIn("--own-model", self.read("tiles-args.txt"))
+
+    # 833 a neighbour that doesn't come costs the ground past the border, not the build
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_the_neighbours_models_lie_beyond_the_own(self):
+        self.put("model")
+        self.put("lacks-bev")
+        r = self.build(95, "15.5,48.5,17.7,49.7", own="dmr5g", abroad="dmr5 bev")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.read("fetched.txt").split(), ["dmr5g", "dmr5", "bev"])
+        args = self.read("tiles-args.txt")
+        self.assertIn("--dem=dem/dmr5g/all.vrt", args)
+        self.assertIn("--dem-abroad=dem/dmr5/all.vrt", args)
+        self.assertNotIn("--dem-abroad=dem/bev", args)
+        self.assertIn("::warning::No tiles of the neighbour's model bev", r.stdout)
+
+    # 833 a region of flat routing asks no neighbour either
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_a_flat_region_asks_no_neighbour(self):
+        self.put("model")
+        r = self.build(0, "10.1,46.65,12.97,47.75", own="bev", abroad="dmr5")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.read("fetched.txt"), "")
 
     # 831 the app shows a dash for the climb by this word, not a measured zero
     @needs("osmium", "pmtiles", "shapely", "numpy")

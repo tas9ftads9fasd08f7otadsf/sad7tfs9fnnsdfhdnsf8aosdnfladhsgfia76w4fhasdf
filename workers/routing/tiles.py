@@ -165,7 +165,7 @@ def network_heights(network):
     return getattr(network, "heights", None) or {}
 
 
-def sample_heights(network, dem, step_m=0.0, own_model=False):
+def sample_heights(network, dem, step_m=0.0, own_model=False, abroad=()):
     """Heights from the model; asked for and not got is an error, never a flat network."""
     import heights  # noqa: PLC0415
 
@@ -175,10 +175,10 @@ def sample_heights(network, dem, step_m=0.0, own_model=False):
     try:
         if step_m > 0:
             from_model, from_neighbours, none, with_prof, no_prof = heights.fill_with_profiles(
-                network, dem, step_m, reach
+                network, dem, step_m, reach, abroad
             )
         else:
-            from_model, from_neighbours, none = heights.fill(network, dem, reach)
+            from_model, from_neighbours, none = heights.fill(network, dem, reach, abroad)
             with_prof, no_prof = 0, len(network.edges)
     except Exception as e:  # noqa: BLE001
         raise SystemExit(f"::error::Heights from {dem} couldn't be sampled ({e}) – no archive without them.") from e
@@ -258,6 +258,9 @@ def main():
     ap.add_argument("--name", default="")
     ap.add_argument("--country", default="", help="the archive's ISO country code – input for the vignette")
     ap.add_argument("--dem", default="", help="elevation model mosaic (VRT) – heights and profiles")
+    ap.add_argument(
+        "--dem-abroad", action="append", default=[], help="a neighbour's model, for points `--dem` has nothing at"
+    )
     ap.add_argument("--own-model", action="store_true", help="the country's own `--dem`: roads far past it go")
     ap.add_argument("--dictionary", default="", help="`rail` for the track graph's tag dictionary, else the road's")
     ap.add_argument(
@@ -286,7 +289,7 @@ def main():
     )
 
     if args.dem:
-        sample_heights(network, args.dem, args.profile_step, args.own_model)
+        sample_heights(network, args.dem, args.profile_step, args.own_model, args.dem_abroad)
     else:
         print(
             "::warning::The archive goes WITHOUT NODE HEIGHTS (`--dem`): bicycle "

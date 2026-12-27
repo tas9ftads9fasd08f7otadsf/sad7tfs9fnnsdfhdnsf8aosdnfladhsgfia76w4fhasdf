@@ -128,6 +128,17 @@ def sample(dem, lat, lon, tmp="/tmp/routing-heights"):
     return out
 
 
+def sample_over_border(dem, abroad, lat, lon):
+    """The region's own model; a point where it has nothing asks the neighbours' in turn."""
+    out = sample(dem, lat, lon)
+    for other in abroad:
+        empty = np.isnan(out)
+        if not empty.any():
+            break
+        out[empty] = sample(other, lat[empty], lon[empty])
+    return out
+
+
 def fill_from_neighbours(heights, edges, nodes, taken=None, reach_m=NO_LIMIT):
     """A node without a height takes the nearest one along the roads, `reach_m` at most.
 
@@ -172,12 +183,12 @@ def drop_beyond(network, heights):
     network.nodes = {u: at for u, at in network.nodes.items() if u in used}
 
 
-def fill(network, dem, reach_m=NO_LIMIT):
+def fill(network, dem, reach_m=NO_LIMIT, abroad=()):
     """`network.heights` from the model; returns (from model, from neighbours, none)."""
     ids = list(network.nodes)
     lat = np.array([network.nodes[u][0] for u in ids], dtype=np.float64) / E7
     lon = np.array([network.nodes[u][1] for u in ids], dtype=np.float64) / E7
-    v = sample(dem, lat, lon)
+    v = sample_over_border(dem, abroad, lat, lon)
     has = ~np.isnan(v)
     heights = {u: int(round(float(x))) for u, x, ok in zip(ids, v, has) if ok}
     from_model = len(heights)
@@ -241,7 +252,7 @@ def _straight(v):
     return np.linspace(v[0], v[-1], len(v))
 
 
-def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT):
+def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=()):
     """`edge["profile"]` – heights in dm every `step_m`; returns (with profile, without)."""
     lat, lon, pieces = [], [], []
     for h in network.edges:
@@ -251,7 +262,7 @@ def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT):
         lon.append(lo)
     if not pieces:
         return 0, 0
-    v = sample(dem, np.concatenate(lat), np.concatenate(lon))
+    v = sample_over_border(dem, abroad, np.concatenate(lat), np.concatenate(lon))
     del lat, lon
 
     with_profile = 0
@@ -283,9 +294,9 @@ def _to_nodes(h, from_dm, to_dm):
         h["profile"] = [int(round(v + o)) for v, o in zip(p, fix)]
 
 
-def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT):
+def fill_with_profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=()):
     """Edge profiles, and node heights from their ends – one sampling for both."""
-    with_profile, without_profile = profiles(network, dem, step_m, reach_m)
+    with_profile, without_profile = profiles(network, dem, step_m, reach_m, abroad)
     ends, taken = {}, {}
     for h in network.edges:
         p = h.get("profile")
