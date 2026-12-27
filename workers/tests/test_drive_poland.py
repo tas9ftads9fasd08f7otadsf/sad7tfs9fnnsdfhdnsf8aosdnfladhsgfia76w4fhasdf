@@ -257,7 +257,9 @@ class OrthoIndex(unittest.TestCase):
         cases = [("0.25", 0.25), ("0,10", 0.1), ("0.05 m", 0.05), ("", float("inf")), ("n/a", float("inf"))]
         for text, want in cases:
             self.assertEqual(poland.pixel_of(text), want, text)
-        self.assertEqual(poland.ortho_sheets_in(page([ortho("a", "", tif(1, "a"), pixel=None)]))[0]["pixel"], float("inf"))
+        self.assertEqual(
+            poland.ortho_sheets_in(page([ortho("a", "", tif(1, "a"), pixel=None)]))[0]["pixel"], float("inf")
+        )
 
     def test_empty_page(self):
         # 837 an empty page has no sheets
@@ -340,5 +342,7 @@ class OrthoFiles(unittest.TestCase):
         # 837 the source copies the mountains' sheets into Poland's aerial folder
         sources = worker("drive/sources.py", name="drive_sources")
         src = next(s for s in sources.SOURCES if s.key == "poland-mountains-aerial")
-        self.assertEqual((src.kind, src.country, src.label), ("aerial", "Poland", "Poland mountains · GUGiK orthophoto (aerial)"))
+        self.assertEqual(
+            (src.kind, src.country, src.label), ("aerial", "Poland", "Poland mountains · GUGiK orthophoto (aerial)")
+        )
         self.assertGreater(src.stream_bytes, 0)

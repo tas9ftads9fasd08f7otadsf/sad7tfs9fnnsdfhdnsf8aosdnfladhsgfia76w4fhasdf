@@ -376,7 +376,9 @@ def ortho_files(fetch=read, boxes=MOUNTAINS):
         rows = [r for part in pool.map(layer_box, jobs) for r in part]
     chosen = newest_ortho(rows)
     if len(chosen) < MIN_ORTHO_SHEETS:
-        raise SystemExit(f"::error::GUGiK's index gave {len(chosen)} mountain sheets, expecting over {MIN_ORTHO_SHEETS}.")
+        raise SystemExit(
+            f"::error::GUGiK's index gave {len(chosen)} mountain sheets, expecting over {MIN_ORTHO_SHEETS}."
+        )
     out = sorted((os.path.basename(urllib.parse.urlsplit(r["url"]).path), r["url"]) for r in chosen)
     twins = sorted({a for (a, _), (b, _) in zip(out, out[1:]) if a == b})
     if twins:
