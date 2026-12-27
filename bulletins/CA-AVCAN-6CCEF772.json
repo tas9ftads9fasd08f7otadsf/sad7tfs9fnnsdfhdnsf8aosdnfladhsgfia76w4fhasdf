@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-26T21:05:20Z",
+ "generatedAt": "2026-12-27T01:29:23Z",
  "region": "CA-AVCAN-6CCEF772",
  "languages": [
   "en",
@@ -31,28 +31,28 @@
      "format": "avcan-json",
      "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
      "status": "ok",
-     "bulletins": 24
+     "bulletins": 25
     },
     {
      "language": "fr",
      "format": "avcan-json",
      "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
      "status": "ok",
-     "bulletins": 24
+     "bulletins": 25
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-800340b0-aa87-4b23-82ef-9ede0f7d826e-74e672ad",
-   "publicationTime": "2026-12-25T23:00:00Z",
+   "bulletinID": "avcan-91ef0ed8-e4d3-478a-9019-92208abac789-74e672ad",
+   "publicationTime": "2026-12-26T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T23:00:00Z",
-    "endTime": "2026-12-26T23:00:00Z"
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Sheltered, low-angle slopes will have the softest snow and safest riding.\nWatch for increasing wind and blowing snow; slabs may become increasingly reactive throughout the day.",
+   "highlights": "Sheltered, low-angle slopes will have the softest snow and safest riding.",
    "regions": [
     {
      "regionID": "CA-AVCAN-43384295",
@@ -115,19 +115,19 @@
       "NW"
      ],
      "avalancheSize": 2,
-     "comment": "Recent fresh snow did not initially bond well. Watch for deeper and touchier deposits in wind-loaded terrain. Slabs may be more reactive where recent snow covers a thin layer of surface hoar.",
+     "comment": "Watch for deeper and touchier deposits in wind-loaded terrain. Slabs may remain reactive where recent snow covers a thin layer of surface hoar.",
      "customData": {
       "AVCAN": {
        "name": "Storm Slab",
-       "likelihood": "likely_possible",
+       "likelihood": "likely",
        "size": {
         "min": "1.0",
         "max": "2.0"
        },
        "elevations": [
+        "tln",
         "alp",
-        "btl",
-        "tln"
+        "btl"
        ]
       }
      }
@@ -166,16 +166,16 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "On Thursday, riders triggered storm slabs to size 1.5, many failed on a thin layer of surface hoar. Explosives triggered storm slab avalanches to size 2.5.\nOn Monday and Tuesday, natural avalanches up to size 2 were reported, including both storm slab and persistent slab avalanches. (suspected to have failed on the Early December surface hoar layer)."
+    "comment": "On Friday, explosives triggered a few storm slab avalanches to size 1.\nOn Thursday, riders triggered storm slabs to size 1.5, many failed on a thin layer of surface hoar. Explosives triggered storm slab avalanches to size 2.5."
    },
    "snowpackStructure": {
-    "comment": "Storm totals reached 50 to 70 cm of fresh snow in the last week. Southwesterly winds are impacting loose snow in open terrain and at upper elevations. A thin layer of isolated surface hoar may persist under the recent storm snow; in most areas, fresh snow covered older faceted or wind-affected snow.\nThe mid and lower snowpack varies across the region and with elevation. Two layers of concern persist within the snowpack:\nSurface hoar buried 60 to 90 cm deep (and sitting atop a thin crust in some areas)\n\nA surface hoar/facet/crust complex near the ground.\n\nReactivity on these layers seems to be tapering, but we are still tracking and testing them with a critical eye."
+    "comment": "30 to 60 cm of fresh snow accumulated since Thursday. Southwesterly winds are impacting loose snow in open terrain and at upper elevations. A thin layer of isolated surface hoar may persist under the recent storm snow; in most areas, fresh snow covered older faceted or wind-affected snow.\nThe mid and lower snowpack varies across the region and with elevation. Two layers of concern persist within the snowpack:\nSurface hoar buried 60 to 90 cm deep (and sitting atop a thin crust in some areas)\n\nA surface hoar/facet/crust complex near the ground.\n\nReactivity on these layers seems to be tapering, but we are still tracking and testing them with a critical eye."
    },
    "travelAdvisory": {
     "comment": "Start with conservative terrain and watch for signs of instability.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nBe aware of the potential for large avalanches due to buried weak layers.\nAvoid areas where the snow feels stiff and/or slabby."
    },
    "weatherForecast": {
-    "comment": "Friday Night\nMostly cloudy. 20 km/h west ridgetop wind. Treeline temperature -9 °C.\n\nSaturday\nMostly cloudy with flurries starting during the day. Up to 10 cm of new snow. 40 km/h south ridgetop wind. Treeline temperature -7 °C.\n\nSunday\nMostly cloudy with snow. 5 to 15 cm of new snow. 40 km/h southwest ridgetop wind. Treeline temperature -8 °C.\n\nMonday\nMostly sunny. 40 km/h south ridgetop wind. Treeline temperature -2 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Saturday Night\nCloudy with snow. Up to 8 cm of new snow. 40 km/h southwest ridgetop wind. Treeline temperature -6 °C.\n\nSunday\nCloudy with flurries. Up to 3 cm of new snow. 30 km/h west ridgetop wind. Treeline temperature -8 °C.\n\nMonday\nMix of sun and clouds. 40 km/h south ridgetop wind. Treeline temperature -2 °C.\n\nTuesday\nMostly cloudy with snow. Up to 10 cm of new snow. 40 km/h south ridgetop wind. Treeline temperature -3 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -187,11 +187,11 @@
      "confidence": "moderate",
      "confidenceStatements": [
       "We are uncertain about how quickly persistent slabs are gaining strength.",
-      "We are uncertain whether the wind will be enough to form new wind slabs."
+      "We are uncertain due to the variability of wind effect on the snowpack."
      ],
      "owner": "avalanche-canada",
      "title": "Bonnington-Crawford-Grohman-Kootenay Pass-Moyie-Rossland-St. Mary-Ymir",
-     "forecast": "https://avalanche.ca/forecasts/800340b0-aa87-4b23-82ef-9ede0f7d826e_74e672add7428f16c12de6052c3502e973a3efd88f9b881f00376bcc8efb93b1"
+     "forecast": "https://avalanche.ca/forecasts/91ef0ed8-e4d3-478a-9019-92208abac789_74e672add7428f16c12de6052c3502e973a3efd88f9b881f00376bcc8efb93b1"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -206,18 +206,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Les pentes abritées et à faible pente offriront la neige la plus molle et les conditions de glisse les plus sûres.\nMéfiez-vous du vent qui va se renforcer et de la neige soufflée ; les plaques de neige risquent de devenir de plus en plus instables au fil de la journée.",
+     "highlights": "Les pentes abritées et à faible pente offriront la neige la plus molle et les conditions de glisse les plus sûres.",
      "avalancheActivity": {
-      "comment": "Jeudi, des skieurs ont déclenché des avalanches de plaque de neige de tempête d’ampleur 1,5 ; beaucoup se sont déclenchées sur une fine couche de givre de surface. Des explosifs ont déclenché des avalanches de plaque de neige de tempête d’ampleur 2,5.\nLundi et mardi, des avalanches naturelles d'une ampleur allant jusqu'à 2 ont été signalées, comprenant à la fois des avalanches de plaques de neige fraîche et des avalanches de plaques persistantes (qui se seraient déclenchées sur la couche de givre de surface formée début décembre)."
+      "comment": "Vendredi, des explosifs ont déclenché quelques avalanches de plaques de neige de tempête de niveau 1.\nJeudi, des skieurs ont déclenché des avalanches de plaques de neige de tempête de niveau 1,5 ; beaucoup se sont rompues sur une fine couche de givre de surface. Des explosifs ont déclenché des avalanches de plaques de neige de tempête de niveau 2,5."
      },
      "snowpackStructure": {
-      "comment": "Les chutes de neige de la semaine dernière ont atteint un total de 50 à 70 cm de neige fraîche. Les vents du sud-ouest ont un impact sur la neige meuble en terrain dégagé et en haute altitude. Une fine couche isolée de givre de surface pourrait persister sous la neige fraîchement tombée ; dans la plupart des zones, la neige fraîche a recouvert de la neige plus ancienne, facettée ou altérée par le vent.\nLes couches intermédiaires et inférieures du manteau neigeux varient selon les régions et l’altitude. Deux couches préoccupantes persistent au sein du manteau neigeux :\ndu givre de surface enfoui à une profondeur de 60 à 90 cm (et reposant sur une fine croûte dans certaines zones)\n\nUn complexe de givre de surface, de facettes et de croûte près du sol.\n\nLa réactivité de ces couches semble s’atténuer, mais nous continuons à les surveiller et à les tester avec un œil critique."
+      "comment": "Entre 30 et 60 cm de neige fraîche se sont accumulés depuis jeudi. Les vents du sud-ouest agissent sur la neige meuble en terrain dégagé et en haute altitude. Une fine couche de givre de surface isolée pourrait persister sous la neige tombée lors de la récente tempête ; dans la plupart des zones, la neige fraîche a recouvert de la neige plus ancienne, facettée ou altérée par le vent.\nLe manteau neigeux, dans ses parties médianes et inférieures, varie selon les zones de la région et l’altitude. Deux couches préoccupantes persistent au sein du manteau neigeux :\ndu givre de surface enfoui à une profondeur de 60 à 90 cm (et reposant sur une fine croûte dans certaines zones)\n\nUn complexe de givre de surface, de facettes et de croûte près du sol.\n\nLa réactivité de ces couches semble s’atténuer, mais nous continuons à les surveiller et à les tester avec un œil critique."
      },
      "travelAdvisory": {
       "comment": "Débutez en terrain sûr et soyez attentif aux signes d'instabilité.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies.\nÉvitez les secteurs où la neige semble ferme et/ou plaquée."
      },
      "weatherForecast": {
-      "comment": "Vendredi soir\nCiel principalement couvert. Vent d'ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -9 °C.\n\nSamedi\nCiel principalement nuageux avec des averses de neige qui commenceront dans la journée. Jusqu’à 10 cm de neige fraîche. Vent de sud soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\n\nDimanche\nCiel principalement nuageux avec de la neige. De 5 à 15 cm de neige fraîche. Vent de sud-ouest soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nLundi\nPrincipalement ensoleillé. Vent de sud soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -2 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Samedi soir\nCiel couvert avec de la neige. Jusqu'à 8 cm de neige fraîche. Vent de sud-ouest soufflant à 40 km/h au sommet de la crête. Température à la limite forestière : -6 °C.\n\nDimanche\nCiel couvert avec des averses de neige. Jusqu'à 3 cm de neige fraîche. Vent d'ouest soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nLundi\nTemps partiellement ensoleillé. Vent de sud soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -2 °C.\n\nMardi\nCiel principalement couvert avec de la neige. Jusqu'à 10 cm de neige fraîche. Vent de sud soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -3 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-44806EE3": "Bonnington",
@@ -231,10 +231,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "La neige fraîche tombée récemment n'a pas bien adhéré au début. Méfiez-vous des dépôts plus épais et plus instables sur les pentes exposées au vent. Des plaques de neige peuvent se former plus facilement là où la neige fraîche recouvre une fine couche de givre de surface."
+       "comment": "Faites attention aux dépôts plus profonds et plus fragiles sur les terrains exposés au vent. Des plaques peuvent rester instables là où la neige fraîche recouvre une fine couche de givre de surface."
       },
       {
-       "comment": "Les couches intermédiaires et inférieures du manteau neigeux présentent des couches fragiles dont la nature varie selon les zones et l'altitude. L'activité avalancheuse sur ces couches s'est atténuée, mais des avalanches peuvent toujours être déclenchées par l'homme."
+       "comment": "Les couches intermédiaires et inférieures du manteau neigeux présentent des couches fragiles dont la nature varie selon les zones de la région et l'altitude. L'activité avalancheuse sur ces couches s'est atténuée, mais des avalanches peuvent toujours être déclenchées par l'homme."
       }
      ]
     }

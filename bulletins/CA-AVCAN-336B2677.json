@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-26T21:05:20Z",
+ "generatedAt": "2026-12-27T01:29:23Z",
  "region": "CA-AVCAN-336B2677",
  "languages": [
   "en",
@@ -31,28 +31,28 @@
      "format": "avcan-json",
      "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products",
      "status": "ok",
-     "bulletins": 24
+     "bulletins": 25
     },
     {
      "language": "fr",
      "format": "avcan-json",
      "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products",
      "status": "ok",
-     "bulletins": 24
+     "bulletins": 25
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-086d1eb4-e555-4ea0-9cd4-9e9ea3a78356-c232661b",
-   "publicationTime": "2026-12-25T23:00:00Z",
+   "bulletinID": "avcan-a8356929-d23f-431e-9f57-085fd7d03668-54b1bd74",
+   "publicationTime": "2026-12-26T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-25T23:00:00Z",
-    "endTime": "2026-12-26T23:00:00Z"
+    "startTime": "2026-12-26T23:00:00Z",
+    "endTime": "2026-12-27T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Maintain very conservative terrain choices, with no overhead hazard.\nWatch for wind and blowing snow; slab reactivity may increase throughout the day.",
+   "highlights": "Sheltered, low-angle slopes will have the softest snow and safest riding.",
    "regions": [
     {
      "regionID": "CA-AVCAN-0283AD29",
@@ -67,16 +67,12 @@
      "name": "Elkford East"
     },
     {
-     "regionID": "CA-AVCAN-636EAB5F",
-     "name": "Dogtooth"
+     "regionID": "CA-AVCAN-5B044AB1",
+     "name": "Akamina"
     },
     {
-     "regionID": "CA-AVCAN-CF5DA199",
-     "name": "East Purcell"
-    },
-    {
-     "regionID": "CA-AVCAN-FD5F6977",
-     "name": "Bull"
+     "regionID": "CA-AVCAN-D61A5A6D",
+     "name": "Crowsnest South"
     }
    ],
    "dangerRatings": [
@@ -102,15 +98,10 @@
       "E",
       "SE",
       "S",
-      "SW",
-      "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
-     "comment": "Last week's storm snow is loose and available for transport. Watch for wind loading in open treeline areas and higher. If triggered, these slabs could step down to deeper weak layers, producing large avalanches.",
+     "comment": "Strong to extreme winds have impacted loose snow and are forecast to continue. Check for fresh new slabs, stubborn old ones, and remember slabs could be lower on slopes than usual.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
@@ -120,8 +111,9 @@
         "max": "2.0"
        },
        "elevations": [
-        "tln",
-        "alp"
+        "alp",
+        "btl",
+        "tln"
        ]
       }
      }
@@ -138,36 +130,38 @@
       "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 3,
-     "comment": "The base of the snowpack is very weak, with unconsolidated facets and depth hoar. Very large avalanches have recently failed on this layer. Weak layers of surface hoar in the mid snowpack also remain a concern.",
+     "comment": "The base of the snowpack is quite weak, consisting of large, unconsolidated facets and a faceted crust.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
        "likelihood": "possible",
        "size": {
-        "min": "2.5",
+        "min": "2.0",
         "max": "3.5"
        },
        "elevations": [
-        "alp",
         "tln",
-        "btl"
+        "alp"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "On Thursday, riders reported shooting cracks and triggering small, thin storm slabs. Explosives triggered storm slab avalanches to size 1.5.\nOn Wednesday, explosives triggered numerous deep persistent avalanches to size 2, and observations of very large natural avalanches continued; most were reported west of Invermere. Near Golden, reports of whumpfing and remote triggers into low-angle terrain continued daily."
+    "comment": "We have limited field obs from this region over the holidays.\nIn Waterton National Park, on Friday, several natural wind slab avalanches to size 2 were reported at all elevations.\nIn the Lizard Range, on Friday and Saturday, explosives triggered storm avalanches to size 3, and deep persistent avalanches to size 3.5."
    },
    "snowpackStructure": {
-    "comment": "30 cm to 60 cm of fresh snow has accumulated in the region since Thursday. Southwest winds continue to redistribute loose snow in open terrain and at upper elevations.\nLarge facets and depth hoar crystals make up the base of the snowpack. Recent large avalanches have failed on these weak basal facets.\nOverall, the snowpack is shallow and weak. Treeline snow depths range from 90 to 110 cm."
+    "comment": "30 to 50 cm of snowfall this past week covered older, settling snow and wind-affected surfaces. At upper elevations and open terrain, southwesterly wind has impacted and redistributed loose snow. Expect scoured ridgetops and slabs at all elevations, including deeper onto slopes than usual.\nA weak layer of facets, crust and depth hoar crystals exists near the base of the snowpack. Explosives targeting basal weak layers have produced large avalanches with impressive propagations and track lengths.\nTreeline snowpack depths average 80 to 150 cm."
    },
    "travelAdvisory": {
-    "comment": "It's critical to stay disciplined and stick to gentle, low consequence terrain.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nBe mindful that deep instabilities are still present and have produced recent large avalanches."
+    "comment": "Be especially cautious as you transition into wind-affected terrain.\nRecent strong wind means wind slabs may be found farther downslope than expected.\nSeek out wind sheltered terrain below treeline where you can avoid wind slabs and find great riding.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches."
    },
    "weatherForecast": {
-    "comment": "Friday Night\nMostly cloudy. 40 km/h west ridgetop wind. Treeline temperature -9 °C.\n\nSaturday\nPartly cloudy with afternoon flurries. Trace accumulation of new snow. 50 km/h southwest ridgetop wind. Treeline temperature -8 °C.\n\nSunday\nPartly cloudy with snow. Up to 10 cm of new snow. 50 km/h west ridgetop wind. Treeline temperature -8 °C.\n\nMonday\nMostly sunny. 50 km/h southwest ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Saturday Night\nCloudy with blowing snow. Up to 10 cm of new snow. 60 km/h southwest ridgetop wind. Treeline temperature -7 °C.\n\nSunday\nMostly cloudy with flurries. Up to 3 cm of new snow. 60 km/h west ridgetop wind. Treeline temperature -8 °C.\n\nMonday\nMix of sun and clouds. 60 km/h southwest ridgetop wind. Treeline temperature -2 °C. Freezing level 1700 m.\n\nTuesday\nSunny. 50 km/h southwest ridgetop wind. Treeline temperature -3 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -182,8 +176,8 @@
       "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
      ],
      "owner": "avalanche-canada",
-     "title": "Bull-Crowsnest North-Dogtooth-East Purcell-Elkford East-Elkford West",
-     "forecast": "https://avalanche.ca/forecasts/086d1eb4-e555-4ea0-9cd4-9e9ea3a78356_c232661b7ebe1753fe3b6cc5534245551e4a1dac7ce6b7364312d273a57e4b84"
+     "title": "Akamina-Crowsnest North-Crowsnest South-Elkford East-Elkford West",
+     "forecast": "https://avalanche.ca/forecasts/a8356929-d23f-431e-9f57-085fd7d03668_54b1bd74da261fa173f0c0d26ae295ae5b3b48d603c09c4cb200a29c6104f8f4"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -198,33 +192,32 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Optez pour des choix de terrain très prudents, sans risque de chute de neige en hauteur.\nFaites attention au vent et à la neige soufflée ; la réactivité des plaques de neige pourrait s'accentuer au fil de la journée.",
+     "highlights": "Les pentes abritées et à faible pente offriront la neige la plus molle et les conditions les plus sûres pour skier.",
      "avalancheActivity": {
-      "comment": "Jeudi, des skieurs ont signalé des craquements et le déclenchement de petites plaques de neige fines dues à la tempête. Des explosifs ont provoqué des avalanches de plaques de neige dues à la tempête d’une ampleur de 1,5.\nMercredi, des explosifs ont déclenché de nombreuses avalanches profondes et persistantes d’ampleur 2, et les observations de très grandes avalanches naturelles se sont poursuivies ; la plupart ont été signalées à l’ouest d’Invermere. Près de Golden, des bruits de « whump » et des déclenchements à distance sur des terrains à faible pente ont continué d’être signalés quotidiennement."
+      "comment": "Nous disposons de peu d'observations sur le terrain concernant cette région pendant les vacances.\nDans le parc national de Waterton, vendredi, plusieurs avalanches naturelles de plaques de vent d’intensité 2 ont été signalées à toutes les altitudes.\nDans la chaîne du Lizard, vendredi et samedi, des explosions ont déclenché des avalanches de tempête de niveau 3 et des avalanches profondes persistantes de niveau 3,5."
      },
      "snowpackStructure": {
-      "comment": "Entre 30 cm et 60 cm de neige fraîche se sont accumulés dans la région depuis jeudi. Les vents du sud-ouest continuent de redistribuer la neige meuble sur les terrains dégagés et en haute altitude.\nDe grandes facettes et des cristaux de givre de profondeur constituent la base du manteau neigeux. De récentes avalanches de grande ampleur se sont déclenchées sur ces facettes basales fragiles.\nDans l’ensemble, le manteau neigeux est peu épais et fragile. L’épaisseur de neige à la limite forestière varie entre 90 et 110 cm."
+      "comment": "Les 30 à 50 cm de neige tombés cette semaine sont venus recouvrir la neige plus ancienne, déjà tassée, ainsi que les surfaces érodées par le vent. En haute altitude et sur les terrains dégagés, le vent du sud-ouest a érodé et redistribué la neige meuble. Il faut s’attendre à des crêtes érodées et à la formation de plaques à toutes les altitudes, y compris plus bas sur les pentes que d’habitude.\nUne couche fragile composée de facettes, d’une croûte et de cristaux de givre de profondeur est présente près de la base du manteau neigeux. Des explosifs ciblant ces couches fragiles basales ont provoqué de grandes avalanches présentant des propagations et des longueurs de parcours impressionnantes.\nL'épaisseur moyenne du manteau neigeux à la limite forestière est comprise entre 80 et 150 cm."
      },
      "travelAdvisory": {
-      "comment": "Il est essentiel de rester discipliné et de s'en tenir à un terrain peu incliné sans conséquence.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nRappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille."
+      "comment": "Soyez particulièrement prudent lorsque vous vous engagez en terrain affecté par le vent.\nLe vent fort récent signifie que des plaques à vent peuvent se trouver plus bas sur les pentes que prévu.\nRecherchez un terrain abrité du vent sous la limite forestière où il est possible d'éviter les plaques à vent et trouver de superbes conditions de neige.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille."
      },
      "weatherForecast": {
-      "comment": "Vendredi soir\nCiel principalement couvert. Vent d'ouest de 40 km/h au sommet de la crête. Température à la limite forestière : -9 °C.\n\nSamedi\nCiel partiellement nuageux avec des averses de neige l'après-midi. Accumulation négligeable de neige fraîche. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nDimanche\nCiel partiellement nuageux avec de la neige. Jusqu’à 10 cm de neige fraîche. Vent d’ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nLundi\nPrincipalement ensoleillé. Vent de sud-ouest de 50 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Samedi soir\nCiel couvert avec de la neige soufflée. Jusqu'à 10 cm de neige fraîche. Vent de sud-ouest soufflant à 60 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\n\nDimanche\nCiel principalement nuageux avec des averses de neige. Jusqu'à 3 cm de neige fraîche. Vent de 60 km/h soufflant de l'ouest au sommet des crêtes. Température à la limite forestière : -8 °C.\n\nLundi\nTemps partiellement ensoleillé. Vent de sud-ouest soufflant à 60 km/h au sommet des crêtes. Température à la limite forestière : -2 °C. Niveau de gel : 1 700 m.\n\nMardi\nEnsoleillé. Vent de sud-ouest soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -3 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
-      "CA-AVCAN-636EAB5F": "Dogtooth",
-      "CA-AVCAN-CF5DA199": "East Purcell",
-      "CA-AVCAN-FD5F6977": "Bull",
+      "CA-AVCAN-5B044AB1": "Akamina",
       "CA-AVCAN-2BF13DFD": "Crowsnest North",
+      "CA-AVCAN-D61A5A6D": "Crowsnest South",
       "CA-AVCAN-336B2677": "Elkford East",
       "CA-AVCAN-0283AD29": "Elkford West"
      },
      "avalancheProblems": [
       {
-       "comment": "La neige tombée lors de la tempête de la semaine dernière est meuble et susceptible de se déplacer. Soyez vigilants face à l'accumulation de neige sous l'effet du vent dans les zones ouvertes à la lisière de la forêt et en altitude. Si elles se déclenchent, ces plaques pourraient se propager jusqu'à des couches fragiles plus profondes, provoquant ainsi de grandes avalanches."
+       "comment": "Des vents forts, voire extrêmes, ont agité la neige meuble et devraient se poursuivre. Vérifiez la présence de nouvelles plaques de neige et de vieilles plaques tenaces, et n'oubliez pas que celles-ci peuvent se trouver plus bas sur les pentes que d'habitude."
       },
       {
-       "comment": "La base du manteau neigeux est très fragile, avec des facettes non consolidées et du givre de profondeur. De très grosses avalanches se sont récemment déclenchées sur cette couche. Les couches fragiles de givre de surface situées au milieu du manteau neigeux restent également préoccupantes."
+       "comment": "La base du manteau neigeux est assez fragile ; elle est constituée de grandes facettes non consolidées et d'une croûte facettée."
       }
      ]
     }
