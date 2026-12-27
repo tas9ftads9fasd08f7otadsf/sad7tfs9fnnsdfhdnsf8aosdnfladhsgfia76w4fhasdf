@@ -29,6 +29,8 @@ REACH_M = 5000.0
 NO_LIMIT = math.inf
 # along how much road a neighbour's model leaves ours: they lie decimetres apart
 JOIN_M = 100.0
+# GLO-30 is averaged over this much road: its treetops were a third more climb in woods
+COARSE_MEAN_M = 200.0
 # bridges and tunnels don't stand on the terrain, so their profile is a straight line
 ABOVE_TERRAIN = ("bridge", "tunnel")
 
@@ -167,7 +169,7 @@ class Ground:
     Past it our own comes last, after GLO-30: it is bent there, tens of metres off.
     """
 
-    def __init__(self, dem, abroad, past, coarse, lat, lon):
+    def __init__(self, dem, abroad, past, coarse, lat, lon, ends, step_m):
         self.own = sample(dem, lat, lon)
         self.past = past(lat, lon)
         self.next_door = np.full(len(lat), np.nan)
@@ -181,11 +183,21 @@ class Ground:
         self.theirs = np.where(self.past, known, np.isnan(self.own) & known)
         self.height = np.where(self.theirs, self.next_door, self.own)
         self.coarse = np.full(len(lat), np.nan)
+        self.apart = np.full(len(lat), np.nan)
         empty = self.past & ~known
         if coarse and empty.any():
-            ask = _beside(empty)
+            # whole edges: the mean at the border needs the road at home too
+            edges = [slice(a, b) for a, b in zip([0, *ends[:-1]], ends) if empty[a:b].any()]
+            ask = np.zeros(len(lat), dtype=bool)
+            for edge in edges:
+                ask[edge] = True
             try:
                 self.coarse[ask] = sample(coarse, lat[ask], lon[ask])
+                for edge in edges:
+                    known_here = np.where(empty[edge], np.nan, self.height[edge])
+                    self.apart[edge] = _mean_apart(known_here - self.coarse[edge], step_m)
+                    self.coarse[edge] = _mean_along(self.coarse[edge], step_m)
+                self.coarse[~_beside(empty)] = np.nan
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::{coarse} couldn't be read ({e}) – roads no other model covers stay level.")
         rough = empty & ~np.isnan(self.coarse)
@@ -201,7 +213,7 @@ class Ground:
         return 0.0
 
     def piece(self, start, end, step_m):
-        """One edge's heights joined at the border, and which of them GLO-30 may fill."""
+        """One edge's heights joined at the border, GLO-30's, how far it lies off, and our own."""
         v = self.height[start:end].copy()
         theirs, past = self.theirs[start:end], self.past[start:end]
         fix = np.zeros(len(v))
@@ -218,19 +230,48 @@ class Ground:
                     break
                 fix[k] += gap * left
                 k += way
-        return v + fix, self.coarse[start:end], self.own[start:end]
+        return v + fix, self.coarse[start:end], self.apart[start:end], self.own[start:end]
 
 
-def _fill_coarse(v, coarse, may):
-    """Holes of a profile from the coarse model, moved to meet the ground at their ends."""
+def _mean_along(v, step_m):
+    """A moving mean over COARSE_MEAN_M of road, narrower towards the ends so they stay."""
+    n = len(v)
+    if np.isnan(v).any():
+        return v
+    i = np.arange(n)
+    side = np.minimum(int(COARSE_MEAN_M / step_m / 2), np.minimum(i, n - 1 - i))
+    total = np.concatenate([[0.0], np.cumsum(v)])
+    return (total[i + side + 1] - total[i - side]) / (2 * side + 1)
+
+
+def _mean_apart(gap, step_m):
+    """Beside a hole, the mean gap of two models over JOIN_M: one treetop says little."""
+    out = np.full(len(gap), np.nan)
+    side = int(JOIN_M / step_m)
+    for i in np.flatnonzero(_beside(np.isnan(gap)) & ~np.isnan(gap)):
+        out[i] = np.nanmean(gap[max(0, i - side) : i + side + 1])
+    return out
+
+
+def _fill_coarse(v, coarse, apart, may, step_m):
+    """Holes of a profile from the coarse model, moved to meet the ground at their ends.
+
+    The mean cuts a ridge off, so what it lacks right at the end fades out over JOIN_M.
+    """
     out = v.copy()
     holes = np.isnan(v) & ~np.isnan(coarse) & may
     edges = np.flatnonzero(np.diff(np.concatenate([[0], holes.view(np.int8), [0]])))
     for a, b in zip(edges[::2], edges[1::2]):
-        ends = [(i, v[i] - coarse[i]) for i in (a - 1, b) if 0 <= i < len(v) and not np.isnan(v[i] - coarse[i])]
-        if ends:
-            at, moved = zip(*ends)
-            out[a:b] = coarse[a:b] + np.interp(np.arange(a, b), at, moved)
+        at = [i for i in (a - 1, b) if 0 <= i < len(v) and not np.isnan(v[i] - coarse[i])]
+        if not at:
+            continue
+        here = np.arange(a, b)
+        gaps = [v[i] - coarse[i] for i in at]
+        steady = [gap if np.isnan(apart[i]) else apart[i] for i, gap in zip(at, gaps)]
+        out[a:b] = coarse[a:b] + np.interp(here, at, steady)
+        fade = min(JOIN_M / step_m, b - a + 1)
+        for i, gap, lasting in zip(at, gaps, steady):
+            out[a:b] += (gap - lasting) * np.clip(1 - np.abs(here - i) / fade, 0, None)
     return out
 
 
@@ -361,17 +402,17 @@ def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=(), past=None
     if not pieces:
         return 0, 0
     lat, lon = np.concatenate(lat), np.concatenate(lon)
-    ground = Ground(dem, abroad, past, coarse, lat, lon) if past else None
+    ends = np.cumsum(pieces)
+    ground = Ground(dem, abroad, past, coarse, lat, lon, ends, step_m) if past else None
     v = ground.height if ground else sample_over_border(dem, abroad, lat, lon)
     network.coarse = ground.used if ground else 0
     del lat, lon
 
     with_profile = 0
-    ends = np.cumsum(pieces)
     for h, end, count in zip(network.edges, ends, pieces):
-        piece, rough, own = v[end - count : end], None, None
+        piece, rough, apart, own = v[end - count : end], None, None, None
         if ground:
-            piece, rough, own = ground.piece(end - count, end, step_m)
+            piece, rough, apart, own = ground.piece(end - count, end, step_m)
         whole = _no_holes(piece)
         if whole is None or len(whole) < 2:
             h["profile"] = []
@@ -384,7 +425,7 @@ def profiles(network, dem, step_m=STEP_M, reach_m=NO_LIMIT, abroad=(), past=None
             continue
         h["taken"] = (float(far[0]), float(far[-1]))
         if rough is not None:
-            whole = _no_holes(_fill_coarse(piece, rough, far <= REACH_M))
+            whole = _no_holes(_fill_coarse(piece, rough, apart, far <= REACH_M, step_m))
         h["profile"] = _profile(h, whole)
         with_profile += 1
     return with_profile, len(network.edges) - with_profile

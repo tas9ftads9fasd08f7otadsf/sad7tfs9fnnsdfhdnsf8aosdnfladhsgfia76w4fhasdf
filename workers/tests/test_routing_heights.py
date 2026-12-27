@@ -271,6 +271,37 @@ class Heights(unittest.TestCase):
         )
         self.assertAlmostEqual(self.climb(network), 10, delta=0.3)
 
+    # 834 the treetops of a surface model were waves: a third more climb on a road in the woods
+    def test_treetops_along_a_road_are_no_climb(self):
+        def trees(m):
+            return 300 + 8 * math.sin(m / 60 * 2 * math.pi)
+
+        for name, pieces in (("crossing inside an edge", (1300, 700, 700)), ("at a junction", (500, 500, 1700))):
+            with self.subTest(name):
+                network, _, _ = self.crossing(lambda m: 300 if m < 1001 else math.nan, coarse=trees, pieces=pieces)
+                self.assertLess(self.climb(network), 60, "from 480 m")
+                self.assertGreater(network.coarse, 0)
+
+    # 834 one group of trees at the border moved the whole road beyond it
+    def test_trees_right_at_the_border_move_no_road_beyond_it(self):
+        network, _, _ = self.crossing(
+            lambda m: 300 if m < 1001 else math.nan,
+            coarse=lambda m: 320 if 985 < m < 1015 else 300,
+            pieces=(1700, 700),
+        )
+        self.assertAlmostEqual(network.heights[1], 300, delta=3)
+
+    # 834 smoothing must not flatten a pass
+    def test_a_steep_climb_stays_whole(self):
+        def ground(m):
+            return 300 + 0.15 * (900 - abs(m - 1900) if m > 1000 else 0)
+
+        network, _, _ = self.crossing(
+            lambda m: ground(m) if m < 1001 else math.nan, coarse=lambda m: ground(m) + 20, pieces=(1000, 1800)
+        )
+        self.assertAlmostEqual(max(network.edges[1]["profile"]) / 10, 435, delta=8)
+        self.assertAlmostEqual(self.climb(network), 135, delta=8)
+
     # 834
     def test_the_coarse_model_reaches_no_further_than_ours(self):
         pieces = (1000, 3000, 1500, 1500)
@@ -302,7 +333,7 @@ class Heights(unittest.TestCase):
         with mock.patch.object(self.h, "sample", mock.Mock(side_effect=[self.np.full(3, math.nan), OSError("gone")])):
             with redirect_stdout(io.StringIO()) as said:
                 at = self.np.arange(3.0)
-                ground = self.h.Ground("own", [], lambda lat, lon: lat > 0, "coarse", at, at)
+                ground = self.h.Ground("own", [], lambda lat, lon: lat > 0, "coarse", at, at, [len(at)], 5.0)
         self.assertIn("::warning::coarse couldn't be read (gone)", said.getvalue())
         self.assertEqual(ground.used, 0)
 
