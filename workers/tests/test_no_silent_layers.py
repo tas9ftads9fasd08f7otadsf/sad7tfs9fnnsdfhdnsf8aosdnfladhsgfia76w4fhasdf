@@ -76,13 +76,23 @@ class MinCover(unittest.TestCase):
         for tile in land:
             self.assertLess(covered - share(*tile), limit, tile)
 
-    # 831 their regions stopped at the routing network: it has no height model there
-    def test_countries_without_a_model_say_so(self):
+    # 832 the west of Austria has no tiles yet, so it alone routes flat
+    def test_regions_without_a_model_say_so(self):
         settings = worker("lib/map_settings.py").regions()
         cover = worker("dem/min-cover.py").min_cover
-        flat = {key for key in settings if cover(key, settings) == 0}
-        self.assertEqual(flat, {k for k, v in settings.items() if v.get("country") in ("cesko", "rakusko")})
-        self.assertLessEqual({"cesko", "jihocesky", "rakusko", "burgenland", "wien"}, flat)
+        self.assertEqual({key for key in settings if cover(key, settings) == 0}, {"tirol", "vorarlberg"})
+
+    # 832
+    def test_routing_reads_each_country_s_own_model(self):
+        module = worker("lib/map_settings.py")
+        settings, models = module.regions(), module.dem_sources()
+        source = worker("routing/dem-source.py").dem_source
+        by_country = {"cesko": "dmr5g", "rakusko": "bev"}
+        for key, region in settings.items():
+            self.assertEqual(source(key, settings), by_country.get(region.get("country"), ""), key)
+        self.assertLessEqual(set(by_country.values()), set(models))
+        self.assertEqual(source("wien_test4km2", settings), "bev")
+        self.assertEqual((source("", settings), source("tatry", settings)), ("", ""))
 
 
 @needs_cmd("bash")
@@ -173,10 +183,15 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
 """
     TILES = "import sys\nopen('tiles-args.txt', 'w').write(' '.join(sys.argv[1:]))\n"
 
-    def build(self, cover, bbox=""):
+    def build(self, cover, bbox="", own=""):
         shadow_workers(
             self.work,
-            {"dem/min-cover.py": f"print({cover})\n", "dem/fetch.sh": self.FETCH, "routing/tiles.py": self.TILES},
+            {
+                "dem/min-cover.py": f"print({cover})\n",
+                "dem/fetch.sh": self.FETCH,
+                "routing/dem-source.py": f"print({own!r})\n",
+                "routing/tiles.py": self.TILES,
+            },
         )
         os.chmod(os.path.join(self.work, "workers/dem/fetch.sh"), 0o755)
         self.put("data/region.osm.pbf")
@@ -234,6 +249,24 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
         r = self.build(95, "17,48,18,49")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("--dem=dem/dmr5/all.vrt", self.read("tiles-args.txt"))
+
+    # 832 Sonny's corner tiles would have stood in for Austria's own model
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_a_country_s_own_model_has_no_second(self):
+        r = self.build(95, "15.995,46.83,17.162,48.12", own="bev")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertEqual(self.read("fetched.txt").split(), ["bev"])
+        self.assertIn("no flat network goes out", r.stdout)
+        self.assertEqual(self.read("tiles-args.txt"), "")
+
+    # 832
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_a_country_s_own_model_gives_the_heights(self):
+        self.put("model")
+        r = self.build(95, "15.995,46.83,17.162,48.12", own="bev")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.read("fetched.txt").split(), ["bev"])
+        self.assertIn("--dem=dem/bev/all.vrt", self.read("tiles-args.txt"))
 
     # 831 the app shows a dash for the climb by this word, not a measured zero
     @needs("osmium", "pmtiles", "shapely", "numpy")

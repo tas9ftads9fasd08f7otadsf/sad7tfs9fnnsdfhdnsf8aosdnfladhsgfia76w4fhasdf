@@ -200,6 +200,20 @@ class AskedHeights(unittest.TestCase):
     def test_some_nodes_without_a_height_go_out(self):
         self.sample(grid(2), fill_with_profiles=lambda *_: (1, 2, 1, 3, 1))
 
+    # 832 a model that lacks a part of the region stops the archive, a few border roads don't
+    def test_a_region_the_model_leaves_out_is_an_error(self):
+        def beyond(count):
+            def fill(network, *_):
+                network.beyond = count
+                return (190, 2, 4, 199, 1)
+
+            return fill
+
+        network = SimpleNamespace(nodes=dict.fromkeys(range(200)), edges=[{}] * 200)
+        self.sample(network, fill_with_profiles=beyond(2))
+        with self.assertRaisesRegex(SystemExit, "::error::3 of 200 edges"):
+            self.sample(network, fill_with_profiles=beyond(3))
+
     def test_an_area_without_a_road_needs_no_height(self):
         self.sample(SimpleNamespace(nodes={}, edges=[]), fill_with_profiles=lambda *_: (0, 0, 0, 0, 0))
 
