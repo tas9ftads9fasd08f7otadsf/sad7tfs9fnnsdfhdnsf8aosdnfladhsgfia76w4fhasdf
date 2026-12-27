@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -407,6 +408,75 @@ class Packages(unittest.TestCase):
         self.assertEqual(
             packages.credits(dem[0], {"contours": "?"}), packages.credits(dem[0], {"contours": packages.DEFAULT_MODEL})
         )
+
+    # 835 the ground past the state border is Copernicus', and no map said so
+    def test_the_hillshading_credits_the_ground_past_the_border(self):
+        def holders(**env):
+            with (
+                tempfile.TemporaryDirectory() as tmp,
+                redirect_stdout(io.StringIO()),
+                mock.patch.dict(os.environ, {"GITHUB_RUN_NUMBER": "10", **env}),
+            ):
+                path = os.path.join(tmp, "maps.json")
+                catalog.write_catalog(
+                    path,
+                    ["slovensko", "bratislavsky"],
+                    catalog.map_settings.regions(),
+                    [(kind, f"b-{kind}.zip", 5, "Z", "zip", "c" * 64) for kind in ("terrain", "contours")],
+                    {"regions": {}},
+                    only="terrain",
+                )
+                with open(path) as f:
+                    maps = json.load(f)["slovensko"]["regions"]["bratislavsky"]["maps"]
+            return {k: [c["holder"].split(" ")[0] for c in maps[k]["credits"]] for k in maps}, maps
+
+        got, maps = holders(TERRAIN_SOURCE="bev", TERRAIN_ABROAD_SOURCE="copernicus")
+        self.assertEqual((got["terrain"][0], got["terrain"][-1]), ("Richard", "DLR"))
+        self.assertNotIn("ÚGKK", got["terrain"], "rebuilt alone, it still names its own model")
+        self.assertNotIn("DLR", got["contours"])
+        self.assertIn("produced using Copernicus WorldDEM-30 ©", maps["terrain"]["credits"][-1]["work"])
+        self.assertIn("do not incur any liability", maps["terrain"]["credits"][-1]["work"])
+        self.assertNotIn("DLR", holders(TERRAIN_SOURCE="bev", TERRAIN_ABROAD_SOURCE="")[0]["terrain"])
+
+    # 835
+    def test_the_build_hands_the_foreign_ground_on(self):
+        root = os.path.join(os.path.dirname(__file__), "..", "..")
+
+        def text(*path):
+            with open(os.path.join(root, *path), encoding="utf-8") as f:
+                return f.read()
+
+        build = text("workers", "terrain", "build.sh")
+        self.assertIn('echo "abroad_source=$ABROAD_SOURCE" >> "$GITHUB_OUTPUT"', build)
+        rule = build[build.index('ABROAD_SOURCE=""') : build.index('echo "abroad_source=')]
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "data"))
+            for cut, plane, outline, want in (
+                ("whole", "false", True, "copernicus"),
+                ("whole", "true", True, ""),
+                ("whole", "false", False, ""),
+                ("tatry", "false", True, ""),
+            ):
+                with self.subTest(cut=cut, plane=plane, outline=outline):
+                    with open(os.path.join(tmp, "data", "state.geojson"), "w") as f:
+                        f.write("{}" if outline else "")
+                    said = subprocess.run(
+                        ["bash", "-euc", f'CUT_KEY={cut} PLANE_ABROAD={plane}\n{rule}echo "$ABROAD_SOURCE"'],
+                        cwd=tmp,
+                        capture_output=True,
+                        text=True,
+                        check=True,
+                    )
+                    self.assertEqual(said.stdout.strip(), want)
+        flows = os.path.join(".github", "workflows")
+        self.assertIn("value: ${{ jobs.terrain.outputs.abroad_source }}", text(flows, "dem-layers.yml"))
+        for flow in ("build-map-region.yml", "regenerate-region.yml"):
+            got = text(flows, flow)
+            self.assertEqual(
+                got.count("TERRAIN_ABROAD_SOURCE: ${{ needs.dem.outputs.terrain_abroad_source }}"),
+                got.count("TERRAIN_SOURCE: ${{ needs.dem.outputs.terrain_dem_source }}"),
+                flow,
+            )
 
     def test_photo_credits_follow_the_source(self):
         settings = packages.map_settings.load()

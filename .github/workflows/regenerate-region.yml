@@ -768,6 +768,7 @@ jobs:
           ROCKS_SOURCE: ${{ needs.dem.outputs.rock_source }}
           TERRAIN_ENABLED: ${{ needs.dem.outputs.terrain_enabled || 'false' }}
           TERRAIN_SOURCE: ${{ needs.dem.outputs.terrain_dem_source }}
+          TERRAIN_ABROAD_SOURCE: ${{ needs.dem.outputs.terrain_abroad_source }}
           # the cut-out's bbox beside the map's
           AREA_BBOX: ${{ needs.plan.outputs.area_bbox }}
           # no `TILES_MAXZOOM` on purpose: the map's tile cap, and this run built no map
@@ -860,6 +861,7 @@ jobs:
           ROCKS_SOURCE: ${{ needs.dem.outputs.rock_source }}
           TERRAIN_ENABLED: ${{ needs.dem.outputs.terrain_enabled || 'false' }}
           TERRAIN_SOURCE: ${{ needs.dem.outputs.terrain_dem_source }}
+          TERRAIN_ABROAD_SOURCE: ${{ needs.dem.outputs.terrain_abroad_source }}
           AREA_BBOX: ${{ needs.plan.outputs.area_bbox }}
           # which branch to fetch a fresh `maps.json` from
           BRANCH: ${{ github.ref_name }}

@@ -16,7 +16,7 @@ DEFAULT_MODEL = "dmr5"
 # a manifest from before ranges named their photo source had only this one
 DEFAULT_AERIAL = "ofmozaika_sk"
 # a package's source kind → the settings' sources it is picked from
-KINDS = {"dem": ("contours", "rocks", "shading"), "aerial": ("summer", "winter")}
+KINDS = {"dem": ("contours", "rocks", "shading", "abroad"), "aerial": ("summer", "winter")}
 
 _CACHE = None
 
@@ -116,6 +116,9 @@ def subpackages(key):
 
 def source_credits(kind, use, models, settings):
     """Credit keys of the source the map used for `dem:<use>` or `aerial:<use>`."""
+    if use == "abroad":
+        # no model of ours: the ground past the state border, where the map shows any
+        return [models["abroad"]] if models.get("abroad") else []
     known = map_settings.sources(kind, settings=settings)
     picked = models.get(use if kind == "dem" else f"aerial_{use}")
     if picked not in known:

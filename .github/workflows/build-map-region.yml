@@ -1338,6 +1338,7 @@ jobs:
           ROCKS_SOURCE: ${{ needs.dem.outputs.rock_source }}
           TERRAIN_ENABLED: ${{ needs.dem.outputs.terrain_enabled || 'false' }}
           TERRAIN_SOURCE: ${{ needs.dem.outputs.terrain_dem_source }}
+          TERRAIN_ABROAD_SOURCE: ${{ needs.dem.outputs.terrain_abroad_source }}
           TEST_KM2: ${{ needs.plan.outputs.test_km2 }}
           TILES_MAXZOOM: ${{ needs.tiles.outputs.maxzoom }}
           TRAILS_ENABLED: ${{ needs.trails.outputs.enabled || 'false' }}
@@ -1517,6 +1518,7 @@ jobs:
           ROCKS_SOURCE: ${{ needs.dem.outputs.rock_source }}
           TERRAIN_ENABLED: ${{ needs.dem.outputs.terrain_enabled || 'false' }}
           TERRAIN_SOURCE: ${{ needs.dem.outputs.terrain_dem_source }}
+          TERRAIN_ABROAD_SOURCE: ${{ needs.dem.outputs.terrain_abroad_source }}
           TEST_KM2: ${{ needs.plan.outputs.test_km2 }}
           TILES_MAXZOOM: ${{ needs.tiles.outputs.maxzoom }}
           TRAILS_ENABLED: ${{ needs.trails.outputs.enabled || 'false' }}
