@@ -8,6 +8,7 @@ GLO-30 is a surface model, so it never stands in for ours inside the state: only
 Usage:
     python3 workers/terrain/abroad.py --bbox=20,48.7,22.6,49.6 --out=dem/abroad.vrt
 """
+
 import argparse
 import math
 import os
@@ -29,28 +30,25 @@ def tile_urls(w, s, e, n, pad=PAD_DEG):
     """`/vsicurl/` paths of the 1° tiles covering the padded bbox."""
     lats = range(math.floor(max(s - pad, -90)), math.ceil(min(n + pad, 90)))
     lons = range(math.floor(max(w - pad, -180)), math.ceil(min(e + pad, 180)))
-    return [f"/vsicurl/{BASE}/{tile_name(la, lo)}/{tile_name(la, lo)}.tif"
-            for la in lats for lo in lons]
+    return [f"/vsicurl/{BASE}/{tile_name(la, lo)}/{tile_name(la, lo)}.tif" for la in lats for lo in lons]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bbox", required=True, help="west,south,east,north")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--pad", type=float, default=PAD_DEG, help="degrees around the bbox")
     args = ap.parse_args()
     w, s, e, n = (float(v) for v in args.bbox.split(","))
-    urls = tile_urls(w, s, e, n)
+    urls = tile_urls(w, s, e, n, args.pad)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     # a missing tile (sea) is skipped by `gdalbuildvrt` with a warning
-    env = dict(os.environ, GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="5",
-               GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR")
+    env = dict(os.environ, GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="5", GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR")
     run = subprocess.run(["gdalbuildvrt", "-q", args.out, *urls], env=env)
     if run.returncode or not os.path.exists(args.out):
-        print("::warning::Copernicus GLO-30 couldn't be read – beyond the state "
-              "border is the plane, as within it.")
+        print("::warning::Copernicus GLO-30 couldn't be read – beyond the state border is the plane, as within it.")
         return 1
-    print(f"Copernicus GLO-30 beyond the state border: {len(urls)} tiles "
-          f"around the bbox, read in place → {args.out}")
+    print(f"Copernicus GLO-30 beyond the state border: {len(urls)} tiles around the bbox, read in place → {args.out}")
     return 0
 
 

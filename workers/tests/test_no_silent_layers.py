@@ -199,7 +199,7 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
 """
     TILES = "import sys\nopen('tiles-args.txt', 'w').write(' '.join(sys.argv[1:]))\n"
 
-    def build(self, cover, bbox="", own="", abroad=""):
+    def build(self, cover, bbox="", own="", abroad="", coarse=True):
         shadow_workers(
             self.work,
             {
@@ -207,6 +207,7 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
                 "dem/fetch.sh": self.FETCH,
                 "routing/dem-source.py": f"import sys\nprint({abroad!r} if len(sys.argv) > 2 else {own!r})\n",
                 "routing/tiles.py": self.TILES,
+                "terrain/abroad.py": f"print('asked for GLO-30')\nraise SystemExit({int(not coarse)})\n",
             },
         )
         os.chmod(os.path.join(self.work, "workers/dem/fetch.sh"), 0o755)
@@ -299,6 +300,24 @@ mkdir -p "$2" && echo x > "$2/all.vrt"
         self.assertIn("--dem-abroad=dem/dmr5/all.vrt", args)
         self.assertNotIn("--dem-abroad=dem/bev", args)
         self.assertIn("::warning::No tiles of the neighbour's model bev", r.stdout)
+
+    # 834 the outline says where the border is; GLO-30 without an answer is only left out
+    @needs("osmium", "pmtiles", "shapely", "numpy")
+    def test_past_the_border_needs_the_state_s_outline(self):
+        self.put("model")
+        r = self.build(95, "15,50,16,51", own="dmr5g")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("::warning::No outline of the state", r.stdout)
+        self.assertNotIn("--state", self.read("tiles-args.txt"))
+        self.assertNotIn("--dem-coarse", self.read("tiles-args.txt"))
+        self.put("data/state.geojson")
+        for coarse in (True, False):
+            with self.subTest(coarse=coarse):
+                shutil.rmtree(os.path.join(self.work, "workers"))
+                r = self.build(95, "15,50,16,51", own="dmr5g", coarse=coarse)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn("--state=data/state.geojson", self.read("tiles-args.txt"))
+                self.assertEqual("--dem-coarse=dem/abroad.vrt" in self.read("tiles-args.txt"), coarse)
 
     # 833 a region of flat routing asks no neighbour either
     @needs("osmium", "pmtiles", "shapely", "numpy")

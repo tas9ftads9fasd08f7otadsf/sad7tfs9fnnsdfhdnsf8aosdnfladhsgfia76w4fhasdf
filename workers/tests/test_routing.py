@@ -222,6 +222,12 @@ class AskedHeights(unittest.TestCase):
                 self.tiles.sample_heights(grid(2), "all.vrt", 5.0, own)
             self.assertEqual(fill.call_args.args[3], reach)
 
+    # 834 the licence asks for its own words wherever the data went in
+    def test_the_archive_can_name_copernicus(self):
+        credit = self.tiles.copernicus_credit()
+        self.assertIn("produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014", credit)
+        self.assertIn("do not incur any liability", credit)
+
     def test_an_area_without_a_road_needs_no_height(self):
         self.sample(SimpleNamespace(nodes={}, edges=[]), fill_with_profiles=lambda *_: (0, 0, 0, 0, 0))
 
