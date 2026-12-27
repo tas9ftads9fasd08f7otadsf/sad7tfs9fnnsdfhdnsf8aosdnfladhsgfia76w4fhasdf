@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-27T01:29:23Z",
+ "generatedAt": "2026-12-27T18:02:14Z",
  "region": "NO-3012",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-475343",
-   "publicationTime": "2026-12-26T14:39:32Z",
+   "bulletinID": "nve-475384",
+   "publicationTime": "2026-12-27T14:28:29Z",
    "validTime": {
     "startTime": "2026-12-27T23:00:00Z",
     "endTime": "2026-12-28T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Kraftig vind og nysnø gir økt skredfare. Unngå leområder der det samler seg fersk fokksnø.",
+   "highlights": "Mykje snø og vind gir auka skredfare. Unngå områder der det samlar seg fersk fokksnø.",
    "regions": [
     {
      "regionID": "NO-3012",
@@ -119,6 +119,64 @@
    "dangerRatings": [
     {
      "mainValue": "considerable"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "No aukar skredfara! Frå søndag kveld og utover måndag er det meldt mykje snø i kombinasjon med sterk vind over ca. 300 moh. – 500 moh. I skjerma områder mot nord og aust, der det legg seg vindpåverka snø, kan du enkelt løyse ut skred. Skred kan også losne naturleg, særleg i høgda der det er kaldast"
+   },
+   "snowpackStructure": {
+    "comment": "Det har fram til no vore lite snø i regionen, og ut mot kysten har det vore bart i lågtliggande områder. Sidan vinden hovudsakleg har kome frå sør ligg det mest snø i nordvendte fjellsider.\n\nOver ca. 700 moh. har det vore eit svakt lag av kantkorn i samband med skare. Grunna manglande observasjonar er det usikkert om dette framleis eksisterer."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
+     "avalancheActivity": {
+      "comment": "No aukar skredfara! Frå søndag kveld og utover måndag er det meldt mykje snø i kombinasjon med sterk vind over ca. 300 moh. – 500 moh. I skjerma områder mot nord og aust, der det legg seg vindpåverka snø, kan du enkelt løyse ut skred. Skred kan også losne naturleg, særleg i høgda der det er kaldast"
+     },
+     "snowpackStructure": {
+      "comment": "Det har fram til no vore lite snø i regionen, og ut mot kysten har det vore bart i lågtliggande områder. Sidan vinden hovudsakleg har kome frå sør ligg det mest snø i nordvendte fjellsider.\n\nOver ca. 700 moh. har det vore eit svakt lag av kantkorn i samband med skare. Grunna manglande observasjonar er det usikkert om dette framleis eksisterer."
+     },
+     "regions": {
+      "NO-3012": "Sør-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475448",
+   "publicationTime": "2026-12-27T14:28:29Z",
+   "validTime": {
+    "startTime": "2026-12-28T23:00:00Z",
+    "endTime": "2026-12-29T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Unngå områder der det nyleg har samla seg fersk fokksnø.",
+   "regions": [
+    {
+     "regionID": "NO-3012",
+     "name": "Sør-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
+     "highlights": "Avoid lee areas where fresh wind-drifted snow recently has accumulated.",
      "regions": {
       "NO-3012": "Sør-Troms"
      }

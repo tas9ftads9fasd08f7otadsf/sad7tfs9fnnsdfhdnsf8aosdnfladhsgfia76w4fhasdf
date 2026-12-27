@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-27T01:29:23Z",
+ "generatedAt": "2026-12-27T18:02:14Z",
  "region": "AT-03-06",
  "languages": [
   "de",
@@ -30,26 +30,26 @@
      "format": "caaml6-json",
      "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "79dc6c98-945c-48bf-ad92-685a5e08da97",
+   "bulletinID": "9c475ced-fcc1-4e9a-b59b-d2775449b6f3",
    "lang": "de",
-   "publicationTime": "2026-12-26T16:00:00Z",
+   "publicationTime": "2026-12-27T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-26T16:00:00Z",
-    "endTime": "2026-12-27T16:00:00Z"
+    "startTime": "2026-12-27T16:00:00Z",
+    "endTime": "2026-12-28T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -62,17 +62,23 @@
      "name": "Türnitzer Alpen"
     },
     {
-     "regionID": "AT-03-04",
-     "name": "Rax - Schneeberg Region"
-    },
-    {
      "regionID": "AT-03-06",
      "name": "Gippel - Göllergebiet"
     }
    ],
    "dangerRatings": [
     {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1400"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
      "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1400"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -80,11 +86,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
+      "N",
+      "NW",
       "SE",
       "SW",
       "E",
       "NE",
-      "S"
+      "S",
+      "W"
      ],
      "elevation": {
       "lowerBound": "1400"
@@ -96,51 +105,31 @@
        "avalancheType": "slab"
       }
      }
-    },
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "N",
-      "NW",
-      "SE",
-      "SW",
-      "E",
-      "NE",
-      "S",
-      "W"
-     ],
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "glide"
-      }
-     }
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-27T16:00:00Z",
-      "endTime": "2026-12-28T16:00:00Z"
+      "startTime": "2026-12-28T16:00:00Z",
+      "endTime": "2026-12-29T16:00:00Z"
      },
-     "highlights": "In der Nacht auf Montag und am Montagvormittag schneit es bei kräftigem Nordwestwind weiter, vor allem in den Ybbstaler Alpen ergiebig. Oberhalb von etwa 1200 m kommen 10 bis 20 cm Neuschnee dazu. Frischer Triebschnee wird zum Hauptproblem. Am Nachmittag steigt die Schneefallgrenze wieder auf etwa 1200 m."
+     "highlights": "In der Nacht auf Dienstag schneit es noch etwas, am Vormittag klingt der Schneefall ab. Der Wind weht in der Früh noch stürmisch und lässt im Tagesverlauf nach. Frische Triebschneepakete sind weiterhin zu beachten."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Kaltfront am Sonntag: Frischer Triebschnee, Gleitschnee bleibt Thema!",
-    "comment": "Die Lawinengefahr ist mäßig. Gefahrenstellen sind frische Triebschneeansammlungen oberhalb von etwa 1400 m in kammnahen Rinnen und Mulden sowie hinter Geländekanten. Mit Neuschnee und stürmischem Wind nehmen die Gefahrenstellen im Tagesverlauf zu. Lawinen können mittlere Größe erreichen. Aus steilen Grashängen sind in allen Expositionen und Höhenlagen jederzeit spontane Gleitschneelawinen mittlerer Größe möglich. Bereiche unterhalb von Gleitschneemäulern sollten gemieden werden."
+    "highlights": "Stürmischer Wind: Frischer Triebschnee!",
+    "comment": "Die Lawinengefahr ist mäßig. Hauptproblem ist frischer Triebschnee. Mit Neuschnee und stürmischem Wind entstehen oberhalb von 1400 m an einigen Stellen in allen Expositionen störanfällige Triebschneeansammlungen, vor allem in kammnahen Rinnen und Mulden sowie hinter Geländekanten. Schon einzelne Wintersportler können dort Schneebrettlawinen mittlerer Größe auslösen. Die Gefahrenstellen nehmen im Tagesverlauf zu. In tieferen Lagen sind weiterhin Gleitschneelawinen nicht ausgeschlossen. Bereiche unter Gleitschneemäulern sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "Von Donnerstag bis Freitag sind oberhalb von etwa 1200 m bis zu 60 cm Neuschnee gefallen. Am Samstag hat es bis über 1500 m geregnet. Die Temperaturen sind bis in die Gipfellagen über den Gefrierpunkt gestiegen, die Schneedecke konnte sich setzen. In der klaren, trockenen Nacht friert die Oberfläche teilweise an und es bildet sich ein Harschdeckel. Der feuchte Boden bildet eine Gleitfläche. In schattigen Hochlagen liegt bodennah eine Schicht aus kantigen Kristallen."
+    "comment": "Die Schneedecke hat sich in der milden Phase gut gesetzt und ist an der Oberfläche zu einer harten Kruste gefroren. Bis Montagabend fallen 15 bis 20 cm Neuschnee, am meisten in den Ybbstaler Alpen. Der stürmische West- bis Nordwestwind verfrachtet ihn stark: Kämme und Rücken werden abgeblasen, in Rinnen, Mulden und hinter Geländekanten bilden sich Triebschneepakete. Sie liegen auf der glatten Kruste und verbinden sich anfangs schlecht mit ihr."
    },
    "weatherForecast": {
-    "comment": "Die Nacht ist mild und meist klar. Schon in den Morgenstunden frischt der Westwind stürmisch auf, auf den Gipfeln mit Böen von 80 bis 90 km/h. Am Vormittag zieht von Westen eine Kaltfront durch, danach dreht der Wind auf Nordwest. In den Ybbstaler und Türnitzer Alpen schneit es ab dem Vormittag zeitweise, bis zum Abend fallen 5 bis 10 cm. Im Rax-Schneeberg-Gebiet beginnt der Tag sonnig, Niederschlag fällt dort kaum. Die Temperatur in 1500 m sinkt bis zum Abend auf -2 bis -3 Grad, die Schneefallgrenze auf 600 bis 1000 m."
+    "comment": "In der Nacht auf Montag schneit es zeitweise. Am Montag ist es von der Früh weg dicht bewölkt, die Berge stecken in Wolken. Vor allem am Vormittag und zu Mittag schneit es kräftig, am Nachmittag lässt der Niederschlag allmählich nach. Die Schneefallgrenze steigt von etwa 700 auf rund 1300 m. Der West- bis Nordwestwind weht stürmisch, auf den Gipfeln mit Böen über 100 km/h. Die Temperatur in 1500 m steigt von etwa -4 Grad in der Früh auf rund -1 Grad am Nachmittag."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-27"
+     "mainDate": "2026-12-28"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -158,24 +147,23 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Cold front on Sunday: Fresh drift snow and sliding snow remain a concern!",
-      "comment": "The avalanche risk is moderate. Hazardous areas include fresh drifts of wind-blown snow above approximately 1,400 m in gullies and hollows close to ridges, as well as behind terrain edges. With fresh snow and gale-force winds, the number of hazardous areas will increase as the day progresses. Avalanches may reach medium size. Spontaneous medium-sized snow slide avalanches are possible at any time on steep grassy slopes, regardless of aspect or altitude. Areas below the starting points of snow slides should be avoided."
+      "highlights": "Gale-force winds: Fresh drift snow!",
+      "comment": "The avalanche risk is moderate. The main problem is fresh drift snow. With fresh snow and stormy winds, unstable drifts are forming in some places above 1,400 m on all aspects, particularly in gullies and hollows close to ridges and behind terrain edges. Even a single winter sports enthusiast can trigger medium-sized snow slab avalanches in these areas. The risk in these areas increases as the day progresses. At lower altitudes, gliding snow avalanches cannot be ruled out. Areas below the starting points of gliding snow avalanches should be avoided."
      },
      "snowpackStructure": {
-      "comment": "From Thursday to Friday, up to 60 cm of fresh snow fell above around 1,200 m. On Saturday, it rained up to over 1,500 m. Temperatures rose above freezing even at summit levels, allowing the snowpack to settle. During the clear, dry night, the surface froze in places and a crust formed. The damp ground creates a slippery surface. In shaded high-altitude areas, there is a layer of angular crystals close to the ground."
+      "comment": "The snowpack has settled well during the mild spell and has frozen into a hard crust on the surface. By Monday evening, 15 to 20 cm of fresh snow will have fallen, with the heaviest snowfall in the Ybbstal Alps. The stormy westerly to north-westerly wind is blowing it about vigorously: ridges and slopes are being blown clear, whilst drifts are forming in gullies, hollows and behind terrain features. These drifts lie on top of the smooth crust and initially do not bond well with it."
      },
      "weatherForecast": {
-      "comment": "The night is mild and mostly clear. As early as the morning hours, the westerly wind picks up to gale force, with gusts of 80 to 90 km/h on the peaks. A cold front moves through from the west during the morning, after which the wind veers north-west. In the Ybbstal and Türnitz Alps, it will snow intermittently from mid-morning onwards, with 5 to 10 cm falling by the evening. In the Rax-Schneeberg area, the day will start off sunny, with hardly any precipitation there. The temperature at 1,500 m will drop to between -2 and -3 degrees by the evening, with the snow line falling to between 600 and 1,000 m."
+      "comment": "There will be intermittent snowfall during the night leading into Monday. On Monday, it will be heavily overcast from early morning, with the mountains shrouded in cloud. Snowfall will be heavy, particularly in the morning and at midday, before gradually easing off in the afternoon. The snow line will rise from around 700 to around 1,300 metres. The west to north-westerly wind will be gale-force, with gusts exceeding 100 km/h on the peaks. The temperature at 1,500 metres will rise from around -4 degrees in the morning to around -1 degree in the afternoon."
      },
      "tendency": [
       {
-       "highlights": "Overnight into Monday and on Monday morning, snow will continue to fall accompanied by a strong north-westerly wind, with particularly heavy snowfall in the Ybbstal Alps. Above around 1,200 metres, 10 to 20 cm of fresh snow will accumulate. Fresh drift snow will become the main problem. In the afternoon, the snow line will rise again to around 1,200 metres."
+       "highlights": "There will still be some snowfall during the night leading into Tuesday, with the snow easing off by mid-morning. The wind will still be gale-force in the early hours but will ease off as the day progresses. Fresh drifts of snow remain a concern."
       }
      ],
      "regions": {
       "AT-03-01-01": "Ybbstaler Alps",
       "AT-03-06": "Gippel - Göller Region",
-      "AT-03-04": "Rax - Schneeberg Region",
       "AT-03-02": "Türnitzer Alps"
      }
     }

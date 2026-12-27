@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-27T01:29:23Z",
+ "generatedAt": "2026-12-27T18:02:14Z",
  "region": "AT-08-05-02",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "8940db40-d39f-48f8-ac5c-45a28951b2a5",
+   "bulletinID": "a1b9050c-7562-4e99-9e9b-6a7933978348",
    "lang": "de",
-   "publicationTime": "2026-12-26T16:00:00Z",
+   "publicationTime": "2026-12-27T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-26T16:00:00Z",
-    "endTime": "2026-12-27T16:00:00Z"
+    "startTime": "2026-12-27T16:00:00Z",
+    "endTime": "2026-12-28T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -100,32 +100,6 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "SW",
-      "SE",
-      "NE",
-      "NW",
-      "E",
-      "S",
-      "W"
-     ],
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 3,
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
      "problemType": "persistent_weak_layers",
      "aspects": [
       "N",
@@ -149,6 +123,32 @@
      }
     },
     {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "SW",
+      "SE",
+      "NE",
+      "NW",
+      "E",
+      "S",
+      "W"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
      "problemType": "gliding_snow",
      "aspects": [
       "N",
@@ -160,11 +160,14 @@
       "S",
       "W"
      ],
+     "elevation": {
+      "upperBound": "2400"
+     },
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
      "frequency": "few",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
      "customData": {
       "ALBINA": {
        "avalancheType": "glide"
@@ -176,25 +179,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-27T16:00:00Z",
-      "endTime": "2026-12-28T16:00:00Z"
+      "startTime": "2026-12-28T16:00:00Z",
+      "endTime": "2026-12-29T16:00:00Z"
      },
-     "highlights": "Bei zunehmendem Windeinfluss können sich neue Gefahrenstellen durch frische Triebschneeansammlungen bilden."
+     "highlights": "Mit der Wetterbesserung setzt sich zunehmend die Sonne durch. Der anhaltend starke Wind sorgt jedoch weiterhin für die Bildung neuer Triebschneeansammlungen."
     }
    ],
    "avalancheActivity": {
     "highlights": "Touren und Variantenabfahrten erfordern eine defensive Routenwahl.",
-    "comment": "Trockene Lawinen können weiterhin bereits durch einzelne Wintersportler ausgelöst werden. Diese können bis in tiefere Schneeschichten durchreißen und dadurch gefährlich große Ausmaße erreichen. Durch den geringen Neuschneezuwachs bilden sich im Tagesverlauf vor allem in Kammlagen kleine Triebschneeansammlungen. Touren und Variantenabfahrten erfordern daher Erfahrung in der Beurteilung der Lawinengefahr sowie eine defensive Routenwahl. Auch die Gefahr von Gleitschneelawinen besteht weiterhin. Bereiche unterhalb von Gleitschneerissen sollten gemieden werden."
+    "comment": "Trockene Lawinen können weiterhin bereits durch einzelne Wintersportler ausgelöst werden. Diese können vereinzelt bis in tiefere Schneeschichten durchreißen und dadurch große Ausmaße erreichen. Bei geringen Neuschneemengen und starkem Wind entstehen im Tagesverlauf vor allem in Kammlagen meist kleine Triebschneeansammlungen. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr sowie eine defensive Routenwahl. Einzelne Gleitschneelawinen sind weiterhin möglich. Bereiche unterhalb von Gleitschneerissen sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "Die in den vergangenen Tagen entstandenen Triebschneeansammlungen sind oberhalb von etwa 2.000 m weiterhin störanfällig. Im unteren Bereich der Schneedecke sind dort zudem stellenweise noch kantige Kristalle vorhanden, die bei geringer Überdeckung als Schwachschichten wirken können. Lawinenauslösungen in tieferen Schneeschichten sind daher vor allem an sehr steilen Schattenhängen möglich, insbesondere an Übergängen von schneearmen zu schneereichen Bereichen. Unterhalb von etwa 2200 m ist die Schneedecke verharscht und stellenweise glasig. Achtung: Erhöhte Abrutsch- und Absturzgefahr! In tieferen Lagen sowie an steilen Südhängen weichte die Schneedecke im Tagesverlauf auf. Während der Nacht bildet sich in diesen Bereichen eine teilweise tragfähige Harschkruste. Durch den Regeneintrag ist die Schneedecke in mittleren Lagen feucht bis nass geworden. Dadurch besteht weiterhin die Gefahr, dass sie am Boden abgleitet."
+    "comment": "Bei Neuschneemengen von insgesamt bis zu 10 cm im Arlberggebiet und in den Allgäuer Alpen entstehen durch den starken Wind im Tagesverlauf vor allem in höheren Kammlagen meist kleine, störanfällige Triebschneeansammlungen. Der Neu- und Triebschnee der vergangenen Tage konnte sich bereits etwas setzen. An der Schneeoberfläche dominieren in mittleren Lagen und an sehr steilen Sonnenhängen Harschkrusten, in hohen Lagen sind zusätzlich Windharschdeckel anzutreffen. Im unteren Bereich der Schneedecke sind oberhalb von etwa 2.000 m stellenweise noch kantige Kristalle vorhanden, die bei geringer Überdeckung als Schwachschichten wirken können. Lawinenauslösungen in tieferen Schneeschichten sind daher vor allem an sehr steilen Schattenhängen möglich, insbesondere an Übergängen von schneearmen zu schneereichen Bereichen. In mittleren Höhenlagen ist die Schneedecke weiterhin feucht bis nass, wodurch nach wie vor die Gefahr von Gleitschneelawinen besteht. Mit den tieferen Temperaturen hat die Gleitschneeaktivität jedoch etwas nachgelassen."
    },
    "weatherForecast": {
-    "comment": "Kaltfront mit Abkühlung, Wetterverschlechterung. Eintrübung am Vormittag mit aufkommendem Schneefall bis Mittag. Nachmittags weitere Schneeschauer. Temperatur in 2000m: Rückgang auf -5 Grad, Temperatur in 3000m: Rückgang auf -11 Grad. Höhenwind: mäßiger bis lebhafter Wind aus West bis Nordwest."
+    "comment": "Windiges Bergwetter mit einer Warmfront und daher wolkenreichen Verhältnissen. Im Montafon wenig Schneefall, beim Arlberg und in den Allgäuer Alpen schneit es ab einer Seehöhe von ca. 1300 bis 1500 Metern leicht bis mäßig. Insgesamt geringe Neuschneemengen bis ca. 10 cm. Temperatur in 2000m: -5 bis -3 Grad, Temperatur in 3000m: -9 bis -6 Grad. Höhenwind: lebhafter bis starker Nordwestwind."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-27"
+     "mainDate": "2026-12-28"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -213,17 +216,17 @@
     "en": {
      "avalancheActivity": {
       "highlights": "Ski tours and off-piste runs require a defensive choice of route.",
-      "comment": "Dry avalanches can still be triggered by individual winter sports enthusiasts. These can cut through to deeper layers of snow and thus reach dangerously large proportions. Due to the minimal accumulation of fresh snow, small drifts of wind-blown snow form during the course of the day, particularly on ridges. Ski tours and off-piste descents therefore require experience in assessing avalanche risk, as well as a defensive choice of route. The risk of snow slide avalanches also remains. Areas below snow slide cracks should be avoided."
+      "comment": "Dry avalanches can still be triggered by individual winter sports enthusiasts. In isolated cases, these can cut through to deeper layers of snow and thus reach considerable proportions. Where there is little fresh snow and strong winds, small drifts of wind-blown snow usually form during the course of the day, particularly on ridges. Ski tours and off-piste descents require experience in assessing avalanche risk as well as a defensive choice of route. Isolated snow slide avalanches remain possible. Areas below snow slide cracks should be avoided."
      },
      "snowpackStructure": {
-      "comment": "The drifts that have built up over the past few days remain prone to instability above around 2,000 m. In the lower part of the snowpack, angular crystals are also still present in places, which can act as weak layers where the snow cover is thin. Avalanches triggered in deeper snow layers are therefore possible, particularly on very steep, shaded slopes, especially at transitions from areas with little snow to those with deep snow. Below around 2,200 m, the snowpack is crusted and glazed in places. Warning: Increased risk of slipping and falling! At lower altitudes and on steep south-facing slopes, the snowpack softened as the day progressed. During the night, a partially stable crust forms in these areas. Due to rainfall, the snowpack at medium altitudes has become damp to wet. As a result, there is still a risk of it sliding off the ground."
+      "comment": "With a total of up to 10 cm of fresh snow in the Arlberg region and the Allgäu Alps, strong winds throughout the day have led to the formation of mostly small, unstable drifts, particularly on higher ridges. The fresh and drifted snow from the past few days has already settled somewhat. At medium altitudes and on very steep, sun-facing slopes, the snow surface is dominated by hard crusts; at high altitudes, wind-hardened crusts are also present. In the lower part of the snowpack, above around 2,000 m, angular crystals are still present in places; where snow cover is thin, these can act as weak layers. Avalanches triggered in deeper snow layers are therefore possible, particularly on very steep, shaded slopes, especially at transitions from areas with little snow to those with deep snow. At medium altitudes, the snowpack remains damp to wet, meaning that the risk of snow slippage avalanches persists. However, with the drop in temperatures, snow slippage activity has eased somewhat."
      },
      "weatherForecast": {
-      "comment": "Cold front bringing a drop in temperature and deteriorating weather. Cloudy conditions in the morning with snowfall setting in by midday. Further snow showers in the afternoon. Temperature at 2,000 metres: dropping to -5 degrees; temperature at 3,000 metres: dropping to -11 degrees. Wind at higher altitudes: moderate to brisk, blowing from the west to north-west."
+      "comment": "Windy mountain weather with a warm front, resulting in cloudy conditions. Little snowfall in the Montafon; in the Arlberg and the Allgäu Alps, light to moderate snowfall is expected from an altitude of approximately 1,300 to 1,500 metres. Overall, small amounts of fresh snow up to around 10 cm. Temperature at 2,000 m: -5 to -3 degrees; temperature at 3,000 m: -9 to -6 degrees. High-altitude wind: brisk to strong north-westerly wind."
      },
      "tendency": [
       {
-       "highlights": "As wind conditions intensify, fresh drifts of snow may form, creating new hazardous areas."
+       "highlights": "As the weather improves, the sun is increasingly breaking through. However, the persistent strong wind continues to cause new drifts of snow to form."
       }
      ],
      "regions": {

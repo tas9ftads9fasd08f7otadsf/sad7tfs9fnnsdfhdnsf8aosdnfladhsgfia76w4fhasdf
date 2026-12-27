@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-27T01:29:23Z",
+ "generatedAt": "2026-12-27T18:02:14Z",
  "region": "NO-3010",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,72 @@
    }
   },
   {
-   "bulletinID": "nve-475345",
-   "publicationTime": "2026-12-26T14:39:32Z",
+   "bulletinID": "nve-475382",
+   "publicationTime": "2026-12-27T14:28:29Z",
    "validTime": {
     "startTime": "2026-12-27T23:00:00Z",
     "endTime": "2026-12-28T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Kraftig vind og snøfall gir økt skredfare. Unngå leområder der det samler seg fersk fokksnø. Det er stor usikkerhet knyttet til forventede nedbørsmengder.",
+   "highlights": "Kraftig vind og nysnø gir økende skredfare høyt til fjells. Skred kan være lette å løse ut, og enkelte kan løsne av seg selv.",
+   "regions": [
+    {
+     "regionID": "NO-3010",
+     "name": "Lyngen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Skredfaren er størst i nordøstvendte leområder høyt til fjells, der nysnø og kraftig vind raskt danner ustabile fokksnøflak. Skredene vil være lette å løse ut, og enkelte kan løsne av seg selv mens uværet pågår. De fleste skred ventes å bli middels store, men enkelte store kan forekommer der vinden samler mest snø.\n\nHold god avstand til både løsneområder og utløpsområder for skred."
+   },
+   "snowpackStructure": {
+    "comment": "Det er stor variasjon i snøoverflaten, som for det meste består av fokksnø og skare. Opp til ca. 500 moh. er det et tynt snødekke.\n\nDet er observert kantkorn under noen skarelag og nært bakken. Foreløpig utgjør disse svake lag ikke et vesentlig skredproblem siden det ligger godt beskyttet av overliggende snø."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Strong winds and snowfall will increase avalanche danger in the alpine. Avalanches will be easy to trigger and some may release naturally.",
+     "avalancheActivity": {
+      "comment": "Skredfaren er størst i nordøstvendte leområder høyt til fjells, der nysnø og kraftig vind raskt danner ustabile fokksnøflak. Skredene vil være lette å løse ut, og enkelte kan løsne av seg selv mens uværet pågår. De fleste skred ventes å bli middels store, men enkelte store kan forekommer der vinden samler mest snø.\n\nHold god avstand til både løsneområder og utløpsområder for skred."
+     },
+     "snowpackStructure": {
+      "comment": "Det er stor variasjon i snøoverflaten, som for det meste består av fokksnø og skare. Opp til ca. 500 moh. er det et tynt snødekke.\n\nDet er observert kantkorn under noen skarelag og nært bakken. Foreløpig utgjør disse svake lag ikke et vesentlig skredproblem siden det ligger godt beskyttet av overliggende snø."
+     },
+     "regions": {
+      "NO-3010": "Lyngen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475427",
+   "publicationTime": "2026-12-27T14:28:29Z",
+   "validTime": {
+    "startTime": "2026-12-28T23:00:00Z",
+    "endTime": "2026-12-29T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Kraftig vind og nysnø oppretholde skredfare høyt til fjells. Skred kan være lette å løse ut.",
    "regions": [
     {
      "regionID": "NO-3010",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates. There is considerable uncertainty regarding the forecast precipitation amounts.",
+     "highlights": "Strong winds and snowfall will sustain the considerable avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
      "regions": {
       "NO-3010": "Lyngen"
      }

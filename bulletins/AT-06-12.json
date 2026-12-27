@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-27T01:29:23Z",
+ "generatedAt": "2026-12-27T18:02:14Z",
  "region": "AT-06-12",
  "languages": [
   "de",
@@ -32,33 +32,33 @@
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.at-06.lawinen-warnung.eu/bulletins/latest/AT-06_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "c1086197-036f-408c-b331-7db9f1f7c834",
+   "bulletinID": "8bf356af-6548-41de-9085-790e2afcd25f",
    "lang": "de",
-   "publicationTime": "2026-12-26T16:00:00Z",
+   "publicationTime": "2026-12-27T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-26T16:00:00Z",
-    "endTime": "2026-12-27T16:00:00Z"
+    "startTime": "2026-12-27T16:00:00Z",
+    "endTime": "2026-12-28T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -107,22 +107,23 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "gliding_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "S",
       "SE",
-      "NW",
       "N",
       "E",
       "NE",
-      "SW",
-      "W"
+      "SW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "low",
      "customData": {
       "ALBINA": {
-       "avalancheType": "glide"
+       "avalancheType": "slab"
       }
      }
     }
@@ -131,25 +132,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-27T16:00:00Z",
-      "endTime": "2026-12-28T16:00:00Z"
+      "startTime": "2026-12-28T16:00:00Z",
+      "endTime": "2026-12-29T16:00:00Z"
      },
-     "highlights": "Der Montag bleibt in der Obersteiermark trüb und es sind immer wieder Schneeschauer zu erwarten, die teilweise auf die südlicheren Gebirgsgruppen übergreifen können. Die Lawinengefahr ändert sich nur wenig."
+     "highlights": "Am Dienstag ist es anfangs noch trüb bei leichtem Schneefall, im Tagesverlauf lockert die Bewölkung aber auf. Die Lawinengefahr ändert sich nur wenig."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Geringe Lawinengefahr, aber auf Gleitschneemäuler achten!",
-    "comment": "Die Lawinengefahr ist generell gering, allerdings ist auf offene Gleitschneemäuler zu achten. Kleinere Gleitschneelawinen können jederzeit abgehen."
+    "highlights": "Geringe Lawinengefahr, aber auf frische Triebschneelinsen achten!",
+    "comment": "Die Lawinengefahr ist generell gering, allerdings bilden sich hinter Geländekanten und in Rinnen und Mulden frische Triebschneeansammlungen, die vereinzelt von Tourengehern als kleine Schneebrettlawinen ausgelöst werden können."
    },
    "snowpackStructure": {
-    "comment": "In den letzten Tagen sind bis zu 30 cm Neuschnee bei starkem West- bis Nordwestwind gefallen. Zuletzt ist die Schneefallgrenze bis über 2000 m gestiegen und die Schneedecke ist bis in hohe Lagen feucht. Mit der Abstrahlung in der Nacht auf Sonntag und der darauffolgenden Abkühlung bildet sich oberflächlich eine Schmelzharschkruste. Die Schneedecke ist insgesamt stabil, allerdings sind in allen Expositionen auf steilen Grashängen Gleitschneemäuler zu beobachten und die Schneedecke kann dort jederzeit abrutschen."
+    "comment": "Die Schneedecke ist bis in hohe Lagen fast isotherm, teilweise feucht und relativ stabil. An der Oberfläche hat sich vielerorts eine Schmelzharschkruste gebildet.\nAuf dieses Fundament fallen ab Sonntagnachmittag etwa 10 cm Neuschnee. Der Neuschnee wird durch stürmischen West- bis Nordwestwind verfrachtet."
    },
    "weatherForecast": {
-    "comment": "Die Nacht auf Sonntag bleibt niederschlagsfrei und der Himmel klart auf. Die Temperatur in 2000 m bleibt vorerst bei milden +4 Grad. In der zweiten Nachthälfte setzt in den Nordalpen und am Alpenostrand starker West- bis Nordwestwind ein. Am Sonntagvormittag beginnt es abzukühlen, der Wind wird stürmisch und greift teilweise auch auf südlichere Gebirgsgruppen über. Zu Mittag setzt im Nordstau Niederschlag ein und die Schneefallgrenze sinkt auf etwa 1000 m. Die Gipfel stecken in den Wolken, die Sichtbedingungen sind eingeschränkt. Die Temperatur in 2000 m beträgt am Nachmittag etwa -5 Grad."
+    "comment": "In der Nacht auf Montag und Montag tagsüber stecken die Gipfel in der Steiermark meist in den Wolken, die Sichtbedingungen sind eingeschränkt und es kann immer wieder schneien. Die Schneefallgrenze steigt im Laufe des Tages von 800 m auf 1200 m an. Der Wind weht kräftig aus West bis Nordwest. Die Temperatur in 2000 m liegt am Nachmittag bei etwa -2 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-27"
+     "mainDate": "2026-12-28"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -167,18 +168,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Low risk of avalanches, but watch out for snow slides!",
-      "comment": "The risk of avalanches is generally low, but watch out for exposed snow slides. Smaller snow slides can occur at any time."
+      "highlights": "Low avalanche risk, but watch out for patches of fresh drift snow!",
+      "comment": "The avalanche risk is generally low; however, fresh drifts of snow are forming behind terrain edges and in gullies and hollows, which may occasionally be triggered by ski tourers as small snow slab avalanches."
      },
      "snowpackStructure": {
-      "comment": "Over the last few days, up to 30 cm of fresh snow has fallen, accompanied by strong westerly to north-westerly winds. Most recently, the snow line has risen to over 2,000 m and the snowpack is wet even at high altitudes. Overnight on Saturday into Sunday, as the snow radiates heat and the temperature subsequently drops, a hard, melted crust will form on the surface. The snowpack is stable overall; however, snow slippage pockets can be observed on steep grassy slopes in all aspects, and the snowpack there could slide at any time."
+      "comment": "The snowpack is almost isothermal right up to high altitudes; in places it is damp and relatively stable. A hard crust formed by melting has developed on the surface in many places.\nFrom Sunday afternoon onwards, around 10 cm of fresh snow will fall on top of this base. The fresh snow will be driven by stormy westerly to north-westerly winds."
      },
      "weatherForecast": {
-      "comment": "The night leading into Sunday will remain dry and the sky will clear. The temperature at 2,000 metres will remain a mild +4 degrees for the time being. In the second half of the night, strong westerly to north-westerly winds will set in across the Northern Alps and along the eastern edge of the Alps. On Sunday morning, it will start to cool down; the wind will become gale-force and will in some places also spread to more southerly mountain ranges. By midday, precipitation will set in on the northern leeward side and the snow line will drop to around 1,000 metres. The peaks will be shrouded in cloud, and visibility will be limited. The temperature at 2,000 metres will be around -5 degrees in the afternoon."
+      "comment": "During the night leading into Monday and throughout Monday, the peaks in Styria will mostly be shrouded in cloud; visibility will be limited and there may be intermittent snowfall. The snow line will rise from 800 m to 1,200 m as the day progresses. There will be a strong westerly to north-westerly wind. The temperature at 2,000 metres will be around -2 degrees in the afternoon."
      },
      "tendency": [
       {
-       "highlights": "Monday is set to remain overcast in Upper Styria, with intermittent snow showers expected, some of which may extend to the more southerly mountain ranges. The avalanche risk will change only slightly."
+       "highlights": "On Tuesday, it will start off overcast with light snowfall, but the cloud cover will clear as the day goes on. The avalanche risk will change only slightly."
       }
      ],
      "regions": {
@@ -195,18 +196,18 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Pericolo di valanghe basso, ma attenzione alle valanghe di neve scivolante!",
-      "comment": "Il pericolo di valanghe è generalmente basso, ma occorre prestare attenzione alle bocche di valanghe aperte. In qualsiasi momento possono verificarsi piccole valanghe di neve scivolante."
+      "highlights": "Pericolo di valanghe basso, ma prestare attenzione alle lenti di neve fresca!",
+      "comment": "Il pericolo di valanghe è in generale basso, tuttavia dietro i bordi del terreno e nei canaloni e nelle conche si formano accumuli di neve fresca trasportata dal vento, che in alcuni casi possono essere provocati dagli sciatori alpinisti sotto forma di piccole valanghe a lastra."
      },
      "snowpackStructure": {
-      "comment": "Negli ultimi giorni sono caduti fino a 30 cm di neve fresca, accompagnata da forti venti da ovest a nord-ovest. Di recente il limite delle nevicate è salito oltre i 2000 m e il manto nevoso risulta umido anche alle quote più elevate. A causa del raffreddamento notturno tra sabato e domenica e del conseguente abbassamento delle temperature, in superficie si formerà una crosta dura dovuta allo scioglimento. Il manto nevoso è nel complesso stabile, tuttavia su tutti i versanti, in particolare sui pendii erbosi ripidi, si osservano fessure da scivolamento e il manto nevoso può scivolare in qualsiasi momento."
+      "comment": "Il manto nevoso è quasi isotermico fino alle quote elevate, in parte umido e relativamente stabile. In molti luoghi, in superficie si è formata una crosta dura dovuta allo scioglimento.\nSu questa base, a partire da domenica pomeriggio cadranno circa 10 cm di neve fresca. La neve fresca sarà trasportata da venti tempestosi da ovest a nord-ovest."
      },
      "weatherForecast": {
-      "comment": "La notte tra sabato e domenica sarà priva di precipitazioni e il cielo si schiarirà. La temperatura a 2000 m rimarrà per il momento a +4 gradi. Nella seconda metà della notte, sulle Alpi settentrionali e sul versante orientale delle Alpi si alzerà un forte vento da ovest a nord-ovest. Domenica mattina inizierà a rinfrescarsi, il vento diventerà burrascoso e si estenderà in parte anche ai gruppi montuosi più a sud. A mezzogiorno, nella zona di stau settentrionale, inizieranno le precipitazioni e il limite delle nevicate scenderà a circa 1000 m. Le cime saranno avvolte dalle nuvole e la visibilità sarà limitata. Nel pomeriggio la temperatura a 2000 m sarà di circa -5 gradi."
+      "comment": "Nella notte tra domenica e lunedì e durante la giornata di lunedì, le cime della Stiria saranno per lo più avvolte dalle nuvole, la visibilità sarà limitata e potrebbero verificarsi nevicate intermittenti. Il limite delle nevicate salirà nel corso della giornata da 800 m a 1200 m. Il vento soffia forte da ovest a nord-ovest. Nel pomeriggio la temperatura a 2000 m si attesta intorno ai -2 gradi."
      },
      "tendency": [
       {
-       "highlights": "Lunedì il tempo rimarrà nuvoloso nell’Alta Stiria e sono previste continue raffiche di neve, che in alcuni casi potrebbero estendersi anche alle catene montuose più a sud. Il pericolo di valanghe subirà variazioni minime."
+       "highlights": "Martedì il cielo sarà inizialmente nuvoloso con lievi nevicate, ma nel corso della giornata la nuvolosità si diraderà. Il pericolo di valanghe subirà variazioni minime."
       }
      ],
      "regions": {
