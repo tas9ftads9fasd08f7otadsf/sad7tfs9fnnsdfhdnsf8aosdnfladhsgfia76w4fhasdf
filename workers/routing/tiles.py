@@ -15,6 +15,8 @@ import tags as tags_mod  # noqa: E402
 
 # the map's grid, so neighbouring regions' border tiles line up by z/x/y
 ZOOM = 9
+# roads past the height model that may be left out: the ends of ways over the border
+BEYOND_SHARE = 0.01
 # a dense city won't fit the budget, so its tile is cut deeper
 ZOOM_MAX = 13
 E7 = 1e7
@@ -163,16 +165,20 @@ def network_heights(network):
     return getattr(network, "heights", None) or {}
 
 
-def sample_heights(network, dem, step_m=0.0):
+def sample_heights(network, dem, step_m=0.0, own_model=False):
     """Heights from the model; asked for and not got is an error, never a flat network."""
     import heights  # noqa: PLC0415
 
     t0 = time.time()
+    reach = heights.REACH_M if own_model else heights.NO_LIMIT
+    roads = len(network.edges)
     try:
         if step_m > 0:
-            from_model, from_neighbours, none, with_prof, no_prof = heights.fill_with_profiles(network, dem, step_m)
+            from_model, from_neighbours, none, with_prof, no_prof = heights.fill_with_profiles(
+                network, dem, step_m, reach
+            )
         else:
-            from_model, from_neighbours, none = heights.fill(network, dem)
+            from_model, from_neighbours, none = heights.fill(network, dem, reach)
             with_prof, no_prof = 0, len(network.edges)
     except Exception as e:  # noqa: BLE001
         raise SystemExit(f"::error::Heights from {dem} couldn't be sampled ({e}) – no archive without them.") from e
@@ -181,7 +187,18 @@ def sample_heights(network, dem, step_m=0.0):
     print(f"Heights: {from_model} nodes from the model, {from_neighbours} from neighbours ({time.time() - t0:.0f} s)")
     if step_m > 0:
         print(f"Profile every {step_m:g} m: {with_prof} edges, {no_prof} without")
-    if none:
+    beyond = getattr(network, "beyond", 0)
+    if beyond > roads * BEYOND_SHARE:
+        raise SystemExit(
+            f"::error::{beyond} of {roads} edges lie over {heights.REACH_M / 1000:g} km past model {dem} – "
+            f"it lacks a part of the region, and no archive goes out with made-up climbs."
+        )
+    if beyond:
+        print(
+            f"::warning::{beyond} of {roads} edges ({none} nodes) lie over {heights.REACH_M / 1000:g} km past "
+            f"model {dem}, so they aren't in the archive."
+        )
+    elif none:
         print(
             f"::warning::{none} of {len(network.nodes)} nodes have no height, "
             f"not even from a neighbour – model {dem} doesn't cover them; they "
@@ -241,6 +258,7 @@ def main():
     ap.add_argument("--name", default="")
     ap.add_argument("--country", default="", help="the archive's ISO country code – input for the vignette")
     ap.add_argument("--dem", default="", help="elevation model mosaic (VRT) – heights and profiles")
+    ap.add_argument("--own-model", action="store_true", help="the country's own `--dem`: roads far past it go")
     ap.add_argument("--dictionary", default="", help="`rail` for the track graph's tag dictionary, else the road's")
     ap.add_argument(
         "--profile-step", type=float, default=default_step(), help="edge height profile step in metres; 0 = none"
@@ -268,7 +286,7 @@ def main():
     )
 
     if args.dem:
-        sample_heights(network, args.dem, args.profile_step)
+        sample_heights(network, args.dem, args.profile_step, args.own_model)
     else:
         print(
             "::warning::The archive goes WITHOUT NODE HEIGHTS (`--dem`): bicycle "

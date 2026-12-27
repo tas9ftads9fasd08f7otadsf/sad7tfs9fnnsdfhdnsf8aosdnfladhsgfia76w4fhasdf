@@ -27,13 +27,18 @@ smerovanie. PMTiles ostáva ako obálka, lebo katalóg, fronta sťahovania,
 
 **Výšky nie sú z OSM** – PBF ich nemá – ale z DMR 5.0 (sklad `dem-dmr5-v3`,
 prevzorkovaný na 5 m): `build.sh` si ho pre bbox kraja stiahne a `heights.py`
-odoberie bilineárne výšku pod cestou. Keď ho pre kraj v sklade ešte nikto
+odoberie bilineárne výšku pod cestou. Česko a Rakúsko majú vlastný model
+(`routing_dem` krajiny v `config/map-settings.json`: `dmr5g`, `bev`) a žiadny
+náhradný: bez neho sa beh zastaví. Keď ho pre slovenský kraj v sklade ešte nikto
 nevyrobil, spadne sa na Sonnyho 20 m a beh to napíše do súhrnu.
 
 **Výška uzla** je meter nad morom pod križovatkou a berie sa z konca profilu
 susednej hrany, takže sa tie dve čísla nemôžu rozísť. Uzol, pod ktorým model
-nič nemá, vezme výšku od suseda v grafe; keď ani ten ju nemá, má 0 m a beh to
-povie.
+nič nemá, vezme výšku najbližšieho uzla po cestách; keď ani ten nie je, má 0 m
+a beh to povie. V Česku a Rakúsku (`routing_dem`) sa výška berie najviac z 5 km
+(`REACH_M` v `heights.py`). Cesty ešte ďalej za okrajom modelu (konce ciest za hranicou)
+v archíve nie sú; keď je ich viac ako 1 %, modelu chýba kus kraja a beh skončí
+chybou.
 
 **Výškový profil hrany** je to, čo z výšok robí stúpanie. Do verzie s ním
 niesla hrana len výšku svojich dvoch koncov, a medzi dvomi križovatkami je aj
