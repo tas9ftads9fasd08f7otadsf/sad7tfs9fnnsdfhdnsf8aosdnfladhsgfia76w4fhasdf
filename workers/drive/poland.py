@@ -280,3 +280,108 @@ def build_cell(name, work, net):
     for f in os.listdir(src):
         os.remove(os.path.join(src, f))
     return dest
+
+
+ORTHO_INDEX = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze"
+# EPSG:2180 boxes (east, north) of the Sudetes, the Carpathians and the Świętokrzyskie Mountains
+MOUNTAINS = {
+    "sudetes-west": (215000, 261000, 360000, 356000),
+    "sudetes-east": (329000, 255000, 401000, 290000),
+    "carpathians": (478000, 126000, 792000, 239000),
+    "swietokrzyskie": (605000, 321000, 669000, 351000),
+}
+# a shorter list is a broken index: the mountains hold ~35 000 km² of 5 km² sheets
+MIN_ORTHO_SHEETS = 3_000
+
+
+def ortho_layers(capabilities):
+    """The yearly orthophoto index layers, oldest first, whatever GUGiK spells between Orto and the year."""
+    found = set(re.findall(r"gugik:SkorowidzOrto[A-Za-z_]*\d{4}", capabilities))
+    return sorted(found, key=lambda name: (name[-4:], name))
+
+
+def ortho_page_url(layer, start, box):
+    """One page of a layer's sheets touching an EPSG:2180 box (northing first, as 2180 is)."""
+    x0, y0, x1, y1 = box
+    where = (
+        '<fes:Filter xmlns:fes="http://www.opengis.net/fes/2.0">'
+        "<fes:BBOX><fes:ValueReference>msGeometry</fes:ValueReference>"
+        '<gml:Envelope xmlns:gml="http://www.opengis.net/gml/3.2" srsName="urn:ogc:def:crs:EPSG::2180">'
+        f"<gml:lowerCorner>{y0} {x0}</gml:lowerCorner><gml:upperCorner>{y1} {x1}</gml:upperCorner>"
+        "</gml:Envelope></fes:BBOX></fes:Filter>"
+    )
+    query = {
+        "SERVICE": "WFS",
+        "VERSION": "2.0.0",
+        "REQUEST": "GetFeature",
+        "TYPENAMES": layer,
+        "PROPERTYNAME": "godlo,akt_data,url_do_pobrania,uklad_xy,kolor,piksel",
+        "COUNT": str(PAGE),
+        "STARTINDEX": str(start),
+        "FILTER": where,
+    }
+    return f"{ORTHO_INDEX}?{urllib.parse.urlencode(query)}"
+
+
+def pixel_of(text):
+    """A sheet's pixel in metres; an unreadable one sorts as the coarsest."""
+    try:
+        return float(text.replace(",", ".").split()[0])
+    except (ValueError, IndexError):
+        return float("inf")
+
+
+def ortho_sheets_in(page):
+    """`[{sheet, system, date, url, pixel}]` of one index page's colour sheets; CIR and grey are left out."""
+    out = []
+    for member in page.split("<wfs:member>")[1:]:
+        row = sheets_in("<wfs:member>" + member)
+        colour = re.search(r"<gugik:kolor>([^<]+)", member)
+        if not row or not colour or colour[1].strip().upper() != "RGB":
+            continue
+        pixel = re.search(r"<gugik:piksel>([^<]+)", member)
+        out.append({**row[0], "pixel": pixel_of(pixel[1]) if pixel else float("inf")})
+    return out
+
+
+def newest_ortho(rows):
+    """The newest photo of each sheet; of two flown the same day, the finer."""
+    best = {}
+    for row in rows:
+        key = (row["system"], row["sheet"])
+        rank = (row["date"], -row["pixel"], row["url"])
+        if key not in best or rank > (best[key]["date"], -best[key]["pixel"], best[key]["url"]):
+            best[key] = row
+    return list(best.values())
+
+
+def ortho_files(fetch=read, boxes=MOUNTAINS):
+    """The newest colour orthophoto of every sheet in the mountains, named as GUGiK names the file, sorted."""
+    names = ortho_layers(fetch(f"{ORTHO_INDEX}?SERVICE=WFS&REQUEST=GetCapabilities"))
+    if not names:
+        raise SystemExit(f"::error::GUGiK's orthophoto index lists no yearly layer: {ORTHO_INDEX}")
+
+    def layer_box(job):
+        layer, box = job
+        out, start = [], 0
+        while True:
+            text = fetch(ortho_page_url(layer, start, box))
+            out += ortho_sheets_in(text)
+            if text.count("<wfs:member>") < PAGE:
+                return out
+            start += PAGE
+
+    jobs = [(layer, box) for layer in names for box in boxes.values()]
+    with ThreadPoolExecutor(8) as pool:
+        rows = [r for part in pool.map(layer_box, jobs) for r in part]
+    chosen = newest_ortho(rows)
+    if len(chosen) < MIN_ORTHO_SHEETS:
+        raise SystemExit(
+            f"::error::GUGiK's index gave {len(chosen)} mountain sheets, expecting over {MIN_ORTHO_SHEETS}."
+        )
+    out = sorted((os.path.basename(urllib.parse.urlsplit(r["url"]).path), r["url"]) for r in chosen)
+    twins = sorted({a for (a, _), (b, _) in zip(out, out[1:]) if a == b})
+    if twins:
+        # Drive keeps files by name, so two sheets of one name would overwrite each other
+        raise SystemExit(f"::error::GUGiK names several sheets alike: {', '.join(twins[:5])}")
+    return out

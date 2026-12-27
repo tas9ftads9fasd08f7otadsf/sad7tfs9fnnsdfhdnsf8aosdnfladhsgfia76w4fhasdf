@@ -160,6 +160,21 @@ SOURCES = (
         streams=16,
     ),
     Source(
+        "poland-mountains-aerial",
+        "Poland mountains · GUGiK orthophoto (aerial)",
+        "Poland",
+        ("GUGiK Ortofotomapa",),
+        lambda: poland.ortho_files(),
+        2_000_000_000,
+        3_000_000_000_000,
+        "GUGiK Ortofotomapa RGB, the newest of each sheet in the Sudetes, Carpathians and Świętokrzyskie "
+        "Mountains, GeoTIFF in PL-1992 or PL-2000, free to use (© GUGiK)",
+        kind="aerial",
+        stream_bytes=6_000_000_000,
+        # GUGiK serves one connection at 0.5–0.8 MB/s, but many of them at once
+        streams=16,
+    ),
+    Source(
         "switzerland",
         "Switzerland · swisstopo swissALTI3D 0.5 m",
         "Switzerland",
