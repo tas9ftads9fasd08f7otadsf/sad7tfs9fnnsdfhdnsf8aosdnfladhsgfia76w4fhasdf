@@ -111,6 +111,20 @@ run before the parts, so it costs seconds, not the minutes of a lint or build.
   trees, DerivedData and simulators, then run again. Under 20 GB free such a run goes on but
   warns: tell the user to start freeing disk before it stops. `--basic`, Linux and CI need no
   minimum and get no warning, since CI runners have less disk still.
+- Riki Maps and NakedEarth run one map engine, one app-core and one map style, which configs'
+  `versions.json` names. An app lists where it writes them in `tools/ready/custom/versions.json`.
+  A branch that moves one to anything else fails; one that moves none is only told what is behind;
+  where configs cannot be asked, ready says that nothing was compared, and a branch that moves one
+  waits. So a move starts in configs, then one pull request per app. No version is tagged while
+  `tools/ready/versions.py --release` fails.
+- In `app-ui`, `app-ios` and `app-android` ready fails what a branch adds that belongs in app-core
+  (`belongs.py`), measured against the default branch, file by file: an app's file that needs
+  nothing of the platform (new, or grown), map maths, coordinates worked out, a format read or
+  written, a map layer judged, a core type extended. Move it to app-core (a screen's words and order
+  to app-ui) and then the pin. What was there before may only shrink: `tools/ready/belongs.py` lists
+  it. A piece no core can hold is kept by `{path: why}` in `tools/ready/custom/core_stays.json` and a
+  line `Stays out of app-core <path>: <why>` in the pull request. It reads code, not meaning: a rule
+  written some other way is still the author's to move.
 - Every CLAUDE.md git tracks stays under 180 lines, since each agent reads it whole: a longer one
   fails the branch part. Move detail to this file, a skill or a doc, and keep the rule a line.
 - One run per pull request, whichever tree it starts in: first of all a run claims its PR (repo
