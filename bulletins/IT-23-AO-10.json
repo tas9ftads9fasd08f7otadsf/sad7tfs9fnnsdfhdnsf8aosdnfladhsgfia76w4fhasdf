@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "IT-23-AO-10",
  "languages": [
   "de",
@@ -62,15 +62,19 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "918530e4-8397-4d67-baf4-a0f5241d55d4",
+   "bulletinID": "7b81a743-165b-4cdf-851b-1f8fdb913e3c",
    "lang": "it",
-   "publicationTime": "2026-12-27T16:00:00Z",
+   "publicationTime": "2026-12-28T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T23:00:00Z"
+    "startTime": "2026-12-28T23:00:00Z",
+    "endTime": "2026-12-29T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "IT-23-AO-01",
+     "name": "A - SAINT-PIERRE SAINT-NICHOLAS"
+    },
     {
      "regionID": "IT-23-AO-02",
      "name": "A - INTROD ARVIER"
@@ -120,6 +124,10 @@
      "name": "C - VALSAVARENCHE"
     },
     {
+     "regionID": "IT-23-AO-17",
+     "name": "D - LA SALLE MORGEX"
+    },
+    {
      "regionID": "IT-23-AO-19",
      "name": "D - BASSA E MEDIA VALPELLINE"
     },
@@ -151,16 +159,6 @@
    "dangerRatings": [
     {
      "mainValue": "low",
-     "elevation": {
-      "upperBound": "2700"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "2700"
-     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -168,27 +166,17 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "SW",
-      "SE",
       "E",
-      "S"
-     ],
-     "elevation": {
-      "lowerBound": "2700"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "few",
-     "avalancheSize": 2
-    },
-    {
-     "problemType": "wet_snow",
-     "aspects": [
+      "NE",
+      "SE",
+      "S",
       "SW",
-      "S"
+      "NW",
+      "N",
+      "W"
      ],
      "elevation": {
-      "upperBound": "2400"
+      "lowerBound": "2600"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -200,22 +188,22 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-28T23:00:00Z",
-      "endTime": "2026-12-29T23:00:00Z"
+      "startTime": "2026-12-29T23:00:00Z",
+      "endTime": "2026-12-30T23:00:00Z"
      },
      "highlights": "Il pericolo di valanghe rimarrà invariato."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Vento proveniente da nord ovest di forte intensità a livello locale.",
-    "comment": "Gli accumuli di neve ventata ben visibili degli ultimi due giorni possono in parte ancora subire un distacco provocato e per lo più ad alta quota. Sono molto diffusi a tutte le esposizioni ma in via di stabilizzazione.\nSi è tentati di sciare nei canaloni sede di accumulo, perché spesso hanno un discreto innevamento e la neve migliore, ma sono anche le zone potenzialmente più instabili e possibili trappole morfologiche.\nMattinata: Sulla crosta dura sussiste un pericolo di caduta nelle zone ripide."
+    "highlights": "Sulla dura superficie del manto nevoso sussiste un pericolo di caduta in molti punti. A tutte le altitudini è ancora presente poca neve.",
+    "comment": "Gli accumuli di neve ventata duri degli ultimi due giorni possono in parte ancora subire un distacco provocato e per lo più ad alta quota. Essi sono facili da individuare. Particolarmente sfavorevoli sono i punti di passaggio da poca a molta neve, (--).\nSi può sciare solo nei canaloni sede di accumulo, perché sono più innevati, ma sono anche le zone potenzialmente più instabili."
    },
    "snowpackStructure": {
-    "comment": "Le condizioni meteo hanno consentito un graduale consolidamento degli accumuli di neve ventata principalmente sui pendii soleggiati ripidi. Con le alte temperature e il vento da forte a tempestoso, sabato si è formata una crosta superficiale. Il manto nevoso è sempre più estremamente variabile a distanza di pochi metri. Attenzione ai sassi e dossi sempre più affioranti a causa delle alte temperature e dell'erosione da parte del vento. Il calore ha causato al di sotto dei 2600 m circa diffusamente un progressivo assestamento del manto nevoso.\nL'innevamento è estremamente variabile su piccola scala. A bassa quota non c'è neve."
+    "comment": "Le condizioni meteo hanno consentito un consolidamento degli accumuli di neve ventata principalmente sui pendii soleggiati ripidi. Con le alte temperature e il vento da forte a tempestoso, sabato si è formata una crosta superficiale. Il manto nevoso è estremamente variabile a distanza di pochi metri. A tutte le altitudini è presente poca neve.\nAttenzione ai sassi e dossi sempre più affioranti a causa delle alte temperature e dell'erosione da parte del vento."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-28"
+     "mainDate": "2026-12-29"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -236,11 +224,11 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Lokal starker Nordwestwind.",
-      "comment": "Die gut sichtbaren Triebschneeansammlungen der letzten zwei Tage können und allgemein in hohen Lagen teilweise noch ausgelöst werden. Sie sind in allen Expositionen weit verbreitet, stabilisieren sich jedoch allmählich.\nMan ist versucht, in den Rinnen zu fahren, in denen sich Schnee ansammelt, da dort oft der beste Schnee liegt, doch sind dies auch die potenziell instabilsten Bereiche und morphologische Fallen.\nVormittag: Auf der harten Kruste besteht im Steilgelände Absturzgefahr."
+      "highlights": "Auf der harten Schneeoberfläche besteht vielerorts Absturzgefahr. In allen Höhenlagen liegt nur noch wenig Schnee.",
+      "comment": "Die harten Triebschneeansammlungen der letzten zwei Tage können und allgemein in hohen Lagen teilweise noch ausgelöst werden. Sie sind gut zu erkennen. Besonders ungünstig sind Übergänge von wenig zu viel Schnee.\nMan kann nur in den Rinnen fahren, in denen sich Schnee ansammelt, da dort mehr Schnee liegt; allerdings sind dies auch die potenziell instabilsten Bereiche."
      },
      "snowpackStructure": {
-      "comment": "Die Wetterbedingungen erlaubten besonders an steilen Sonnenhängen eine allmähliche Verfestigung der Triebschneeansammlungen. Mit hohen Temperaturen und starkem bis stürmischem Wind bildete sich am Samstag eine Oberflächenkruste. Die Schneedecke ist allmählich kleinräumig sehr unterschiedlich. Achten Sie auf Steine ​​und Bodenwellen, die aufgrund der hohen Temperaturen und der windbedingten Erosion zunehmend zum Vorschein kommen. Die Wärme führte unterhalb von rund 2600 m verbreitet zu einer zunehmenden Setzung der Schneedecke.\nEs liegen kleinräumig stark unterschiedliche Schneehöhen. In tiefen Lagen liegt kein Schnee."
+      "comment": "Die Wetterbedingungen erlaubten besonders an steilen Sonnenhängen eine Verfestigung der Triebschneeansammlungen. Mit hohen Temperaturen und starkem bis stürmischem Wind bildete sich am Samstag eine Oberflächenkruste. Die Schneedecke ist kleinräumig sehr unterschiedlich. In allen Höhenlagen liegt wenig Schnee.\nAchten Sie auf Steine ​​und Bodenwellen, die aufgrund der hohen Temperaturen und der windbedingten Erosion zunehmend zum Vorschein kommen."
      },
      "tendency": [
       {
@@ -251,6 +239,7 @@
       "IT-23-AO-20": "D - CERVINIA E ALTA VALPELLINE",
       "IT-23-AO-23": "A - TESTATA SAINT-BARTHELEMY",
       "IT-23-AO-12": "C - VAL DI COGNE AYMAVILLES",
+      "IT-23-AO-01": "A - SAINT-PIERRE SAINT-NICHOLAS",
       "IT-23-AO-24": "A - VALTOURNENCHE",
       "IT-23-AO-13": "C - VALSAVARENCHE",
       "IT-23-AO-02": "A - INTROD ARVIER",
@@ -258,6 +247,7 @@
       "IT-23-AO-10": "B - CHAMPDEPRAZ MONTE AVIC",
       "IT-23-AO-11": "B - VALLE DI CHAMPORCHER",
       "IT-23-AO-05": "A - BASSA VALTOURNENCHE CHATILLON",
+      "IT-23-AO-17": "D - LA SALLE MORGEX",
       "IT-23-AO-06": "B - ALTA VALLE DI GRESSONEY",
       "IT-23-AO-25": "B - TESTATA VAL D'AYAS SAINT-JACQUES",
       "IT-23-AO-03": "A - QUART NUS",
@@ -271,11 +261,11 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "In some localities strong northwesterly wind.",
-      "comment": "The clearly visible wind slabs of the last two days can still be released in some cases and generally at high altitude. They are widespread across all aspects, but are in the process of stabilizing.\nIt is tempting to ski in the gullies where snow accumulates, as they often have the best snow, but they are also the areas that are potentially the most unstable and can act as terrain traps.\nLate morning: In steep terrain there is a danger of falling on the hard crust."
+      "highlights": "In many places there is a danger of falling on the hard snow surface. In all altitude zones only a little snow is now lying.",
+      "comment": "The hard wind slabs of the last two days can still be released in some cases and generally at high altitude. They are easy to recognise. Transitions from a shallow to a deep snowpack are especially unfavourable.\nYou can only ski in the gullies where snow accumulates, as they have the deepest snow, but they are also the areas that are potentially the most unstable."
      },
      "snowpackStructure": {
-      "comment": "The weather conditions facilitated a gradual strengthening of the snow drift accumulations especially on steep sunny slopes. As a consequence of high temperatures and the strong to storm force wind, a crust formed on the surface on Saturday. The snowpack will be gradually subject to considerable local variations. Watch out for rocks and bumps that are increasingly emerging due to high temperatures and wind erosion. The high temperatures gave rise to increasing settling of the snowpack over a wide area below approximately 2600 m.\nThe amount of snow is subject to significant local variations. At low altitude no snow is lying."
+      "comment": "The weather conditions facilitated a strengthening of the snow drift accumulations especially on steep sunny slopes. As a consequence of high temperatures and the strong to storm force wind, a crust formed on the surface on Saturday. The snowpack will be subject to considerable local variations. In all altitude zones a little snow is lying.\nWatch out for rocks and bumps that are increasingly emerging due to high temperatures and wind erosion."
      },
      "tendency": [
       {
@@ -286,6 +276,7 @@
       "IT-23-AO-20": "D - CERVINIA E ALTA VALPELLINE",
       "IT-23-AO-23": "A - TESTATA SAINT-BARTHELEMY",
       "IT-23-AO-12": "C - VAL DI COGNE AYMAVILLES",
+      "IT-23-AO-01": "A - SAINT-PIERRE SAINT-NICHOLAS",
       "IT-23-AO-24": "A - VALTOURNENCHE",
       "IT-23-AO-13": "C - VALSAVARENCHE",
       "IT-23-AO-02": "A - INTROD ARVIER",
@@ -293,6 +284,7 @@
       "IT-23-AO-10": "B - CHAMPDEPRAZ MONTE AVIC",
       "IT-23-AO-11": "B - VALLE DI CHAMPORCHER",
       "IT-23-AO-05": "A - BASSA VALTOURNENCHE CHATILLON",
+      "IT-23-AO-17": "D - LA SALLE MORGEX",
       "IT-23-AO-06": "B - ALTA VALLE DI GRESSONEY",
       "IT-23-AO-25": "B - TESTATA VAL D'AYAS SAINT-JACQUES",
       "IT-23-AO-03": "A - QUART NUS",
@@ -306,11 +298,11 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Localement vent de nord-ouest fort.",
-      "comment": "Les accumulations de neige soufflée bien visibles des deux derniers jours peuvent parfois encore être déclenchées et en général à haute altitude. Ils sont très répandus, quelle que soit l'exposition, mais en voie de stabilisation.\nOn est tenté de skier dans les couloirs où la neige s'accumule, car c'est souvent là que la neige est la meilleure, mais ce sont aussi les zones potentiellement les plus instables et les pièges morphologiques.\nL'après-midi: Sur la croûte dure il existe en terrain raide un risque de chute."
+      "highlights": "Sur la surface de neige dure il existe en de nombreux endroits un risque de chute. À toutes les altitudes on ne trouve plus que peu de neige.",
+      "comment": "Les accumulations de neige soufflée dures des deux derniers jours peuvent parfois encore être déclenchées et en général à haute altitude. Ils sont facilement identifiables. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont particulièrement défavorables.\nOn ne peut skier que dans les couloirs où la neige s'accumule, car ils sont mieux enneigés, mais ce sont aussi les zones potentiellement les plus instables."
      },
      "snowpackStructure": {
-      "comment": "Les conditions météorologiques ont permis une progressive solidification des accumulations de neige soufflée spécialement sur les pentes raides au soleil. Avec les températures élevées et le vent fort à tempétueux, une croûte de surface s'est formée samedi. Le manteau neigeux est progressivement très variable à petite échelle. Attention aux pierres et aux bosses qui affleurent de plus en plus en raison des températures élevées et de l'érosion due au vent. La chaleur a entraîné en dessous d'environ 2600 m généralement un tassement croissant du manteau neigeux.\nOn trouve des hauteurs de neige très différentes à petite échelle. À basse altitude il n'y a pas de neige."
+      "comment": "Les conditions météorologiques ont permis une solidification des accumulations de neige soufflée spécialement sur les pentes raides au soleil. Avec les températures élevées et le vent fort à tempétueux, une croûte de surface s'est formée samedi. Le manteau neigeux est très variable à petite échelle. À toutes les altitudes il y a peu de neige.\nAttention aux pierres et aux bosses qui affleurent de plus en plus en raison des températures élevées et de l'érosion due au vent."
      },
      "tendency": [
       {
@@ -321,6 +313,7 @@
       "IT-23-AO-20": "D - CERVINIA E ALTA VALPELLINE",
       "IT-23-AO-23": "A - TESTATA SAINT-BARTHELEMY",
       "IT-23-AO-12": "C - VAL DI COGNE AYMAVILLES",
+      "IT-23-AO-01": "A - SAINT-PIERRE SAINT-NICHOLAS",
       "IT-23-AO-24": "A - VALTOURNENCHE",
       "IT-23-AO-13": "C - VALSAVARENCHE",
       "IT-23-AO-02": "A - INTROD ARVIER",
@@ -328,6 +321,7 @@
       "IT-23-AO-10": "B - CHAMPDEPRAZ MONTE AVIC",
       "IT-23-AO-11": "B - VALLE DI CHAMPORCHER",
       "IT-23-AO-05": "A - BASSA VALTOURNENCHE CHATILLON",
+      "IT-23-AO-17": "D - LA SALLE MORGEX",
       "IT-23-AO-06": "B - ALTA VALLE DI GRESSONEY",
       "IT-23-AO-25": "B - TESTATA VAL D'AYAS SAINT-JACQUES",
       "IT-23-AO-03": "A - QUART NUS",

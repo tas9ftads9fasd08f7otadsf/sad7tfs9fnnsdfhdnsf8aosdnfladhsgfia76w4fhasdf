@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "IT-34-BL-06",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "0c32dc6a-a270-4574-b946-45f9ce7ff836",
+   "bulletinID": "036163c8-0dfa-4ea1-a695-1772c1bf94a3",
    "lang": "it",
-   "publicationTime": "2026-12-27T16:00:00Z",
+   "publicationTime": "2026-12-28T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T23:00:00Z"
+    "startTime": "2026-12-28T23:00:00Z",
+    "endTime": "2026-12-29T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -108,31 +108,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "W",
-      "SW",
-      "N",
-      "NW",
+      "E",
       "NE",
       "SE",
       "S",
-      "E"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
-     "frequency": "some",
-     "avalancheSize": 2
-    },
-    {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "W",
-      "N",
+      "SW",
       "NW",
-      "NE",
-      "E"
+      "W",
+      "N"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -143,20 +126,37 @@
      "avalancheSize": 2
     },
     {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "NE",
+      "NW",
+      "W",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1500"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 2
+    },
+    {
      "problemType": "wet_snow",
      "aspects": [
-      "W",
-      "SW",
+      "E",
       "SE",
       "S",
-      "E"
+      "SW",
+      "W"
      ],
      "elevation": {
       "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "some",
+     "frequency": "few",
      "avalancheSize": 1
     }
    ],
@@ -164,21 +164,21 @@
     {
      "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2026-12-28T23:00:00Z",
-      "endTime": "2026-12-29T23:00:00Z"
+      "startTime": "2026-12-29T23:00:00Z",
+      "endTime": "2026-12-30T23:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
     "highlights": "Gli accumuli di neve ventata devono essere valutati con attenzione.",
-    "comment": "Gli accumuli di neve ventata possono distaccarsi soprattutto in seguito a un forte sovraccarico, specialmente in prossimità delle cime. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\nNel corso della giornata saranno possibili colate umide. Il Föhn da nord causerà solo il trasporto di poca neve."
+    "comment": "Gli accumuli di neve ventata possono distaccarsi soprattutto in seguito a un forte sovraccarico, specialmente in prossimità delle cime. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\nNel corso della giornata saranno possibili colate umide. Il vento ha rimaneggiato intensamente la neve fresca e la neve vecchia."
    },
    "snowpackStructure": {
-    "comment": "Il forte vento ha causato il trasporto di molta neve. Sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nAlle quote di bassa e media montagna è presente piuttosto poca neve. La superficie del manto nevoso ha formato solo una sottile crosta da rigelo si ammorbidirà nel corso della giornata."
+    "comment": "Il forte vento ha causato il trasporto della neve fresca e, in parte, anche della neve vecchia. Sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nAlle quote di bassa e media montagna è presente piuttosto poca neve. La superficie del manto nevoso ha formato solo una sottile crosta da rigelo si ammorbidirà nel corso della giornata."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-28"
+     "mainDate": "2026-12-29"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -197,10 +197,10 @@
     "de": {
      "avalancheActivity": {
       "highlights": "Die Triebschneeansammlungen müssen vorsichtig beurteilt werden.",
-      "comment": "Triebschneeansammlungen können vor allem mit großer Belastung ausgelöst werden, vor allem in Gipfellagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.\nIm Tagesverlauf sind feuchte Rutsche möglich. Der Nordföhn verfrachtet nur wenig Schnee."
+      "comment": "Triebschneeansammlungen können vor allem mit großer Belastung ausgelöst werden, vor allem in Gipfellagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.\nIm Tagesverlauf sind feuchte Rutsche möglich. Der Wind hat Neu- und Altschnee intensiv verfrachtet."
      },
      "snowpackStructure": {
-      "comment": "Der starke Wind hat viel Schnee verfrachtet. In der Altschneedecke sind an Schattenhängen Schwachschichten vorhanden.\nIn tiefen und mittleren Lagen liegt erst wenig Schnee. Die Schneeoberfläche ist nur dünn gefroren weicht im Tagesverlauf auf."
+      "comment": "Der starke Wind hat den Neuschnee und teilweise auch Altschnee verfrachtet. In der Altschneedecke sind an Schattenhängen Schwachschichten vorhanden.\nIn tiefen und mittleren Lagen liegt erst wenig Schnee. Die Schneeoberfläche ist nur dünn gefroren weicht im Tagesverlauf auf."
      },
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
@@ -212,10 +212,10 @@
     "en": {
      "avalancheActivity": {
       "highlights": "The wind slabs must be evaluated with care and prudence.",
-      "comment": "Wind slabs can be released, in particular by large loads, in particular in the vicinity of peaks. Weak layers in the old snowpack necessitate caution and restraint.\nAs the day progresses, moist snow slides are possible. The northerly foehn wind will transport only a little snow."
+      "comment": "Wind slabs can be released, in particular by large loads, in particular in the vicinity of peaks. Weak layers in the old snowpack necessitate caution and restraint.\nAs the day progresses, moist snow slides are possible. The wind has transported the fresh and old snow significantly."
      },
      "snowpackStructure": {
-      "comment": "The strong wind has transported a lot of snow. Weak layers exist in the old snowpack on shady slopes.\nAt low and intermediate altitudes thus far only a little snow is lying. The surface of the snowpack is frozen, but not to a significant depth will soften during the day."
+      "comment": "The strong wind has transported the new snow and, in some cases, old snow as well. Weak layers exist in the old snowpack on shady slopes.\nAt low and intermediate altitudes thus far only a little snow is lying. The surface of the snowpack is frozen, but not to a significant depth will soften during the day."
      },
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
@@ -227,10 +227,10 @@
     "fr": {
      "avalancheActivity": {
       "highlights": "Les accumulations de neige soufflée doivent être évaluées avec précaution.",
-      "comment": "Les accumulations de neige soufflée peuvent être déclenchées surtout avec une surcharge importante, surtout à proximité des sommets. Des couches fragiles dans la neige ancienne demandent prudence et retenue.\nEn cours de journée, des coulées humides sont possibles. Le foehn du nord ne transporte que peu de neige."
+      "comment": "Les accumulations de neige soufflée peuvent être déclenchées surtout avec une surcharge importante, surtout à proximité des sommets. Des couches fragiles dans la neige ancienne demandent prudence et retenue.\nEn cours de journée, des coulées humides sont possibles. Le vent a transporté intensivement la neige fraîche et la neige ancienne."
      },
      "snowpackStructure": {
-      "comment": "Le vent fort a transporté beaucoup de neige. Dans le manteau neigeux ancien des couches fragiles sont présentes sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a assez peu de neige. La surface de la neige est regelée sur une faible épaisseur se ramollit en cours de journée."
+      "comment": "Le vent fort a transporté la neige fraîche, et partiellement aussi la neige ancienne. Dans le manteau neigeux ancien des couches fragiles sont présentes sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a assez peu de neige. La surface de la neige est regelée sur une faible épaisseur se ramollit en cours de journée."
      },
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",

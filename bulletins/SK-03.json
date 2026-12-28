@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "SK-03",
  "languages": [
   "en",
@@ -44,80 +44,76 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "f072a2ba-9062-4107-932d-7c2efce9014d",
+   "bulletinID": "344635c7-634d-4bf0-acee-6a41a774b714",
    "lang": "sk",
-   "publicationTime": "2026-12-27T16:00:00Z",
+   "publicationTime": "2026-12-28T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T23:00:00Z"
+    "startTime": "2026-12-28T23:00:00Z",
+    "endTime": "2026-12-29T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "SK-01",
-     "name": "Vysoké Tatry - východ"
-    },
-    {
-     "regionID": "SK-02",
-     "name": "Vysoké Tatry - západ"
-    },
-    {
      "regionID": "SK-03",
      "name": "Západné Tatry"
-    },
-    {
-     "regionID": "SK-05",
-     "name": "Nízke Tatry - západ"
-    },
-    {
-     "regionID": "SK-06",
-     "name": "Veľká Fatra"
-    },
-    {
-     "regionID": "SK-07",
-     "name": "Krivánska Malá Fatra"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1600"
      }
     },
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "treeline"
+      "upperBound": "1600"
      }
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "drifting_snow",
+     "problemType": "new_snow",
      "aspects": [
       "N",
       "S",
       "NE",
       "SE",
-      "E"
+      "W",
+      "E",
+      "SW",
+      "NW"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1600"
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "W",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1600"
      }
     }
    ],
    "tendency": [
     {
-     "comment": "zotrvalá\n\npk"
+     "comment": "So snežením stúpajúca.\npk"
     }
    ],
    "avalancheActivity": {
-    "highlights": "Pozor na snehové dosky a preveje z posledného sneženia!",
-    "comment": "Vo vysokých polohách (nad pásmom lesa) platí MIERNE lavínové nebezpečenstvo. 2. stupeň. Posledné sneženie bolo sprevádzané silným vetrom, ktorý nový sneh previeval na záveterné miesta - do žľabov, múld a pod skalné steny. Tam sa vytvorili menej stabilné snehové dosky, vankúše a preveje. Celkovo pribudlo viac ako 30 cm nového snehu. Najviac snehu pribudlo v Malej Fatre. Uvoľnenie lavíny je tu možné najmä pri veľkom dodatočnom zaťažení. Popoludní a večer sa objaví sneženie, no to ovplyvní situáciu až ďalší deň."
+    "highlights": "Pozor na vetrom previaty nový sneh vo vysokých polohách.",
+    "comment": "Vplyvom sneženia a silného vetra sa lavínová situácia v Západných Tatrách zhoršila. Je vyhlásené zvýšené lavínové nebezpečenstvo (3. stupeň). Očakávame 25 cm nového snehu so silným západným a severozápadným vetrom, ktorý bude vytvárať nebezpečné snehové dosky a vankúše. V snehovej pokrývke sa okrem toho nachádzajú aj slabé vrstvy hranatozrnného snehu, ktoré spôsobujú nestabilitu. Tieto faktory v kombinácii s malým dodatočným zaťažením, môžu spôsobiť uvoľnenie lavíny. Môžu sa vyskytnúť aj menšie samovoľné lavíny, hlavne na strmých svahoch nad 35° a v skalných stenách."
    },
    "snowpackStructure": {
-    "comment": "V dôsledku ochladenia sa mokrá snehová pokrývka stabilizovala, no na jej povrchu pribudol nový sneh. Hranica sneženia sa za posledné znižovala z 1900 m až na 600 m n. m. Celkovo v najvyšších polohách pripadlo 20 až 30 cm nového snehu, miestami aj viac. Predchádzajúce oteplenie znamenalo výrazný ubýtok celkovej výšky snehu. Na horách je od 25 do 100 cm snehu, najviac v oblasti Západných Tatier."
+    "comment": "V snehovej pokrývke sa nachádzajú viaceré vrstvy rôznej tvrdosti. Na tvrdej kruste, ktorá vznikla po oteplení a následnom zmrznutí mokrého snehu sa nachádza hranatozrnný sneh, ktorý je kritickou vrstvou a spôsobuje nestabilitu. Napadnúť má spolu do 25 cm nového snehu so silným vetrom, ktorý bude vytvárať nebezpečné dosky a vankúše. Celkovo je ale v stredných a nižších polohách iba podpriemerne hrubá snehová pokrývka. Vo vysokých polohách nad 1700 m n. m. sa miestami nachádza viac ako 100 cm snehu."
    },
    "source": {
     "provider": {
@@ -133,24 +129,19 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Watch out for snow slabs and cornices from the last snowfall!",
-      "comment": "At high elevations (above the tree line), there is a MODERATE avalanche danger. Level 2. The most recent snowfall was accompanied by strong winds, which drifted the fresh snow into leeward areas—such as gullies, hollows, and beneath rock faces. Less stable snow slabs, pillows, and drifts have formed there. In total, more than 30 cm of new snow has accumulated. The most snow fell in Malá Fatra. Avalanches are possible here, especially under heavy additional loads. Snowfall is expected in the afternoon and evening, but it will not affect the situation until the following day."
+      "highlights": "Be careful of wind-blown fresh snow at high elevations.",
+      "comment": "Due to snowfall and strong winds, the avalanche conditions in the Western Tatras have worsened. An increased avalanche danger (Level 3) has been declared. We expect 25 cm of new snow accompanied by strong west and northwest winds, which will create dangerous snow slabs and pillows. In addition, the snowpack contains weak layers of angular-grained snow, which cause instability. These factors, combined with even a small additional load, can trigger an avalanche. Smaller spontaneous avalanches may also occur, especially on steep slopes steeper than 35° and on rock faces."
      },
      "snowpackStructure": {
-      "comment": "As a result of the cooling, the wet snowpack stabilized, but fresh snow accumulated on its surface. The snow line has been dropping over the past few days from 1,900 m to 600 m above sea level. Overall, 20 to 30 cm of new snow fell at the highest elevations, and even more in some places. The previous warming trend resulted in a significant decrease in the total snow depth. There is 25 to 100 cm of snow in the mountains, with the deepest snowfall in the Western Tatras."
+      "comment": "The snowpack consists of several layers of varying hardness; on top of a hard crust—formed after wet snow warmed up and then refroze—lies angular-grained snow, which is a critical layer and causes instability. Up to 25 cm of new snow is expected to fall, accompanied by strong winds that will create dangerous snow slabs and pillows. Overall, however, the snowpack in mid- and low-elevation areas is only slightly below average in depth. At high elevations above 1,700 meters, there is more than 100 cm of snow in some places."
      },
      "tendency": [
       {
-       "comment": "persistent\n\npk"
+       "comment": "Rising as the snow falls.\npk"
       }
      ],
      "regions": {
-      "SK-01": "Vysoké Tatry - východ",
-      "SK-02": "Vysoké Tatry - západ",
-      "SK-07": "Krivánska Malá Fatra",
-      "SK-03": "Západné Tatry",
-      "SK-05": "Nízke Tatry - západ",
-      "SK-06": "Veľká Fatra"
+      "SK-03": "Západné Tatry"
      }
     }
    }

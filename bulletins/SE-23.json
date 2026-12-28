@@ -1,0 +1,109 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-28T22:23:58Z",
+ "region": "SE-23",
+ "languages": [
+  "en",
+  "sv"
+ ],
+ "sources": [
+  {
+   "id": "se-naturvardsverket",
+   "name": "Naturvårdsverket",
+   "provider": "Naturvårdsverket (Lavinprognoser)",
+   "website": "https://www.lavinprognoser.se",
+   "countries": [
+    "SE"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "status": "ok",
+   "languages": [
+    "sv",
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "sv",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:sv;",
+     "status": "ok",
+     "bulletins": 9
+    },
+    {
+     "language": "en",
+     "format": "naturvardsverket-json",
+     "url": "https://nvgis.naturvardsverket.se/geoserver/lavinprognoser/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=lavinprognoser:published_forecasts&outputformat=application/json&viewparams=lang:en;",
+     "status": "ok",
+     "bulletins": 9
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "naturvardsverket-17491",
+   "publicationTime": "2026-12-28T16:53:00Z",
+   "validTime": {
+    "startTime": "2026-12-28T17:00:00Z",
+    "endTime": "2026-12-29T17:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "Små laviner på enstaka sluttningar",
+   "regions": [
+    {
+     "regionID": "SE-23",
+     "name": "Västra Härjedalen Sydöst"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det kan vara lätt att starta små laviner i mycket branta och tydliga läformationer. De branter som har samlat ny snö syns ofta tydligt i terrängen som släta, jämna och extra vita snöfält.\n\nAtt tänka på\n- Även små laviner kan få allvarliga konsekvenser för den som dras med och kolliderar med träd eller stenar.\n- Snötäcket är generellt tunt och har ännu inte jämnat ut terrängen."
+   },
+   "snowpackStructure": {
+    "comment": "De västra delarna av Jämtlands- och Härjedalsfjällen samt Skäcker- och Offerdalsfjällen har fått 5 till 10 centimeter nysnö de senaste dagarna. Tillsammans med hård västlig eller sydlig vind har det bildats nya drevsnöflak. Djupare svagheter i snön bedöms generellt ha stabiliserats. I den östra delen av regionen är snötäcket tunnare och svagare, men här finns inte heller några flak ovanpå den svaga snön. Först när det kommer ny snö kan det bli ett lavinproblem.\nLavinaktivitet\nInga större laviner har rapporterats i området under den senaste veckan.\n\nFältarbete\nTorkilstöten, 26 december\nUnder lördagen återbesökte vi Torkilstöten för att undersöka hur den nya snön hade fördelats i terrängen och om drevsnöflak hade bildats i nordvända sluttningar. Vi såg att det mesta av den nya snön låg kvar på ytan. Mjuka drevsnöflak förekom endast i tydliga läformationer. Snötäcket har börjat bli tjockare, men många stenar och buskar ligger fortfarande nära ytan och är delvis övertäckta.\n\nAnåfjället, 25 december\nUnder juldagen genomförde vi fältarbete på Anåfjällets västra sida. Syftet var att undersöka drevsnöflak som bildades under natten till juldagen samt bedöma det aktuella snöläget i den östra delen av prognosområdet. Vi noterade att drevsnöflaken var mycket mjuka och endast förekom i tydliga läformationer. De visade inga tydliga tecken på instabilitet. I terrängen fanns 5 till 8 centimeter nysnö, något mer i skogslandet och något mindre på vindutsatta platser. Trots nysnön är terrängen snöfattig. Många startzoner saknar ett sammanhängande snötäcke, och buskar och stenar sticker upp på stora ytor."
+   },
+   "travelAdvisory": {
+    "comment": "Förhållandena är säkra i allmänhet. Var uppmärksam på att snön kan vara instabil på enstaka platser i terrängen."
+   },
+   "weatherForecast": {
+    "comment": "Måndag kväll tätnar molnigheten och snöfall väntas passera under kvällen och natten. Nattemperaturen blir 3 till 6 minusgrader. Måttlig till frisk västlig vind. Snömängden väntas bli 0 till 1 centimeter.\n\nPå tisdag klarnar det upp något och det väntas varierande molnighet. Dagstemperaturen blir 4 till 11 minusgrader. Vinden avtar något och blir fortsatt måttlig från väst."
+   },
+   "lang": "sv",
+   "source": {
+    "provider": {
+     "name": "Naturvårdsverket (Lavinprognoser)",
+     "website": "https://www.lavinprognoser.se"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "se-naturvardsverket"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "1. Low avalanche hazard",
+     "avalancheActivity": {
+      "comment": "This is an English summary of the current avalanche forecast. It contains information about the avalanche danger rating, a description of the current avalanche problems combined with recommendations for terrain travel and risk management.\n\nGenerally safe avalanche conditions.\nUnstable snow may still exist on a few terrain features.\n\nMore information about the current conditions can be found in the avalanche problem section below."
+     },
+     "snowpackStructure": {
+      "comment": "This information is currently not available in English"
+     },
+     "travelAdvisory": {
+      "comment": "Generally safe avalanche conditions. Watch for unstable snow on isolated terrain features."
+     },
+     "regions": {
+      "SE-23": "Västra Härjedalen Sydöst"
+     }
+    }
+   }
+  }
+ ]
+}

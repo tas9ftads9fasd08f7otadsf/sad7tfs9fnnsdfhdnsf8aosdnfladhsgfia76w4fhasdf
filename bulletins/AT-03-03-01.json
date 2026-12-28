@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "AT-03-03-01",
  "languages": [
   "de",
@@ -30,29 +30,33 @@
      "format": "caaml6-json",
      "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-03.lawinen-warnung.eu/bulletins/latest/AT-03_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "280aa54f-d615-463f-927d-0f2d83f71eaf",
+   "bulletinID": "2dd725d4-4a2d-4cf0-a3bf-c5013baffbc2",
    "lang": "de",
-   "publicationTime": "2026-12-27T16:00:00Z",
+   "publicationTime": "2026-12-28T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-27T16:00:00Z",
-    "endTime": "2026-12-28T16:00:00Z"
+    "startTime": "2026-12-28T16:00:00Z",
+    "endTime": "2026-12-29T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "AT-03-02",
+     "name": "Türnitzer Alpen"
+    },
     {
      "regionID": "AT-03-03-01",
      "name": "Gutensteiner Alpen"
@@ -72,25 +76,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-28T16:00:00Z",
-      "endTime": "2026-12-29T16:00:00Z"
+      "startTime": "2026-12-29T16:00:00Z",
+      "endTime": "2026-12-30T16:00:00Z"
      },
-     "highlights": "Am Dienstag schneit es nicht mehr, zeitweise zeigt sich die Sonne. Der Wind lässt im Tagesverlauf nach. Die Lawinengefahr bleibt gering."
+     "highlights": "Am Mittwoch wird es zeitweise sonnig und deutlich milder. Die Lawinengefahr bleibt gering."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Geringe Lawinengefahr – auf Gleitschneemäuler achten!",
-    "comment": "Die Lawinengefahr ist gering. Aus sehr steilen Grashängen höherer Lagen sind vereinzelt kleine, spontane Nass- und Gleitschneerutsche möglich. In kammnahen Rinnen können einzelne Wintersportler kleine Triebschneeansammlungen auslösen."
+    "highlights": "Geringe Lawinengefahr.",
+    "comment": "Die Lawinengefahr ist gering. In kammnahen Rinnen und hinter Geländekanten liegen vereinzelt kleine Triebschneeansammlungen, die von Tourengehern ausgelöst werden können. Aus steilen Grashängen sind vereinzelt Gleitschneelawinen möglich. Auf der harten Schneeoberfläche ist im steilen Gelände vor allem die Absturzgefahr zu beachten."
    },
    "snowpackStructure": {
-    "comment": "Die meist dünne Schneedecke hat sich in der milden Phase gesetzt und ist an der Oberfläche zu einer harten Kruste gefroren. Unterhalb von etwa 1000 m liegt vielerorts kaum Schnee. Der feuchte Boden bildet in steilen Grashängen eine Gleitfläche."
+    "comment": "Die meist dünne Schneedecke hat sich in der milden Phase gesetzt und ist an der Oberfläche zu einer harten Kruste gefroren. In den Türnitzer Alpen liegen darauf einige Zentimeter Neuschnee, die der Wind verfrachtet hat, weiter östlich ist kaum Neuschnee gefallen. Unterhalb von etwa 1000 m liegt vielerorts kaum Schnee."
    },
    "weatherForecast": {
-    "comment": "Am Montag ist es von der Früh weg dicht bewölkt. Es schneit nur zeitweise und wenig, am Nachmittag lässt der Niederschlag nach. Die Schneefallgrenze steigt von etwa 700 auf rund 1300 m. Der West- bis Nordwestwind weht stürmisch, auf den Gipfeln mit Böen über 100 km/h. Die Temperatur in 1500 m steigt von etwa -4 Grad in der Früh auf rund 0 Grad am Nachmittag."
+    "comment": "In der Nacht auf Dienstag regnet oder schneit es noch zeitweise, oberhalb von etwa 1000 m fällt Schnee. Bis Mittag endet der Niederschlag. Tagsüber ziehen immer wieder kompakte Wolkenfelder durch, um die Mittagszeit zeigt sich zeitweise die Sonne. Der Nordwestwind weht auf den Bergen kräftig und lässt im Tagesverlauf etwas nach. Die Temperatur in 1500 m liegt um -1 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-28"
+     "mainDate": "2026-12-29"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -108,23 +112,24 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Low avalanche risk – watch out for snow slides!",
-      "comment": "The risk of avalanches is low. Small, spontaneous wet snow and snow slide avalanches may occur sporadically on very steep grassy slopes at higher altitudes. In gullies close to ridges, individual winter sports enthusiasts may trigger small accumulations of drift snow."
+      "highlights": "Low risk of avalanches.",
+      "comment": "The avalanche risk is low. In gullies close to ridges and behind terrain edges, there are isolated small drifts of wind-blown snow which may be triggered by ski tourers. Isolated snow slides are possible on steep grassy slopes. On hard snow surfaces in steep terrain, particular attention must be paid to the risk of falling."
      },
      "snowpackStructure": {
-      "comment": "The generally thin layer of snow has settled during the mild spell and frozen into a hard crust on the surface. Below an altitude of around 1,000 metres, there is hardly any snow in many places. The damp ground forms a slippery surface on steep grassy slopes."
+      "comment": "The generally thin layer of snow has settled during the mild spell and frozen into a hard crust on the surface. In the Türnitz Alps, there are a few centimetres of fresh snow on top of this, which has been blown by the wind; further east, hardly any fresh snow has fallen. Below an altitude of around 1,000 metres, there is hardly any snow in many places."
      },
      "weatherForecast": {
-      "comment": "On Monday, it will be heavily overcast from early morning. There will be only light, intermittent snowfall, and the precipitation will ease off in the afternoon. The snow line will rise from around 700 to around 1,300 metres. The westerly to north-westerly wind will be gale-force, with gusts exceeding 100 km/h on the peaks. The temperature at 1,500 m will rise from around -4 degrees in the morning to around 0 degrees in the afternoon."
+      "comment": "During the night leading into Tuesday, there will still be occasional rain or snow; above around 1,000 metres, it will snow. The precipitation will come to an end by midday. During the day, dense patches of cloud will drift through intermittently, with the sun making occasional appearances around midday. A strong north-westerly wind will blow in the mountains, easing off slightly as the day progresses. The temperature at 1,500 metres will be around -1 degree."
      },
      "tendency": [
       {
-       "highlights": "It will stop snowing on Tuesday, with the sun peeking through from time to time. The wind will ease off as the day goes on. The risk of avalanches remains low."
+       "highlights": "On Wednesday, it will be sunny at times and considerably milder. The risk of avalanches remains low."
       }
      ],
      "regions": {
       "AT-03-03-01": "Gutensteiner Alps",
-      "AT-03-05-01": "Lower Austrian Wechsel Area"
+      "AT-03-05-01": "Lower Austrian Wechsel Area",
+      "AT-03-02": "Türnitzer Alps"
      }
     }
    }

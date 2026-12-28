@@ -1,0 +1,171 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-28T22:23:58Z",
+ "region": "JP-JAN-KAGURA",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "jp-jan",
+   "name": "Japan Avalanche Network",
+   "provider": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+   "website": "https://data.nadare.jp/avalanche_informations?locale=en",
+   "countries": [
+    "JP"
+   ],
+   "regions": [
+    "JP"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "jan-html",
+     "url": "https://data.nadare.jp/avalanche_informations?area_id={micro_region}&locale=en",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "jan-11794",
+   "publicationTime": "2026-12-28T20:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-28T20:00:00Z",
+    "endTime": "2026-12-29T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/29 05:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11794?locale=en",
+   "regions": [
+    {
+     "regionID": "JP-JAN-KAGURA",
+     "name": "Kagura Tanigawa Hotaka"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "no_rating",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 1,
+     "comment": "Be careful on open, steep slopes with few anchors, such as those with few trees.",
+     "customData": {
+      "JAN": {
+       "name": "Storm slab",
+       "likelihood": "possible",
+       "size": [
+        1.0,
+        1.0
+       ],
+       "sectors": {
+        "alpine": {
+         "N": "b",
+         "NE": "b",
+         "E": "b",
+         "SE": "b",
+         "S": "b",
+         "SW": "b",
+         "W": "b",
+         "NW": "b"
+        },
+        "treeline": {
+         "N": "b",
+         "NE": "b",
+         "E": "b",
+         "SE": "b",
+         "S": "b",
+         "SW": "b",
+         "W": "b",
+         "NW": "b"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Yesterday (the 28th), there were no reports of new avalanches, but information is limited because few people are in the alpine area."
+   },
+   "snowpackStructure": {
+    "comment": "Snowfall that began on the night of the 28th is expected to add about 10 cm to the existing snowpack, which has already experienced significant settling. No reports of instability have been received regarding the middle to lower layers of the snowpack."
+   },
+   "travelAdvisory": {
+    "comment": "Be cautious of storm slabs on steep slopes that have not yet undergone bonding. When leaving the ridge to traverse a steep slope, follow the safest possible procedures, such as having a spotter and crossing one at a time. “Terrain traps”—such as deep gullies, cliffs, rocks, and standing trees—are exposed and can cause significant damage even from small avalanches. At lower elevations, snowpack is thin, making skiing difficult. Please also be careful not to fall into gullys. The Japan Meteorological Agency is forecasting a winter-type pressure pattern. Please be mindful of future snowfall amounts and wind conditions when planning your activities."
+   },
+   "weatherForecast": {
+    "comment": "As of 4:00 a.m., the temperature at the AMeDAS Fujiwara station is -2.1°C. There has been 3 cm of snowfall over the past 12 hours, and light snow is still falling. According to the Japan Meteorological Agency, a high-pressure system to the west and a low-pressure system to the east are expected to create a pressure trough, and the region will be affected by moist air. Consequently, the forecast for northern Gunma Prefecture calls for sunny conditions in the morning, followed by cloudy skies in the afternoon, with snow in some areas."
+   },
+   "customData": {
+    "JAN": {
+     "bands": {
+      "alpine": "low",
+      "treeline": "low",
+      "below_treeline": "no_rating"
+     },
+     "confidence": {
+      "alpine": "Low",
+      "treeline": "Low"
+     },
+     "notes": {
+      "alpine": "There is no information regarding the effects of snowfall or wind.",
+      "treeline": "There is little information available on the effects of snowfall and wind",
+      "below_treeline": "Little snow on the ground"
+     },
+     "url": "https://data.nadare.jp/avalanche_informations/11794?locale=en"
+    },
+    "RIKI": {
+     "sourceID": "jp-jan"
+    },
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM1MjcsInB1ciI6ImJsb2JfaWQifX0=--4246e0e48047aa79a7fc26306ef852e5dc5c0093/11794.png",
+       "copyright": "Japan Avalanche Network",
+       "locationName": "Kagura Tanigawa Hotaka",
+       "microRegionId": "JP-JAN-KAGURA"
+      }
+     ]
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+     "website": "https://data.nadare.jp/avalanche_informations/11794?locale=en"
+    }
+   }
+  }
+ ]
+}

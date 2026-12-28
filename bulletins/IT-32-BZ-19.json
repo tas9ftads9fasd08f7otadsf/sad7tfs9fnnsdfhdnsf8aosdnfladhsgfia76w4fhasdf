@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "IT-32-BZ-19",
  "languages": [
   "ca",
@@ -42,54 +42,54 @@
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 9
+     "bulletins": 10
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 9
+     "bulletins": 10
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 9
+     "bulletins": 10
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 9
+     "bulletins": 10
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 9
+     "bulletins": 10
     },
     {
      "language": "ca",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 9
+     "bulletins": 10
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "e453f0ec-b2fa-45f8-8532-807acf5cfb70",
+   "bulletinID": "5a0cadf6-54e0-4742-993b-222eda744e79",
    "lang": "en",
-   "publicationTime": "2026-12-27T16:00:00Z",
+   "publicationTime": "2026-12-28T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-27T16:00:00Z",
-    "endTime": "2026-12-28T16:00:00Z"
+    "startTime": "2026-12-28T16:00:00Z",
+    "endTime": "2026-12-29T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -122,14 +122,14 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "2200"
+      "upperBound": "2300"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "2300"
      },
      "validTimePeriod": "all_day"
     }
@@ -145,12 +145,38 @@
       "N"
      ],
      "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "2300"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
      "avalancheSize": 3,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "S",
+      "NW",
+      "SW",
+      "SE",
+      "NE",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "2400"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2,
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
@@ -163,22 +189,22 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-28T16:00:00Z",
-      "endTime": "2026-12-29T16:00:00Z"
+      "startTime": "2026-12-29T16:00:00Z",
+      "endTime": "2026-12-30T16:00:00Z"
      },
      "highlights": "The avalanche danger will persist."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Weakly bonded old snow requires caution.",
-    "comment": "Single winter sport participants can release avalanches in isolated cases. This applies in particular on steep west, north and east facing slopes above approximately 2200 m. Transitions from a shallow to a deep snowpack are unfavourable. Avalanches can in isolated cases penetrate deep layers and reach quite a large size. Remotely triggered avalanches are possible in isolated cases. Isolated whumpfing sounds can indicate the danger.\n\nAs a consequence of new snow and strong to storm force northwesterly winds, rather small wind slabs will form in particular above approximately 2000 m. Caution is to be exercised in particular adjacent to ridgelines."
+    "highlights": "Fresh wind slabs are to be evaluated critically. Weakly bonded old snow at higher altitudes.",
+    "comment": "Single winter sport participants can release avalanches in isolated cases. This applies in particular on steep west, north and east facing slopes above approximately 2200 m. Transitions from a shallow to a deep snowpack are unfavourable. Avalanches can in isolated cases penetrate deep layers and reach quite a large size. Remotely triggered avalanches are possible in isolated cases. Isolated whumpfing sounds can indicate the danger.\n\nAs a consequence of new snow and strong to storm force northwesterly winds, rather small wind slabs formed in particular above approximately 2000 m. Caution is to be exercised in particular adjacent to ridgelines."
    },
    "snowpackStructure": {
-    "comment": "In some regions 15 to 25 cm of snow fell last week,. The sometimes strong wind has transported some snow.\n\nThe hard wind slabs are lying on the unfavourable surface of an old snowpack on steep west, north and east facing slopes above approximately 2200 m. Faceted weak layers exist in the old snowpack in particular here.\n\nThe snowpack will be moist below approximately 2000 m. Below approximately 2400 m as well as very steep sunny slopes: As a consequence of falling temperatures a crust formed on the surface."
+    "comment": "The hard wind slabs of the last few days are lying on the unfavourable surface of an old snowpack on steep west, north and east facing slopes above approximately 2000 m. Faceted weak layers exist in the old snowpack in particular here.\n\nIn particular very steep sunny slopes as well as below approximately 2000 m: As a consequence of falling temperatures a crust formed on the surface."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-28",
+     "mainDate": "2026-12-29",
      "bulletinPhotos": [
       {
        "url": "https://avalanche.report/media_files/AT-07/8c93fd5a-6c4f-43d7-aceb-3c74179a67cc.webp",
@@ -207,11 +233,11 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "El problema de capes febles persistents requereix atenció.",
-      "comment": "Un sol practicant d'esports d'hivern pot de manera aïllada desencadenar allaus. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 2200 m aproximadament. Són desfavorables els indrets de pas de poca a molta neu,. Les allaus poden, de manera aïllada, implicar capes més profundes i atènyer mides força grans. De manera aïllada són possibles desencadenaments a distància. Els sons aïllats de \"whumpf\" són possibles senyals de perill\n\nAmb la neu recent i el vent del nord- oest de fort a molt fort , es formaran plaques de vent de mida més aviat petita sobretot per sobre dels 2000 m aproximadament. Precaució sobretot prop de les carenes."
+      "highlights": "El problema de neu ventada recent ha d'avaluar-se de manera crítica. Capes febles persistents en altitud.",
+      "comment": "Un sol practicant d'esports d'hivern pot de manera aïllada desencadenar allaus. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 2200 m aproximadament. Són desfavorables els indrets de pas de poca a molta neu,. Les allaus poden, de manera aïllada, implicar capes més profundes i atènyer mides força grans. De manera aïllada són possibles desencadenaments a distància. Els sons aïllats de \"whumpf\" són possibles senyals de perill\n\nAmb la neu recent i el vent del nord- oest de fort a molt fort , s'han format plaques de vent de mida més aviat petita sobretot per sobre dels 2000 m aproximadament. Precaució sobretot prop de les carenes."
      },
      "snowpackStructure": {
-      "comment": "Settimana scorsa sono caduti in alcune aree 15-25 cm di neve. El vent amb ratxes fortes ha transportat poca neu.\n\nLes plaques de vent dures descansen a sobre d'una superfície desfavorable del mantell de neu vella en vessants inclinats orientats a oest, nord i est per sobre dels 2200 m aproximadament. Al mantell de neu vella hi ha capes febles de cristalls facetats sobretot aquí.\n\nEl mantell de neu és humit per sota dels 2000 m aproximadament. Per sota dels 2400 m aproximadament i també als vessants molt inclinats assolellats: Amb el refredament, s'ha format una crosta superficial."
+      "comment": "Les plaques de vent dures dels darrers dies descansen a sobre d'una superfície desfavorable del mantell de neu vella en vessants inclinats orientats a oest, nord i est per sobre dels 2000 m aproximadament. Al mantell de neu vella hi ha capes febles de cristalls facetats sobretot aquí.\n\nSobretot als vessants molt inclinats assolellats i també per sota dels 2000 m aproximadament: Amb el refredament, s'ha format una crosta superficial."
      },
      "tendency": [
       {
@@ -229,11 +255,11 @@
     },
     "de": {
      "avalancheActivity": {
-      "highlights": "Schwachen Altschnee beachten.",
-      "comment": "Einzelne Wintersportler können vereinzelt Lawinen auslösen. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 2200 m. Ungünstig sind Übergänge von wenig zu viel Schnee. Lawinen können vereinzelt in tiefe Schichten durchreißen und recht groß werden. Fernauslösungen sind vereinzelt möglich. Einzelne Wummgeräusche können auf die Gefahr hinweisen.\n\nMit Neuschnee und starkem bis stürmischem Nordwestwind entstehen vor allem oberhalb von rund 2000 m eher kleine Triebschneeansammlungen. Vorsicht vor allem in Kammlagen."
+      "highlights": "Frischen Triebschnee kritisch beurteilen. Schwacher Altschnee in der Höhe.",
+      "comment": "Einzelne Wintersportler können vereinzelt Lawinen auslösen. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 2200 m. Ungünstig sind Übergänge von wenig zu viel Schnee. Lawinen können vereinzelt in tiefe Schichten durchreißen und recht groß werden. Fernauslösungen sind vereinzelt möglich. Einzelne Wummgeräusche können auf die Gefahr hinweisen.\n\nMit Neuschnee und starkem bis stürmischem Nordwestwind entstanden vor allem oberhalb von rund 2000 m eher kleine Triebschneeansammlungen. Vorsicht vor allem in Kammlagen."
      },
      "snowpackStructure": {
-      "comment": "Letzte Woche fielen gebietsweise 15 bis 25 cm Schnee. Der teilweise starke Wind hat Schnee verfrachtet.\n\nDie harten Triebschneeansammlungen liegen an steilen West-, Nord- und Osthängen oberhalb von rund 2200 m auf einer ungünstigen Altschneeoberfläche. In der Altschneedecke sind vor allem dort kantig aufgebaute Schwachschichten vorhanden.\n\nDie Schneedecke ist unterhalb von rund 2000 m feucht. Unterhalb von rund 2400 m sowie sehr steile Sonnenhänge: Mit der Abkühlung bildete sich eine Oberflächenkruste."
+      "comment": "Die harten Triebschneeansammlungen der letzten Tage liegen an steilen West-, Nord- und Osthängen oberhalb von rund 2000 m auf einer ungünstigen Altschneeoberfläche. In der Altschneedecke sind vor allem dort kantig aufgebaute Schwachschichten vorhanden.\n\nVor allem sehr steile Sonnenhänge sowie unterhalb von rund 2000 m: Mit der Abkühlung bildete sich eine Oberflächenkruste."
      },
      "tendency": [
       {
@@ -251,11 +277,11 @@
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "El problema de capas débiles persistentes requiere atención.",
-      "comment": "Un solo practicante de deportes de invierno puede de manera aislada desencadenar aludes. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 2200 m aproximadamente. Son desfavorables las zonas de transición de poca a mucha nieve,. Los aludes pueden, de manera aislada, desencadenarse en capas más profundas y alcanzar tamaños bastante grandes. De manera aislada son posibles desencadenamientos a distancia. Los sonidos puntuales de \"whumpf\" son posibles señales de peligro\n\nCon la nieve reciente y el viento de fuerte a muy fuerte del noroeste , se formarán placas de viento de tamaño más bien pequeño sobre todo por encima de los 2000 m aproximadamente. Precaución sobre todo cerca de los cordales."
+      "highlights": "El problema de nieve venteada reciente debe evaluarse de manera crítica. Capas débiles persistentes en altitud.",
+      "comment": "Un solo practicante de deportes de invierno puede de manera aislada desencadenar aludes. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 2200 m aproximadamente. Son desfavorables las zonas de transición de poca a mucha nieve,. Los aludes pueden, de manera aislada, desencadenarse en capas más profundas y alcanzar tamaños bastante grandes. De manera aislada son posibles desencadenamientos a distancia. Los sonidos puntuales de \"whumpf\" son posibles señales de peligro\n\nCon la nieve reciente y el viento de fuerte a muy fuerte del noroeste , se han formado placas de viento de tamaño más bien pequeño sobre todo por encima de los 2000 m aproximadamente. Precaución sobre todo cerca de los cordales."
      },
      "snowpackStructure": {
-      "comment": "Settimana scorsa sono caduti in alcune aree 15-25 cm di neve. El viento con rachas fuertes ha transportado poca nieve.\n\nLas duras placas de viento descansan encima de una superficie desfavorable del manto de nieve antigua en laderas inclinadas orientadas a oeste, norte y este por encima de los 2200 m aproximadamente. En el manto de nieve antigua hay capas débiles de cristales facetados sobre todo aquí.\n\nEl manto de nieve es húmedo por debajo de los 2000 m aproximadamente. Por debajo de los 2400 m aproximadamente y en las laderas muy inclinadas solanas: Con el enfriamiento, se ha formado una costra superficial."
+      "comment": "Las duras placas de viento de los últimos días descansan encima de una superficie desfavorable del manto de nieve antigua en laderas inclinadas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. En el manto de nieve antigua hay capas débiles de cristales facetados sobre todo aquí.\n\nSobre todo en las laderas muy inclinadas solanas y por debajo de los 2000 m aproximadamente: Con el enfriamiento, se ha formado una costra superficial."
      },
      "tendency": [
       {
@@ -273,11 +299,11 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige ancienne fragile à surveiller.",
-      "comment": "Des amateurs de sports d'hiver seuls peuvent de manière isolée déclencher des avalanches. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2200 m. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont défavorables. Des avalanches peuvent de manière isolée entraîner avec elles les couches plus profondes du manteau neigeux et atteindre une taille assez importante. Des déclenchements à distance sont possibles de manière isolée. Des bruits sourds isolés peuvent attirer l'attention sur le danger.\n\nDes accumulations de neige soufflée plutôt petites se forment avec la neige fraîche et vent de nord-ouest fort à tempétueux surtout au-dessus d'environ 2000 m. Prudence surtout à proximité des crêtes."
+      "highlights": "Neige récemment soufflée à évaluer de manière critique. Neige ancienne fragile en altitude.",
+      "comment": "Des amateurs de sports d'hiver seuls peuvent de manière isolée déclencher des avalanches. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2200 m. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont défavorables. Des avalanches peuvent de manière isolée entraîner avec elles les couches plus profondes du manteau neigeux et atteindre une taille assez importante. Des déclenchements à distance sont possibles de manière isolée. Des bruits sourds isolés peuvent attirer l'attention sur le danger.\n\nDes accumulations de neige soufflée plutôt petites se sont formées avec la neige fraîche et vent de nord-ouest fort à tempétueux surtout au-dessus d'environ 2000 m. Prudence surtout à proximité des crêtes."
      },
      "snowpackStructure": {
-      "comment": "La semaine dernière il est tombé par régions entre 15 et 25 cm de neige. Le vent parfois fort a transporté de la neige.\n\nLes accumulations de neige soufflée dures reposent sur une surface de neige ancienne défavorable sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2200 m. Dans le manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout dans ces endroits.\n\nEn dessous d'environ 2000 m le manteau neigeux est humide. En dessous d'environ 2400 m et aussi sur les pentes très raides ensoleillées: Avec le refroidissement une croûte de surface s'est formée."
+      "comment": "Les accumulations de neige soufflée dures des derniers jours reposent sur une surface de neige ancienne défavorable sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Dans le manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout dans ces endroits.\n\nSurtout sur les pentes très raides ensoleillées et aussi en dessous d'environ 2000 m: Avec le refroidissement une croûte de surface s'est formée."
      },
      "tendency": [
       {
@@ -295,11 +321,11 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "La neve vecchia con strati deboli persistenti richiede attenzione.",
-      "comment": "Un singolo appassionato di sport invernali può a livello isolato provocare il distacco di valanghe. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2200 m circa. Sfavorevoli sono i punti di passaggio da poca a molta neve, (--). Le valanghe possono a livello isolato coinvolgere gli strati più profondi e raggiungere dimensioni piuttosto grandi. A livello isolato sono possibili distacchi a distanza. Isolati rumori di \"whum\" sono possibili segnali di pericolo.\n\nCon neve fresca e vento da forte a tempestoso proveniente da nord-ovest soprattutto al di sopra dei 2000 m circa si formeranno accumuli di neve ventata di dimensioni piuttosto piccole. Attenzione soprattutto nelle zone in prossimità delle creste."
+      "highlights": "La neve ventata recente deve essere valutata con spirito critico. Debole manto di neve vecchia in quota.",
+      "comment": "Un singolo appassionato di sport invernali può a livello isolato provocare il distacco di valanghe. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2200 m circa. Sfavorevoli sono i punti di passaggio da poca a molta neve, (--). Le valanghe possono a livello isolato coinvolgere gli strati più profondi e raggiungere dimensioni piuttosto grandi. A livello isolato sono possibili distacchi a distanza. Isolati rumori di \"whum\" sono possibili segnali di pericolo.\n\nCon neve fresca e vento da forte a tempestoso proveniente da nord-ovest soprattutto al di sopra dei 2000 m circa si sono formati accumuli di neve ventata di dimensioni piuttosto piccole. Attenzione soprattutto nelle zone in prossimità delle creste."
      },
      "snowpackStructure": {
-      "comment": "Settimana scorsa sono caduti in alcune aree 15-25 cm di neve. Il vento a tratti forte ha causato il trasporto della neve.\n\nGli accumuli di neve ventata duri poggiano su una sfavorevole superficie del manto di neve vecchia sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2200 m circa. Soprattutto qui, all'interno del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati.\n\nIl manto nevoso è umido al di sotto dei circa 2000 m. Al di sotto dei 2400 m circa come pure sui pendii molto ripidi esposti al sole: Con il raffreddamento, si è formata una crosta superficiale."
+      "comment": "Gli accumuli di neve ventata duri degli ultimi giorni poggiano su una sfavorevole superficie del manto di neve vecchia sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2000 m circa. Soprattutto qui, all'interno del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati.\n\nSoprattutto sui pendii molto ripidi esposti al sole come pure al di sotto dei 2000 m circa: Con il raffreddamento, si è formata una crosta superficiale."
      },
      "tendency": [
       {

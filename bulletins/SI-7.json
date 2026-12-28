@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "SI-7",
  "languages": [
   "de",
@@ -34,55 +34,43 @@
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 1
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 1
+     "bulletins": 2
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 1
+     "bulletins": 2
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 1
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "c2de211e-a4cd-4b40-be9f-4706d0dd4996",
+   "bulletinID": "4c8a84db-043c-4fe6-bf68-fcaca4bb68a7",
    "lang": "sl",
-   "publicationTime": "2026-12-27T16:00:00Z",
+   "publicationTime": "2026-12-28T19:19:36Z",
    "validTime": {
-    "startTime": "2026-12-27T16:00:00Z",
-    "endTime": "2026-12-28T16:00:00Z"
+    "startTime": "2026-12-28T16:00:00Z",
+    "endTime": "2026-12-29T16:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
    "regions": [
-    {
-     "regionID": "SI-1",
-     "name": "Zahodne Karavanke"
-    },
-    {
-     "regionID": "SI-10",
-     "name": "Južne Julijske Alpe"
-    },
-    {
-     "regionID": "SI-2",
-     "name": "Osrednje Karavanke"
-    },
     {
      "regionID": "SI-3",
      "name": "Kamniške Alpe"
@@ -108,14 +96,14 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "2200"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "2200"
      },
      "validTimePeriod": "all_day"
     }
@@ -134,7 +122,7 @@
       "SE"
      ],
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "2200"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
@@ -152,7 +140,7 @@
       "NW"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "2200"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
@@ -167,25 +155,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-28T16:00:00Z",
-      "endTime": "2026-12-29T16:00:00Z"
+      "startTime": "2026-12-29T16:00:00Z",
+      "endTime": "2026-12-30T16:00:00Z"
      },
-     "highlights": "V torek bo do večera ostalo precej jasno. Krepil se bo jugozahodnik, ki bo lahko predvsem v visokogorju znova prenašal rahel sneg in gradil nove snežne klože."
+     "highlights": "V sredo bodo plazovne razmere še podobne. Od četrtka dalje se obetajo padavine in močan jugozahodni veter, ki bo prenašal sneg in oblikoval nove snežne zamete. Stopnja nevarnosti plazov se bo povečala."
     }
    ],
    "avalancheActivity": {
-    "highlights": "V visokogorju sveži snežni nanosi",
-    "comment": "Predvsem nad okoli 2000 m so zaradi močnega vetra severnih smeri v zavetrnih legah, zlasti v bližini grebenov in v grapah, ponekod nastali precej obsežni nanosi napihanega snega.\n\nPredvsem na osojnih pobočjih v najvišjih legah so lahko še vedno nevarne tudi starejše snežne klože, ki jih je mogoče sprožiti ob dodatni obremenitvi."
+    "highlights": "V visokogorju napihan sneg in šibke plasti v stari snežni odeji",
+    "comment": "V visokogorju, zlasti v bližini grebenov in v grapah, lahko predstavlja nevarnost napihan sneg. Predvsem na osojnih pobočjih v najvišjih legah so lahko še vedno nevarne tudi starejše snežne klože, ki jih je mogoče sprožiti ob dodatni obremenitvi."
    },
    "snowpackStructure": {
-    "comment": "V višjih legah je pred dobrim tednom dni zapadlo veliko snega, največ v visokogorju Julijskih Alp. V sredogorju je snega malo, nad okoli 1800 m pa debelina snežne odeje z nadmorsko višino hitro narašča. V preteklem tednu je na tršo podlago zapadlo od 10 do 20 cm rahlega snega, ki ga je močan veter severnih smeri prenašal v zavetrne lege.\n\nZaradi vetra je snežna odeja v visokogorju zelo neenakomerno razporejena. Na spihanih mestih s trdo, pomrznjeno snežno podlago je nevarnost zdrsa.\n\nPredvsem na osojnih pobočjih je novi sneg, pomešan z babjim pšenom, prekril staro snežno odejo, v kateri so ponekod še šibke plasti osreženih zrn in globinskega sreža."
+    "comment": "Na staro snežno odejo je zapadlo nekaj suhega in rahlega snega, ki ga je močan veter severnih smeri prenašal ter v zavetrnih legah ustvarjal manjše snežne nanose. Zaradi vetra je snežna odeja v visokogorju zelo neenakomerno razporejena. Grebeni in vrhovi so marsikje spihani do trde, pomrznjene podlage. V sredogorju je snega malo.\nGloblje v stari snežni odeji, predvsem na osojnih straneh, se nahajajo šibke plasti osreženih zrn in globinskega sreža."
    },
    "weatherForecast": {
-    "comment": "V ponedeljek bo delno jasno, popoldne se bo razjasnilo. Pihal bo šibak do zmeren veter zahodnih in severnih smeri. Čez dan se bo otoplilo. Sredi dneva bo temperatura na 1500 m okoli 1 °C, na 2500 m pa okoli –2 °C."
+    "comment": "Sprva bo delno jasno, čez dan pa večinoma jasno. Pihal bo šibak do zmeren veter zahodnih smeri. Temperatura na 1500 m bo sredi dneva okoli 2 °C, na 2500 m pa -2 °C."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-28"
+     "mainDate": "2026-12-29"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -205,83 +193,74 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Im Hochgebirge liegen frische Schneedecken",
-      "comment": "Vor allem oberhalb von etwa 2000 m haben sich aufgrund starker Nordwinde in windgeschützten Lagen, insbesondere in der Nähe von Graten und in Schluchten, stellenweise recht umfangreiche Verwehungen gebildet.\n\nVor allem an exponierten Hängen in den höchsten Lagen können auch ältere Schneeböen noch gefährlich sein, die bei zusätzlicher Belastung ausgelöst werden können."
+      "highlights": "Im Hochgebirge: aufgeweichter Schnee und schwache Schichten in der alten Schneedecke",
+      "comment": "Im Hochgebirge, insbesondere in der Nähe von Graten und in Schluchten, kann aufgetriebener Schnee eine Gefahr darstellen. Vor allem an exponierten Hängen in den höchsten Lagen können auch ältere Schneeböen noch gefährlich sein, die bei zusätzlicher Belastung ausgelöst werden können."
      },
      "snowpackStructure": {
-      "comment": "In den höheren Lagen ist vor gut einer Woche viel Schnee gefallen, am meisten im Hochgebirge der Julischen Alpen. Im Mittelgebirge liegt nur wenig Schnee, oberhalb von etwa 1800 m nimmt die Schneedecke jedoch mit zunehmender Höhe rasch zu. In der vergangenen Woche fielen auf den harten Untergrund 10 bis 20 cm lockerer Schnee, der von starkem Nordwind in windgeschützte Lagen verweht wurde.\n\nAufgrund des Windes ist die Schneedecke im Hochgebirge sehr ungleichmäßig verteilt. An vom Wind abgetragenen Stellen mit hartem, gefrorenem Untergrund besteht Rutschgefahr.\n\nVor allem an sonnenexponierten Hängen hat der Neuschnee, vermischt mit Schneegras, die alte Schneedecke bedeckt, in der sich stellenweise noch schwache Schichten aus abgeschliffenen Körnern und Tiefenschnee befinden."
+      "comment": "Auf die alte Schneedecke ist etwas trockener und leichter Schnee gefallen, der von einem starken Nordwind verweht wurde und in windgeschützten Lagen kleinere Schneeverwehungen bildete. Aufgrund des Windes ist die Schneedecke im Hochgebirge sehr ungleichmäßig verteilt. Auf Graten und Gipfeln ist der Schnee vielerorts bis auf den harten, gefrorenen Untergrund abgetragen. Im Mittelgebirge liegt wenig Schnee.\nTiefer in der alten Schneedecke, vor allem an den Sonnenseiten, befinden sich schwache Schichten aus abgeschliffenen Körnern und Tiefenschliff."
      },
      "weatherForecast": {
-      "comment": "Am Montag ist es teilweise klar, am Nachmittag klart es auf. Es weht ein schwacher bis mäßiger Wind aus westlicher und nördlicher Richtung. Im Laufe des Tages wird es wärmer. Zur Mittagszeit wird die Temperatur auf 1500 m etwa 1 °C und auf 2500 m etwa –2 °C betragen."
+      "comment": "Anfangs ist es teilweise klar, im Laufe des Tages dann überwiegend klar. Es weht ein schwacher bis mäßiger Westwind. Die Temperatur auf 1500 m liegt zur Mittagszeit bei etwa 2 °C, auf 2500 m bei -2 °C."
      },
      "tendency": [
       {
-       "highlights": "Am Dienstag bleibt es bis zum Abend weitgehend klar. Der Südwestwind wird an Stärke zunehmen und vor allem im Hochgebirge erneut leichten Schneefall mit sich bringen und neue Schneeverwehungen bilden."
+       "highlights": "Am Mittwoch werden die Lawinenbedingungen weiterhin ähnlich sein. Ab Donnerstag sind Niederschläge und ein starker Südwestwind zu erwarten, der den Schnee verweht und neue Schneeverwehungen bildet. Die Lawinengefahr wird zunehmen."
       }
      ],
      "regions": {
-      "SI-10": "Südliche Julische Alpen",
       "SI-7": "Zentrale Julische Alpen",
       "SI-8": "Östliche Julische Alpen",
       "SI-6": "Westliche Julische Alpen",
       "SI-3": "Steiner Alpen",
-      "SI-4": "Kamnik-Savinja-Alpen",
-      "SI-1": "Westliche Karawanken",
-      "SI-2": "Zentrale Karawanken"
+      "SI-4": "Kamnik-Savinja-Alpen"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Fresh snow cover in the high mountains",
-      "comment": "Particularly above around 2,000 m, strong northerly winds have caused fairly extensive drifts of wind-blown snow to form in leeward areas, especially near ridges and in gullies.\n\nParticularly on north-facing slopes at the highest altitudes, older snow slabs may still pose a danger, as they can be triggered by additional weight."
+      "highlights": "In the high mountains, wind-blown snow and weak layers in the old snowpack",
+      "comment": "In high-altitude areas, particularly near ridges and in gullies, wind-drifted snow can pose a danger. Particularly on south-facing slopes at the highest altitudes, even older snowdrifts can still be dangerous, as they may be triggered by additional weight."
      },
      "snowpackStructure": {
-      "comment": "A week or so ago, there was heavy snowfall at higher altitudes, with the heaviest snowfall in the high mountains of the Julian Alps. There is little snow in the mid-mountain ranges, but above around 1,800 metres, the depth of the snow cover increases rapidly with altitude. Over the past week, between 10 and 20 cm of light snow has fallen on a hard base, which strong northerly winds have blown into sheltered areas.\n\nDue to the wind, the snow cover in the high mountains is very unevenly distributed. In areas where the snow has been blown away, leaving a hard, frozen base, there is a risk of slipping.\n\nParticularly on south-facing slopes, the new snow, mixed with corn snow, has covered the old snowpack, which in places still contains weak layers of granular snow and deep-seated corn snow."
+      "comment": "Some dry, light snow has fallen on top of the old snowpack; strong northerly winds have carried it along, creating small snowdrifts in sheltered areas. Due to the wind, the snowpack in the high mountains is very unevenly distributed. Ridges and summits are in many places blown down to a hard, frozen base. There is little snow in the mid-mountain range.\nDeeper within the old snowpack, particularly on the leeward slopes, there are weak layers of jagged grains and deep-seated jaggedness."
      },
      "weatherForecast": {
-      "comment": "On Monday, it will be partly clear, with skies clearing up in the afternoon. There will be a light to moderate westerly and northerly wind. It will warm up during the day. At midday, the temperature at 1,500 m will be around 1 °C, and at 2,500 m around –2 °C."
+      "comment": "It will be partly clear at first, becoming mostly clear during the day. There will be a light to moderate westerly wind. The temperature at 1,500 m will be around 2 °C at midday, and -2 °C at 2,500 m."
      },
      "tendency": [
       {
-       "highlights": "It will remain fairly clear until the evening on Tuesday. A south-westerly wind will pick up, which may once again bring light snow, particularly in the high mountains, and cause new snowdrifts to form."
+       "highlights": "On Wednesday, avalanche conditions will remain similar. From Thursday onwards, rainfall and a strong south-westerly wind are forecast, which will drift the snow and form new snowdrifts. The avalanche danger level will increase."
       }
      ],
      "regions": {
-      "SI-10": "Southern Julian Alps",
       "SI-7": "Central Julian Alps",
       "SI-8": "Eastern Julian Alps",
       "SI-6": "Western Julian Alps",
       "SI-3": "Kamnik Alps",
-      "SI-4": "Savinja Alps and Carinthia",
-      "SI-1": "Western Karawanks",
-      "SI-2": "Central Karawanks"
+      "SI-4": "Savinja Alps and Carinthia"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "In alta montagna, nuovi accumuli di neve",
-      "comment": "Soprattutto al di sopra dei 2000 m circa, a causa dei forti venti da nord, nelle zone sottovento, in particolare in prossimità delle creste e nei canaloni, si sono formati in alcuni punti accumuli piuttosto estesi di neve trasportata dal vento.\n\nSoprattutto sui versanti esposti al sole nelle zone più elevate, possono essere ancora pericolosi anche i cumuli di neve più vecchi, che possono essere smossi da un carico aggiuntivo."
+      "highlights": "In alta montagna, neve soffiata dal vento e strati fragili nel vecchio manto nevoso",
+      "comment": "In alta montagna, soprattutto in prossimità delle creste e nei canaloni, la neve accumulata dal vento può rappresentare un pericolo. Soprattutto sui versanti esposti al sole nelle zone più elevate, possono essere ancora pericolosi anche i cumuli di neve più vecchi, che possono essere smossi da un carico aggiuntivo."
      },
      "snowpackStructure": {
-      "comment": "A quote elevate, circa una settimana fa è caduta molta neve, soprattutto nelle zone di alta montagna delle Alpi Giulie. A quote medie la neve è scarsa, mentre sopra i 1800 m circa lo spessore del manto nevoso aumenta rapidamente con l'aumentare dell'altitudine. La scorsa settimana sono caduti dai 10 ai 20 cm di neve soffice su un fondo compatto, che il forte vento da nord ha trasportato nelle zone riparate.\n\nA causa del vento, il manto nevoso in alta montagna è distribuito in modo molto irregolare. Nei punti spazzati dal vento, con un fondo nevoso duro e ghiacciato, sussiste pericolo di scivolamento.\n\nSoprattutto sui versanti esposti, la neve fresca, mescolata a granella, ha ricoperto il vecchio manto nevoso, nel quale in alcuni punti sono ancora presenti strati fragili di granella frantumata e di neve compatta in profondità."
+      "comment": "Sulla vecchia coltre nevosa è caduta una quantità di neve secca e leggera, che il forte vento da nord ha trasportato, creando piccoli accumuli di neve nelle zone riparate. A causa del vento, il manto nevoso in alta montagna è distribuito in modo molto irregolare. Le creste e le cime sono in molti punti spazzate via fino a rivelare un fondo duro e ghiacciato. In media montagna la neve è scarsa.\nPiù in profondità nel vecchio manto nevoso, soprattutto sui versanti esposti al sole, si trovano strati fragili di granuli frantumati e di neve frantumata in profondità."
      },
      "weatherForecast": {
-      "comment": "Lunedì il cielo sarà parzialmente sereno, con schiarite nel pomeriggio. Soffierà un vento da ovest e da nord, da debole a moderato. Durante il giorno le temperature aumenteranno. A metà giornata la temperatura a 1500 m sarà di circa 1 °C, mentre a 2500 m sarà di circa –2 °C."
+      "comment": "All’inizio il cielo sarà parzialmente sereno, mentre nel corso della giornata sarà prevalentemente sereno. Soffierà un vento debole o moderato da ovest. La temperatura a 1500 m sarà di circa 2 °C a metà giornata, mentre a 2500 m sarà di -2 °C."
      },
      "tendency": [
       {
-       "highlights": "Martedì il cielo rimarrà piuttosto sereno fino a sera. Il vento da sud-ovest si intensificherà e, soprattutto in alta montagna, potrebbe portare nuovamente leggere nevicate e formare nuovi cumuli di neve."
+       "highlights": "Mercoledì le condizioni valanghe saranno ancora simili. A partire da giovedì sono previste precipitazioni e un forte vento da sud-ovest, che sposterà la neve e formerà nuovi cumuli. Il livello di pericolo valanghe aumenterà."
       }
      ],
      "regions": {
-      "SI-10": "Alpi Giulie meridionali",
       "SI-7": "Alpi Giulie centrali",
       "SI-8": "Alpi Giulie orientali",
       "SI-6": "Alpi Giulie occidentali",
       "SI-3": "Alpi di Kamnik",
-      "SI-4": "Alpi di Savinja e Carinzia",
-      "SI-1": "Caravanche occidentali",
-      "SI-2": "Caravanche centrali"
+      "SI-4": "Alpi di Savinja e Carinzia"
      }
     }
    }

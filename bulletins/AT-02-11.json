@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "AT-02-11",
  "languages": [
   "ca",
@@ -42,71 +42,75 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 6
+     "bulletins": 4
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "c7175631-5830-4f46-9298-7a67ce2c901c",
+   "bulletinID": "bd6df44b-e420-4dda-9ead-5c00958d2d38",
    "lang": "de",
-   "publicationTime": "2026-12-27T16:00:00Z",
+   "publicationTime": "2026-12-28T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-27T16:00:00Z",
-    "endTime": "2026-12-28T16:00:00Z"
+    "startTime": "2026-12-28T16:00:00Z",
+    "endTime": "2026-12-29T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "AT-02-04-01",
+     "name": "Nockberge Mitte"
+    },
     {
      "regionID": "AT-02-11",
      "name": "Gailtaler Alpen Mitte"
@@ -122,17 +126,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "1900"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
      "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "1900"
-     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -140,6 +134,8 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
+      "W",
+      "E",
       "NW",
       "NE",
       "N"
@@ -148,7 +144,33 @@
       "lowerBound": "1900"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "fair",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "E",
+      "S",
+      "NW",
+      "SW",
+      "SE",
+      "NE",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
      "frequency": "few",
      "avalancheSize": 2,
      "dangerRatingValue": "moderate",
@@ -163,26 +185,27 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-28T16:00:00Z",
-      "endTime": "2026-12-29T16:00:00Z"
+      "startTime": "2026-12-29T16:00:00Z",
+      "endTime": "2026-12-30T16:00:00Z"
      },
-     "highlights": "Sehr vereinzelte Gefahrenstellen liegen an sehr steilen Schattenhängen in der Höhe."
+     "highlights": "Die Lawinengefahr bleibt bestehen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Die Gefahrenstellen liegen an sehr steilen Schattenhängen in der Höhe.",
-    "comment": "Lawinen können vereinzelt mit meist großer Belastung ausgelöst werden. Dies an sehr steilen Schattenhängen oberhalb von rund 1900 m. Die Lawinen können dort im schwachen Altschnee anreißen und vereinzelt mittlere Größe erreichen."
+    "highlights": "Vorsicht in Rinnen, Mulden und hinter Geländekanten.",
+    "comment": "Bodennahe Schwachschichten können in Rinnen, Mulden und hinter Geländekanten besonders mit großer Zusatzbelastung ausgelöst werden. Dies vor allem an West-, Nord- und Osthängen oberhalb von rund 1900 m. Zudem sind die frischen Triebschneeansammlungen auch kammfern vorübergehend leicht auslösbar. Dies vor allem oberhalb von rund 1800 m. Lawinen können mittlere Größe erreichen."
    },
    "snowpackStructure": {
-    "comment": "Die schon etwas älteren Triebschneeansammlungen haben sich recht gut mit dem Altschnee verbunden. Tiefer in der Schneedecke sind kantig aufgebaute Schwachschichten vorhanden, v.a. an Schattenhängen oberhalb von rund 1900 m.\n\nVor allem sehr steile Sonnenhänge sowie unterhalb von rund 1900 m: Mit der Abkühlung bildete sich eine Oberflächenkruste."
+    "comment": "Der starke Wind hat Neu- und Altschnee verfrachtet. Die frischen Triebschneeansammlungen liegen auf weichen Schichten. Unter den älteren Triebschneeansammlungen enthält die Altschneedecke in Bodennähe weiche Schichten aus Becherkristallen. Dies vor allem an West-, Nord- und Osthängen oberhalb von rund 1900 m."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-28"
+     "mainDate": "2026-12-29"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP1"
+      "DP1",
+      "DP6"
      ]
     },
     "RIKI": {
@@ -198,18 +221,19 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Els indrets perillosos es troben en vessants molt inclinats obacs en altitud.",
-      "comment": "Les allaus poden de manera aïllada ser desencadenades com a mínim per una sobrecàrrega forta. Això es dona en vessants obacs molt inclinats per sobre dels 1900 m aproximadament. En aquests les allaus poden implicar el mantell de neu vella feble i, de manera aïllada, atènyer mida mitjana."
+      "highlights": "Precaució en cubetes, canals i darrere de canvis abruptes de pendent.",
+      "comment": "Les capes febles prop del terra poden ser desencadenades especialment amb sobrecàrregues fortes en cubetes, canals i darrere de canvis abruptes de pendent. Això es dona especialment en vessants orientats a oest, nord i est per sobre dels 1900 m aproximadament. A més també a les zones lluny de les carenes les plaques de vent més recents poden temporalment desencadenar-se fàcilment. Això es dona especialment per sobre dels 1800 m aproximadament. Les allaus poden atènyer mides mitjanes."
      },
      "snowpackStructure": {
-      "comment": "Les acumulacions de neu ventada menys recents s'han lligat força bé amb la neu vella. A les capes més profundes del mantell de neu hi ha capes febles de cristalls facetats, principalment en vessants obacs per sobre dels 1900 m aproximadament.\n\nSobretot als vessants molt inclinats assolellats i també per sota dels 1900 m aproximadament: Amb el refredament, s'ha format una crosta superficial."
+      "comment": "El vent fort ha transportat la neu recent i la neu vella. Les plaques de vent més recents descansen a sobre de capes toves. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sota més antigues acumulacions de neu ventada. Això es dona especialment en vessants orientats a oest, nord i est per sobre dels 1900 m aproximadament."
      },
      "tendency": [
       {
-       "highlights": "Els indrets perillosos molt aïllats es troben en vessants molt inclinats obacs en altitud."
+       "highlights": "El perill d'allaus romandrà invariable."
       }
      ],
      "regions": {
+      "AT-02-04-01": "Nockberge central",
       "AT-02-12-02": "Grup de Goldeck",
       "AT-02-11": "Alps centrals de Gailtal",
       "AT-02-15-02": "Alps càrnics de Nassfeld"
@@ -217,18 +241,19 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "The avalanche prone locations are to be found on very steep shady slopes at higher altitudes.",
-      "comment": "Avalanches can in isolated cases be released, mostly by large loads. This applies on very steep shady slopes above approximately 1900 m. Here the avalanches can be released in the weakly bonded old snow and reach medium size in isolated cases."
+      "highlights": "Caution is to be exercised in gullies and bowls, and behind abrupt changes in the terrain.",
+      "comment": "Weak layers near the ground can be released especially by large additional loads in gullies and bowls and behind abrupt changes in the terrain. This applies in particular on west, north and east facing slopes above approximately 1900 m. In addition the fresh wind slabs also in areas not adjacent to ridgelines are easily triggered for a short time. This applies in particular above approximately 1800 m. Avalanches can reach medium size."
      },
      "snowpackStructure": {
-      "comment": "The somewhat older wind slabs have bonded quite well with the old snowpack. Faceted weak layers exist deeper in the snowpack, in particular on shady slopes above approximately 1900 m.\n\nIn particular very steep sunny slopes as well as below approximately 1900 m: As a consequence of falling temperatures a crust formed on the surface."
+      "comment": "The strong wind has transported the fresh and old snow. The fresh wind slabs are lying on soft layers. Under the older wind slabs the snowpack is characterised close to the ground by soft layers consisting of depth hoar. This applies in particular on west, north and east facing slopes above approximately 1900 m."
      },
      "tendency": [
       {
-       "highlights": "Very isolated avalanche prone locations are to be found on very steep shady slopes at higher altitudes."
+       "highlights": "The avalanche danger will persist."
       }
      ],
      "regions": {
+      "AT-02-04-01": "Nockberge Central",
       "AT-02-12-02": "Goldeck Group",
       "AT-02-11": "Gailtal Alps Central",
       "AT-02-15-02": "Carnic Alps Nassfeld"
@@ -236,18 +261,19 @@
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Los lugares peligrosos se encuentran en laderas muy inclinadas umbrías en altitud.",
-      "comment": "Los aludes pueden de manera aislada ser desencadenadas como mínimo por una sobrecarga fuerte. Esto se da en las laderas umbrías muy inclinadas por encima de los 1900 m aproximadamente. En estos los aludes pueden implicar el manto de nieve antigua débil y, de manera aislada, alcanzar un tamaño mediano."
+      "highlights": "Precaución en las cubetas, canales y detrás de los cambios abruptos de pendiente.",
+      "comment": "Las capas débiles cercanas al suelo pueden ser desencadenadas especialmente con sobrecargas fuertes en cubetas, canales y detrás de los cambios abruptos de pendiente. Esto se da especialmente en las laderas orientadas a oeste, norte y este por encima de los 1900 m aproximadamente. Además también en las zonas alejadas de los cordales las placas de viento más recientes pueden temporalmente desencadenarse fácilmente. Esto se da especialmente por encima de los 1800 m aproximadamente. Los aludes pueden alcanzar tamaños medianos."
      },
      "snowpackStructure": {
-      "comment": "Las acumulaciones de nieve venteada menos recientes se han unido bastante bien con la nieve antigua. En las capas más profundas del manto de nieve hay capas débiles de cristales facetados, principalmente en las laderas umbrías por encima de los 1900 m aproximadamente.\n\nSobre todo en las laderas muy inclinadas solanas y por debajo de los 1900 m aproximadamente: Con el enfriamiento, se ha formado una costra superficial."
+      "comment": "El viento fuerte ha transportado la nieve reciente y la nieve antigua. Las placas de viento más recientes descansan encima de capas blandas. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità debajo más antiguas acumulaciones de nieve venteada. Esto se da especialmente en las laderas orientadas a oeste, norte y este por encima de los 1900 m aproximadamente."
      },
      "tendency": [
       {
-       "highlights": "Los lugares peligrosos muy aislados se encuentran en laderas muy inclinadas umbrías en altitud."
+       "highlights": "El peligro de aludes permanecerá invariable."
       }
      ],
      "regions": {
+      "AT-02-04-01": "Nockberge centrales",
       "AT-02-12-02": "Grupo del Goldeck",
       "AT-02-11": "Alpes de la Gailtal centrales",
       "AT-02-15-02": "Alpes cárnicos de Nassfeld"
@@ -255,18 +281,19 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Les endroits dangereux se situent sur les pentes très raides à l'ombre en altitude.",
-      "comment": "Des avalanches peuvent de manière isolée être déclenchées avec en général une surcharge importante. Ceci sur les pentes très raides à l'ombre au-dessus d'environ 1900 m. Les avalanches peuvent se déclencher dans la neige ancienne fragile dans ces endroits et atteindre une taille moyenne de manière isolée."
+      "highlights": "Prudence dans les combes, couloirs et derrière les ruptures de terrain.",
+      "comment": "Les couches fragiles proches du sol peuvent être déclenchées notamment avec une surcharge importante dans les combes, couloirs et derrière les ruptures de terrain. Ceci surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1900 m. En outre les accumulations de neige soufflée fraîches sont temporairement facilement déclenchables aussi loin des crêtes. Ceci surtout au-dessus d'environ 1800 m. Des avalanches peuvent atteindre une taille moyenne."
      },
      "snowpackStructure": {
-      "comment": "Les accumulations déjà plus anciennes de neige soufflée se sont assez bien liées avec la neige ancienne. Plus profondément dans le manteau neigeux des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout sur les pentes à l'ombre au-dessus d'environ 1900 m.\n\nSurtout sur les pentes très raides ensoleillées et aussi en dessous d'environ 1900 m: Avec le refroidissement une croûte de surface s'est formée."
+      "comment": "Le vent fort a transporté la neige fraîche et la neige ancienne. Les accumulations de neige soufflée fraîches reposent sur des couches meubles. Sous les accumulations de neige soufflée relativement anciennes,, la neige ancienne est caractérisée par des couches molles à gobelets, près du sol. Ceci surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1900 m."
      },
      "tendency": [
       {
-       "highlights": "Des endroits dangereux très isolés se situent sur les pentes très raides à l'ombre en altitude."
+       "highlights": "Le danger d'avalanches subsiste."
       }
      ],
      "regions": {
+      "AT-02-04-01": "Nockberge centraux",
       "AT-02-12-02": "Groupe du Goldeck",
       "AT-02-11": "Alpes de la Gailtal centrales",
       "AT-02-15-02": "Alpes carniques de Nassfeld"
@@ -274,18 +301,19 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "I punti pericolosi si trovano sui pendii molto ripidi ombreggiati in quota.",
-      "comment": "Le valanghe possono a livello isolato distaccarsi per lo più con un forte sovraccarico. Ciò sui pendii ombreggiati molto ripidi al di sopra dei 1900 m circa. Qui le valanghe possono coinvolgere la neve vecchia debole e, a livello isolato raggiungere dimensioni medie."
+      "highlights": "Attenzione nelle conche, nei canaloni e dietro ai cambi di pendenza.",
+      "comment": "Nelle conche, nei canaloni e dietro ai cambi di pendenza, i deboli strati basali possono distaccarsi soprattutto con un forte sovraccarico. Ciò soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 1900 m circa. Inoltre anche nelle zone lontano dalle creste gli accumuli di neve ventata di più recente formazione possono facilmente temporaneamente subire un distacco. Ciò soprattutto al di sopra dei 1800 m circa. Le valanghe possono raggiungere dimensioni medie."
      },
      "snowpackStructure": {
-      "comment": "Gli accumuli di neve ventata meno recenti si sono legati piuttosto bene con la neve vecchia. Negli strati più profondi del manto nevoso si trovano strati fragili a cristalli sfaccettati, principalmente sui pendii ombreggiati al di sopra dei 1900 m circa.\n\nSoprattutto sui pendii molto ripidi esposti al sole come pure al di sotto dei 1900 m circa: Con il raffreddamento, si è formata una crosta superficiale."
+      "comment": "Il forte vento ha causato il trasporto della neve fresca e della neve vecchia. Gli accumuli di neve ventata di più recente formazione poggiano su strati soffici. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sotto gli accumuli di neve ventata meno recenti. Ciò soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 1900 m circa."
      },
      "tendency": [
       {
-       "highlights": "Punti pericolosi molto isolati si trovano sui pendii molto ripidi ombreggiati in quota."
+       "highlights": "Il pericolo di valanghe rimarrà invariato."
       }
      ],
      "regions": {
+      "AT-02-04-01": "Nockberge centrali",
       "AT-02-12-02": "Gruppo del Goldeck",
       "AT-02-11": "Alpi della Gailtal centrali",
       "AT-02-15-02": "Alpi carniche Nassfeld"
@@ -293,18 +321,19 @@
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "Es endrets perilhosi se tròben en pales fòrça arribentes ombrères en altitud.",
-      "comment": "Es lauegi pòden de manèra isolada desencadenar-se aumens per ua subrecarga fòrta. Açò se da enes pales ombrères fòrça arribentes per dessús des 1900 m aproximativament. En aguesti es lauegi pòden implicar eth mantèth de nhèu vielha feble e, de manèra isolada, arténher mida mejana."
+      "highlights": "Precaucion enes conques, canaus e ath darrèr de cambis abruptes de pendent.",
+      "comment": "En conques, canaus e ath darrèr de cambis abruptes de pendent, es coches febles apròp deth tèrra pòden desencadenar-se especiaument damb subrecargues fòrtes. Açò se da especiaument enes pales orientades a oèst, nòrd e èst per dessús des 1900 m aproximativament. Ath delà tanben enes zònes luenh des crestes es plaques de vent mès recentes pòden temporaument desencadenar-se damb facilitat. Açò se da especiaument per dessús des 1800 m aproximativament. Es lauegi pòden arténher mides mejanes."
      },
      "snowpackStructure": {
-      "comment": "Es acumulacions de nhèu ventada mens recentes s'an estacat fòrça ben damb era nhèu vielha. Enes coches mès pregones deth mantèth de nhèu se tròben coches febles de cristalhs angulosi, principaument enes pales ombrères per dessús des 1900 m aproximativament.\n\nSustot enes pales fòrça arribentes soleienques e tanben per dejós des 1900 m aproximativament: Damb eth heiredament, s'a format ua crosta superficiau."
+      "comment": "Eth vent fòrt a transportat era nhèu recenta e era nhèu vielha. Es plaques de vent mès recentes repòsen ath dessús de coches trendes. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità dejós mès antigues acumulacions de nhèu ventada. Açò se da especiaument enes pales orientades a oèst, nòrd e èst per dessús des 1900 m aproximativament."
      },
      "tendency": [
       {
-       "highlights": "Es endrets perilhosi fòrça isoladi se tròben en pales fòrça arribentes ombrères en altitud."
+       "highlights": "Eth perilh de lauegi demorarà invariable."
       }
      ],
      "regions": {
+      "AT-02-04-01": "Nockberge central",
       "AT-02-12-02": "Grup de Goldeck",
       "AT-02-11": "Alps centrals de Gailtal",
       "AT-02-15-02": "Alps càrnics de Nassfeld"
@@ -312,18 +341,19 @@
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "Nevarna mesta so na zelo strmih osojnih pobočjih v visokih legah.",
-      "comment": "Snežni plazovi se lahko posamično se lahko sprožijo večinoma z veliko obremenitvijo.. To na zelo strmih osojnih pobočjih nad približno 1900 m. Tukaj plazovi lahko sprožiti v šibkih starem snegu in posamično dosežejo srednjo velikost."
+      "highlights": "Previdnost v grapah, žlebovih in za prelomi terena.",
+      "comment": "Šibke plasti v prizemnih plasteh lahko sprožimo predvsem ob veliki dodatni obremenitvi v grapah in žlebovih ter za prelomi terena. To predvsem na zahodnih, severnih in vzhodnih pobočjih nad približno 1900 m. Poleg tega so svežih snežni zameti tudi v predelih, oddaljenih od grebenov lahko sprožljivi prehodno. To predvsem nad približno 1800 m. Plazovi se lahko dosežejo srednjo velikost."
      },
      "snowpackStructure": {
-      "comment": "Nekoliko starejši snežni zameti so se precej dobro povezali s staro snežno odejo. Oglato preoblikovane šibke plasti so globlje v snežne odeje, predvsem na osojnih pobočjih nad približno 1900 m.\n\nPredvsem zelo strme prisojna pobočja kot tudi pod približno 1900 m: Z ohladitvi na površini se je oblikovala skorja."
+      "comment": "Močan veter je prenašal nov in star sneg. Napihan sneg svežih snežni zameti ležijo na mehkih plasteh. Pod starejših snežnimi zameti vsebuje stara snežna odeja v prizemnih plasteh mehke plasti iz čašastih kristalov. To predvsem na zahodnih, severnih in vzhodnih pobočjih nad približno 1900 m."
      },
      "tendency": [
       {
-       "highlights": "Zelo posamična nevarna mesta so na zelo strmih osojnih pobočjih v visokih legah."
+       "highlights": "Nevarnost plazov ostaja nespremenjena."
       }
      ],
      "regions": {
+      "AT-02-04-01": "Nockberge Central",
       "AT-02-12-02": "Goldeck Group",
       "AT-02-11": "Osrednje Ziljske Alpe",
       "AT-02-15-02": "Karnijske Alpe - Mokrine"

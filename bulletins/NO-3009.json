@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "NO-3009",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,72 @@
    }
   },
   {
-   "bulletinID": "nve-475432",
-   "publicationTime": "2026-12-27T14:28:29Z",
+   "bulletinID": "nve-475484",
+   "publicationTime": "2026-12-28T14:28:27Z",
    "validTime": {
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Lokalt ustabile forhold. Det kan være lett å løse ut skred i ferske fokksnøen.",
+   "highlights": "Kraftig vind og nysnø de siste dagene har gitt økt skredfare, særlig høyt til fjells. Skred kan være lett å løse ut i den ferske fokksnøen.",
+   "regions": [
+    {
+     "regionID": "NO-3009",
+     "name": "Nord-Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Skredfaren er størst i høytliggende leområder, der kraftig vind fra sørvest og stort snøfall mandag har bygget opp ustabile fokksnøflak. Skred vil være lette å løse ut.\n\nMilde temperaturer gjør at den ferske fokksnøen stabiliseres raskt, og snøskredfaren er størst tidlig på dagen. Enkelte steder kan nysnø legge seg over de ferske fokksnøflakene, og fokksnøen kan dermed være vanseklig å se.\n\nDet ventes mest snø i ytre strøk."
+   },
+   "snowpackStructure": {
+    "comment": "Mye nedbør siste døgn og kraftig vind fra sørvest gir fersk fokksnø over mildværsgrensa på ca. 200 moh.\n\nDen ferske snøen legger seg på et eldre snødekket bestående av litt løssnø i skogen noen plasser, og mer vindpreget overflate over skoggrensen.\n\nI kystnære strøk er det lite snø i lavlandet.\n\nNede i snødekket er det observert kantkorn rundt eldre mildværsskare og ved bakken. Det er ikke observert skredaktivitet på disse lagene, men faretegn som drønn på fredag tyder på at det kan påvirkes av skiløpere enkelte steder."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. A skier may easily trigger avalanches in the fresh wind slabs.",
+     "avalancheActivity": {
+      "comment": "Skredfaren er størst i høytliggende leområder, der kraftig vind fra sørvest og stort snøfall mandag har bygget opp ustabile fokksnøflak. Skred vil være lette å løse ut.\n\nMilde temperaturer gjør at den ferske fokksnøen stabiliseres raskt, og snøskredfaren er størst tidlig på dagen. Enkelte steder kan nysnø legge seg over de ferske fokksnøflakene, og fokksnøen kan dermed være vanseklig å se.\n\nDet ventes mest snø i ytre strøk."
+     },
+     "snowpackStructure": {
+      "comment": "Mye nedbør siste døgn og kraftig vind fra sørvest gir fersk fokksnø over mildværsgrensa på ca. 200 moh.\n\nDen ferske snøen legger seg på et eldre snødekket bestående av litt løssnø i skogen noen plasser, og mer vindpreget overflate over skoggrensen.\n\nI kystnære strøk er det lite snø i lavlandet.\n\nNede i snødekket er det observert kantkorn rundt eldre mildværsskare og ved bakken. Det er ikke observert skredaktivitet på disse lagene, men faretegn som drønn på fredag tyder på at det kan påvirkes av skiløpere enkelte steder."
+     },
+     "regions": {
+      "NO-3009": "Nord-Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475590",
+   "publicationTime": "2026-12-28T14:28:27Z",
+   "validTime": {
+    "startTime": "2026-12-29T23:00:00Z",
+    "endTime": "2026-12-30T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fokksnø. Skred er lettest å løse ut skred der fokksnøflaket er tynt eller mykt.",
    "regions": [
     {
      "regionID": "NO-3009",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Locally unstable conditions. A skier may easily trigger avalanches in the fresh wind slabs.",
+     "highlights": "Be cautious in terrain where wind-blown snow has accumulated. Avalanches are easiest to trigger where the wind slab is thin or soft.",
      "regions": {
       "NO-3009": "Nord-Troms"
      }

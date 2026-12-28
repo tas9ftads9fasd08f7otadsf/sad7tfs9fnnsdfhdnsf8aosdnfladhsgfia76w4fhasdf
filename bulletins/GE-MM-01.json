@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T02:09:52Z",
+ "generatedAt": "2026-12-28T22:23:58Z",
  "region": "GE-MM-01",
  "languages": [
   "en"
@@ -35,12 +35,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "c4d5e042-c9ae-51bb-be54-2402c452831a",
+   "bulletinID": "16338294-abbb-516e-aa33-635b0f20dd16",
    "lang": "en",
-   "publicationTime": "2026-12-25T18:52:08Z",
+   "publicationTime": "2026-12-28T20:02:29Z",
    "validTime": {
-    "startTime": "2026-12-25T18:52:08Z",
-    "endTime": "2026-12-28T14:00:00Z"
+    "startTime": "2026-12-28T20:02:29Z",
+    "endTime": "2026-12-30T14:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -75,63 +75,29 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wet_snow",
-     "aspects": [
-      "SE",
-      "S",
-      "SW",
-      "W"
-     ],
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 1,
-     "comment": "In the following days air temperatures in the afternoon are about to stay above 0C at the resort level.\nCurrent cloud cover can make it worse as it might create a greenhouse effect.\nAlso keep in mind that we have faceted snow at the base of the snowpack that might collapse under a load of a wet loose avalanche and cause a bigger avalanche.",
-     "customData": {
-      "avalancheGeorgia": {
-       "bands": [
-        "highAlpine",
-        "alpine"
-       ],
-       "priority": 0,
-       "problemType": "looseWet",
-       "confidence": "moderate",
-       "trend": "deteriorating"
-      }
-     }
-    },
-    {
-     "problemType": "wet_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW",
       "W",
       "NW"
      ],
      "elevation": {
-      "upperBound": "2000"
+      "lowerBound": "2600"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "some",
      "avalancheSize": 1,
-     "comment": "In the following days air temperatures in the afternoon are about to stay above 0C at the resort level.\nCurrent cloud cover can make it worse as it might create a greenhouse effect.\nAlso keep in mind that we have faceted snow at the base of the snowpack that might collapse under a load of a wet loose avalanche and cause a bigger avalanche.",
+     "comment": "On Monday afternoon and evening up to 15cm is likely to have accumulated in the high alpine, with mostly SE winds. Small soft slabs may be easy to trigger in lee areas where snow was deposited around ridgetops.",
      "customData": {
       "avalancheGeorgia": {
        "bands": [
-        "subAlpine"
+        "highAlpine"
        ],
        "priority": 0,
-       "problemType": "looseWet",
+       "problemType": "windSlab",
        "confidence": "moderate",
-       "trend": "deteriorating"
+       "trend": "improving"
       }
      }
     },
@@ -148,10 +114,10 @@
       "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "fair",
      "frequency": "some",
      "avalancheSize": 2,
-     "comment": "Our findings indicate that weak faceted layer is sitting at the bottom of the snowpack on shaded aspects in the high alpine and is likely to be there in the alpine as well.\nWith snowpack being more than 1 m. above this layer it is less likely to be triggered by a single rider, but in some areas with a shallower snowpack a load of a single rider can cause the collapse of this layer and a subsequent avalanche.\nSuch full profile (although natural) avalanches were spotted recently.\nStay further away from rocks above the snow surface as these might indicate shallower areas of the snowpack.",
+     "comment": "Our findings indicate that some weak facet layers are developing near the base of the snowpack, on shaded aspects in the high alpine (and likely in the alpine as well).\nIn areas where the snowpack is more than 1 m. this layer is less likely to be triggered by a single rider, but in some areas with a shallower snowpack a load of a single rider could cause the collapse of this layer and a subsequent avalanche.\nTwo full profile avalanches involving the facet layer(s) were spotted recently.\n\nStay further away from rocks above the snow surface as these might indicate shallower areas of the snowpack where the problem might be easier to trigger.",
      "customData": {
       "avalancheGeorgia": {
        "bands": [
@@ -160,28 +126,28 @@
        ],
        "priority": 1,
        "problemType": "persistentSlab",
-       "confidence": "low",
-       "trend": "noChange"
+       "confidence": "moderate",
+       "trend": "deteriorating"
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Danger rating stays at the same level,\nHowever, as the air temps will remain above 0C during the day time we have additional danger to keep an eye out - wet loose avalanches on steeper slopes in the afternoon.\n\nWe encourage you to use our new feature and submit observations - more information we have, the more precise our forecast will be!"
+    "comment": "A little new snow plus some moderate E and SE winds creates a danger of small wind slabs in the high alpine. A weakness is developing near ground in certain places. Test and dig before you drop.\n\nWe encourage you to use our new feature and submit observations - more information we have, the more precise our forecast will be!"
    },
    "snowpackStructure": {
-    "comment": "Snowpack depth ranges from 50 cm in the Alpine to around 180 cm in the High alpine with much less in the Sub Alpine.\nMost of the snowpack is quite uniform (with hardness ranging from 4F to P with hardness gradually changing between layers)\nRecent snowpits in the high alpine indicate that at the very bottom of the snowpack sits a weak (although thin) faceted layer."
+    "comment": "Snowpack depth ranges from 50 cm in the Alpine to around 180 cm in places in the High alpine, with much less in the Sub Alpine.\nMost of the snowpack is quite uniform (with hardness ranging from 4F to P with hardness gradually changing between layers)\nRecent snowpits in the high alpine indicate that near the bottom of the snowpack are a couple of weak facet layers - failing on some snow tests. With a thin snowpack, these are likely to be weakening further."
    },
    "travelAdvisory": {
-    "comment": "Flat light\nRocks"
+    "comment": "Flat light\nRocks under a thin layer of snow"
    },
    "weatherForecast": {
-    "comment": "Warm with air temps as high as 4C on Saturday afternoon at the resort level. Slowly dropping to 0C mid-day through Monday.\nSlightly below 0C after the sunset.\nLight S winds throughout the forecast period with Moderate WSW winds on Friday night.\nLow cloud cover."
+    "comment": "Tuesday and Wednesday are a mix of sun and cloud, light W and NW winds, Freezing level 1700m Tuesday lowering to 1200m by Wednesday evening."
    },
    "customData": {
     "avalancheGeorgia": {
      "expired": false,
-     "forecastId": 242
+     "forecastId": 243
     },
     "RIKI": {
      "sourceID": "ge-avalanche-georgia"
