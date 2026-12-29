@@ -1331,7 +1331,6 @@ class ResumeTests(unittest.TestCase):
             ("no list", '{"passed": "lint"}', "abc", ([], "no run before")),
             ("other flags", '{"head": "abc", "flags": ["--basic"], "passed": ["lint"]}', "abc", ([], "other flags")),
             ("same commit", '{"head": "abc", "flags": [], "passed": ["lint"]}', "abc", (["lint"], "")),
-            ("other commit", '{"head": "abc1234", "flags": [], "passed": ["lint"]}', "def", (["lint"], "abc1234")),
             ("empty", '{"head": "abc", "flags": [], "passed": []}', "abc", ([], "")),
         ]
         for name, text, head, (passed, why) in cases:
@@ -1342,12 +1341,70 @@ class ResumeTests(unittest.TestCase):
                     os.makedirs(os.path.dirname(core.PROGRESS), exist_ok=True)
                     with open(core.PROGRESS, "w") as file:
                         file.write(text)
-                got, said = core.resumable(head, [])
-                self.assertEqual(got, passed)
+                got, before, moved, said = core.resumable(head, [])
+                self.assertEqual((got, before, moved), (passed, [], []))
                 if why:
                     self.assertIn(why, said)
                 else:
                     self.assertEqual(said, "")
+
+    def on_another_commit(self, changed, status=0, head="abc1234"):
+        """What a run resumes once `changed` differs from the commit its `lint` and builds passed on."""
+        os.makedirs(os.path.dirname(core.PROGRESS), exist_ok=True)
+        with open(core.PROGRESS, "w") as file:
+            json.dump({"head": head, "flags": [], "passed": ["debug build", "docs tool", "lint"]}, file)
+        with mock.patch.object(core, "run", lambda *_a, **_kw: (status, "".join(f"{path}\0" for path in changed))):
+            return core.resumable("def5678", [])
+
+    # 172 app-ios #66: its unit tests ran on the build from before the fix they were to prove
+    def test_172_a_build_runs_again_once_a_file_it_covers_changed(self):
+        resumed, before, moved, why = self.on_another_commit(["AppTests/BenchTests.swift"])
+        self.assertIn("abc1234", why)
+        built = ("App/*", "AppTests/*")
+        checks = [
+            core.Check("debug build", ["build"], covers=built, part="build"),
+            core.Check("unit tests", ["unit"], covers=built, part="unit"),
+            core.Check("docs tool", ["docs"], covers=("tools/*",)),
+        ]
+        ran = []
+        with mock.patch.object(core, "run", lambda command, **_kw: ran.append(command[0]) or (0, "")):
+            report = core.Report(resumed=resumed, passed_before=before, moved=moved)
+            core.run_checks(report, ["AppTests/BenchTests.swift", "tools/a.py"], checks)
+        self.assertEqual((ran, report.skipped), (["build", "unit"], ["docs tool"]))
+
+    def test_172_a_check_that_does_not_say_what_it_covers_runs_again(self):
+        resumed, before, moved, _ = self.on_another_commit(["a.swift"])
+        report = core.Report(resumed=resumed, passed_before=before, moved=moved)
+        self.assertFalse(report.done("lint"))
+        self.assertFalse(report.done("lint", core.Check("lint", ["lint"])))
+        self.assertFalse(report.done("never passed", core.Check("never passed", ["x"], covers=("b/*",))))
+
+    def test_172_docs_and_an_empty_commit_undo_nothing(self):
+        for changed in ([], ["README.md"]):
+            with self.subTest(changed):
+                resumed, before, moved, _ = self.on_another_commit(changed)
+                report = core.Report(resumed=resumed, passed_before=before, moved=moved)
+                self.assertTrue(report.done("lint", core.Check("lint", ["lint"])))
+
+    def test_172_where_the_change_is_unknown_or_ready_itself_every_check_runs(self):
+        cases = [
+            ("a commit that is gone", self.on_another_commit([], status=128)),
+            ("ready changed", self.on_another_commit(["a.py", "tools/ready/custom/checks.py"])),
+            ("no commit", self.on_another_commit([], head=None)),
+            ("no commit's name", self.on_another_commit([], head="--output=x")),
+        ]
+        for name, (resumed, before, moved, why) in cases:
+            with self.subTest(name):
+                self.assertEqual((resumed, before, moved), ([], [], []))
+                self.assertIn("every check runs", why)
+
+    # 172 a run that breaks on the new commit must not say the old one's checks passed on it
+    def test_172_what_was_not_reached_is_not_carried_to_the_new_commit(self):
+        resumed, before, moved, _ = self.on_another_commit(["a.swift"])
+        report = core.Report(resumed=resumed, passed_before=before, moved=moved, keep=core.progress_of("def5678", []))
+        report.done("docs tool", core.Check("docs tool", ["docs"], covers=("tools/*",)))
+        report.fail("debug build", ["broke"])
+        self.assertEqual(self.kept(), {"head": "def5678", "flags": [], "passed": ["docs tool"]})
 
     def test_4275_a_resumed_check_of_a_part_is_not_run(self):
         ran = []

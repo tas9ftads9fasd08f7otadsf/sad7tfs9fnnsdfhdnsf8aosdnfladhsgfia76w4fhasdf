@@ -142,8 +142,9 @@ run before the parts, so it costs seconds, not the minutes of a lint or build.
 - Each check is numbered as it ends, and a whole run keeps what passed in
   `.build/ready/progress.json` as it goes. `--resume` (with the same `--basic` or `--docs`) skips
   the checks of the parts that passed, so a broken or stopped run goes on from where it broke; the
-  branch's checks and the merges run again, being quick and changed by a fix. It warns when the
-  skipped checks passed on another commit.
+  branch's checks and the merges run again, being quick and changed by a fix. After a new commit
+  it skips only a check that covers none of the paths changed since; one that does not say what it
+  covers runs again, and all do once `tools/ready/` changed.
 - Ends `Ready.`: mark the PR ready with `--mark`, labelled `done-full`, without waiting for CI.
 - `--basic` runs all but what needs a simulator (in rikimaps it builds Debug on from the last
   build, leaving Release to the full run). Ending `Basic ready.`, its `--mark` marks the PR ready
