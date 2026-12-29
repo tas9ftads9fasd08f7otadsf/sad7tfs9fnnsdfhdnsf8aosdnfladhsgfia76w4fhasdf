@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "IT-32-TN-20",
  "languages": [
   "ca",
@@ -42,104 +42,140 @@
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "ca",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "a6f5d852-e132-4061-ba45-3b217438d133",
+   "bulletinID": "f2d30e2f-b575-4f59-a7f2-d22f387f65b4",
    "lang": "en",
-   "publicationTime": "2026-12-28T16:00:00Z",
+   "publicationTime": "2026-12-29T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T16:00:00Z",
-    "endTime": "2026-12-29T16:00:00Z"
+    "startTime": "2026-12-29T16:00:00Z",
+    "endTime": "2026-12-30T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
-    {
-     "regionID": "IT-32-TN-01",
-     "name": "Adamello - Presanella"
-    },
     {
      "regionID": "IT-32-TN-02",
      "name": "Southern Adamello"
     },
     {
-     "regionID": "IT-32-TN-04",
-     "name": "Northern Brenta - Peller"
+     "regionID": "IT-32-TN-03",
+     "name": "Bondone and Stivo"
     },
     {
      "regionID": "IT-32-TN-05",
      "name": "Southern Brenta"
     },
     {
+     "regionID": "IT-32-TN-06",
+     "name": "Folgaria - Lavarone"
+    },
+    {
      "regionID": "IT-32-TN-07",
      "name": "Northern Lagorai"
+    },
+    {
+     "regionID": "IT-32-TN-08",
+     "name": "Southern Lagorai"
+    },
+    {
+     "regionID": "IT-32-TN-09",
+     "name": "Latemar"
+    },
+    {
+     "regionID": "IT-32-TN-10",
+     "name": "Marzola - Valsugana"
+    },
+    {
+     "regionID": "IT-32-TN-11",
+     "name": "Paganella"
+    },
+    {
+     "regionID": "IT-32-TN-12",
+     "name": "Prealps"
     },
     {
      "regionID": "IT-32-TN-13",
      "name": "Primiero - Pale di S. Martino"
     },
     {
+     "regionID": "IT-32-TN-14",
+     "name": "Vallarsa"
+    },
+    {
+     "regionID": "IT-32-TN-15",
+     "name": "Cembra Valley"
+    },
+    {
      "regionID": "IT-32-TN-16",
      "name": "Fassa Valley"
     },
     {
-     "regionID": "IT-32-TN-19",
-     "name": "Sole, Pejo and Rabbi"
+     "regionID": "IT-32-TN-17",
+     "name": "Western Nonsberg Alps"
+    },
+    {
+     "regionID": "IT-32-TN-18",
+     "name": "Ledro Valley"
     },
     {
      "regionID": "IT-32-TN-20",
      "name": "Maddalene"
+    },
+    {
+     "regionID": "IT-32-TN-21",
+     "name": "Pine' - Mocheni Valley"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "low",
      "elevation": {
       "upperBound": "treeline"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "treeline"
      },
@@ -150,23 +186,23 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "W",
       "E",
-      "S",
-      "NW",
-      "SW",
-      "SE",
       "NE",
-      "N"
+      "S",
+      "SW",
+      "W",
+      "N",
+      "NW",
+      "SE"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 3,
-     "dangerRatingValue": "considerable",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -176,11 +212,11 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "W",
       "E",
-      "NW",
       "NE",
-      "N"
+      "W",
+      "N",
+      "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -188,8 +224,8 @@
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "some",
-     "avalancheSize": 3,
-     "dangerRatingValue": "considerable",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -199,30 +235,27 @@
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-29T16:00:00Z",
-      "endTime": "2026-12-30T16:00:00Z"
+      "startTime": "2026-12-30T16:00:00Z",
+      "endTime": "2026-12-31T16:00:00Z"
      },
-     "highlights": "The avalanche danger will decrease gradually."
+     "highlights": "The weather conditions will foster a slight rise in the avalanche danger above the tree line."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Wind slabs and weakly bonded old snow represent the main danger. Off-piste activities call for meticulous route selection.",
-    "comment": "The wind slabs must be evaluated with care and prudence in all aspects above the tree line. The avalanche prone locations are quite prevalent. Such avalanche prone locations are to be found in particular in gullies and bowls, and behind abrupt changes in the terrain.\nWeak layers in the old snowpack are treacherous. Transitions into gullies and bowls where weaknesses exist in the old snowpack are especially critical. Avalanches can additionally to some extent be released in deeper layers, even by small loads in isolated cases. Remotely triggered avalanches are possible. Avalanches can in isolated cases reach quite a large size.\nWhumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger."
+    "highlights": "Wind slabs and weakly bonded old snow require caution.",
+    "comment": "The wind slabs remain in some cases prone to triggering on very steep shady slopes at high altitudes and in high Alpine regions.\nThe avalanche prone locations are to be found in particular in gullies and bowls, and behind abrupt changes in the terrain and in places that are protected from the wind.\nAvalanches can in isolated cases be released, mostly by large loads and reach medium size."
    },
    "snowpackStructure": {
-    "comment": "Towards its base, the snowpack is faceted and weak. Weak layers exist in the old snowpack in particular on shady slopes.\nThe wind slabs remain for the foreseeable future prone to triggering in particular on steep shady slopes above the tree line.\n\nThe snowpack will be moist in particular on sunny slopes."
+    "comment": "The wind slabs remain for the foreseeable future prone to triggering in particular on steep shady slopes at high altitudes and in high Alpine regions.\nTowards its base, the snowpack is faceted. Weak layers exist in the old snowpack in particular on shady slopes."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-29"
+     "mainDate": "2026-12-30"
     },
     "LWD_Tyrol": {
-     "dangerPatterns": [
-      "DP6",
-      "DP1"
-     ]
+     "dangerPatterns": []
     },
     "RIKI": {
      "sourceID": "avalanche-report"
@@ -237,127 +270,172 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Neu ventada i capes febles persistents són la principal font de perill. Les activitats forapista requereixen una elecció atenta de l'itinerari.",
-      "comment": "Les plaques de vent han de ser avaluades amb cautela en totes les orientacions per sobre del límit del bosc. Els indrets perillosos són força freqüents. Tals indrets perillosos es troben sobretot en cubetes, canals i darrere de canvis abruptes de pendent.\nLes capes febles a la neu vella són enganyoses. Són especialment crítics els indrets d’entrada a canals i cubetes, on al mantell de neu vella hi ha capes febles persistents. També, en algunes zones, les allaus poden desencadenar-se a les capes més profundes del mantell de neu de manera aïllada ja per sobrecàrregues febles. Són possibles desencadenaments a distància. Les allaus poden, de manera aïllada, atènyer mides força grans.\nEls \"whumpfs\" i les fissures que propaguen al passar són possibles senyals de perill"
+      "highlights": "Atenció a la neu ventada i les capes febles persistents.",
+      "comment": "Les plaques de vent romanen en part inestables en vessants obacs molt inclinats en cotes altes i a l'alta muntanya.\nEls indrets perillosos es troben en particular en cubetes, canals i darrere de canvis abruptes de pendent i també als indrets protegits del vent.\nLes allaus poden de manera aïllada ser desencadenades com a mínim per una sobrecàrrega forta i assolir mida mitjana."
      },
      "snowpackStructure": {
-      "comment": "La part inferior del mantell s'ha facetat i és feble. Al mantell de neu vella hi ha capes febles sobretot als vessants obacs.\nLes acumulacions de neu ventada romanen encara inestables sobretot en vessants obacs inclinats per sobre del límit del bosc.\n\nEl mantell de neu és humit sobretot als vessants assolellats."
+      "comment": "Les acumulacions de neu ventada romanen encara inestables sobretot en vessants obacs inclinats en cotes altes i a l'alta muntanya.\nLa part inferior del mantell s'ha facetat. Al mantell de neu vella hi ha capes febles sobretot als vessants obacs."
      },
      "tendency": [
       {
-       "highlights": "El perill d'allaus disminuirà progressivament."
+       "highlights": "Les condicions del temps afavoriran un lleuger augment del perill d'allaus per sobre del límit del bosc."
       }
      ],
      "regions": {
+      "IT-32-TN-09": "Latemar",
       "IT-32-TN-02": "Adamello Sud",
       "IT-32-TN-13": "Primiero - Pale di S. Martino",
-      "IT-32-TN-01": "Adamello - Presanella",
-      "IT-32-TN-04": "Brenta - Peller Nord",
-      "IT-32-TN-05": "Brenta Sud",
+      "IT-32-TN-12": "Prealps",
+      "IT-32-TN-15": "Vall de Cembra ",
+      "IT-32-TN-03": "Bondone i Stivo",
+      "IT-32-TN-14": "Vallarsa",
+      "IT-32-TN-06": "Folgaria - Lavarone",
+      "IT-32-TN-17": "Alps de Nonsberg Oest",
       "IT-32-TN-16": "Val di Fassa",
-      "IT-32-TN-19": "Sole, Pejo i Rabbi",
+      "IT-32-TN-05": "Brenta Sud",
+      "IT-32-TN-08": "Lagorai Sud",
+      "IT-32-TN-18": "Vall de Ledro ",
       "IT-32-TN-07": "Lagorai Nord",
-      "IT-32-TN-20": "Maddalene"
+      "IT-32-TN-20": "Maddalene",
+      "IT-32-TN-11": "Paganella",
+      "IT-32-TN-10": "Marzola - Valsugana",
+      "IT-32-TN-21": "Vall Pine' - Mocheni "
      }
     },
     "de": {
      "avalancheActivity": {
-      "highlights": "Triebschnee und schwacher Altschnee sind die Hauptgefahr. Abseits der Pisten braucht es eine überlegte Routenwahl.",
-      "comment": "Die Triebschneeansammlungen müssen an allen Expositionen oberhalb der Waldgrenze vorsichtig beurteilt werden. Die Gefahrenstellen sind recht häufig. Solche Gefahrenstellen liegen vor allem in Rinnen, Mulden und hinter Geländekanten.\nSchwachschichten im Altschnee sind heimtückisch. Besonders kritisch sind Einfahrten in Rinnen und Mulden, wo Schwachstellen im Altschnee vorhanden sind. Zudem können teilweise Lawinen vereinzelt schon mit geringer Belastung in tieferen Schichten ausgelöst werden. Fernauslösungen sind möglich. Lawinen können vereinzelt recht groß werden.\nWummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen."
+      "highlights": "Vorsicht vor Triebschnee und schwachem Altschnee.",
+      "comment": "Die Triebschneeansammlungen bleiben an sehr steilen Schattenhängen in hohen Lagen und im Hochgebirge teilweise störanfällig.\nDie Gefahrenstellen liegen v.a. in Rinnen, Mulden und hinter Geländekanten sowie in windgeschützten Lagen.\nLawinen können vereinzelt mit meist großer Belastung ausgelöst werden und mittlere Größe erreichen."
      },
      "snowpackStructure": {
-      "comment": "Der untere Teil der Schneedecke ist kantig aufgebaut und schwach. In der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden.\nDie Triebschneeansammlungen bleiben vor allem an steilen Schattenhängen oberhalb der Waldgrenze bis auf weiteres störanfällig.\n\nDie Schneedecke ist vor allem an Sonnenhängen feucht."
+      "comment": "Die Triebschneeansammlungen bleiben vor allem an steilen Schattenhängen in hohen Lagen und im Hochgebirge bis auf weiteres störanfällig.\nDer untere Teil der Schneedecke ist kantig aufgebaut. In der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden."
      },
      "tendency": [
       {
-       "highlights": "Die Lawinengefahr nimmt allmählich ab."
+       "highlights": "Die Wetterbedingungen begünstigen oberhalb der Waldgrenze eine leichte Zunahme der Lawinengefahr."
       }
      ],
      "regions": {
+      "IT-32-TN-09": "Latemar",
       "IT-32-TN-02": "Adamello Süd",
       "IT-32-TN-13": "Primiero - Pale di S. Martino",
-      "IT-32-TN-01": "Adamello - Presanella",
-      "IT-32-TN-04": "Brenta Nord - Peller",
-      "IT-32-TN-05": "Brenta Süd",
+      "IT-32-TN-12": "Prealpi",
+      "IT-32-TN-15": "Cimberntal",
+      "IT-32-TN-03": "Bondone und Stivo",
+      "IT-32-TN-14": "Vallarse",
+      "IT-32-TN-06": "Folgaria - Lavarone",
+      "IT-32-TN-17": "Nonsberger Alpen West",
       "IT-32-TN-16": "Fassatal",
-      "IT-32-TN-19": "Sole, Pejo und Rabbi",
+      "IT-32-TN-05": "Brenta Süd",
+      "IT-32-TN-08": "Lagorai Süd",
+      "IT-32-TN-18": "Ledrotal",
       "IT-32-TN-07": "Lagorai Nord",
-      "IT-32-TN-20": "Maddalene"
+      "IT-32-TN-20": "Maddalene",
+      "IT-32-TN-11": "Paganella",
+      "IT-32-TN-10": "Marzola - Valsugana",
+      "IT-32-TN-21": "Pine' - Fersental"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Nieve venteada y capas débiles persistentes son la principal fuente de peligro. Las actividades fuera pista requieren una elección atenta del itinerario.",
-      "comment": "Las placas de viento deben ser evaluadas con cautela en todas las orientaciones por encima del límite del bosque. Los lugares peligrosos son bastante frecuentes. Tales lugares peligrosos se encuentran sobre todo en cubetas, canales y detrás de los cambios abruptos de pendiente.\nLas capas débiles en la nieve antigua son engañosas. Son especialmente críticas las zonas de entrada a canales y cubetas, donde hay capas débiles persistentes en el manto de nieve antigua. En algunas zonas, los aludes pueden desencadenarse en las capas más profundas del manto de nieve de manera aislada ya por sobrecargas débiles. Son posibles desencadenamientos a distancia. Los aludes pueden, de manera aislada, alcanzar tamaños bastante grandes.\nLos \"whumpfs\" y las fisuras que propagan al pasar son posibles señales de peligro"
+      "highlights": "Atención a la nieve venteada y las capas débiles persistentes.",
+      "comment": "Las placas de viento permanecen en parte inestables en laderas umbrías muy inclinadas en cotas altas y alta montaña.\nLos lugares peligrosos se encuentran en particular en cubetas, canales y detrás de los cambios abruptos de pendiente y en los lugares protegidos del viento.\nLos aludes pueden de manera aislada ser desencadenadas como mínimo por una sobrecarga fuerte y alcanzar un tamaño mediano."
      },
      "snowpackStructure": {
-      "comment": "La parte inferior del manto se ha facetado y es débil. En el manto de nieve antigua hay capas débiles sobre todo en las laderas umbrías.\nLas acumulaciones de nieve venteada permanecen aún inestables sobre todo en laderas umbrías inclinadas por encima del límite del bosque.\n\nEl manto de nieve es húmedo sobre todo en las laderas solanas."
+      "comment": "Las acumulaciones de nieve venteada permanecen aún inestables sobre todo en laderas umbrías inclinadas en cotas altas y alta montaña.\nLa parte inferior del manto se ha facetado. En el manto de nieve antigua hay capas débiles sobre todo en las laderas umbrías."
      },
      "tendency": [
       {
-       "highlights": "El peligro de aludes disminuirá progresivamente."
+       "highlights": "Las condiciones del tiempo favorecerán un ligero aumento del peligro de aludes por encima del límite del bosque."
       }
      ],
      "regions": {
+      "IT-32-TN-09": "Latemar",
       "IT-32-TN-02": "Adamello Sur",
       "IT-32-TN-13": "Primiero - Pale di S. Martino",
-      "IT-32-TN-01": "Adamello - Presanella",
-      "IT-32-TN-04": "Brenta Norte - Peller",
-      "IT-32-TN-05": "Brenta Sur",
+      "IT-32-TN-12": "Prealpes",
+      "IT-32-TN-15": "Valle de Cembra",
+      "IT-32-TN-03": "Bondone y Stivo",
+      "IT-32-TN-14": "Vallarsa",
+      "IT-32-TN-06": "Folgaria - Laverone",
+      "IT-32-TN-17": "Alpes de Nonsberg Oeste",
       "IT-32-TN-16": "Valle de Fassa",
-      "IT-32-TN-19": "Sole, Pejo y Rabbi",
+      "IT-32-TN-05": "Brenta Sur",
+      "IT-32-TN-08": "Lagorai Sur",
+      "IT-32-TN-18": "Valle de Ledro",
       "IT-32-TN-07": "Lagorai Norte",
-      "IT-32-TN-20": "Maddalene"
+      "IT-32-TN-20": "Maddalene",
+      "IT-32-TN-11": "Paganella",
+      "IT-32-TN-10": "Marzola - Valsugana",
+      "IT-32-TN-21": "Pine' - Valle de Mocheni"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige soufflée et neige ancienne fragile constituant le danger principal. En dehors des pistes, il faut un choix réfléchi des itinéraires.",
-      "comment": "Les accumulations de neige soufflée doivent être évaluées avec précaution à toutes les expositions au-dessus de la limite de la forêt. Les endroits dangereux sont assez fréquents. De tels endroits dangereux se situent surtout dans les combes, couloirs et derrière les ruptures de terrain.\nDes couches fragiles dans la neige ancienne sont traîtres. Ce sont les transitions vers les combes et couloirs où des endroits fragiles sont présents dans la neige ancienne qui sont particulièrement critiques. Des avalanches peuvent parfois aussi être déclenchées déjà de manière isolée avec une surcharge faible dans les couches plus profondes du manteau neigeux. Des déclenchements à distance sont possibles. Des avalanches peuvent de manière isolée atteindre une taille assez importante.\nDes bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger."
+      "highlights": "Attention à la neige soufflée et neige ancienne fragile.",
+      "comment": "Les accumulations de neige soufflée restent parfois fragiles sur les pentes très raides à l'ombre à haute altitude et en haute montagne.\nLes endroits dangereux se situent surtout dans les combes, couloirs et derrière les ruptures de terrain ainsi qu'aux endroits protégés du vent.\nDes avalanches peuvent de manière isolée être déclenchées avec en général une surcharge importante et atteindre une taille moyenne."
      },
      "snowpackStructure": {
-      "comment": "La partie inférieure du manteau neigeux a subi une métamorphose constructive à grains anguleux et est fragile. Dans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre.\nLes accumulations de neige soufflée restent pour l'instant fragiles surtout sur les pentes raides à l'ombre au-dessus de la limite de la forêt.\n\nSurtout sur les pentes au soleil le manteau neigeux est humide."
+      "comment": "Les accumulations de neige soufflée restent pour l'instant fragiles surtout sur les pentes raides à l'ombre à haute altitude et en haute montagne.\nLa partie inférieure du manteau neigeux a subi une métamorphose constructive à grains anguleux. Dans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre."
      },
      "tendency": [
       {
-       "highlights": "Le danger d'avalanches diminue progressivement."
+       "highlights": "Les conditions météorologiques favorisent une légère augmentation du danger d'avalanches au-dessus de la limite de la forêt."
       }
      ],
      "regions": {
+      "IT-32-TN-09": "Latemar",
       "IT-32-TN-02": "Adamello du sud",
       "IT-32-TN-13": "Primiero - Pale di S. Martino",
-      "IT-32-TN-01": "Adamello - Presanella",
-      "IT-32-TN-04": "Brenta du nord - Peller",
-      "IT-32-TN-05": "Brenta du sud",
+      "IT-32-TN-12": "Préalpes",
+      "IT-32-TN-15": "Vallée de Cembra",
+      "IT-32-TN-03": "Bondone and Stivo",
+      "IT-32-TN-14": "Vallarsa",
+      "IT-32-TN-06": "Folgaria - Laverone",
+      "IT-32-TN-17": "Alpes occidentales du Nonsberg",
       "IT-32-TN-16": "Vallée de Fassa",
-      "IT-32-TN-19": "Sole, Pejo et Rabbi",
+      "IT-32-TN-05": "Brenta du sud",
+      "IT-32-TN-08": "Lagorai du sud",
+      "IT-32-TN-18": "Vallée de Ledro",
       "IT-32-TN-07": "Lagorai du nord",
-      "IT-32-TN-20": "Maddalene"
+      "IT-32-TN-20": "Maddalene",
+      "IT-32-TN-11": "Paganella",
+      "IT-32-TN-10": "Marzola - Valsugana",
+      "IT-32-TN-21": "Pine' - Vallée de Mocheni"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Neve ventata e neve vecchia con strati deboli persistenti sono la principale fonte di pericolo. Le attività fuoripista richiedono un'attenta scelta dell'itinerario.",
-      "comment": "Gli accumuli di neve ventata devono essere valutati con attenzione a tutte le esposizioni al di sopra del limite del bosco. I punti pericolosi sono piuttosto frequenti. Tali punti pericolosi si trovano soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza.\nGli strati deboli presenti nella neve vecchia sono insidiosi. Particolarmente critici sono i punti d'ingresso nelle conche e canaloni, dove nel manto di neve vecchia sono presenti strati deboli. Inoltre, in alcune zone le valanghe possono subire un distacco negli strati più profondi del manto nevoso a livello isolato già con un debole sovraccarico. Sono possibili distacchi a distanza. Le valanghe possono a livello isolato raggiungere dimensioni piuttosto grandi.\nI rumori di \"whum\" e la formazione di fessure quando si calpesta la coltre di neve sono possibili segnali di pericolo."
+      "highlights": "Attenzione alla neve ventata e alla neve vecchia con strati deboli persistenti.",
+      "comment": "Gli accumuli di neve ventata rimangono in parte instabili sui pendii molto ripidi ombreggiati ad alta quota e in alta montagna.\nI punti pericolosi si trovano soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza come pure nei punti riparati dal vento.\nLe valanghe possono a livello isolato distaccarsi per lo più con un forte sovraccarico e raggiungere dimensioni medie."
      },
      "snowpackStructure": {
-      "comment": "La parte basale del manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati ed è debole. Soprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nGli accumuli di neve ventata rimangono ancora instabili soprattutto sui pendii ripidi ombreggiati al di sopra del limite del bosco.\n\nIl manto nevoso è umido soprattutto sui pendii soleggiati."
+      "comment": "Gli accumuli di neve ventata rimangono ancora instabili soprattutto sui pendii ripidi ombreggiati ad alta quota e in alta montagna.\nLa parte basale del manto nevoso ha subito un metamorfismo costruttivo a cristalli sfaccettati. Soprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili."
      },
      "tendency": [
       {
-       "highlights": "Il pericolo di valanghe diminuirà progressivamente."
+       "highlights": "Le condizioni meteo favoriranno un leggero aumento del pericolo di valanghe al di sopra del limite del bosco."
       }
      ],
      "regions": {
+      "IT-32-TN-09": "Latemar",
       "IT-32-TN-02": "Adamello meridionale",
       "IT-32-TN-13": "Primiero - Pale di S. Martino",
-      "IT-32-TN-01": "Adamello - Presanella",
-      "IT-32-TN-04": "Brenta settentrionale - Peller",
-      "IT-32-TN-05": "Brenta meridionale",
+      "IT-32-TN-12": "Prealpi",
+      "IT-32-TN-15": "Valle di Cembra",
+      "IT-32-TN-03": "Bondone e Stivo",
+      "IT-32-TN-14": "Vallarsa",
+      "IT-32-TN-06": "Folgaria - Lavarone",
+      "IT-32-TN-17": "Alpi della Val di Non occidentali",
       "IT-32-TN-16": "Valle di Fassa",
-      "IT-32-TN-19": "Sole, Pejo e Rabbi",
+      "IT-32-TN-05": "Brenta meridionale",
+      "IT-32-TN-08": "Lagorai meridionale",
+      "IT-32-TN-18": "Valle di Ledro",
       "IT-32-TN-07": "Lagorai settentrionale",
-      "IT-32-TN-20": "Maddalene"
+      "IT-32-TN-20": "Maddalene",
+      "IT-32-TN-11": "Paganella",
+      "IT-32-TN-10": "Marzola - Valsugana",
+      "IT-32-TN-21": "Pine' - Valle dei Mocheni"
      }
     }
    }

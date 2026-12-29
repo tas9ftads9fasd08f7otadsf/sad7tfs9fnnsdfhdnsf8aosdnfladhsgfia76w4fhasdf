@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "NO-3029",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -105,14 +105,75 @@
    }
   },
   {
-   "bulletinID": "nve-475571",
-   "publicationTime": "2026-12-28T14:28:29Z",
+   "bulletinID": "nve-475651",
+   "publicationTime": "2026-12-29T14:37:49Z",
    "validTime": {
     "startTime": "2026-12-29T23:00:00Z",
     "endTime": "2026-12-30T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Ustabile fokksnøflak i leområder trenger tid på å stabilisere seg. Vedvarende svake lag kan påvirkes der snødekket er tynt.",
+   "highlights": "Ustabile fokksnøflak i leområder trenger tid på å stabilisere seg. Vedvarende svake lag kan påvirkes der snødekket er tynt og føre til enkelte store skred.",
+   "regions": [
+    {
+     "regionID": "NO-3029",
+     "name": "Indre Sogn"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det vil fortsatt være ustabile nysnø- og fokknsøflak som vil være lett for en skiløper å løse ut.\n\nØkt pålagring over vedvarende svakt lag siste dager, gjør også at det ventes å være lett å påvirke kantkornlaget og at enkelte store skred på dette laget heller ikke kan utelukkes.\n\nDet er en sammensatt og krevende situasjon. Vær særlig forsiktig i overgangen mellom tynt og tykt snødekke. Drønn og skytende sprekker i snødekket er tegn på at du kan påvirke vedvarende svake lag i forbindelse med skare eller ved bakken."
+   },
+   "snowpackStructure": {
+    "comment": "Det har kommet mye nysnø i fjellet siste dager. I skogen er det fortsatt mye terreng framme og tynt mange steder. Man må opp på ca 300- 600 moh for å finne sammenhengende skiføre, avhengig av hvor i regionen man befinner seg.\n\nDet finnes kantkornlag rundt et skarelag fra ca 1200 moh og oppover. Seneste tester fra søndag viser dårlig stabilitet med et jevnt og plant brudd som propagerer i dette laget."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Unstable wind slabs in lee areas need time to stabilize. Persistent weak layers may be triggered where the snowpack is shallow, potentially resulting in large avalanches.",
+     "avalancheActivity": {
+      "comment": "Det vil fortsatt være ustabile nysnø- og fokknsøflak som vil være lett for en skiløper å løse ut.\n\nØkt pålagring over vedvarende svakt lag siste dager, gjør også at det ventes å være lett å påvirke kantkornlaget og at enkelte store skred på dette laget heller ikke kan utelukkes.\n\nDet er en sammensatt og krevende situasjon. Vær særlig forsiktig i overgangen mellom tynt og tykt snødekke. Drønn og skytende sprekker i snødekket er tegn på at du kan påvirke vedvarende svake lag i forbindelse med skare eller ved bakken."
+     },
+     "snowpackStructure": {
+      "comment": "Det har kommet mye nysnø i fjellet siste dager. I skogen er det fortsatt mye terreng framme og tynt mange steder. Man må opp på ca 300- 600 moh for å finne sammenhengende skiføre, avhengig av hvor i regionen man befinner seg.\n\nDet finnes kantkornlag rundt et skarelag fra ca 1200 moh og oppover. Seneste tester fra søndag viser dårlig stabilitet med et jevnt og plant brudd som propagerer i dette laget."
+     },
+     "regions": {
+      "NO-3029": "Indre Sogn"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury a car or destroy a small house (size 3). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475719",
+   "publicationTime": "2026-12-29T14:37:49Z",
+   "validTime": {
+    "startTime": "2026-12-30T23:00:00Z",
+    "endTime": "2026-12-31T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vedvarende svake lag kan påvirkes der snødekket er tynt og føre til enkelte store skred i høyfellet. Fokksnøflak fra mandag og tirsdag kan fortsatt være mulig å påvirke enkelte steder.",
    "regions": [
     {
      "regionID": "NO-3029",
@@ -138,7 +199,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Unstable wind slabs in lee areas need time to stabilize. Persistent weak layers may be triggered where the snowpack is shallow.",
+     "highlights": "Persistent weak layers may be triggered where the snowpack is thin, potentially resulting in large avalanches in the high mountains. Wind slabs formed on Monday and Tuesday may still be possible to trigger.",
      "regions": {
       "NO-3029": "Indre Sogn"
      }

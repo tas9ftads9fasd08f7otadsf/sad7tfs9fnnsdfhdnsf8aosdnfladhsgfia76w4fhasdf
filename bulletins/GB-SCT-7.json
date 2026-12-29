@@ -1,0 +1,82 @@
+{
+ "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+ "version": 1,
+ "generatedAt": "2026-12-29T19:54:42Z",
+ "region": "GB-SCT-7",
+ "languages": [
+  "en"
+ ],
+ "sources": [
+  {
+   "id": "gb-sais",
+   "name": "SAIS",
+   "provider": "Scottish Avalanche Information Service",
+   "website": "https://www.sais.gov.uk",
+   "countries": [
+    "GB"
+   ],
+   "regions": [
+    "GB"
+   ],
+   "status": "ok",
+   "languages": [
+    "en"
+   ],
+   "documents": [
+    {
+     "language": "en",
+     "format": "sais-json",
+     "url": "https://www.sais.gov.uk/api?action=getForecast",
+     "status": "ok",
+     "bulletins": 6
+    }
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "bulletinID": "sais-13626",
+   "publicationTime": "2026-12-29T18:00:00Z",
+   "validTime": {
+    "startTime": "2026-12-29T18:00:00Z",
+    "endTime": "2026-12-30T18:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "GB-SCT-7",
+     "name": "Torridon"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Isolated areas of fresh windslab will develop during the period, notably where fresh snow accumulations reach significant depth. These will be generaly restricted to North, North-East and East aspects above 800m. Elsewhere, new snow accumulations will generally be lying on bare ground. The avalanche hazard will be Low"
+   },
+   "travelAdvisory": {
+    "comment": "Fresh snow expected overnight and during Wednesady, mainly lying on bare ground"
+   },
+   "weatherForecast": {
+    "comment": "Fresh snow above 200m with strong South-Westerly winds, slowly easing during the day."
+   },
+   "weatherReview": {
+    "comment": "Showers falling as snow above 700m, dying out during the afternoon."
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "Scottish Avalanche Information Service",
+     "website": "https://www.sais.gov.uk"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "gb-sais"
+    }
+   }
+  }
+ ]
+}

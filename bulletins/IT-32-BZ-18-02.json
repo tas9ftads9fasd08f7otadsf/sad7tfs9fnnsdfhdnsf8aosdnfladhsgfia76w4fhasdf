@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "IT-32-BZ-18-02",
  "languages": [
   "ca",
@@ -42,57 +42,73 @@
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     },
     {
      "language": "ca",
      "format": "caaml6-json",
      "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 10
+     "bulletins": 9
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "5a0cadf6-54e0-4742-993b-222eda744e79",
+   "bulletinID": "887018ba-7321-4e97-8ce1-743c6bef99a8",
    "lang": "en",
-   "publicationTime": "2026-12-28T16:00:00Z",
+   "publicationTime": "2026-12-29T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T16:00:00Z",
-    "endTime": "2026-12-29T16:00:00Z"
+    "startTime": "2026-12-29T16:00:00Z",
+    "endTime": "2026-12-30T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "IT-32-BZ-01-02",
+     "name": "Sesvenna Group South"
+    },
+    {
+     "regionID": "IT-32-BZ-02-02",
+     "name": "Planeil Mountains"
+    },
+    {
+     "regionID": "IT-32-BZ-06",
+     "name": "Saldurn-Mastaun Ridge"
+    },
+    {
+     "regionID": "IT-32-BZ-07-02",
+     "name": "Texel Mountains"
+    },
     {
      "regionID": "IT-32-BZ-08-01",
      "name": "Hirzer Range"
@@ -100,6 +116,14 @@
     {
      "regionID": "IT-32-BZ-08-02",
      "name": "Mount Saint Jakob Range"
+    },
+    {
+     "regionID": "IT-32-BZ-14",
+     "name": "Ortler Range"
+    },
+    {
+     "regionID": "IT-32-BZ-15",
+     "name": "Ulten Valley"
     },
     {
      "regionID": "IT-32-BZ-18-01",
@@ -138,11 +162,11 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "W",
       "E",
-      "NW",
       "NE",
-      "N"
+      "W",
+      "N",
+      "NW"
      ],
      "elevation": {
       "lowerBound": "2300"
@@ -161,14 +185,10 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "W",
       "E",
-      "S",
-      "NW",
-      "SW",
-      "SE",
       "NE",
-      "N"
+      "N",
+      "NW"
      ],
      "elevation": {
       "lowerBound": "2400"
@@ -189,31 +209,22 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-29T16:00:00Z",
-      "endTime": "2026-12-30T16:00:00Z"
+      "startTime": "2026-12-30T16:00:00Z",
+      "endTime": "2026-12-31T16:00:00Z"
      },
      "highlights": "The avalanche danger will persist."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Fresh wind slabs are to be evaluated critically. Weakly bonded old snow at higher altitudes.",
-    "comment": "Single winter sport participants can release avalanches in isolated cases. This applies in particular on steep west, north and east facing slopes above approximately 2200 m. Transitions from a shallow to a deep snowpack are unfavourable. Avalanches can in isolated cases penetrate deep layers and reach quite a large size. Remotely triggered avalanches are possible in isolated cases. Isolated whumpfing sounds can indicate the danger.\n\nAs a consequence of new snow and strong to storm force northwesterly winds, rather small wind slabs formed in particular above approximately 2000 m. Caution is to be exercised in particular adjacent to ridgelines."
+    "highlights": "Weakly bonded old snow at higher altitudes. Fresh wind slabs are to be evaluated critically.",
+    "comment": "Single winter sport participants can release avalanches in some places. This applies in particular on steep west, north and east facing slopes above approximately 2300 m. Transitions from a shallow to a deep snowpack are unfavourable. Avalanches can in isolated cases penetrate deep layers and reach quite a large size. Remotely triggered avalanches are possible in isolated cases. Isolated whumpfing sounds can indicate the danger.\n\nAs a consequence of new snow and strong to storm force northwesterly winds, rather small wind slabs formed in particular above approximately 2400 m. Caution is to be exercised in particular adjacent to ridgelines."
    },
    "snowpackStructure": {
-    "comment": "The hard wind slabs of the last few days are lying on the unfavourable surface of an old snowpack on steep west, north and east facing slopes above approximately 2000 m. Faceted weak layers exist in the old snowpack in particular here.\n\nIn particular very steep sunny slopes as well as below approximately 2000 m: As a consequence of falling temperatures a crust formed on the surface."
+    "comment": "The hard wind slabs of the last few days are lying on the unfavourable surface of an old snowpack on steep west, north and east facing slopes above approximately 2400 m. Faceted weak layers exist in the old snowpack in particular here.\n\nIn particular very steep sunny slopes as well as below approximately 2000 m: As a consequence of falling temperatures a crust formed on the surface."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-29",
-     "bulletinPhotos": [
-      {
-       "url": "https://avalanche.report/media_files/AT-07/8c93fd5a-6c4f-43d7-aceb-3c74179a67cc.webp",
-       "copyright": "foto-webcam.eu",
-       "date": "2026-12-27",
-       "microRegionId": "AT-07-29-02",
-       "locationName": "Dolomitenhütte"
-      }
-     ]
+     "mainDate": "2026-12-30"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -233,11 +244,11 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "El problema de neu ventada recent ha d'avaluar-se de manera crítica. Capes febles persistents en altitud.",
-      "comment": "Un sol practicant d'esports d'hivern pot de manera aïllada desencadenar allaus. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 2200 m aproximadament. Són desfavorables els indrets de pas de poca a molta neu,. Les allaus poden, de manera aïllada, implicar capes més profundes i atènyer mides força grans. De manera aïllada són possibles desencadenaments a distància. Els sons aïllats de \"whumpf\" són possibles senyals de perill\n\nAmb la neu recent i el vent del nord- oest de fort a molt fort , s'han format plaques de vent de mida més aviat petita sobretot per sobre dels 2000 m aproximadament. Precaució sobretot prop de les carenes."
+      "highlights": "Capes febles persistents en altitud. El problema de neu ventada recent ha d'avaluar-se de manera crítica.",
+      "comment": "Un sol practicant d'esports d'hivern pot en alguns indrets desencadenar allaus. Això es dona especialment en vessants inclinats orientats a oest, nord i est per sobre dels 2300 m aproximadament. Són desfavorables els indrets de pas de poca a molta neu,. Les allaus poden, de manera aïllada, implicar capes més profundes i atènyer mides força grans. De manera aïllada són possibles desencadenaments a distància. Els sons aïllats de \"whumpf\" són possibles senyals de perill\n\nAmb la neu recent i el vent del nord- oest de fort a molt fort , s'han format plaques de vent de mida més aviat petita sobretot per sobre dels 2400 m aproximadament. Precaució sobretot prop de les carenes."
      },
      "snowpackStructure": {
-      "comment": "Les plaques de vent dures dels darrers dies descansen a sobre d'una superfície desfavorable del mantell de neu vella en vessants inclinats orientats a oest, nord i est per sobre dels 2000 m aproximadament. Al mantell de neu vella hi ha capes febles de cristalls facetats sobretot aquí.\n\nSobretot als vessants molt inclinats assolellats i també per sota dels 2000 m aproximadament: Amb el refredament, s'ha format una crosta superficial."
+      "comment": "Les plaques de vent dures dels darrers dies descansen a sobre d'una superfície desfavorable del mantell de neu vella en vessants inclinats orientats a oest, nord i est per sobre dels 2400 m aproximadament. Al mantell de neu vella hi ha capes febles de cristalls facetats sobretot aquí.\n\nSobretot als vessants molt inclinats assolellats i també per sota dels 2000 m aproximadament: Amb el refredament, s'ha format una crosta superficial."
      },
      "tendency": [
       {
@@ -248,18 +259,24 @@
       "IT-32-BZ-19": "Prags Dolomites",
       "IT-32-BZ-08-01": "Serra de Hirzer",
       "IT-32-BZ-08-02": "Serra de Mount Saint Jakob",
+      "IT-32-BZ-07-02": "Texel Mountains",
       "IT-32-BZ-18-02": "Gröden Dolomites",
       "IT-32-BZ-18-01": "Muntanyes de Lüsner",
-      "IT-32-BZ-20": "Sexten Dolomites"
+      "IT-32-BZ-20": "Sexten Dolomites",
+      "IT-32-BZ-14": "Serralada d'Ortler",
+      "IT-32-BZ-01-02": "Grup del Sesvenna meridional",
+      "IT-32-BZ-15": "Vall d'Ulten",
+      "IT-32-BZ-02-02": "Muntanyes de Planeil",
+      "IT-32-BZ-06": "Carena Saldurn-Mastaun "
      }
     },
     "de": {
      "avalancheActivity": {
-      "highlights": "Frischen Triebschnee kritisch beurteilen. Schwacher Altschnee in der Höhe.",
-      "comment": "Einzelne Wintersportler können vereinzelt Lawinen auslösen. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 2200 m. Ungünstig sind Übergänge von wenig zu viel Schnee. Lawinen können vereinzelt in tiefe Schichten durchreißen und recht groß werden. Fernauslösungen sind vereinzelt möglich. Einzelne Wummgeräusche können auf die Gefahr hinweisen.\n\nMit Neuschnee und starkem bis stürmischem Nordwestwind entstanden vor allem oberhalb von rund 2000 m eher kleine Triebschneeansammlungen. Vorsicht vor allem in Kammlagen."
+      "highlights": "Schwacher Altschnee in der Höhe. Frischen Triebschnee kritisch beurteilen.",
+      "comment": "Einzelne Wintersportler können stellenweise Lawinen auslösen. Dies vor allem an steilen West-, Nord- und Osthängen oberhalb von rund 2300 m. Ungünstig sind Übergänge von wenig zu viel Schnee. Lawinen können vereinzelt in tiefe Schichten durchreißen und recht groß werden. Fernauslösungen sind vereinzelt möglich. Einzelne Wummgeräusche können auf die Gefahr hinweisen.\n\nMit Neuschnee und starkem bis stürmischem Nordwestwind entstanden vor allem oberhalb von rund 2400 m eher kleine Triebschneeansammlungen. Vorsicht vor allem in Kammlagen."
      },
      "snowpackStructure": {
-      "comment": "Die harten Triebschneeansammlungen der letzten Tage liegen an steilen West-, Nord- und Osthängen oberhalb von rund 2000 m auf einer ungünstigen Altschneeoberfläche. In der Altschneedecke sind vor allem dort kantig aufgebaute Schwachschichten vorhanden.\n\nVor allem sehr steile Sonnenhänge sowie unterhalb von rund 2000 m: Mit der Abkühlung bildete sich eine Oberflächenkruste."
+      "comment": "Die harten Triebschneeansammlungen der letzten Tage liegen an steilen West-, Nord- und Osthängen oberhalb von rund 2400 m auf einer ungünstigen Altschneeoberfläche. In der Altschneedecke sind vor allem dort kantig aufgebaute Schwachschichten vorhanden.\n\nVor allem sehr steile Sonnenhänge sowie unterhalb von rund 2000 m: Mit der Abkühlung bildete sich eine Oberflächenkruste."
      },
      "tendency": [
       {
@@ -270,18 +287,24 @@
       "IT-32-BZ-19": "Pragser Dolomiten",
       "IT-32-BZ-08-01": "Hirzergruppe",
       "IT-32-BZ-08-02": "Jakobspitzegruppe",
+      "IT-32-BZ-07-02": "Texelgruppe",
       "IT-32-BZ-18-02": "Grödner Dolomiten",
       "IT-32-BZ-18-01": "Lüsner Berge",
-      "IT-32-BZ-20": "Sextner Dolomiten"
+      "IT-32-BZ-20": "Sextner Dolomiten",
+      "IT-32-BZ-14": "Ortlergruppe",
+      "IT-32-BZ-01-02": "Sesvenna Gruppe Süd",
+      "IT-32-BZ-15": "Ultental",
+      "IT-32-BZ-02-02": "Planeilerberge",
+      "IT-32-BZ-06": "Saldurn-Mastaun Kamm"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "El problema de nieve venteada reciente debe evaluarse de manera crítica. Capas débiles persistentes en altitud.",
-      "comment": "Un solo practicante de deportes de invierno puede de manera aislada desencadenar aludes. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 2200 m aproximadamente. Son desfavorables las zonas de transición de poca a mucha nieve,. Los aludes pueden, de manera aislada, desencadenarse en capas más profundas y alcanzar tamaños bastante grandes. De manera aislada son posibles desencadenamientos a distancia. Los sonidos puntuales de \"whumpf\" son posibles señales de peligro\n\nCon la nieve reciente y el viento de fuerte a muy fuerte del noroeste , se han formado placas de viento de tamaño más bien pequeño sobre todo por encima de los 2000 m aproximadamente. Precaución sobre todo cerca de los cordales."
+      "highlights": "Capas débiles persistentes en altitud. El problema de nieve venteada reciente debe evaluarse de manera crítica.",
+      "comment": "Un solo practicante de deportes de invierno puede en algunos lugares desencadenar aludes. Esto se da especialmente en las laderas inclinadas orientadas a oeste, norte y este por encima de los 2300 m aproximadamente. Son desfavorables las zonas de transición de poca a mucha nieve,. Los aludes pueden, de manera aislada, desencadenarse en capas más profundas y alcanzar tamaños bastante grandes. De manera aislada son posibles desencadenamientos a distancia. Los sonidos puntuales de \"whumpf\" son posibles señales de peligro\n\nCon la nieve reciente y el viento de fuerte a muy fuerte del noroeste , se han formado placas de viento de tamaño más bien pequeño sobre todo por encima de los 2400 m aproximadamente. Precaución sobre todo cerca de los cordales."
      },
      "snowpackStructure": {
-      "comment": "Las duras placas de viento de los últimos días descansan encima de una superficie desfavorable del manto de nieve antigua en laderas inclinadas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. En el manto de nieve antigua hay capas débiles de cristales facetados sobre todo aquí.\n\nSobre todo en las laderas muy inclinadas solanas y por debajo de los 2000 m aproximadamente: Con el enfriamiento, se ha formado una costra superficial."
+      "comment": "Las duras placas de viento de los últimos días descansan encima de una superficie desfavorable del manto de nieve antigua en laderas inclinadas orientadas a oeste, norte y este por encima de los 2400 m aproximadamente. En el manto de nieve antigua hay capas débiles de cristales facetados sobre todo aquí.\n\nSobre todo en las laderas muy inclinadas solanas y por debajo de los 2000 m aproximadamente: Con el enfriamiento, se ha formado una costra superficial."
      },
      "tendency": [
       {
@@ -292,18 +315,24 @@
       "IT-32-BZ-19": "Prags Dolomites",
       "IT-32-BZ-08-01": "Sierra de Hirzer",
       "IT-32-BZ-08-02": "Sierra del Monte de Saint Jakob",
+      "IT-32-BZ-07-02": "Texel Mountains",
       "IT-32-BZ-18-02": "Gröden Dolomites",
       "IT-32-BZ-18-01": "Montañas de Lüsner",
-      "IT-32-BZ-20": "Sexten Dolomites"
+      "IT-32-BZ-20": "Sexten Dolomites",
+      "IT-32-BZ-14": "Cordillera de Ortler",
+      "IT-32-BZ-01-02": "Grupo de Sesvenna meridional",
+      "IT-32-BZ-15": "Valle de Ulten",
+      "IT-32-BZ-02-02": "Montañas de Planeil",
+      "IT-32-BZ-06": "Cordal de Saldurn-Mastaun"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige récemment soufflée à évaluer de manière critique. Neige ancienne fragile en altitude.",
-      "comment": "Des amateurs de sports d'hiver seuls peuvent de manière isolée déclencher des avalanches. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2200 m. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont défavorables. Des avalanches peuvent de manière isolée entraîner avec elles les couches plus profondes du manteau neigeux et atteindre une taille assez importante. Des déclenchements à distance sont possibles de manière isolée. Des bruits sourds isolés peuvent attirer l'attention sur le danger.\n\nDes accumulations de neige soufflée plutôt petites se sont formées avec la neige fraîche et vent de nord-ouest fort à tempétueux surtout au-dessus d'environ 2000 m. Prudence surtout à proximité des crêtes."
+      "highlights": "Neige ancienne fragile en altitude. Neige récemment soufflée à évaluer de manière critique.",
+      "comment": "Des amateurs de sports d'hiver seuls peuvent par endroits déclencher des avalanches. Ceci surtout sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2300 m. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont défavorables. Des avalanches peuvent de manière isolée entraîner avec elles les couches plus profondes du manteau neigeux et atteindre une taille assez importante. Des déclenchements à distance sont possibles de manière isolée. Des bruits sourds isolés peuvent attirer l'attention sur le danger.\n\nDes accumulations de neige soufflée plutôt petites se sont formées avec la neige fraîche et vent de nord-ouest fort à tempétueux surtout au-dessus d'environ 2400 m. Prudence surtout à proximité des crêtes."
      },
      "snowpackStructure": {
-      "comment": "Les accumulations de neige soufflée dures des derniers jours reposent sur une surface de neige ancienne défavorable sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Dans le manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout dans ces endroits.\n\nSurtout sur les pentes très raides ensoleillées et aussi en dessous d'environ 2000 m: Avec le refroidissement une croûte de surface s'est formée."
+      "comment": "Les accumulations de neige soufflée dures des derniers jours reposent sur une surface de neige ancienne défavorable sur les pentes raides exposées à l'ouest, au nord et à l'est au-dessus d'environ 2400 m. Dans le manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes, surtout dans ces endroits.\n\nSurtout sur les pentes très raides ensoleillées et aussi en dessous d'environ 2000 m: Avec le refroidissement une croûte de surface s'est formée."
      },
      "tendency": [
       {
@@ -314,18 +343,24 @@
       "IT-32-BZ-19": "Dolomites du Prags",
       "IT-32-BZ-08-01": "Groupe du Hirzer",
       "IT-32-BZ-08-02": "Groupe du Jakobspitze",
+      "IT-32-BZ-07-02": "Montagnes Texel",
       "IT-32-BZ-18-02": "Dolomites du Gröden",
       "IT-32-BZ-18-01": "Monts du Lüsen",
-      "IT-32-BZ-20": "Dolomites du Sexten"
+      "IT-32-BZ-20": "Dolomites du Sexten",
+      "IT-32-BZ-14": "Groupe du Ortler",
+      "IT-32-BZ-01-02": "Groupe du Sesvenna méridional",
+      "IT-32-BZ-15": "Vallée d'Ulten",
+      "IT-32-BZ-02-02": "Monts de Planeil",
+      "IT-32-BZ-06": "Crête du Saldurn-Mastaun"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "La neve ventata recente deve essere valutata con spirito critico. Debole manto di neve vecchia in quota.",
-      "comment": "Un singolo appassionato di sport invernali può a livello isolato provocare il distacco di valanghe. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2200 m circa. Sfavorevoli sono i punti di passaggio da poca a molta neve, (--). Le valanghe possono a livello isolato coinvolgere gli strati più profondi e raggiungere dimensioni piuttosto grandi. A livello isolato sono possibili distacchi a distanza. Isolati rumori di \"whum\" sono possibili segnali di pericolo.\n\nCon neve fresca e vento da forte a tempestoso proveniente da nord-ovest soprattutto al di sopra dei 2000 m circa si sono formati accumuli di neve ventata di dimensioni piuttosto piccole. Attenzione soprattutto nelle zone in prossimità delle creste."
+      "highlights": "Debole manto di neve vecchia in quota. La neve ventata recente deve essere valutata con spirito critico.",
+      "comment": "Un singolo appassionato di sport invernali può in alcuni punti provocare il distacco di valanghe. Ciò soprattutto sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2300 m circa. Sfavorevoli sono i punti di passaggio da poca a molta neve, (--). Le valanghe possono a livello isolato coinvolgere gli strati più profondi e raggiungere dimensioni piuttosto grandi. A livello isolato sono possibili distacchi a distanza. Isolati rumori di \"whum\" sono possibili segnali di pericolo.\n\nCon neve fresca e vento da forte a tempestoso proveniente da nord-ovest soprattutto al di sopra dei 2400 m circa si sono formati accumuli di neve ventata di dimensioni piuttosto piccole. Attenzione soprattutto nelle zone in prossimità delle creste."
      },
      "snowpackStructure": {
-      "comment": "Gli accumuli di neve ventata duri degli ultimi giorni poggiano su una sfavorevole superficie del manto di neve vecchia sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2000 m circa. Soprattutto qui, all'interno del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati.\n\nSoprattutto sui pendii molto ripidi esposti al sole come pure al di sotto dei 2000 m circa: Con il raffreddamento, si è formata una crosta superficiale."
+      "comment": "Gli accumuli di neve ventata duri degli ultimi giorni poggiano su una sfavorevole superficie del manto di neve vecchia sui pendii ripidi esposti a ovest, nord ed est al di sopra dei 2400 m circa. Soprattutto qui, all'interno del manto di neve vecchia si trovano strati fragili a cristalli sfaccettati.\n\nSoprattutto sui pendii molto ripidi esposti al sole come pure al di sotto dei 2000 m circa: Con il raffreddamento, si è formata una crosta superficiale."
      },
      "tendency": [
       {
@@ -336,9 +371,15 @@
       "IT-32-BZ-19": "Dolomiti di Braies",
       "IT-32-BZ-08-01": "Gruppo della Punta Cervina",
       "IT-32-BZ-08-02": "Gruppo della Cima San Giacomo",
+      "IT-32-BZ-07-02": "Gruppo Tessa",
       "IT-32-BZ-18-02": "Dolomiti di Gardena",
       "IT-32-BZ-18-01": "Costiera di Luson",
-      "IT-32-BZ-20": "Dolomiti di Sesto"
+      "IT-32-BZ-20": "Dolomiti di Sesto",
+      "IT-32-BZ-14": "Gruppo dell'Ortles",
+      "IT-32-BZ-01-02": "Gruppo Sesvenna meridionale",
+      "IT-32-BZ-15": "Val d'Ultimo",
+      "IT-32-BZ-02-02": "Monti di Pianol",
+      "IT-32-BZ-06": "Gruppo Saldura-Mastaun"
      }
     }
    }

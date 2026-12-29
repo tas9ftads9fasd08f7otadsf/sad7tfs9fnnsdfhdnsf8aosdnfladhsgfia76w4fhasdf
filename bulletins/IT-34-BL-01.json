@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "IT-34-BL-01",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "73ae3602-26a9-4655-9021-3531de177f74",
+   "bulletinID": "446cb721-425b-4d57-b395-f80880c25165",
    "lang": "it",
-   "publicationTime": "2026-12-28T16:00:00Z",
+   "publicationTime": "2026-12-29T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T23:00:00Z",
-    "endTime": "2026-12-29T23:00:00Z"
+    "startTime": "2026-12-29T23:00:00Z",
+    "endTime": "2026-12-30T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -90,49 +90,29 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "low",
      "elevation": {
-      "upperBound": "2200"
+      "upperBound": "treeline"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
-     "aspects": [
-      "E",
-      "NE",
-      "SE",
-      "S",
-      "SW",
-      "NW",
-      "W",
-      "N"
-     ],
-     "elevation": {
-      "lowerBound": "2200"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
-     "frequency": "some",
-     "avalancheSize": 2
-    },
-    {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "E",
+      "N",
       "NE",
       "NW",
-      "W",
-      "N"
+      "E",
+      "W"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -143,46 +123,52 @@
      "avalancheSize": 3
     },
     {
-     "problemType": "wet_snow",
+     "problemType": "wind_slab",
      "aspects": [
-      "E",
-      "SE",
-      "S",
+      "N",
+      "NE",
       "SW",
+      "S",
+      "SE",
+      "NW",
+      "E",
       "W"
      ],
      "elevation": {
-      "lowerBound": "1500",
-      "upperBound": "2400"
+      "lowerBound": "2200"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
-     "frequency": "few",
-     "avalancheSize": 1
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
     }
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-29T23:00:00Z",
-      "endTime": "2026-12-30T23:00:00Z"
-     }
+      "startTime": "2026-12-30T23:00:00Z",
+      "endTime": "2026-12-31T23:00:00Z"
+     },
+     "highlights": "In alcune regioni, giovedì cadrà neve al di sopra dei 900 m circa. Con la neve fresca, in alcune regioni aumento del pericolo di valanghe."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Gli accumuli di neve ventata possono, a livello isolato, subire un distacco in seguito al passaggio di un singolo appassionato di sport invernali a tutte le esposizioni al di sopra dei 2200 m circa.",
-    "comment": "Gli ultimi accumuli di neve ventata rappresentano la principale fonte di pericolo. Il Föhn da nord ha causato il trasporto della neve fresca e, in parte, anche della neve vecchia. Un singolo sciatore può a livello isolato provocare il distacco di valanghe. Le escursioni richiedono esperienza nella valutazione del pericolo di valanghe. Gli strati deboli presenti nella neve vecchia sono insidiosi. In parte le valanghe possono subire un distacco negli strati più profondi del manto nevoso e raggiungere dimensioni piuttosto grandi."
+    "highlights": "Gli accumuli di neve ventata rappresentano la principale fonte di pericolo. I deboli strati basali richiedono attenzione.",
+    "comment": "In molte regioni, finora il vento è stato da moderato a forte. Il vento ha causato il trasporto della neve.\nIl legame con la neve vecchia de(-) gli accumuli di neve ventata è in parte ancora sfavorevole. Gli accumuli di neve ventata per lo più sottili possono facilmente subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali al di sopra dei 2200 m circa.\nI punti pericolosi si trovano nelle zone in prossimità delle creste e dei passi. Con il raffreddamento, soprattutto sui pendii molto ripidi e sui pendii ripidi sono possibili valanghe di medie dimensioni. Sui pendii ombreggiati queste ultime possono coinvolgere gli strati più profondi del manto nevoso e raggiungere dimensioni piuttosto grandi.\nSui pendii ombreggiati, nella parte basale del manto nevoso si trovano strati fragili.\nIsolati rumori di \"whum\" così come le fessure che si formano quando si calpesta la coltre di neve sono i tipici indizi di una debole struttura del manto nevoso. Gli strati deboli presenti nella neve vecchia richiedono una prudente scelta dell'itinerario."
    },
    "snowpackStructure": {
     "comment": "Il vento ha rimaneggiato intensamente la neve fresca e la neve vecchia. I nuovi e i vecchi accumuli di neve ventata sono ben individuabili. Soprattutto sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili. Ciò soprattutto alle quote medie e alte. La superficie del manto nevoso ha formato solo una sottile crosta da rigelo."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-29"
+     "mainDate": "2026-12-30"
     },
     "LWD_Tyrol": {
-     "dangerPatterns": []
+     "dangerPatterns": [
+      "DP6",
+      "DP1"
+     ]
     },
     "RIKI": {
      "sourceID": "it-34-aineva-veneto"
@@ -197,12 +183,17 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Die Triebschneeansammlungen können an allen Expositionen oberhalb von rund 2200 m vereinzelt von einzelnen Wintersportlern ausgelöst werden.",
-      "comment": "Die frischeren Triebschneeansammlungen bilden die Hauptgefahr. Der Nordföhn hat den Neuschnee und teilweise auch Altschnee verfrachtet. Einzelne Skifahrer können vereinzelt Lawinen auslösen. Touren erfordern Erfahrung in der Beurteilung der Lawinengefahr. Schwachschichten im Altschnee sind heimtückisch. Die Lawinen können teilweise in tiefen Schichten ausgelöst werden und recht groß werden."
+      "highlights": "Die Triebschneeansammlungen bilden die Hauptgefahr. Bodennahe Schwachschichten erfordern Vorsicht.",
+      "comment": "Bisher blies der Wind verbreitet mäßig bis stark. Der Wind hat Schnee verfrachtet.\nDie Triebschneeansammlungen sind teilweise noch schlecht mit dem Altschnee verbunden. Die meist dünnen Triebschneeansammlungen können oberhalb von rund 2200 m schon von einzelnen Wintersportlern leicht ausgelöst werden.\nDie Gefahrenstellen liegen in Kamm- und Passlagen. Vor allem an sehr steilen Hängen und an steilen Hängen sind mit der Abkühlung mittlere Lawinen möglich. Diese können an Schattenhängen in tiefen Schichten anreißen und recht groß werden.\nIm unteren Teil der Schneedecke sind an Schattenhängen Schwachschichten vorhanden.\nEinzelne Wummgeräusche sowie Risse beim Betreten der Schneedecke sind deutliche Zeichen eines schwachen Schneedeckenaufbaus. Schwachschichten im Altschnee erfordern eine defensive Routenwahl."
      },
      "snowpackStructure": {
       "comment": "Der Wind hat Neu- und Altschnee intensiv verfrachtet. Die frischen und älteren Triebschneeansammlungen sind gut erkennbar. In der Altschneedecke sind vor allem an Schattenhängen Schwachschichten vorhanden. Dies vor allem in mittleren und hohen Lagen. Die Schneeoberfläche ist nur dünn gefroren."
      },
+     "tendency": [
+      {
+       "highlights": "Am Donnerstag fällt gebietsweise Schnee oberhalb von rund 900 m. Gebietsweiser Anstieg der Lawinengefahr mit dem Neuschnee."
+      }
+     ],
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
       "IT-34-BL-04": "Cadore",
@@ -212,12 +203,17 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "The wind slabs can be released by a single winter sport participant in isolated cases in all aspects above approximately 2200 m.",
-      "comment": "The more recent wind slabs represent the main danger. The northerly foehn wind has transported the new snow and, in some cases, old snow as well. Single skiers can release avalanches in isolated cases. Backcountry touring calls for experience in the assessment of avalanche danger. Weak layers in the old snowpack are treacherous. In some cases the avalanches can be triggered in deep layers of the snowpack and reach quite a large size."
+      "highlights": "The wind slabs represent the main danger. Weak layers near the ground necessitate caution.",
+      "comment": "Thus far the wind has been moderate to strong over a wide area. The wind has transported some snow.\nIn some cases the wind slabs have bonded still only poorly with the old snowpack. The mostly shallow wind slabs can be released easily, even by a single winter sport participant, above approximately 2200 m.\nThe avalanche prone locations are to be found adjacent to ridgelines and in pass areas. In particular on very steep slopes and on steep slopes medium-sized avalanches are possible as the temperature drops. On shady slopes these can be released in deep layers of the snowpack and reach quite a large size.\nWeak layers exist in the bottom section of the snowpack on shady slopes.\nIsolated whumpfing sounds and shooting cracks when stepping on the snowpack are a clear indication of a weakly bonded snowpack. Weak layers in the old snowpack necessitate defensive route selection."
      },
      "snowpackStructure": {
       "comment": "The wind has transported the fresh and old snow significantly. The fresh and older wind slabs are clearly recognisable. Weak layers exist in the old snowpack in particular on shady slopes. This applies in particular at intermediate and high altitudes. The surface of the snowpack is frozen, but not to a significant depth."
      },
+     "tendency": [
+      {
+       "highlights": "Above approximately 900 m snow will fall on Thursday in some regions. In some regions increase in avalanche danger as a consequence of the new snow."
+      }
+     ],
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
       "IT-34-BL-04": "Cadore",
@@ -227,12 +223,17 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Les accumulations de neige soufflée peuvent être déclenchées de manière isolée par un seul amateur de sports d'hiver à toutes les expositions au-dessus d'environ 2200 m.",
-      "comment": "Les accumulations plus récentes de neige soufflée constituent le danger principal. Le foehn du nord a transporté la neige fraîche, et partiellement aussi la neige ancienne. Des skieurs seuls peuvent de manière isolée déclencher des avalanches. Les randonnées demandent une expérience dans l'évaluation du danger d'avalanche. Des couches fragiles dans la neige ancienne sont traîtres. Les avalanches peuvent être déclenchées dans les couches profondes parfois et atteindre une taille assez importante."
+      "highlights": "Les accumulations de neige soufflée constituent le danger principal. Les couches fragiles proches du sol demandent de la prudence.",
+      "comment": "Jusqu'ici le vent a soufflé modérément à fortement en général. Le vent a transporté de la neige.\nLes accumulations de neige soufflée sont parfois encore mal liées avec la neige ancienne. Les accumulations de neige soufflée généralement minces peuvent être déjà déclenchées facilement par un seul amateur de sports d'hiver au-dessus d'environ 2200 m.\nLes endroits dangereux se situent à proximité des crêtes et des cols. Avec le refroidissement des avalanches de moyenne taille sont possibles surtout sur les pentes très raides et sur les pentes raides. Celles-ci peuvent se déclencher dans les couches profondes sur les pentes à l'ombre et atteindre une taille assez importante.\nDans la partie inférieure du manteau neigeux des couches fragiles sont présentes sur les pentes à l'ombre.\nDes bruits sourds isolés ainsi que des fissures lors du passage sur le manteau neigeux sont des signes nets d'une structure fragile du manteau neigeux. Des couches fragiles dans la neige ancienne demandent un choix d'itinéraire prudent."
      },
      "snowpackStructure": {
       "comment": "Le vent a transporté intensivement la neige fraîche et la neige ancienne. Les accumulations récentes et anciennes de neige soufflée sont facilement reconnaissables. Dans le manteau neigeux ancien des couches fragiles sont présentes, surtout sur les pentes à l'ombre. Ceci surtout à moyenne et haute altitude. La surface de la neige est regelée sur une faible épaisseur."
      },
+     "tendency": [
+      {
+       "highlights": "Jeudi il tombera de la neige au-dessus d'environ 900 m dans certaines régions. Augmentation régionale du danger d'avalanches avec la neige fraîche."
+      }
+     ],
      "regions": {
       "IT-34-BL-03": "Ansiei - Comelico",
       "IT-34-BL-04": "Cadore",

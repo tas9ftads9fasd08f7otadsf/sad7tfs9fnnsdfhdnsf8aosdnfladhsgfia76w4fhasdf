@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "NO-3018",
  "languages": [
   "en",
@@ -30,22 +30,80 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "nve-475504",
-   "publicationTime": "2026-12-28T14:28:29Z",
+   "bulletinID": "nve-475657",
+   "publicationTime": "2026-12-29T14:37:48Z",
+   "validTime": {
+    "startTime": "2026-12-29T23:00:00Z",
+    "endTime": "2026-12-30T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det er stort sett stabile tilhøve. Enkelte stadar i fjellet kan det vere mogleg å løyse ut skred i fokksnø, som i hovudsak finnast i nord- og austvendt terreng.",
+   "regions": [
+    {
+     "regionID": "NO-3018",
+     "name": "Helgeland"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det er generelt stabile tilhøve, men enkelte stadar kan det framleis vere mogleg å løyse ut skred i fokksnøflak danna søndag og måndag. Desse er hovudsakleg i nord- og austvendt terreng over 300-500 moh., avhengig av kvar du er i regionen. Fokksnøen kan vere dekka av ubunden snø, og difor ikkje mogleg å kjenne att på snøoverflata. Dess høgare du er, dess lettare vil det vere å påverke fokksnøen."
+   },
+   "snowpackStructure": {
+    "comment": "Det er lite eller ingen snø i låglandet og lengst ut på kysten. Austover blir snøgrensa gradvis blitt lågare, men snødekket er generelt tynt.\n\nSøndag og måndag kom det noko snø over 300 moh. – 500 moh., periodevis i kombinasjon med vind. Snøen er vindpåverka i ulik grad, men det er mange stadar ubunden snø. Mest snø har samla seg i nord- og austvendte fjellsider.\n\nDet har tidlegare vore observert kantkornlag over ca. 600 moh., men det verkar å ha avgrensa utbreiing."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "The snow is generally stable. However, it may still be possible to trigger wind slab avalanches in some north- and east-facing slopes in the alpine.",
+     "avalancheActivity": {
+      "comment": "Det er generelt stabile tilhøve, men enkelte stadar kan det framleis vere mogleg å løyse ut skred i fokksnøflak danna søndag og måndag. Desse er hovudsakleg i nord- og austvendt terreng over 300-500 moh., avhengig av kvar du er i regionen. Fokksnøen kan vere dekka av ubunden snø, og difor ikkje mogleg å kjenne att på snøoverflata. Dess høgare du er, dess lettare vil det vere å påverke fokksnøen."
+     },
+     "snowpackStructure": {
+      "comment": "Det er lite eller ingen snø i låglandet og lengst ut på kysten. Austover blir snøgrensa gradvis blitt lågare, men snødekket er generelt tynt.\n\nSøndag og måndag kom det noko snø over 300 moh. – 500 moh., periodevis i kombinasjon med vind. Snøen er vindpåverka i ulik grad, men det er mange stadar ubunden snø. Mest snø har samla seg i nord- og austvendte fjellsider.\n\nDet har tidlegare vore observert kantkornlag over ca. 600 moh., men det verkar å ha avgrensa utbreiing."
+     },
+     "regions": {
+      "NO-3018": "Helgeland"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475664",
+   "publicationTime": "2026-12-29T07:08:47Z",
    "validTime": {
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T22:59:59Z"
@@ -64,7 +122,7 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Det er mogleg å løyse ut skred i fokksnøflak danna søndag og måndag. Desse ligg hovudsakleg i nord- og austvendt terreng over ca. 300 moh. – 500 moh., avhengig av kvar du er i regionen. Dei vil vere lettast å påverke dess høgare du kjem og dess tidlegare på døgnet du er ute. Flaka kan mange stadar vere dekka av ubunden snø og difor ikkje vere mogleg å kjenne att på snøoverflata."
+    "comment": "Det er mogleg å løyse ut skred i fokksnøflak danna søndag og måndag. Desse ligg hovudsakleg i nord- og austvendt terreng over ca. 300 moh. – 500 moh., avhengig av kvar du er i regionen. Dei vil vere lettast å påverke dess høgare du kjem og dess tidlegare på døgnet du er ute. Flaka kan vere dekka av ubunden snø og difor ikkje vere mogleg å kjenne att på snøoverflata."
    },
    "snowpackStructure": {
     "comment": "Det er generelt eit tynt snødekke med mykje oppstikkande stein. Lengst ut på kysten er det bart i lågtliggande områder. Nedbør og sterk vind har dei siste dagane gitt påfyll av vindpåverka nysnø over mildvêrsgrensa, og gjort snøen fuktig under mildvêrsgrensa.\n\nDet har tidlegare vore observert kantkornlag over ca. 600 moh., men det verkar å ha avgrensa utbreiing."
@@ -85,7 +143,7 @@
     "en": {
      "highlights": "It can be possible to trigger avalanches in wind slabs formed the previous days.",
      "avalancheActivity": {
-      "comment": "Det er mogleg å løyse ut skred i fokksnøflak danna søndag og måndag. Desse ligg hovudsakleg i nord- og austvendt terreng over ca. 300 moh. – 500 moh., avhengig av kvar du er i regionen. Dei vil vere lettast å påverke dess høgare du kjem og dess tidlegare på døgnet du er ute. Flaka kan mange stadar vere dekka av ubunden snø og difor ikkje vere mogleg å kjenne att på snøoverflata."
+      "comment": "Det er mogleg å løyse ut skred i fokksnøflak danna søndag og måndag. Desse ligg hovudsakleg i nord- og austvendt terreng over ca. 300 moh. – 500 moh., avhengig av kvar du er i regionen. Dei vil vere lettast å påverke dess høgare du kjem og dess tidlegare på døgnet du er ute. Flaka kan vere dekka av ubunden snø og difor ikkje vere mogleg å kjenne att på snøoverflata."
      },
      "snowpackStructure": {
       "comment": "Det er generelt eit tynt snødekke med mykje oppstikkande stein. Lengst ut på kysten er det bart i lågtliggande områder. Nedbør og sterk vind har dei siste dagane gitt påfyll av vindpåverka nysnø over mildvêrsgrensa, og gjort snøen fuktig under mildvêrsgrensa.\n\nDet har tidlegare vore observert kantkornlag over ca. 600 moh., men det verkar å ha avgrensa utbreiing."
@@ -102,14 +160,14 @@
    }
   },
   {
-   "bulletinID": "nve-475554",
-   "publicationTime": "2026-12-28T14:28:29Z",
+   "bulletinID": "nve-475716",
+   "publicationTime": "2026-12-29T14:37:48Z",
    "validTime": {
-    "startTime": "2026-12-29T23:00:00Z",
-    "endTime": "2026-12-30T22:59:59Z"
+    "startTime": "2026-12-30T23:00:00Z",
+    "endTime": "2026-12-31T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Det vil stort sett vere stabile tilhøve. Enkelte stadar i fjellet kan det vere mogleg å løyse ut skred i fokksnø, som i hovudsak finnast i nord- og austvendt terreng.",
+   "highlights": "Det er stort sett stabile tilhøve. Enkelte stadar i fjellet, der det bles, kan det vere mogleg å løyse ut skred i fersk fokksnø. Fokksnøflaka kan legge seg over rim.",
    "regions": [
     {
      "regionID": "NO-3018",
@@ -118,7 +176,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low"
+     "mainValue": "moderate"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "The snow is generally stable. However, it may still be possible to trigger wind slab avalanches in some north- and east-facing slopes in the alpine.",
+     "highlights": "The snow is generally stable. It can be possible to trigger avalanches in wind slabs that forms during the day.",
      "regions": {
       "NO-3018": "Helgeland"
      }

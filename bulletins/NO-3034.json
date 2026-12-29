@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "NO-3034",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-475547",
-   "publicationTime": "2026-12-28T14:28:30Z",
+   "bulletinID": "nve-475654",
+   "publicationTime": "2026-12-29T14:37:49Z",
    "validTime": {
     "startTime": "2026-12-29T23:00:00Z",
     "endTime": "2026-12-30T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Mye nysnø de siste tre dager gjør at tørre flakskred kan løsne av seg selv der vinden har dannet fokksnøflak. Som skiløper er det krevende å ferdes i skredterreng, hold avstand til ferske fokksnøflak.",
+   "highlights": "Mye nysnø de siste tre dager gjør at tørre flakskred er hovedproblemet. Som skiløper er det krevende å ferdes i skredterreng, hold avstand til ferske fokksnøflak.",
    "regions": [
     {
      "regionID": "NO-3034",
@@ -119,6 +119,64 @@
    "dangerRatings": [
     {
      "mainValue": "considerable"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det ligger store fokksnøansamlinger i leheng etter snøfall og vind fra vest de siste dagene. Snøen kommer med mindre vind tirsdag. Dette kan gi mykere flak, men flere heng som er mulig å påvirke for en skiløper. Skred ventes å bli middels store, men noen få kan også bli store (str.3). Det vil fortsatt være krevende forhold onsdag så lenge snøværet pågår og opphold i skredterreng frarådes."
+   },
+   "snowpackStructure": {
+    "comment": "Det ligger mye nysnø i overflata etter snøvær de siste dagene. Det gamle snødekket er preget av mildvær og mye nedbør som regn, også høyt til fjells tidligere i jula. Det er fortsatt lite snø i terrenget med oppstikkende stein og busker.\n\nSnøgrensa i indre deler av regionen er på 7-800 moh.\n\nDet er tidligere observert både lag av avrundete kantkorn, kantkorn i forbindelse med skare og kantkorn ved bakken. Antagelig er de nøytralisert av mildværet opp til minst 1400 moh."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Large amounts of new snow over the past three days mean that dry slab avalanches are possible on slopes where wind slabs have formed. Travelling in avalanche terrain is challenging. Skiers should avoid recently formed wind slabs.",
+     "avalancheActivity": {
+      "comment": "Det ligger store fokksnøansamlinger i leheng etter snøfall og vind fra vest de siste dagene. Snøen kommer med mindre vind tirsdag. Dette kan gi mykere flak, men flere heng som er mulig å påvirke for en skiløper. Skred ventes å bli middels store, men noen få kan også bli store (str.3). Det vil fortsatt være krevende forhold onsdag så lenge snøværet pågår og opphold i skredterreng frarådes."
+     },
+     "snowpackStructure": {
+      "comment": "Det ligger mye nysnø i overflata etter snøvær de siste dagene. Det gamle snødekket er preget av mildvær og mye nedbør som regn, også høyt til fjells tidligere i jula. Det er fortsatt lite snø i terrenget med oppstikkende stein og busker.\n\nSnøgrensa i indre deler av regionen er på 7-800 moh.\n\nDet er tidligere observert både lag av avrundete kantkorn, kantkorn i forbindelse med skare og kantkorn ved bakken. Antagelig er de nøytralisert av mildværet opp til minst 1400 moh."
+     },
+     "regions": {
+      "NO-3034": "Hardanger"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can very easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475736",
+   "publicationTime": "2026-12-29T14:37:49Z",
+   "validTime": {
+    "startTime": "2026-12-30T23:00:00Z",
+    "endTime": "2026-12-31T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samla fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3034",
+     "name": "Hardanger"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
     }
    ],
    "lang": "no",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Large amounts of new snow over the past three days mean that natural dry slab avalanches are possible on slopes where wind slabs have formed. Travelling in avalanche terrain is challenging. Skiers should avoid recently formed wind slabs.",
+     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
      "regions": {
       "NO-3034": "Hardanger"
      }

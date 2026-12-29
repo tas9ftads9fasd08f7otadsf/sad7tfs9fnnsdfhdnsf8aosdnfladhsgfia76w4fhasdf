@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "JP-JAN-KAGURA",
  "languages": [
   "en"
@@ -35,14 +35,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "jan-11794",
-   "publicationTime": "2026-12-28T20:00:00Z",
+   "bulletinID": "jan-11827",
+   "publicationTime": "2026-12-29T20:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T20:00:00Z",
-    "endTime": "2026-12-29T13:00:00Z"
+    "startTime": "2026-12-29T20:00:00Z",
+    "endTime": "2026-12-30T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/29 05:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11794?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/30 05:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11827?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-KAGURA",
@@ -51,13 +51,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "no_rating",
+     "mainValue": "low",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -79,26 +79,26 @@
      "elevation": {
       "lowerBound": "treeline"
      },
-     "avalancheSize": 1,
-     "comment": "Be careful on open, steep slopes with few anchors, such as those with few trees.",
+     "avalancheSize": 2,
+     "comment": "Be careful on open, steep slopes with few natural anchors provided by trees.",
      "customData": {
       "JAN": {
        "name": "Storm slab",
-       "likelihood": "possible",
+       "likelihood": "likely",
        "size": [
         1.0,
-        1.0
+        2.0
        ],
        "sectors": {
         "alpine": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
-         "W": "b",
-         "NW": "b"
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "a",
+         "NW": "a"
         },
         "treeline": {
          "N": "b",
@@ -116,34 +116,34 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Yesterday (the 28th), there were no reports of new avalanches, but information is limited because few people are in the alpine area."
+    "comment": "Yesterday (the 29th), there were no reports of new avalanches, but information is limited because few people are in the alpine area."
    },
    "snowpackStructure": {
-    "comment": "Snowfall that began on the night of the 28th is expected to add about 10 cm to the existing snowpack, which has already experienced significant settling. No reports of instability have been received regarding the middle to lower layers of the snowpack."
+    "comment": "On top of the snowpack, which has undergone significant settling, more than 50 cm of fresh snow has accumulated due to snowfall that intensified beginning on the night of the 29th. Although no instability has been reported in the middle to lower layers of the snowpack at this time, caution is warranted regarding the interface between the crust buried on the 25th in the lower layer of the snowpack and the snow layer above it, as the bonding between them may weaken in the future."
    },
    "travelAdvisory": {
-    "comment": "Be cautious of storm slabs on steep slopes that have not yet undergone bonding. When leaving the ridge to traverse a steep slope, follow the safest possible procedures, such as having a spotter and crossing one at a time. “Terrain traps”—such as deep gullies, cliffs, rocks, and standing trees—are exposed and can cause significant damage even from small avalanches. At lower elevations, snowpack is thin, making skiing difficult. Please also be careful not to fall into gullys. The Japan Meteorological Agency is forecasting a winter-type pressure pattern. Please be mindful of future snowfall amounts and wind conditions when planning your activities."
+    "comment": "Heavy snowfall has created dangerous avalanche conditions. Be cautious of storm slabs that have not yet undergone bonding. Avoid steep slopes; we recommend staying on ridges or gentle slopes. “Terrain traps”—such as deep gullies, cliffs, rocks, and standing trees—are exposed and can cause significant damage even from small avalanches. At lower elevations, snowpack depth is insufficient, making skiing or snowboarding difficult. Please also be careful not to fall into gullies. Snowfall is continuing. Please be mindful of daytime snowfall amounts and wind conditions when planning your activities."
    },
    "weatherForecast": {
-    "comment": "As of 4:00 a.m., the temperature at the AMeDAS Fujiwara station is -2.1°C. There has been 3 cm of snowfall over the past 12 hours, and light snow is still falling. According to the Japan Meteorological Agency, a high-pressure system to the west and a low-pressure system to the east are expected to create a pressure trough, and the region will be affected by moist air. Consequently, the forecast for northern Gunma Prefecture calls for sunny conditions in the morning, followed by cloudy skies in the afternoon, with snow in some areas."
+    "comment": "As of 4:00 a.m., the temperature at the AMeDAS Fujiwara station was -2.3°C, and 34 cm of snow has fallen over the past 12 hours. Around 1,300 meters in elevation, 40 cm of snow has fallen, and snowfall continues in the surrounding areas. According to the Japan Meteorological Agency, while the initial pressure pattern will feature higher pressure in the west and lower pressure in the east, the region will gradually come under the influence of a high-pressure system. However, as the area is expected to be affected by a trough of low pressure and moist air, the forecast for northern Gunma Prefecture calls for cloudy skies with occasional sunny periods, with snow continuing until dawn."
    },
    "customData": {
     "JAN": {
      "bands": {
-      "alpine": "low",
-      "treeline": "low",
-      "below_treeline": "no_rating"
+      "alpine": "considerable",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": {
       "alpine": "Low",
-      "treeline": "Low"
+      "treeline": "Fair",
+      "below_treeline": "Good"
      },
      "notes": {
-      "alpine": "There is no information regarding the effects of snowfall or wind.",
-      "treeline": "There is little information available on the effects of snowfall and wind",
-      "below_treeline": "Little snow on the ground"
+      "alpine": "降雪量、風の影響の情報が無い",
+      "treeline": "新たな降雪の結合に関する情報が無い"
      },
-     "url": "https://data.nadare.jp/avalanche_informations/11794?locale=en"
+     "url": "https://data.nadare.jp/avalanche_informations/11827?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -151,7 +151,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM1MjcsInB1ciI6ImJsb2JfaWQifX0=--4246e0e48047aa79a7fc26306ef852e5dc5c0093/11794.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM1NjAsInB1ciI6ImJsb2JfaWQifX0=--710bda45b82375d659698f00ca5a2a3624f1f447/11827.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "Kagura Tanigawa Hotaka",
        "microRegionId": "JP-JAN-KAGURA"
@@ -163,7 +163,7 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11794?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11827?locale=en"
     }
    }
   }

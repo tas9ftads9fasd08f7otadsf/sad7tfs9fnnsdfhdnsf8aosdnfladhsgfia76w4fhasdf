@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "RO-7",
  "languages": [
   "en"
@@ -37,10 +37,10 @@
   {
    "bulletinID": "4ea6e321-3b98-41a6-8f90-143d09be8200",
    "lang": "en",
-   "publicationTime": "2026-12-27T15:43:56.000Z",
+   "publicationTime": "2026-12-29T14:57:35.000Z",
    "validTime": {
-    "startTime": "2026-12-27T18:00:00.000Z",
-    "endTime": "2026-12-29T18:00:00.000Z"
+    "startTime": "2026-12-29T18:00:00.000Z",
+    "endTime": "2026-12-31T18:00:00.000Z"
    },
    "unscheduled": false,
    "regions": [
@@ -61,6 +61,13 @@
      "mainValue": "low",
      "elevation": {
       "upperBound": "1600"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     }
@@ -117,14 +124,40 @@
        "avalancheType": "loose"
       }
      }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 1,
+     "dangerRatingValue": "low",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "endTime": "2026-12-30T18:00:00.000Z",
-      "startTime": "2026-12-29T18:00:00.000Z"
+      "endTime": "2027-01-01T18:00:00.000Z",
+      "startTime": "2026-12-31T18:00:00.000Z"
      }
     }
    ],
@@ -143,7 +176,7 @@
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-27"
+     "mainDate": "2026-12-29"
     },
     "RIKI": {
      "sourceID": "ro-anm"

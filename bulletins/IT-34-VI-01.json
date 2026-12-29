@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "IT-34-VI-01",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "036163c8-0dfa-4ea1-a695-1772c1bf94a3",
+   "bulletinID": "6f67d8db-ab21-4995-af9f-babd29cd7d94",
    "lang": "it",
-   "publicationTime": "2026-12-28T16:00:00Z",
+   "publicationTime": "2026-12-29T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T23:00:00Z",
-    "endTime": "2026-12-29T23:00:00Z"
+    "startTime": "2026-12-29T23:00:00Z",
+    "endTime": "2026-12-30T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -108,14 +108,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "E",
+      "N",
       "NE",
-      "SE",
-      "S",
       "SW",
+      "S",
+      "SE",
       "NW",
-      "W",
-      "N"
+      "E",
+      "W"
      ],
      "elevation": {
       "lowerBound": "1800"
@@ -128,11 +128,11 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "E",
+      "N",
       "NE",
       "NW",
-      "W",
-      "N"
+      "E",
+      "W"
      ],
      "elevation": {
       "lowerBound": "1500"
@@ -141,44 +141,28 @@
      "snowpackStability": "fair",
      "frequency": "few",
      "avalancheSize": 2
-    },
-    {
-     "problemType": "wet_snow",
-     "aspects": [
-      "E",
-      "SE",
-      "S",
-      "SW",
-      "W"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "few",
-     "avalancheSize": 1
     }
    ],
    "tendency": [
     {
-     "tendencyType": "decreasing",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-29T23:00:00Z",
-      "endTime": "2026-12-30T23:00:00Z"
-     }
+      "startTime": "2026-12-30T23:00:00Z",
+      "endTime": "2026-12-31T23:00:00Z"
+     },
+     "highlights": "In molte regioni, giovedì cadrà neve al di sopra dei 1100 m circa. Con la neve fresca, provvisorio aumento del pericolo di valanghe."
     }
    ],
    "avalancheActivity": {
     "highlights": "Gli accumuli di neve ventata devono essere valutati con attenzione.",
-    "comment": "Gli accumuli di neve ventata possono distaccarsi soprattutto in seguito a un forte sovraccarico, specialmente in prossimità delle cime. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza.\nNel corso della giornata saranno possibili colate umide. Il vento ha rimaneggiato intensamente la neve fresca e la neve vecchia."
+    "comment": "Il vento ha rimaneggiato intensamente la neve fresca e la neve vecchia.\nGli accumuli di neve ventata possono distaccarsi soprattutto in seguito a un forte sovraccarico, specialmente in prossimità delle cime. Gli strati deboli presenti nella neve vecchia richiedono attenzione e prudenza."
    },
    "snowpackStructure": {
     "comment": "Il forte vento ha causato il trasporto della neve fresca e, in parte, anche della neve vecchia. Sui pendii ombreggiati, all'interno del manto di neve vecchia si trovano strati fragili.\nAlle quote di bassa e media montagna è presente piuttosto poca neve. La superficie del manto nevoso ha formato solo una sottile crosta da rigelo si ammorbidirà nel corso della giornata."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-29"
+     "mainDate": "2026-12-30"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -197,11 +181,16 @@
     "de": {
      "avalancheActivity": {
       "highlights": "Die Triebschneeansammlungen müssen vorsichtig beurteilt werden.",
-      "comment": "Triebschneeansammlungen können vor allem mit großer Belastung ausgelöst werden, vor allem in Gipfellagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung.\nIm Tagesverlauf sind feuchte Rutsche möglich. Der Wind hat Neu- und Altschnee intensiv verfrachtet."
+      "comment": "Der Wind hat Neu- und Altschnee intensiv verfrachtet.\nTriebschneeansammlungen können vor allem mit großer Belastung ausgelöst werden, vor allem in Gipfellagen. Schwachschichten im Altschnee erfordern Vorsicht und Zurückhaltung."
      },
      "snowpackStructure": {
       "comment": "Der starke Wind hat den Neuschnee und teilweise auch Altschnee verfrachtet. In der Altschneedecke sind an Schattenhängen Schwachschichten vorhanden.\nIn tiefen und mittleren Lagen liegt erst wenig Schnee. Die Schneeoberfläche ist nur dünn gefroren weicht im Tagesverlauf auf."
      },
+     "tendency": [
+      {
+       "highlights": "Am Donnerstag fällt verbreitet Schnee oberhalb von rund 1100 m. Vorübergehender Anstieg der Lawinengefahr mit dem Neuschnee."
+      }
+     ],
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
       "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",
@@ -212,11 +201,16 @@
     "en": {
      "avalancheActivity": {
       "highlights": "The wind slabs must be evaluated with care and prudence.",
-      "comment": "Wind slabs can be released, in particular by large loads, in particular in the vicinity of peaks. Weak layers in the old snowpack necessitate caution and restraint.\nAs the day progresses, moist snow slides are possible. The wind has transported the fresh and old snow significantly."
+      "comment": "The wind has transported the fresh and old snow significantly.\nWind slabs can be released, in particular by large loads, in particular in the vicinity of peaks. Weak layers in the old snowpack necessitate caution and restraint."
      },
      "snowpackStructure": {
       "comment": "The strong wind has transported the new snow and, in some cases, old snow as well. Weak layers exist in the old snowpack on shady slopes.\nAt low and intermediate altitudes thus far only a little snow is lying. The surface of the snowpack is frozen, but not to a significant depth will soften during the day."
      },
+     "tendency": [
+      {
+       "highlights": "Above approximately 1100 m snow will fall on Thursday over a wide area. Temporary increase in avalanche danger as a consequence of the new snow."
+      }
+     ],
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
       "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",
@@ -227,11 +221,16 @@
     "fr": {
      "avalancheActivity": {
       "highlights": "Les accumulations de neige soufflée doivent être évaluées avec précaution.",
-      "comment": "Les accumulations de neige soufflée peuvent être déclenchées surtout avec une surcharge importante, surtout à proximité des sommets. Des couches fragiles dans la neige ancienne demandent prudence et retenue.\nEn cours de journée, des coulées humides sont possibles. Le vent a transporté intensivement la neige fraîche et la neige ancienne."
+      "comment": "Le vent a transporté intensivement la neige fraîche et la neige ancienne.\nLes accumulations de neige soufflée peuvent être déclenchées surtout avec une surcharge importante, surtout à proximité des sommets. Des couches fragiles dans la neige ancienne demandent prudence et retenue."
      },
      "snowpackStructure": {
       "comment": "Le vent fort a transporté la neige fraîche, et partiellement aussi la neige ancienne. Dans le manteau neigeux ancien des couches fragiles sont présentes sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a assez peu de neige. La surface de la neige est regelée sur une faible épaisseur se ramollit en cours de journée."
      },
+     "tendency": [
+      {
+       "highlights": "Jeudi il tombera en général de la neige au-dessus d'environ 1100 m. Augmentation temporaire du danger d'avalanches avec la neige fraîche."
+      }
+     ],
      "regions": {
       "IT-34-BL-05": "Alpago - Cansiglio",
       "IT-34-BL-06": "Vette Feltrine, Visentin, Grappa",

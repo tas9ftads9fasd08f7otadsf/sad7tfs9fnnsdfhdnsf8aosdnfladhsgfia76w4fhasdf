@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "AT-06-04-02",
  "languages": [
   "de",
@@ -53,12 +53,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "e8bf109b-439c-47eb-a5e2-336227699105",
+   "bulletinID": "6f62b872-c910-446b-9575-c216e0935702",
    "lang": "de",
-   "publicationTime": "2026-12-28T16:00:00Z",
+   "publicationTime": "2026-12-29T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T16:00:00Z",
-    "endTime": "2026-12-29T16:00:00Z"
+    "startTime": "2026-12-29T16:00:00Z",
+    "endTime": "2026-12-30T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -113,14 +113,6 @@
     {
      "regionID": "AT-06-11",
      "name": "Mürzsteger Alpen"
-    },
-    {
-     "regionID": "AT-06-17",
-     "name": "Seetaler Alpen"
-    },
-    {
-     "regionID": "AT-06-18-03",
-     "name": "Gurktaler Alpen West"
     }
    ],
    "dangerRatings": [
@@ -141,13 +133,11 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "persistent_weak_layers",
      "aspects": [
-      "S",
-      "SE",
-      "E",
-      "NE",
-      "SW"
+      "NW",
+      "N",
+      "NE"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -161,14 +151,15 @@
      }
     },
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "wind_slab",
      "aspects": [
-      "NW",
-      "N",
+      "S",
+      "SE",
+      "E",
       "NE"
      ],
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
@@ -183,25 +174,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-29T16:00:00Z",
-      "endTime": "2026-12-30T16:00:00Z"
+      "startTime": "2026-12-30T16:00:00Z",
+      "endTime": "2026-12-31T16:00:00Z"
      },
      "highlights": "Am Mittwoch bleibt es niederschlagsfrei. Die Lawinengefahr lässt leicht nach."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Mäßige Lawinengefahr über der Waldgrenze durch frischen Triebschnee und Altschneeproblem im Nordsektor.",
-    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze mäßig. Gefahrenstellen sind insbesondere steile, teilweise frisch eingewehte Bereiche in den Sektoren Nord über Ost bis Süd, wo Schneebrettlawinen von Tourengehern ausgelöst werden können. Besonders im Nordsektor können diese vereinzelt auch große Ausmaße annehmen. Besondere Vorsicht ist beim Übergang von wenig zu viel Schnee geboten."
+    "highlights": "Triebschnee und Altschneeproblem im Nordsektor.",
+    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze mäßig. Gefahrenstellen sind insbesondere steile, teilweise eingewehte Bereiche in den Sektoren Nord über Ost bis Süd, wo Schneebrettlawinen von Tourengehern ausgelöst werden können. Besonders im Nordsektor können diese vereinzelt auch große Ausmaße annehmen. Besondere Vorsicht ist beim Übergang von wenig zu viel Schnee geboten."
    },
    "snowpackStructure": {
-    "comment": "Die Schneedecke ist bis in hohe Lagen fast isotherm, teilweise feucht und relativ stabil. An der Oberfläche hat sich vielerorts eine Schmelzharschkruste gebildet. In den Hochlagen über 2000 m sind aber insbesondere in nördlichen Expositionen bodennah immer noch Schwachschichten aus kantigen Kristallen oder Schwimmschnee zu finden.\nAuf dieses Fundament fielen im Nordstau ab Sonntag Nachmittag etwa 20 cm Neuschnee, südlich des Alpenhauptkamms weniger. Der Neuschnee wurde durch stürmischen West- bis Nordwestwind verfrachtet."
+    "comment": "Die Schneedecke ist bis in hohe Lagen fast isotherm, teilweise feucht und relativ stabil. An der Oberfläche hat sich vielerorts eine Schmelzharschkruste gebildet. Teilweise liegen Triebschneeansammlungen auf der Schmelzkruste auf. In der Schneedecke ist eine Schmelzharschkruste eingelagert. In den Hochlagen sind aber insbesondere in nördlichen Expositionen bodennah immer noch Schwachschichten aus kantigen Kristallen oder Schwimmschnee zu finden."
    },
    "weatherForecast": {
-    "comment": "In der Nacht auf Dienstag bleibt es bedeckt und es schneit vor allem an der Alpennordseite immer wieder ein wenig. Die Schneefallgrenze liegt bei etwa 1100 m und der Wind weht weiterhin stark aus West bis Nordwest. Tagsüber hält der leichte Schneefall und Wind auf der Alpennordseite bis Mittag an, alpensüdseitig kommt schon vormittags immer wieder die Sonne raus. Ab Mittag bessert sich das Bergwetter in der gesamten Steiermark. Die Temperatur in 2000 m liegt in der Früh bei -4 Grad und am Nachmittag bei etwa -2 Grad."
+    "comment": "Die Wetterlage stellt sich auf eine leichte Südwestanströmung um. Es ziehen einige Wolken durch. Die Sonne scheint nur zwischendurch für kurze Zeit. Es bleibt aber niederschlagsfrei."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-29"
+     "mainDate": "2026-12-30"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -219,14 +210,14 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Moderate avalanche risk above the tree line due to fresh drift snow and old snow problems in the northern sector.",
-      "comment": "The avalanche risk is moderate above the tree line. Areas of particular danger include steep, partly freshly wind-drifted sections in the sectors from north through east to south, where snow slab avalanches may be triggered by ski tourers. Particularly in the northern sector, these can occasionally reach large proportions. Particular caution is advised where the snow cover transitions from thin to deep."
+      "highlights": "Drift snow and old snow problems in the northern sector.",
+      "comment": "The avalanche risk is moderate above the tree line. Areas of particular danger include steep, partly wind-blown sections in the sectors from north through east to south, where snow slab avalanches may be triggered by ski tourers. Particularly in the northern sector, these can occasionally reach large proportions. Particular caution is advised where the snow cover transitions from thin to deep."
      },
      "snowpackStructure": {
-      "comment": "The snowpack is almost isothermal right up to high altitudes; in places it is damp and relatively stable. A hard, melted crust has formed on the surface in many places. At high altitudes above 2,000 m, however, weak layers consisting of angular crystals or loose snow can still be found close to the ground, particularly on north-facing slopes.\nOn top of this base, around 20 cm of fresh snow fell on the northern leeward side from Sunday afternoon onwards, with less falling south of the main Alpine ridge. The fresh snow was drifted by stormy westerly to north-westerly winds."
+      "comment": "The snowpack is almost isothermal right up to high altitudes; in places it is damp and relatively stable. In many places, a hard crust formed by melting has developed on the surface. In some places, drifts of wind-blown snow lie on top of the melting crust. A hard, melted crust is embedded within the snowpack. At high altitudes, however, weak layers consisting of angular crystals or loose snow can still be found close to the ground, particularly on north-facing slopes."
      },
      "weatherForecast": {
-      "comment": "Overnight into Tuesday, it will remain overcast, with light snow falling intermittently, particularly on the northern side of the Alps. The snow line will be at around 1,100 metres, and strong winds will continue to blow from the west to north-west. During the day, light snowfall and wind will persist on the northern side of the Alps until midday, whilst on the southern side of the Alps the sun will break through from time to time as early as the morning. From midday onwards, the mountain weather will improve across the whole of Styria. The temperature at 2,000 metres will be -4 degrees in the morning and around -2 degrees in the afternoon."
+      "comment": "The weather is changing to a light south-westerly breeze. A few clouds are passing through. The sun is only shining for short spells. However, it remains dry."
      },
      "tendency": [
       {
@@ -237,10 +228,8 @@
       "AT-06-09": "Eisenerzer Alps",
       "AT-06-06": "Rottenmann Tauern",
       "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-17": "Seetaler Alps",
       "AT-06-05": "Wölz Tauern North",
       "AT-06-10-02": "Hochschwab Mountains",
-      "AT-06-18-03": "Western Gurktal Alps",
       "AT-06-03": "Ennstal Alps",
       "AT-06-02": "Totes Gebirge South",
       "AT-06-01": "Dachstein Mountains",
@@ -253,14 +242,14 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Pericolo di valanghe moderato al di sopra del limite del bosco a causa della neve fresca accumulata e del problema della neve vecchia nel settore nord.",
-      "comment": "Il pericolo di valanghe è moderato al di sopra del limite del bosco. I punti a rischio sono in particolare i tratti ripidi, in parte ricoperti da neve fresca, nei settori che vanno da nord a est fino a sud, dove gli sciatori alpinisti potrebbero provocare valanghe a lastra. Soprattutto nel settore nord, queste valanghe possono occasionalmente assumere anche grandi dimensioni. È necessaria particolare cautela nel passaggio da condizioni di scarsa a abbondante presenza di neve."
+      "highlights": "Neve trasportata dal vento e problema della neve vecchia nel settore nord.",
+      "comment": "Il pericolo di valanghe è moderato al di sopra del limite del bosco. I punti a rischio sono in particolare i tratti ripidi, in parte ricoperti dalla neve, nei settori che vanno da nord a est fino a sud, dove gli sciatori alpinisti possono provocare valanghe a lastra. Soprattutto nel settore nord, queste valanghe possono occasionalmente assumere anche grandi dimensioni. È necessaria particolare cautela nel passaggio da condizioni di scarsa a abbondante presenza di neve."
      },
      "snowpackStructure": {
-      "comment": "Il manto nevoso è quasi isotermico fino alle quote elevate, in parte umido e relativamente stabile. In molti luoghi si è formata in superficie una crosta dura da fusione. Alle quote elevate, oltre i 2000 m, si riscontrano tuttavia ancora, soprattutto sulle esposizioni a nord, strati deboli costituiti da cristalli spigolosi o neve galleggiante a ridosso del terreno.\nSu questa base, a partire da domenica pomeriggio sono caduti circa 20 cm di neve fresca sul versante nord, mentre a sud della cresta principale delle Alpi la quantità è stata inferiore. La neve fresca è stata trasportata da venti tempestosi da ovest a nord-ovest."
+      "comment": "Il manto nevoso è quasi isotermico fino alle quote elevate, in parte umido e relativamente stabile. In molti punti, in superficie si è formata una crosta dura da fusione. In alcuni casi, sulla crosta da fusione si sono accumulati cumuli di neve trasportata dal vento. All’interno del manto nevoso è presente una crosta dura da fusione. Alle quote elevate, tuttavia, soprattutto sulle esposizioni a nord, vicino al suolo si riscontrano ancora strati deboli costituiti da cristalli angolari o neve fluttuante."
      },
      "weatherForecast": {
-      "comment": "Nella notte tra lunedì e martedì il cielo rimarrà coperto e nevicherà di tanto in tanto, soprattutto sul versante nord delle Alpi. Il limite delle nevicate si attesta a circa 1100 m e il vento continuerà a soffiare forte da ovest a nord-ovest. Durante il giorno, le leggere nevicate e il vento sul versante nord delle Alpi persisteranno fino a mezzogiorno, mentre sul versante sud il sole farà capolino già in mattinata. A partire da mezzogiorno il tempo in montagna migliorerà in tutta la Stiria. La temperatura a 2000 m sarà di -4 gradi al mattino e di circa -2 gradi nel pomeriggio."
+      "comment": "Le condizioni meteorologiche stanno cambiando, con un leggero vento da sud-ovest. Passano alcune nuvole. Il sole splende solo a tratti e per brevi periodi. Non sono previste precipitazioni."
      },
      "tendency": [
       {
@@ -271,10 +260,8 @@
       "AT-06-09": "Alpi dell'Eisenerz",
       "AT-06-06": "Tauri di Rottenmann",
       "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-17": "Alpi di Seetal",
       "AT-06-05": "Tauri di Wölz settentrionali",
       "AT-06-10-02": "Monti del Hochschwab",
-      "AT-06-18-03": "Western Gurktal Alps",
       "AT-06-03": "Alpi dell'Ennstal",
       "AT-06-02": "Totes Gebirge meridionali",
       "AT-06-01": "Monti del Dachstein",

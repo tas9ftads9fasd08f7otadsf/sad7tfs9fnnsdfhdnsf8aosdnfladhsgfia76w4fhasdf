@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T04:25:25Z",
+ "generatedAt": "2026-12-29T19:54:42Z",
  "region": "ES-AR-16",
  "languages": [
   "en",
@@ -53,14 +53,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "018cd3f5-8efd-4537-97eb-2e61b5ceb5ae",
+   "bulletinID": "a1bf0352-f5d0-4688-ba90-d20ecc7d40d4",
    "lang": "es",
-   "publicationTime": "2026-12-28T17:03:30Z",
+   "publicationTime": "2026-12-29T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T16:00:00Z",
-    "endTime": "2026-12-29T16:00:00Z"
+    "startTime": "2026-12-29T16:00:00Z",
+    "endTime": "2026-12-30T16:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
      "regionID": "ES-AR-16",
@@ -78,16 +78,6 @@
    "dangerRatings": [
     {
      "mainValue": "low",
-     "elevation": {
-      "upperBound": "2200"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "2200"
-     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -95,45 +85,22 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "N",
+      "NE",
       "E",
       "NW",
-      "NE"
+      "N"
      ],
      "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "2400"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
+     "snowpackStability": "fair",
      "frequency": "few",
      "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
-    {
-     "problemType": "wet_snow",
-     "aspects": [
-      "E",
-      "SE",
-      "SW",
-      "S",
-      "W"
-     ],
-     "elevation": {
-      "upperBound": "2200"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "few",
-     "avalancheSize": 1,
      "dangerRatingValue": "low",
      "customData": {
       "ALBINA": {
-       "avalancheType": "loose"
+       "avalancheType": "slab"
       }
      }
     }
@@ -142,36 +109,29 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-29T16:00:00Z",
-      "endTime": "2026-12-30T16:00:00Z"
+      "startTime": "2026-12-30T16:00:00Z",
+      "endTime": "2026-12-31T16:00:00Z"
      },
      "highlights": "El peligro de aludes de placa no disminuirá aún."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Capas débiles persistentes en altitud. Son de esperar purgas de nieve húmeda durante el día.",
-    "comment": "Las acumulaciones de nieve venteada antiguas deben evaluarse con cautela en laderas umbrías inclinadas por encima de los 2200 m aproximadamente. Los aludes aquí son de manera aislada de tamaño mediano pero aún pueden ser desencadenados por un solo montañero. Estos pueden desencadenarse en las capas más profundas del manto de nieve en particular en zonas de transición de manto delgado a grueso.\nCon la subida de la temperatura diurna y la radiación solar, son probables numerosas purgas de nieve húmeda de tamaño pequeño por debajo de los 2400 m aproximadamente."
+    "highlights": "Capas débiles persistentes en altitud.",
+    "comment": "Las placas de viento antiguas descansan encima de capas débiles en laderas umbrías por encima de los 2400 m aproximadamente. Estas pueden en algunos lugares ser desencadenadas sobre todo por una sobrecarga fuerte y alcanzar un tamaño mediano. Los lugares peligrosos se encuentran sobre todo en las transiciones de manto delgado a grueso, como por ejemplo en la entrada de canales y cubetas y cerca de collados y cordales."
    },
    "snowpackStructure": {
-    "comment": "Los espesores de la nieve varían considerablemente, oscilando entre 20 y 40 cm a 2.000 m. A mayor altitud, apenas hay nieve en las zonas expuestas al viento.\nEn las laderas de sotavento y zonas protegidas se acumuló nieve fresca, sobre todo en vaguadas y barrancos.\nEn umbrías, en las zonas con una base relativamente lisa, donde ya existía un manto de nieve, las placas de viento descansan sobre capas débiles persistentes que siguen activas dando test positivos a la propagación. Las zonas peligrosas coinciden en gran medida con los lugares donde es posible esquiar.\nPor debajo de los 2100m el manto es húmedo hasta la base con una capa de cristales facetados humidificados.\nEn solanas hasta los 2600m se ha producido actividad natural de aludes puntuales de nieve húmeda debido a las altas temperaturas, la radiación solar y la alta humedad relativa del aire."
+    "comment": "Los espesores de la nieve varían considerablemente, oscilando entre 20 y 40 cm a 2.000 m. A mayor altitud, apenas hay nieve en las zonas expuestas al viento. Superficialmente la nieve es muy variable, con presencia abundante de costras y esquí en general complicado.\nEn umbrías, en las zonas con una base relativamente lisa, donde ya existía un manto de nieve, las placas de viento descansan sobre capas débiles persistentes que siguen activas dando test positivos a la propagación. Las zonas peligrosas coinciden en gran medida con los lugares donde es posible esquiar."
    },
    "travelAdvisory": {
-    "comment": "Evita canales y vaguadas con acumulaciones de nieve venteada sobre terreno trampa.\nPrecaución con los obstáculos (tiburones) enterrados, el manto sigue siendo delgado."
+    "comment": "Presta especial atención en los cambios de manto fino a manto grueso en terrenos umbríos.\nPrecaución con los obstáculos (tiburones) enterrados, el manto sigue siendo delgado."
    },
    "weatherForecast": {
-    "comment": "PREDICCIÓN VÁLIDA PARA EL DÍA 29 DESDE LA 00H HASTA LAS 24H\nFENÓMENOS SIGNIFICATIVOS: Rachas muy fuertes de viento en crestas y collados. Estado del cielo: Nubes bajas de madrugada y primeras horas de la mañana, localmente asociadas a brumas y nieblas, tendiendo a despejar en torno al mediodía. Precipitaciones: No se esperan. Viento: Moderado o fuerte de componente norte a primeras horas, con rachas muy fuertes en cotas altas y zonas expuestas, sobre 80 a 90 Km/h, aflojando durante la mañana y girando a oeste. Temperatura: mínimas en ligero o moderado descenso, y máximas en ligero o moderado ascenso. Isocero variando entre 3.300 y 3.400 metros. Fondo de valle (1200 m). Entre -2 ºC y 10 ºC. Viento N 20 km/h tendiendo a flojo variable. Cotas medias (2200 m). Entre 3 ºC y 8 ºC. Viento N 50 km/h tendiendo a W 10 km/h. Cotas altas (3000 m). Entre -2 ºC y 2 ºC. Viento NW 30 tendiendo a W 10 km/h."
+    "comment": "Estado del cielo: Poco nuboso, con nubes altas, aumentando a nuboso durante la tarde de oeste a este.\nPrecipitaciones: No se esperan.\nViento: Flojo o moderado de componente oeste, intensificándose a partir de la tarde, cuando soplará fuerte en cotas altas y zonas expuestas.\nTemperatura: Mínimas con pocos cambios, y máximas en ligero o moderado descenso. Isocero variando entre 3.400 a primeras horas y 2.200 metros al final del día.\nFondo de valle (1200 m). Entre 0 ºC y 10 ºC. Viento flojo variable tendiendo a W 20 km/h.\nCotas medias (2200 m). Entre -1 ºC y 6 ºC. Viento W 20 km/h tendiendo a W 40 km/h.\nCotas altas (3000 m). Entre -7 ºC y 2 ºC. Viento SW 30 Km/h tendiendo a W 60 km/h."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-29",
+     "mainDate": "2026-12-30",
      "bulletinPhotos": [
-      {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/802a853e-da15-42e5-9020-aa51031dee0f.webp",
-       "copyright": "Tato Canela",
-       "date": "2026-12-24",
-       "microRegionId": "ES-AR-19",
-       "locationName": "Gallinero"
-      },
       {
        "url": "https://static-aludes.aragon.es/media_files/ES-AR/40368cad-ed24-4756-9f2d-818704332094.webp",
        "copyright": "Irene Terán",
@@ -180,11 +140,11 @@
        "locationName": "Circo de Armeña"
       },
       {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/6990f197-8520-4a25-90f6-8b1048e3f894.webp",
-       "copyright": "Irene Terán",
-       "date": "2026-12-28",
-       "microRegionId": "ES-AR-16",
-       "locationName": "Circo Armeña"
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/802a853e-da15-42e5-9020-aa51031dee0f.webp",
+       "copyright": "Tato Canela",
+       "date": "2026-12-24",
+       "microRegionId": "ES-AR-19",
+       "locationName": "Gallinero"
       },
       {
        "url": "https://static-aludes.aragon.es/media_files/ES-AR/394c52eb-5c60-4799-9bc0-19cb7e736dba.webp",
@@ -192,6 +152,13 @@
        "date": "2026-12-24",
        "microRegionId": "ES-AR-19",
        "locationName": "Castanesa"
+      },
+      {
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/6990f197-8520-4a25-90f6-8b1048e3f894.webp",
+       "copyright": "Irene Terán",
+       "date": "2026-12-28",
+       "microRegionId": "ES-AR-16",
+       "locationName": "Circo Armeña"
       }
      ]
     },
@@ -211,17 +178,17 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Weakly bonded old snow at higher altitudes. Moist snow slides during the day are to be expected.",
-      "comment": "The old wind slabs must be evaluated with care and prudence on steep shady slopes above approximately 2200 m. In isolated cases the avalanches in these loacations are medium-sized but can be released also by a single winter sport participant. These can be released in deeper layers in particular at transitions from a shallow to a deep snowpack.\nAs a consequence of warming during the day and solar radiation numerous small moist snow slides are to be expected below approximately 2400 m."
+      "highlights": "Weakly bonded old snow at higher altitudes.",
+      "comment": "The old wind slabs are lying on weak layers on shady slopes above approximately 2400 m. They can in some places be released, in particular by large loads and reach medium size. The avalanche prone locations are to be found in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example and adjacent to ridgelines and in pass areas."
      },
      "snowpackStructure": {
-      "comment": "The depth of the snow varies considerably, ranging from 20 to 40 cm at 2,000 m. At higher altitudes, there is hardly any snow in areas exposed to the wind.\nOn leeward slopes, fresh snow has accumulated in areas sheltered from the wind, particularly in valleys and gullies. In areas with a relatively smooth base, where a previous snowpack existed, the snow slabs rest on persistent weak layers that are still active. The hazardous areas largely coincide with the places where it is possible to ski."
+      "comment": "Snow depths vary considerably, ranging from 20 to 40 cm at 2,000 m. At higher altitudes, there is hardly any snow in wind-exposed areas. On the surface, the snow is highly variable, with an abundance of crusts, making skiing generally difficult.\nOn the leeward slopes, in areas with a relatively smooth base where a snowpack was already present, wind slabs rest on persistent weak layers that remain active, yielding positive results in propagation tests. The hazardous areas largely coincide with the places where it is possible to ski."
      },
      "travelAdvisory": {
-      "comment": "Avoid gullies and troughs with drifts of wind-blown snow over treacherous terrain.\nBe cautious of buried obstacles (sharks); the snowpack is still thin."
+      "comment": "Pay special attention to areas where the snowpack transitions from thin to deep on shaded slopes.\nBe cautious of buried obstacles; the snowpack is still thin."
      },
      "weatherForecast": {
-      "comment": "FORECAST VALID FOR THE 28TH FROM 00:00 TO 24:00\nSIGNIFICANT WEATHER EVENTS: Very strong or hurricane-force wind gusts.\nSky Conditions: Partly cloudy, clearing up during the morning.\nPrecipitation: None expected. Wind: Strong northerly wind, with very strong or even hurricane-force gusts at high elevations and in exposed areas, decreasing in intensity in the afternoon.\nTemperature: Moderately rising, with the isocero rising to 3,500 meters.\nValley floor (1,200 m). Between 0 °C and 10 °C. Wind from the north at 40 km/h, decreasing to 20 km/h.\nMid-elevations (2,200 m). Between -1 °C and 6 °C. Wind from the north at 60 km/h, decreasing to 40 km/h.\nHigh elevations (3,000 m). Between -3 °C and 4 °C. Wind from the northeast at 80 km/h, shifting to the northwest at 30 km/h."
+      "comment": "Sky conditions: Partly cloudy, with high clouds, becoming cloudy during the afternoon from west to east.\nPrecipitation: None expected.\nWind: Light to moderate westerly, strengthening from the afternoon onwards, when it will be strong at high altitudes and in exposed areas.\nTemperature: Minimum temperatures with little change, and maximum temperatures falling slightly or moderately. The isocero will vary between 3,400 metres in the early hours and 2,200 metres by the end of the day.\nValley floor (1,200 m). Between 0 ºC and 10 ºC. Light, variable wind tending towards W at 20 km/h.\nMid-altitudes (2,200 m). Between -1 ºC and 6 ºC. Wind from the west at 20 km/h, veering west at 40 km/h.\nHigh altitudes (3,000 m). Between -7 ºC and 2 ºC. Wind from the south-west at 30 km/h, veering west at 60 km/h."
      },
      "tendency": [
       {
@@ -236,8 +203,8 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige ancienne fragile en altitude. Il faut s'attendre à des coulées humides en cours de journée.",
-      "comment": "Les anciennes accumulations de neige soufflée doivent être évaluées avec précaution sur les pentes raides à l'ombre au-dessus d'environ 2200 m. Les avalanches y sont de manière isolée de taille moyenne mais aussi déclenchables par un seul amateur de sports d'hiver. Celles-ci peuvent être déclenchées surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés dans les couches plus profondes du manteau neigeux.\nDes coulées humides très nombreuses de petite taille sont à attendre avec le réchauffement diurne et le rayonnement solaire en dessous d'environ 2400 m."
+      "highlights": "Neige ancienne fragile en altitude.",
+      "comment": "Les accumulations de neige soufflée anciennes reposent sur des couches fragiles sur les pentes à l'ombre au-dessus d'environ 2400 m. Elles peuvent par endroits être déclenchées surtout avec une surcharge importante et atteindre une taille moyenne. Les endroits dangereux se situent surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, et particulièrement à l'entrée des combes et des couloirs ainsi que près des crêtes et des cols."
      },
      "tendency": [
       {
