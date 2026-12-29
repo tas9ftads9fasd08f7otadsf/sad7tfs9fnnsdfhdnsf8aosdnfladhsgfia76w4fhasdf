@@ -81,6 +81,7 @@ How to compare: `.claude/skills/mapy-restyle/SKILL.md`. Colours alone: [coloring
 | Buildings | roofs `#dfd3b9`, walls a soft `#bfb8a9` edge at z17–z18; no dark band | `building-3d` `#d8ccb1` under a 0.15 light (`BUILDING_LIGHT`) | follows | 604 |
 | Garden colonies | the residential land's colour, `#e1d4b6` far out and `#efe6d4` close up (Malá Osada, Studený Dolec) | `landcover-garden` variant `allotments` | follows | 604 |
 | Building names | palaces, galleries, chapels named from z15 (Mirbachov palác, Galéria HIT) | `building-pkg-name` from z16, POI | to do: Mapy names many more buildings | |
+| Viewpoints, sights | no camera mark and no name; a few sights are named as plain places | POI of class `attraction`: the camera icon stays, unnamed | names follow | 841 |
 | Memorials, graves | none at z15 | POI | follows | |
 
 Add a row for each element you compare, followed or not; "to do" rows are the next work.

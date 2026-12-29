@@ -1327,6 +1327,8 @@ const PARK_MARKED = ["!", ["any",
   ["==", str("class"), "protected_area"],
   ...spellings("ochranné_pásmo").map((cls) => ["in", cls, PARK_CLASS]),
   ["in", "(external)", str("class")]]];
+/** OpenMapTiles puts tourism=viewpoint and attraction here; the map draws a camera. */
+export const PHOTO_SPOT_CLASS = "attraction";
 // a named park is a point of interest in the tiles; its name, not a tree, marks it
 export const PARK_POINT_CLASSES = ["park", "garden"];
 // Mapy draws a service road closed to the public pale blue-grey, a parking aisle white
@@ -7176,7 +7178,8 @@ export function buildStyle({
     "icon-image": iconExpr,
     "icon-size": scaled([[14, 0.9], [18, 1.1], [20, 1.3]]),
     "icon-optional": true,
-    "text-field": nameExpr,
+    // viewpoints and sights: Mapy names none of these spots
+    "text-field": ["case", ["==", str("class"), PHOTO_SPOT_CLASS], "", nameExpr],
     "text-font": REG,
     "text-size": zl([[14, 10], [18, 12], [20, 14]]),
     "text-offset": [0, 1.1],
