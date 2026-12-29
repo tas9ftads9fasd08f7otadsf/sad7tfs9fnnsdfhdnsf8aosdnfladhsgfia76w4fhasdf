@@ -1757,6 +1757,9 @@ export const TRAIL_KIND_COLOURED = ["bicycle"];
 export const TRAIL_UNSIGNED = ["mtb"];
 
 /** Kinds whose one-way ways get arrows, and how far apart in px. */
+/** From this zoom the cycle signs of routes sharing a road all show, stacked. */
+export const TRAIL_CYCLE_STACK_ZOOM = 14;
+
 export const TRAIL_ARROWED = ["bicycle", "mtb"];
 export const TRAIL_ARROW_SPACING = 110;
 export const TRAIL_MTB_LABEL_SPACING = 40;
@@ -6147,7 +6150,8 @@ export function buildStyle({
             "icon-padding": TRAIL_MARK_PADDING,
             // stĺpik sa kreslí celý: značky v ňom majú prekryté kolízne
             // obdĺžniky a MapLibre by nechala jedinú
-            "icon-allow-overlap": true,
+            // a town's short route pieces each took a sign; far out Mapy keeps them apart
+            "icon-allow-overlap": cycle ? ["step", ["zoom"], false, TRAIL_CYCLE_STACK_ZOOM, true] : true,
             // poradie v rade rozhodujú dáta (`off`); sort-key je pre značky
             // dvoch rôznych ciest na jednom mieste
             "symbol-sort-key": trailSort
@@ -6323,6 +6327,9 @@ export function buildStyle({
         ]
       );
     }
+    // a later layer is placed first: a cycle sign takes its spot, the number repeats elsewhere
+    const signs = L.findIndex((l) => l.id === "trail-bicycle-mark");
+    if (signs >= 0) L.push(...L.splice(signs, 1));
   }
 
   // a town's built-up ground lies under every area, so its parks and woods show as on Mapy

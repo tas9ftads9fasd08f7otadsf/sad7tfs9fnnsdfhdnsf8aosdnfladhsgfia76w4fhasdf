@@ -73,3 +73,17 @@ test("748 cycle routes are signed from Mapy's z14, upright; hiking is not", () =
   assert.notDeepEqual(layer("trail-hiking-mark").layout["icon-image"], CYCLE_SIGN_IMAGE);
   assert.match(overrides, /"trail-hiking-mark": \{\s*"minzoom": 16\b/);
 });
+
+// 840 bug: short route pieces in towns each drew a sign over its neighbours
+test("cycle signs keep off each other, hiking marks still stack", () => {
+  assert.deepEqual(layer("trail-bicycle-mark").layout["icon-allow-overlap"], ["step", ["zoom"], false, 14, true]);
+  assert.equal(layer("trail-hiking-mark").layout["icon-allow-overlap"], true);
+});
+
+// 840 bug: numbers placed first took the signs' places in open country
+test("a cycle sign is placed before every route name and number", () => {
+  const ids = style.layers.map((l) => l.id);
+  const sign = ids.indexOf("trail-bicycle-mark");
+  for (const id of ids.filter((i) => /^trail-.*-(label|ref)$/.test(i))) assert.ok(ids.indexOf(id) < sign, id);
+  assert.equal(ids.filter((i) => i === "trail-bicycle-mark").length, 1);
+});
