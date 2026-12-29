@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T22:23:58Z",
+ "generatedAt": "2026-12-29T04:25:25Z",
  "continent": "europe",
  "languages": [
   "ca",
@@ -159,17 +159,15 @@
    "regions": [
     "CZ"
    ],
-   "status": "ok",
-   "languages": [
-    "cs"
-   ],
+   "status": "out-of-season",
+   "languages": [],
    "documents": [
     {
      "language": "cs",
      "format": "hscr-json",
      "url": "https://www.horskasluzba.cz/cz/avalanche-json",
-     "status": "ok",
-     "bulletins": 3
+     "status": "failed",
+     "error": "no bulletins in the document"
     }
    ]
   },
@@ -221,21 +219,21 @@
     {
      "language": "ca",
      "format": "icgc-json",
-     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-28;1",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-29;1",
      "status": "ok",
      "bulletins": 6
     },
     {
      "language": "es",
      "format": "icgc-json",
-     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-28;2",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-29;2",
      "status": "ok",
      "bulletins": 6
     },
     {
      "language": "en",
      "format": "icgc-json",
-     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-28;3",
+     "url": "https://bpa.icgc.cat/api/apiext/butlletiglobal?values=2026-12-29;3",
      "status": "ok",
      "bulletins": 6
     }
@@ -398,7 +396,7 @@
     {
      "language": "it",
      "format": "meteomont-json",
-     "url": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data=2026-12-28",
+     "url": "https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data=2026-12-29",
      "status": "ok",
      "bulletins": 5
     }
@@ -426,14 +424,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 72
+     "bulletins": 48
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 72
+     "bulletins": 48
     }
    ]
   },
@@ -1397,11 +1395,11 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "sma-nord-2026-12-28",
-   "publicationTime": "2026-12-28T15:00:00Z",
+   "bulletinID": "sma-nord-2026-12-29",
+   "publicationTime": "2026-12-29T15:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T15:00:00Z",
-    "endTime": "2026-12-29T15:00:00Z"
+    "startTime": "2026-12-29T15:00:00Z",
+    "endTime": "2026-12-30T15:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -1429,11 +1427,11 @@
    }
   },
   {
-   "bulletinID": "sma-centre-2026-12-28",
-   "publicationTime": "2026-12-28T15:00:00Z",
+   "bulletinID": "sma-centre-2026-12-29",
+   "publicationTime": "2026-12-29T15:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T15:00:00Z",
-    "endTime": "2026-12-29T15:00:00Z"
+    "startTime": "2026-12-29T15:00:00Z",
+    "endTime": "2026-12-30T15:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -1461,11 +1459,11 @@
    }
   },
   {
-   "bulletinID": "sma-sud-2026-12-28",
-   "publicationTime": "2026-12-28T15:00:00Z",
+   "bulletinID": "sma-sud-2026-12-29",
+   "publicationTime": "2026-12-29T15:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T15:00:00Z",
-    "endTime": "2026-12-29T15:00:00Z"
+    "startTime": "2026-12-29T15:00:00Z",
+    "endTime": "2026-12-30T15:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -37267,7 +37265,8 @@
    },
    "customData": {
     "RIKI": {
-     "sourceID": "cz-hs-cr"
+     "sourceID": "cz-hs-cr",
+     "stale": true
     }
    }
   },
@@ -37302,7 +37301,8 @@
    },
    "customData": {
     "RIKI": {
-     "sourceID": "cz-hs-cr"
+     "sourceID": "cz-hs-cr",
+     "stale": true
     }
    }
   },
@@ -37337,7 +37337,8 @@
    },
    "customData": {
     "RIKI": {
-     "sourceID": "cz-hs-cr"
+     "sourceID": "cz-hs-cr",
+     "stale": true
     }
    }
   },
@@ -39331,50 +39332,6 @@
    }
   },
   {
-   "bulletinID": "imo-AF-2026-12-28",
-   "validTime": {
-    "startTime": "2026-12-28T00:00:00Z",
-    "endTime": "2026-12-29T00:00:00Z"
-   },
-   "unscheduled": false,
-   "regions": [
-    {
-     "regionID": "IS-AF",
-     "name": "Austfirðir"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "snowpackStructure": {
-    "comment": "Það er almennt frekar snjólétt til fjalla en þó hafa vindflekar myndast í gyljum og lægðum. Snjógryfja tekin í Oddskarði sýndi veikt lag (CT 0) í 8 cm. Hiti hefur farið yfir frostmark upp í miðjar hlíðar og er hjarn og skari í um 500 m hæð. Núverandi snjóþekja ætti að hafa sjatnast og styrkst í hlýindunum í dag, mánudag. Búast má við að fleiri vindflekar myndist í suðvestlægum viðhorfum í snjókomu og hvassviðri á miðvikudag."
-   },
-   "lang": "is",
-   "source": {
-    "provider": {
-     "name": "Veðurstofa Íslands",
-     "website": "https://www.vedur.is/snjoflod/en/"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "is-imo"
-    }
-   },
-   "translations": {
-    "en": {
-     "snowpackStructure": {
-      "comment": "Snow cover is generally thin in the mountains, although wind slabs have formed in gullies and depressions. A snow pit in Oddskarð revealed a weak layer at a depth of 8 cm (CT0). Temperatures have risen above freezing up to mid-slope elevations where the snowpack has a firmer crust. The existing snowpack is expected to have settled and gained strength during the mild weather on Monday. Wind slabs are expected to form on southwest-facing slopes during snowfall and strong winds on Wednesday."
-     },
-     "regions": {
-      "IS-AF": "Austfirðir"
-     }
-    }
-   }
-  },
-  {
    "bulletinID": "imo-AF-2026-12-29",
    "validTime": {
     "startTime": "2026-12-29T00:00:00Z",
@@ -39463,16 +39420,16 @@
    }
   },
   {
-   "bulletinID": "imo-EY-2026-12-28",
+   "bulletinID": "imo-AF-2026-12-31",
    "validTime": {
-    "startTime": "2026-12-28T00:00:00Z",
-    "endTime": "2026-12-29T00:00:00Z"
+    "startTime": "2026-12-31T00:00:00Z",
+    "endTime": "2027-01-01T00:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "IS-EY",
-     "name": "Eyjafjörður, innanverður"
+     "regionID": "IS-AF",
+     "name": "Austfirðir"
     }
    ],
    "dangerRatings": [
@@ -39481,7 +39438,7 @@
     }
    ],
    "snowpackStructure": {
-    "comment": "Búist er við töluverðum skafrenningi í norðaustanátt á miðvikudag og myndun vindfleka, einkum í suður- og vesturvísandi hlíðum sem og í giljum og dældum. Snjóþekjan er nokkuð samfelld ofan 500–600 m hæðar en mun þynnri neðar. Grafin veik lög gætu enn verið til staðar í öllum viðhorfum ofan 800 m hæðar."
+    "comment": "Það er almennt frekar snjólétt til fjalla en þó hafa vindflekar myndast í gyljum og lægðum. Snjógryfja tekin í Oddskarði sýndi veikt lag (CT 0) í 8 cm. Hiti hefur farið yfir frostmark upp í miðjar hlíðar og er hjarn og skari í um 500 m hæð. Núverandi snjóþekja ætti að hafa sjatnast og styrkst í hlýindunum í dag, mánudag. Búast má við að fleiri vindflekar myndist í suðvestlægum viðhorfum í snjókomu og hvassviðri á miðvikudag."
    },
    "lang": "is",
    "source": {
@@ -39498,10 +39455,10 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "Considerable wind drift is expected on Wednesday in NE-winds. Wind slabs are expected to develop especially on southerly and westerly aspects and in gullies and depressions. The snowpack is fairly continuous above 500–600 m elevation, but significantly thinner lower down. Buried weak layers may still be present above 800 m on all aspects."
+      "comment": "Snow cover is generally thin in the mountains, although wind slabs have formed in gullies and depressions. A snow pit in Oddskarð revealed a weak layer at a depth of 8 cm (CT0). Temperatures have risen above freezing up to mid-slope elevations where the snowpack has a firmer crust. The existing snowpack is expected to have settled and gained strength during the mild weather on Monday. Wind slabs are expected to form on southwest-facing slopes during snowfall and strong winds on Wednesday."
      },
      "regions": {
-      "IS-EY": "Eyjafjörður, innanverður"
+      "IS-AF": "Austfirðir"
      }
     }
    }
@@ -39595,25 +39552,25 @@
    }
   },
   {
-   "bulletinID": "imo-SV-2026-12-28",
+   "bulletinID": "imo-EY-2026-12-31",
    "validTime": {
-    "startTime": "2026-12-28T00:00:00Z",
-    "endTime": "2026-12-29T00:00:00Z"
+    "startTime": "2026-12-31T00:00:00Z",
+    "endTime": "2027-01-01T00:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "IS-SV",
-     "name": "Suðvesturhornið"
+     "regionID": "IS-EY",
+     "name": "Eyjafjörður, innanverður"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate"
+     "mainValue": "considerable"
     }
    ],
    "snowpackStructure": {
-    "comment": "Almennt þunn snjóþekja en þykkari í hléhlíðum þar sem vindflekar gætu hafa myndast. Veikleiki er til staðar í snjóþekjunni í norðlægum viðhorfum."
+    "comment": "Búist er við töluverðum skafrenningi í norðaustanátt á miðvikudag og myndun vindfleka, einkum í suður- og vesturvísandi hlíðum sem og í giljum og dældum. Snjóþekjan er nokkuð samfelld ofan 500–600 m hæðar en mun þynnri neðar. Grafin veik lög gætu enn verið til staðar í öllum viðhorfum ofan 800 m hæðar."
    },
    "lang": "is",
    "source": {
@@ -39630,10 +39587,10 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "Generally thin snowpack, but thicker on lee slopes where wind has deposited snow into drifts, which might have formed windslabs. A weak layer is present in the snowpack on north-facing slopes."
+      "comment": "Considerable wind drift is expected on Wednesday in NE-winds. Wind slabs are expected to develop especially on southerly and westerly aspects and in gullies and depressions. The snowpack is fairly continuous above 500–600 m elevation, but significantly thinner lower down. Buried weak layers may still be present above 800 m on all aspects."
      },
      "regions": {
-      "IS-SV": "Suðvesturhornið"
+      "IS-EY": "Eyjafjörður, innanverður"
      }
     }
    }
@@ -39727,25 +39684,25 @@
    }
   },
   {
-   "bulletinID": "imo-TN-2026-12-28",
+   "bulletinID": "imo-SV-2026-12-31",
    "validTime": {
-    "startTime": "2026-12-28T00:00:00Z",
-    "endTime": "2026-12-29T00:00:00Z"
+    "startTime": "2026-12-31T00:00:00Z",
+    "endTime": "2027-01-01T00:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "IS-TN",
-     "name": "Tröllaskagi, utanverður"
+     "regionID": "IS-SV",
+     "name": "Suðvesturhornið"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable"
+     "mainValue": "moderate"
     }
    ],
    "snowpackStructure": {
-    "comment": "Óstöðugir vindflekar hafa myndast til fjalla þar sem snjór hefur safnast eftir ofankomu og skafrenning síðustu daga. Búist er við áframhaldandi myndun vindfleka í suður- og vesturvísandi hlíðum í hvassri norðaustanátt á þriðjudag og miðvikudag. Veikt lag með köntuðum kristöllum fannst á 30 cm dýpi, nærri jörðu, í snjógryfju sem tekin var í Hólakotshyrnu við Ólafsfjörð þann 27. desember. Grunur er um að grafið yfirborðshrím frá 14.–15. desember sé enn til staðar, sérstaklega í giljum og suðvesturvísandi hlíðum. Snjógryfja sem tekin var 27. desember í suðurvísandi hlíð ofan við Siglufjörð sýndi engin merki um óstöðugleika."
+    "comment": "Almennt þunn snjóþekja en þykkari í hléhlíðum þar sem vindflekar gætu hafa myndast. Veikleiki er til staðar í snjóþekjunni í norðlægum viðhorfum."
    },
    "lang": "is",
    "source": {
@@ -39762,10 +39719,10 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "Unstable wind slabs have formed in the mountains where snow has accumulated following snowfall and wind transport over the past few days. Wind slabs are expected to continue developing on S- and W-facing slopes in strong NE-winds on Tuesday and Wednesday. We weak layer with faceted crystals was observed at 30 cm, close to the ground, in a a snow pit taken on Hólakotshyrna close to Ólafsfjörður on 27. December. Buried surface hoar from December 14–15 is suspected, particularly in gullies and on southwest-facing slopes. A snowpit taken on 27. December on a southfacing slope above Siglufjörður showed no signs of instability."
+      "comment": "Generally thin snowpack, but thicker on lee slopes where wind has deposited snow into drifts, which might have formed windslabs. A weak layer is present in the snowpack on north-facing slopes."
      },
      "regions": {
-      "IS-TN": "Tröllaskagi, utanverður"
+      "IS-SV": "Suðvesturhornið"
      }
     }
    }
@@ -39859,25 +39816,25 @@
    }
   },
   {
-   "bulletinID": "imo-VN-2026-12-28",
+   "bulletinID": "imo-TN-2026-12-31",
    "validTime": {
-    "startTime": "2026-12-28T00:00:00Z",
-    "endTime": "2026-12-29T00:00:00Z"
+    "startTime": "2026-12-31T00:00:00Z",
+    "endTime": "2027-01-01T00:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "IS-VN",
-     "name": "Vestfirðir, norðanverðir"
+     "regionID": "IS-TN",
+     "name": "Tröllaskagi, utanverður"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate"
+     "mainValue": "considerable"
     }
    ],
    "snowpackStructure": {
-    "comment": "Búist við að vindflekar myndist á S-V-viðhorfum í talsverðri snjókomu í hvassri NA-átt á þriðjudag og miðvikudag. 30 cm snjór sem féll á jóladag er byrjaður að stífna og sjatna. Á mánudag bráðnaði snjór að mestu neðan við 200 m í rigningu en snjókoma var enn til fjalla. Eldri, undirliggjandi snjór er almennt talinn stöðugur."
+    "comment": "Óstöðugir vindflekar hafa myndast til fjalla þar sem snjór hefur safnast eftir ofankomu og skafrenning síðustu daga. Búist er við áframhaldandi myndun vindfleka í suður- og vesturvísandi hlíðum í hvassri norðaustanátt á þriðjudag og miðvikudag. Veikt lag með köntuðum kristöllum fannst á 30 cm dýpi, nærri jörðu, í snjógryfju sem tekin var í Hólakotshyrnu við Ólafsfjörð þann 27. desember. Grunur er um að grafið yfirborðshrím frá 14.–15. desember sé enn til staðar, sérstaklega í giljum og suðvesturvísandi hlíðum. Snjógryfja sem tekin var 27. desember í suðurvísandi hlíð ofan við Siglufjörð sýndi engin merki um óstöðugleika."
    },
    "lang": "is",
    "source": {
@@ -39894,10 +39851,10 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "Wind slabs are expected to develop on S-W-aspects due to considerable snowfall in strong NE-winds on Tuesday and Wednesday. The approximately 30 cm of snow that fell on 25 December has begun to consolidate and settle. On Monday there was considerable snowmelt due to rain below 200 m, with snowfall in the mountains. The underlying older snowpack is considered generally stable."
+      "comment": "Unstable wind slabs have formed in the mountains where snow has accumulated following snowfall and wind transport over the past few days. Wind slabs are expected to continue developing on S- and W-facing slopes in strong NE-winds on Tuesday and Wednesday. We weak layer with faceted crystals was observed at 30 cm, close to the ground, in a a snow pit taken on Hólakotshyrna close to Ólafsfjörður on 27. December. Buried surface hoar from December 14–15 is suspected, particularly in gullies and on southwest-facing slopes. A snowpit taken on 27. December on a southfacing slope above Siglufjörður showed no signs of instability."
      },
      "regions": {
-      "IS-VN": "Vestfirðir, norðanverðir"
+      "IS-TN": "Tröllaskagi, utanverður"
      }
     }
    }
@@ -39951,6 +39908,50 @@
    "validTime": {
     "startTime": "2026-12-30T00:00:00Z",
     "endTime": "2026-12-31T00:00:00Z"
+   },
+   "unscheduled": false,
+   "regions": [
+    {
+     "regionID": "IS-VN",
+     "name": "Vestfirðir, norðanverðir"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "considerable"
+    }
+   ],
+   "snowpackStructure": {
+    "comment": "Búist við að vindflekar myndist á S-V-viðhorfum í talsverðri snjókomu í hvassri NA-átt á þriðjudag og miðvikudag. 30 cm snjór sem féll á jóladag er byrjaður að stífna og sjatna. Á mánudag bráðnaði snjór að mestu neðan við 200 m í rigningu en snjókoma var enn til fjalla. Eldri, undirliggjandi snjór er almennt talinn stöðugur."
+   },
+   "lang": "is",
+   "source": {
+    "provider": {
+     "name": "Veðurstofa Íslands",
+     "website": "https://www.vedur.is/snjoflod/en/"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "is-imo"
+    }
+   },
+   "translations": {
+    "en": {
+     "snowpackStructure": {
+      "comment": "Wind slabs are expected to develop on S-W-aspects due to considerable snowfall in strong NE-winds on Tuesday and Wednesday. The approximately 30 cm of snow that fell on 25 December has begun to consolidate and settle. On Monday there was considerable snowmelt due to rain below 200 m, with snowfall in the mountains. The underlying older snowpack is considered generally stable."
+     },
+     "regions": {
+      "IS-VN": "Vestfirðir, norðanverðir"
+     }
+    }
+   }
+  },
+  {
+   "bulletinID": "imo-VN-2026-12-31",
+   "validTime": {
+    "startTime": "2026-12-31T00:00:00Z",
+    "endTime": "2027-01-01T00:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -43654,7 +43655,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low"
+     "mainValue": "moderate"
     }
    ],
    "lang": "it",
@@ -43699,67 +43700,6 @@
    "customData": {
     "RIKI": {
      "sourceID": "it-meteomont-carabinieri"
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475378",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Unngå leområder hvor det samler seg fersk fokksnø. Det finnes vedvarende svake lag i snødekket.",
-   "regions": [
-    {
-     "regionID": "NO-3003",
-     "name": "Nordenskiöld Land"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Kraftig vind de siste dagene har transportert snø inn i leheng og dannet ferske fokksnøflak. Gunstige temperaturer stabiliserer fokksnøflaken. Det finnes også vedvarende svake lag høyt i snødekket som er vanskelige å påvirke.\n\nVær ekstra oppmerksom i og nær fjellsider der det samler seg mye snø og hvor du finner fersk fokksnø. Skytende sprekker eller drønn i snødekket er tydelige tegn på ustabilitet."
-   },
-   "snowpackStructure": {
-    "comment": "Det er varierende snødekke, og generelt er snøoverflaten i stor grad vindpåvirket. I enkelte skjermede områder finnes det 20–30 cm løssnø. Det er mer snø i vestvendte sider enn i østvendte sider. Snømengdene begynner å nærme seg normalen for årstiden, og terrenget er flere steder i ferd med å jevnes ut.\n\nDypere i det eldre snødekket finnes kantkornlag, både ved bakken og høyere i snødekket i forbindelse med et skarelag. Observasjoner fra søndag viser at det er vanskelig å løse ut skred på vedvarende svake lag."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Avoid wind-loaded areas where fresh wind slabs are accumulating. Persistent weak layers are present in the snowpack.",
-     "avalancheActivity": {
-      "comment": "Kraftig vind de siste dagene har transportert snø inn i leheng og dannet ferske fokksnøflak. Gunstige temperaturer stabiliserer fokksnøflaken. Det finnes også vedvarende svake lag høyt i snødekket som er vanskelige å påvirke.\n\nVær ekstra oppmerksom i og nær fjellsider der det samler seg mye snø og hvor du finner fersk fokksnø. Skytende sprekker eller drønn i snødekket er tydelige tegn på ustabilitet."
-     },
-     "snowpackStructure": {
-      "comment": "Det er varierende snødekke, og generelt er snøoverflaten i stor grad vindpåvirket. I enkelte skjermede områder finnes det 20–30 cm løssnø. Det er mer snø i vestvendte sider enn i østvendte sider. Snømengdene begynner å nærme seg normalen for årstiden, og terrenget er flere steder i ferd med å jevnes ut.\n\nDypere i det eldre snødekket finnes kantkornlag, både ved bakken og høyere i snødekket i forbindelse med et skarelag. Observasjoner fra søndag viser at det er vanskelig å løse ut skred på vedvarende svake lag."
-     },
-     "regions": {
-      "NO-3003": "Nordenskiöld Land"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      },
-      {
-       "comment": "You can trigger avalanches on some steep slopes. Avalanches can get large enough to bury a car or destroy a small house (size 3)."
-      }
-     ]
     }
    }
   },
@@ -43866,64 +43806,6 @@
    }
   },
   {
-   "bulletinID": "nve-475379",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Kraftig vind og litt nysnø kan danne ustabile fokksnøflak i leområder. Unngå områder med fersk fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3006",
-     "name": "Finnmarkskysten"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "low"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Litt nysnø og sterk vind gjøre at det dannes ferske, ustabile fokksnøflak over mildværsgrensen. Begrensede nysnømengder og lite tilgjengelig snø for vindtransport gjør at eventuelle skred stort sett ventes å være små."
-   },
-   "snowpackStructure": {
-    "comment": "Det er lite snø og generelt usammenhengende snødekke, særlig i nord. Det er noe mer snø i sørlige del av regionen. Snødekket er generelt hardt og påvirket av sterk vind fra sør den siste tiden.\n\nI områder over ca. 200 moh som har hatt sammenhengende snødekke gjennom desember, finnes det kantkorn og begerkrystaller nær bakken. Disse svake lagene ligger imidlertid godt beskyttet av overliggende snø."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and some fresh snow may form unstable wind slabs in lee areas. Avoid areas with fresh wind slabs.",
-     "avalancheActivity": {
-      "comment": "Litt nysnø og sterk vind gjøre at det dannes ferske, ustabile fokksnøflak over mildværsgrensen. Begrensede nysnømengder og lite tilgjengelig snø for vindtransport gjør at eventuelle skred stort sett ventes å være små."
-     },
-     "snowpackStructure": {
-      "comment": "Det er lite snø og generelt usammenhengende snødekke, særlig i nord. Det er noe mer snø i sørlige del av regionen. Snødekket er generelt hardt og påvirket av sterk vind fra sør den siste tiden.\n\nI områder over ca. 200 moh som har hatt sammenhengende snødekke gjennom desember, finnes det kantkorn og begerkrystaller nær bakken. Disse svake lagene ligger imidlertid godt beskyttet av overliggende snø."
-     },
-     "regions": {
-      "NO-3006": "Finnmarkskysten"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475482",
    "publicationTime": "2026-12-28T14:28:27Z",
    "validTime": {
@@ -44019,64 +43901,6 @@
      "regions": {
       "NO-3006": "Finnmarkskysten"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475380",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Kraftig vind og nysnø gir økt skredfare. Unngå leområder der det samler seg fersk fokksnø. Det er usikkerhet knyttet til forventede nedbørsmengder.",
-   "regions": [
-    {
-     "regionID": "NO-3007",
-     "name": "Vest-Finnmark"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "I leområder over mildværsgrensen kan nysnø og kraftig vind føre til at ustabile fokksnøflak raskt bygger seg opp. Skred vil være lette å løse ut og enkelte kan løsne av seg selv. Skredfaren er størst i den vestlige delen av regionen ved Øksfjordhalvøya, der nedbørsmengdene ventes å bli størst."
-   },
-   "snowpackStructure": {
-    "comment": "Det er generelt et tynt snødekke i regionen som er påvirket av sterk vind fra sør den siste tiden. I vindutsatt terreng er snøoverflaten hard skare. I skjermede terrengformasjoner ligger det hardere fokksnøflak. Noen steder består overflaten av fokksnø som begynner å omdannes til kantkorn.\n\nDet er observert kantkorn på undersiden av skarelag og nært bakken. Foreløpig er dette ikke et utpreget skredproblem siden det ligger godt beskyttet av overliggende snødekke."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates. There is uncertainty regarding the forecast precipitation amounts.",
-     "avalancheActivity": {
-      "comment": "I leområder over mildværsgrensen kan nysnø og kraftig vind føre til at ustabile fokksnøflak raskt bygger seg opp. Skred vil være lette å løse ut og enkelte kan løsne av seg selv. Skredfaren er størst i den vestlige delen av regionen ved Øksfjordhalvøya, der nedbørsmengdene ventes å bli størst."
-     },
-     "snowpackStructure": {
-      "comment": "Det er generelt et tynt snødekke i regionen som er påvirket av sterk vind fra sør den siste tiden. I vindutsatt terreng er snøoverflaten hard skare. I skjermede terrengformasjoner ligger det hardere fokksnøflak. Noen steder består overflaten av fokksnø som begynner å omdannes til kantkorn.\n\nDet er observert kantkorn på undersiden av skarelag og nært bakken. Foreløpig er dette ikke et utpreget skredproblem siden det ligger godt beskyttet av overliggende snødekke."
-     },
-     "regions": {
-      "NO-3007": "Vest-Finnmark"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -44180,64 +44004,6 @@
    }
   },
   {
-   "bulletinID": "nve-475421",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Kraftig vind og snøfall gir økt skredfare. Unngå leområder der det samler seg fersk fokksnø. Det er usikkerhet knyttet til forventede nedbørsmengder.",
-   "regions": [
-    {
-     "regionID": "NO-3009",
-     "name": "Nord-Troms"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "I leområder over mildværsgrensen kan nysnø og kraftig vind føre til rask oppbygging av ustabile fokksnøflak. Skred vil være lette å løse ut og enkelte kan løsne av seg selv. Skredfaren er størst i den nordlige delen av regionen ved Arnøya, der nedbørsmengdene ventes å bli størst."
-   },
-   "snowpackStructure": {
-    "comment": "Det er stor variasjon i snøoverflaten, med litt løssnø i skogen noen plasser og mer vindpreget overflate over skoggrensen. Stedvis er det fokksnøflak etter sterk vind på fredag.\n\nI kystnære strøk er det lite snø i lavlandet.\n\nNede i snødekket er det observert kantkorn rundt eldre mildværsskare og ved bakken. Det er ikke observert skredaktivitet på disse lagene, men faretegn som drønn på fredag tyder på at det kan påvirkes av skiløpere enkelte steder."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates. There is uncertainty regarding the forecast precipitation amounts.",
-     "avalancheActivity": {
-      "comment": "I leområder over mildværsgrensen kan nysnø og kraftig vind føre til rask oppbygging av ustabile fokksnøflak. Skred vil være lette å løse ut og enkelte kan løsne av seg selv. Skredfaren er størst i den nordlige delen av regionen ved Arnøya, der nedbørsmengdene ventes å bli størst."
-     },
-     "snowpackStructure": {
-      "comment": "Det er stor variasjon i snøoverflaten, med litt løssnø i skogen noen plasser og mer vindpreget overflate over skoggrensen. Stedvis er det fokksnøflak etter sterk vind på fredag.\n\nI kystnære strøk er det lite snø i lavlandet.\n\nNede i snødekket er det observert kantkorn rundt eldre mildværsskare og ved bakken. Det er ikke observert skredaktivitet på disse lagene, men faretegn som drønn på fredag tyder på at det kan påvirkes av skiløpere enkelte steder."
-     },
-     "regions": {
-      "NO-3009": "Nord-Troms"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475484",
    "publicationTime": "2026-12-28T14:28:27Z",
    "validTime": {
@@ -44333,64 +44099,6 @@
      "regions": {
       "NO-3009": "Nord-Troms"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475382",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Kraftig vind og nysnø gir økende skredfare høyt til fjells. Skred kan være lette å løse ut, og enkelte kan løsne av seg selv.",
-   "regions": [
-    {
-     "regionID": "NO-3010",
-     "name": "Lyngen"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Skredfaren er størst i nordøstvendte leområder høyt til fjells, der nysnø og kraftig vind raskt danner ustabile fokksnøflak. Skredene vil være lette å løse ut, og enkelte kan løsne av seg selv mens uværet pågår. De fleste skred ventes å bli middels store, men enkelte store kan forekommer der vinden samler mest snø.\n\nHold god avstand til både løsneområder og utløpsområder for skred."
-   },
-   "snowpackStructure": {
-    "comment": "Det er stor variasjon i snøoverflaten, som for det meste består av fokksnø og skare. Opp til ca. 500 moh. er det et tynt snødekke.\n\nDet er observert kantkorn under noen skarelag og nært bakken. Foreløpig utgjør disse svake lag ikke et vesentlig skredproblem siden det ligger godt beskyttet av overliggende snø."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger in the alpine. Avalanches will be easy to trigger and some may release naturally.",
-     "avalancheActivity": {
-      "comment": "Skredfaren er størst i nordøstvendte leområder høyt til fjells, der nysnø og kraftig vind raskt danner ustabile fokksnøflak. Skredene vil være lette å løse ut, og enkelte kan løsne av seg selv mens uværet pågår. De fleste skred ventes å bli middels store, men enkelte store kan forekommer der vinden samler mest snø.\n\nHold god avstand til både løsneområder og utløpsområder for skred."
-     },
-     "snowpackStructure": {
-      "comment": "Det er stor variasjon i snøoverflaten, som for det meste består av fokksnø og skare. Opp til ca. 500 moh. er det et tynt snødekke.\n\nDet er observert kantkorn under noen skarelag og nært bakken. Foreløpig utgjør disse svake lag ikke et vesentlig skredproblem siden det ligger godt beskyttet av overliggende snø."
-     },
-     "regions": {
-      "NO-3010": "Lyngen"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -44494,64 +44202,6 @@
    }
   },
   {
-   "bulletinID": "nve-475383",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Kraftig vind og mye nysnø kan gi store skred som løsner av seg selv. Unngå nordøstvendt skredterreng høyt til fjells.",
-   "regions": [
-    {
-     "regionID": "NO-3011",
-     "name": "Tromsø"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Skredfaren er størst i nordøstvendte leområder høyt til fjells, der kraftig vind og mye nysnø danner ustabile fokksnøflak. Skred ventes å løsne av seg selv mens uværet pågår. De fleste ventes å bli middels store, men enkelte store skred kan ikke utelukkes.\n\nHold god avstand til både løsneområder og utløpsområder for skred."
-   },
-   "snowpackStructure": {
-    "comment": "Snødekket er tynt og fuktig i lavlandet, men snødybden øker og snøen blir tørrere med høyden. Over skoggrensen er snødekket vindpåvirket, med fokksnø av varierende tykkelse og hardhet. Vindutsatte områder er stedvis avblåst ned til skaren.\n\nSmå kantkorn er tidligere observert rundt eldre skarelag enkelte steder i regionen. Lagene vurderes foreløpig ikke som et utpreget skredproblem, men observasjonsgrunnlaget fra den siste tiden er begrenset."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and heavy snowfall may cause large natural avalanches. Avoid northeast-facing avalanche terrain at higher elevations.",
-     "avalancheActivity": {
-      "comment": "Skredfaren er størst i nordøstvendte leområder høyt til fjells, der kraftig vind og mye nysnø danner ustabile fokksnøflak. Skred ventes å løsne av seg selv mens uværet pågår. De fleste ventes å bli middels store, men enkelte store skred kan ikke utelukkes.\n\nHold god avstand til både løsneområder og utløpsområder for skred."
-     },
-     "snowpackStructure": {
-      "comment": "Snødekket er tynt og fuktig i lavlandet, men snødybden øker og snøen blir tørrere med høyden. Over skoggrensen er snødekket vindpåvirket, med fokksnø av varierende tykkelse og hardhet. Vindutsatte områder er stedvis avblåst ned til skaren.\n\nSmå kantkorn er tidligere observert rundt eldre skarelag enkelte steder i regionen. Lagene vurderes foreløpig ikke som et utpreget skredproblem, men observasjonsgrunnlaget fra den siste tiden er begrenset."
-     },
-     "regions": {
-      "NO-3011": "Tromsø"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475486",
    "publicationTime": "2026-12-28T14:28:27Z",
    "validTime": {
@@ -44647,64 +44297,6 @@
      "regions": {
       "NO-3011": "Tromsø"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475384",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Mykje snø og vind gir auka skredfare. Unngå områder der det samlar seg fersk fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3012",
-     "name": "Sør-Troms"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "No aukar skredfara! Frå søndag kveld og utover måndag er det meldt mykje snø i kombinasjon med sterk vind over ca. 300 moh. – 500 moh. I skjerma områder mot nord og aust, der det legg seg vindpåverka snø, kan du enkelt løyse ut skred. Skred kan også losne naturleg, særleg i høgda der det er kaldast"
-   },
-   "snowpackStructure": {
-    "comment": "Det har fram til no vore lite snø i regionen, og ut mot kysten har det vore bart i lågtliggande områder. Sidan vinden hovudsakleg har kome frå sør ligg det mest snø i nordvendte fjellsider.\n\nOver ca. 700 moh. har det vore eit svakt lag av kantkorn i samband med skare. Grunna manglande observasjonar er det usikkert om dette framleis eksisterer."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
-     "avalancheActivity": {
-      "comment": "No aukar skredfara! Frå søndag kveld og utover måndag er det meldt mykje snø i kombinasjon med sterk vind over ca. 300 moh. – 500 moh. I skjerma områder mot nord og aust, der det legg seg vindpåverka snø, kan du enkelt løyse ut skred. Skred kan også losne naturleg, særleg i høgda der det er kaldast"
-     },
-     "snowpackStructure": {
-      "comment": "Det har fram til no vore lite snø i regionen, og ut mot kysten har det vore bart i lågtliggande områder. Sidan vinden hovudsakleg har kome frå sør ligg det mest snø i nordvendte fjellsider.\n\nOver ca. 700 moh. har det vore eit svakt lag av kantkorn i samband med skare. Grunna manglande observasjonar er det usikkert om dette framleis eksisterer."
-     },
-     "regions": {
-      "NO-3012": "Sør-Troms"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -44808,64 +44400,6 @@
    }
   },
   {
-   "bulletinID": "nve-475424",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Kraftig vind og nysnø gir økende skredfare høyt til fjells. Skred kan være lette å løse ut, og enkelte kan løsne av seg selv.",
-   "regions": [
-    {
-     "regionID": "NO-3013",
-     "name": "Indre Troms"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Skredfaren er størst i leområder høyt til fjells, der nysnø og kraftig vind raskt danner ustabile fokksnøflak. Skredene vil være lette å løse ut, og enkelte kan løsne av seg selv mens uvær pågår. De fleste ventes å bli middels store, men enkelte kan bli store der vinden samler mest snø."
-   },
-   "snowpackStructure": {
-    "comment": "Snødekket er generelt tynt i lavlandet, men snødybden øker og snøen blir tørrere med høyden. Over skoggrensen er snødekket vindpåvirket, med fokksnø av varierende tykkelse og hardhet. Vindutsatte områder er stedvis avblåst ned til skaren.\n\nDet mer snø nord i regionen, for eksempel i Tamokdalen, enn lenger sør.\n\nDet finnes få ferske observasjoner fra regionen som kan bekrefte tilstedeværelsen av vedvarende svake lag i snødekket. Observasjoner fra naboregioner tyder imidlertid på at det kan finnes tynne kantkornlag dypere i snødekket. Disse vurderes foreløpig ikke som et aktivt skredproblem."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
-     "avalancheActivity": {
-      "comment": "Skredfaren er størst i leområder høyt til fjells, der nysnø og kraftig vind raskt danner ustabile fokksnøflak. Skredene vil være lette å løse ut, og enkelte kan løsne av seg selv mens uvær pågår. De fleste ventes å bli middels store, men enkelte kan bli store der vinden samler mest snø."
-     },
-     "snowpackStructure": {
-      "comment": "Snødekket er generelt tynt i lavlandet, men snødybden øker og snøen blir tørrere med høyden. Over skoggrensen er snødekket vindpåvirket, med fokksnø av varierende tykkelse og hardhet. Vindutsatte områder er stedvis avblåst ned til skaren.\n\nDet mer snø nord i regionen, for eksempel i Tamokdalen, enn lenger sør.\n\nDet finnes få ferske observasjoner fra regionen som kan bekrefte tilstedeværelsen av vedvarende svake lag i snødekket. Observasjoner fra naboregioner tyder imidlertid på at det kan finnes tynne kantkornlag dypere i snødekket. Disse vurderes foreløpig ikke som et aktivt skredproblem."
-     },
-     "regions": {
-      "NO-3013": "Indre Troms"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475488",
    "publicationTime": "2026-12-28T14:28:28Z",
    "validTime": {
@@ -44961,64 +44495,6 @@
      "regions": {
       "NO-3013": "Indre Troms"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475386",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Mykje snø og vind gir auka skredfare. Unngå områder der det samlar seg fersk fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3014",
-     "name": "Lofoten og Vesterålen"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Det er meldt mykje snø over ca. 300 moh. – 500 moh. og sterk vind. I skjerma områder mot nord og aust, der den vindpåverka snøen samlar seg, kan du enkelt løyse ut skred. Der det samlar seg mest snø kan enkelte skred losne naturleg, særleg på dei høgaste fjelltoppane med kaldast temperaturar."
-   },
-   "snowpackStructure": {
-    "comment": "Den siste tida har det vore snøfritt lengst vest i regionen og under tregrensa lenger aust i regionen. Utover dette har det vore eit tynt snødekket med mykje oppstikkande stein.\n\nSøndag og måndag vil det komme meir nedbør i kombinasjon med vind frå sørvest. Over mildversgrensa, som er meldt å variere mellom 300 moh. og 500 moh., vil det då legge seg ein god del vindpåverka snø."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
-     "avalancheActivity": {
-      "comment": "Det er meldt mykje snø over ca. 300 moh. – 500 moh. og sterk vind. I skjerma områder mot nord og aust, der den vindpåverka snøen samlar seg, kan du enkelt løyse ut skred. Der det samlar seg mest snø kan enkelte skred losne naturleg, særleg på dei høgaste fjelltoppane med kaldast temperaturar."
-     },
-     "snowpackStructure": {
-      "comment": "Den siste tida har det vore snøfritt lengst vest i regionen og under tregrensa lenger aust i regionen. Utover dette har det vore eit tynt snødekket med mykje oppstikkande stein.\n\nSøndag og måndag vil det komme meir nedbør i kombinasjon med vind frå sørvest. Over mildversgrensa, som er meldt å variere mellom 300 moh. og 500 moh., vil det då legge seg ein god del vindpåverka snø."
-     },
-     "regions": {
-      "NO-3014": "Lofoten og Vesterålen"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -45183,70 +44659,6 @@
    }
   },
   {
-   "bulletinID": "nve-475520",
-   "publicationTime": "2026-12-28T08:15:33Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Unngå områder der det samlar seg fersk fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3015",
-     "name": "Ofoten"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Oppdatert varsel 28.12 kl. 09:30: Søndag kveld og måndag er det meldt noko snø over ca. 300 moh. – 500 moh. og sterk vind. I skjerma områder mot nord og aust, der det legg seg vindpåverka snø, kan du enkelt løyse ut skred. Enkelte naturleg utløyste skred kan ikkje utelukkast."
-   },
-   "snowpackStructure": {
-    "comment": "Den siste tida har det vore lite eller ingen snø i låglandet og lengst ut på kysten, medan det høgare i fjellet og indre delar av regionen har vore eit tynt snødekket som har gjort det mogleg å gå på ski. Det har likevel vore mykje oppstikkande stein og snøoverflata har vore hard fokksnø og skare.\n\nInn mot svenskegrensa har det vore observert kantkorn mellom skarelag, men desse verkar å berre vere i isolerte heng og relativt godt beskytta av overliggande lag."
-   },
-   "weatherReview": {
-    "comment": "Frå søndag kveld og utover måndag vil det komme meir nedbør i kombinasjon med vind frå sørvest. Over mildversgrensa, som er meldt å variere mellom 300 moh. og 500 moh., vil det då legge seg vindpåverka snø."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Avoid lee areas where fresh wind-drifted snow accumulates.",
-     "avalancheActivity": {
-      "comment": "Oppdatert varsel 28.12 kl. 09:30: Søndag kveld og måndag er det meldt noko snø over ca. 300 moh. – 500 moh. og sterk vind. I skjerma områder mot nord og aust, der det legg seg vindpåverka snø, kan du enkelt løyse ut skred. Enkelte naturleg utløyste skred kan ikkje utelukkast."
-     },
-     "snowpackStructure": {
-      "comment": "Den siste tida har det vore lite eller ingen snø i låglandet og lengst ut på kysten, medan det høgare i fjellet og indre delar av regionen har vore eit tynt snødekket som har gjort det mogleg å gå på ski. Det har likevel vore mykje oppstikkande stein og snøoverflata har vore hard fokksnø og skare.\n\nInn mot svenskegrensa har det vore observert kantkorn mellom skarelag, men desse verkar å berre vere i isolerte heng og relativt godt beskytta av overliggande lag."
-     },
-     "weatherReview": {
-      "comment": "Frå søndag kveld og utover måndag vil det komme meir nedbør i kombinasjon med vind frå sørvest. Over mildversgrensa, som er meldt å variere mellom 300 moh. og 500 moh., vil det då legge seg vindpåverka snø."
-     },
-     "regions": {
-      "NO-3015": "Ofoten"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475559",
    "publicationTime": "2026-12-28T14:28:28Z",
    "validTime": {
@@ -45284,64 +44696,6 @@
      "regions": {
       "NO-3015": "Ofoten"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475388",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Nysnø og sterk vind gir auka skredfare over mildvêrsgrensa. Unngå områder der det samlar seg fersk fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3016",
-     "name": "Salten"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Det er meldt ein del snø over ca. 300 moh. – 500 moh. og sterk vind. I skjerma områder mot nord og aust, der den vindpåverka snøen samlar seg, kan du enkelt løyse ut skred. Lettast vil det vere på dei høgaste fjelltoppane der det er kaldast."
-   },
-   "snowpackStructure": {
-    "comment": "Den siste tida har det vore lite eller ingen snø i låglandet og lengst ut på kysten, medan det høgare i fjellet og lengre aust har vore eit tynt snødekket.\n\nNoko nedbør dei siste dagane har betra skiføre over mildvêrgrensa og meir er meldt søndag og måndag. Snøen vil truleg bli vindpåverka, sidan det også er meldt mykje vind.\n\nTidlegare var det eit vedvarande svak av kantkorn over ca. 700 moh. Det er usikkert om dette framleis finst eller om det er øydelagt av mildvêr."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Strong winds and snowfall will increase avalanche danger. Avoid lee areas where fresh wind-drifted snow accumulates.",
-     "avalancheActivity": {
-      "comment": "Det er meldt ein del snø over ca. 300 moh. – 500 moh. og sterk vind. I skjerma områder mot nord og aust, der den vindpåverka snøen samlar seg, kan du enkelt løyse ut skred. Lettast vil det vere på dei høgaste fjelltoppane der det er kaldast."
-     },
-     "snowpackStructure": {
-      "comment": "Den siste tida har det vore lite eller ingen snø i låglandet og lengst ut på kysten, medan det høgare i fjellet og lengre aust har vore eit tynt snødekket.\n\nNoko nedbør dei siste dagane har betra skiføre over mildvêrgrensa og meir er meldt søndag og måndag. Snøen vil truleg bli vindpåverka, sidan det også er meldt mykje vind.\n\nTidlegare var det eit vedvarande svak av kantkorn over ca. 700 moh. Det er usikkert om dette framleis finst eller om det er øydelagt av mildvêr."
-     },
-     "regions": {
-      "NO-3016": "Salten"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -45445,64 +44799,6 @@
    }
   },
   {
-   "bulletinID": "nve-475389",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Unngå områder der det nyleg har lagt seg fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3017",
-     "name": "Svartisen"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Du kan løyse ut skred i fersk fokksnø som har samla seg i leområder mot nord og aust dei siste dagane. Lettast vil det vere å løyse ut skred på dei høgaste fjelltoppane og der det framleis er vind som flyttar snø. Gunstige temperaturar gjer at fokksnøflaka stabiliserar seg relativt raskt når vinden løyar."
-   },
-   "snowpackStructure": {
-    "comment": "Den siste tida har det vore snøfritt lengst ut på kysten. Austover har snøgrensa gradvis blitt lågare, men snødekket har generelt vore tynt med ein del oppstikkande stein.\n\nNoko nedbør dei siste dagane har gitt nysnø over mildvêrsgrensa og fuktig snø under. Snøen er for det meste vindpåverka, men i skjerma terrengformasjonar er det framleis ubunden.\n\nDet har tidlegare vore observert kantkorn i samband med skarelag i snødekket. Laget har hatt avgrensa utbreiing og vore godt verna av harde overliggande lag."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Avoid lee areas where fresh wind-drifted snow recently has accumulated.",
-     "avalancheActivity": {
-      "comment": "Du kan løyse ut skred i fersk fokksnø som har samla seg i leområder mot nord og aust dei siste dagane. Lettast vil det vere å løyse ut skred på dei høgaste fjelltoppane og der det framleis er vind som flyttar snø. Gunstige temperaturar gjer at fokksnøflaka stabiliserar seg relativt raskt når vinden løyar."
-     },
-     "snowpackStructure": {
-      "comment": "Den siste tida har det vore snøfritt lengst ut på kysten. Austover har snøgrensa gradvis blitt lågare, men snødekket har generelt vore tynt med ein del oppstikkande stein.\n\nNoko nedbør dei siste dagane har gitt nysnø over mildvêrsgrensa og fuktig snø under. Snøen er for det meste vindpåverka, men i skjerma terrengformasjonar er det framleis ubunden.\n\nDet har tidlegare vore observert kantkorn i samband med skarelag i snødekket. Laget har hatt avgrensa utbreiing og vore godt verna av harde overliggande lag."
-     },
-     "regions": {
-      "NO-3017": "Svartisen"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475492",
    "publicationTime": "2026-12-28T14:28:28Z",
    "validTime": {
@@ -45598,64 +44894,6 @@
      "regions": {
       "NO-3017": "Svartisen"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475401",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Unngå områder der det har samla seg fersk fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3018",
-     "name": "Helgeland"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Du kan løyse ut skred i fokksnø som har samla seg i leområder mot nord og aust dei siste dagane. Lettast vil det vere å løyse ut skred på dei høgaste fjelltoppane og der det framleis er vind som flyttar snø. Gunstige temperaturar gjer at fokksnøflaka stabiliserar seg relativt raskt."
-   },
-   "snowpackStructure": {
-    "comment": "Det er generelt eit tynt snødekke med mykje oppstikkande stein. Lengst ut på kysten er det bart i lågtliggande områder. Nedbør og sterk vind har dei siste dagane gitt påfyll av vindpåverka nysnø over mildvêrsgrensa, og gjort snøen fuktig under mildvêrsgrensa.\n\nDet tidlegare vore observert kantkornlag over ca. 600 moh., men det verkar å ha avgrensa utbreiing."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Avoid lee areas where fresh wind-drifted snow newly has been deposited.",
-     "avalancheActivity": {
-      "comment": "Du kan løyse ut skred i fokksnø som har samla seg i leområder mot nord og aust dei siste dagane. Lettast vil det vere å løyse ut skred på dei høgaste fjelltoppane og der det framleis er vind som flyttar snø. Gunstige temperaturar gjer at fokksnøflaka stabiliserar seg relativt raskt."
-     },
-     "snowpackStructure": {
-      "comment": "Det er generelt eit tynt snødekke med mykje oppstikkande stein. Lengst ut på kysten er det bart i lågtliggande områder. Nedbør og sterk vind har dei siste dagane gitt påfyll av vindpåverka nysnø over mildvêrsgrensa, og gjort snøen fuktig under mildvêrsgrensa.\n\nDet tidlegare vore observert kantkornlag over ca. 600 moh., men det verkar å ha avgrensa utbreiing."
-     },
-     "regions": {
-      "NO-3018": "Helgeland"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -45759,64 +44997,6 @@
    }
   },
   {
-   "bulletinID": "nve-475390",
-   "publicationTime": "2026-12-27T14:28:29Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Vest i regionen vil nysnø og vind skape fokksnøflak som det kan være lett å løse ut skred i.",
-   "regions": [
-    {
-     "regionID": "NO-3022",
-     "name": "Trollheimen"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "I områder som får nysnø mandag vil skredfaren øke utover dagen. Vinden vil danne myke fokksnøflak som kan være lette å påvirke for en person. Husk at selv små skred kan få stor konsekvens i tynt snødekke med oppstikkende stein. Skredproblemet ventes mest fremtredende i Sunndalsfjella der det kommer nysnø av betydning."
-   },
-   "snowpackStructure": {
-    "comment": "Det er lite snø sammenliknet med hva som er vanlig for årstiden. Mye av snøen har samlet seg i nordvendte leområder og forsenkninger.\n\nDet er avblåst på rygger, og mye oppstikkende terreng i fjellet. I skogen er det varierende grad av snø og varierende skiføre.\n\nHøyt til fjells, under tynne skarelag og under tynne fokksnøflak kan det være dannet seg et vedvarende svakt lag av kantkorn. Det er imidlertid ikke et skredproblem per nå."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "In the western part of the region, fresh snow and wind will create wind slabs in lee areas.",
-     "avalancheActivity": {
-      "comment": "I områder som får nysnø mandag vil skredfaren øke utover dagen. Vinden vil danne myke fokksnøflak som kan være lette å påvirke for en person. Husk at selv små skred kan få stor konsekvens i tynt snødekke med oppstikkende stein. Skredproblemet ventes mest fremtredende i Sunndalsfjella der det kommer nysnø av betydning."
-     },
-     "snowpackStructure": {
-      "comment": "Det er lite snø sammenliknet med hva som er vanlig for årstiden. Mye av snøen har samlet seg i nordvendte leområder og forsenkninger.\n\nDet er avblåst på rygger, og mye oppstikkende terreng i fjellet. I skogen er det varierende grad av snø og varierende skiføre.\n\nHøyt til fjells, under tynne skarelag og under tynne fokksnøflak kan det være dannet seg et vedvarende svakt lag av kantkorn. Det er imidlertid ikke et skredproblem per nå."
-     },
-     "regions": {
-      "NO-3022": "Trollheimen"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475493",
    "publicationTime": "2026-12-28T14:28:29Z",
    "validTime": {
@@ -45912,67 +45092,6 @@
      "regions": {
       "NO-3022": "Trollheimen"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475391",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med mye fokksnø, særlig i eller nært terrengfeller. Det finnes områder med vedvarende svake lag i snødekket.",
-   "regions": [
-    {
-     "regionID": "NO-3023",
-     "name": "Romsdal"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Nysnø som flyttes av vinden mandag gjør at det blir mer krevende å håndtere skredproblemene utover dagen. Fokksnøflakene vil være lette å påvirke av en person og selv om snødekket er tynt, kan konsekvensen av skred bli store om man treffer oppstikkende stein.\n\nKantkorn som ligger under skare høyt i snødekket kan bli et problem i mange himmelretninger der det dannes myke flak i overflata. Det er fortsatt usikkert hvor utbredt problemet er, men det all grunn til å ta hensyn selv om snødekket gir få faretegn."
-   },
-   "snowpackStructure": {
-    "comment": "Det er generelt lite snø sammenliknet med hva som er vanlig for årstiden. Snøgrensen går høyt i ytre strøk, mens lenger inn i regionen er det skiføre fra 200-400 moh.\n\nMildværet har preget snødekket de siste dagene, og lavere enn 800 moh er snødekket smelteomdannet og stabilt.\n\nDet har vært gode forhold for utvikling av kantkorn i snødekket, og det har pågått oppbyggende omdanning under skarelag på flere nivåer i snødekket. Observasjoner fra Smørbottfjellet 25/12 og Blånebba 27/12 viser at problemet er tilstede og må tas hensyn til når det kommer nysnø."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Locally unstable conditions. Be aware that there can be pockets with persistent weak layers and unstable wind slabs.",
-     "avalancheActivity": {
-      "comment": "Nysnø som flyttes av vinden mandag gjør at det blir mer krevende å håndtere skredproblemene utover dagen. Fokksnøflakene vil være lette å påvirke av en person og selv om snødekket er tynt, kan konsekvensen av skred bli store om man treffer oppstikkende stein.\n\nKantkorn som ligger under skare høyt i snødekket kan bli et problem i mange himmelretninger der det dannes myke flak i overflata. Det er fortsatt usikkert hvor utbredt problemet er, men det all grunn til å ta hensyn selv om snødekket gir få faretegn."
-     },
-     "snowpackStructure": {
-      "comment": "Det er generelt lite snø sammenliknet med hva som er vanlig for årstiden. Snøgrensen går høyt i ytre strøk, mens lenger inn i regionen er det skiføre fra 200-400 moh.\n\nMildværet har preget snødekket de siste dagene, og lavere enn 800 moh er snødekket smelteomdannet og stabilt.\n\nDet har vært gode forhold for utvikling av kantkorn i snødekket, og det har pågått oppbyggende omdanning under skarelag på flere nivåer i snødekket. Observasjoner fra Smørbottfjellet 25/12 og Blånebba 27/12 viser at problemet er tilstede og må tas hensyn til når det kommer nysnø."
-     },
-     "regions": {
-      "NO-3023": "Romsdal"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      },
-      {
-       "comment": "You can trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -46079,64 +45198,6 @@
    }
   },
   {
-   "bulletinID": "nve-475392",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Lokalt ustabile forhold. Nysnø og vind vil danne fokksnøflak i leområder som kan være lette å løse ut.",
-   "regions": [
-    {
-     "regionID": "NO-3024",
-     "name": "Sunnmøre"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Over tregrensa kan det komme mye nysnø mandag. Der vinden flytter snø vil det danne seg myke flak som vil være lette å påvirke for en person. Vær spesielt forsiktig i le for vindutsatte formasjoner i høyfjellet. Husk at selv små skred kan gi stor konsekvens på grunn av oppstikkende stein når snødekket er tynt."
-   },
-   "snowpackStructure": {
-    "comment": "Det er svært lite snø sammenliknet med hva som er vanlig for årstiden. Mildvær har preget snødekket de siste dagene, og lavere enn ca 1000 moh har nedbøren kommet som regn. Snøgrensen ligger mellom 500-800 moh. Lavest i indre deler av regionen.\n\nI fjellet har snøen samlet seg i leområder og forsenkninger, mens det er bart på rygger og topper.\n\nHøyt til fjells har det tidligere vært observert vedvarende svake lag av kantkorn i snødekket. Problemet kan være tilstede i høydenivåer som har hatt kortvarig mildværsinnslag i jula."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Locally unstable conditions. New snow and wind will form wind slabs in lee areas that may be easy to trigger.",
-     "avalancheActivity": {
-      "comment": "Over tregrensa kan det komme mye nysnø mandag. Der vinden flytter snø vil det danne seg myke flak som vil være lette å påvirke for en person. Vær spesielt forsiktig i le for vindutsatte formasjoner i høyfjellet. Husk at selv små skred kan gi stor konsekvens på grunn av oppstikkende stein når snødekket er tynt."
-     },
-     "snowpackStructure": {
-      "comment": "Det er svært lite snø sammenliknet med hva som er vanlig for årstiden. Mildvær har preget snødekket de siste dagene, og lavere enn ca 1000 moh har nedbøren kommet som regn. Snøgrensen ligger mellom 500-800 moh. Lavest i indre deler av regionen.\n\nI fjellet har snøen samlet seg i leområder og forsenkninger, mens det er bart på rygger og topper.\n\nHøyt til fjells har det tidligere vært observert vedvarende svake lag av kantkorn i snødekket. Problemet kan være tilstede i høydenivåer som har hatt kortvarig mildværsinnslag i jula."
-     },
-     "regions": {
-      "NO-3024": "Sunnmøre"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475495",
    "publicationTime": "2026-12-28T14:28:29Z",
    "validTime": {
@@ -46236,64 +45297,6 @@
    }
   },
   {
-   "bulletinID": "nve-475393",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Økende snøskredfare. Mye nedbør og økende vind vil skape ustabile forhold i leområder i fjellet.",
-   "regions": [
-    {
-     "regionID": "NO-3027",
-     "name": "Indre Fjordane"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Nysnø og vind vil øke skredfaren utover dagen. Fokksnøflak som dannes i le for vindutsatte formasjoner kan løsne av seg selv mens været står på og skred kan bli middels store (str.2).\n\nDet er lite snø i terrenget fra før så vær oppmerksom på at selv små skred kan få alvorlig konsekvens for en person."
-   },
-   "snowpackStructure": {
-    "comment": "Der er generelt lite snø og tynt snødekke, med en del steiner og rygger som stikker opp. I leområder og forsenkninger ligger det mer snø.\nMildvær de siste dagene har fuktet opp snøoverflaten og deler av snødekket, også i fjellet.\n\nDet er lite eller ingen snø under skoggrensen, skiføre fra ca 700 - 800 moh.\n\nNoen steder i høyfjellet finnes det kantkorn i snødekket. Mange steder ligger dette under hard skare og er vanskelig å påvirke. Det har ikke vært observert skredaktivitet eller faretegn i forbindelse med dette laget den siste tiden. Det regnes ikke som et skredproblem per nå. Men vær varsom på de høyeste toppene."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Increasing avalanche danger. Heavy precipitation and strong winds will create unstable conditions in lee areas in the mountains.",
-     "avalancheActivity": {
-      "comment": "Nysnø og vind vil øke skredfaren utover dagen. Fokksnøflak som dannes i le for vindutsatte formasjoner kan løsne av seg selv mens været står på og skred kan bli middels store (str.2).\n\nDet er lite snø i terrenget fra før så vær oppmerksom på at selv små skred kan få alvorlig konsekvens for en person."
-     },
-     "snowpackStructure": {
-      "comment": "Der er generelt lite snø og tynt snødekke, med en del steiner og rygger som stikker opp. I leområder og forsenkninger ligger det mer snø.\nMildvær de siste dagene har fuktet opp snøoverflaten og deler av snødekket, også i fjellet.\n\nDet er lite eller ingen snø under skoggrensen, skiføre fra ca 700 - 800 moh.\n\nNoen steder i høyfjellet finnes det kantkorn i snødekket. Mange steder ligger dette under hard skare og er vanskelig å påvirke. Det har ikke vært observert skredaktivitet eller faretegn i forbindelse med dette laget den siste tiden. Det regnes ikke som et skredproblem per nå. Men vær varsom på de høyeste toppene."
-     },
-     "regions": {
-      "NO-3027": "Indre Fjordane"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475496",
    "publicationTime": "2026-12-28T14:28:29Z",
    "validTime": {
@@ -46389,67 +45392,6 @@
      "regions": {
       "NO-3027": "Indre Fjordane"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475394",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Tørre flakskred kan løsne av seg selv på grunn av vind og nysnø. Det finnes også vedvarende svake lag i snødekket. Unngå skredterreng.",
-   "regions": [
-    {
-     "regionID": "NO-3028",
-     "name": "Jotunheimen"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Kraftig vind og nysnø danner ferske fokksnøflak i leheng. Når været står på kan skred gå av seg selv i østvendte sider.\n\nDet finnes også vedvarende svake lag i snødekket. Vær særlig varsom der du finner fersk fokksnø, i overganger mellom tynt og tykt snødekke, og mellom myk og hard snø. Her vil det være lettest å påvirke de svake lagene. Drønn og skytende sprekker er tydelige faretegn som kan indikere ustabile forhold og at du påvirker svake lag i snødekket."
-   },
-   "snowpackStructure": {
-    "comment": "Det har kommet 2-15 cm nysnø sist døgn. Det meste har kommet over ca 800 moh. Under denne høyden har mye av snødekket vært preget av mildvær. Det er varierende snømengde i regionen.\n\nDet finnes vedvarende svake lag i snødekket, både ved bakken og høyere i snødekket.\nDet er forskjeller innad i regionen hvor lett dette er å påvirke. Observasjoner fra Vang (1300 moh) søndag viser at stabiliteten i kantkornlaget ved bakken er dårlig."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Dry slab avalanches may release naturally due to wind and new snow. Persistent weak layers are also present in the snowpack. Avoid avalanche terrain.",
-     "avalancheActivity": {
-      "comment": "Kraftig vind og nysnø danner ferske fokksnøflak i leheng. Når været står på kan skred gå av seg selv i østvendte sider.\n\nDet finnes også vedvarende svake lag i snødekket. Vær særlig varsom der du finner fersk fokksnø, i overganger mellom tynt og tykt snødekke, og mellom myk og hard snø. Her vil det være lettest å påvirke de svake lagene. Drønn og skytende sprekker er tydelige faretegn som kan indikere ustabile forhold og at du påvirker svake lag i snødekket."
-     },
-     "snowpackStructure": {
-      "comment": "Det har kommet 2-15 cm nysnø sist døgn. Det meste har kommet over ca 800 moh. Under denne høyden har mye av snødekket vært preget av mildvær. Det er varierende snømengde i regionen.\n\nDet finnes vedvarende svake lag i snødekket, både ved bakken og høyere i snødekket.\nDet er forskjeller innad i regionen hvor lett dette er å påvirke. Observasjoner fra Vang (1300 moh) søndag viser at stabiliteten i kantkornlaget ved bakken er dårlig."
-     },
-     "regions": {
-      "NO-3028": "Jotunheimen"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      },
-      {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
-      }
-     ]
     }
    }
   },
@@ -46562,67 +45504,6 @@
    }
   },
   {
-   "bulletinID": "nve-475395",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Tørre flakskred kan løsne av seg selv på grunn av vind og nysnø. Det finnes også vedvarende svake lag i snødekket. Unngå skredterreng.",
-   "regions": [
-    {
-     "regionID": "NO-3029",
-     "name": "Indre Sogn"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Kraftig vind og nysnø danner ferske fokksnøflak i leheng. Når været står på kan skred gå av seg selv i østvendte sider.\n\nDet finnes også vedvarende svake lag i snødekket. Vær særlig varsom der du finner fersk fokksnø, i overganger mellom tynt og tykt snødekke, og mellom myk og hard snø. Her vil det være lettest å påvirke de svake lagene. Drønn og skytende sprekker er tydelige faretegn som kan indikere ustabile forhold og at du påvirker svake lag i snødekket."
-   },
-   "snowpackStructure": {
-    "comment": "Siste døgn har det kommer rundt 20 cm nysnø i høyden. Det er varierende snømengder i terrenget. Man må opp på ca 400- 600 moh for å finne sammenhengende skiføre, avhengig av hvor i regionen man befinner seg.\n\nDet finnes kantkornlag over skarelag fra ca 1200 moh og oppover. Seneste tester fra søndag viser dårlig stabilitet med et jevnt og plant brudd som propagerer i dette laget."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Dry slab avalanches may release naturally due to wind and new snow. Persistent weak layers are also present in the snowpack. Avoid avalanche terrain.",
-     "avalancheActivity": {
-      "comment": "Kraftig vind og nysnø danner ferske fokksnøflak i leheng. Når været står på kan skred gå av seg selv i østvendte sider.\n\nDet finnes også vedvarende svake lag i snødekket. Vær særlig varsom der du finner fersk fokksnø, i overganger mellom tynt og tykt snødekke, og mellom myk og hard snø. Her vil det være lettest å påvirke de svake lagene. Drønn og skytende sprekker er tydelige faretegn som kan indikere ustabile forhold og at du påvirker svake lag i snødekket."
-     },
-     "snowpackStructure": {
-      "comment": "Siste døgn har det kommer rundt 20 cm nysnø i høyden. Det er varierende snømengder i terrenget. Man må opp på ca 400- 600 moh for å finne sammenhengende skiføre, avhengig av hvor i regionen man befinner seg.\n\nDet finnes kantkornlag over skarelag fra ca 1200 moh og oppover. Seneste tester fra søndag viser dårlig stabilitet med et jevnt og plant brudd som propagerer i dette laget."
-     },
-     "regions": {
-      "NO-3029": "Indre Sogn"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      },
-      {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475498",
    "publicationTime": "2026-12-28T14:28:29Z",
    "validTime": {
@@ -46721,64 +45602,6 @@
      "regions": {
       "NO-3029": "Indre Sogn"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475396",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Økende snøskredfare. Mye nedbør og økende vind vil skape ustabile forhold i leområder i fjellet.",
-   "regions": [
-    {
-     "regionID": "NO-3031",
-     "name": "Voss"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Skredproblemet finnes i nysnøen som kommer søndag og mandag. Stedvis kan det komme svært mye nysnø kombinert med kuling. Fokksnøflakene som dannes kan løsne av seg selv og skred kan bli middels store (str. 2) Skredproblemet ventes hovedsakelig i fjellområdene der det ligger snø fra før.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-   },
-   "snowpackStructure": {
-    "comment": "Vedvarende mildvær har ført til at det er lite snø under 700-800 moh. og selv høyt til fjells er snødekket nå fuktet opp.\n\nOver 900-1000 moh, slik som på Vikafjellet er det sammenhengende snødekke og skiføre.\n\nDet er generelt mindre snø i fjellet sammenliknet med hva som er vanlig for årstiden, særlig vest i regionen."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Increasing avalanche danger. Heavy precipitation and strong winds will create unstable conditions in lee areas in the mountains.",
-     "avalancheActivity": {
-      "comment": "Skredproblemet finnes i nysnøen som kommer søndag og mandag. Stedvis kan det komme svært mye nysnø kombinert med kuling. Fokksnøflakene som dannes kan løsne av seg selv og skred kan bli middels store (str. 2) Skredproblemet ventes hovedsakelig i fjellområdene der det ligger snø fra før.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-     },
-     "snowpackStructure": {
-      "comment": "Vedvarende mildvær har ført til at det er lite snø under 700-800 moh. og selv høyt til fjells er snødekket nå fuktet opp.\n\nOver 900-1000 moh, slik som på Vikafjellet er det sammenhengende snødekke og skiføre.\n\nDet er generelt mindre snø i fjellet sammenliknet med hva som er vanlig for årstiden, særlig vest i regionen."
-     },
-     "regions": {
-      "NO-3031": "Voss"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },
@@ -46882,64 +45705,6 @@
    }
   },
   {
-   "bulletinID": "nve-475397",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Vær forsiktig i leområder der fokksnø samler seg. Husk at selv små skred kan få store konsekvenser på grunn av oppstikkende steiner i terrenget.",
-   "regions": [
-    {
-     "regionID": "NO-3032",
-     "name": "Hallingdal"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Vind og snøfall fører til dannelse av fokksnøflak i leheng. I de vestlige delene av regionen, der det kommer mest nedbør, kan skredene bli middels store. Fokksnøflakene er lette å løse ut, og enkelte skred kan også løsne av seg selv.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-   },
-   "snowpackStructure": {
-    "comment": "Snøoverflaten er preget av skare, men veksler med fersk fokksnø i leområder i østvendte sider. Det er mer snø i østvendt terreng, mens vestvendte sider har et tynnere snødekke og flere framstikkende steiner. Det er fortsatt generelt lite snø i terrenget."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Be careful in areas with fresh wind deposited snow. Keep in mind that even small avalanches can have consequences if you fall into rocky terrain.",
-     "avalancheActivity": {
-      "comment": "Vind og snøfall fører til dannelse av fokksnøflak i leheng. I de vestlige delene av regionen, der det kommer mest nedbør, kan skredene bli middels store. Fokksnøflakene er lette å løse ut, og enkelte skred kan også løsne av seg selv.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-     },
-     "snowpackStructure": {
-      "comment": "Snøoverflaten er preget av skare, men veksler med fersk fokksnø i leområder i østvendte sider. Det er mer snø i østvendt terreng, mens vestvendte sider har et tynnere snødekke og flere framstikkende steiner. Det er fortsatt generelt lite snø i terrenget."
-     },
-     "regions": {
-      "NO-3032": "Hallingdal"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475500",
    "publicationTime": "2026-12-28T14:28:30Z",
    "validTime": {
@@ -47035,64 +45800,6 @@
      "regions": {
       "NO-3032": "Hallingdal"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475398",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Kraftig vind og snø gir økende skredfare. Unngå leområder der det samler seg fersk fokksnø.",
-   "regions": [
-    {
-     "regionID": "NO-3034",
-     "name": "Hardanger"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Skredproblemet finnes i nysnøen som kommer søndag og mandag. Stedvis kan det komme svært mye nysnø kombinert med kuling. Fokksnøflakene som dannes kan løsne av seg selv og skred kan bli store (str. 3) Problemet er likevel begrenset til de høyeste fjellområdene der det ligger snø fra før.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-   },
-   "snowpackStructure": {
-    "comment": "Det er betydelig mindre snø enn det det pleier å være på denne tiden av året. Snødekket er preget av mildvær og mye nedbør som regn, også høyt til fjells tidligere i jula.\n\nI Indre deler av regionen ligger det stedvis snø i terrenget ned mot 700 - 800 moh.\n\nDet er tidligere observert både lag av avrundete kantkorn, kantkorn i forbindelse med skare og kantkorn ved bakken. Antagelig er de nøytralisert av mildværet opp til minst 1400 moh."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "The danger increases when the wind picks up. Avoid areas with wind deposited snow, typically behind ridges, ribs and in gullies.",
-     "avalancheActivity": {
-      "comment": "Skredproblemet finnes i nysnøen som kommer søndag og mandag. Stedvis kan det komme svært mye nysnø kombinert med kuling. Fokksnøflakene som dannes kan løsne av seg selv og skred kan bli store (str. 3) Problemet er likevel begrenset til de høyeste fjellområdene der det ligger snø fra før.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-     },
-     "snowpackStructure": {
-      "comment": "Det er betydelig mindre snø enn det det pleier å være på denne tiden av året. Snødekket er preget av mildvær og mye nedbør som regn, også høyt til fjells tidligere i jula.\n\nI Indre deler av regionen ligger det stedvis snø i terrenget ned mot 700 - 800 moh.\n\nDet er tidligere observert både lag av avrundete kantkorn, kantkorn i forbindelse med skare og kantkorn ved bakken. Antagelig er de nøytralisert av mildværet opp til minst 1400 moh."
-     },
-     "regions": {
-      "NO-3034": "Hardanger"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on a few steep slopes. Avalanches can get large enough to bury a car or destroy a small house (size 3)."
-      }
-     ]
     }
    }
   },
@@ -47196,64 +45903,6 @@
    }
   },
   {
-   "bulletinID": "nve-475399",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Nedbør som snø i fjellet sammen med vind fører til økende skredfare.",
-   "regions": [
-    {
-     "regionID": "NO-3035",
-     "name": "Vest-Telemark"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Vind og snøfall fører til dannelse av fokksnøflak i leheng. I de vestlige delene av regionen, der det kommer mest nedbør, kan skredene bli middels store. Fokksnøflakene er lette å løse ut eller kan løsne av seg selv.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-   },
-   "snowpackStructure": {
-    "comment": "Mildvær har preget snøoverflaten den siste tiden. På de høyeste toppene har nedbøren kommet som snø. Det er fortsatt begrenset skiføre mange plasser i regionen. Det er mye oppstikkende stein og busker i lavere terreng.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare. Det er ingen faretegn eller skred observert på dette laget."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Increasing avalanche danger due to heavy precipitation and wind.",
-     "avalancheActivity": {
-      "comment": "Vind og snøfall fører til dannelse av fokksnøflak i leheng. I de vestlige delene av regionen, der det kommer mest nedbør, kan skredene bli middels store. Fokksnøflakene er lette å løse ut eller kan løsne av seg selv.\n\nVær oppmerksom på at skiløperutløste skred kan få store konsekvenser på grunn av tynt snødekke og oppstikkende stein."
-     },
-     "snowpackStructure": {
-      "comment": "Mildvær har preget snøoverflaten den siste tiden. På de høyeste toppene har nedbøren kommet som snø. Det er fortsatt begrenset skiføre mange plasser i regionen. Det er mye oppstikkende stein og busker i lavere terreng.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare. Det er ingen faretegn eller skred observert på dette laget."
-     },
-     "regions": {
-      "NO-3035": "Vest-Telemark"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
-    }
-   }
-  },
-  {
    "bulletinID": "nve-475502",
    "publicationTime": "2026-12-28T14:28:30Z",
    "validTime": {
@@ -47349,64 +45998,6 @@
      "regions": {
       "NO-3035": "Vest-Telemark"
      }
-    }
-   }
-  },
-  {
-   "bulletinID": "nve-475400",
-   "publicationTime": "2026-12-27T14:28:30Z",
-   "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T22:59:59Z"
-   },
-   "unscheduled": false,
-   "highlights": "Nedbør som snø i fjellet sammen med vind fører til økende skredfare.",
-   "regions": [
-    {
-     "regionID": "NO-3037",
-     "name": "Heiane"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "moderate"
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "I høyfjellet kan det komme svært mye snø mandag. Fokksnøflak kan mange steder dannes på bar bakke. Fokksnøen vil være ustabil mens været står på, men minimalt snødekke fra før gjør at eventuelle skred som løsner får begrenset størrelse. Husk likevel at som skiløper kan konsekvensen av å bli tatt av selv små skred bli store der det er oppstikkende stein."
-   },
-   "snowpackStructure": {
-    "comment": "Snødekket er preget av en langvarig, mild start på sesongen. Med unntak av de høyeste toppene inn mot Hovden og Haukeli er det generelt svært lite snø i regionen. I enkelte leområder over 1000 moh. er det sammenhengende snøføre."
-   },
-   "lang": "no",
-   "source": {
-    "provider": {
-     "name": "Norges vassdrags- og energidirektorat (Varsom)",
-     "website": "https://www.varsom.no"
-    }
-   },
-   "customData": {
-    "RIKI": {
-     "sourceID": "no-nve"
-    }
-   },
-   "translations": {
-    "en": {
-     "highlights": "Increasing avalanche danger due to heavy precipitation and wind.",
-     "avalancheActivity": {
-      "comment": "I høyfjellet kan det komme svært mye snø mandag. Fokksnøflak kan mange steder dannes på bar bakke. Fokksnøen vil være ustabil mens været står på, men minimalt snødekke fra før gjør at eventuelle skred som løsner får begrenset størrelse. Husk likevel at som skiløper kan konsekvensen av å bli tatt av selv små skred bli store der det er oppstikkende stein."
-     },
-     "snowpackStructure": {
-      "comment": "Snødekket er preget av en langvarig, mild start på sesongen. Med unntak av de høyeste toppene inn mot Hovden og Haukeli er det generelt svært lite snø i regionen. I enkelte leområder over 1000 moh. er det sammenhengende snøføre."
-     },
-     "regions": {
-      "NO-3037": "Heiane"
-     },
-     "avalancheProblems": [
-      {
-       "comment": "Avalanches may release spontaneously on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
-      }
-     ]
     }
    }
   },

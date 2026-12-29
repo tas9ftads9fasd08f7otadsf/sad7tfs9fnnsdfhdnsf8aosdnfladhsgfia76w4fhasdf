@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-28T22:23:58Z",
+ "generatedAt": "2026-12-29T04:25:25Z",
  "region": "CA-AVCAN-AB8CF4EC",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-b71a1937-bea5-458f-a236-59c9da900fb7-b9186826",
-   "publicationTime": "2026-12-27T23:00:00Z",
+   "bulletinID": "avcan-540283fb-6b2f-4eec-b34c-43ddda373530-b9186826",
+   "publicationTime": "2026-12-28T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-27T23:00:00Z",
-    "endTime": "2026-12-28T23:00:00Z"
+    "startTime": "2026-12-28T23:00:00Z",
+    "endTime": "2026-12-29T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Choose sheltered, lower-elevation terrain and avoid overhead hazard.\nStrong wind has created thick slabs over deeply buried weak layers.",
+   "highlights": "New snow and wind continue to load a deep and dangerous weak layer.\nChoose sheltered, simple terrain and avoid overhead hazard.",
    "regions": [
     {
      "regionID": "CA-AVCAN-756B1981",
@@ -65,7 +65,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "high",
      "elevation": {
       "lowerBound": "treeline"
      }
@@ -78,6 +78,36 @@
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Up to 25 cm of new snow is being redistributed by strong southerly winds into reactive wind slabs in the alpine and treeline.\nWind slabs could step down to deeper weak layers, creating very large avalanches.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "veryLikely_likely",
+       "size": {
+        "min": "1.0",
+        "max": "2.5"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -94,11 +124,11 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 3,
-     "comment": "A deep weak layer near the base of the snowpack exists primarily in wind-affected areas at treeline and above.\nAvoid all large, wind-loaded features in the alpine or treeline.",
+     "comment": "A deep weak layer near the base of the snowpack exists primarily in wind-affected areas at treeline and above.\nAvoid all large, wind-loaded, thick-to-thin features in the alpine or treeline.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
-       "likelihood": "possible",
+       "likelihood": "likely_possible",
        "size": {
         "min": "2.0",
         "max": "3.5"
@@ -109,65 +139,35 @@
        ]
       }
      }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE",
-      "W",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 2,
-     "comment": "Ongoing strong to extreme southerly wind has transported up to 50 cm of recent storm snow in open areas. Slabs will be most reactive in lee features, near ridge crests, and on cross-loaded slopes at treeline and above.",
-     "customData": {
-      "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "likely_possible",
-       "size": {
-        "min": "1.0",
-        "max": "2.5"
-       },
-       "elevations": [
-        "alp",
-        "tln"
-       ]
-      }
-     }
     }
    ],
    "avalancheActivity": {
-    "comment": "Observations from this region are currently very limited. The last reported human-triggered avalanche was a size 2 persistent slab near Pine Pass on Saturday, December 19.\nTriggering a deep persistent slab remains a serious concern, and strong wind continues to build wind slabs."
+    "comment": "Observations from this region are currently very limited.\nOn Monday in Pine Pass, several recent natural size 2 wind slabs were observed in alpine and treeline terrain.\nThe last reported human-triggered avalanche was a size 2 persistent slab near Pine Pass on Saturday, December 19.\nTriggering a deep persistent slab remains a serious concern, and strong wind continues to build wind slabs."
    },
    "snowpackStructure": {
-    "comment": "30 to 50 cm of snow fell in the past week, with the deepest amounts near Pine Pass. Strong southerly wind is transporting this snow in open terrain, while sheltered areas hold low-density powder. This snow may sit over buried surface hoar in some spots.\nNear the base of the snowpack, a persistent weak layer of facets, crusts, or both remains a concern, especially at treeline and above where enough snow accumulated in November.\nSnowpack depths range from 80 to 160 cm at treeline and taper rapidly at lower elevations."
+    "comment": "Up to 25 cm of new snow is expected by Tuesday morning. Strong southerly wind is transporting this snow in open terrain, while sheltered areas have an additional 30 to 50 cm of snow that fell in the past week. This snow may sit over buried surface hoar in some spots.\nNear the base of the snowpack, a persistent weak layer of facets, crusts, or both remains a concern, especially at treeline and above where enough snow accumulated in November.\nSnowpack depths range from 80 to 160 cm at treeline and taper rapidly at lower elevations."
    },
    "travelAdvisory": {
-    "comment": "Be aware of the potential for large, destructive avalanches due to deeply buried weak layers.\nChoose low-angled, sheltered terrain where new snow hasn't been wind-affected.\nAvoid lee and cross-loaded slopes at alpine and treeline elevations."
+    "comment": "Be aware of the potential for large, destructive avalanches due to deeply buried weak layers.\nAvoid exposure to overhead avalanche terrain; avalanches may run surprisingly far.\nSheltered slopes at lower elevations will offer the safest conditions.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain."
    },
    "weatherForecast": {
-    "comment": "Sunday Night\nPartly cloudy. 60 to 100 km/h south ridgetop wind. Treeline temperature -3 °C. Freezing level 1300 m.\nMonday\nMostly clear skies with 0 to 1 cm of snow. 70 to 100 km/h south ridgetop wind. Treeline temperature -1 °C. Freezing level 1600 m.\nTuesday\nPartly cloudy with 0 to 3 cm of snow. 40 to 70 km/h south ridgetop wind. Treeline temperature -2 °C. Freezing level 1400 m.\nWednesday\nPartly cloudy with 0 to 1 cm of snow. 40 to 70 km/h south ridgetop wind. Treeline temperature -3 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Monday Night\nMostly cloudy with 5 to 20 cm of snow. 40 to 60 km/h south ridgetop wind. Treeline temperature -3 °C. Freezing level 1100 m.\nTuesday\nMix of sun and clouds. 30 to 50 km/h south ridgetop wind. Treeline temperature -2 °C. Freezing level 1300 m.\nWednesday\nMix of sun and clouds. 30 to 50 km/h southeast ridgetop wind. Treeline temperature -2 °C. Freezing level 1200 m.\nThursday\nPartly cloudy with 0 to 2 cm of snow. 40 km/h south ridgetop wind. Treeline temperature -4 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alpine": "considerable",
+      "alpine": "high",
       "treeline": "considerable",
-      "below_treeline": "low"
+      "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain due to a limited number of field observations.",
-      "We are uncertain about how the snowpack will react to the forecast weather."
+      "The snowpack structure is well understood.",
+      "We are uncertain due to a limited number of field observations."
      ],
      "owner": "avalanche-canada",
      "title": "McGregor-Pine Pass",
-     "forecast": "https://avalanche.ca/forecasts/b71a1937-bea5-458f-a236-59c9da900fb7_b91868264de62d55f7725bb4518ce51732c69823643eb78dec6ed26d153c2ef7"
+     "forecast": "https://avalanche.ca/forecasts/540283fb-6b2f-4eec-b34c-43ddda373530_b91868264de62d55f7725bb4518ce51732c69823643eb78dec6ed26d153c2ef7"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -182,18 +182,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Choisissez des terrains abrités et situés à basse altitude, et évitez les dangers en hauteur.\nDes vents violents ont formé d'épaisses plaques au-dessus de couches fragiles profondément enfouies.",
+     "highlights": "La neige fraîche et le vent continuent d'alourdir une couche fragile, profonde et dangereuse.\nPrivilégiez les terrains simples et abrités, et évitez les risques de chute de neige au-dessus de votre tête.",
      "avalancheActivity": {
-      "comment": "Les observations dans cette région sont actuellement très limitées. La dernière avalanche déclenchée par un être humain signalée était une plaque persistante de niveau 2, près de Pine Pass, le samedi 19 décembre.\nLe risque de déclenchement d'une plaque persistante profonde reste très préoccupant, et des vents violents continuent de former des plaques de neige soufflée."
+      "comment": "Les observations provenant de cette région sont actuellement très limitées.\nLundi, au col de Pine Pass, plusieurs plaques de neige soufflée naturelles récentes de niveau 2 ont été observées en terrain alpin et à la limite forestière.\nLa dernière avalanche déclenchée par l’homme signalée était une plaque persistante de niveau 2 près de Pine Pass, le samedi 19 décembre.\nLe déclenchement d'une plaque persistante profonde reste une préoccupation majeure, et des vents violents continuent de former des plaques de neige soufflée."
      },
      "snowpackStructure": {
-      "comment": "Entre 30 et 50 cm de neige sont tombés au cours de la semaine dernière, les épaisseurs les plus importantes ayant été enregistrées près de Pine Pass. Un vent fort soufflant du sud déplace cette neige sur les terrains dégagés, tandis que les zones abritées conservent une poudreuse peu dense. À certains endroits, cette neige peut recouvrir du givre de surface enfoui.\nPrès de la base du manteau neigeux, une couche fragile persistante composée de facettes, de croûtes ou des deux reste préoccupante, en particulier à la limite forestière et au-dessus, là où la neige s’est accumulée en quantité suffisante en novembre.\nL'épaisseur du manteau neigeux varie entre 80 et 160 cm à la limite forestière et diminue rapidement à des altitudes plus basses."
+      "comment": "On prévoit jusqu’à 25 cm de neige fraîche d’ici mardi matin. Un vent fort soufflant du sud déplace cette neige sur les terrains dégagés, tandis que les zones abritées ont accumulé 30 à 50 cm supplémentaires de neige tombée au cours de la semaine dernière. À certains endroits, cette neige pourrait recouvrir du givre de surface enfoui.\nPrès de la base du manteau neigeux, une couche fragile persistante composée de facettes, de croûtes ou des deux reste préoccupante, en particulier à la limite forestière et au-dessus, là où la neige s’est suffisamment accumulée en novembre.\nL'épaisseur du manteau neigeux varie entre 80 et 160 cm à la limite forestière et diminue rapidement à plus basse altitude."
      },
      "travelAdvisory": {
-      "comment": "Soyez conscient de la possibilité d'avalanches de grande taille et destructrices en raison des couches fragiles profodémment enfouies.\nOptez pour du terrain peu incliné, abrité du vent où la neige fraîche n'a pas été affectée par le vent.\nÉvitez les pentes sous le vent et celles chargées latéralement en zone alpine et à la limite forestière."
+      "comment": "Soyez conscient de la possibilité d'avalanches de grande taille et destructrices en raison des couches fragiles profodémment enfouies.\nÉvitez l'exposition au terrain avalancheux en surplomb ; les avalanches peuvent parcourir des distances surprenantes.\nLes conditions les plus sécuritaires seront sur les pentes abritées en basse altitude.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent."
      },
      "weatherForecast": {
-      "comment": "Dimanche soir\nCiel partiellement nuageux. Vent du sud soufflant entre 60 et 100 km/h au sommet de la crête. Température à la limite forestière : -3 °C. Niveau de gel : 1 300 m.\nLundi\nCiel généralement dégagé avec 0 à 1 cm de neige. Vent du sud soufflant entre 70 et 100 km/h au sommet des crêtes. Température à la limite forestière : -1 °C. Niveau de gel : 1 600 m.\nMardi\nCiel partiellement nuageux avec 0 à 3 cm de neige. Vent du sud soufflant entre 40 et 70 km/h au sommet des crêtes. Température à la limite forestière : -2 °C. Niveau de gel : 1 400 m.\nMercredi\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent du sud soufflant entre 40 et 70 km/h au sommet des crêtes. Température à la limite forestière : -3 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Lundi soir\nCiel principalement couvert avec 5 à 20 cm de neige. Vent du sud soufflant entre 40 et 60 km/h au sommet des crêtes. Température à la limite forestière : -3 °C. Niveau de gel : 1 100 m.\nMardi\nTemps partiellement ensoleillé. Vent du sud soufflant entre 30 et 50 km/h au sommet des crêtes. Température à la limite forestière : -2 °C. Niveau de gel : 1 300 m.\nMercredi\nTemps partiellement ensoleillé. Vent de sud soufflant entre 30 et 50 km/h au sommet des crêtes. Température à la limite forestière : -2 °C. Niveau de gel : 1 200 m.\nJeudi\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent du sud soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-AB8CF4EC": "McGregor",
@@ -201,10 +201,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Une couche fragile et profonde, située près de la base du manteau neigeux, est principalement présente dans les zones exposées au vent, à la limite forestière et au-dessus.\nÉvitez toutes les formations de grande taille chargées par le vent en haute montagne ou à la limite forestière."
+       "comment": "Jusqu'à 25 cm de neige fraîche sont redistribués par de forts vents du sud, formant des plaques de vent réactives dans les zones alpines et à la limite forestière.\nCes plaques de vent pourraient se propager jusqu'à des couches fragiles plus profondes, provoquant ainsi de très grandes avalanches."
       },
       {
-       "comment": "Un vent du sud soutenu, voire violent, souffle actuellement et a déplacé jusqu'à 50 cm de neige fraîche tombée lors de la dernière tempête dans les zones dégagées. Les plaques de neige seront particulièrement instables dans les zones sous le vent, près des crêtes et sur les pentes soumises à des charges transversales, à la limite forestière et au-dessus."
+       "comment": "Une couche fragile profonde, située près de la base du manteau neigeux, est principalement présente dans les zones exposées au vent, à la limite forestière et au-dessus.\nÉvitez toutes les formations de grande taille , chargées par le vent et présentant une épaisseur variable, en zone alpine ou à la limite forestière."
       }
      ]
     }
