@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "CH-8212",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "c2d7a4b8-f625-4a66-96c8-f7914307b3d2",
+   "bulletinID": "454974c2-60ba-4113-b568-b604643d09ee",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
-   "nextUpdate": "2026-12-30T07:00:00Z",
+   "nextUpdate": "2026-12-31T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -87,7 +87,7 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "no_distinct_avalanche_problem",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
       "NE",
@@ -103,23 +103,28 @@
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "low",
-     "comment": "Einzelne Gefahrenstellen liegen an sehr steilen Hängen. Schon eine kleine Lawine kann Wintersportler mitreissen und zum Absturz bringen.",
+     "comment": "Frische Triebschneeansammlungen sind meist nur klein aber teilweise störanfällig. Einzelne Gefahrenstellen liegen vor allem im extremen Steilgelände. Schon ein Rutsch kann Personen mitreissen und zum Absturz bringen.",
      "customData": {
       "CH": {
        "coreZoneText": "Gefahrenstufe \"gering\" (1) an allen Expositionen über 1400m.",
-       "problemID": "259"
+       "problemID": "351"
       }
      }
     }
    ],
+   "tendency": [
+    {
+     "comment": "Einzelne Gefahrenstellen für trockene Lawinen liegen vor allem an sehr steilen Hängen. Nebst der Verschüttungsgefahr sollte auch die Mitreiss- und Absturzgefahr beachtet werden."
+    }
+   ],
    "snowpackStructure": {
-    "comment": "Die Schneedecke ist weitgehend feucht und meist stabil. Unterhalb von rund 1400 m liegt meist kein oder nur sehr wenig Schnee."
+    "comment": "Die meist nur dünne Schneedecke ist günstig aufgebaut. Unterhalb von rund 1400 m liegt meist kein oder nur sehr wenig Schnee."
    },
    "weatherForecast": {
-    "comment": "29.12. 17:00 – 30.12. 17:00Schneefallgrenze: 730 bis 1070 mMaximale Temperatur auf 2000 m: 2.6 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 1500 m: 0 cmWindgeschwindigkeit: 22 km/hWindrichtung: W"
+    "comment": "30.12. 17:00 – 31.12. 17:00Schneefallgrenze: 650 bis 1330 mMaximale Temperatur auf 2000 m: 2.2 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 1500 m: 8 cmWindgeschwindigkeit: 42 km/hWindrichtung: SW"
    },
    "weatherReview": {
-    "comment": "27.12. 17:00 – 28.12. 17:00Schneefallgrenze: 970 bis 1640 mMaximale Temperatur auf 2000 m: 0.9 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 1500 m: SchneeregenWindgeschwindigkeit: 23 km/hWindrichtung: W28.12. 17:00 – 29.12. 17:00Schneefallgrenze: 1080 bis 1380 mMaximale Temperatur auf 2000 m: -1.4 °CNeuschnee auf 1000 m: RegenNeuschnee auf 1500 m: 0 cmWindgeschwindigkeit: 30 km/hWindrichtung: W"
+    "comment": "28.12. 17:00 – 29.12. 17:00Schneefallgrenze: 980 bis 1380 mMaximale Temperatur auf 2000 m: 0.5 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 1500 m: 0 cmWindgeschwindigkeit: 30 km/hWindrichtung: W29.12. 17:00 – 30.12. 17:00Schneefallgrenze: 620 bis 1100 mMaximale Temperatur auf 2000 m: 3.4 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 1500 m: 0 cmWindgeschwindigkeit: 32 km/hWindrichtung: W"
    },
    "customData": {
     "CH": {
@@ -128,29 +133,35 @@
        "category": "dry",
        "validTimePeriod": "all_day",
        "problemTypes": [
-        "no_distinct_avalanche_problem"
+        "wind_slab"
        ],
        "problemIDs": [
-        "259"
+        "351"
        ]
       }
      ],
      "dangerRatingEvolution": [
       {
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "dangerRating": {
         "mainValue": "low"
        }
       },
       {
-       "date": "2026-12-31",
+       "date": "2027-01-01",
        "dangerRating": {
-        "mainValue": "low",
+        "mainValue": "moderate",
         "customData": {
          "CH": {
           "subdivision": "minus"
          }
         }
+       }
+      },
+      {
+       "date": "2026-12-30",
+       "dangerRating": {
+        "mainValue": "low"
        }
       },
       {
@@ -170,12 +181,6 @@
        "dangerRating": {
         "mainValue": "low"
        }
-      },
-      {
-       "date": "2026-12-26",
-       "dangerRating": {
-        "mainValue": "low"
-       }
       }
      ]
     },
@@ -192,58 +197,73 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "The snowpack is largely moist and mostly stable. Below around 1400 m there is usually no snow or only very little snow."
+      "comment": "The snowpack, which is usually only thin, is favourably structured. Below around 1400 m there is generally no snow or only very little snow."
      },
      "weatherForecast": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Snowfall limit: 730 to 1070 mMaximum temperature at 2000 m: 2.6 °CFresh snow at 1000 m: SleetFresh snow at 1500 m: 0 cmWind speed: 22 km/hWind direction: W"
+      "comment": "30.12. 17:00 – 31.12. 17:00Snowfall limit: 650 to 1330 mMaximum temperature at 2000 m: 2.2 °CFresh snow at 1000 m: SleetFresh snow at 1500 m: 8 cmWind speed: 42 km/hWind direction: SW"
      },
      "weatherReview": {
-      "comment": "27.12. 17:00 – 28.12. 17:00Snowfall limit: 970 to 1640 mMaximum temperature at 2000 m: 0.9 °CFresh snow at 1000 m: SleetFresh snow at 1500 m: SleetWind speed: 23 km/hWind direction: W28.12. 17:00 – 29.12. 17:00Snowfall limit: 1080 to 1380 mMaximum temperature at 2000 m: -1.4 °CFresh snow at 1000 m: RainFresh snow at 1500 m: 0 cmWind speed: 30 km/hWind direction: W"
+      "comment": "28.12. 17:00 – 29.12. 17:00Snowfall limit: 980 to 1380 mMaximum temperature at 2000 m: 0.5 °CFresh snow at 1000 m: SleetFresh snow at 1500 m: 0 cmWind speed: 30 km/hWind direction: W29.12. 17:00 – 30.12. 17:00Snowfall limit: 620 to 1100 mMaximum temperature at 2000 m: 3.4 °CFresh snow at 1000 m: SleetFresh snow at 1500 m: 0 cmWind speed: 32 km/hWind direction: W"
      },
+     "tendency": [
+      {
+       "comment": "Individual avalanche prone locations for dry avalanches are to be found in particular on very steep slopes. Apart from the danger of being buried, restraint should be exercised as well in view of the danger of avalanches sweeping people along and giving rise to falls."
+      }
+     ],
      "regions": {
       "CH-8212": "Bienne - Neuchâtel"
      },
      "avalancheProblems": [
       {
-       "comment": "Individual avalanche prone locations are to be found on very steep slopes. Even a small avalanche can sweep winter sport participants along and give rise to falls."
+       "comment": "Fresh wind slabs are mostly only small but in some cases prone to triggering. Individual avalanche prone locations are to be found in particular in extremely steep terrain. Even a snow slide can sweep people along and give rise to falls."
       }
      ]
     },
     "fr": {
      "snowpackStructure": {
-      "comment": "Le manteau neigeux est en grande partie humide et généralement stable. En dessous d’environ 1400 m, il n’y a généralement pas de neige ou seulement très peu de neige."
+      "comment": "Le manteau neigeux, généralement peu épais, présente une structure favorable. En dessous d'environ 1400 m, il n'y a généralement pas de neige ou seulement très peu de neige."
      },
      "weatherForecast": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Limite des chutes de neige: De 730 à 1070 mTempérature maximale à 2000 m: 2.6 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 1500 m: 0 cmVitesse du vent: 22 km/hDirection du vent: W"
+      "comment": "30.12. 17:00 – 31.12. 17:00Limite des chutes de neige: De 650 à 1330 mTempérature maximale à 2000 m: 2.2 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 1500 m: 8 cmVitesse du vent: 42 km/hDirection du vent: SW"
      },
      "weatherReview": {
-      "comment": "27.12. 17:00 – 28.12. 17:00Limite des chutes de neige: De 970 à 1640 mTempérature maximale à 2000 m: 0.9 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 1500 m: Neige fondueVitesse du vent: 23 km/hDirection du vent: W28.12. 17:00 – 29.12. 17:00Limite des chutes de neige: De 1080 à 1380 mTempérature maximale à 2000 m: -1.4 °CNeige fraîche à 1000 m: PluieNeige fraîche à 1500 m: 0 cmVitesse du vent: 30 km/hDirection du vent: W"
+      "comment": "28.12. 17:00 – 29.12. 17:00Limite des chutes de neige: De 980 à 1380 mTempérature maximale à 2000 m: 0.5 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 1500 m: 0 cmVitesse du vent: 30 km/hDirection du vent: W29.12. 17:00 – 30.12. 17:00Limite des chutes de neige: De 620 à 1100 mTempérature maximale à 2000 m: 3.4 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 1500 m: 0 cmVitesse du vent: 32 km/hDirection du vent: W"
      },
+     "tendency": [
+      {
+       "comment": "Quelques endroits dangereux pour les avalanches sèches se situent surtout sur les pentes très raides. A côté du danger d'ensevelissement, il faut aussi penser au danger d'être emporté et de chuter."
+      }
+     ],
      "regions": {
       "CH-8212": "Bienne - Neuchâtel"
      },
      "avalancheProblems": [
       {
-       "comment": "Quelques endroits dangereux se situent sur les pentes très raides. Même une petite avalanche peut entraîner les amateurs de sports d'hiver et les faire chuter."
+       "comment": "Des accumulations récentes de neige soufflée sont généralement uniquement petites mais en partie fragiles. Quelques endroits dangereux se situent surtout sur les pentes extrêmement raides. Même une coulée peut entraîner des personnes et les faire chuter."
       }
      ]
     },
     "it": {
      "snowpackStructure": {
-      "comment": "Il manto nevoso è in gran parte umido e per lo più stabile. Al di sotto di circa 1400 m, in genere non c'è neve o ce n'è solo molto poca."
+      "comment": "Il manto nevoso, per lo più solo sottile, ha una struttura favorevole. Al di sotto di circa 1400 m per lo più non c'è neve o ce n'è solo molto poca."
      },
      "weatherForecast": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Limite delle nevicate: Da 730 a 1070 mTemperatura massima a 2000 m: 2.6 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 1500 m: 0 cmVelocità del vento: 22 km/hDirezione del vento: W"
+      "comment": "30.12. 17:00 – 31.12. 17:00Limite delle nevicate: Da 650 a 1330 mTemperatura massima a 2000 m: 2.2 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 1500 m: 8 cmVelocità del vento: 42 km/hDirezione del vento: SW"
      },
      "weatherReview": {
-      "comment": "27.12. 17:00 – 28.12. 17:00Limite delle nevicate: Da 970 a 1640 mTemperatura massima a 2000 m: 0.9 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 1500 m: Pioggia di neveVelocità del vento: 23 km/hDirezione del vento: W28.12. 17:00 – 29.12. 17:00Limite delle nevicate: Da 1080 a 1380 mTemperatura massima a 2000 m: -1.4 °CNeve fresca a 1000 m: PioggiaNeve fresca a 1500 m: 0 cmVelocità del vento: 30 km/hDirezione del vento: W"
+      "comment": "28.12. 17:00 – 29.12. 17:00Limite delle nevicate: Da 980 a 1380 mTemperatura massima a 2000 m: 0.5 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 1500 m: 0 cmVelocità del vento: 30 km/hDirezione del vento: W29.12. 17:00 – 30.12. 17:00Limite delle nevicate: Da 620 a 1100 mTemperatura massima a 2000 m: 3.4 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 1500 m: 0 cmVelocità del vento: 32 km/hDirezione del vento: W"
      },
+     "tendency": [
+      {
+       "comment": "Isolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii molto ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione anche al pericolo di trascinamento e caduta."
+      }
+     ],
      "regions": {
       "CH-8212": "Bienne - Neuchâtel"
      },
      "avalancheProblems": [
       {
-       "comment": "Isolati punti pericolosi si trovano sui pendii molto ripidi. Già una valanga di piccole dimensioni può provocare il trascinamento e la caduta degli amanti di sport invernali."
+       "comment": "I nuovi accumuli di neve ventata sono per lo più solo piccoli ma in parte instabili. Isolati punti pericolosi si trovano soprattutto sui pendii estremamente ripidi. Già una colata può provocare il trascinamento e la caduta di persone."
       }
      ]
     }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "AT-02-04-02",
  "languages": [
   "ca",
@@ -42,68 +42,68 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "a2802ac7-cc57-406f-a15c-eb07d4b831cc",
+   "bulletinID": "d595f84b-25bc-480d-bb86-01dadf208668",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -112,40 +112,12 @@
      "name": "Nockberge Süd"
     },
     {
-     "regionID": "AT-02-05-01",
-     "name": "Gurktaler Alpen Mitte"
-    },
-    {
-     "regionID": "AT-02-05-02",
-     "name": "Gurktaler Alpen Süd"
-    },
-    {
-     "regionID": "AT-02-06-01",
-     "name": "Saualpe Nord"
-    },
-    {
-     "regionID": "AT-02-06-02",
-     "name": "Saualpe Süd"
-    },
-    {
-     "regionID": "AT-02-07",
-     "name": "Packalpe"
-    },
-    {
-     "regionID": "AT-02-08",
-     "name": "Koralpe West"
-    },
-    {
      "regionID": "AT-02-12-01",
      "name": "Gailtaler Alpen Ost"
     },
     {
      "regionID": "AT-02-13",
      "name": "Villacher Alpe"
-    },
-    {
-     "regionID": "AT-02-16",
-     "name": "Karnische Alpen – Oisternig"
     },
     {
      "regionID": "AT-02-17",
@@ -163,32 +135,71 @@
    "dangerRatings": [
     {
      "mainValue": "low",
-     "validTimePeriod": "all_day"
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "1800"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "later"
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NE",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
     }
    ],
    "tendency": [
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee."
+     "highlights": "Mit dem Neuschnee steigt die Lawinengefahr innerhalb der Gefahrenstufe an."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Geringe Lawinengefahr.",
-    "comment": "Lawinen können kaum ausgelöst werden. Sehr vereinzelte Gefahrenstellen liegen an steilen Schattenhängen in der Höhe."
+    "highlights": "Anstieg der Lawinengefahr mit Neuschnee und starkem Wind.",
+    "comment": "Sehr vereinzelte kleine bis mittlere spontane Lawinen sind nicht ganz ausgeschlossen, besonders aus extrem steilen schattseitigen Einzugsgebieten. Lawinen können in steilen Rinnen vereinzelt bis ins Grüne vorstoßen. Dies verkürzt die Auslaufstrecken. Mit dem Neuschnee nehmen Anzahl und Größe der Gefahrenstellen zu."
    },
    "snowpackStructure": {
-    "comment": "Es liegt in allen Höhenlagen nur wenig Schnee.\n\nSehr steile Sonnenhänge: Es liegt kaum Schnee."
+    "comment": "Es fallen oberhalb von rund 1800 m 15 bis 30 cm Schnee, begleitet von starkem Südwind. Neu- und Triebschnee werden vor allem an Nordwest-, Nord- und Nordosthängen in Gipfellagen auf eine ungünstige Altschneeoberfläche abgelagert. Die Altschneedecke ist hart, mit kantig aufgebauten Kristallen an der Oberfläche."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30"
+     "mainDate": "2026-12-31"
     },
     "LWD_Tyrol": {
-     "dangerPatterns": []
+     "dangerPatterns": [
+      "DP6"
+     ]
     },
     "RIKI": {
      "sourceID": "at-02-lwd-karnten"
@@ -203,205 +214,156 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Perill feble (1) d'allaus.",
-      "comment": "Les allaus no poden pràcticament més ser desencadenades. Els indrets perillosos molt aïllats es troben en vessants inclinats obacs en altitud."
+      "highlights": "A conseqüència de la neu recent i el vent fort, augment del perill d'allaus.",
+      "comment": "No es descarten completament de manera molt aïllada allaus naturals de mida petita a mitjana, sobretot en el cas de desencadenaments originats en zones de sortida extremadament inclinades obagues. (-), en canals inclinades, les allaus poden de manera aïllada arribar fins a zones sense cobertura de neu. Això redueix l'abast de les allaus. Amb la neu recent, el nombre i l'extensió dels indrets perillosos augmentarà."
      },
      "snowpackStructure": {
-      "comment": "Només hi ha una mica de neu en totes les cotes.\n\nAls vessants molt inclinats assolellats: Hi ha poca neu."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-30 cm di neve, accompagnato da fort el vent del sud. La neu recent i les plaques de vent es dipositaran a sobre d'una superfície desfavorable del mantell de neu vella sobretot en vessants orientats a nord-oest, nord i nord-est nella zona delle vette. La neu vella és dura, amb cristalls facetats a la superfície."
      },
      "tendency": [
       {
-       "highlights": "Amb la neu recent, augment del perill d'allaus."
+       "highlights": "Amb la neu recent, el perill d'allaus augmentarà sense pujar de grau."
       }
      ],
      "regions": {
+      "AT-02-04-02": "Nockberge meridional",
       "AT-02-19": "Karawanken oriental",
-      "AT-02-08": "Koralpe occidental",
       "AT-02-18": "Karawanken central",
-      "AT-02-07": "Packalpe",
       "AT-02-12-01": "Alps orientals de Gailtal",
       "AT-02-17": "Karawanken occidental",
-      "AT-02-16": "Alps càrnics d'Oisternig",
-      "AT-02-13": "Alps de Villaco",
-      "AT-02-05-02": "Alps meridionals de Gurktal",
-      "AT-02-06-02": "Saualpe meridional",
-      "AT-02-05-01": "Alps centrals de Gurktal",
-      "AT-02-04-02": "Nockberge meridional",
-      "AT-02-06-01": "Saualpe septentrional"
+      "AT-02-13": "Alps de Villaco"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Low avalanche danger will prevail.",
-      "comment": "Avalanches can scarcely be released. Very isolated avalanche prone locations are to be found on steep shady slopes at higher altitudes."
+      "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind.",
+      "comment": "Very isolated small to medium-sized natural avalanches are not entirely ruled out, especially in case of releases originating from extremely steep shady starting zones. In steep gullies avalanches can in isolated cases reach areas without any snow cover. This shortens the runout distances. As a consequence of the new snow the prevalence and size of the avalanche prone locations will increase."
      },
      "snowpackStructure": {
-      "comment": "Only a little snow is lying at all altitudes.\n\nVery steep sunny slopes: Hardly any snow is lying."
+      "comment": "Above approximately 1800 m, 15 to 30 cm of snow will fall, accompanied by strong southerly winds. The new snow and wind slabs will be deposited on the unfavourable surface of an old snowpack in particular on northwest, north and northeast facing slopes at summit level. The old snowpack is hard and has faceted crystals on the surface."
      },
      "tendency": [
       {
-       "highlights": "Increase in avalanche danger as a consequence of the new snow."
+       "highlights": "As a consequence of the new snow there will be an increase in the avalanche danger within the current danger level."
       }
      ],
      "regions": {
+      "AT-02-04-02": "Nockberge South",
       "AT-02-19": "Karawanks East",
-      "AT-02-08": "Koralpe West",
       "AT-02-18": "Karawanks Central",
-      "AT-02-07": "Packalpe",
       "AT-02-12-01": "Gailtal Alps East",
       "AT-02-17": "Karawanks West",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Villach Alps",
-      "AT-02-05-02": "Gurktal Alps South",
-      "AT-02-06-02": "Saualpe South",
-      "AT-02-05-01": "Gurktal Alps Central",
-      "AT-02-04-02": "Nockberge South",
-      "AT-02-06-01": "Saualpe North"
+      "AT-02-13": "Villach Alps"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Peligro débil (1) de aludes.",
-      "comment": "Los aludes prácticamente ya no pueden ser desencadenadas. Los lugares peligrosos muy aislados se encuentran en laderas inclinadas umbrías en altitud."
+      "highlights": "A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes.",
+      "comment": "No se descartan completamente de manera muy aislada aludes naturales de tamaño pequeño a mediano, sobre todo en el caso de desencadenamientos originados en zonas de salida extremadamente inclinadas umbrías. En canales empinadas los aludes pueden de manera aislada alcanzar hasta zonas sin cobertura de nieve. Esto reduce el abasto de los aludes. Con la nieve reciente, el número y la extensión de los lugares peligrosos aumentará."
      },
      "snowpackStructure": {
-      "comment": "Solo hay un poco de nieve en todas las cotas.\n\nEn las laderas muy inclinadas solanas: Hay poca nieve."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-30 cm di neve, accompagnato da fuerte del sud. La nieve reciente y la nieve venteada se depositarán encima de una superficie desfavorable del manto de nieve antigua sobre todo en laderas orientadas a noroeste, norte y nordeste nella zona delle vette. La nieve antigua es dura, con cristales facetados en superficie."
      },
      "tendency": [
       {
-       "highlights": "Con la nieve reciente, aumento del peligro de aludes."
+       "highlights": "Con la nieve reciente, el peligro de aludes aumentará sin subir de grado."
       }
      ],
      "regions": {
+      "AT-02-04-02": "Nockberge meridionales",
       "AT-02-19": "Karawanken orientales",
-      "AT-02-08": "Koralpe occidental",
       "AT-02-18": "Karawanken centrales",
-      "AT-02-07": "Packalpe",
       "AT-02-12-01": "Alpes de la Gailtal orientales",
       "AT-02-17": "Karawanken occidentales",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Alpes de Villaco",
-      "AT-02-05-02": "Alpes de la Gurktal meridionales",
-      "AT-02-06-02": "Saualpe meridional",
-      "AT-02-05-01": "Alpes de la Gurktal centrales",
-      "AT-02-04-02": "Nockberge meridionales",
-      "AT-02-06-01": "Saualpe septentrional"
+      "AT-02-13": "Alpes de Villaco"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Danger d'avalanches faible.",
-      "comment": "Des avalanches peuvent à peine être déclenchées. Des endroits dangereux très isolés se situent sur les pentes raides à l'ombre en altitude."
+      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche et le vent fort.",
+      "comment": "Des avalanches spontanées très isolées de petite à moyenne taille sont éventuellement envisageables, notamment à partir des zones de départ extrêmement raides à l'ombre. Des avalanches peuvent de manière isolée avancer jusqu'aux prairies dans des couloirs raides. Ceci raccourcit les distances d'arrêt. Avec la neige fraîche le nombre et l'étendue des endroits dangereux augmentent."
      },
      "snowpackStructure": {
-      "comment": "Il n'y a que peu de neige à toutes les altitudes.\n\nSur les pentes très raides ensoleillées: Il y a très peu de neige."
+      "comment": "Il tombera entre 15 et 30 cm de neige au-dessus d'environ 1800 m, sous l'effet d'un vent de sud fort. La neige fraîche et la neige soufflée se déposeront sur une surface de neige ancienne défavorable surtout sur les pentes exposées au nord-ouest, au nord et au nord-est dans la zone des sommets. Le manteau neigeux ancien est dur, avec des cristaux ayant subi une métamorphose constructive à grains anguleux en surface."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche."
+       "highlights": "Avec la neige fraîche le danger d'avalanches augmente au sein du degré de danger."
       }
      ],
      "regions": {
+      "AT-02-04-02": "Nockberge méridionaux",
       "AT-02-19": "Karawanken orientaux",
-      "AT-02-08": "Koralpe occidentale",
       "AT-02-18": "Karawanken centraux",
-      "AT-02-07": "Packalpe",
       "AT-02-12-01": "Alpes de la Gailtal orientales",
       "AT-02-17": "Karawanken occidentaux",
-      "AT-02-16": "Alpes carniques d'Oisternig",
-      "AT-02-13": "Alpes de Villaco",
-      "AT-02-05-02": "Alpes de la Gurktal méridionales",
-      "AT-02-06-02": "Saualpe méridionale",
-      "AT-02-05-01": "Alpes de la Gurktal centrales",
-      "AT-02-04-02": "Nockberge méridionaux",
-      "AT-02-06-01": "Saualpe septentrionale"
+      "AT-02-13": "Alpes de Villaco"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Debole pericolo di valanghe.",
-      "comment": "Le valanghe non possono praticamente più distaccarsi. Punti pericolosi molto isolati si trovano sui pendii ripidi ombreggiati in quota."
+      "highlights": "Con neve fresca e forte vento, aumento del pericolo di valanghe.",
+      "comment": "Non sono del tutto escluse a livello molto isolato valanghe spontanee di dimensioni medio-piccole, soprattutto dai bacini di alimentazione ripidi estremi ombreggiati. Nei canaloni ripidi le valanghe possono a livello isolato avanzare sino alle zone non innevate. Ciò riduce le distanze d'arresto. Con la neve fresca, il numero e le dimensioni dei punti pericolosi aumenteranno."
      },
      "snowpackStructure": {
-      "comment": "È presente solo poca neve a tutte le altitudini.\n\nSui pendii molto ripidi esposti al sole: C'è solo poca neve."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-30 cm di neve, accompagnato da forte proveniente da sud. La neve fresca e la neve ventata verranno depositate su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti a nord-ovest, nord e nord-est nella zona delle vette. La neve vecchia è dura, con cristalli sfaccettati in superficie."
      },
      "tendency": [
       {
-       "highlights": "Con la neve fresca, aumento del pericolo di valanghe."
+       "highlights": "Con la neve fresca, il pericolo di valanghe aumenterà all'interno dello stesso grado."
       }
      ],
      "regions": {
+      "AT-02-04-02": "Nockberge meridionali",
       "AT-02-19": "Karawanken orientali",
-      "AT-02-08": "Koralpe occidentale",
       "AT-02-18": "Karawanken centrali",
-      "AT-02-07": "Packalpe",
       "AT-02-12-01": "Alpi della Gailtal orientali",
       "AT-02-17": "Karawanken occidentali",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Alpe di Villaco",
-      "AT-02-05-02": "Alpi della Gurktal meridionali",
-      "AT-02-06-02": "Saualpe meridionale",
-      "AT-02-05-01": "Alpi della Gurktal centrali",
-      "AT-02-04-02": "Nockberge meridionali",
-      "AT-02-06-01": "Saualpe settentrionale"
+      "AT-02-13": "Alpe di Villaco"
      }
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "Perilh feble (1) de lauegi.",
-      "comment": "Es lauegi non pòden practicament mès desencadenar-se. Es endrets perilhosi fòrça isoladi se tròben en pales arribentes ombrères en altitud."
+      "highlights": "A conseqüéncia dera nhèu recenta e eth vent fòrt, aument deth perilh de lauegi.",
+      "comment": "Non se descarten completament de manèra fòrça isolada lauegi naturaus de mida petita a mejana, sustot en cas de desencadenaments originadi en zònes de gessuda extrèmament arribentes ombrères. En canaus inclinades es lauegi pòden de manèra isolada arténher enquia zònes sense cobertura de nhèu. Açò redusís era extension des lauegi. Damb era nhèu recenta, eth nombre e era extension des endrets perilhosi aumentarà."
      },
      "snowpackStructure": {
-      "comment": "Non i a qu'un shinhau de nhèu en totes es còtes.\n\nEnes pales fòrça arribentes soleienques: I a pòca nhèu."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-30 cm di neve, accompagnato da fòrt deth sud. Era nhèu recenta e es plaques de vent se depositaràn ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en pales orientades ath nòrd-oèst, nòrd e nord-èst nella zona delle vette. Era nhèu vielha ei dura, damb cristaus facetadi en superfícia."
      },
      "tendency": [
       {
-       "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi."
+       "highlights": "Damb era nhèu recenta, eth perilh de lauegi aumentarà sense pujar de grad."
       }
      ],
      "regions": {
+      "AT-02-04-02": "Nockberge meridional",
       "AT-02-19": "Karawanken oriental",
-      "AT-02-08": "Koralpe occidental",
       "AT-02-18": "Karawanken central",
-      "AT-02-07": "Packalpe",
       "AT-02-12-01": "Alps orientals de Gailtal",
       "AT-02-17": "Karawanken occidental",
-      "AT-02-16": "Alps càrnics d'Oisternig",
-      "AT-02-13": "Alps de Villaco",
-      "AT-02-05-02": "Alps meridionals de Gurktal",
-      "AT-02-06-02": "Saualpe meridional",
-      "AT-02-05-01": "Alps centrals de Gurktal",
-      "AT-02-04-02": "Nockberge meridional",
-      "AT-02-06-01": "Saualpe septentrional"
+      "AT-02-13": "Alps de Villaco"
      }
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "Majhna nevarnost snežnih plazov.",
-      "comment": "Snežni plazovi se lahko komaj se lahko sprožijo.. Zelo posamična nevarna mesta so na strmih osojnih pobočjih v visokih legah."
+      "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom in močnim vetrom.",
+      "comment": "Zelo posamična majhni do srednji spontani snežni plazovi so niso povsem izključeni, zlasti iz izjemno strmih osojna rediščih plazov. V strmih grapah snežni plazovi lahko posamično prodrejo do zelenih površin. To skrajša dolžine splazitve. Z novim snegom pogostost in obseg ta nevarnih mest se bosta povečala."
      },
      "snowpackStructure": {
-      "comment": "Je le malo snega je v vseh višinskih pasovih.\n\nZelo strme prisojna pobočja: Je komaj kaj snega je."
+      "comment": "{⚠ Območje} 15 do 30 cm sneg, v spremstvu močnim južni veter. padajo {⚠ nad višino}. Nov in napihan sneg se bosta odložila na neugodno površino stare snežne odeje predvsem na severozahodnih, severnih in severovzhodnih pobočjih na vrhovih. Stara snežna odeja je trda, z oglato preoblikovanimi kristali na površini."
      },
      "tendency": [
       {
-       "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom."
+       "highlights": "Z novim snegom bo se dvigne nevarnost snežnih plazov znotraj stopnje nevarnosti na."
       }
      ],
      "regions": {
+      "AT-02-04-02": "Nockberge South",
       "AT-02-19": "Vzhodne Karavanke",
-      "AT-02-08": "Zahodna Golica",
       "AT-02-18": "Osrednje Karavanke",
-      "AT-02-07": "Packalpe",
       "AT-02-12-01": "Vzhodne Ziljske Alpe",
       "AT-02-17": "Zahodne Karavanke",
-      "AT-02-16": "Carnic Alps Oisternig",
-      "AT-02-13": "Beljaške Alpe",
-      "AT-02-05-02": "Južne Krške Alpe",
-      "AT-02-06-02": "Južna Svinja",
-      "AT-02-05-01": "Osrednje Krške Alpe",
-      "AT-02-04-02": "Nockberge South",
-      "AT-02-06-01": "Severna Svinja"
+      "AT-02-13": "Beljaške Alpe"
      }
     }
    }

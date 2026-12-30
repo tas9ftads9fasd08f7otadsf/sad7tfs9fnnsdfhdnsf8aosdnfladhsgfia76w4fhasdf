@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "DE-BY-11",
  "languages": [
   "de",
@@ -44,26 +44,18 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "025bc572-7f87-4e9c-b689-ddecec23a59f",
+   "bulletinID": "4921604c-d228-46e0-ba71-f87f0cd60481",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
      "regionID": "DE-BY-11",
      "name": "Allgäuer Voralpen"
-    },
-    {
-     "regionID": "DE-BY-20",
-     "name": "Ammergauer Alpen Nord"
-    },
-    {
-     "regionID": "DE-BY-41",
-     "name": "Bayrische Voralpen West"
     },
     {
      "regionID": "DE-BY-42",
@@ -99,7 +91,7 @@
       "N"
      ],
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "low",
@@ -113,28 +105,36 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Ab Silvester Anstieg der Lawinengefahr mit Neuschnee und Wind."
+     "highlights": "Die Triebschneeproblematik bleibt bestehen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Günstige Verhältnisse",
-    "comment": "Die Lawinengefahr ist gering. Vereinzelt können frische Triebschneelinsen im kammnahen Steilgelände der Gipfelbereiche als kleine Schneebretter ausgelöst werden. Die Absturzgefahr überwiegt die Gefahr einer Verschüttung.\nAn noch nicht entladenen Steilhängen mit glattem Untergrund können sich daneben vereinzelt kleinere Gleitschneelawinen von selbst lösen."
+    "highlights": "Im Tagesverlauf fallen ca. zehn Zentimeter Schnee mit böigem Westwind.",
+    "comment": "Die Lawinengefahr ist gering. In eingefrachteten Bereichen können frische Triebschneeansammlungen als kleine Schneebrettlawinen ausgelöst werden. Solche Stellen befinden sich im kammnahen Steilgelände sowie in Rinnen und Mulden oberhalb der Waldgrenze. Die Absturzgefahr überwiegt die Gefahr einer Verschüttung.\nAn noch nicht entladenen Steilhängen mit glattem Untergrund können sich daneben vereinzelt kleinere Gleitschneelawinen von selbst lösen."
    },
    "snowpackStructure": {
-    "comment": "Wenig Triebschnee liegt auf einem meist tragfähigen Harschdeckel. Mancherorts finden sich weiche, störanfällige Zwischenschichten im Triebschnee. Ansonsten ist die Schneedecke gut verfestigt. Zum Boden hin ist sie feucht bis nass."
+    "comment": "Im frischen Triebschnee finden sich weiche, störanfällige Zwischenschichten. Ansonsten ist die Schneedecke gut verfestigt. Zum Boden hin ist sie feucht bis nass."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30",
+     "mainDate": "2026-12-31",
      "bulletinPhotos": [
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/BayerischeVoralpenMitte-2026-12-29-lolaSimpleObservation-096a363c-e822-4d97-af37-930410d01c8b.jpg",
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-30-lolaSimpleObservation-6712ffd3-fe22-4b37-afe7-ccefbf8e311a.jpg",
        "copyright": "B. Reißner",
+       "date": "2026-12-30",
        "microRegionId": "DE-BY-42",
-       "locationName": "Valepp, Wilde Fräulein"
+       "locationName": "Schönfeldhütte"
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-30-lolaSimpleObservation-2cb0eb5b-a78e-4438-96e5-2b027152ac90.jpg",
+       "copyright": "B. Reißner",
+       "date": "2026-12-30",
+       "microRegionId": "DE-BY-42",
+       "locationName": "Aiplspitze"
       }
      ]
     },
@@ -166,11 +166,7 @@
         }
        }
       }
-     ],
-     "additionalSnowlines": {
-      "north": 1100,
-      "south": 1300
-     }
+     ]
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -188,25 +184,23 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Favourable conditions",
-      "comment": "The avalanche risk is low. In isolated cases, fresh drifts of wind-blown snow on steep terrain near the ridges in the summit areas may be triggered as small snow slabs. The risk of falling outweighs the risk of being buried.\nOn steep slopes with a smooth surface that have not yet been cleared of snow, small gliding snow avalanches may also occur sporadically and break away spontaneously."
+      "highlights": "Over the course of the day, around ten centimetres of snow will fall, accompanied by gusty westerly winds.",
+      "comment": "The avalanche risk is low. In areas where snow has been blown in, fresh drifts of wind-blown snow may be triggered as small slab avalanches. Such areas are found on steep terrain close to ridges, as well as in gullies and hollows above the tree line. The risk of falling is greater than the risk of being buried.\nOn steep slopes with a smooth surface that have not yet been cleared of snow, small gliding snow avalanches may also occur sporadically and break away spontaneously."
      },
      "snowpackStructure": {
-      "comment": "There is a thin layer of drift snow lying on top of a mostly stable crust. In some places, there are soft, unstable intermediate layers within the drift snow. Otherwise, the snowpack is well-consolidated. It is damp to wet near the ground."
+      "comment": "There are soft, unstable intermediate layers in the fresh drift snow. Otherwise, the snowpack is well-consolidated. Towards the ground, it is damp to wet."
      },
      "tendency": [
       {
-       "highlights": "From New Year’s Eve onwards, the risk of avalanches will increase due to fresh snow and wind."
+       "highlights": "The problem of snow drifts remains."
       }
      ],
      "regions": {
-      "DE-BY-41": "Bavarian Prealps West",
       "DE-BY-52": "Chiemgau Alps East",
       "DE-BY-51": "Chiemgau Alps West",
       "DE-BY-11": "Allgäu Prealps",
       "DE-BY-43": "Bavarian Prealps East",
-      "DE-BY-42": "Bavarian Prealps Central",
-      "DE-BY-20": "Ammergau Alps North"
+      "DE-BY-42": "Bavarian Prealps Central"
      }
     }
    }

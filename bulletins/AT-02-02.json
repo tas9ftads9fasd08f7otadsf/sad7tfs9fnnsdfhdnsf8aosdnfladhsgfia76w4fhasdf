@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "AT-02-02",
  "languages": [
   "ca",
@@ -42,68 +42,68 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 7
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "2f4bd7a2-377a-4a57-9d33-a6562d2cccc9",
+   "bulletinID": "f972577c-a21e-4312-9cbc-e078d427dfed",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -130,14 +130,28 @@
      "elevation": {
       "upperBound": "2400"
      },
-     "validTimePeriod": "all_day"
+     "validTimePeriod": "earlier"
     },
     {
      "mainValue": "moderate",
      "elevation": {
       "lowerBound": "2400"
      },
-     "validTimePeriod": "all_day"
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "later"
     }
    ],
    "avalancheProblems": [
@@ -151,11 +165,34 @@
      "elevation": {
       "lowerBound": "2400"
      },
-     "validTimePeriod": "all_day",
+     "validTimePeriod": "earlier",
      "snowpackStability": "poor",
      "frequency": "few",
      "avalancheSize": 3,
      "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "E",
+      "NE",
+      "W",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 3,
+     "dangerRatingValue": "considerable",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -167,22 +204,22 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee."
+     "highlights": "Mit dem starken Wind steigt die Lawinengefahr innerhalb der Gefahrenstufe an."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Vorsicht vor allem an windgeschützten Nordwest-, Nord- und Nordosthängen oberhalb von rund 2400 m.",
-    "comment": "Triebschneeansammlungen können besonders an den Expositionen Nordwest über Nord bis Nordost oberhalb von rund 2400 m schon von einzelnen Wintersportlern ausgelöst werden. Lawinen können vor allem dort im Altschnee anreißen und groß werden. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten. Einzelne Gefahrenstellen liegen auch an West-, Osthängen oberhalb von rund 2600 m. Dort sind weiterhin Lawinen möglich, vereinzelt auch große, dies vor allem mit großer Belastung.\n\nFernauslösungen sind vereinzelt möglich."
+    "highlights": "Anstieg der Lawinengefahr mit Neuschnee und starkem Wind.",
+    "comment": "Lawinen können in oberflächennahen Schichten ausgelöst werden. Sie können vereinzelt in bodennahe Schichten der Schneedecke durchreißen und an Nordhängen vereinzelt groß werden. Schon einzelne Wintersportler können Lawinen auslösen. Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Einzelne spontane Lawinen sind nicht ganz ausgeschlossen, besonders aus extrem steilen schattseitigen Einzugsgebieten. Mit dem Neuschnee nehmen Anzahl und Größe der Gefahrenstellen zu."
    },
    "snowpackStructure": {
-    "comment": "Unter den älteren Triebschneeansammlungen enthält die Altschneedecke in ihrem unteren Teil störanfällige Schwachschichten. Dies vor allem an Nordost-, Nord- und Nordwesthängen oberhalb von rund 2400 m sowie an West- und Osthängen oberhalb von rund 2600 m.\n\nDie Schneeoberfläche ist tragfähig gefroren. Dies vor allem an sehr steilen Sonnenhängen unterhalb von rund 2400 m sowie an allen Expositionen unterhalb von rund 2200 m."
+    "comment": "Es fallen oberhalb von rund 1800 m 15 bis 25 cm Schnee, begleitet von starkem Südwind. Neu- und Triebschnee werden vor allem an West-, Nord- und Osthängen oberhalb von rund 2200 m auf eine ungünstige Altschneeoberfläche abgelagert. Unter den älteren Triebschneeansammlungen enthält die Altschneedecke in ihrem unteren Teil störanfällige Schwachschichten. Dies vor allem an Nordost-, Nord- und Nordwesthängen oberhalb von rund 2400 m sowie an West- und Osthängen oberhalb von rund 2600 m."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30"
+     "mainDate": "2026-12-31"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -203,15 +240,15 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Precaució sobretot en vessants protegits del vent orientats a nord-oest, nord i nord-est per sobre dels 2400 m aproximadament.",
-      "comment": "Acumulacions de neu ventada ja poden ser desencadenades al pas d'un sol muntanyenc sobretot en orientacions nord-oest a fins al nord-est pel nord per sobre dels 2400 m aproximadament. Sobretot en aquests les allaus poden implicar el mantell de neu vella i arribar a mida gran. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent. Els indrets perillosos aïllats es troben també en vessants orientats a oest, est per sobre dels 2600 m aproximadament. En aquests són possibles noves allaus, de manera aïllada també grans, això es dona sobretot per una sobrecàrrega forta.\n\nDe manera aïllada són possibles desencadenaments a distància."
+      "highlights": "A conseqüència de la neu recent i el vent fort, augment del perill d'allaus.",
+      "comment": "Les allaus poden desprendre's per les capes superficials del mantell. Aquestes poden, de manera aïllada, desprendre's per les capes basals del mantell i atènyer mides grans de manera aïllada als vessants orientats a nord. Fins i tot un únic practicant d'esports d'hivern pot desencadenar allaus. Les fissures que propaguen al passar són possibles senyals de perill No es descarten completament de manera aïllada allaus naturals, sobretot en el cas de desencadenaments originats en zones de sortida extremadament inclinades obagues. Amb la neu recent, el nombre i l'extensió dels indrets perillosos augmentarà."
      },
      "snowpackStructure": {
-      "comment": "Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli sota més antigues acumulacions de neu ventada. Això es dona especialment en vessants orientats a nord-est, nord i nord-oest per sobre dels 2400 m aproximadament, i també en vessants orientats a oest i est per sobre dels 2600 m aproximadament.\n\nLa superfície del mantell de neu s'ha regelat i ha format una crosta portant. Això es dona especialment en vessants assolellats molt inclinats per sota dels 2400 m aproximadament, i també en totes les orientacions per sota dels 2200 m aproximadament."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-25 cm di neve, accompagnato da fort el vent del sud. La neu recent i les plaques de vent es dipositaran a sobre d'una superfície desfavorable del mantell de neu vella sobretot en vessants orientats a oest, nord i est per sobre dels 2200 m aproximadament. Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli sota més antigues acumulacions de neu ventada. Això es dona especialment en vessants orientats a nord-est, nord i nord-oest per sobre dels 2400 m aproximadament, i també en vessants orientats a oest i est per sobre dels 2600 m aproximadament."
      },
      "tendency": [
       {
-       "highlights": "Amb la neu recent, augment del perill d'allaus."
+       "highlights": "Amb el vent de forta intensitat, el perill d'allaus augmentarà sense pujar de grau."
       }
      ],
      "regions": {
@@ -223,15 +260,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Caution is to be exercised in particular on wind-protected northwest, north and northeast facing slopes above approximately 2400 m.",
-      "comment": "Wind slabs can be released even by a single winter sport participant especially on northwest to north to northeast facing aspects above approximately 2400 m. In particular here avalanches can be released in the old snow and reach large size. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain. Individual avalanche prone locations are to be found also on west, east facing slopes above approximately 2600 m. Here more avalanches are possible, even large ones in isolated cases, this applies in particular in case of a large load.\n\nRemotely triggered avalanches are possible in isolated cases."
+      "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind.",
+      "comment": "Avalanches can be released in near-surface layers. They can in isolated cases penetrate near-ground layers of the snowpack and reach large size in isolated cases on north facing slopes. Even single winter sport participants can release avalanches. Shooting cracks when stepping on the snowpack can indicate the danger. Individual natural avalanches are not entirely ruled out, especially in case of releases originating from extremely steep shady starting zones. As a consequence of the new snow the prevalence and size of the avalanche prone locations will increase."
      },
      "snowpackStructure": {
-      "comment": "Under the older wind slabs the snowpack is characterised at the base by reactive weak layers. This applies in particular on northeast, north and northwest facing slopes above approximately 2400 m, as well as on west and east facing slopes above approximately 2600 m.\n\nThe surface of the snowpack has frozen to form a strong crust. This applies in particular on very steep sunny slopes below approximately 2400 m, as well as in all aspects below approximately 2200 m."
+      "comment": "Above approximately 1800 m, 15 to 25 cm of snow will fall, accompanied by strong southerly winds. The new snow and wind slabs will be deposited on the unfavourable surface of an old snowpack in particular on west, north and east facing slopes above approximately 2200 m. Under the older wind slabs the snowpack is characterised at the base by reactive weak layers. This applies in particular on northeast, north and northwest facing slopes above approximately 2400 m, as well as on west and east facing slopes above approximately 2600 m."
      },
      "tendency": [
       {
-       "highlights": "Increase in avalanche danger as a consequence of the new snow."
+       "highlights": "As a consequence of the strong wind there will be an increase in the avalanche danger within the current danger level."
       }
      ],
      "regions": {
@@ -243,15 +280,15 @@
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Precaución sobre todo en las laderas protegidas del viento orientadas a noroeste, norte y nordeste por encima de los 2400 m aproximadamente.",
-      "comment": "Acumulaciones de nieve venteada ya pueden desencadenarse al paso de un solo montañero sobre todo en orientaciones noroeste a nordeste por el norte por encima de los 2400 m aproximadamente. Sobre todo en estos los aludes pueden implicar el manto de nieve antigua y alcanzar un tamaño grande. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente. Los lugares peligrosos aislados se encuentran en laderas orientadas a oeste, este por encima de los 2600 m aproximadamente. En estos son posibles de forma aislada avalanchas, de manera aislada grandes, esto se da sobre todo por una sobrecarga fuerte.\n\nDe manera aislada son posibles desencadenamientos a distancia."
+      "highlights": "A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes.",
+      "comment": "Los aludes pueden desprenderse por las capas superficiales del manto. Estos pueden, de manera aislada, desprenderse por las capas basales del manto y alcanzar tamaños grandes de manera aislada en las laderas orientadas a norte. Incluso un solo practicante de deportes de invierno puede desencadenar aludes. Las fisuras que propagan al pasar son posibles señales de peligro No se descartan completamente de manera aislada aludes naturales, sobre todo en el caso de desencadenamientos originados en zonas de salida extremadamente inclinadas umbrías. Con la nieve reciente, el número y la extensión de los lugares peligrosos aumentará."
      },
      "snowpackStructure": {
-      "comment": "Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli debajo más antiguas acumulaciones de nieve venteada. Esto se da especialmente en las laderas orientadas a nordeste, norte y noroeste por encima de los 2400 m aproximadamente, y en las laderas orientadas a oeste y este por encima de los 2600 m aproximadamente.\n\nLa superficie del manto de nieve se ha vuelto a helar y ha formado una costra portante. Esto se da especialmente en las laderas solanas muy inclinadas por debajo de los 2400 m aproximadamente, y en todas las orientaciones por debajo de los 2200 m aproximadamente."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-25 cm di neve, accompagnato da fuerte del sud. La nieve reciente y la nieve venteada se depositarán encima de una superficie desfavorable del manto de nieve antigua sobre todo en laderas orientadas a oeste, norte y este por encima de los 2200 m aproximadamente. Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli debajo más antiguas acumulaciones de nieve venteada. Esto se da especialmente en las laderas orientadas a nordeste, norte y noroeste por encima de los 2400 m aproximadamente, y en las laderas orientadas a oeste y este por encima de los 2600 m aproximadamente."
      },
      "tendency": [
       {
-       "highlights": "Con la nieve reciente, aumento del peligro de aludes."
+       "highlights": "Con el viento de fuerte intensidad, el peligro de aludes aumentará sin subir de grado."
       }
      ],
      "regions": {
@@ -263,15 +300,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Prudence surtout sur les pentes protégées du vent exposées au nord-ouest, au nord et au nord-est au-dessus d'environ 2400 m.",
-      "comment": "Des accumulations de neige soufflée peuvent déjà être déclenchées par un seul amateur de sports d'hiver particulièrement sur les pentes exposées au nord-ouest à nord-est en passant par le nord au-dessus d'environ 2400 m. Des avalanches peuvent se déclencher dans la neige ancienne surtout dans ces endroits et atteindre une grande taille. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain. Quelques endroits dangereux se situent également sur les pentes exposées à l'ouest, à l'est au-dessus d'environ 2600 m. Dans ces endroits, des avalanches sont toujours possibles, de manière isolée, également de grande taille, ceci surtout avec une surcharge importante.\n\nDes déclenchements à distance sont possibles de manière isolée."
+      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche et le vent fort.",
+      "comment": "Des avalanches peuvent être déclenchées dans les couches proches de la surface. Elles peuvent de manière isolée se déclencher dans les couches du manteau neigeux proches du sol et sur les pentes exposées au nord atteindre une grande taille de manière isolée. Des amateurs de sports d'hiver même seuls peuvent déclencher des avalanches. Des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Des avalanches spontanées isolées sont éventuellement envisageables, notamment à partir des zones de départ extrêmement raides à l'ombre. Avec la neige fraîche le nombre et l'étendue des endroits dangereux augmentent."
      },
      "snowpackStructure": {
-      "comment": "Sous les accumulations de neige soufflée relativement anciennes,, la neige ancienne est caractérisée par des couches fragiles susceptibles d'être déclenchées, dans sa partie inférieure. Ceci surtout sur les pentes exposées au nord-est, au nord et au nord-ouest au-dessus d'environ 2400 m comme sur les pentes exposées à l'ouest et à l'est au-dessus d'environ 2600 m.\n\nLa surface de la neige est gelée et porteuse. Ceci surtout sur les pentes très raides ensoleillées en dessous d'environ 2400 m comme à toutes les expositions en dessous d'environ 2200 m."
+      "comment": "Il tombera entre 15 et 25 cm de neige au-dessus d'environ 1800 m, sous l'effet d'un vent de sud fort. La neige fraîche et la neige soufflée se déposeront sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2200 m. Sous les accumulations de neige soufflée relativement anciennes,, la neige ancienne est caractérisée par des couches fragiles susceptibles d'être déclenchées, dans sa partie inférieure. Ceci surtout sur les pentes exposées au nord-est, au nord et au nord-ouest au-dessus d'environ 2400 m comme sur les pentes exposées à l'ouest et à l'est au-dessus d'environ 2600 m."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche."
+       "highlights": "Avec le vent fort le danger d'avalanches augmente au sein du degré de danger."
       }
      ],
      "regions": {
@@ -283,15 +320,15 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Attenzione soprattutto sui pendii riparati dal vento esposti a nord-ovest, nord e nord-est al di sopra dei 2400 m circa.",
-      "comment": "Gli accumuli di neve ventata possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali soprattutto sui pendii esposti da nord-ovest a nord sino a nord-est al di sopra dei 2400 m circa. Soprattutto qui le valanghe possono coinvolgere la neve vecchia e raggiungere grandi dimensioni. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza. Isolati punti pericolosi si trovano anche sui pendii esposti a ovest, est al di sopra dei 2600 m circa. Qui sono ancora possibili valanghe, a livello isolato anche di grandi dimensioni, principalmente soprattutto in seguito a un forte sovraccarico.\n\nA livello isolato sono possibili distacchi a distanza."
+      "highlights": "Con neve fresca e forte vento, aumento del pericolo di valanghe.",
+      "comment": "Le valanghe possono subire un distacco negli strati superficiali del manto. Esse possono a livello isolato distaccarsi coinvolgendo gli strati basali del manto e, sui pendii esposti a nord, raggiungere grandi dimensioni a livello isolato. Già un singolo appassionato di sport invernali può provocare il distacco di valanghe. Le fessure che si formano quando si calpesta la coltre di neve sono possibili segnali di pericolo. Non sono del tutto escluse isolate valanghe spontanee, soprattutto dai bacini di alimentazione ripidi estremi ombreggiati. Con la neve fresca, il numero e le dimensioni dei punti pericolosi aumenteranno."
      },
      "snowpackStructure": {
-      "comment": "Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli sotto gli accumuli di neve ventata meno recenti. Ciò soprattutto sui pendii esposti a nord-est, nord e nord-ovest al di sopra dei 2400 m circa, come pure sui pendii esposti a ovest ed est al di sopra dei 2600 m circa.\n\nLa superficie del manto nevoso si è rigelata ed è portante. Ciò soprattutto sui pendii soleggiati molto ripidi al di sotto dei 2400 m circa, come pure a tutte le esposizioni al di sotto dei 2200 m circa."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-25 cm di neve, accompagnato da forte proveniente da sud. La neve fresca e la neve ventata verranno depositate su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2200 m circa. Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli sotto gli accumuli di neve ventata meno recenti. Ciò soprattutto sui pendii esposti a nord-est, nord e nord-ovest al di sopra dei 2400 m circa, come pure sui pendii esposti a ovest ed est al di sopra dei 2600 m circa."
      },
      "tendency": [
       {
-       "highlights": "Con la neve fresca, aumento del pericolo di valanghe."
+       "highlights": "Con il vento di forte intensità, il pericolo di valanghe aumenterà all'interno dello stesso grado."
       }
      ],
      "regions": {
@@ -303,15 +340,15 @@
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "Precaucion sustot enes pales emparades deth vent orientades a nòrd-oèst, nòrd e nord-èst per dessús des 2400 m aproximativament.",
-      "comment": "Acumulacions de nhèu ventada ja pòden èster desencadenades ath pas d'un unic montanhaire sustot en orientacions nòrd-oèst enquiath nòrd-èst peth nòrd per dessús des 2400 m aproximativament. Sustot en aguesti es lauegi pòden implicar eth mantèth de nhèu vielha e arribar a mida grana. Precaucion sustot enes conques, canaus e ath darrèr de cambis abruptes de pendent. Es endrets perilhosi isoladi se tròben tanben en pales orientades a oèst, èst per dessús des 2600 m aproximativament. En aguesti son possibles naui lauegi, de manèra isolada tanben grani, açò se da sustot per ua subrecarga fòrta.\n\nDe manèra isolada son possibles desencadenaments a distància."
+      "highlights": "A conseqüéncia dera nhèu recenta e eth vent fòrt, aument deth perilh de lauegi.",
+      "comment": "Es lauegi pòden patir un desencadenament enes coches superficiaus deth mantèth. Aguestes pòden, de manèra isolada, desencadenar-se implicant es coches basaus deth mantèth e, arténher mides granes de manèra isolada enes pales orientadi a nòrd. Ja un solet practicant d'espòrts d'iuèrn pòt desencadenar lauegi. Es henerècles que propaguen son possibles senhaus de perilh Non se descarten completament de manèra isolada lauegi naturaus, sustot en cas de desencadenaments originadi en zònes de gessuda extrèmament arribentes ombrères. Damb era nhèu recenta, eth nombre e era extension des endrets perilhosi aumentarà."
      },
      "snowpackStructure": {
-      "comment": "Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli dejós mès antigues acumulacions de nhèu ventada. Açò se da especiaument enes pales orientades a nòrd-èst, nòrd e nòrd-oèst per dessús des 2400 m aproximativament, e tanben enes pales orientades a oèst e èst per dessús des 2600 m aproximativament.\n\nEra superfícia deth mantèth de nhèu s'a regelat e a format ua crosta portanta. Açò se da especiaument enes pales soleienques fòrça arribentes per dejós des 2400 m aproximativament, e tanben en totes es orientacions per dejós des 2200 m aproximativament."
+      "comment": "Al di sopra dei 1800 m circa cadranno 15-25 cm di neve, accompagnato da fòrt deth sud. Era nhèu recenta e es plaques de vent se depositaràn ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en pales orientades ath oèst, nòrd e èst per dessús des 2200 m aproximativament. Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli dejós mès antigues acumulacions de nhèu ventada. Açò se da especiaument enes pales orientades a nòrd-èst, nòrd e nòrd-oèst per dessús des 2400 m aproximativament, e tanben enes pales orientades a oèst e èst per dessús des 2600 m aproximativament."
      },
      "tendency": [
       {
-       "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi."
+       "highlights": "Damb eth vent de fòrta intensitat, eth perilh de lauegi aumentarà sense pujar de grad."
       }
      ],
      "regions": {
@@ -323,15 +360,15 @@
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "Previdnost predvsem na pred vetrom zaščitenih severozahodnih, severnih in severovzhodnih pobočjih nad približno 2400 m.",
-      "comment": "Snežni zameti se lahko sprožijo že z obremenitvijo enega samega smučarja posebej na severozahodnih prek Severa do severovzhod ekspozicijah nad približno 2400 m. Predvsem tukaj snežni plazovi lahko sprožiti v starem snegu in postanejo veliki. Previdnost predvsem v grapah, žlebovih in za prelomi terena. Posamezna nevarna mesta so tudi na zahodnih, vzhodnih pobočjih nad približno 2600 m. Tam še naprej snežni plazovi so možno, posamično tudi veliki, to predvsem ob veliki obremenitvi.\n\nSprožitve na daljavo so posamično možno."
+      "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom in močnim vetrom.",
+      "comment": "Plazovi se lahko so sproženi v površinskih plasteh. Ta se lahko posamično predrejo do prizemnih plasti snežne odeje in posamično postanejo veliki na severnih pobočjih. Že posamezni zimski športniki lahko prožiti snežne plazove.. Razpoke ob obremenitvi snežne odeje lahko opozarjajo na nevarnost. Posamezni spontani snežni plazovi so niso povsem izključeni, zlasti iz izjemno strmih osojna rediščih plazov. Z novim snegom pogostost in obseg ta nevarnih mest se bosta povečala."
      },
      "snowpackStructure": {
-      "comment": "Pod starejših snežnimi zameti vsebuje stara snežna odeja v njenem spodnjem delu občutljive na proženje šibke plasti. To predvsem na severovzhodnih, severnih in severozahodnih pobočjih nad približno 2400 m kot tudi na zahodnih in vzhodnih pobočjih nad približno 2600 m.\n\nPovršina snežne odeje je nosilno zmrznjena.. To predvsem na zelo strmih prisojnih pobočjih pod približno 2400 m kot tudi na vseh ekspozicijah pod približno 2200 m."
+      "comment": "{⚠ Območje} 15 do 25 cm sneg, v spremstvu močnim južni veter. padajo {⚠ nad višino}. Nov in napihan sneg se bosta odložila na neugodno površino stare snežne odeje predvsem na zahodnih, severnih in vzhodnih pobočjih nad približno 2200 m. Pod starejših snežnimi zameti vsebuje stara snežna odeja v njenem spodnjem delu občutljive na proženje šibke plasti. To predvsem na severovzhodnih, severnih in severozahodnih pobočjih nad približno 2400 m kot tudi na zahodnih in vzhodnih pobočjih nad približno 2600 m."
      },
      "tendency": [
       {
-       "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom."
+       "highlights": "Zaradi močnem veter bo se dvigne nevarnost snežnih plazov znotraj stopnje nevarnosti na."
       }
      ],
      "regions": {

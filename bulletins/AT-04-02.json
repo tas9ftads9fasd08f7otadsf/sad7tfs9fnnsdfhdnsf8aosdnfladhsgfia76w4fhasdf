@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "AT-04-02",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "45c3c634-9b66-47db-a456-2d79c861efa4",
+   "bulletinID": "16adb031-4a56-4809-9fe7-cd2f5e8a1df2",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -90,19 +90,38 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "1800"
+      "upperBound": "1600"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "1600"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "S",
+      "E",
+      "NE",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "1600"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -121,50 +140,31 @@
        "avalancheType": "slab"
       }
      }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "S",
-      "E",
-      "NE",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
     }
    ],
    "tendency": [
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Durch Neuschnee und Wind kann die Lawinengefahr etwas ansteigen."
+     "highlights": "Keine wesentliche Änderung. Eventuell Triebschnee durch Südföhn beachten!"
     }
    ],
    "avalancheActivity": {
-    "highlights": "In höheren Lagen Altschneeproblem und ab der Waldgrenze teils Triebschnee beachten!",
-    "comment": "Die Lawinengefahr wird überwiegend als mäßig eingestuft. In den höheren, teils mittleren Lagen gibt es kleinräumig noch störanfälligen Triebschnee und im Steilgelände Gefahrenstellen, wo Schneebrettlawinen insbesondere durch große, lokal durch geringe Zusatzbelastung ausgelöst werden können. Vor allem kammnahe Steilhänge und Übergänge von viel zu wenig Schnee sind zu beachten. Lawinen sind mittel bis selten groß. Unter rund 2000 m sind auf glatten Hängen Gleitschneelawinen möglich."
+    "highlights": "Triebschnee und in höheren Lagen Altschneeproblem beachten!",
+    "comment": "Die Lawinengefahr wird über der Waldgrenze als mäßig eingestuft. In den höheren, teils mittleren Lagen gibt es kleinräumig frische, teils auch ältere zu störende Verfrachtungen und im Steilgelände Gefahrenstellen, wo Schneebrettlawinen insbesondere durch große Zusatzbelastung ausgelöst werden können. Vor allem eingewehte Steilhänge, steile Mulden und Rinnen sowie Übergänge sind zu beachten. Unter rund 2000 m sind auf glatten Steilhängen einzelne Gleitschneelawinen möglich."
    },
    "snowpackStructure": {
-    "comment": "Die Altschneedecke ist weitgehend gesetzt, oberflächig oft verharscht, teils auch vereist und darauf liegt etwas Neu- oder Triebschnee. Im Inneren ist sie bis weit hinauf feucht. Lokaler zuletzt gebildeter Triebschnee bindet teils ungenügend. Vor allem in den Hochlagen können noch Schwachschichten enthalten sein. Hier ist auch das Schneedeckenfundament vom Boden her geschwächt. Auf steilen glatten Hängen kann die Schneedecke am Boden ins Gleiten kommen."
+    "comment": "Es werden in Summe rund 10, in höheren Lagen 20cm Neuschnee erwartet. Die Altschneedecke ist gut gesetzt, oberflächig oft verharscht, lokal vereist oder auch locker. Darauf liegt der Neu- oder teils störanfälliger Triebschnee. Im Inneren ist sie bis weit hinauf feucht. Vor allem in den nord- schattseitigen Hochlagen können noch Schwachschichten in der Schneedecke oder bodennah enthalten sein."
    },
    "weatherForecast": {
-    "comment": "Am Mittwoch ist die Sicht auf den Bergen gut, es ziehen aber einige Wolkenfelder durch, welche den Sonnenschein beeinträchtigen. Der Wind bleibt meist schwach, im südlichen Bergland macht sich leichter Föhn bemerkbar, welcher am Nachmittag zunimmt. In 1000 m 0 bis 3 Grad, in 2000 m -1 bis +1 Grad.\nAm Donnerstag nähert sich aus Nordwesten eine Front samt dichten Wolken und kräftigen Niederschlägen. Die Schneefallgrenze sinkt auf 800 bis 1000 m ab. Der Wind dreht dabei auf Nordwest und kann in den Hochlagen kurzzeitig kräftig wehen. In 1000 m um -4 Grad, in 2000 m um -3 Grad."
+    "comment": "Am Donnerstag sind in der Früh die Wolken meist dicht und es herrscht schlechte Sicht. Es muss schon in der Früh mit Regen und Schneefall gerechnet werden. Die Schneefallgrenze sinkt auf 700 bis 1000 m ab. Der Wind dreht dabei auf Nordwest und kann dabei kurzzeitig recht lebhaft wehen. In 1000 Abkühlung von 5 auf 3 Grad, in 2000 von -1 auf -5 Grad.\nDer Freitag wird recht freundliches Wetter bringen. Am Vormittag bleibt der Wind noch schwach bis mäßig, ab Mittag kommt lebhafter Südföhn auf. Am Nachmittag kommen von Westen her dichte Wolkenfelder auf. In 1000 m um 0 Grad, in 2000 m um -7 Grad.\nIn der Nacht auf Samstag dann sehr stürmischer Wind auf den Bergen!"
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30"
+     "mainDate": "2026-12-31"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -182,18 +182,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "At higher altitudes, be aware of old snow and, above the tree line, drifts in some places!",
-      "comment": "The avalanche risk is generally classified as moderate. At higher altitudes, and in some mid-altitude areas, there are still small patches of unstable drift snow, and on steep terrain there are hazardous areas where slab avalanches can be triggered, particularly by large, locally low additional loads. Particular attention should be paid to steep slopes near ridges and areas where there is a significant contrast between deep and very shallow snow cover. Avalanches are of medium to rare size. Below around 2,000 metres, gliding snow avalanches are possible on smooth slopes."
+      "highlights": "Be aware of drift snow and, at higher altitudes, the problem of old snow!",
+      "comment": "The avalanche risk above the tree line is classified as moderate. At higher and, in some cases, medium altitudes, there are localised fresh snow drifts – some of which are older and prone to disturbance – and, on steep terrain, hazardous areas where slab avalanches may be triggered, particularly by heavy additional loads. Particular attention should be paid to wind-drifted steep slopes, steep hollows and gullies, as well as crossings. Below around 2,000 m, isolated snow slides are possible on smooth, steep slopes."
      },
      "snowpackStructure": {
-      "comment": "The old snow cover is largely settled, often crusted on the surface and in places icy, with a layer of fresh or drift snow on top. Inside, it remains damp well up the slope. Locally, the most recently formed drift snow is, in places, poorly bonded. Weak layers may still be present, particularly at higher altitudes. Here, the base of the snowpack is also weakened from the ground up. On steep, smooth slopes, the snowpack may start to slide from the ground up."
+      "comment": "A total of around 10 cm of fresh snow is expected, rising to 20 cm at higher altitudes. The old snowpack is well-settled, often crusted on the surface, locally icy or even loose. On top of this lies fresh snow or, in places, unstable drift snow. The snowpack is damp right up to high altitudes. Weak layers may still be present within the snowpack or near the ground, particularly in high-altitude areas on the north-facing, shaded slopes."
      },
      "weatherForecast": {
-      "comment": "On Wednesday, visibility in the mountains will be good, but there will be some patches of cloud passing through, which will obscure the sunshine. The wind will remain mostly light, although a light Föhn will be noticeable in the southern mountainous regions, strengthening in the afternoon. At 1,000 m, 0 to 3 degrees; at 2,000 m, -1 to +1 degrees.\nOn Thursday, a front will approach from the north-west, bringing thick clouds and heavy precipitation. The snow line will drop to between 800 and 1,000 m. The wind will veer north-westerly and may blow strongly for short periods at higher altitudes. Around -4 degrees at 1,000 m, around -3 degrees at 2,000 m."
+      "comment": "On Thursday morning, the clouds will be mostly thick and visibility will be poor. Rain and snowfall are expected from early on. The snow line will drop to between 700 and 1,000 metres. The wind will veer north-westerly and may blow quite briskly at times. Temperatures will drop from 5 to 3 degrees at 1,000 metres and from -1 to -5 degrees at 2,000 metres.\nFriday will bring quite pleasant weather. In the morning, the wind will remain light to moderate, but from midday a brisk southerly foehn will set in. In the afternoon, thick patches of cloud will move in from the west. Temperatures will be around 0 degrees at 1,000 m and around -7 degrees at 2,000 m.\nOvernight into Saturday, there will be very stormy winds in the mountains!"
      },
      "tendency": [
       {
-       "highlights": "Fresh snow and wind may cause the avalanche risk to rise slightly."
+       "highlights": "No significant change. Be aware of possible drifting snow caused by a southerly foehn!"
       }
      ],
      "regions": {

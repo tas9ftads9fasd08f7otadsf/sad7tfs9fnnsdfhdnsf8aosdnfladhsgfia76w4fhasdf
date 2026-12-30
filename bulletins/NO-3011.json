@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "NO-3011",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -105,14 +105,81 @@
    }
   },
   {
-   "bulletinID": "nve-475741",
-   "publicationTime": "2026-12-29T14:37:48Z",
+   "bulletinID": "nve-475786",
+   "publicationTime": "2026-12-30T14:37:05Z",
    "validTime": {
     "startTime": "2026-12-30T23:00:00Z",
     "endTime": "2026-12-31T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Det finnes vedvarende svake lag i snødekket, som gjør at du kan løsne ut skred, også på avstand. Vær obs på faretegn som drønn og skytende sprekker, det betyr at du påvirker det svake laget.",
+   "highlights": "Det finnes vedvarende svake lag i snødekke, som gjør at du lett kan løse ut skred. Vær også varsom i leområder der det ligger fersk fokksnø, særlig høyt til fjells.",
+   "regions": [
+    {
+     "regionID": "NO-3011",
+     "name": "Tromsø"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det finnes et svakt lag med kantkorn høyt i snødekket. Kantkornlaget har gitt flere faretegn, og tyder på at du lett kan løse ut skred, også på avstand. Kantkornlaget trenger tid før det stabiliseres.\n\nOver 700 moh. er faren for vedvarende svake lag mindre, men vær varsom i leheng der det ligger fersk fokksnø. Onsdag ble det observert snø som flytter på seg, og høyt til fjells kan du løse ut skred i enkelte heng med fersk fokksnø."
+   },
+   "snowpackStructure": {
+    "comment": "Nysnø og kraftig vind fra sørvest i begynnelsen av uka gå påfyll av snø over ca. 250 moh. I vindutsatt terreng er overflaten hard, mens i leformasjoner finnes fokksnøflak av varierende hardhet. I skjermet terreng ligger det nysnø. Vind fra nordøst onsdag gå svært lokalt nye ustabile fokksnøflak i sør og vestvendte sider.\n\nDet gamle snødekket er tynt og hardt i lavlandet, men snødybden øker og snøen blir tørrere med høyden. Generelt er det fortsatt lite snø under ca. 300 moh.\n\nDet er observert flere lag med kantkorn høyt i snødekket. Tirsdag og onsdag har dette gitt flere faretegn, som drønn og skytende sprekker.\n\nDet svake lager er observert opp til 600 moh på Kattfjordeidet, og på Breivikeidet i naboregionen Lyngen er det observert kantkorn mellom ca. 400 moh. og 700 moh."
+   },
+   "weatherReview": {
+    "comment": "Onsdag gikk det et lite (str.1) personutløst skred på Katfjordeidet."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "There is a weak layer of faceted snow crystals high in the snowpack. This layer has produced several signs of instability, indicating that avalanches can be easily triggered, including remotely. The weak layer will take time to stabilize.\n\nAbove 700 masl., the likelihood of triggering avalanches on persistent weak layers is lower, but be cautious in lee slopes where fresh wind-drifted snow has accumulated. On Wednesday, snow drift was observed, and at higher elevations, avalanches can be triggered in some slopes with fresh wind slabs.",
+     "avalancheActivity": {
+      "comment": "Det finnes et svakt lag med kantkorn høyt i snødekket. Kantkornlaget har gitt flere faretegn, og tyder på at du lett kan løse ut skred, også på avstand. Kantkornlaget trenger tid før det stabiliseres.\n\nOver 700 moh. er faren for vedvarende svake lag mindre, men vær varsom i leheng der det ligger fersk fokksnø. Onsdag ble det observert snø som flytter på seg, og høyt til fjells kan du løse ut skred i enkelte heng med fersk fokksnø."
+     },
+     "snowpackStructure": {
+      "comment": "Nysnø og kraftig vind fra sørvest i begynnelsen av uka gå påfyll av snø over ca. 250 moh. I vindutsatt terreng er overflaten hard, mens i leformasjoner finnes fokksnøflak av varierende hardhet. I skjermet terreng ligger det nysnø. Vind fra nordøst onsdag gå svært lokalt nye ustabile fokksnøflak i sør og vestvendte sider.\n\nDet gamle snødekket er tynt og hardt i lavlandet, men snødybden øker og snøen blir tørrere med høyden. Generelt er det fortsatt lite snø under ca. 300 moh.\n\nDet er observert flere lag med kantkorn høyt i snødekket. Tirsdag og onsdag har dette gitt flere faretegn, som drønn og skytende sprekker.\n\nDet svake lager er observert opp til 600 moh på Kattfjordeidet, og på Breivikeidet i naboregionen Lyngen er det observert kantkorn mellom ca. 400 moh. og 700 moh."
+     },
+     "weatherReview": {
+      "comment": "Onsdag gikk det et lite (str.1) personutløst skred på Katfjordeidet."
+     },
+     "regions": {
+      "NO-3011": "Tromsø"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      },
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475870",
+   "publicationTime": "2026-12-30T14:37:05Z",
+   "validTime": {
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det finnes vedvarende svake lag i snødekke, som gjør at du lett kan løse ut skred, også på avstand. Vær obs på faretegn som skytende sprekker og drønn, det betyr at du påvirker det svake laget.",
    "regions": [
     {
      "regionID": "NO-3011",
@@ -138,7 +205,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "There are persistent weak layers in the snowpack, which means you can trigger avalanches, including remotely from a distance. Watch out for signs of instability such as whumpfing sounds and shooting cracks, as these indicate that you are affecting the weak layer.",
+     "highlights": "There are persistent weak layers in the snowpack, making avalanches easy to trigger, even remotely. Watch out for signs of instability such as shooting cracks and whumpfing sounds, as these indicate that you are affecting the weak layer.",
      "regions": {
       "NO-3011": "Tromsø"
      }

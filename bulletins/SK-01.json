@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "SK-01",
  "languages": [
   "en",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "194c7460-a319-4f04-ba78-8fc76d820146",
+   "bulletinID": "f32152bd-e4ed-41d5-a59d-7c0dbe2b04aa",
    "lang": "sk",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T23:00:00Z",
-    "endTime": "2026-12-30T23:00:00Z"
+    "startTime": "2026-12-30T23:00:00Z",
+    "endTime": "2026-12-31T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -64,6 +64,14 @@
     {
      "regionID": "SK-03",
      "name": "Západné Tatry"
+    },
+    {
+     "regionID": "SK-04",
+     "name": "Nízke Tatry - východ"
+    },
+    {
+     "regionID": "SK-05",
+     "name": "Nízke Tatry - západ"
     }
    ],
    "dangerRatings": [
@@ -74,7 +82,7 @@
      }
     },
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "1600"
      }
@@ -85,19 +93,6 @@
      "problemType": "drifting_snow",
      "aspects": [
       "N",
-      "S",
-      "NE",
-      "SE",
-      "E"
-     ],
-     "elevation": {
-      "lowerBound": "1600"
-     }
-    },
-    {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "N",
       "NE",
       "W",
       "E",
@@ -106,19 +101,51 @@
      "elevation": {
       "lowerBound": "1600"
      }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "S",
+      "NE",
+      "SE",
+      "W",
+      "E",
+      "NW",
+      "SW"
+     ],
+     "elevation": {
+      "lowerBound": "1600"
+     }
+    },
+    {
+     "problemType": "wet_snow",
+     "aspects": [
+      "N",
+      "S",
+      "NE",
+      "SE",
+      "W",
+      "E",
+      "NW",
+      "SW"
+     ],
+     "elevation": {
+      "upperBound": "1500"
+     }
     }
    ],
    "tendency": [
     {
-     "comment": "Zotrvalá.\npk"
+     "comment": "Vplyvom veľmi silného vetra a sneženia výrazne stúpajúca."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Pozor na vetrom previaty nový sneh vo vysokých polohách.",
-    "comment": "Vplyvom sneženia a silného vetra sa lavínová situácia vo Vysokých Západných Tatrách zhoršila. Je vyhlásené zvýšené lavínové nebezpečenstvo (3. stupeň). Pribudlo do 25 cm nového snehu so silným západným a severozápadným vetrom, ktorý vytváral nebezpečné snehové dosky a vankúše. V snehovej pokrývke sa okrem toho nachádzajú aj slabé vrstvy hranatozrnného snehu, ktoré spôsobujú nestabilitu. Tieto faktory v kombinácii s malým dodatočným zaťažením, môžu spôsobiť uvoľnenie lavíny. Môžu sa vyskytnúť aj menšie samovoľné lavíny, hlavne na strmých svahoch nad 35° a v skalných stenách."
+    "highlights": "Vo vysokých polohách veľmi silný vietor spojený so snežením.",
+    "comment": "Nad hranicou 1600m n.m. je vyhlásené ZVÝŠENÉ lavínové nebezpečenstvo. Na svahoch najmä východných orientácií sa nachádzajú snehové dosky a vankúše nepreviazané s podkladom, na ktoré sa počas dňa bude ukladať ďalší sneh. V kritickom bode môže dochádzať k pádu aj samovoľných lavín, pri dodatočnom zaťažení je výskyt lavín veľmi pravdepodobný. Najmä v Nízkych Tatrách sa vplyvom južného prúdenia očakáva vo vysokých polohách prírastok aj viac ako 30cm nového snehu."
    },
    "snowpackStructure": {
-    "comment": "V snehovej pokrývke sa nachádzajú viaceré vrstvy rôznej tvrdosti. Na tvrdej kruste, ktorá vznikla po oteplení a následnom zmrznutí mokrého snehu sa nachádza hranatozrnný sneh, ktorý je kritickou vrstvou a spôsobuje nestabilitu. Napadlo spolu do 25 cm nového snehu so silným vetrom, ktorý vytváral nebezpečné dosky a vankúše. Celkovo je ale v stredných a nižších polohách iba podpriemerne hrubá snehová pokrývka. Vo vysokých polohách nad 1700 m n. m. sa miestami nachádza viac ako 100 cm snehu."
+    "comment": "Profil snehovej pokrývky tvorí tvrdá snehová krusta na ktorej sú naviate snehové dosky a vankúše nepreviazané s touto vrstvou. Vplyvom sneženia bude takýchto miest výrazne pribúdať, najmä na záveterných miestach. Pod snehovou krustou je sneh vlhký až mokrý v celej výške až po zem."
    },
    "source": {
     "provider": {
@@ -134,21 +161,23 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Be careful of wind-blown fresh snow at high elevations.",
-      "comment": "Due to snowfall and strong winds, the avalanche conditions in the High Western Tatras have worsened. An increased avalanche danger (Level 3) has been declared. Up to 25 cm of new snow has fallen, accompanied by strong west and northwest winds that have created dangerous snow slabs and pillows. In addition, the snowpack contains weak layers of angular-grained snow, which cause instability. These factors, combined with even a small additional load, can trigger an avalanche. Smaller spontaneous avalanches may also occur, especially on steep slopes steeper than 35° and on rock faces."
+      "highlights": "Very strong winds accompanied by snowfall at high elevations.",
+      "comment": "An INCREASED avalanche danger has been declared above 1,600 meters above sea level. On slopes, particularly those facing east, there are snow slabs and pillows that are not bonded to the underlying snow, and additional snow will accumulate on them throughout the day. At critical points, spontaneous avalanches may occur, and with additional snowfall, avalanches are highly likely. Especially in the Low Tatras, due to southerly airflow, an accumulation of more than 30 cm of new snow is expected at high elevations."
      },
      "snowpackStructure": {
-      "comment": "The snowpack consists of several layers of varying hardness; on top of a hard crust—formed after wet snow warmed up and then refroze—lies angular-grained snow, which is a critical layer and causes instability. Up to 25 cm of new snow is expected to fall, accompanied by strong winds that will create dangerous snow slabs and pillows. Overall, however, the snowpack in mid- and low-elevation areas is only slightly below average in depth. At high elevations above 1,700 meters, there is more than 100 cm of snow in some places."
+      "comment": "The snowpack profile consists of a hard snow crust with snow slabs and pillows blown onto it that are not bonded to this layer. Due to snowfall, the number of such areas will increase significantly, especially in leeward locations. Beneath the snow crust, the snow is damp to wet throughout its entire depth down to the ground."
      },
      "tendency": [
       {
-       "comment": "Persistent.\npk"
+       "comment": "Due to very strong winds and snowfall, the temperature is rising significantly."
       }
      ],
      "regions": {
       "SK-01": "Vysoké Tatry - východ",
       "SK-02": "Vysoké Tatry - západ",
-      "SK-03": "Západné Tatry"
+      "SK-03": "Západné Tatry",
+      "SK-04": "Nízke Tatry - východ",
+      "SK-05": "Nízke Tatry - západ"
      }
     }
    }

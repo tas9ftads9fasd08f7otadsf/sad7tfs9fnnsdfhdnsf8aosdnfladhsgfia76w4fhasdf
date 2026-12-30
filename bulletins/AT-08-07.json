@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "AT-08-07",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "fd1ca34e-1168-4435-b483-0d021da720ee",
+   "bulletinID": "0bf512da-96d6-47d3-a336-32df195daf12",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -66,25 +66,25 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "gliding_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
-      "SW",
       "SE",
       "NE",
       "NW",
-      "E",
-      "S",
-      "W"
+      "E"
      ],
+     "elevation": {
+      "lowerBound": "1500"
+     },
      "validTimePeriod": "all_day",
-     "snowpackStability": "very_poor",
+     "snowpackStability": "poor",
      "frequency": "few",
      "avalancheSize": 1,
      "dangerRatingValue": "low",
      "customData": {
       "ALBINA": {
-       "avalancheType": "glide"
+       "avalancheType": "slab"
       }
      }
     }
@@ -93,24 +93,24 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      }
     }
    ],
    "avalancheActivity": {
-    "highlights": "Bereiche unterhalb von Gleitschneerissen meiden.",
-    "comment": "Einzelne Gleitschneelawinen sind weiterhin möglich. Bereiche unterhalb von Gleitschneerissen sollten daher gemieden werden."
+    "highlights": "Kammnah frischen Triebschnee beachten",
+    "comment": "Wintersportler können vereinzelt kleine Lawinen im frischen Triebschnee auslösen. Gefahrenstellen befinden sich an besonders eingewehten kammnahen Bereichen oberhalb von 1500 m."
    },
    "snowpackStructure": {
-    "comment": "An der Schneeoberfläche dominieren Harschkrusten. Darunter ist die Schneedecke feucht bis nass, wodurch die Gefahr von Gleitschneelawinen bestehen bleibt. Aufgrund der Temperaturen hat die Gleitschneeaktivität jedoch etwas nachgelassen."
+    "comment": "Oberhalb rund 1500 m fallen bis 10 cm Neuschnee, der vom Wind verfrachtet wird. Der so gebildete Triebschnee kommt verbreitet auf Harschkrusten zu liegen."
    },
    "weatherForecast": {
-    "comment": "Der Wind dreht auf föhnig Südwest. Ausgedehnte Wolkenfelder und diffuser Sonnenschein wechseln sich ab. Die Luftmasse ist noch sehr mild mit Temperaturen von 0 bis +3 Grad in 2000 m und um -4 Grad in 3000 m. Der Höhenwind erst lebhaft, später stark bis stürmisch aus Südwest."
+    "comment": "In den Morgenstunden erreicht uns eine Kaltfront. Damit ist es von Beginn an trüb und nebelig mit zeitweise kräftigem Schneefall. Die Schneefallgrenze liegt anfänglich auf etwa 1500 m und sinkt dann ab. Der Niederschlag wird gegen Abend hin schwächer und seltener. Temperaturen kühlen ab in 2000 m: von -3 auf -7 Grad, Temperatur in 3000 m: -9 bis -13 Grad. Höhenwind: lebhaft bis stark von Südwest auf West drehend."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30"
+     "mainDate": "2026-12-31"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -128,14 +128,14 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Avoid areas below snow slides.",
-      "comment": "Isolated snow slide avalanches remain possible. Areas below snow slide cracks should therefore be avoided."
+      "highlights": "Watch out for fresh drift snow near the ridge",
+      "comment": "Winter sports enthusiasts may occasionally trigger small avalanches in fresh drift snow. Hazardous areas are located in particularly wind-drifted areas near ridges above 1,500 metres."
      },
      "snowpackStructure": {
-      "comment": "Hardened crusts dominate the snow surface. Beneath these, the snowpack is damp to wet, meaning that the risk of snow slide avalanches remains. However, due to the temperatures, snow slide activity has eased off slightly."
+      "comment": "Above around 1,500 metres, up to 10 cm of fresh snow is falling, which is being blown about by the wind. The wind-drifted snow formed in this way is settling widely on hard crusts."
      },
      "weatherForecast": {
-      "comment": "The wind is shifting to a south-westerly Föhn. Extensive patches of cloud alternate with diffuse sunshine. The air mass remains very mild, with temperatures ranging from 0 to +3 degrees at 2,000 metres and around -4 degrees at 3,000 metres. The wind at higher altitudes will be brisk at first, later becoming strong to gale-force from the south-west."
+      "comment": "A cold front will reach us in the early hours of the morning. This means it will be overcast and foggy from the outset, with heavy snowfall at times. The snow line will initially be at around 1,500 metres and will then drop. The precipitation will become lighter and less frequent towards the evening. Temperatures will drop at 2,000 m: from -3 to -7 degrees; at 3,000 m: from -9 to -13 degrees. High-altitude winds: brisk to strong, veering from south-west to west."
      },
      "regions": {
       "AT-08-07": "Pre Alps"

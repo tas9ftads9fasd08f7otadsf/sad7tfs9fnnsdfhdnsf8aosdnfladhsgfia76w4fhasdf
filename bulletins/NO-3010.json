@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "NO-3010",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -105,14 +105,72 @@
    }
   },
   {
-   "bulletinID": "nve-475726",
-   "publicationTime": "2026-12-29T14:37:48Z",
+   "bulletinID": "nve-475785",
+   "publicationTime": "2026-12-30T14:37:05Z",
    "validTime": {
     "startTime": "2026-12-30T23:00:00Z",
     "endTime": "2026-12-31T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Det finnes vedvarende svake lag i snødekket, som gjør at du kan løsne ut skred, også på avstand. Vær obs på faretegn som drønn og skytende sprekker, det betyr at du påvirker det svake laget.",
+   "highlights": "Det finnes vedvarende svake lag i snødekket, som gjør at du kan løse ut skred, også på avstand. Vær obs på faretegn som drønn og skytende sprekker, det betyr at du påvirker det svake laget.",
+   "regions": [
+    {
+     "regionID": "NO-3010",
+     "name": "Lyngen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det finnes et svakt lag med kantkorn høyt i snødekket. Kantkornlaget har gitt flere faretegn, og tyder på at du lett kan løse ut skred, også på avstand. Kantkornlaget trenger tid før det stabiliseres.\n\nSkredproblemet er mest utbredt i området vest for Lyngsalpene, der det kom mest snø i begynnelsen av uka.\n\nKaldt og klart vær gir gode forhold for utvikling av kantkorn høyt i snødekket, dette er ikke et skredproblem før det kommer snø og vind."
+   },
+   "snowpackStructure": {
+    "comment": "Nysnø og kraftig vind fra sørvest i begynnelsen av uka gå påfyll av snø over ca. 250 moh. I vindutsatt terreng er overflaten hard, mens i leformasjoner finnes fokksnøflak av varierende hardhet. I skjermede formasjoner finnes ubunden nysnø. Det er kommet mest snø vest for Lyngsalpene.\n\nSnødekket er tynt under ca. 400 moh. og flere bekker er åpne.\n\nDet er observert kantkorn i forbindelse med skarelag ca. 50 cm ned i snødekket på Breivikeidet. Ved påvirkning kom mange drønn. Kantkornlaget er observert mellom 400 moh. og 700 moh. Det er også observert kantkorn under skarelag i nærheten av Lyngseidet, men uten faretegn.\n\nI naboregionen Tromsø er det observert kantkorn i samme høydenivå som på Breivikeidet i Lyngen, i tillegg til flere faretegn. På onsdag utløste en skiløper et lite skred på Kattfjordeidet i Tromsø."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "There is a weak layer of faceted snow crystals high in the snowpack. This layer has produced several signs of instability, indicating that avalanches can be easily triggered, including remotely. The weak layer will need time to stabilize.\n\nThe avalanche problem is most widespread in the area west of the Lyngen Alps, where the largest amounts of snow fell at the beginning of the week.\n\nCold and clear weather provides favorable conditions for the development of faceted crystals high in the snowpack. However, this does not become an avalanche problem until there is new snow and wind.",
+     "avalancheActivity": {
+      "comment": "Det finnes et svakt lag med kantkorn høyt i snødekket. Kantkornlaget har gitt flere faretegn, og tyder på at du lett kan løse ut skred, også på avstand. Kantkornlaget trenger tid før det stabiliseres.\n\nSkredproblemet er mest utbredt i området vest for Lyngsalpene, der det kom mest snø i begynnelsen av uka.\n\nKaldt og klart vær gir gode forhold for utvikling av kantkorn høyt i snødekket, dette er ikke et skredproblem før det kommer snø og vind."
+     },
+     "snowpackStructure": {
+      "comment": "Nysnø og kraftig vind fra sørvest i begynnelsen av uka gå påfyll av snø over ca. 250 moh. I vindutsatt terreng er overflaten hard, mens i leformasjoner finnes fokksnøflak av varierende hardhet. I skjermede formasjoner finnes ubunden nysnø. Det er kommet mest snø vest for Lyngsalpene.\n\nSnødekket er tynt under ca. 400 moh. og flere bekker er åpne.\n\nDet er observert kantkorn i forbindelse med skarelag ca. 50 cm ned i snødekket på Breivikeidet. Ved påvirkning kom mange drønn. Kantkornlaget er observert mellom 400 moh. og 700 moh. Det er også observert kantkorn under skarelag i nærheten av Lyngseidet, men uten faretegn.\n\nI naboregionen Tromsø er det observert kantkorn i samme høydenivå som på Breivikeidet i Lyngen, i tillegg til flere faretegn. På onsdag utløste en skiløper et lite skred på Kattfjordeidet i Tromsø."
+     },
+     "regions": {
+      "NO-3010": "Lyngen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475881",
+   "publicationTime": "2026-12-30T14:37:05Z",
+   "validTime": {
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det finnes vedvarende svake lag i snødekket, som gjør at du kan løse ut skred, også på avstand. Vær obs på faretegn som drønn og skytende sprekker, det betyr at du påvirker det svake laget.",
    "regions": [
     {
      "regionID": "NO-3010",
@@ -138,7 +196,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "There are persistent weak layers in the snowpack, which means you can trigger avalanches, including remotely from a distance. Watch out for signs of instability such as whumpfing sounds and shooting cracks, as these indicate that you are affecting the weak layer.",
+     "highlights": "There are persistent weak layers in the snowpack, which means avalanches can be triggered, even remotely. Watch out for signs of instability such as whumpfing sounds and shooting cracks, as these indicate that you are affecting the weak layer.",
      "regions": {
       "NO-3010": "Lyngen"
      }

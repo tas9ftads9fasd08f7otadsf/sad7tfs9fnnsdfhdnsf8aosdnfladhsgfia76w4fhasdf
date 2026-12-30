@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "AT-07-29-01",
  "languages": [
   "ca",
@@ -9,127 +9,101 @@
   "en",
   "es",
   "fr",
-  "it",
-  "oc",
-  "sl"
+  "it"
  ],
  "sources": [
   {
-   "id": "at-02-lwd-karnten",
-   "name": "LWD Kärnten",
-   "provider": "LWD Kärnten",
-   "website": "https://lawinenwarndienst.ktn.gv.at",
+   "id": "avalanche-report",
+   "name": "Avalanche.report",
+   "provider": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+   "website": "https://avalanche.report",
+   "licence": "CC BY 4.0",
    "countries": [
-    "AT"
+    "AT",
+    "IT"
    ],
    "regions": [
-    "AT-02"
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
    ],
    "status": "ok",
    "languages": [
-    "ca",
     "de",
-    "en",
-    "es",
-    "fr",
     "it",
-    "oc",
-    "sl"
+    "en",
+    "fr",
+    "es",
+    "ca"
    ],
    "documents": [
     {
-     "language": "ca",
-     "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
-     "status": "ok",
-     "bulletins": 5
-    },
-    {
      "language": "de",
      "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
-    },
-    {
-     "language": "en",
-     "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
-     "status": "ok",
-     "bulletins": 5
-    },
-    {
-     "language": "es",
-     "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
-     "status": "ok",
-     "bulletins": 5
-    },
-    {
-     "language": "fr",
-     "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
-     "status": "ok",
-     "bulletins": 5
+     "bulletins": 8
     },
     {
      "language": "it",
      "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 8
     },
     {
-     "language": "oc",
+     "language": "en",
      "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 8
     },
     {
-     "language": "sl",
+     "language": "fr",
      "format": "caaml6-json",
-     "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 8
+    },
+    {
+     "language": "es",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_es_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 8
+    },
+    {
+     "language": "ca",
+     "format": "caaml6-json",
+     "url": "https://static.avalanche.report/bulletins/latest/EUREGIO_ca_CAAMLv6.json",
+     "status": "ok",
+     "bulletins": 8
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "4f1215a3-c540-45d7-83b6-eaed47e2b588",
-   "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "bulletinID": "075899e0-d342-45fb-bfe5-e5b4a6350ccb",
+   "lang": "en",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "AT-02-10",
-     "name": "Gailtaler Alpen West"
-    },
-    {
-     "regionID": "AT-02-14",
-     "name": "Karnische Alpen Lesachtal"
-    },
-    {
-     "regionID": "AT-02-15-01",
-     "name": "Karnische Alpen Plöckenpass"
-    },
-    {
      "regionID": "AT-07-29-01",
-     "name": "Karnische Alpen Osttirol"
+     "name": "Carnic Alps East Tirol"
     },
     {
      "regionID": "AT-07-29-02",
-     "name": "Lienzer Dolomiten"
+     "name": "Lienz Dolomites"
     },
     {
      "regionID": "AT-07-29-03",
-     "name": "Kreuzeckgruppe Osttirol"
+     "name": "Kreuzeck Group East Tirol"
     }
    ],
    "dangerRatings": [
@@ -160,9 +134,32 @@
       "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
+     "snowpackStability": "poor",
      "frequency": "few",
-     "avalancheSize": 3,
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
@@ -173,24 +170,24 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit dem Neuschnee."
+     "highlights": "Wind slabs and weakly bonded old snow require caution. As a consequence of the sometimes storm force wind the wind slabs will increase in size additionally."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Schwacher Altschnee in der Höhe.",
-    "comment": "Bodennahe Schwachschichten können an Nordwest-, Nord- und Nordosthängen besonders mit großer Zusatzbelastung ausgelöst werden. Dies vor allem an Felswandfüßen und hinter Geländekanten oberhalb von rund 2000 m. Fernauslösungen sind vereinzelt möglich. Dies vor allem an windgeschützten Schattenhängen in Rinnen und Mulden. Lawinen können aus hoch gelegenen Einzugsgebieten vereinzelt groß werden.\n\nDie kleinen Triebschneeansammlungen können an kammnahen Schattenhängen in Gipfellagen vereinzelt ausgelöst werden."
+    "highlights": "Weakly bonded old snow above approximately 2000 m.",
+    "comment": "Weak layers near the ground can be released in some places by winter sport participants on northwest, north and northeast facing slopes. This applies in particular on wind-protected shady slopes in gullies and bowls above approximately 2000 m. Caution is to be exercised in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example.\n\nAs a consequence of new snow and strong to storm force southwesterly winds, sometimes avalanche prone wind slabs will form above the tree line. They are clearly recognisable to the trained eye. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain."
    },
    "snowpackStructure": {
-    "comment": "Unter den neueren Triebschneeansammlungen liegt vor allem in schattigen, windgeschützten Lagen kleiner Oberflächenreif. Unter den älteren Triebschneeansammlungen enthält die Altschneedecke in Bodennähe weiche Schichten aus Becherkristallen."
+    "comment": "Under the older wind slabs the snowpack is characterised at the base by reactive weak layers. This applies in particular on northwest, north and northeast facing slopes above approximately 2000 m.\nThe fresh wind slabs are lying on a crust in particular on shady slopes above approximately 2000 m. As a consequence of new snow and wind the wind slabs will increase in size as the day progresses."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30",
+     "mainDate": "2026-12-31",
      "bulletinPhotos": [
       {
        "url": "https://avalanche.report/media_files/AT-02/fa5e3a23-a706-4d98-9352-5d7c63cb5f8c.webp",
@@ -208,77 +205,68 @@
      ]
     },
     "RIKI": {
-     "sourceID": "at-02-lwd-karnten"
+     "sourceID": "avalanche-report"
     }
    },
    "source": {
     "provider": {
-     "name": "LWD Kärnten",
-     "website": "https://lawinenwarndienst.ktn.gv.at"
+     "name": "Euregio Tyrol – South Tyrol – Trentino, and Carinthia",
+     "website": "https://avalanche.report"
     }
    },
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "Capes febles persistents en altitud.",
-      "comment": "Les capes febles prop del terra poden ser desencadenades especialment amb sobrecàrregues fortes als vessants orientats a nord-oest, nord i nord-est. Això es dona especialment a la base de parets rocoses i darrere de canvis abruptes de pendent per sobre dels 2000 m aproximadament. De manera aïllada són possibles desencadenaments a distància. Això es dona especialment en vessants obacs protegits del vent en canals i cubetes. (-), des de zones de sortida a cota alta, les allaus poden de manera aïllada atènyer mida gran.\n\nLes plaques de vent de mida petita poden, de manera aïllada, desencadenar-se en vessants obacs prop de les carenes nella zona delle vette."
+      "highlights": "Capes febles persistents per sobre dels 2000 m aproximadament.",
+      "comment": "Les capes febles prop del terra poden ser desencadenades en alguns indrets al pas de muntanyencs als vessants orientats a nord-oest, nord i nord-est. Això es dona especialment en vessants obacs protegits del vent en canals i cubetes per sobre dels 2000 m aproximadament. Precaució sobretot en zones de transició de mantell prim a profund, com per exemple a l'entrada de canals i cubetes.\n\nAmb la neu recent i el vent del sud-oest de fort a molt fort , es formaran plaques de vent en alguns casos inestables per sobre del límit del bosc. Aquestes són fàcils d'identificar pel muntanyenc expert. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent."
      },
      "snowpackStructure": {
-      "comment": "Sobretot nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie sota més recents acumulacions de neu ventada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sota més antigues acumulacions de neu ventada."
+      "comment": "Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli sota més antigues acumulacions de neu ventada. Això es dona especialment en vessants orientats a nord-oest, nord i nord-est per sobre dels 2000 m aproximadament.\nLes plaques de vent més recents descansen a sobre d'una crosta sobretot en vessants obacs per sobre dels 2000 m aproximadament. En el transcurs de la jornada les plaques de vent augmentaran de mida amb la neu recent i el vent."
      },
      "tendency": [
       {
-       "highlights": "Amb la neu recent, augment del perill d'allaus."
+       "highlights": "La neu ventada i les capes febles persistents requereixen atenció. Les plaques de vent augmentaran de mida addicionalment amb el vent amb ratxes molt fortes."
       }
      ],
      "regions": {
-      "AT-02-14": "Alps càrnics de Lesachtal",
-      "AT-02-10": "Alps occidentals de Gailtal",
-      "AT-02-15-01": "Alps càrnics de Plöckenpass",
       "AT-07-29-02": "Dolomites de Lienz",
       "AT-07-29-03": "Grup del Kreuzeck Tirol oriental",
       "AT-07-29-01": "Alps càrnics Tirol oriental"
      }
     },
-    "en": {
+    "de": {
      "avalancheActivity": {
-      "highlights": "Weakly bonded old snow at higher altitudes.",
-      "comment": "Weak layers near the ground can be released especially by large additional loads on northwest, north and northeast facing slopes. This applies in particular at the base of rock walls and behind abrupt changes in the terrain above approximately 2000 m. Remotely triggered avalanches are possible in isolated cases. This applies in particular on wind-protected shady slopes in gullies and bowls. From high-altitude starting zones avalanches can in isolated cases reach large size.\n\nThe small wind slabs can be released in isolated cases on near-ridge shady slopes at summit level."
+      "highlights": "Schwacher Altschnee oberhalb von rund 2000 m.",
+      "comment": "Bodennahe Schwachschichten können an Nordwest-, Nord- und Nordosthängen stellenweise von Wintersportlern ausgelöst werden. Dies vor allem an windgeschützten Schattenhängen in Rinnen und Mulden oberhalb von rund 2000 m. Vorsicht vor allem an Übergängen von wenig zu viel Schnee wie z.B. bei der Einfahrt in Rinnen und Mulden.\n\nMit Neuschnee und starkem bis stürmischem Südwestwind entstehen oberhalb der Waldgrenze teils störanfällige Triebschneeansammlungen. Sie sind für Geübte gut erkennbar. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten."
      },
      "snowpackStructure": {
-      "comment": "Under the more recent wind slabs you find small surface hoar in particular in shady, wind-protected areas. Under the older wind slabs the snowpack is characterised close to the ground by soft layers consisting of depth hoar."
+      "comment": "Unter den älteren Triebschneeansammlungen enthält die Altschneedecke in ihrem unteren Teil störanfällige Schwachschichten. Dies vor allem an Nordwest-, Nord- und Nordosthängen oberhalb von rund 2000 m.\nDie frischen Triebschneeansammlungen liegen vor allem an Schattenhängen oberhalb von rund 2000 m auf einer Kruste. Mit Neuschnee und Wind wachsen die Triebschneeansammlungen im Tagesverlauf an."
      },
      "tendency": [
       {
-       "highlights": "Increase in avalanche danger as a consequence of the new snow."
+       "highlights": "Triebschnee und schwachen Altschnee beachten. Mit teils stürmischem Wind wachsen die Triebschneeansammlungen weiter an."
       }
      ],
      "regions": {
-      "AT-02-14": "Carnic Alps Lesachtal",
-      "AT-02-10": "Gailtal Alps West",
-      "AT-02-15-01": "Carnic Alps Plöckenpass",
-      "AT-07-29-02": "Lienz Dolomites",
-      "AT-07-29-03": "Kreuzeck Group East Tirol",
-      "AT-07-29-01": "Carnic Alps East Tirol"
+      "AT-07-29-02": "Lienzer Dolomiten",
+      "AT-07-29-03": "Kreuzeckgruppe Osttirol",
+      "AT-07-29-01": "Karnische Alpen Osttirol"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "Capas débiles persistentes en altitud.",
-      "comment": "Las capas débiles cercanas al suelo pueden ser desencadenadas especialmente con sobrecargas fuertes en las laderas orientadas a noroeste, norte y nordeste. Esto se da especialmente en la base de las paredes rocosas y detrás de los cambios abruptos de pendiente por encima de los 2000 m aproximadamente. De manera aislada son posibles desencadenamientos a distancia. Esto se da especialmente en las laderas umbrías protegidas del viento en canales y cubetas. En zonas de salida a cota alta los aludes pueden de manera aislada alcanzar tamaño grande.\n\nLas pequeñas placas de viento pueden, de manera aislada, desencadenarse en laderas umbrías cercanas a los cordales nella zona delle vette."
+      "highlights": "Capas débiles persistentes por encima de los 2000 m aproximadamente.",
+      "comment": "Las capas débiles cercanas al suelo pueden ser desencadenadas en algunos lugares al paso de montañeros en las laderas orientadas a noroeste, norte y nordeste. Esto se da especialmente en las laderas umbrías protegidas del viento en canales y cubetas por encima de los 2000 m aproximadamente. Precaución sobre todo en zonas de transición de manto delgado a profundo, como por ejemplo en la entrada de canales y cubetas.\n\nCon la nieve reciente y el viento de fuerte a muy fuerte del sudoeste , se formarán placas de viento en algunos casos inestables por encima del límite del bosque. Estas son fáciles de identificar por un montañero experto. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente."
      },
      "snowpackStructure": {
-      "comment": "Sobre todo nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie debajo más recientes acumulaciones de nieve venteada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità debajo más antiguas acumulaciones de nieve venteada."
+      "comment": "Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli debajo más antiguas acumulaciones de nieve venteada. Esto se da especialmente en las laderas orientadas a noroeste, norte y nordeste por encima de los 2000 m aproximadamente.\nLas placas de viento más recientes descansan encima de una costra sobre todo en laderas umbrías por encima de los 2000 m aproximadamente. En el transcurso de la jornada las placas de viento aumentarán de tamaño con la nieve reciente y el viento."
      },
      "tendency": [
       {
-       "highlights": "Con la nieve reciente, aumento del peligro de aludes."
+       "highlights": "La nieve venteada y las capas débiles persistentes requieren atención. Las placas de viento aumentarán de tamaño adicionalmente con el viento con rachas muy fuertes."
       }
      ],
      "regions": {
-      "AT-02-14": "Alpes carnícas de Lesachtal",
-      "AT-02-10": "Alpes de la Gailtal occidentales",
-      "AT-02-15-01": "Alpes cárnicos de Plöckenpass",
       "AT-07-29-02": "Dolomitas de Lienz",
       "AT-07-29-03": "Grupo del Kreuzeck Tirol oriental",
       "AT-07-29-01": "Alpes cárnicos Tirol oriental"
@@ -286,21 +274,18 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige ancienne fragile en altitude.",
-      "comment": "Les couches fragiles proches du sol peuvent être déclenchées notamment avec une surcharge importante sur les pentes exposées au nord-ouest, au nord et au nord-est. Ceci surtout au pied des parois rocheuses et derrière les ruptures de terrain au-dessus d'environ 2000 m. Des déclenchements à distance sont possibles de manière isolée. Ceci surtout sur les pentes protégées du vent à l'ombre dans les combes et couloirs. Des avalanches peuvent de manière isolée devenir grandes à partir des zones de départ d'altitude.\n\nLes petites accumulations de neige soufflée peuvent encore être déclenchées de manière isolée sur les pentes à proximité des crêtes à l'ombre dans la zone des sommets."
+      "highlights": "Neige ancienne fragile au-dessus d'environ 2000 m.",
+      "comment": "Les couches fragiles proches du sol peuvent être déclenchées en certains endroits par des amateurs de sports d'hiver sur les pentes exposées au nord-ouest, au nord et au nord-est. Ceci surtout sur les pentes protégées du vent à l'ombre dans les combes et couloirs au-dessus d'environ 2000 m. Prudence surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, notamment à l'entrée des combes et des couloirs.\n\nDes accumulations de neige soufflée en partie fragiles se forment avec la neige fraîche et vent de sud-ouest fort à tempétueux au-dessus de la limite de la forêt. Elles sont facilement reconnaissables pour un oeil exercé. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain."
      },
      "snowpackStructure": {
-      "comment": "Sous les accumulations de neige soufflée nouvelles il y a du petit givre de surface surtout aux endroits à l'ombre et abrités du vent. Sous les accumulations de neige soufflée relativement anciennes,, la neige ancienne est caractérisée par des couches molles à gobelets, près du sol."
+      "comment": "Sous les accumulations de neige soufflée relativement anciennes,, la neige ancienne est caractérisée par des couches fragiles susceptibles d'être déclenchées, dans sa partie inférieure. Ceci surtout sur les pentes exposées au nord-ouest, au nord et au nord-est au-dessus d'environ 2000 m.\nLes accumulations de neige soufflée fraîches reposent sur une surface croûtée surtout sur les pentes à l'ombre au-dessus d'environ 2000 m. En cours de journée les accumulations de neige soufflée se développent avec la neige fraîche et le vent."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches avec la neige fraîche."
+       "highlights": "Neige soufflée et neige ancienne fragile à surveiller. Les accumulations de neige soufflée se développent encore avec le vent parfois tempétueux."
       }
      ],
      "regions": {
-      "AT-02-14": "Alpes carniques de Lesachtal",
-      "AT-02-10": "Alpes de la Gailtal occidentales",
-      "AT-02-15-01": "Alpes carniques de Plöckenpass",
       "AT-07-29-02": "Dolomites du Lienz",
       "AT-07-29-03": "Groupe du Kreuzeck Tyrol oriental",
       "AT-07-29-01": "Alpes carniques Tyrol oriental"
@@ -308,68 +293,21 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Debole manto di neve vecchia in quota.",
-      "comment": "Sui pendii esposti a nord-ovest, nord e nord-est, i deboli strati basali possono distaccarsi soprattutto con un forte sovraccarico. Ciò soprattutto ai piedi di pareti rocciose e dietro ai cambi di pendenza al di sopra dei 2000 m circa. A livello isolato sono possibili distacchi a distanza. Ciò soprattutto sui pendii ombreggiati riparati dal vento nelle conche e nei canaloni. Dai bacini di alimentazione in quota le valanghe possono a livello isolato raggiungere dimensioni grandi.\n\nGli accumuli di neve ventata di piccole dimensioni possono, a livello isolato, subire un distacco sui pendii vicino alle creste ombreggiati nella zona delle vette."
+      "highlights": "Debole manto di neve vecchia al di sopra dei 2000 m circa.",
+      "comment": "Sui pendii esposti a nord-ovest, nord e nord-est, i deboli strati basali possono distaccarsi in alcuni punti in seguito al passaggio di alcuni appassionati di sport invernali. Ciò soprattutto sui pendii ombreggiati riparati dal vento nelle conche e nei canaloni al di sopra dei 2000 m circa. Attenzione soprattutto nelle zone di passaggio da poca a molta neve come p.es. all'ingresso di conche e canaloni.\n\nCon neve fresca e vento da forte a tempestoso proveniente da sud-ovest al di sopra del limite del bosco si formeranno accumuli di neve ventata in parte instabili. Essi sono ben individuabili dall'escursionista esperto. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza."
      },
      "snowpackStructure": {
-      "comment": "Soprattutto nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie sotto gli ultimi accumuli di neve ventata. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sotto gli accumuli di neve ventata meno recenti."
+      "comment": "Nella parte basale del manto di neve vecchia sono presenti suscettibili al distacco strati deboli sotto gli accumuli di neve ventata meno recenti. Ciò soprattutto sui pendii esposti a nord-ovest, nord e nord-est al di sopra dei 2000 m circa.\nGli accumuli di neve ventata di più recente formazione poggiano su una crosta soprattutto sui pendii ombreggiati al di sopra dei 2000 m circa. Con neve fresca e vento, nel corso della giornata gli accumuli di neve ventata cresceranno."
      },
      "tendency": [
       {
-       "highlights": "Con la neve fresca, aumento del pericolo di valanghe."
+       "highlights": "La neve ventata e la neve vecchia con strati deboli persistenti richiedono attenzione. Con il vento a tratti tempestoso, gli accumuli di neve ventata cresceranno ulteriormente."
       }
      ],
      "regions": {
-      "AT-02-14": "Alpi carniche Lesachtal",
-      "AT-02-10": "Alpi della Gailtal occidentali",
-      "AT-02-15-01": "Alpi carniche Plöckenpass",
       "AT-07-29-02": "Dolomiti di Lienz",
       "AT-07-29-03": "Gruppo del Kreuzeck Tirolo Orientale",
       "AT-07-29-01": "Alpi carniche Tirolo Orientale"
-     }
-    },
-    "oc": {
-     "avalancheActivity": {
-      "highlights": "Coches febles persistentes en altitud.",
-      "comment": "Enes pales orientades a nòrd-oèst, nòrd e nord-èst, es coches febles apròp deth tèrra pòden desencadenar-se especiaument damb subrecargues fòrtes. Açò se da especiaument ath pè de parets rocassoses e ath darrèr de cambis abruptes de pendent per dessús des 2000 m aproximativament. De manèra isolada son possibles desencadenaments a distància. Açò se da especiaument enes pales ombrères emparades deth vent en canaus e conques. Des zònes de gessuda en còta nauta es lauegi pòden de manèra isolada arténher mida grana.\n\nEs plaques de vent de mida petita se pòden desencadenar de manèra isolada en pales ombrères apròp des crestes nella zona delle vette."
-     },
-     "snowpackStructure": {
-      "comment": "Sustot nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie dejós mès recentes acumulacions de nhèu ventada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità dejós mès antigues acumulacions de nhèu ventada."
-     },
-     "tendency": [
-      {
-       "highlights": "Damb era nhèu recenta, aument deth perilh de lauegi."
-      }
-     ],
-     "regions": {
-      "AT-02-14": "Alps càrnics de Lesachtal",
-      "AT-02-10": "Alps occidentals de Gailtal",
-      "AT-02-15-01": "Alps càrnics de Plöckenpass",
-      "AT-07-29-02": "Dolomites de Lienz",
-      "AT-07-29-03": "Grup del Kreuzeck Tirol oriental",
-      "AT-07-29-01": "Alps càrnics Tirol oriental"
-     }
-    },
-    "sl": {
-     "avalancheActivity": {
-      "highlights": "Šibka stara snežna odeja v višini.",
-      "comment": "Šibke plasti v prizemnih plasteh lahko sprožimo predvsem ob veliki dodatni obremenitvi na severozahodnih, severnih in severovzhodnih pobočjih. To predvsem ob vznožjih skalnih sten in za prelomi terena nad približno 2000 m. Sprožitve na daljavo so posamično možno. To predvsem na pred vetrom zaščitenih osojnih pobočjih v grapah in kotanjah. Iz visoko ležečih redišč plazov snežni plazovi lahko posamično dosežejo veliko velikost.\n\nNapihan sneg majhnih snežni zameti se v posameznih primerih lahko sprožijo na blizu grebenov osojnih pobočjih na vrhovih."
-     },
-     "snowpackStructure": {
-      "comment": "Pod novejših snežnimi zameti leži predvsem v osojnih, pred vetrom zavarovanih legah majhen površinski srež. Pod starejših snežnimi zameti vsebuje stara snežna odeja v prizemnih plasteh mehke plasti iz čašastih kristalov."
-     },
-     "tendency": [
-      {
-       "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom."
-      }
-     ],
-     "regions": {
-      "AT-02-14": "Karnijske Alpe - Lesna dolina",
-      "AT-02-10": "Gailtaler Alpen West",
-      "AT-02-15-01": "Karnijske Alpe - Plöckenpass",
-      "AT-07-29-02": "Lienz Dolomites",
-      "AT-07-29-03": "Kreuzeck Group East Tirol",
-      "AT-07-29-01": "Karnijske Alpe - Vzhodna Tirolska"
      }
     }
    }

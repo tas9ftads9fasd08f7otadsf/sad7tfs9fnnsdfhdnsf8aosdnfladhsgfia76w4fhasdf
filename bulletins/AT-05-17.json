@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "AT-05-17",
  "languages": [
   "de",
@@ -30,64 +30,56 @@
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "12563827-830a-468d-b204-1f2c30d5a4b5",
+   "bulletinID": "d99a1a5f-66ed-4b5e-83cd-79b866f5fa60",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "AT-05-02",
-     "name": "Niedere Tauern Süd"
+     "regionID": "AT-05-01",
+     "name": "Nockberge"
     },
     {
-     "regionID": "AT-05-03",
-     "name": "Weisseck, Muhrtal"
+     "regionID": "AT-05-02",
+     "name": "Niedere Tauern Süd"
     },
     {
      "regionID": "AT-05-04",
      "name": "Niedere Tauern Alpenhauptkamm"
     },
     {
-     "regionID": "AT-05-05",
-     "name": "Goldberggruppe Mitte"
+     "regionID": "AT-05-08",
+     "name": "Niedere Tauern Nord"
     },
     {
-     "regionID": "AT-05-06",
-     "name": "Glocknergruppe Mitte"
+     "regionID": "AT-05-12",
+     "name": "Pongauer Grasberge"
     },
     {
-     "regionID": "AT-05-07",
-     "name": "Venedigergruppe Mitte"
+     "regionID": "AT-05-13",
+     "name": "Dientner Grasberge"
     },
     {
-     "regionID": "AT-05-09",
-     "name": "Goldberggruppe Nord"
-    },
-    {
-     "regionID": "AT-05-10",
-     "name": "Glocknergruppe Nord"
-    },
-    {
-     "regionID": "AT-05-11",
-     "name": "Venedigergruppe Nord"
+     "regionID": "AT-05-14",
+     "name": "Kitzbüheler Alpen Glemmtal"
     },
     {
      "regionID": "AT-05-15",
@@ -104,20 +96,32 @@
     {
      "regionID": "AT-05-18",
      "name": "Loferer und Leoganger Steinberge"
+    },
+    {
+     "regionID": "AT-05-19",
+     "name": "Osterhorngruppe, Gamsfeldgruppe"
+    },
+    {
+     "regionID": "AT-05-20",
+     "name": "Untersbergstock"
+    },
+    {
+     "regionID": "AT-05-21",
+     "name": "Chiemgauer Alpen Süd"
     }
    ],
    "dangerRatings": [
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "1800"
+      "upperBound": "treeline"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day"
     }
@@ -126,15 +130,14 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "SW",
+      "NW",
       "E",
       "SE",
       "NE",
-      "S",
       "N"
      ],
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -160,9 +163,9 @@
       "lowerBound": "2300"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
+     "snowpackStability": "poor",
      "frequency": "some",
-     "avalancheSize": 3,
+     "avalancheSize": 2,
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
@@ -175,60 +178,46 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit Neuschnee und stürmischem Südföhn."
+     "highlights": "Erneut einsetzender starker Südföhn bildet weiter frische Triebschneepakete, auch in den Nordalpen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Triebschneeproblem, in den Hochlagen auch Altschneeproblem",
-    "comment": "Die Lawinengefahr ist oberhalb etwa 1800 m mäßig. Lawinen können im frischen Triebschnee an einigen Stellen durch einzelne Personen ausgelöst werden und mittlere Größe erreichen. In den Hochlagen sind ab rund 2300 m bei Durchschlagen in den Altschnee auch noch große Lawinen möglich. Auslösungen direkt im Altschnee bedürfen größerer Zusatzbelastung oder einer besonders ungünstigen Geländeform. Steile Übergänge von wenig zu viel Schnee sowie generell schneeärmere Geländeübergänge sollten in den Hochlagen insbesondere kritisch beurteilt und gemieden werden. Unterhalb etwa 2400 m sind vor allem sonnseitig mittelgroße Gleitschneelawinen möglich."
+    "highlights": "Gefahrenstellen im frischen Triebschnee",
+    "comment": "Oberhalb der Waldgrenze können Schneebrettlawinen im frischen Triebschnee an einigen Stellen bereits von einzelnen Personen ausgelöst werden und mittlere Größe erreichen. Gefahrenstellen befinden sich vermehrt in Rinnen und Mulden an steilen Ost- bis Südosthängen, im Tagesverlauf auch im Nordsektor. Zudem sind oberhalb von 2300 m vor allem im schattseitigen Steilgelände und insbesondere an schneearmen Geländeübergängen auch noch Auslösungen im Altschnee möglich. Vereinzelt sind in schneereichen Gebieten noch Gleitschneelawinen möglich; Bereiche unter offenen Gleitschneemäulern sollten gemieden werden."
    },
    "snowpackStructure": {
-    "comment": "Etwas Neuschnee der letzten zwei Tage und durch stürmischen Wind aus West bis Nord gebildeter Triebschnee überdecken bis in Höhen um 2500 m eine vereiste oder verkrustete Schneeoberfläche. Darunter liegt der bereits deutlich gesetzte Schnee aus den ergiebigen Schneefällen zu Weihnachten, der durch kurzzeitigen Regeneintrag bis in die Hochlagen zumindest oberflächlich angefeuchtet wurde. In tieferen Lagen, vor allem steil südseitig, ist die Schneeoberfläche meist hartgefroren. Weiche Zwischenschichten im Neuschneepaket (Filz) und an der vormaligen Altschneegrenze (kantige Kristalle, teilweise auch Reif) bilden mögliche Schwachschichten. In hohen und hochalpinen Lagen schwächen tiefer in der Altschneedecke Schichten aus großen kantigen Kristallen/Tiefenreif zusätzlich den Aufbau."
+    "comment": "Bis zu 20 cm Neu- bzw. Triebschnee werden durch Süd- und Nordwestwind auf einer meist vereisten oder verharschten Schneeoberfläche abgelagert, in höheren Lagen auch auf etwas älterem Triebschnee. Der Schnee aus den ergiebigen Schneefällen zu Weihnachten hat sich deutlich gesetzt und wurde durch Regeneintrag bis in mittlere Lagen stark, in der Höhe zumindest oberflächlich angefeuchtet. Weiche, filzige Zwischenschichten in diesem ebenfalls zeitweise windbeeinflussten Schneepaket sowie Schichten aus kantigen Kristallen oder Oberflächenreif am Übergang zum Altschnee bilden mögliche Schwachschichten."
    },
    "weatherForecast": {
-    "comment": "Am Mittwoch ist die Sicht auf den Bergen gut, die Gipfel sollten frei bleiben. Zeitweise scheint neben den Wolken auch die Sonne. Über den Tälern kann sich Nebel halten. Der Südföhn wird tagsüber stärker und erreicht am Abend in den Tauern Spitzen um 60 km/h. In 2000 m -1 bis +2 Grad, in 3000 m um -4 Grad."
+    "comment": "Am Donnerstag ist die Sicht auf den Bergen von Beginn an eingeschränkt. Die Wolken verdichten sich von Nordwesten her und es setzen Niederschläge ein, die sich im Tagesverlauf auf alle Gebirgsgruppen ausweiten. Die Schneefallgrenze sinkt dabei auf rund 800 bis 1000 m ab. Neuschneemengen liegen vermutlich zwischen 10 und 20 cm, lokal im Nordstau auch mehr (die Modellunsicherheit ist hoch). Ab Mittag bricht der Südföhn zusammen und der Wind dreht auf Nordwest. In den Nordalpen weht er am Nachmittag mit bis zu 50 km/h, sonst eher schwach bis mäßig. In 2000 m Abkühlung von -2 auf -5 Grad, in 3000 m von -7 auf -11 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30",
+     "mainDate": "2026-12-31",
      "bulletinPhotos": [
       {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/88c722c0-32c8-4619-8469-fcc4c1a8e91f.webp",
-       "copyright": "Gerald Kreuzberger",
-       "date": "2026-12-27",
-       "microRegionId": "AT-05-10",
-       "locationName": "Kitzsteinhorn, Grünsteinfindling"
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/3d22a51e-f95d-4aea-af61-dbdab671a586.webp",
+       "copyright": "Nussi",
+       "date": "2026-12-29",
+       "microRegionId": "AT-05-19",
+       "locationName": "Loibersbacher Höhe"
       },
       {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/d87a5b55-4329-4029-9c37-ab792d93c2a7.webp",
-       "copyright": "Gerald Kreuzberger",
-       "date": "2026-12-27",
-       "microRegionId": "AT-05-10",
-       "locationName": "Kitzsteinhorn, Grünsteinfindling"
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/bd3454d0-3676-4f56-82bb-4d506c20ee4f.webp",
+       "copyright": "Markus Hirnböck",
+       "date": "2026-12-26",
+       "microRegionId": "AT-05-13",
+       "locationName": "Langeck"
       },
       {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/48aa8aef-3a8c-41c2-90e0-180ecd422ce6.webp",
-       "copyright": "Gernot Lachmaier",
-       "date": "2026-12-27",
-       "microRegionId": "AT-05-09",
-       "locationName": "Hundskopf"
-      },
-      {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/694ee3a7-ab04-4ecf-bec9-7e55ddfa56b2.webp",
-       "copyright": "Andreas Schlick",
-       "date": "2026-12-27",
-       "microRegionId": "AT-05-15",
-       "locationName": "Ronachgeier"
-      },
-      {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/d4e0f3e9-c26e-436a-88bb-f2268b609559.webp",
-       "copyright": "Gernot Lachmaier",
-       "date": "2026-12-27",
-       "microRegionId": "AT-05-09",
-       "locationName": "Leidalm"
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/ee5a0a4e-7797-4225-9b3a-8476a8c39118.webp",
+       "copyright": "Uta Philipp",
+       "date": "2026-12-30",
+       "microRegionId": "AT-05-14",
+       "locationName": "Gasteg"
       }
      ]
     },
@@ -248,34 +237,35 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Problem with fresh snow, and in higher altitudes also a problem with old snow",
-      "comment": "The avalanche risk is moderate above approximately 1,800 metres. In some places, avalanches can be triggered by individual people in fresh drift snow and may reach medium size. At higher altitudes, from around 2,300 m, large avalanches are still possible if the snow breaks through into the old snow. Avalanches triggered directly in the old snow require a greater additional load or a particularly unfavourable terrain configuration. Steep transitions from areas with little snow to those with a lot, as well as generally snow-poor terrain transitions, should be assessed with particular caution and avoided at high altitudes. Below approximately 2,400 m, medium-sized snow slides are possible, particularly on sun-facing slopes."
+      "highlights": "Hazardous areas in fresh drift snow",
+      "comment": "Above the tree line, snow slab avalanches in fresh drift snow can already be triggered in some places by a single person and may reach medium size. Hazardous areas are increasingly found in gullies and hollows on steep east to south-east-facing slopes, and as the day progresses also on north-facing slopes. In addition, above 2,300 m, avalanches in old snow are still possible, particularly on the shaded side of steep terrain and especially at terrain transitions with little snow cover. In areas with heavy snowfall, gliding snow avalanches are still possible in isolated cases; areas beneath exposed gliding snow mouths should be avoided."
      },
      "snowpackStructure": {
-      "comment": "A little fresh snow from the last two days, combined with wind-drifted snow formed by stormy winds from the west to the north, covers an icy or crusted snow surface up to altitudes of around 2,500 metres. Beneath this lies the snow from the heavy Christmas falls, which has already settled considerably and has been moistened, at least on the surface, by brief periods of rain right up to high altitudes. At lower altitudes, particularly on steep south-facing slopes, the snow surface is mostly frozen solid. Soft intermediate layers within the fresh snow pack (felt) and at the former boundary with the old snow (angular crystals, and in some places hoarfrost) form potential weak layers. At high and high-alpine altitudes, layers of large, angular crystals and deep hoar deeper within the old snow cover further weaken the structure."
+      "comment": "Up to 20 cm of fresh or drift snow is being deposited by southerly and north-westerly winds onto a mostly icy or crusted snow surface; at higher altitudes, it is also settling on slightly older drift snow. The snow from the heavy Christmas snowfalls has settled significantly and has been heavily moistened – at least on the surface – by rain right down to medium altitudes, whilst at higher altitudes it has been moistened at least on the surface. Soft, felt-like intermediate layers within this snowpack – which has also been affected by wind at times – as well as layers of angular crystals or surface hoar at the transition to old snow form potential weak layers."
      },
      "weatherForecast": {
-      "comment": "On Wednesday, visibility in the mountains will be good, and the peaks should remain clear. The sun will shine at times through the clouds. Fog may linger in the valleys. The southerly foehn will strengthen during the day, reaching peak speeds of around 60 km/h in the Tauern range in the evening. At 2,000 m: -1 to +2 degrees; at 3,000 m: around -4 degrees."
+      "comment": "On Thursday, visibility in the mountains will be limited from the outset. Clouds will thicken from the north-west and precipitation will set in, spreading to all mountain ranges as the day progresses. The snow line will drop to around 800 to 1,000 metres. Fresh snowfall is expected to be between 10 and 20 cm, with locally higher amounts in the northern leeward areas (model uncertainty is high). From midday, the southerly foehn will die down and the wind will veer north-west. In the Northern Alps, it will blow at up to 50 km/h in the afternoon; elsewhere, it will be generally light to moderate. Temperatures will drop from -2 to -5 degrees at 2,000 m and from -7 to -11 degrees at 3,000 m."
      },
      "tendency": [
       {
-       "highlights": "Increased avalanche risk due to fresh snow and a stormy southerly foehn."
+       "highlights": "A strong southerly foehn wind, which has picked up again, is continuing to form fresh drifts of snow, including in the Northern Alps."
       }
      ],
      "regions": {
-      "AT-05-09": "Goldberg Group North",
-      "AT-05-07": "Venediger Group Central",
+      "AT-05-08": "Lower Tauern North",
+      "AT-05-19": "Osterhorn Group,Gamsfeld Group",
       "AT-05-18": "Lofer and Leogang Mountains",
-      "AT-05-06": "Glockner Group Central",
       "AT-05-17": "Steinernes Meer, Hochkönig, Hagen Mountains, Göll massif",
-      "AT-05-05": "Goldberg Group Central",
       "AT-05-16": "Tennen Mountains, Gosaukamm",
-      "AT-05-15": "Kitzbühel Alps Upper Pinzgau",
       "AT-05-04": "Lower Tauern Central ",
-      "AT-05-03": "Weisseck, Muhr Valley",
+      "AT-05-15": "Kitzbühel Alps Upper Pinzgau",
+      "AT-05-14": "Kitzbühel Alps Glemmtal",
+      "AT-05-13": "Dienten Mountains",
       "AT-05-02": "Lower Tauern South ",
-      "AT-05-11": "Venediger Group North",
-      "AT-05-10": "Glockner Group North"
+      "AT-05-12": "Pongau Grass Mountains",
+      "AT-05-01": "Nock Mountains",
+      "AT-05-21": "Chiemgau Alps South",
+      "AT-05-20": "Untersberg Massif"
      }
     }
    }

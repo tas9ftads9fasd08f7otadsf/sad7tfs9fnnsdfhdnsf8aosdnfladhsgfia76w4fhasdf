@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "IT-23-AO-14",
  "languages": [
   "de",
@@ -34,42 +34,42 @@
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-23_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "b7482f4c-4e4c-4199-9e8e-fc2335cc584a",
+   "bulletinID": "ce68aedb-aad9-4d04-af90-ec2afcc07709",
    "lang": "it",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:16:32Z",
    "validTime": {
-    "startTime": "2026-12-29T23:00:00Z",
-    "endTime": "2026-12-30T23:00:00Z"
+    "startTime": "2026-12-30T23:00:00Z",
+    "endTime": "2026-12-31T23:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
    "regions": [
     {
      "regionID": "IT-23-AO-14",
@@ -99,6 +99,16 @@
    "dangerRatings": [
     {
      "mainValue": "low",
+     "elevation": {
+      "upperBound": "treeline"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -107,40 +117,60 @@
      "problemType": "wind_slab",
      "aspects": [
       "NE",
-      "SW",
       "S",
-      "SE",
-      "E"
+      "N",
+      "E",
+      "SE"
      ],
      "elevation": {
-      "lowerBound": "2400"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "fair",
-     "frequency": "few",
+     "snowpackStability": "poor",
+     "frequency": "some",
      "avalancheSize": 2
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "NW",
+      "NE",
+      "S",
+      "N",
+      "E",
+      "W",
+      "SW",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 1
     }
    ],
    "tendency": [
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-30T23:00:00Z",
-      "endTime": "2026-12-31T23:00:00Z"
+      "startTime": "2026-12-31T23:00:00Z",
+      "endTime": "2027-01-01T23:00:00Z"
      },
-     "highlights": "Mercoledì: Durante la sera cadrà un po' di neve."
+     "highlights": "Fino a venerdì cadrà neve sino a bassa quota. Il vento sarà a tratti forte.\nCon neve fresca e forte vento, aumento del pericolo di valanghe asciutte."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Sulla dura superficie del manto nevoso sussiste un pericolo di caduta nelle zone ripide.",
-    "comment": "Gli accumuli di neve ventata duri degli ultimi giorni possono in parte ancora subire un distacco provocato e per lo più ad alta quota. Essi sono facili da individuare. Particolarmente sfavorevoli sono i punti di passaggio da poca a molta neve, (--). Gli strati deboli presenti nella neve vecchia possono distaccarsi ancora a livello molto isolato.\nSpesso si può sciare solo nei canaloni sede di accumulo, perché sono più innevati, ma sono anche le zone potenzialmente più instabili.\nGià una valanga di piccole dimensioni può provocare il trascinamento e la caduta di persone.\nSono possibili solo più isolate valanghe umide e bagnate per lo più di piccole dimensioni. Ciò soprattutto sui pendii soleggiati ripidi e scarsamente innevati."
+    "highlights": "Lungo il confine con la Francia e regioni confinanti con il grado di pericolo 3 \"marcato\": Al di sopra del limite del bosco, verso sera verrà raggiunto il grado di pericolo 3 \"marcato\".",
+    "comment": "Con neve fresca e vento da moderato a forte nel corso della giornata in molti punti si formeranno insidiosi accumuli di neve ventata. Essi dovrebbero essere valutati con attenzione. I nuovi accumuli di neve ventata si formeranno principalmente nelle zone in prossimità delle creste, nelle conche e nei canaloni. Essi sono frequenti e difficili da individuare. Questi ultimi possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali. Particolarmente sfavorevoli sono i punti di passaggio da poca a molta neve, (--).\nGià una valanga di piccole dimensioni può provocare il trascinamento e la caduta di persone.\n\nNel corso della giornata, l'attività di valanghe asciutte di piccole e medie dimensioni spontanee aumenterà nettamente."
    },
    "snowpackStructure": {
-    "comment": "Principalmente lungo il confine con la Svizzera, lungo il confine con la Francia, domenica è caduta poca neve.\nIl forte vento ha causato il trasporto della neve fresca e, in parte, anche della neve vecchia. Soprattutto al di sopra del limite del bosco l'innevamento è estremamente variabile a seconda dell'azione del vento. Il manto nevoso è estremamente variabile a distanza di pochi metri.\nLe condizioni meteo hanno consentito un graduale consolidamento degli accumuli di neve ventata principalmente sui pendii soleggiati ripidi. Con le alte temperature e il vento da forte a tempestoso, sabato si è formata una crosta superficiale.\nAttenzione ai sassi affioranti e i dossi solo in parte ricoperti dalla nevicata del fine settimana. A bassa quota è presente solo poca neve.\nAlle quote medie e alte, all'interno del manto nevoso si trovano isolati strati fragili."
+    "comment": "Nel corso della giornata: Giovedì cadrà un po' di neve. Il forte vento rimaneggerà intensamente la neve fresca.\nLa neve fresca e la neve ventata di giovedì si depositeranno su una crosta.\nSoprattutto al di sopra del limite del bosco l'innevamento è estremamente variabile a seconda dell'azione del vento.\nAlle quote medie e alte, all'interno del manto nevoso si trovano isolati strati fragili."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30"
+     "mainDate": "2026-12-31"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -158,15 +188,15 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Auf der harten Schneeoberfläche besteht im Steilgelände Absturzgefahr.",
-      "comment": "Die harten Triebschneeansammlungen der letzten Tage können und allgemein in hohen Lagen teilweise noch ausgelöst werden. Sie sind gut zu erkennen. Besonders ungünstig sind Übergänge von wenig zu viel Schnee. Schwachschichten im Altschnee können sehr vereinzelt noch ausgelöst werden.\nOft kann man nur in den Rinnen fahren, in denen sich Schnee ansammelt, da dort mehr Schnee liegt; allerdings sind dies auch die potenziell instabilsten Bereiche.\nSchon eine kleine Lawine kann Personen mitreißen und zum Absturz bringen.\nEs sind nur noch vereinzelt meist kleine feuchte und nasse Lawinen möglich. Dies vor allem an steilen, eher schneearmen Sonnenhängen."
+      "highlights": "Entlang der Grenze zu Frankreich und an die Gefahrenstufe 3, \"erheblich\" angrenzende Gebiete: Gegen Abend wird oberhalb der Waldgrenze die Gefahrenstufe 3, \"erheblich\" erreicht.",
+      "comment": "Mit Neuschnee und mäßigem bis starkem Wind entstehen im Tagesverlauf verbreitet heikle Triebschneeansammlungen. Sie sollten vorsichtig beurteilt werden. Die frischen Triebschneeansammlungen entstehen besonders in Kammlagen, Rinnen und Mulden. Sie sind häufig und schwer zu erkennen. Diese können schon von einzelnen Wintersportlern ausgelöst werden. Besonders ungünstig sind Übergänge von wenig zu viel Schnee.\nSchon eine kleine Lawine kann Personen mitreißen und zum Absturz bringen.\n\nDie spontane Aktivität von kleinen und mittleren trockenen Lawinen nimmt im Tagesverlauf deutlich zu."
      },
      "snowpackStructure": {
-      "comment": "Am Sonntag fiel besonders entlang der Grenze zur Schweiz, entlang der Grenze zu Frankreich wenig Schnee.\nDer starke Wind hat den Neuschnee und teilweise auch Altschnee verfrachtet. Vor allem oberhalb der Waldgrenze liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen. Die Schneedecke ist kleinräumig sehr unterschiedlich.\nDie Wetterbedingungen erlaubten besonders an steilen Sonnenhängen eine allmähliche Verfestigung der Triebschneeansammlungen. Mit hohen Temperaturen und starkem bis stürmischem Wind bildete sich am Samstag eine Oberflächenkruste.\nAchtung vor herausragenden Steinen, die nur teilweise vom Schneefall bedeckt sind. In tiefen Lagen liegt nur wenig Schnee.\nIn der Schneedecke sind in mittleren und hohen Lagen einzelne Schwachschichten vorhanden."
+      "comment": "Tagesverlauf: Am Donnerstag fällt etwas Schnee. Der starke Wind verfrachtet den Neuschnee intensiv.\nNeu- und Triebschnee vom Donnerstag werden auf eine Kruste abgelagert.\nVor allem oberhalb der Waldgrenze liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen.\nIn der Schneedecke sind in mittleren und hohen Lagen einzelne Schwachschichten vorhanden."
      },
      "tendency": [
       {
-       "highlights": "Mittwoch: Am Abend fällt etwas Schnee."
+       "highlights": "Bis Freitag fällt Schnee bis in tiefe Lagen. Der Wind bläst zeitweise stark.\nAnstieg der Gefahr von trockenen Lawinen mit Neuschnee und starkem Wind."
       }
      ],
      "regions": {
@@ -180,15 +210,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "In steep terrain there is a danger of falling on the hard snow surface.",
-      "comment": "The hard wind slabs of the last few days can still be released in some cases and generally at high altitude. They are easy to recognise. Transitions from a shallow to a deep snowpack are especially unfavourable. Weak layers in the old snowpack can still be released in very isolated cases.\nOften, you can only ski in the gullies where snow accumulates, as they have the deepest snow, but these are also the areas that are potentially the most unstable.\nEven a small avalanche can sweep people along and give rise to falls.\nOnly isolated mostly small moist and wet avalanches are possible. This applies in particular on steep, rather lightly snow-covered sunny slopes."
+      "highlights": "Along the border with France and regions neighbouring those that are subject to danger level 3 (considerable): Towards the evening danger level 3 (considerable) will be reached above the tree line.",
+      "comment": "As a consequence of new snow and a moderate to strong wind, precarious wind slabs will form in the course of the day over a wide area. They are to be evaluated with care and prudence. The fresh wind slabs will form especially adjacent to ridgelines and in gullies and bowls. They are prevalent and are difficult to recognise. These can be released even by a single winter sport participant. Transitions from a shallow to a deep snowpack are especially unfavourable.\nEven a small avalanche can sweep people along and give rise to falls.\n\nIn the course of the day the natural activity of small and medium dry avalanches will appreciably increase."
      },
      "snowpackStructure": {
-      "comment": "Little snow fell on Sunday especially along the border with Switzerland, along the border with France.\nThe strong wind has transported the new snow and, in some cases, old snow as well. In particular above the tree line snow depths vary greatly, depending on the infuence of the wind. The snowpack will be subject to considerable local variations.\nThe weather conditions facilitated a gradual strengthening of the snow drift accumulations especially on steep sunny slopes. As a consequence of high temperatures and the strong to storm force wind, a crust formed on the surface on Saturday.\nWatch out for rocks that are only partially covered by the snowfall. At low altitude only a little snow is lying.\nIndividual weak layers exist in the snowpack at intermediate and high altitudes."
+      "comment": "During the day: Some snow will fall on Thursday. The strong wind will transport the new snow significantly.\nThe new snow and wind slabs of Thursday will be deposited on a crust.\nIn particular above the tree line snow depths vary greatly, depending on the infuence of the wind.\nIndividual weak layers exist in the snowpack at intermediate and high altitudes."
      },
      "tendency": [
       {
-       "highlights": "Wednesday: Some snow will fall in the evening."
+       "highlights": "Down to low altitudes snow will fall until Friday. The wind will be strong at times.\nIncrease in danger of dry avalanches as a consequence of new snow and strong wind."
       }
      ],
      "regions": {
@@ -202,15 +232,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Sur la surface de neige dure il existe en terrain raide un risque de chute.",
-      "comment": "Les accumulations de neige soufflée dures des derniers jours peuvent parfois encore être déclenchées et en général à haute altitude. Ils sont facilement identifiables. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont particulièrement défavorables. Des couches fragiles dans la neige ancienne peuvent encore être déclenchées de manière très isolée.\nSouvent, on ne peut skier que dans les couloirs où la neige s'accumule, car ils sont les plus enneigés, mais ce sont aussi les zones potentiellement les plus instables.\nMême une petite avalanche peut entraîner des personnes et les faire chuter.\nDes avalanches humides et mouillées seulement encore isolées en général de petite taille sont possibles. Ceci surtout sur les pentes raides, plutôt faiblement enneigées ensoleillées."
+      "highlights": "Le long de la frontière avec la France et les régions adjacentes au degré 3 \"marqué\": En soirée au-dessus de la limite de la forêt le degré de danger 3, \"marqué\" sera atteint.",
+      "comment": "En général des accumulations de neige soufflée délicates se forment avec la neige fraîche et le vent modéré à fort en cours de journée. Elles devraient être évaluées avec prudence. Les accumulations récentes de neige soufflée se forment spécialement à proximité des crêtes, dans les combes et couloirs. Ils sont fréquents et difficilement identifiables. Celles-ci peuvent déjà être déclenchées par un seul amateur de sports d'hiver. Ce sont les transitions entre les endroits peu enneigés et les endroits très enneigés qui sont particulièrement défavorables.\nMême une petite avalanche peut entraîner des personnes et les faire chuter.\n\nEn cours de journée l'activité des petites et moyennes avalanches sèches spontanées augmente nettement."
      },
      "snowpackStructure": {
-      "comment": "Dimanche il est tombé peu de neige spécialement le long de la frontière suisse, le long de la frontière française.\nLe vent fort a transporté la neige fraîche, et partiellement aussi la neige ancienne. Surtout au-dessus de la limite de la forêt on trouve suivant l'influence du vent des hauteurs de neiges très différentes. Le manteau neigeux est très variable à petite échelle.\nLes conditions météorologiques ont permis une progressive solidification des accumulations de neige soufflée spécialement sur les pentes raides au soleil. Avec les températures élevées et le vent fort à tempétueux, une croûte de surface s'est formée samedi.\nAttention aux rochers affleurants, seulement partiellement recouverts par la neige. À basse altitude il n'y a que peu de neige.\nDans le manteau neigeux des couches fragiles isolées sont présentes à moyenne et haute altitude."
+      "comment": "En cours de journée: Jeudi il tombera un peu de neige. Le vent fort transporte intensivement la neige fraîche.\nLa neige fraîche et la neige soufflée de jeudi se déposeront sur une surface croûtée.\nSurtout au-dessus de la limite de la forêt on trouve suivant l'influence du vent des hauteurs de neiges très différentes.\nDans le manteau neigeux des couches fragiles isolées sont présentes à moyenne et haute altitude."
      },
      "tendency": [
       {
-       "highlights": "Mercredi: Le soir il tombera un peu de neige."
+       "highlights": "Jusqu'à vendredi il tombera de la neige jusqu'à basse altitude. Le vent souffle parfois fortement.\nAugmentation du danger d'avalanches sèches avec la neige fraîche et le vent fort."
       }
      ],
      "regions": {

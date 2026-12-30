@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "DE-BY-41",
  "languages": [
   "de",
@@ -44,47 +44,39 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "025bc572-7f87-4e9c-b689-ddecec23a59f",
+   "bulletinID": "08f28bd0-b61f-4e82-8f98-b328be9aff1d",
    "lang": "de",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
-     "regionID": "DE-BY-11",
-     "name": "Allgäuer Voralpen"
+     "regionID": "DE-BY-12",
+     "name": "Allgäuer Alpen Mitte"
     },
     {
      "regionID": "DE-BY-20",
      "name": "Ammergauer Alpen Nord"
     },
     {
+     "regionID": "DE-BY-30",
+     "name": "Werdenfelser Alpen"
+    },
+    {
      "regionID": "DE-BY-41",
      "name": "Bayrische Voralpen West"
     },
     {
-     "regionID": "DE-BY-42",
-     "name": "Bayrische Voralpen Mitte"
-    },
-    {
-     "regionID": "DE-BY-43",
-     "name": "Bayrische Voralpen Ost"
-    },
-    {
-     "regionID": "DE-BY-51",
-     "name": "Chiemgauer Alpen West"
-    },
-    {
-     "regionID": "DE-BY-52",
-     "name": "Chiemgauer Alpen Ost"
+     "regionID": "DE-BY-60",
+     "name": "Berchtesgadener Alpen"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "validTimePeriod": "all_day"
     }
    ],
@@ -99,10 +91,28 @@
       "N"
      ],
      "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NW",
+      "NE",
+      "N"
+     ],
+     "elevation": {
       "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
-     "dangerRatingValue": "low",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -113,28 +123,42 @@
    "tendency": [
     {
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Ab Silvester Anstieg der Lawinengefahr mit Neuschnee und Wind."
+     "highlights": "Die Triebschneeproblematik bleibt bestehen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Günstige Verhältnisse",
-    "comment": "Die Lawinengefahr ist gering. Vereinzelt können frische Triebschneelinsen im kammnahen Steilgelände der Gipfelbereiche als kleine Schneebretter ausgelöst werden. Die Absturzgefahr überwiegt die Gefahr einer Verschüttung.\nAn noch nicht entladenen Steilhängen mit glattem Untergrund können sich daneben vereinzelt kleinere Gleitschneelawinen von selbst lösen."
+    "highlights": "Im Tagesverlauf fallen ca. zwanzig Zentimeter Schnee mit böigem Westwind.",
+    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze in den Expositionen Nordwest über Nord bis Südost mäßig, ansonsten gering.\nDas Hauptproblem ist Triebschnee. Kleine und mittlere Schneebrettlawinen können in höheren Lagen bereits durch geringe Zusatzbelastung ausgelöst werden. Gefahrenstellen befinden sich im kammnahen Steilgelände sowie in eingewehten Rinnen und Mulden.\nSchattseitig kann in der Höhe zudem Altschnee problematisch sein. Durch große Zusatzbelastung können hier tiefliegende Schwachschichten gestört werden. Dies kann im Ausnahmefall auch zu einer großen Schneebrettlawine führen.\nAn noch nicht entladenen Steilhängen mit glattem Untergrund können sich daneben in mittleren Lagen vereinzelt kleinere Gleitschneelawinen von selbst lösen."
    },
    "snowpackStructure": {
-    "comment": "Wenig Triebschnee liegt auf einem meist tragfähigen Harschdeckel. Mancherorts finden sich weiche, störanfällige Zwischenschichten im Triebschnee. Ansonsten ist die Schneedecke gut verfestigt. Zum Boden hin ist sie feucht bis nass."
+    "comment": "Weiche Zwischenschichten im frischen Triebschnee sind störanfällig. Tief in der Schneedecke finden sich schattseitig oft kantige oder kantig abgerundete Kristalle. Aufgrund des kompakten Schnees, der sie überlagert, lassen sie sich jedoch kaum stören. In mittleren Lagen ist die Schneedecke feucht und zum Boden hin nass."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30",
+     "mainDate": "2026-12-31",
      "bulletinPhotos": [
       {
-       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/BayerischeVoralpenMitte-2026-12-29-lolaSimpleObservation-096a363c-e822-4d97-af37-930410d01c8b.jpg",
-       "copyright": "B. Reißner",
-       "microRegionId": "DE-BY-42",
-       "locationName": "Valepp, Wilde Fräulein"
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-30-laDokDetailedObservations-1d25ab83-eb15-401b-becd-e5f3c0d955ed.jpg",
+       "copyright": "M. Furtner",
+       "date": "2026-12-30",
+       "microRegionId": "DE-BY-60",
+       "locationName": "Hohe Rossfelder"
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/WerdenfelserAlpen-2026-12-30-lolaSnowProfile-51fe0326-53e1-49bf-9ce3-712f8e9c87e0.jpg",
+       "copyright": "R. Franke",
+       "date": "2026-12-30",
+       "microRegionId": "DE-BY-30",
+       "locationName": "Schneemessfeld Zugspitze"
+      },
+      {
+       "url": "https://api-la-dok.bayern.de/lolaImages/image/thumb/3000/noRegion-2026-12-30-lolaSnowProfile-7abec997-d9d3-4ccc-a635-d767956d3e99.jpeg",
+       "copyright": "F. Schäfer",
+       "date": "2026-12-30",
+       "microRegionId": "DE-BY-12"
       }
      ]
     },
@@ -144,12 +168,12 @@
        "validTimePeriod": "all_day",
        "mountainExpositionAspects": {
         "top": {
-         "E": "low",
-         "N": "low",
-         "NE": "low",
-         "NW": "low",
+         "E": "moderate",
+         "N": "moderate",
+         "NE": "moderate",
+         "NW": "moderate",
          "S": "low",
-         "SE": "low",
+         "SE": "moderate",
          "SW": "low",
          "W": "low"
         },
@@ -164,13 +188,10 @@
          "SW": "low",
          "W": "low"
         }
-       }
+       },
+       "elevationLow": "treeline"
       }
-     ],
-     "additionalSnowlines": {
-      "north": 1100,
-      "south": 1300
-     }
+     ]
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -188,24 +209,22 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Favourable conditions",
-      "comment": "The avalanche risk is low. In isolated cases, fresh drifts of wind-blown snow on steep terrain near the ridges in the summit areas may be triggered as small snow slabs. The risk of falling outweighs the risk of being buried.\nOn steep slopes with a smooth surface that have not yet been cleared of snow, small gliding snow avalanches may also occur sporadically and break away spontaneously."
+      "highlights": "Over the course of the day, around twenty centimetres of snow will fall, accompanied by gusty westerly winds.",
+      "comment": "The avalanche risk is moderate above the tree line on north-west to south-east-facing slopes; elsewhere it is low.\nThe main problem is drift snow. At higher altitudes, small and medium-sized snow slab avalanches can be triggered even by a slight additional load. Hazardous areas are found on steep terrain close to ridges, as well as in wind-drifted gullies and hollows.\nOn the shaded side, old snow can also be problematic at higher altitudes. Significant additional loading can disturb deep-seated weak layers here. In exceptional cases, this can also lead to a large snow slab avalanche.\nOn steep slopes with a smooth surface that have not yet been cleared of snow, small slush avalanches may also occur sporadically at medium altitudes."
      },
      "snowpackStructure": {
-      "comment": "There is a thin layer of drift snow lying on top of a mostly stable crust. In some places, there are soft, unstable intermediate layers within the drift snow. Otherwise, the snowpack is well-consolidated. It is damp to wet near the ground."
+      "comment": "Soft intermediate layers in fresh drift snow are prone to disturbance. Deep within the snowpack, angular or angularly rounded crystals are often found on the shaded side. However, due to the compact snow overlying them, they are hardly disturbed. At mid-altitudes, the snowpack is damp and wet towards the ground."
      },
      "tendency": [
       {
-       "highlights": "From New Year’s Eve onwards, the risk of avalanches will increase due to fresh snow and wind."
+       "highlights": "The problem of snow drifts remains."
       }
      ],
      "regions": {
+      "DE-BY-30": "Werdenfels Alps",
       "DE-BY-41": "Bavarian Prealps West",
-      "DE-BY-52": "Chiemgau Alps East",
-      "DE-BY-51": "Chiemgau Alps West",
-      "DE-BY-11": "Allgäu Prealps",
-      "DE-BY-43": "Bavarian Prealps East",
-      "DE-BY-42": "Bavarian Prealps Central",
+      "DE-BY-60": "Berchtesgaden Alps",
+      "DE-BY-12": "Allgäu Alps Central",
       "DE-BY-20": "Ammergau Alps North"
      }
     }

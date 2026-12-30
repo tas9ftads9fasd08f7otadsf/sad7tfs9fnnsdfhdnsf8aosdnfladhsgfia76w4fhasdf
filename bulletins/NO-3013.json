@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "NO-3013",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,8 +102,8 @@
    }
   },
   {
-   "bulletinID": "nve-475708",
-   "publicationTime": "2026-12-29T14:37:48Z",
+   "bulletinID": "nve-475788",
+   "publicationTime": "2026-12-30T14:37:05Z",
    "validTime": {
     "startTime": "2026-12-30T23:00:00Z",
     "endTime": "2026-12-31T22:59:59Z"
@@ -121,6 +121,12 @@
      "mainValue": "low"
     }
    ],
+   "avalancheActivity": {
+    "comment": "Det er stort sett stabile tilhøve, men enkelte stader høgt til fjells kan det framleis vere mogleg å løyse ut skred i fokksnø. Fokksnøen finst hovudsakleg i nord- og austvendt terreng.\n\nSnødekket er generelt tynt, og lite snø, oppstikkande stein og skare kan gjere skiføret krevjande i lågareliggjande område."
+   },
+   "snowpackStructure": {
+    "comment": "Det er generelt eit tynt snødekke. I lågtliggande områder er det bart eller eit tynt snødekke av is og skare. Snødjupna aukar i høgda, og over ca. 300 moh er det tørr snø som er vindpåverka i varierande grad. Det ligg mest snø i nord- og austvendte fjellsider.\n\nDet finnast kantkornlag i snødekket i eit belte mellom 500-700 moh. Laget finst berre flekkvis, der det har samla seg nok snø tidlegare, og er for det meste verna av overliggande lag."
+   },
    "lang": "no",
    "source": {
     "provider": {
@@ -136,6 +142,58 @@
    "translations": {
     "en": {
      "highlights": "The snow is generally stable. However, it may still be possible to trigger wind slab avalanches in some north- and east-facing slopes in the alpine.",
+     "avalancheActivity": {
+      "comment": "Det er stort sett stabile tilhøve, men enkelte stader høgt til fjells kan det framleis vere mogleg å løyse ut skred i fokksnø. Fokksnøen finst hovudsakleg i nord- og austvendt terreng.\n\nSnødekket er generelt tynt, og lite snø, oppstikkande stein og skare kan gjere skiføret krevjande i lågareliggjande område."
+     },
+     "snowpackStructure": {
+      "comment": "Det er generelt eit tynt snødekke. I lågtliggande områder er det bart eller eit tynt snødekke av is og skare. Snødjupna aukar i høgda, og over ca. 300 moh er det tørr snø som er vindpåverka i varierande grad. Det ligg mest snø i nord- og austvendte fjellsider.\n\nDet finnast kantkornlag i snødekket i eit belte mellom 500-700 moh. Laget finst berre flekkvis, der det har samla seg nok snø tidlegare, og er for det meste verna av overliggande lag."
+     },
+     "regions": {
+      "NO-3013": "Indre Troms"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475857",
+   "publicationTime": "2026-12-30T14:37:05Z",
+   "validTime": {
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det kan vere lett å løyse ut skred i fokksnøflak som dannast utover dagen når vinden aukar.",
+   "regions": [
+    {
+     "regionID": "NO-3013",
+     "name": "Indre Troms"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "It can easy to trigger wind slabs that forms as the wind picks up during the day.",
      "regions": {
       "NO-3013": "Indre Troms"
      }

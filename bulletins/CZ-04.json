@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "CZ-04",
  "languages": [
   "cs"
@@ -18,26 +18,28 @@
    "regions": [
     "CZ"
    ],
-   "status": "out-of-season",
-   "languages": [],
+   "status": "ok",
+   "languages": [
+    "cs"
+   ],
    "documents": [
     {
      "language": "cs",
      "format": "hscr-json",
      "url": "https://www.horskasluzba.cz/cz/avalanche-json",
-     "status": "failed",
-     "error": "no bulletins in the document"
+     "status": "ok",
+     "bulletins": 3
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "hscr-4560",
-   "publicationTime": "2026-12-29T06:38:00Z",
+   "bulletinID": "hscr-4563",
+   "publicationTime": "2026-12-30T06:37:00Z",
    "validTime": {
-    "startTime": "2026-12-29T06:38:00Z",
-    "endTime": "2026-12-30T06:38:00Z"
+    "startTime": "2026-12-30T06:37:00Z",
+    "endTime": "2026-12-31T06:37:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -52,7 +54,7 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Na hřebenech Krkonoš leží 60 až 100 cm sněhu. Za posledních 48h napadly 10cm nového sněhu v kombinaci s JZ až SZ větrem. Sníh padal na slabou krustu, pod ní je sněhová pokrývka stále vlhká až mokrá.\nBěhen dne budou srážky sněhové s Z větrem. Na závětrných svazích (S, SV, V, JV,J), nad pásmem lesa se mohou vyskytnout laviny z navátého sněhu. V polohách pod 1000m n. m. budou srážky smíšené až dešťové, zde se mohou vyskytnout laviny z mokrého sněhu.\nUvolnění lavin je obecně možné jen při velkém dodatečném zatížení a to jen ojediněle ve velmi strmých až extrémních svazích. Možné jsou pouze malé a střední laviny.\n\nTendence lavinového nebezpečí je setrvající."
+    "comment": "Na hřebenech Krkonoš leží 60 až 100 cm sněhu. Za poslední sněžení napadlo 20cm nového sněhu v kombinaci s JZ až SZ větrem. Sníh padal na slabou krustu, pod ní je sněhová pokrývka stále vlhká až mokrá. V polohách pod 1000m n. m. byly srážky smíšené až dešťové.\nBěhen dne budou srážky nad 1400m n. m. sněhové s JZ větrem. Na závětrných svazích (S, SV, V, JV,J), zde se mohou vyskytnout laviny z navátého sněhu. V polohách pod 1400m n. m. budou srážky smíšené až dešťové, zde se mohou vyskytnout laviny z mokrého sněhu.\nUvolnění lavin je obecně možné jen při velkém dodatečném zatížení a to jen ojediněle ve velmi strmých až extrémních svazích. Možné jsou pouze malé a střední laviny.\n\nTendence lavinového nebezpečí je setrvající."
    },
    "lang": "cs",
    "source": {
@@ -63,8 +65,7 @@
    },
    "customData": {
     "RIKI": {
-     "sourceID": "cz-hs-cr",
-     "stale": true
+     "sourceID": "cz-hs-cr"
     }
    }
   }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "ES-AR-12",
  "languages": [
   "en",
@@ -53,15 +53,27 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "8f4107b3-d2d4-45c4-b5b8-204e78397495",
+   "bulletinID": "ed67f70f-9bfb-4f0c-97d5-cdfc49fb1d59",
    "lang": "es",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "ES-AR-06",
+     "name": "Collarada-Telera"
+    },
+    {
+     "regionID": "ES-AR-09",
+     "name": "Tendeñera-Cotefablo"
+    },
+    {
+     "regionID": "ES-AR-10",
+     "name": "Cabeceras del Ara - Bujaruelo"
+    },
     {
      "regionID": "ES-AR-11",
      "name": "Valle de Ordesa - Góriz"
@@ -95,19 +107,45 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "2400"
+      "upperBound": "2000"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "2400"
+      "lowerBound": "2000"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "NE",
+      "E",
+      "SE",
+      "NW",
+      "N",
+      "S",
+      "SW"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -117,7 +155,7 @@
       "N"
      ],
      "elevation": {
-      "lowerBound": "2400"
+      "lowerBound": "2300"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
@@ -135,47 +173,55 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
      "highlights": "A lo largo de la frontera con Francia, A consecuencia de la nieve reciente y el viento, progresivo aumento del peligro de aludes."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Problema de capas débiles persistentes en cotas altas.",
-    "comment": "Las placas de viento antiguas descansan encima de capas débiles en laderas umbrías por encima de los 2400 m aproximadamente. Estas pueden en algunos lugares ser desencadenadas al paso de una persona y, de manera aislada, alcanzar grandes dimensiones. Los lugares peligrosos se encuentran sobre todo en las transiciones de manto delgado a grueso, como por ejemplo en la entrada de canales y cubetas y cerca de collados y cordales."
+    "highlights": "El problema de nieve venteada reciente es la principal fuente de peligro. Problema de capas débiles persistentes en cotas altas.",
+    "comment": "La nieve reciente y la nieve venteada se depositarán encima de una costra en todas las orientaciones. El manto de nieve se volverá inestable en algunos lugares. Las nuevas acumulaciones de nieve venteada pueden desencadenarse fácilmente al paso de un solo montañero, especialmente en los márgenes. Sobre todo en canales y cubetas, y detrás de los cambios abruptos de pendiente y en las laderas inclinadas herbosas son probables avalanchas de tamaño pequeño y, localmente, mediano.\nLas placas de viento recientes y antiguas descansan encima de capas débiles en laderas umbrías por encima de los 2300 m aproximadamente. Estas pueden en algunos lugares ser desencadenadas al paso de una persona y, de manera aislada, alcanzar grandes dimensiones. Los lugares peligrosos se encuentran sobre todo en las transiciones de manto delgado a grueso, como por ejemplo en la entrada de canales y cubetas y cerca de collados y cordales."
    },
    "snowpackStructure": {
-    "comment": "El manto de nieve es continuo desde los 1200m, encontramos espesores de 30cm a 1500m, mientras que en cotas medias a 2200 los espesores aumentan hasta los 50-60cm, aunque el manto es muy irregular debido al efecto el viento. Superficialmente la nieve es muy variable, con presencia abundante de costras y esquí en general complicado.\nLa nieve reciente de los últimos episodios ha sido redistribuida por el viento fuerte de componente norte, especialmente por encima de los 2000m, formándose placas de viento en todas las orientaciones. En laderas soleadas las placas ya se han estabilizado, mientras que en laderas umbrías reposan localmente sobre superficies desfavorables, formadas por cristales facetados de baja cohesión y pueden todavía desencadenarse. Estas capas se localizan preferentemente en lugares de superficie lisa, poco rugosa y donde había manto viejo previo a las nevadas de los últimos días. Aquí los test de estabilidad continúan dando test positivos en estas capas basales viejas."
+    "comment": "Para las próximas horas se esperan acumulados hasta unos 10cm de nieve reciente en todas las cotas y acompañada de fuertes vientos del W y NW en cotas altas. Estas condiciones crearán nuevas placas de viento en sotaventos y zonas protegidas. Esta nieve reciente y venteada se depositará sobre un manto viejo encostrado cuanto más cerca de la divisoria y sobre las placas viejas que se encuentran en todas las orientaciones, especialmente por encima de los 2000m. En laderas soleadas las placas ya se han estabilizado, mientras que en laderas umbrías reposan localmente sobre superficies desfavorables, formadas por cristales facetados de baja cohesión y pueden todavía desencadenarse. Estas capas se localizan preferentemente en lugares de superficie lisa, poco rugosa y donde había manto viejo previo a las nevadas de los últimos días. Aquí los test de estabilidad continúan dando test positivos en estas capas basales viejas."
    },
    "travelAdvisory": {
-    "comment": "Evita acumulaciones recientes , especialmente cerca de crestas, cambios de pendiente y terreno inclinado.\nPresta especial atención en los cambios de manto fino a manto grueso en terrenos umbríos."
+    "comment": "Ten en cuenta que durante el día aumentará el peligro por las placas de nieve reciente.\nEs probable que se formen nuevas placas de viento, observa con atención los cambios en la condiciones.\nEvita acumulaciones recientes , especialmente cerca de crestas, cambios de pendiente y terreno inclinado.\nPresta especial atención en los cambios de manto fino a manto grueso en terrenos umbríos."
    },
    "weatherForecast": {
-    "comment": "Estado del cielo: Poco nuboso, con nubes altas, aumentando a nuboso durante la tarde de oeste a este.\nPrecipitaciones: No se esperan.\nViento: Flojo o moderado de componente oeste, intensificándose a partir de la tarde, cuando soplará fuerte en cotas altas y zonas expuestas.\nTemperatura: Mínimas con pocos cambios, y máximas en ligero o moderado descenso. Isocero variando entre 3.400 a primeras horas y 2.200 metros al final del día.\nFondo de valle (1200 m). Entre 0 ºC y 10 ºC. Viento flojo variable tendiendo a W 20 km/h.\nCotas medias (2200 m). Entre -1 ºC y 6 ºC. Viento W 20 km/h tendiendo a W 40 km/h.\nCotas altas (3000 m). Entre -7 ºC y 2 ºC. Viento SW 30 Km/h tendiendo a W 60 km/h."
+    "comment": "FENÓMENOS SIGNIFICATIVOS Rachas muy fuertes de viento, con ventiscas. Sensación térmica muy baja. Estado del cielo: Muy nuboso o cubierto. Precipitaciones: Débiles, 1 a 10 mm/24h: Cota de nieve: bajando de 1.600 a unos 800 metros, con acumulados de 1 a 8 cm/24h Viento: Moderado o fuerte del oeste y noroeste, con rachas muy fuertes en cotas altas y zonas expuestas, 80 a 90 Km/h. Temperatura: En descenso, notable de las máximas, con la isocero bajando de 2.000 a 1.200 metros y sensaciones térmicas inferiores a -10 ºC en cota 2.000 y a -20 ºC en cota 3.000 m. Fondo de valle (1200 m). Entre -1 ºC y 3 ºC. Viento W y NW 20 a 40 km/h. Cotas medias (2200 m). Entre -7 ºC y -1 ºC. Viento W y NW 50 a 70 km/h. Cotas altas (3000 m). Entre -14 ºC y -7 ºC. Viento W y NW 70 a 90 km/h."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30",
+     "mainDate": "2026-12-31",
      "bulletinPhotos": [
       {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/c09d285e-22ae-492f-9caf-170f67d97ad7.webp",
-       "copyright": "Tato Canela",
-       "date": "2026-12-26",
-       "microRegionId": "ES-AR-14",
-       "locationName": "Perdigueret"
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/e769cfac-ea7b-4cb1-bab0-dee7e10f63dd.webp",
+       "copyright": "Andrés Viadós",
+       "date": "2026-12-29",
+       "microRegionId": "ES-AR-15",
+       "locationName": "Viadós"
       },
       {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/4f2cff9a-3276-403f-a16f-bef717b81031.webp",
-       "copyright": "Irene Terán",
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/d0453b46-da99-433a-a127-46e724a3ba56.webp",
+       "copyright": "Irene y Tato",
        "date": "2026-12-29",
-       "microRegionId": "ES-AR-17"
+       "microRegionId": "ES-AR-17",
+       "locationName": "Tuca Pomero"
       },
       {
        "url": "https://static-aludes.aragon.es/media_files/ES-AR/60792444-8098-4e2d-bb16-23f066fbe3b5.webp",
        "copyright": "Tato Canela",
        "date": "2026-12-29",
        "microRegionId": "ES-AR-17"
+      },
+      {
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/edc45893-afd7-4276-8b9b-b1f473e9c262.webp",
+       "copyright": "Andrés Viadós",
+       "date": "2026-12-25",
+       "microRegionId": "ES-AR-13",
+       "locationName": "Punta Suelza"
       }
      ]
     },
@@ -195,17 +241,17 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Weakly bonded old snow at high altitude.",
-      "comment": "The old wind slabs are lying on weak layers on shady slopes above approximately 2400 m. They can in some places be released by people and reach large size in isolated cases. The avalanche prone locations are to be found in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example and adjacent to ridgelines and in pass areas."
+      "highlights": "Fresh wind slabs represent the main danger. Weakly bonded old snow at high altitude.",
+      "comment": "The new snow and wind slabs will be deposited on a crust in all aspects. The snowpack will become unstable in some places. The fresh wind slabs can be released easily by a single winter sport participant, especially at their margins. In particular in gullies and bowls, and behind abrupt changes in the terrain and on steep grassy slopes small and, in isolated cases, medium-sized avalanches are to be expected.\nThe fresh and older wind slabs are lying on weak layers on shady slopes above approximately 2300 m. They can in some places be released by people and reach large size in isolated cases. The avalanche prone locations are to be found in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example and adjacent to ridgelines and in pass areas."
      },
      "snowpackStructure": {
-      "comment": "The snowpack is continuous from 1,200 metres; snow depths of 30 cm are found at 1,500 metres, whilst at mid-altitudes up to 2,200 metres, depths increase to 50–60 cm, although the snowpack is very uneven due to the effect of the wind. On the surface, the snow is highly variable, with an abundance of crusts, making skiing generally difficult.\nThe fresh snow from recent snowfalls has been redistributed by strong northerly winds, particularly above 2,000 metres, forming wind slabs on all aspects. On sunny slopes, the slabs have already stabilised, whilst on shaded slopes they locally rest on unfavourable surfaces, formed by faceted crystals with low cohesion, and may still be triggered. These layers are found mainly in areas with a smooth, relatively unrough surface where there was an old snowpack prior to the recent snowfalls. Here, stability tests continue to yield positive results in these old basal layers."
+      "comment": "Over the next few hours, up to around 10 cm of fresh snow is expected at all altitudes, accompanied by strong westerly and north-westerly winds at higher altitudes. These conditions will create new wind slabs on leeward slopes and in sheltered areas. This fresh, wind-blown snow will settle on an old, crusted snowpack – the closer to the watershed, the more crusted it will be – and on old slabs found on all aspect slopes, particularly above 2,000 metres. On sunny slopes, the slabs have already stabilised, whilst on shaded slopes they locally rest on unfavourable surfaces, formed by faceted crystals with low cohesion, and may still be triggered. These layers are mainly found in areas with a smooth, relatively unrough surface where there was an old snowpack prior to the snowfalls of the last few days. Here, stability tests continue to yield positive results on these old basal layers."
      },
      "travelAdvisory": {
-      "comment": "Pay special attention to areas where the snowpack transitions from thin to deep on shaded slopes."
+      "comment": "Please bear in mind that the danger from fresh snow slabs will increase during the day.\nNew wind slabs are likely to form, so keep a close eye on changes in conditions.\nAvoid recent snow accumulations, particularly near ridges, changes in gradient and steep terrain.\nPay particular attention to transitions from thin to thick snow cover on shaded terrain."
      },
      "weatherForecast": {
-      "comment": "Sky conditions: Partly cloudy, with high clouds, becoming cloudy during the afternoon from west to east.\nPrecipitation: None expected.\nWind: Light to moderate westerly, strengthening from the afternoon onwards, when it will be strong at high altitudes and in exposed areas.\nTemperature: Minimum temperatures with little change, and maximum temperatures falling slightly or moderately. The isocero will vary between 3,400 metres in the early hours and 2,200 metres by the end of the day.\nValley floor (1,200 m). Between 0 ºC and 10 ºC. Light, variable wind tending towards W at 20 km/h.\nMid-altitudes (2,200 m). Between -1 ºC and 6 ºC. Wind from the west at 20 km/h, veering west at 40 km/h.\nHigh altitudes (3,000 m). Between -7 ºC and 2 ºC. Wind from the south-west at 30 km/h, veering west at 60 km/h."
+      "comment": "SIGNIFICANT WEATHER EVENTS Very strong gusts of wind, with blizzards. Very low wind chill. Sky conditions: Very cloudy or overcast. Precipitation: Light, 1 to 10 mm/24h. Snow level: falling from 1,600 to around 800 metres, with accumulations of 1 to 8 cm/24h. Wind: Moderate to strong from the west and north-west, with very strong gusts at high altitudes and in exposed areas, 80 to 90 km/h. Temperature: Falling, with a marked drop in maximum temperatures; the freezing level will drop from 2,000 to 1,200 metres, and wind chill temperatures will be below -10 ºC at 2,000 metres and below -20 ºC at 3,000 metres. Valley floor (1,200 m). Between -1 °C and 3 °C. Winds from the west and north-west at 20 to 40 km/h. Mid-altitudes (2,200 m). Between -7 °C and -1 °C. Winds from the west and north-west at 50 to 70 km/h. High altitudes (3,000 m). Between -14 °C and -7 °C. Winds from the west and north-west at 70 to 90 km/h."
      },
      "tendency": [
       {
@@ -215,17 +261,20 @@
      "regions": {
       "ES-AR-12": "Bielsa North-Marboré",
       "ES-AR-13": "Bielsa South-Gistaín",
+      "ES-AR-10": "Ara Headwaters-Bujaruelo",
       "ES-AR-11": "Ordesa Valley-Góriz",
       "ES-AR-17": "Perdiguero and Maladeta North",
+      "ES-AR-06": "Collarada-Telera",
       "ES-AR-14": "Cinqueta Headwaters-Estós",
       "ES-AR-15": "Posets",
+      "ES-AR-09": "Tendeñera-Cotefablo",
       "ES-AR-18": "Vallibierna- Llauset"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Neige ancienne fragile à haute altitude.",
-      "comment": "Les accumulations de neige soufflée anciennes reposent sur des couches fragiles sur les pentes à l'ombre au-dessus d'environ 2400 m. Elles peuvent par endroits être déclenchées par des personnes et atteindre une grande taille de manière isolée. Les endroits dangereux se situent surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, et particulièrement à l'entrée des combes et des couloirs ainsi que près des crêtes et des cols."
+      "highlights": "Neige récemment soufflée constituant le danger principal. Neige ancienne fragile à haute altitude.",
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une surface croûtée à toutes les expositions. Par endroits le manteau neigeux sera instable. Les accumulations récentes de neige soufflée peuvent être facilement déclenchées par un seul amateur de sports d'hiver, surtout à leur périphérie. Des avalanches de petite et rarement moyenne taille sont à attendre surtout dans les combes, couloirs et derrière les ruptures de terrain et sur les pentes raides herbeuses.\nLes accumulations de neige soufflée fraîches et relativement anciennes reposent sur des couches fragiles sur les pentes à l'ombre au-dessus d'environ 2300 m. Elles peuvent par endroits être déclenchées par des personnes et atteindre une grande taille de manière isolée. Les endroits dangereux se situent surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, et particulièrement à l'entrée des combes et des couloirs ainsi que près des crêtes et des cols."
      },
      "tendency": [
       {
@@ -235,10 +284,13 @@
      "regions": {
       "ES-AR-12": "Bielsa Nord - Marboré",
       "ES-AR-13": "Bielsa Sud - Gistaín",
+      "ES-AR-10": "Haut Ara et Bujaruelo",
       "ES-AR-11": "Vallée d'Ordesa - Góriz",
       "ES-AR-17": "Perdiguère et face nord de la Maladeta",
+      "ES-AR-06": "Collarada-Telera",
       "ES-AR-14": "Haut Cinqueta - Estós",
       "ES-AR-15": "Posets",
+      "ES-AR-09": "Tendeñera-Cotefablo",
       "ES-AR-18": "Vallibierna- Llauset"
      }
     }

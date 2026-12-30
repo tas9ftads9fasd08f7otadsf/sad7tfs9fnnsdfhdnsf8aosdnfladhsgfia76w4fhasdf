@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "ES-AR-03",
  "languages": [
   "en",
@@ -53,14 +53,15 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "3a4ce421-8700-42ff-8d80-1e31e079bdb7",
+   "bulletinID": "fb8088e1-32e2-4a52-840b-86e4e526d23a",
    "lang": "es",
-   "publicationTime": "2026-12-29T16:00:00Z",
+   "publicationTime": "2026-12-30T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T16:00:00Z",
-    "endTime": "2026-12-30T16:00:00Z"
+    "startTime": "2026-12-30T16:00:00Z",
+    "endTime": "2026-12-31T16:00:00Z"
    },
    "unscheduled": false,
+   "highlights": "A consecuencia de la nieve reciente y el viento fuerte son probables algunas avalanchas de placa de tamaño pequeño y, localmente, mediano.",
    "regions": [
     {
      "regionID": "ES-AR-01",
@@ -78,30 +79,43 @@
    "dangerRatings": [
     {
      "mainValue": "low",
+     "elevation": {
+      "upperBound": "1300"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "1300"
+     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "wet_snow",
+     "problemType": "wind_slab",
      "aspects": [
       "W",
+      "NE",
       "E",
       "SE",
+      "NW",
+      "N",
       "S",
       "SW"
      ],
      "elevation": {
-      "upperBound": "2200"
+      "lowerBound": "1300"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "few",
-     "avalancheSize": 1,
-     "dangerRatingValue": "low",
+     "frequency": "some",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "loose"
+       "avalancheType": "slab"
       }
      }
     }
@@ -110,36 +124,29 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-30T16:00:00Z",
-      "endTime": "2026-12-31T16:00:00Z"
+      "startTime": "2026-12-31T16:00:00Z",
+      "endTime": "2027-01-01T16:00:00Z"
      },
-     "highlights": "Con las precipitaciones, progresivo aumento del peligro de aludes de nieve seca."
+     "highlights": "Con las precipitaciones, progresivo aumento del peligro de aludes."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Con el enfriamiento la situación de aludes es generalmente favorable.",
-    "comment": "El enfriamiento nocturno será bastante bueno. La superficie del manto de nieve se volverá a helar para formar una costra portante y no se ablandará. Con el enfriamiento, el peligro de aludes de nieve húmeda disminuirá al grado 1 \"débil\". Son posibles solo de manera aislada avalanchas de deslizamiento basal y purgas de tamaño pequeño."
+    "highlights": "En las laderas con acumulaciones de nieve venteada la situación de aludes es delicada en algunos lugares.",
+    "comment": "La nieve reciente y la nieve venteada se depositarán encima de una costra en todas las orientaciones por encima de los 1300 m aproximadamente. El manto de nieve se volverá inestable en algunos lugares. Las nuevas acumulaciones de nieve venteada pueden desencadenarse fácilmente al paso de un solo montañero, especialmente en los márgenes. Sobre todo en canales y cubetas, y detrás de los cambios abruptos de pendiente y en las laderas inclinadas herbosas son probables avalanchas de tamaño pequeño y, localmente, mediano."
    },
    "snowpackStructure": {
-    "comment": "El manto de nieve es continuo desde los 1300m, encontramos espesores de 40-60cm a 1500m, mientras que en cotas altas es muy irregular debido al efecto el viento. Podemos encontrar acumulaciones de 150cm en sotaventos, aunque el espesor medio a 2000m ronda los 80cm .\nLa gran cantidad de nieve reciente de los últimos episodios ha sido redistribuida por el viento fuerte de componente norte, especialmente por encima de los 1800 m, formándose placas de viento en todas las orientaciones, que ya se encuentran en general estabilizadas.\nLas temperaturas suaves y la precipitación líquida a cota alta ha formado una costra de lluvia engelante superficial en todas las cotas y orientaciones."
+    "comment": "Para las próximas 24h esperamos nuevas nevadas que pueden acumular hasta unos 25cm cuanto más cerca de la divisoria acompañada de fuertes vientos de W y NW que redistribuirán la nieve reciente formando nuevas placas. Esta nieve nueva se depositara sobre un manto encostrado en general en todas las orientaciones y altitudes.\nEl manto de nieve es continuo desde los 1300m, con espesores de 40-60cm a 1500m, mientras que en cotas altas es muy irregular debido al efecto el viento. Podemos encontrar acumulaciones de 150cm en sotaventos y en zonas protegidas, aunque el espesor medio ronda los 80cm a 2000m.\nLas placas de viento viejas se encuentran en general estabilizadas, pero se formarán nuevas placas de viento que serán reactivas a las sobrecargas por la base desfavorable sobre la que se van a acumular."
    },
    "travelAdvisory": {
-    "comment": "Debido a la costra dura hay el peligro de resbalar y caer en muchos puntos."
+    "comment": "Ten en cuenta que durante el día aumentará el peligro por las placas de nieve reciente.\nEs probable que se formen nuevas placas de viento, observa con atención los cambios en la condiciones.\nEvita pendientes inclinadas y terreno abierto durante la nevada. La reducida visibilidad hace difícil detectar las zonas peligrosas."
    },
    "weatherForecast": {
-    "comment": "Estado del cielo: Poco nuboso, con nubes altas, aumentando a muy nuboso o cubierto a lo largo de la tarde.\nPrecipitaciones: Se esperan a últimas horas, de carácter débil en general, 1 a 3 mm. Cota de nieve: en torno a 1.800 metros, con acumulados de 1 a 2 cm.\nViento: Flojo o moderado de componente oeste, intensificándose a partir de la tarde, cuando soplará fuerte en cotas altas y zonas expuestas.\nTemperatura: Mínimas con ligeros cambios, y máximas en moderado descenso. Isocero variando entre 3.400 m a primeras horas y 2.000 al final del día.\nFondo de valle (1200 m). Entre 0 ºC y 10 ºC. Viento flojo variable tendiendo a W 20 km/h.\nCotas medias (2200 m). Entre -2 ºC y 5 ºC. Viento W 20 km/h tendiendo a W 40 km/h.\nCotas altas (3000 m). Entre -7 ºC y 2 ºC. Viento SW 30 tendiendo a W 60 km/h."
+    "comment": "FENÓMENOS SIGNIFICATIVOS: Rachas muy fuertes de viento, con ventiscas. Sensación térmica muy baja. Estado del cielo: Muy nuboso o cubierto. Precipitaciones: Débiles o localmente moderadas, 10 a 20 mm/24h. Cota de nieve: bajando de 1.600 a unos 800 metros, con acumulados de 5 a 15 cm/24h. Viento: Moderado o fuerte del oeste y noroeste, con rachas muy fuertes en cotas altas y zonas expuestas, 80 a 90 Km/h. Temperatura: En descenso, notable de las máximas, con la isocero bajando de 2.000 a 1.200 metros y sensaciones térmicas inferiores a -10 ºC en cota 2.000 y a -20 ºC en cota 3.000 m. Fondo de valle (1200 m). Entre -1 ºC y 3 ºC. Viento W y NW 20 a 40 km/h. Cotas medias (2200 m). Entre -7 ºC y -1 ºC. Viento W y NW 50 a 70 km/h. Cotas altas (3000 m). Entre -14 ºC y -7 ºC. Viento W y NW 70 a 90 km/h"
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-30",
+     "mainDate": "2026-12-31",
      "bulletinPhotos": [
-      {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/a6f96ae3-8927-4060-930f-4aa4f28b6241.webp",
-       "copyright": "Eloy Puigdefabregas",
-       "date": "2026-12-28",
-       "microRegionId": "ES-AR-02",
-       "locationName": "Bisaurin"
-      },
       {
        "url": "https://static-aludes.aragon.es/media_files/ES-AR/57d99a42-49b5-40d4-99f4-733bab04379d.webp",
        "copyright": "Eloy Puigdefabregas",
@@ -149,6 +156,13 @@
       },
       {
        "url": "https://static-aludes.aragon.es/media_files/ES-AR/bff8b721-c47a-4251-aa9a-df10a08befd6.webp",
+       "copyright": "Eloy Puigdefabregas",
+       "date": "2026-12-28",
+       "microRegionId": "ES-AR-02",
+       "locationName": "Bisaurin"
+      },
+      {
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/a6f96ae3-8927-4060-930f-4aa4f28b6241.webp",
        "copyright": "Eloy Puigdefabregas",
        "date": "2026-12-28",
        "microRegionId": "ES-AR-02",
@@ -171,22 +185,23 @@
    },
    "translations": {
     "en": {
+     "highlights": "Several small and, in isolated cases, medium-sized slab avalanches are to be expected as a consequence of new snow and strong wind.",
      "avalancheActivity": {
-      "highlights": "As the temperature drops a mostly favourable avalanche situation will prevail.",
-      "comment": "Outgoing longwave radiation during the night will be quite good. The surface of the snowpack will freeze to form a strong crust and will hardly soften at all. As the temperature drops there will be a decrease in the danger of moist avalanches to level 1 (low). Only isolated small gliding avalanches and snow slides are possible."
+      "highlights": "On wind-loaded slopes a precarious avalanche situation will be encountered in some regions.",
+      "comment": "The new snow and wind slabs will be deposited on a crust in all aspects above approximately 1300 m. The snowpack will become unstable in some places. The fresh wind slabs can be released easily by a single winter sport participant, especially at their margins. In particular in gullies and bowls, and behind abrupt changes in the terrain and on steep grassy slopes small and, in isolated cases, medium-sized avalanches are to be expected."
      },
      "snowpackStructure": {
-      "comment": "The snow cover is continuous from 1,300 m; at 1,500 m, depths of 40–60 cm are found, whilst at higher altitudes it is very patchy due to the effect of the wind. Accumulations of 150 cm can be found in leeward areas, although the average depth at 2,000 m is around 80 cm.\nThe large amount of fresh snow from recent snowfalls has been redistributed by strong northerly winds, particularly above 1,800 m, forming wind slabs on all aspects, which are now generally stabilised.\nMild temperatures and liquid precipitation at high altitudes have formed a superficial layer of freezing rain crust across all altitudes and aspects."
+      "comment": "Over the next 24 hours, we expect further snowfall which could accumulate to around 25 cm, particularly closer to the watershed, accompanied by strong westerly and north-westerly winds that will redistribute the fresh snow, forming new snow slabs. This fresh snow will settle on a generally crusted snowpack across all aspects and altitudes.\nThe snowpack is continuous from 1,300 metres, with depths of 40–60 cm at 1,500 metres, whilst at higher elevations it is very patchy due to the effect of the wind. Accumulations of 150 cm may be found in leeward areas and sheltered zones, although the average depth is around 80 cm at 2,000 metres.\nOld wind slabs are generally stable, but new wind slabs will form which will be reactive to additional loads due to the unfavourable base upon which they are set to accumulate."
      },
      "travelAdvisory": {
-      "comment": "Because of the hard crust, there is a risk of slipping and falling in many places."
+      "comment": "Please note that the danger from fresh snow drifts will increase during the day.\nNew wind drifts are likely to form, so keep a close eye on changes in conditions.\nAvoid steep slopes and open terrain whilst it is snowing. Reduced visibility makes it difficult to spot dangerous areas."
      },
      "weatherForecast": {
-      "comment": "Sky conditions: Partly cloudy, with high clouds, becoming very cloudy or overcast as the afternoon progresses.\nPrecipitation: Expected in the late afternoon, generally light, 1 to 3 mm. Snow line: around 1,800 metres, with accumulations of 1 to 2 cm.\nWind: Light to moderate westerly, intensifying from the afternoon, when it will be strong at high altitudes and in exposed areas.\nTemperature: Minimum temperatures with slight changes, and maximum temperatures falling moderately. The isocero will vary between 3,400 m in the early hours and 2,000 m by the end of the day.\nValley floor (1,200 m). Between 0 ºC and 10 ºC. Light, variable wind tending towards W at 20 km/h.\nMid-altitudes (2,200 m). Between -2 °C and 5 °C. Wind from the west at 20 km/h, veering west at 40 km/h.\nHigh altitudes (3,000 m). Between -7 °C and 2 °C. Wind from the south-west at 30 km/h, veering west at 60 km/h."
+      "comment": "SIGNIFICANT WEATHER EVENTS: Very strong gusts of wind, with snowstorms. Very low wind chill. Sky conditions: Very cloudy or overcast. Precipitation: Light or locally moderate, 10 to 20 mm/24h. Snow level: falling from 1,600 to around 800 metres, with accumulations of 5 to 15 cm/24h. Wind: Moderate to strong from the west and north-west, with very strong gusts at high altitudes and in exposed areas, 80 to 90 km/h. Temperature: Falling, with a marked drop in maximum temperatures; the freezing level will drop from 2,000 to 1,200 metres, and wind chill temperatures will be below -10 ºC at 2,000 metres and below -20 ºC at 3,000 metres. Valley floor (1,200 m). Between -1 ºC and 3 ºC. Winds from the west and north-west at 20 to 40 km/h. Mid-altitudes (2,200 m). Between -7 ºC and -1 ºC. Winds from the west and north-west at 50 to 70 km/h. High altitudes (3,000 m). Between -14 ºC and -7 ºC. Winds from the west and north-west at 70 to 90 km/h"
      },
      "tendency": [
       {
-       "highlights": "Gradual increase in danger of dry avalanches as a consequence of the precipitation."
+       "highlights": "Gradual increase in avalanche danger as a consequence of the precipitation."
       }
      ],
      "regions": {
@@ -196,13 +211,14 @@
      }
     },
     "fr": {
+     "highlights": "Plusieurs avalanches de plaque de neige de petite et rarement moyenne taille sont à attendre avec la neige fraîche et le vent fort.",
      "avalancheActivity": {
-      "highlights": "Avec le refroidissement situation avalancheuse globalement favorable.",
-      "comment": "Le rayonnement nocturne est assez bon. La surface de la neige regèle et devient porteuse et se ramollit à peine. Avec le refroidissement le danger d'avalanches humides diminue jusqu'au degré 1, \"faible\". Des avalanches de glissement et coulées seulement encore isolées de petite taille sont possibles."
+      "highlights": "Sur les versants où s'est accumulée la neige soufflée situation avalancheuse délicate dans certaines régions.",
+      "comment": "La neige fraîche et la neige soufflée se déposeront sur une surface croûtée à toutes les expositions au-dessus d'environ 1300 m. Par endroits le manteau neigeux sera instable. Les accumulations récentes de neige soufflée peuvent être facilement déclenchées par un seul amateur de sports d'hiver, surtout à leur périphérie. Des avalanches de petite et rarement moyenne taille sont à attendre surtout dans les combes, couloirs et derrière les ruptures de terrain et sur les pentes raides herbeuses."
      },
      "tendency": [
       {
-       "highlights": "Augmentation progressive du danger d'avalanches sèches avec les précipitations."
+       "highlights": "Augmentation progressive du danger d'avalanches avec les précipitations."
       }
      ],
      "regions": {

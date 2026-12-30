@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "NO-3023",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -105,14 +105,81 @@
    }
   },
   {
-   "bulletinID": "nve-475706",
-   "publicationTime": "2026-12-29T14:37:48Z",
+   "bulletinID": "nve-475794",
+   "publicationTime": "2026-12-30T14:37:05Z",
    "validTime": {
     "startTime": "2026-12-30T23:00:00Z",
     "endTime": "2026-12-31T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær forsiktig i leområder med mye fokksnø, særlig i eller nært terrengfeller. Det finnes områder med vedvarende svake lag i snødekket.",
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med mye fokksnø, særlig i eller nært terrengfeller. Det finnes områder med vedvarende svake lag i snødekket.",
+   "regions": [
+    {
+     "regionID": "NO-3023",
+     "name": "Romsdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Fokksnøen fra mandag og tirsdag har fått noen dager til stabilisering, men i høyfjellet forventes det fortsatt at flak kan påvirkes. Vær forsiktig i overgangen mellom harde og myke flak og tynt og tykt snødekke.\nKantkorn som ligger under skare høyt i snødekket kan være et problem i mange himmelretninger der det ligger fokksnø over. Det er fortsatt usikkert hvor utbredt problemet er, men det all grunn til å ta hensyn selv om snødekket gir få faretegn."
+   },
+   "snowpackStructure": {
+    "comment": "Overflata består av nysnø fra siste dagers snøfall. Snøgrensa har variert, men lokalt er det nå er snø på bakken over 100moh. Det gamle snødekket er svært tynt og stort sett smelteomdanna høyt til fjells etter flere runder med mildvær i desember, seinest 2. juledag. Man må stort sett over tregrensa for å finne såle under nysnøen, noe lavere i indre strøk.\n\nDet har vært gode forhold for utvikling av kantkorn i snødekket, og det har pågått oppbyggende omdanning under skarelag på flere nivåer i snødekket. Observasjoner fra Smørbottfjellet 25/12 og Blånebba 27/12 viser at problemet er tilstede og må tas hensyn til."
+   },
+   "weatherReview": {
+    "comment": "Det er observert naturlig utløst skred str 2-3 i kjent skredbane ved Vistalsheia onsdag."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable avalanche conditions. Caution is advised on lee slopes with substantial wind slab accumulations, especially in or near terrain traps. Persistent weak layers exist in some areas.",
+     "avalancheActivity": {
+      "comment": "Fokksnøen fra mandag og tirsdag har fått noen dager til stabilisering, men i høyfjellet forventes det fortsatt at flak kan påvirkes. Vær forsiktig i overgangen mellom harde og myke flak og tynt og tykt snødekke.\nKantkorn som ligger under skare høyt i snødekket kan være et problem i mange himmelretninger der det ligger fokksnø over. Det er fortsatt usikkert hvor utbredt problemet er, men det all grunn til å ta hensyn selv om snødekket gir få faretegn."
+     },
+     "snowpackStructure": {
+      "comment": "Overflata består av nysnø fra siste dagers snøfall. Snøgrensa har variert, men lokalt er det nå er snø på bakken over 100moh. Det gamle snødekket er svært tynt og stort sett smelteomdanna høyt til fjells etter flere runder med mildvær i desember, seinest 2. juledag. Man må stort sett over tregrensa for å finne såle under nysnøen, noe lavere i indre strøk.\n\nDet har vært gode forhold for utvikling av kantkorn i snødekket, og det har pågått oppbyggende omdanning under skarelag på flere nivåer i snødekket. Observasjoner fra Smørbottfjellet 25/12 og Blånebba 27/12 viser at problemet er tilstede og må tas hensyn til."
+     },
+     "weatherReview": {
+      "comment": "Det er observert naturlig utløst skred str 2-3 i kjent skredbane ved Vistalsheia onsdag."
+     },
+     "regions": {
+      "NO-3023": "Romsdal"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "You can trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475879",
+   "publicationTime": "2026-12-30T14:37:05Z",
+   "validTime": {
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med mye fokksnø, særlig i eller nært terrengfeller. Det finnes områder med vedvarende svake lag i snødekket.",
    "regions": [
     {
      "regionID": "NO-3023",
@@ -138,7 +205,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Be aware that there can be pockets with persistent weak layers and unstable wind slabs.",
+     "highlights": "Locally unstable avalanche conditions. Caution is advised on lee slopes with substantial wind slab accumulations, especially in or near terrain traps. Persistent weak layers exist in some areas.",
      "regions": {
       "NO-3023": "Romsdal"
      }

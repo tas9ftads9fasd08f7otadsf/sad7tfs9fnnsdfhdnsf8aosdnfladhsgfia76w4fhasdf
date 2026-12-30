@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T01:20:02Z",
+ "generatedAt": "2026-12-30T19:28:32Z",
  "region": "NO-3024",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,78 @@
    }
   },
   {
-   "bulletinID": "nve-475698",
-   "publicationTime": "2026-12-29T14:37:48Z",
+   "bulletinID": "nve-475795",
+   "publicationTime": "2026-12-30T14:37:05Z",
    "validTime": {
     "startTime": "2026-12-30T23:00:00Z",
     "endTime": "2026-12-31T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær forsiktig i terrengfeller og i bratte heng til nysnøen har stabilisert seg.",
+   "highlights": "Lokalt ustabile forhold. Vær forsiktig i leområder med nysnøflak, særlig i eller nært terrengfeller.",
+   "regions": [
+    {
+     "regionID": "NO-3024",
+     "name": "Sunnmøre"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Fokksnøen fra mandag og tirsdag har fått noen dager til stabilisering, men i høyfjellet forventes det fortsatt at flak kan påvirkes. Vær forsiktig i overgangen mellom harde og myke flak og tynt og tykt snødekke. Vær også oppmerksom på at lokalt kan vind fra sør flytte snø inn i nye heng og gi små ustabile flak. Kantkorn rundt skare i høyfjellet er observert, men det er usikkert om dette påvirker skredfaren nå."
+   },
+   "snowpackStructure": {
+    "comment": "Overflata består av nysnø fra siste dagers snøfall. Snøgrensa har variert, men noe kaldere tirsdag gjør at det nå er hvitt på bakken over 100moh. Det gamle snødekket er svært tynt og stort sett smelteomdanna høyt til fjells etter flere runder med mildvær i desember, seinest 2. juledag. Man må stort sett over tregrensa for å finne såle under nysnøen.\n\nHøyt til fjells har det tidligere vært observert vedvarende svake lag av kantkorn i snødekket. Problemet kan være tilstede i høydenivåer som har hatt kortvarig mildværsinnslag i jula. Kantkorn rundt skare ble observert på Roalden på Stranda onsdag."
+   },
+   "weatherReview": {
+    "comment": "Det er observert flere str. 2 naturlig utløste flakskred rundt Standalseidet som sannsynligvis gikk i løpet av tirsdag. Det er også rapportert om personutløst skred ved Langfjella i Sykkylven onsdag."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Locally unstable conditions. Be careful in recently formed stormslabs in lee areas that may be easy to trigger.",
+     "avalancheActivity": {
+      "comment": "Fokksnøen fra mandag og tirsdag har fått noen dager til stabilisering, men i høyfjellet forventes det fortsatt at flak kan påvirkes. Vær forsiktig i overgangen mellom harde og myke flak og tynt og tykt snødekke. Vær også oppmerksom på at lokalt kan vind fra sør flytte snø inn i nye heng og gi små ustabile flak. Kantkorn rundt skare i høyfjellet er observert, men det er usikkert om dette påvirker skredfaren nå."
+     },
+     "snowpackStructure": {
+      "comment": "Overflata består av nysnø fra siste dagers snøfall. Snøgrensa har variert, men noe kaldere tirsdag gjør at det nå er hvitt på bakken over 100moh. Det gamle snødekket er svært tynt og stort sett smelteomdanna høyt til fjells etter flere runder med mildvær i desember, seinest 2. juledag. Man må stort sett over tregrensa for å finne såle under nysnøen.\n\nHøyt til fjells har det tidligere vært observert vedvarende svake lag av kantkorn i snødekket. Problemet kan være tilstede i høydenivåer som har hatt kortvarig mildværsinnslag i jula. Kantkorn rundt skare ble observert på Roalden på Stranda onsdag."
+     },
+     "weatherReview": {
+      "comment": "Det er observert flere str. 2 naturlig utløste flakskred rundt Standalseidet som sannsynligvis gikk i løpet av tirsdag. Det er også rapportert om personutløst skred ved Langfjella i Sykkylven onsdag."
+     },
+     "regions": {
+      "NO-3024": "Sunnmøre"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475858",
+   "publicationTime": "2026-12-30T14:37:05Z",
+   "validTime": {
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i leområder med fokksnø. Flakskred er generelt vanskelig å løse ut, men vær forsiktig i overgangen mellom harde og myke flak.",
    "regions": [
     {
      "regionID": "NO-3024",
@@ -135,7 +199,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Be careful in and close to terrain traps and on steep slopes until the new snow has stabilize",
+     "highlights": "Caution is advised on lee slopes where wind slabs have formed. Avalanches are generally difficult to trigger, but particular care is needed at transitions between hard and soft wind slabs.",
      "regions": {
       "NO-3024": "Sunnmøre"
      }
