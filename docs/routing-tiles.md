@@ -143,7 +143,7 @@ Počíta ho [`workers/routing/context.py`](../workers/routing/context.py): najpr
 to, čo napísal mapovač (`SK:urban` v `maxspeed:type` a spol.), potom zástavba –
 hrana, ktorej aspoň polovica leží v `landuse=residential|commercial|retail`, je
 v obci. Číslo v archíve nie je; telefón ho berie z `regulations/<krajina>.json`
-v traffic-signs podľa vozidla. Prečo a čo ďalej: [`computed-signs.md`](computed-signs.md).
+v traffic-signs podľa vozidla. Prečo a čo ďalej: `configs:plans/maptiles/CSG-computed-signs.md`.
 Kľúč je v slovníku posledný, takže indexy starších sa nepohli.
 
 ## Poradie uzlov – už sa nepočíta
