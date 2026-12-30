@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T19:54:42Z",
+ "generatedAt": "2026-12-30T01:20:02Z",
  "region": "CA-AVCAN-9BE345FD",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-82a6de6d-ca7f-46b1-ad9d-47cbef2836dd-1fedc91c",
-   "publicationTime": "2026-12-28T23:00:00Z",
+   "bulletinID": "avcan-b5e05efc-cd0c-44d1-b577-4c8993a137a9-1fedc91c",
+   "publicationTime": "2026-12-29T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T23:00:00Z",
-    "endTime": "2026-12-29T23:00:00Z"
+    "startTime": "2026-12-29T23:00:00Z",
+    "endTime": "2026-12-30T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Expect wind slabs to be most reactive where they overlie buried surface hoar and on lee aspects loaded by strong to extreme southerly winds.",
+   "highlights": "Buried surface hoar is the main concern, especially where it sits beneath wind slabs on lee slopes.",
    "regions": [
     {
      "regionID": "CA-AVCAN-2823816A",
@@ -103,20 +103,22 @@
       "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 2,
      "comment": "20-40 cm of recent snow has been redistributed by strong to extreme south winds. They will be particularly touchy if they overlie a recently buried layer of surface hoar.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
-       "likelihood": "veryLikely_likely",
+       "likelihood": "likely_possible",
        "size": {
         "min": "1.0",
-        "max": "2.5"
+        "max": "2.0"
        },
        "elevations": [
         "tln",
-        "alp",
-        "btl"
+        "alp"
        ]
       }
      }
@@ -133,21 +135,19 @@
       "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 3,
-     "comment": "Two persistent weak layers of surface hoar or facets and a crust are buried 50 to 90 cm in sheltered areas. They have the potential to cause large avalanches if triggered.",
+     "avalancheSize": 2,
+     "comment": "A touchy layer of surface hoar is 25-40 cm underneath the surface. This is the main concern.\nHowever, if triggered, it has the potential to step down to two other persistent weak layers of surface hoar or facets and a crust, buried 60 and 90 cm,",
      "customData": {
       "AVCAN": {
        "name": "Persistent Slab",
-       "likelihood": "possible_unlikely",
+       "likelihood": "veryLikely_likely",
        "size": {
-        "min": "1.5",
-        "max": "3.0"
+        "min": "1.0",
+        "max": "2.5"
        },
        "elevations": [
         "tln",
+        "btl",
         "alp"
        ]
       }
@@ -155,16 +155,16 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Multiple natural slab avalanches have been reported up to size 1.5 over the last few days. We suspect the failures are occurring on the surface hoar buried on Dec 21st."
+    "comment": "Multiple natural and rider triggered slab avalanches have been reported up to size 2 over the last few days. We suspect the failures are occurring on the on Dec 21st surface hoar.\nMultiple reports of easy failures in snowpack tests on the surface hoar further support the activity. Check out the NW Field Team's MIN from Seaton on Dec 28th."
    },
    "snowpackStructure": {
-    "comment": "20-40 cm of recent snow with strong southeast wind has formed fresh wind slabs on lee aspects.\nIn sheltered terrain, this potentially overlays a layer of surface hoar buried on Dec 21st, increasing the likelihood of wind slab reactivity.\nTwo persistent weak layers of surface hoar or facets remain buried around 50–90 cm deep, with the lower layer potentially resting on a crust. Both layers appear to be trending dormant, but carry the potential to produce very large avalanches if triggered. Treeline snowpack depths range from 90 to 175 cm."
+    "comment": "20-40 cm of recent snow with strong southeast wind has formed fresh wind slabs on lee aspects.\nIn sheltered terrain at treeline and below, this potentially overlays a layer of surface hoar buried on Dec 21st, increasing the likelihood of wind slab reactivity.\nTwo persistent weak layers of surface hoar or facets remain buried around 50–90 cm deep, with the lower layer potentially resting on a crust. Both layers appear to be trending dormant, but carry the potential to produce very large avalanches if triggered. Treeline snowpack depths range from 90 to 175 cm."
    },
    "travelAdvisory": {
-    "comment": "Avoid freshly wind-loaded terrain features.\nStart with conservative terrain and watch for signs of instability.\nSurface hoar distribution is highly variable. Avoid generalizing your observations."
+    "comment": "Surface hoar distribution is highly variable. Avoid generalizing your observations.\nStart with conservative terrain and watch for signs of instability.\nAvoid freshly wind-loaded terrain features.\nBe aware of the potential for remote triggering and large avalanches due to buried surface hoar."
    },
    "weatherForecast": {
-    "comment": "Monday Night\nMostly cloudy with 1 to 2 cm of snow. 30 km/h south ridgetop wind. Treeline temperature -4 °C.\nTuesday\nMix of sun and clouds. 30 km/h southeast ridgetop wind. Treeline temperature -5 °C.\nWednesday\nMostly cloudy with 4 to 10 cm of snow. 40 km/h southeast ridgetop wind. Treeline temperature -4 °C.\nThursday\nPartly cloudy with 2 to 10 cm of snow. 30 km/h east ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Tuesday Night\nMostly cloudy with 2 to 3 cm of snow. 60 km/h southeast ridgetop wind. Treeline temperature -7 °C.\nWednesday\nCloudy with 1 to 2 cm of snow. 50 km/h southeast ridgetop wind. Treeline temperature -5 °C.\nThursday\nPartly cloudy with 0 to 1 cm of snow. 30 km/h southeast ridgetop wind. Treeline temperature -7 °C.\nFriday\nMostly cloudy with 1 cm of snow. 30 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -176,12 +176,12 @@
      "confidence": "moderate",
      "confidenceStatements": [
       "We are uncertain due to the variability of wind effect on the snowpack.",
-      "We are uncertain due to a limited number of field observations.",
-      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
+      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger.",
+      "We are uncertain about alpine conditions due to limited field observations."
      ],
      "owner": "avalanche-canada",
      "title": "Kispiox-Microwave-Sinclair-Ningunsaw-North Bulkley-South Bulkley-Telkwa",
-     "forecast": "https://avalanche.ca/forecasts/82a6de6d-ca7f-46b1-ad9d-47cbef2836dd_1fedc91cf84423e14f506201e8134c85e89fe8b795798e20881e70318800ce13"
+     "forecast": "https://avalanche.ca/forecasts/b5e05efc-cd0c-44d1-b577-4c8993a137a9_1fedc91cf84423e14f506201e8134c85e89fe8b795798e20881e70318800ce13"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -196,18 +196,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Il faut s'attendre à ce que les plaques de vent soient particulièrement instables là où elles recouvrent du givre de surface enfoui, ainsi que sur les versants sous le vent soumis à des vents du sud forts à extrêmes.",
+     "highlights": "Le givre de surface enfoui constitue le principal sujet de préoccupation, en particulier lorsqu'il se trouve sous des plaques de neige soufflée sur les versants sous le vent.",
      "avalancheActivity": {
-      "comment": "Plusieurs avalanches de plaques naturelles, dont certaines atteignant un indice de 1,5, ont été signalées ces derniers jours. Nous pensons que ces ruptures se produisent au niveau du givre de surface enseveli le 21 décembre."
+      "comment": "Plusieurs avalanches de plaque, déclenchées naturellement ou par des skieurs, ont été signalées ces derniers jours, certaines atteignant la classe 2. Nous pensons que ces ruptures se produisent sur le givre de surface formé le 21 décembre.\nDe nombreux rapports faisant état de ruptures faciles lors des tests du manteau neigeux sur le givre de surface viennent corroborer cette activité. Consultez le rapport MIN de l'équipe de terrain NW établi à Seaton le 28 décembre."
      },
      "snowpackStructure": {
-      "comment": "20 à 40 cm de neige fraîche, combinés à un vent fort soufflant du sud-est, ont formé des plaques de vent récentes sur les versants sous le vent.\nDans les zones abritées, cette neige vient potentiellement se superposer à une couche de givre de surface ensevelie le 21 décembre, ce qui augmente le risque de réactivité des plaques de vent.\nDeux couches fragiles persistantes de givre de surface ou de facettes restent enfouies à une profondeur comprise entre 50 et 90 cm, la couche inférieure reposant potentiellement sur une croûte. Ces deux couches semblent actuellement inactives, mais pourraient provoquer de très grandes avalanches si elles étaient déclenchées. L'épaisseur du manteau neigeux à la limite forestière varie entre 90 et 175 cm."
+      "comment": "20 à 40 cm de neige fraîche, combinés à un vent fort de sud-est, ont formé des plaques de vent récentes sur les versants sous le vent.\nDans les zones abritées à la limite forestière et en dessous, cette couche vient potentiellement se superposer à une couche de givre de surface ensevelie le 21 décembre, ce qui augmente le risque de réactivité des plaques de vent.\nDeux couches fragiles persistantes de givre de surface ou de facettes restent enfouies à une profondeur d’environ 50 à 90 cm, la couche inférieure reposant potentiellement sur une croûte. Ces deux couches semblent actuellement inactives, mais pourraient provoquer de très grandes avalanches si elles étaient déclenchées. L’épaisseur du manteau neigeux à la limite forestière varie entre 90 et 175 cm."
      },
      "travelAdvisory": {
-      "comment": "Évitez les reliefs de terrain récemment chargés par le vent.\nDébutez en terrain sûr et soyez attentif aux signes d'instabilité.\nLa répartition spatiale du givre de surface est très variable. Évitez de généraliser vos observations."
+      "comment": "La répartition spatiale du givre de surface est très variable. Évitez de généraliser vos observations.\nDébutez en terrain sûr et soyez attentif aux signes d'instabilité.\nÉvitez les reliefs de terrain récemment chargés par le vent.\nSoyez conscient de la possibilité de déclenchement à distance et d'avalanches de grande taille en raison du givre de suface enfoui."
      },
      "weatherForecast": {
-      "comment": "Lundi soir\nCiel principalement nuageux avec 1 à 2 cm de neige. Vent de sud soufflant à 30 km/h au sommet de la crête. Température à la limite forestière : -4 °C.\nMardi\nTemps partiellement ensoleillé. Vent de sud-est soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nMercredi\nCiel principalement couvert avec 4 à 10 cm de neige. Vent de sud-est soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -4 °C.\nJeudi\nCiel partiellement nuageux avec 2 à 10 cm de neige. Vent de 30 km/h soufflant de l'est au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mardi soir\nCiel principalement nuageux avec 2 à 3 cm de neige. Vent de sud-est soufflant à 60 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\nMercredi\nCiel couvert avec 1 à 2 cm de neige. Vent de sud-est soufflant à 50 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nJeudi\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent de sud-est de 30 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nVendredi\nCiel principalement nuageux avec 1 cm de neige. Vent de sud-ouest soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-9BE345FD": "Kispiox",
@@ -222,7 +222,7 @@
        "comment": "20 à 40 cm de neige fraîche ont été déplacés par des vents du sud forts à extrêmes. Ces accumulations seront particulièrement instables si elles recouvrent une couche de givre de surface récemment enfouie."
       },
       {
-       "comment": "Deux couches fragiles persistantes, composées de givre de surface ou de facettes, ainsi qu'une croûte, sont enfouies à une profondeur de 50 à 90 cm dans les zones abritées. Si elles venaient à se déclencher, elles pourraient provoquer de grandes avalanches."
+       "comment": "Une couche fragile de givre de surface se trouve à une profondeur de 25 à 40 cm sous la surface. C'est là le principal sujet de préoccupation.\nToutefois, si elle venait à se déclencher, elle pourrait se propager vers deux autres couches fragiles persistantes de givre de surface ou de facettes et une croûte, enfouies à 60 et 90 cm,"
       }
      ]
     }

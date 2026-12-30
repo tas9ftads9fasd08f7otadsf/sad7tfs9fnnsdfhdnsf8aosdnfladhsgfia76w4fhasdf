@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-29T19:54:42Z",
+ "generatedAt": "2026-12-30T01:20:02Z",
  "region": "CA-AVCAN-C0FF544D",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-0d739ad5-a9d1-481c-95fc-ff5c03bfdf0e-b2a14eb4",
-   "publicationTime": "2026-12-28T23:00:00Z",
+   "bulletinID": "avcan-692c2300-4d2a-49f0-a740-9962da005d1d-b2a14eb4",
+   "publicationTime": "2026-12-29T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-28T23:00:00Z",
-    "endTime": "2026-12-29T23:00:00Z"
+    "startTime": "2026-12-29T23:00:00Z",
+    "endTime": "2026-12-30T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Ridge-top winds have been forming fresh slabs in exposed areas today.\nThe persistent layers may be getting buried deeper, but continue to exercise diligence with conservative decision-making in this tricky snowpack.",
+   "highlights": "Lots of people, lots of tracks, keep your eyes open and watch your backs!\nNew surface wind slabs are rider-triggerable.\nThe deep, persistent weakness at the bottom of the snowpack is widespread at Alpine and Treeline elevations. Avalanches failing on this layer are large and will travel to valley-bottom.",
    "regions": [
     {
      "regionID": "CA-AVCAN-C0FF544D",
@@ -67,7 +67,7 @@
      }
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -90,18 +90,18 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Wind and new snow have created fresh slabs near ridge-crests. If triggered, these slab avalanches have the potential to step down to the persistent weak layers, especially on smooth open slopes.",
+     "comment": "Wind and warm temps have created fresh slabs in open Treeline and Alpine features. These slabs were reactive in snowpack tests in the moderate range.\nIf triggered, these slabs have the potential to step down to the persistent weak layers, especially on smooth open slopes.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
-       "likelihood": "likely",
+       "likelihood": "likely_possible",
        "size": {
         "min": "1.0",
         "max": "2.5"
        },
        "elevations": [
-        "alp",
-        "tln"
+        "tln",
+        "alp"
        ]
       }
      }
@@ -132,8 +132,8 @@
         "max": "4.0"
        },
        "elevations": [
-        "alp",
-        "tln"
+        "tln",
+        "alp"
        ]
       }
      }
@@ -161,36 +161,40 @@
         "max": "3.5"
        },
        "elevations": [
+        "alp",
         "btl",
-        "tln",
-        "alp"
+        "tln"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "A few large wind-triggered natural avalanches have occurred in the highway corridor the past 2 days, from steep, north-facing terrain.\nA natural avalanche cycle was observed on Christmas Day. These avalanches were slab avalanches size 2-3. Some paths are still holding back though, notably the Frequent Flyer path up the Connaught Creek drainage.\nOn Thursday, avalanche control at the west end of the park produced results up to size 4, failing on the deep persistent layers."
+    "comment": "Sunshine on Monday triggered a few avalanches in the alpine. A sz 3 off Grizzly Mtn was likely triggered by solar input.\nWind transport of low density, surface snow also triggered a sz 2.5 windslab in the Bruins Ridge vicinity.\nSome paths are still holding back though, notably the Frequent Flyer path up the Connaught Creek drainage. This has a similar start zone to the 2 aforementioned avalanches above."
    },
    "snowpackStructure": {
-    "comment": "Moderate SE'ly winds are redistributing the light fluffy surface snow into a wind slab in lee features.\nThe Dec 6th surface hoar (up to 10mm) is now down 100-150cm.\nThe mid-pack is generally settled, but a combo of weak facets & surface hoar at the snowpack's base remain reactive. Large avalanches have been failing in this layer recently."
+    "comment": "Moderate winds are redistributing the low density surface snow into a wind slab in lee features at Treeline and above.\nThe Dec 6th surface hoar (up to 10mm) is now down 100-150cm.\nThe mid-pack is generally settled, but a combo of weak facets & surface hoar at the snowpack's base remain reactive. Large avalanches have been failing in this layer recently."
    },
    "travelAdvisory": {
     "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nBe mindful that deep instabilities are still present in the snowpack."
    },
    "weatherForecast": {
-    "comment": "High pressure from the south will deflect moisture from Pacific storms. Expect rising freezing levels and gusty winds\nTonight: Cloudy, no precip. Alp low -5°C. Light ridge wind gusting to 50km/h. Freezing level (FZL) 900m\nTues: Mixed skies. Alp high -3°C. Winds light gusting to 55km/h. FZL 1500m\nWed: Mixed skies. Alp high -4°C. Winds light gusting to 35km/h. FZL 1400m\nThurs: Isolated flurries. High -4°C. FZL 1100m\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Benign weather: Flurries, light winds, and freezing levels (FZL) remaining near valley bottom.\nTonight: Cloudy. Alp low -5°C. Light ridge wind gusting to 50km/h. FZL at valley bottom.\nWed: Mixed skies, flurries, 4cm. Alp high -4°C. Winds light gusting to 40km/h. FZL 1400m\nThurs: Flurries, 5-10cm. High -5°C. Light SW winds, gusting 50km/h. FZL 1000m\nFri: Mixed skies. Alp high -9°C. Ridge wind S 10-30km/h. FZL 700m\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
       "alpine": "considerable",
-      "treeline": "considerable",
+      "treeline": "moderate",
       "below_treeline": "moderate"
      },
+     "confidence": "moderate",
+     "confidenceStatements": [
+      "We are confident that there are deep persistent slabs in the snowpack, but uncertain about how likely they are to trigger."
+     ],
      "owner": "parks-glacier",
      "title": "Glacier",
-     "forecast": "https://avalanche.ca/forecasts/0d739ad5-a9d1-481c-95fc-ff5c03bfdf0e_b2a14eb464567902bcdf5b0cf1efe870416fee4de1d80d5b1f6d9cbc1b3bd73a"
+     "forecast": "https://avalanche.ca/forecasts/692c2300-4d2a-49f0-a740-9962da005d1d_b2a14eb464567902bcdf5b0cf1efe870416fee4de1d80d5b1f6d9cbc1b3bd73a"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -204,28 +208,28 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Aujourd'hui, les vents soufflant au sommet des crêtes ont formé de nouvelles plaques de neige dans les zones exposées.\nLes couches persistantes sont peut-être en train d'être enfouies plus profondément, mais continuez à faire preuve de vigilance et à prendre des décisions prudentes face à ce manteau neigeux délicat.",
+     "highlights": "Il y a beaucoup de monde, beaucoup de pistes : gardez les yeux ouverts et faites attention à vous !\nDe nouvelles plaques de neige de surface peuvent être déclenchées par les skieurs.\nLa faiblesse profonde et persistante à la base du manteau neigeux est généralisée aux altitudes alpines et à la limite forestière. Les avalanches se déclenchant sur cette couche sont de grande ampleur et atteindront le fond de la vallée.",
      "avalancheActivity": {
-      "comment": "Au cours des deux derniers jours, plusieurs grosses avalanches naturelles déclenchées par le vent se sont produites dans le corridor routier, à partir de pentes raides exposées au nord.\nUn cycle d’avalanches naturelles a été observé le jour de Noël. Il s’agissait d’avalanches de plaque de taille 2 à 3. Certains couloirs résistent toutefois encore, notamment le couloir « Frequent Flyer » qui remonte le bassin versant de Connaught Creek.\nJeudi, les opérations de contrôle des avalanches menées à l'extrémité ouest du parc ont donné lieu à des avalanches pouvant atteindre la taille 4, se déclenchant sur les couches profondes et persistantes."
+      "comment": "Lundi, l'ensoleillement a provoqué quelques avalanches en haute montagne. Une avalanche de niveau SZ 3 sur le mont Grizzly a probablement été déclenchée par le rayonnement solaire.\nLe transport par le vent de neige de surface à faible densité a également déclenché une plaque de vent de niveau de danger 2,5 aux abords de Bruins Ridge.\nCertains couloirs tiennent toutefois encore, notamment le couloir « Frequent Flyer » qui remonte le bassin versant de Connaught Creek. Celui-ci présente une zone de départ similaire à celle des deux avalanches mentionnées ci-dessus."
      },
      "snowpackStructure": {
-      "comment": "Des vents modérés de secteur SE redistribuent la neige de surface, légère et poudreuse, pour former une plaque de vent dans les zones sous le vent.\nLe givre de surface du 6 décembre (jusqu’à 10 mm) s’est désormais enfoncé de 100 à 150 cm.\nLa partie médiane du manteau neigeux est globalement stabilisée, mais une combinaison de facettes fragiles et de givre de surface à la base du manteau reste réactive. De grandes avalanches se sont récemment déclenchées dans cette couche."
+      "comment": "Des vents modérés redistribuent la neige de surface, de faible densité, pour former une plaque de vent dans les zones sous le vent à la limite forestière et au-dessus.\nLe givre de surface du 6 décembre (jusqu'à 10 mm) s'est désormais enfoncé de 100 à 150 cm.\nLa partie médiane du manteau neigeux est globalement stabilisée, mais une combinaison de facettes fragiles et de givre de surface à la base du manteau reste réactive. De grandes avalanches se sont récemment déclenchées dans cette couche."
      },
      "travelAdvisory": {
       "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux."
      },
      "weatherForecast": {
-      "comment": "Une zone de haute pression venant du sud détournera l'humidité des tempêtes du Pacifique. On prévoit une élévation de la limite de gel et des rafales de vent\nCette nuit: Ciel couvert, pas de précipitations. Température minimale en altitude : -5 °C. Vent léger soufflant de la crête avec des rafales pouvant atteindre 50 km/h. Niveau de gel (FZL) : 900 m\nMardi : Ciel variable. Température maximale dans les Alpes : -3 °C. Vents légers avec des rafales pouvant atteindre 55 km/h. Niveau de gel (FZL) : 1 500 m\nMercredi: Ciel variable. Température maximale dans les Alpes : -4 °C. Vents légers avec des rafales pouvant atteindre 35 km/h. Niveau de gel : 1 400 m\nJeudi : Chutes de neige isolées. Température maximale de -4 °C. Niveau de gel (FZL) à 1 100 m\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Conditions météorologiques clémentes : averses de neige, vents faibles et niveau de gel (FZL) se maintenant près du fond de la vallée.\nCe soir: Ciel couvert. Température minimale en altitude : -5 °C. Vent léger de crête avec des rafales pouvant atteindre 50 km/h. FZL au fond de la vallée.\nMercredi: Ciel variable, averses de neige, 4 cm. Température maximale en altitude : -4 °C. Vents légers avec des rafales pouvant atteindre 40 km/h. FZL à 1 400 m\nJeudi : averses de neige, 5 à 10 cm. Température maximale de -5 °C. Vents légers du sud-ouest, avec des rafales à 50 km/h. FZL à 1 000 m\nVendredi : Ciel variable. Température maximale en altitude : -9 °C. Vent de crête du sud de 10 à 30 km/h. FZL : 700 m\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-C0FF544D": "Glacier"
      },
      "avalancheProblems": [
       {
-       "comment": "Le vent et la neige fraîche ont formé des plaques de neige près des crêtes. Si elles se déclenchent, ces avalanches de plaques risquent de se propager jusqu’aux couches fragiles persistantes, en particulier sur les pentes lisses et dégagées."
+       "comment": "Le vent et les températures élevées ont donné naissance à des plaques de neige fraîches dans les zones ouvertes de la limite forestière et en altitude. Lors des tests effectués sur le manteau neigeux, ces plaques se sont révélées réactives, avec un niveau de réactivité modéré.\nSi elles sont déclenchées, ces plaques risquent de se propager jusqu'aux couches fragiles persistantes, en particulier sur les pentes ouvertes et lisses."
       },
       {
-       "comment": "Des facettes cristallines constituent la base de notre manteau neigeux et ont constitué le maillon faible des grandes avalanches de la semaine dernière. Ces facettes peuvent être déclenchées par l'action humaine dans les zones où la couche de neige est mince, ou par la plaque de tempête ou d'autres problèmes liés à la couche de transition (PWL). Ce problème n'est pas près de disparaître."
+       "comment": "Des facettes cristallines constituent la base de notre manteau neigeux et ont constitué le maillon faible des grandes avalanches de la semaine dernière. Ces facettes peuvent être déclenchées par l'action humaine dans les zones où la couche est mince, ou par la plaque de tempête ou d'autres problèmes liés à la couche de transition (PWL). Ce problème n'est pas près de disparaître."
       },
       {
        "comment": "Une couche de neige fraîche de 100 à 150 cm recouvre une couche fragile enfouie de givre de surface. Cette couche gagne lentement en résistance, mais peut encore être déclenchée par un skieur ou un snowboardeur sur des pentes ouvertes et convexes."
