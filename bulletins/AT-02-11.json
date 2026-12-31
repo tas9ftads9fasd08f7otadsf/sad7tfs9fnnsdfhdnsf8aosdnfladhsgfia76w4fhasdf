@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "AT-02-11",
  "languages": [
   "ca",
@@ -98,12 +98,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "bdeabf12-a5c3-45de-b0b7-612718816884",
+   "bulletinID": "459f6c9e-19ac-4df3-9162-4290dd92cb90",
    "lang": "de",
-   "publicationTime": "2026-12-30T16:00:00Z",
+   "publicationTime": "2026-12-31T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T16:00:00Z",
-    "endTime": "2026-12-31T16:00:00Z"
+    "startTime": "2026-12-31T16:00:00Z",
+    "endTime": "2027-01-01T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -128,54 +128,19 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "1900"
      },
-     "validTimePeriod": "earlier"
+     "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "1900"
      },
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "2000"
-     },
-     "validTimePeriod": "later"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "NE",
-      "N",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "earlier",
-     "snowpackStability": "fair",
-     "frequency": "few",
-     "avalancheSize": 2,
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -186,9 +151,9 @@
       "NW"
      ],
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "1900"
      },
-     "validTimePeriod": "later",
+     "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
      "avalancheSize": 2,
@@ -204,22 +169,22 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-31T16:00:00Z",
-      "endTime": "2027-01-01T16:00:00Z"
+      "startTime": "2027-01-01T16:00:00Z",
+      "endTime": "2027-01-02T16:00:00Z"
      },
-     "highlights": "Mit dem starken Wind steigt die Lawinengefahr innerhalb der Gefahrenstufe an."
+     "highlights": "Anstieg der Lawinengefahr mit dem teils stürmischen Südwind."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Anstieg der Lawinengefahr mit Neuschnee und starkem Wind.",
-    "comment": "Lawinen können in oberflächennahen Schichten ausgelöst werden. Sie können vereinzelt in bodennahe Schichten der Schneedecke durchreißen und mittlere Größe erreichen. Schon einzelne Wintersportler können Lawinen auslösen. Mit dem Neuschnee nehmen Anzahl und Größe der Gefahrenstellen zu."
+    "highlights": "Vorsicht vor allem in schattseitigen Einzugsgebieten oberhalb von rund 1900 m.",
+    "comment": "Lawinen können in oberflächennahen Schichten ausgelöst werden. Sie können auch in bodennahe Schichten der Schneedecke durchreißen und mittlere Größe erreichen. Schon einzelne Wintersportler können Lawinen auslösen. Vorsicht vor allem in Rinnen, Mulden und hinter Geländekanten oberhalb von rund 1900 m an Schattenhängen. Mit dem Neuschnee nehmen Anzahl und Größe der Gefahrenstellen zu."
    },
    "snowpackStructure": {
-    "comment": "Es fallen oberhalb von rund 1800 m 10 bis 15 cm Schnee, begleitet von starkem Südwind. Neu- und Triebschnee werden vor allem an West-, Nord- und Osthängen oberhalb von rund 2000 m auf eine ungünstige Altschneeoberfläche abgelagert. Unter den alten Triebschneeansammlungen enthält die Altschneedecke in Bodennähe weiche Schichten aus Becherkristallen."
+    "comment": "Es fielen oberhalb von rund 1800 m 10 bis 15 cm Schnee, begleitet von starkem Südwind. Es fallen weitere 5 bis 10 cm Schnee, lokal auch mehr. Neu- und Triebschnee werden vor allem an West-, Nord- und Osthängen oberhalb von rund 1900 m auf eine ungünstige Altschneeoberfläche abgelagert. Unter den alten Triebschneeansammlungen enthält die Altschneedecke in Bodennähe weiche Schichten aus Becherkristallen."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-31"
+     "mainDate": "2027-01-01"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -240,15 +205,15 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "A conseqüència de la neu recent i el vent fort, augment del perill d'allaus.",
-      "comment": "Les allaus poden desprendre's per les capes superficials del mantell. Aquestes poden, de manera aïllada, desprendre's per les capes basals del mantell i atènyer mides mitjanes. Fins i tot un únic practicant d'esports d'hivern pot desencadenar allaus. Amb la neu recent, el nombre i l'extensió dels indrets perillosos augmentarà."
+      "highlights": "Precaució sobretot en zones de sortida obagues per sobre dels 1900 m aproximadament.",
+      "comment": "Les allaus poden desprendre's per les capes superficials del mantell. Aquestes poden, també, desprendre's per les capes basals del mantell i atènyer mides mitjanes. Fins i tot un únic practicant d'esports d'hivern pot desencadenar allaus. Precaució sobretot en cubetes, canals i darrere de canvis abruptes de pendent per sobre dels 1900 m aproximadament en vessants obacs. Amb la neu recent, el nombre i l'extensió dels indrets perillosos augmentarà."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da fort el vent del sud. La neu recent i les plaques de vent es dipositaran a sobre d'una superfície desfavorable del mantell de neu vella sobretot en vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sota antigues acumulacions de neu ventada."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve, accompagnato da fort el vent del sud. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. La neu recent i les plaques de vent es dipositaran a sobre d'una superfície desfavorable del mantell de neu vella sobretot en vessants orientats a oest, nord i est per sobre dels 1900 m aproximadament. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sota antigues acumulacions de neu ventada."
      },
      "tendency": [
       {
-       "highlights": "Amb el vent de forta intensitat, el perill d'allaus augmentarà sense pujar de grau."
+       "highlights": "Amb el vent del sud amb ratxes molt fortes, augment del perill d'allaus."
       }
      ],
      "regions": {
@@ -260,15 +225,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind.",
-      "comment": "Avalanches can be released in near-surface layers. They can in isolated cases penetrate near-ground layers of the snowpack and reach medium size. Even single winter sport participants can release avalanches. As a consequence of the new snow the prevalence and size of the avalanche prone locations will increase."
+      "highlights": "Caution is to be exercised in particular in shady starting zones above approximately 1900 m.",
+      "comment": "Avalanches can be released in near-surface layers. They can also penetrate near-ground layers of the snowpack and reach medium size. Even single winter sport participants can release avalanches. Caution is to be exercised in particular in gullies and bowls, and behind abrupt changes in the terrain above approximately 1900 m on shady slopes. As a consequence of the new snow the prevalence and size of the avalanche prone locations will increase."
      },
      "snowpackStructure": {
-      "comment": "Above approximately 1800 m, 10 to 15 cm of snow will fall, accompanied by strong southerly winds. The new snow and wind slabs will be deposited on the unfavourable surface of an old snowpack in particular on west, north and east facing slopes above approximately 2000 m. Under the old wind slabs the snowpack is characterised close to the ground by soft layers consisting of depth hoar."
+      "comment": "Above approximately 1800 m, 10 to 15 cm of snow has fallen, accompanied by strong southerly winds. A further 5 to 10 cm of snow will fall, and locally even larger amounts. The new snow and wind slabs will be deposited on the unfavourable surface of an old snowpack in particular on west, north and east facing slopes above approximately 1900 m. Under the old wind slabs the snowpack is characterised close to the ground by soft layers consisting of depth hoar."
      },
      "tendency": [
       {
-       "highlights": "As a consequence of the strong wind there will be an increase in the avalanche danger within the current danger level."
+       "highlights": "Increase in avalanche danger as a consequence of the sometimes storm force southerly wind."
       }
      ],
      "regions": {
@@ -280,15 +245,15 @@
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes.",
-      "comment": "Los aludes pueden desprenderse por las capas superficiales del manto. Estos pueden, de manera aislada, desprenderse por las capas basales del manto y alcanzar tamaños medianos. Incluso un solo practicante de deportes de invierno puede desencadenar aludes. Con la nieve reciente, el número y la extensión de los lugares peligrosos aumentará."
+      "highlights": "Precaución sobre todo en zonas de salida umbrías por encima de los 1900 m aproximadamente.",
+      "comment": "Los aludes pueden desprenderse por las capas superficiales del manto. Estos pueden, también, desprenderse por las capas basales del manto y alcanzar tamaños medianos. Incluso un solo practicante de deportes de invierno puede desencadenar aludes. Precaución sobre todo en las cubetas, canales y detrás de los cambios abruptos de pendiente por encima de los 1900 m aproximadamente en las laderas umbrías. Con la nieve reciente, el número y la extensión de los lugares peligrosos aumentará."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da fuerte del sud. La nieve reciente y la nieve venteada se depositarán encima de una superficie desfavorable del manto de nieve antigua sobre todo en laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità debajo antiguas acumulaciones de nieve venteada."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve, accompagnato da fuerte del sud. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. La nieve reciente y la nieve venteada se depositarán encima de una superficie desfavorable del manto de nieve antigua sobre todo en laderas orientadas a oeste, norte y este por encima de los 1900 m aproximadamente. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità debajo antiguas acumulaciones de nieve venteada."
      },
      "tendency": [
       {
-       "highlights": "Con el viento de fuerte intensidad, el peligro de aludes aumentará sin subir de grado."
+       "highlights": "Con el viento del sur con rachas muy fuertes, aumento del peligro de aludes."
       }
      ],
      "regions": {
@@ -300,15 +265,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche et le vent fort.",
-      "comment": "Des avalanches peuvent être déclenchées dans les couches proches de la surface. Elles peuvent de manière isolée se déclencher dans les couches du manteau neigeux proches du sol et atteindre une taille moyenne. Des amateurs de sports d'hiver même seuls peuvent déclencher des avalanches. Avec la neige fraîche le nombre et l'étendue des endroits dangereux augmentent."
+      "highlights": "Prudence surtout dans les zones de départ à l'ombre au-dessus d'environ 1900 m.",
+      "comment": "Des avalanches peuvent être déclenchées dans les couches proches de la surface. Elles peuvent aussi se déclencher dans les couches du manteau neigeux proches du sol et atteindre une taille moyenne. Des amateurs de sports d'hiver même seuls peuvent déclencher des avalanches. Prudence surtout dans les combes, couloirs et derrière les ruptures de terrain au-dessus d'environ 1900 m sur les pentes à l'ombre. Avec la neige fraîche le nombre et l'étendue des endroits dangereux augmentent."
      },
      "snowpackStructure": {
-      "comment": "Il tombera entre 10 et 15 cm de neige au-dessus d'environ 1800 m, sous l'effet d'un vent de sud fort. La neige fraîche et la neige soufflée se déposeront sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Sous les accumulations de neige soufflée anciennes,, la neige ancienne est caractérisée par des couches molles à gobelets, près du sol."
+      "comment": "Il est tombé entre 10 et 15 cm de neige au-dessus d'environ 1800 m, sous l'effet d'un vent de sud fort. Il tombera encore entre 5 et 10 cm de neige, localement aussi plus. La neige fraîche et la neige soufflée se déposeront sur une surface de neige ancienne défavorable surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 1900 m. Sous les accumulations de neige soufflée anciennes,, la neige ancienne est caractérisée par des couches molles à gobelets, près du sol."
      },
      "tendency": [
       {
-       "highlights": "Avec le vent fort le danger d'avalanches augmente au sein du degré de danger."
+       "highlights": "Augmentation du danger d'avalanches avec le vent de sud parfois tempétueux."
       }
      ],
      "regions": {
@@ -320,15 +285,15 @@
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Con neve fresca e forte vento, aumento del pericolo di valanghe.",
-      "comment": "Le valanghe possono subire un distacco negli strati superficiali del manto. Esse possono a livello isolato distaccarsi coinvolgendo gli strati basali del manto e raggiungere dimensioni medie. Già un singolo appassionato di sport invernali può provocare il distacco di valanghe. Con la neve fresca, il numero e le dimensioni dei punti pericolosi aumenteranno."
+      "highlights": "Attenzione soprattutto ai bacini di alimentazione ombreggiati al di sopra dei 1900 m circa.",
+      "comment": "Le valanghe possono subire un distacco negli strati superficiali del manto. Esse possono anche distaccarsi coinvolgendo gli strati basali del manto e raggiungere dimensioni medie. Già un singolo appassionato di sport invernali può provocare il distacco di valanghe. Attenzione soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza al di sopra dei 1900 m circa sui pendii ombreggiati. Con la neve fresca, il numero e le dimensioni dei punti pericolosi aumenteranno."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da forte proveniente da sud. La neve fresca e la neve ventata verranno depositate su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sotto gli accumuli di neve ventata di più vecchia formazione."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve, accompagnato da forte proveniente da sud. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. La neve fresca e la neve ventata verranno depositate su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 1900 m circa. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sotto gli accumuli di neve ventata di più vecchia formazione."
      },
      "tendency": [
       {
-       "highlights": "Con il vento di forte intensità, il pericolo di valanghe aumenterà all'interno dello stesso grado."
+       "highlights": "Con i vento proveniente da sud a tratti tempestoso, aumento del pericolo di valanghe."
       }
      ],
      "regions": {
@@ -340,15 +305,15 @@
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "A conseqüéncia dera nhèu recenta e eth vent fòrt, aument deth perilh de lauegi.",
-      "comment": "Es lauegi pòden patir un desencadenament enes coches superficiaus deth mantèth. Aguestes pòden, de manèra isolada, desencadenar-se implicant es coches basaus deth mantèth e arténher mides mejanes. Ja un solet practicant d'espòrts d'iuèrn pòt desencadenar lauegi. Damb era nhèu recenta, eth nombre e era extension des endrets perilhosi aumentarà."
+      "highlights": "Precaucion sustot en zònes de gessuda ombrères per dessús des 1900 m aproximativament.",
+      "comment": "Es lauegi pòden patir un desencadenament enes coches superficiaus deth mantèth. Aguestes pòden, encara, desencadenar-se implicant es coches basaus deth mantèth e arténher mides mejanes. Ja un solet practicant d'espòrts d'iuèrn pòt desencadenar lauegi. Precaucion sustot enes conques, canaus e ath darrèr de cambis abruptes de pendent per dessús des 1900 m aproximativament enes pales ombrères. Damb era nhèu recenta, eth nombre e era extension des endrets perilhosi aumentarà."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da fòrt deth sud. Era nhèu recenta e es plaques de vent se depositaràn ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en pales orientades ath oèst, nòrd e èst per dessús des 2000 m aproximativament. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità dejós antigues acumulacions de nhèu ventada."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve, accompagnato da fòrt deth sud. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. Era nhèu recenta e es plaques de vent se depositaràn ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en pales orientades ath oèst, nòrd e èst per dessús des 1900 m aproximativament. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità dejós antigues acumulacions de nhèu ventada."
      },
      "tendency": [
       {
-       "highlights": "Damb eth vent de fòrta intensitat, eth perilh de lauegi aumentarà sense pujar de grad."
+       "highlights": "Damb eth vent deth sud damb bohades plan fòrtes, aument deth perilh de lauegi."
       }
      ],
      "regions": {
@@ -360,15 +325,15 @@
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom in močnim vetrom.",
-      "comment": "Plazovi se lahko so sproženi v površinskih plasteh. Ta se lahko posamično predrejo do prizemnih plasti snežne odeje in dosežejo srednjo velikost. Že posamezni zimski športniki lahko prožiti snežne plazove.. Z novim snegom pogostost in obseg ta nevarnih mest se bosta povečala."
+      "highlights": "Previdnost predvsem v osojna rediščih plazov nad približno 1900 m.",
+      "comment": "Plazovi se lahko so sproženi v površinskih plasteh. Ta se lahko tudi predrejo do prizemnih plasti snežne odeje in dosežejo srednjo velikost. Že posamezni zimski športniki lahko prožiti snežne plazove.. Previdnost predvsem v grapah, žlebovih in za prelomi terena nad približno 1900 m na osojnih pobočjih. Z novim snegom pogostost in obseg ta nevarnih mest se bosta povečala."
      },
      "snowpackStructure": {
-      "comment": "{⚠ Območje} 5 do 15 cm sneg, v spremstvu močnim južni veter. padajo {⚠ nad višino}. Nov in napihan sneg se bosta odložila na neugodno površino stare snežne odeje predvsem na zahodnih, severnih in vzhodnih pobočjih nad približno 2000 m. Pod starih snežnimi zameti vsebuje stara snežna odeja v prizemnih plasteh mehke plasti iz čašastih kristalov."
+      "comment": "{⚠ Območje} 5 do 15 cm sneg, v spremstvu močnim južni veter. padale so {⚠ nad višino}. {⚠ Območje} dodatnih 5 do 10 cm sneg, krajevno tudi več. padajo {⚠ nad višino}. Nov in napihan sneg se bosta odložila na neugodno površino stare snežne odeje predvsem na zahodnih, severnih in vzhodnih pobočjih nad približno 1900 m. Pod starih snežnimi zameti vsebuje stara snežna odeja v prizemnih plasteh mehke plasti iz čašastih kristalov."
      },
      "tendency": [
       {
-       "highlights": "Zaradi močnem veter bo se dvigne nevarnost snežnih plazov znotraj stopnje nevarnosti na."
+       "highlights": "Porast se nevarnost snežnih plazov zaradi delno viharnem južni veter."
       }
      ],
      "regions": {

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "AT-02-10",
  "languages": [
   "ca",
@@ -98,15 +98,19 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "fd53f6e2-7e49-46c4-986f-43feea7aaf8d",
+   "bulletinID": "359d52e3-97c5-4826-9a19-41c8aea730c1",
    "lang": "de",
-   "publicationTime": "2026-12-30T16:00:00Z",
+   "publicationTime": "2026-12-31T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T16:00:00Z",
-    "endTime": "2026-12-31T16:00:00Z"
+    "startTime": "2026-12-31T16:00:00Z",
+    "endTime": "2027-01-01T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "AT-02-02",
+     "name": "Schobergruppe Ost"
+    },
     {
      "regionID": "AT-02-10",
      "name": "Gailtaler Alpen West"
@@ -122,52 +126,17 @@
      "elevation": {
       "upperBound": "2000"
      },
-     "validTimePeriod": "earlier"
+     "validTimePeriod": "all_day"
     },
     {
      "mainValue": "moderate",
      "elevation": {
       "lowerBound": "2000"
      },
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "2000"
-     },
-     "validTimePeriod": "later"
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "NE",
-      "N",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "earlier",
-     "snowpackStability": "fair",
-     "frequency": "few",
-     "avalancheSize": 3,
-     "dangerRatingValue": "moderate",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "slab"
-      }
-     }
-    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -180,7 +149,7 @@
      "elevation": {
       "lowerBound": "2000"
      },
-     "validTimePeriod": "later",
+     "validTimePeriod": "all_day",
      "snowpackStability": "poor",
      "frequency": "few",
      "avalancheSize": 3,
@@ -194,24 +163,24 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-31T16:00:00Z",
-      "endTime": "2027-01-01T16:00:00Z"
+      "startTime": "2027-01-01T16:00:00Z",
+      "endTime": "2027-01-02T16:00:00Z"
      },
-     "highlights": "Die Schneedecke bleibt störanfällig."
+     "highlights": "Anstieg der Lawinengefahr mit dem teils stürmischen Südwind."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Anstieg der Lawinengefahr mit Neuschnee und starkem Wind.",
-    "comment": "Mit dem Neuschnee steigt die Lawinengefahr am Nachmittag an. Lawinen können vor allem in oberflächennahen Schichten ausgelöst werden. Sie können vereinzelt in bodennahe Schichten der Schneedecke durchreißen und vereinzelt groß werden, besonders in extrem steilen schattseitigen Einzugsgebieten. Schon einzelne Wintersportler können Lawinen auslösen. Mit dem teils starken Wind nehmen Anzahl und Größe der Gefahrenstellen zu. Fernauslösungen sind vereinzelt möglich. Dies vor allem an windgeschützten Schattenhängen in Rinnen und Mulden."
+    "highlights": "Vorsicht vor allem in schattseitigen Einzugsgebieten oberhalb von rund 2000 m.",
+    "comment": "Lawinen können vor allem in oberflächennahen Schichten ausgelöst werden. Sie können vereinzelt in bodennahe Schichten der Schneedecke durchreißen und vereinzelt groß werden, besonders in extrem steilen schattseitigen Einzugsgebieten. Schon einzelne Wintersportler können Lawinen auslösen. Fernauslösungen sind vereinzelt möglich. Dies vor allem an windgeschützten Schattenhängen in Rinnen und Mulden."
    },
    "snowpackStructure": {
-    "comment": "Es fallen oberhalb von rund 1800 m 10 bis 15 cm Schnee, begleitet von starkem Südwind. Neu- und Triebschnee werden vor allem an West-, Nord- und Osthängen oberhalb von rund 2000 m auf eine schwache Altschneedecke abgelagert. Unter den älteren Triebschneeansammlungen liegt vor allem in schattigen, windgeschützten Lagen kleiner Oberflächenreif. Unter den alten Triebschneeansammlungen enthält die Altschneedecke in Bodennähe weiche Schichten aus Becherkristallen."
+    "comment": "Es fielen oberhalb von rund 1800 m 10 bis 15 cm Schnee. Es fallen weitere 5 bis 10 cm Schnee, lokal auch mehr. Neu- und Triebschnee überlagern vor allem an West-, Nord- und Osthängen oberhalb von rund 2000 m eine schwache Altschneedecke. Unter den älteren Triebschneeansammlungen liegt vor allem in schattigen, windgeschützten Lagen kleiner Oberflächenreif. Unter den alten Triebschneeansammlungen enthält die Altschneedecke in Bodennähe weiche Schichten aus Becherkristallen."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-31"
+     "mainDate": "2027-01-01"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -232,128 +201,135 @@
    "translations": {
     "ca": {
      "avalancheActivity": {
-      "highlights": "A conseqüència de la neu recent i el vent fort, augment del perill d'allaus.",
-      "comment": "Amb la neu recent, durant la tarda el perill d'allaus augmentarà. Les allaus poden, principalment, desprendre's per les capes superficials del mantell. Aquestes poden, de manera aïllada, desprendre's per les capes basals del mantell i atènyer mides grans de manera aïllada, sobretot en zones de sortida extremadament inclinades obagues. Fins i tot un únic practicant d'esports d'hivern pot desencadenar allaus. Amb el vent amb ratxes fortes, el nombre i l'extensió dels indrets perillosos augmentarà. De manera aïllada són possibles desencadenaments a distància. Això es dona especialment en vessants obacs protegits del vent en canals i cubetes."
+      "highlights": "Precaució sobretot en zones de sortida obagues per sobre dels 2000 m aproximadament.",
+      "comment": "Les allaus poden, principalment, desprendre's per les capes superficials del mantell. Aquestes poden, de manera aïllada, desprendre's per les capes basals del mantell i atènyer mides grans de manera aïllada, sobretot en zones de sortida extremadament inclinades obagues. Fins i tot un únic practicant d'esports d'hivern pot desencadenar allaus. De manera aïllada són possibles desencadenaments a distància. Això es dona especialment en vessants obacs protegits del vent en canals i cubetes."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da fort el vent del sud. La neu recent i les plaques de vent es dipositaran a sobre d'un mantell feble de neu vella sobretot en vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament. Sobretot nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie sota més antigues acumulacions de neu ventada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sota antigues acumulacions de neu ventada."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. La neu recent i les plaques de vent cobreixen un feble mantell de neu vella sobretot en vessants orientats a oest, nord i est per sobre dels 2000 m aproximadament. Sobretot nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie sota més antigues acumulacions de neu ventada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sota antigues acumulacions de neu ventada."
      },
      "tendency": [
       {
-       "highlights": "El mantell de neu roman procliu al desencadenament."
+       "highlights": "Amb el vent del sud amb ratxes molt fortes, augment del perill d'allaus."
       }
      ],
      "regions": {
       "AT-02-14": "Alps càrnics de Lesachtal",
-      "AT-02-10": "Alps occidentals de Gailtal"
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-02": "Grup de Schober oriental"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "Increase in avalanche danger as a consequence of new snow and strong wind.",
-      "comment": "In the afternoon as a consequence of the new snow there will be an increase in the avalanche danger. Avalanches can in particular be released in near-surface layers. They can in isolated cases penetrate near-ground layers of the snowpack and reach large size in isolated cases, especially in extremely steep shady starting zones. Even single winter sport participants can release avalanches. As a consequence of the sometimes strong wind the prevalence and size of the avalanche prone locations will increase. Remotely triggered avalanches are possible in isolated cases. This applies in particular on wind-protected shady slopes in gullies and bowls."
+      "highlights": "Caution is to be exercised in particular in shady starting zones above approximately 2000 m.",
+      "comment": "Avalanches can in particular be released in near-surface layers. They can in isolated cases penetrate near-ground layers of the snowpack and reach large size in isolated cases, especially in extremely steep shady starting zones. Even single winter sport participants can release avalanches. Remotely triggered avalanches are possible in isolated cases. This applies in particular on wind-protected shady slopes in gullies and bowls."
      },
      "snowpackStructure": {
-      "comment": "Above approximately 1800 m, 10 to 15 cm of snow will fall, accompanied by strong southerly winds. The new snow and wind slabs will be deposited on a weakly bonded old snowpack in particular on west, north and east facing slopes above approximately 2000 m. Under the older wind slabs you find small surface hoar in particular in shady, wind-protected areas. Under the old wind slabs the snowpack is characterised close to the ground by soft layers consisting of depth hoar."
+      "comment": "Above approximately 1800 m, 10 to 15 cm of snow has fallen. A further 5 to 10 cm of snow will fall, and locally even larger amounts. The new snow and wind slabs are lying on top of a weakly bonded old snowpack in particular on west, north and east facing slopes above approximately 2000 m. Under the older wind slabs you find small surface hoar in particular in shady, wind-protected areas. Under the old wind slabs the snowpack is characterised close to the ground by soft layers consisting of depth hoar."
      },
      "tendency": [
       {
-       "highlights": "The snowpack remains prone to triggering."
+       "highlights": "Increase in avalanche danger as a consequence of the sometimes storm force southerly wind."
       }
      ],
      "regions": {
       "AT-02-14": "Carnic Alps Lesachtal",
-      "AT-02-10": "Gailtal Alps West"
+      "AT-02-10": "Gailtal Alps West",
+      "AT-02-02": "Schober Group East"
      }
     },
     "es": {
      "avalancheActivity": {
-      "highlights": "A consecuencia de la nieve reciente y el viento fuerte, aumento del peligro de aludes.",
-      "comment": "Con la nieve reciente, durante la tarde el peligro de aludes aumentará. Los aludes pueden, principalmente, desprenderse por las capas superficiales del manto. Estos pueden, de manera aislada, desprenderse por las capas basales del manto y alcanzar tamaños grandes de manera aislada, sobre todo en zonas de salida extremadamente inclinadas umbrías. Incluso un solo practicante de deportes de invierno puede desencadenar aludes. Con el viento con rachas fuertes, el número y la extensión de los lugares peligrosos aumentará. De manera aislada son posibles desencadenamientos a distancia. Esto se da especialmente en las laderas umbrías protegidas del viento en canales y cubetas."
+      "highlights": "Precaución sobre todo en zonas de salida umbrías por encima de los 2000 m aproximadamente.",
+      "comment": "Los aludes pueden, principalmente, desprenderse por las capas superficiales del manto. Estos pueden, de manera aislada, desprenderse por las capas basales del manto y alcanzar tamaños grandes de manera aislada, sobre todo en zonas de salida extremadamente inclinadas umbrías. Incluso un solo practicante de deportes de invierno puede desencadenar aludes. De manera aislada son posibles desencadenamientos a distancia. Esto se da especialmente en las laderas umbrías protegidas del viento en canales y cubetas."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da fuerte del sud. La nieve reciente y la nieve venteada se depositarán encima de un manto débil de nieve antigua sobre todo en laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. Sobre todo nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie debajo más antiguas acumulaciones de nieve venteada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità debajo antiguas acumulaciones de nieve venteada."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. La nieve reciente y la nieve venteada cubren un manto débil de nieve antigua sobre todo en laderas orientadas a oeste, norte y este por encima de los 2000 m aproximadamente. Sobre todo nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie debajo más antiguas acumulaciones de nieve venteada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità debajo antiguas acumulaciones de nieve venteada."
      },
      "tendency": [
       {
-       "highlights": "El manto de nieve permanece proclive al desencadenamiento."
+       "highlights": "Con el viento del sur con rachas muy fuertes, aumento del peligro de aludes."
       }
      ],
      "regions": {
       "AT-02-14": "Alpes carnícas de Lesachtal",
-      "AT-02-10": "Alpes de la Gailtal occidentales"
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-02": "Grupo del Schober oriental"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Augmentation du danger d'avalanches avec la neige fraîche et le vent fort.",
-      "comment": "Avec la neige fraîche le danger d'avalanches augmente l'après-midi. Des avalanches peuvent surtout être déclenchées dans les couches proches de la surface. Elles peuvent de manière isolée se déclencher dans les couches du manteau neigeux proches du sol et atteindre une grande taille de manière isolée, notamment dans les zones de départ extrêmement raides à l'ombre. Des amateurs de sports d'hiver même seuls peuvent déclencher des avalanches. Avec le vent parfois fort le nombre et l'étendue des endroits dangereux augmentent. Des déclenchements à distance sont possibles de manière isolée. Ceci surtout sur les pentes protégées du vent à l'ombre dans les combes et couloirs."
+      "highlights": "Prudence surtout dans les zones de départ à l'ombre au-dessus d'environ 2000 m.",
+      "comment": "Des avalanches peuvent surtout être déclenchées dans les couches proches de la surface. Elles peuvent de manière isolée se déclencher dans les couches du manteau neigeux proches du sol et atteindre une grande taille de manière isolée, notamment dans les zones de départ extrêmement raides à l'ombre. Des amateurs de sports d'hiver même seuls peuvent déclencher des avalanches. Des déclenchements à distance sont possibles de manière isolée. Ceci surtout sur les pentes protégées du vent à l'ombre dans les combes et couloirs."
      },
      "snowpackStructure": {
-      "comment": "Il tombera entre 10 et 15 cm de neige au-dessus d'environ 1800 m, sous l'effet d'un vent de sud fort. La neige fraîche et la neige soufflée se déposeront sur une couche fragile de neige ancienne surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Sous les accumulations de neige soufflée relativement anciennes il y a du petit givre de surface surtout aux endroits à l'ombre et abrités du vent. Sous les accumulations de neige soufflée anciennes,, la neige ancienne est caractérisée par des couches molles à gobelets, près du sol."
+      "comment": "Il est tombé entre 10 et 15 cm de neige au-dessus d'environ 1800 m. Il tombera encore entre 5 et 10 cm de neige, localement aussi plus. La neige fraîche et la neige soufflée reposent sur une couche fragile de neige ancienne surtout sur les pentes exposées à l'ouest, au nord et à l'est au-dessus d'environ 2000 m. Sous les accumulations de neige soufflée relativement anciennes il y a du petit givre de surface surtout aux endroits à l'ombre et abrités du vent. Sous les accumulations de neige soufflée anciennes,, la neige ancienne est caractérisée par des couches molles à gobelets, près du sol."
      },
      "tendency": [
       {
-       "highlights": "Le manteau neigeux reste fragile."
+       "highlights": "Augmentation du danger d'avalanches avec le vent de sud parfois tempétueux."
       }
      ],
      "regions": {
       "AT-02-14": "Alpes carniques de Lesachtal",
-      "AT-02-10": "Alpes de la Gailtal occidentales"
+      "AT-02-10": "Alpes de la Gailtal occidentales",
+      "AT-02-02": "Groupe du Schober oriental"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Con neve fresca e forte vento, aumento del pericolo di valanghe.",
-      "comment": "Con la neve fresca, durante il pomeriggio il pericolo di valanghe aumenterà. Le valanghe possono principalmente subire un distacco negli strati superficiali del manto. Esse possono a livello isolato distaccarsi coinvolgendo gli strati basali del manto e raggiungere grandi dimensioni a livello isolato, soprattutto ai bacini di alimentazione ripidi estremi ombreggiati. Già un singolo appassionato di sport invernali può provocare il distacco di valanghe. Con il vento a tratti forte, il numero e le dimensioni dei punti pericolosi aumenteranno. A livello isolato sono possibili distacchi a distanza. Ciò soprattutto sui pendii ombreggiati riparati dal vento nelle conche e nei canaloni."
+      "highlights": "Attenzione soprattutto ai bacini di alimentazione ombreggiati al di sopra dei 2000 m circa.",
+      "comment": "Le valanghe possono principalmente subire un distacco negli strati superficiali del manto. Esse possono a livello isolato distaccarsi coinvolgendo gli strati basali del manto e raggiungere grandi dimensioni a livello isolato, soprattutto ai bacini di alimentazione ripidi estremi ombreggiati. Già un singolo appassionato di sport invernali può provocare il distacco di valanghe. A livello isolato sono possibili distacchi a distanza. Ciò soprattutto sui pendii ombreggiati riparati dal vento nelle conche e nei canaloni."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da forte proveniente da sud. La neve fresca e la neve ventata verranno depositate su un debole manto di neve vecchia soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa. Soprattutto nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie sotto gli accumuli di neve ventata meno recenti. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sotto gli accumuli di neve ventata di più vecchia formazione."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. La neve fresca e la neve ventata ricoprono un debole manto di neve vecchia soprattutto sui pendii esposti a ovest, nord ed est al di sopra dei 2000 m circa. Soprattutto nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie sotto gli accumuli di neve ventata meno recenti. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità sotto gli accumuli di neve ventata di più vecchia formazione."
      },
      "tendency": [
       {
-       "highlights": "Il manto nevoso rimane instabile."
+       "highlights": "Con i vento proveniente da sud a tratti tempestoso, aumento del pericolo di valanghe."
       }
      ],
      "regions": {
       "AT-02-14": "Alpi carniche Lesachtal",
-      "AT-02-10": "Alpi della Gailtal occidentali"
+      "AT-02-10": "Alpi della Gailtal occidentali",
+      "AT-02-02": "Gruppo del Schober orientale"
      }
     },
     "oc": {
      "avalancheActivity": {
-      "highlights": "A conseqüéncia dera nhèu recenta e eth vent fòrt, aument deth perilh de lauegi.",
-      "comment": "Damb era nhèu recenta, pendent era tarde eth perilh de lauegi aumentarà. Es lauegi pòden, principaument, patir un desencadenament enes coches superficiaus deth mantèth. Aguestes pòden, de manèra isolada, desencadenar-se implicant es coches basaus deth mantèth e arténher mides granes de manèra isolada, sustot en zònes de gessuda extrèmament arribentes ombrères. Ja un solet practicant d'espòrts d'iuèrn pòt desencadenar lauegi. Damb eth vent damb bohades fòrtes, eth nombre e era extension des endrets perilhosi aumentarà. De manèra isolada son possibles desencadenaments a distància. Açò se da especiaument enes pales ombrères emparades deth vent en canaus e conques."
+      "highlights": "Precaucion sustot en zònes de gessuda ombrères per dessús des 2000 m aproximativament.",
+      "comment": "Es lauegi pòden, principaument, patir un desencadenament enes coches superficiaus deth mantèth. Aguestes pòden, de manèra isolada, desencadenar-se implicant es coches basaus deth mantèth e arténher mides granes de manèra isolada, sustot en zònes de gessuda extrèmament arribentes ombrères. Ja un solet practicant d'espòrts d'iuèrn pòt desencadenar lauegi. De manèra isolada son possibles desencadenaments a distància. Açò se da especiaument enes pales ombrères emparades deth vent en canaus e conques."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa cadranno 10-15 cm di neve, accompagnato da fòrt deth sud. Era nhèu recenta e es plaques de vent se depositaràn ath dessús d'un mantèth feble de nhèu vielha sustot en pales orientades ath oèst, nòrd e èst per dessús des 2000 m aproximativament. Sustot nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie dejós mès antigues acumulacions de nhèu ventada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità dejós antigues acumulacions de nhèu ventada."
+      "comment": "Al di sopra dei 1800 m circa sono caduti 10-15 cm di neve. Cadranno ulteriori 5-10 cm di neve, localmente anche di più. Era nhèu recenta e es plaques de vent capèren un feble mantèth de nhèu vielha sustot en pales orientades ath oèst, nòrd e èst per dessús des 2000 m aproximativament. Sustot nelle zone ombreggiate e riparate dal vento [Emtpy] si trovano piccoli cristalli di brina di superficie dejós mès antigues acumulacions de nhèu ventada. Nella parte basale del manto di neve vecchia sono presenti strati soffici di brina di profondità dejós antigues acumulacions de nhèu ventada."
      },
      "tendency": [
       {
-       "highlights": "Eth mantèth de nhèu demore procliu ath desencadenament."
+       "highlights": "Damb eth vent deth sud damb bohades plan fòrtes, aument deth perilh de lauegi."
       }
      ],
      "regions": {
       "AT-02-14": "Alps càrnics de Lesachtal",
-      "AT-02-10": "Alps occidentals de Gailtal"
+      "AT-02-10": "Alps occidentals de Gailtal",
+      "AT-02-02": "Grup de Schober oriental"
      }
     },
     "sl": {
      "avalancheActivity": {
-      "highlights": "Porast se nevarnost snežnih plazov z novozapadlim snegom in močnim vetrom.",
-      "comment": "Popoldne z novim snegom bo se dvigne nevarnost snežnih plazov na. Plazovi se lahko predvsem so sproženi v površinskih plasteh. Ta se lahko posamično predrejo do prizemnih plasti snežne odeje in posamično postanejo veliki, zlasti v izjemno strmih osojna rediščih plazov. Že posamezni zimski športniki lahko prožiti snežne plazove.. Zaradi delno močnem veter pogostost in obseg ta nevarnih mest se bosta povečala. Sprožitve na daljavo so posamično možno. To predvsem na pred vetrom zaščitenih osojnih pobočjih v grapah in kotanjah."
+      "highlights": "Previdnost predvsem v osojna rediščih plazov nad približno 2000 m.",
+      "comment": "Plazovi se lahko predvsem so sproženi v površinskih plasteh. Ta se lahko posamično predrejo do prizemnih plasti snežne odeje in posamično postanejo veliki, zlasti v izjemno strmih osojna rediščih plazov. Že posamezni zimski športniki lahko prožiti snežne plazove.. Sprožitve na daljavo so posamično možno. To predvsem na pred vetrom zaščitenih osojnih pobočjih v grapah in kotanjah."
      },
      "snowpackStructure": {
-      "comment": "{⚠ Območje} 5 do 15 cm sneg, v spremstvu močnim južni veter. padajo {⚠ nad višino}. Nov in napihan sneg se bosta odložila na slabo povezano staro snežno odejo predvsem na zahodnih, severnih in vzhodnih pobočjih nad približno 2000 m. Pod starejših snežnimi zameti leži predvsem v osojnih, pred vetrom zavarovanih legah majhen površinski srež. Pod starih snežnimi zameti vsebuje stara snežna odeja v prizemnih plasteh mehke plasti iz čašastih kristalov."
+      "comment": "{⚠ Območje} 5 do 15 cm sneg. padale so {⚠ nad višino}. {⚠ Območje} dodatnih 5 do 10 cm sneg, krajevno tudi več. padajo {⚠ nad višino}. Nov in napihan sneg ležita na slabo povezani stari snežni odeji predvsem na zahodnih, severnih in vzhodnih pobočjih nad približno 2000 m. Pod starejših snežnimi zameti leži predvsem v osojnih, pred vetrom zavarovanih legah majhen površinski srež. Pod starih snežnimi zameti vsebuje stara snežna odeja v prizemnih plasteh mehke plasti iz čašastih kristalov."
      },
      "tendency": [
       {
-       "highlights": "Snežna odeja ostaja občutljiva na proženje."
+       "highlights": "Porast se nevarnost snežnih plazov zaradi delno viharnem južni veter."
       }
      ],
      "regions": {
       "AT-02-14": "Karnijske Alpe - Lesna dolina",
-      "AT-02-10": "Gailtaler Alpen West"
+      "AT-02-10": "Gailtaler Alpen West",
+      "AT-02-02": "Schober Group East"
      }
     }
    }

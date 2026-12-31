@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "AT-08-02",
  "languages": [
   "de",
@@ -44,12 +44,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "0b67c81f-2fe8-4d94-b3e6-3601093ce898",
+   "bulletinID": "05e62e27-b9eb-4e60-a582-1fe57ce183ae",
    "lang": "de",
-   "publicationTime": "2026-12-30T16:00:00Z",
+   "publicationTime": "2026-12-31T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T16:00:00Z",
-    "endTime": "2026-12-31T16:00:00Z"
+    "startTime": "2026-12-31T16:00:00Z",
+    "endTime": "2027-01-01T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -64,16 +64,16 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
-      "upperBound": "treeline"
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day"
     }
@@ -90,16 +90,42 @@
       "W"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
+     "frequency": "many",
+     "avalancheSize": 2,
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
+     "problemType": "gliding_snow",
+     "aspects": [
+      "N",
+      "SW",
+      "SE",
+      "NE",
+      "NW",
+      "E",
+      "S",
+      "W"
+     ],
+     "elevation": {
+      "upperBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
      "frequency": "few",
      "avalancheSize": 2,
      "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
-       "avalancheType": "slab"
+       "avalancheType": "glide"
       }
      }
     }
@@ -108,39 +134,39 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2026-12-31T16:00:00Z",
-      "endTime": "2027-01-01T16:00:00Z"
+      "startTime": "2027-01-01T16:00:00Z",
+      "endTime": "2027-01-02T16:00:00Z"
      },
-     "highlights": "Mit anhaltendem Wind werden weiterhin Triebschneeansammlungen gebildet und die Gefahr bleibt bestehen."
+     "highlights": "Durch den anhaltend stürmischen Wind mit bis zu 20 cm Neuschnee von Freitag Abend bis Samstag bleibt die Lawinengefahr tendenziell bestehen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Neuschnee und starker Wind bilden frische Triebschneeansammlungen",
-    "comment": "Einzelne Wintersportler können Lawinen im Triebschnee auslösen. Die Gefahrenstellen werden im Tagesverlauf häufiger und befinden sich in Rinnen, Mulden und hinter Geländekanten. Sie sind für Geübte gut zu erkennen. Lawinen können mittlere Größe erreichen.\n\nEinzelne Gleitschneelawinen sind weiterhin möglich. Bereiche unterhalb von Gleitschneerissen sollten gemieden werden."
+    "highlights": "Frische Triebschneeansammlungen sind störanfällig",
+    "comment": "Einzelne Wintersportler können Lawinen im Triebschnee auslösen, stellenweise sogar leicht. Die Gefahrenstellen liegen kammnah sowie kammfern in Rinnen, Mulden und hinter Geländekanten. Sie sind für Geübte gut zu erkennen. Lawinen erreichen mittlere Größe. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr.\n\nEine leicht verstärkte Gleitschneeaktivität ist besonders in Höhenlagen mit feuchtem Schneefall denkbar. Bereiche unterhalb von Gleitschneerissen sollten vermieden werden."
    },
    "snowpackStructure": {
-    "comment": "Bis zum frühen Nachmittag fallen bis 15 cm Neuschnee bei lebhaft bis starkem Wind. Somit werden frische, störanfällige Triebschneeansammlungen gebildet. Eine Regenkruste von Weihnachten wird eingeschneit bzw. ist diese flach mit Triebschnee der ersten Wochenhälfte überdeckt. In der Höhe ist die Schneedecke vom Wind gezeichnet. Schneefälle aus dem Dezember haben verbreitet kompakte, gut gesetzte Schichten ausgebildet.\n\nIn mittleren Höhenlagen ist die Schneedecke weiterhin feucht bis nass, wodurch nach wie vor die Gefahr von Gleitschneelawinen besteht. Aufgrund der Temperaturen hat die Gleitschneeaktivität jedoch etwas nachgelassen."
+    "comment": "Am Silvestertag fielen lokal knapp 30 cm Neuschnee, weitere 5 cm kommen noch hinzu. Der Neuschnee wurde bei teils starken Sturmböen aus westlichen Richtungen verfrachtet. Auch im Laufe des Neujahrstags wachsen Triebschneeansammlungen durch stürmischen Südwestwind weiter an. Die Regenkruste von Weihnachten wurde eingeschneit bzw. war diese bereits flach mit Triebschnee der ersten Wochenhälfte überdeckt. Die Schneedecke ist vom Wind gezeichnet. Schneefälle aus dem Dezember haben verbreitet kompakte, gut gesetzte Schichten ausgebildet.\n\nIn mittleren Höhenlagen ist die Schneedecke weiterhin feucht bis nass. Durch den Niederschlag besteht trotz niedriger Temperaturen erneut die Gefahr von Gleitschneelawinen."
    },
    "weatherForecast": {
-    "comment": "In den Morgenstunden erreicht uns eine Kaltfront. Damit ist es von Beginn an trüb und nebelig mit zeitweise kräftigem Schneefall. Die Schneefallgrenze liegt anfänglich auf etwa 1500 m und sinkt dann ab. Der Niederschlag wird gegen Abend hin schwächer und seltener. Temperaturen kühlen ab in 2000 m: von -3 auf -7 Grad, Temperatur in 3000 m: -9 bis -13 Grad. Höhenwind: lebhaft bis stark von Südwest auf West drehend."
+    "comment": "Der Vormittag am Neujahrstag verläuft recht sonnig, ehe mittags ein ausgedehnter, kompakter Wolkenschirm aufzieht. Der schon anfangs starke Südwestwind wird im Tagesverlauf zum Sturm, auf den Bergen teilweise sogar zum Orkan! Über Nacht Winddrehung auf West, aber erst in den Morgenstunden am Samstag nachlassende Windstärke. Dazu Schneeschauer. Temperaturen in 2000 m um -5 Grad, in 3000 m -15 bis -11 Grad. Höhenwind: stark, nachmittags stürmisch bis orkanartig aus Süd bis Südwest."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-31",
+     "mainDate": "2027-01-01",
      "bulletinPhotos": [
-      {
-       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/373ca786-12d0-4774-958d-35ce5f29c115.webp",
-       "copyright": "Helmut Düringer",
-       "date": "2026-12-30",
-       "microRegionId": "AT-08-01",
-       "locationName": "Gute Schneelage oberhalb der Waldgrenze. Blick auf die Winterstaude."
-      },
       {
        "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/f90571f6-15ed-4ee2-80e9-6632a61261e6.webp",
        "copyright": "Thomas Beer",
        "date": "2026-12-29",
        "microRegionId": "AT-08-02",
        "locationName": "Frischer Gleitschneeabgang nordseitig auf 1800 m (Üntschenspitze)"
+      },
+      {
+       "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/373ca786-12d0-4774-958d-35ce5f29c115.webp",
+       "copyright": "Helmut Düringer",
+       "date": "2026-12-30",
+       "microRegionId": "AT-08-01",
+       "locationName": "Gute Schneelage oberhalb der Waldgrenze. Blick auf die Winterstaude."
       },
       {
        "url": "https://static.at-08.lawinen-warnung.eu/media_files/AT-08/4a2515b7-178f-4f30-9caf-4508c11e53c4.webp",
@@ -167,18 +193,18 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Fresh snow and strong winds are causing fresh drifts to form",
-      "comment": "Individual winter sports enthusiasts may trigger avalanches in drifted snow. Hazardous areas become more frequent as the day progresses and are located in gullies, hollows and behind terrain edges. They are easily recognisable to experienced skiers. Avalanches may reach medium size.\n\nIsolated snow slide avalanches remain possible. Areas below snow slide cracks should be avoided."
+      "highlights": "Fresh drifts of snow are prone to disruption",
+      "comment": "Individual winter sports enthusiasts may trigger avalanches in drifted snow; in some places, even minor ones. The hazardous areas are located both close to and away from ridges, in gullies, hollows and behind terrain edges. They are easily recognisable to experienced skiers. Avalanches reach medium size. Ski tours and off-piste descents require experience in assessing avalanche risk.\n\nA slight increase in snow slide activity is possible, particularly at higher altitudes where wet snow is falling. Areas below snow slide cracks should be avoided."
      },
      "snowpackStructure": {
-      "comment": "Up to 15 cm of fresh snow is expected by early afternoon, accompanied by brisk to strong winds. This will result in the formation of fresh, unstable drifts. A rain crust from Christmas will be buried under fresh snow or will be covered by a thin layer of drift snow from the first half of the week. At higher altitudes, the snowpack shows signs of wind erosion. Snowfalls in December have formed widespread compact, well-settled layers.\n\nAt medium altitudes, the snowpack remains damp to wet, meaning there is still a risk of snow slide avalanches. However, due to the temperatures, snow slide activity has eased somewhat."
+      "comment": "On New Year’s Eve, just under 30 cm of fresh snow fell locally, with a further 5 cm to follow. The fresh snow was driven in by gusts of wind, some of them strong, from the west. Throughout New Year’s Day, drifts continued to build up due to a stormy south-westerly wind. The rain crust from Christmas was buried under the snow or was already covered by a thin layer of drifts from the first half of the week. The snowpack shows signs of wind erosion. Snowfalls in December have formed widespread compact, well-settled layers.\n\nAt medium altitudes, the snowpack remains damp to wet. Due to the precipitation, there is once again a risk of snow slides, despite the low temperatures."
      },
      "weatherForecast": {
-      "comment": "A cold front will reach us in the early hours of the morning. This means it will be overcast and foggy from the outset, with heavy snowfall at times. The snow line will initially be at around 1,500 metres and will then drop. The precipitation will become lighter and less frequent towards the evening. Temperatures will drop at 2,000 m: from -3 to -7 degrees; at 3,000 m: from -9 to -13 degrees. High-altitude winds: brisk to strong, veering from south-west to west."
+      "comment": "The morning of New Year’s Day will be quite sunny, before a vast, dense blanket of cloud rolls in at midday. The south-westerly wind, which is already strong to begin with, will develop into a storm as the day progresses – and in some mountain areas, even into a gale! Overnight, the wind will veer west, but the wind strength will not ease until the early hours of Saturday morning. Snow showers are also expected. Temperatures at 2,000 m around -5 degrees, at 3,000 m between -15 and -11 degrees. High-altitude wind: strong, becoming stormy to gale-force in the afternoon from the south to south-west."
      },
      "tendency": [
       {
-       "highlights": "With the wind continuing, drifts will continue to form and the danger remains."
+       "highlights": "Due to the continuing gale-force winds and up to 20 cm of fresh snow from Friday evening through to Saturday, the risk of avalanches is likely to persist."
       }
      ],
      "regions": {

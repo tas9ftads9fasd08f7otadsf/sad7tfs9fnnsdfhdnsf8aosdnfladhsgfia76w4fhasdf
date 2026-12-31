@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "NO-3029",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -105,14 +105,75 @@
    }
   },
   {
-   "bulletinID": "nve-475873",
-   "publicationTime": "2026-12-30T14:37:05Z",
+   "bulletinID": "nve-475938",
+   "publicationTime": "2026-12-31T14:36:39Z",
    "validTime": {
     "startTime": "2026-12-31T23:00:00Z",
     "endTime": "2027-01-01T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Fokksnøflak fra mandag og tirsdag kan fortsatt være mulig å påvirke enkelte steder. Vedvarende svake lag kan påvirkes der snødekket er tynt og føre til enkelte store skred i høyfellet.",
+   "highlights": "Vær forsiktig i leområder med fersk fokksnø. Det finnes også områder med vedvarende svake lag i fjellet.",
+   "regions": [
+    {
+     "regionID": "NO-3029",
+     "name": "Indre Sogn"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Vindøkning vil danne enkelte ferske fokksnøflak som vil kan være lett for en skiløper å løse ut.\n\nVedvarende svake lag ligger nå dypere under nysnø og fokksnø fra tidligere i uken og vil generelt være vanskeligere å påvirke. Vær likevel oppmerksom på at skred på dette laget kan bli store.\n\nVær forsiktig i overgangen mellom tynt og tykt, eller mykt og hardt snødekke. Drønn og skytende sprekker i snødekket er tegn på at du kan påvirke vedvarende svake lag i forbindelse med skare eller ved bakken."
+   },
+   "snowpackStructure": {
+    "comment": "Det har kommet mye nysnø i fjellet fram til onsdag. Mest rundt Sogndal og Luster og og minst rundt Årdal og Lærdal.\nNysnøen ligger nå til ca 200 moh. Terrenget jevnes stadig ut over skogen. Mest snø ligger nå i terreng mot øst og tilgrensende, etter mye vestavær. I skogen er det fortsatt mye terreng framme og tynt mange steder i lavere deler. Man må opp på ca 300- 600 moh for å finne sammenhengende skiføre, avhengig av hvor i regionen man befinner seg.\n\nDet finnes kantkornlag rundt et skarelag fra ca 1200 moh og oppover. Laget ligger nå stort sett under mye snø og er generelt blitt vanskeligere å påvirke."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "A skier or a snowmobile may trigger avalanches in the fresh wind slabs, while persistent weak layers deeper in the snow in general is hard to trigger.",
+     "avalancheActivity": {
+      "comment": "Vindøkning vil danne enkelte ferske fokksnøflak som vil kan være lett for en skiløper å løse ut.\n\nVedvarende svake lag ligger nå dypere under nysnø og fokksnø fra tidligere i uken og vil generelt være vanskeligere å påvirke. Vær likevel oppmerksom på at skred på dette laget kan bli store.\n\nVær forsiktig i overgangen mellom tynt og tykt, eller mykt og hardt snødekke. Drønn og skytende sprekker i snødekket er tegn på at du kan påvirke vedvarende svake lag i forbindelse med skare eller ved bakken."
+     },
+     "snowpackStructure": {
+      "comment": "Det har kommet mye nysnø i fjellet fram til onsdag. Mest rundt Sogndal og Luster og og minst rundt Årdal og Lærdal.\nNysnøen ligger nå til ca 200 moh. Terrenget jevnes stadig ut over skogen. Mest snø ligger nå i terreng mot øst og tilgrensende, etter mye vestavær. I skogen er det fortsatt mye terreng framme og tynt mange steder i lavere deler. Man må opp på ca 300- 600 moh for å finne sammenhengende skiføre, avhengig av hvor i regionen man befinner seg.\n\nDet finnes kantkornlag rundt et skarelag fra ca 1200 moh og oppover. Laget ligger nå stort sett under mye snø og er generelt blitt vanskeligere å påvirke."
+     },
+     "regions": {
+      "NO-3029": "Indre Sogn"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "You can trigger avalanches on some steep slopes. Avalanches can get large enough to bury a car or destroy a small house (size 3)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475991",
+   "publicationTime": "2026-12-31T14:36:39Z",
+   "validTime": {
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær forsiktig i leområder med fokksnø. Det finnes områder med svake lag under den vindtransporterte snøen.",
    "regions": [
     {
      "regionID": "NO-3029",
@@ -138,7 +199,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Wind slabs may still be possible to trigger. Persistent weak layers may be triggered where the snowpack is thin, potentially resulting in large avalanches in the high mountains.",
+     "highlights": "Be careful in areas with fresh wind deposited snow. There may be pockets with a persistent weak layer beneath the wind depposited snow.",
      "regions": {
       "NO-3029": "Indre Sogn"
      }

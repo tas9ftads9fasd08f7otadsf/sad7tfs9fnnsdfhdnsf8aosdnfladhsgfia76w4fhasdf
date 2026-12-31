@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "IT-21-VC-01",
  "languages": [
   "de",
@@ -34,46 +34,46 @@
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "0bfe3ac8-6f1b-4e8a-820c-6b348d5a1fa8",
+   "bulletinID": "628026de-75b3-4026-905d-835085743f2b",
    "lang": "it",
-   "publicationTime": "2026-12-30T16:16:32Z",
+   "publicationTime": "2026-12-31T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T23:00:00Z",
-    "endTime": "2026-12-31T23:00:00Z"
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T23:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
     {
-     "regionID": "IT-21-CN-01",
-     "name": "Alpi Cozie Sud di confine"
+     "regionID": "IT-21-TO-01",
+     "name": "Alpi Graie di confine"
     },
     {
      "regionID": "IT-21-TO-02",
@@ -95,21 +95,74 @@
    "dangerRatings": [
     {
      "mainValue": "low",
-     "validTimePeriod": "all_day"
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "later"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "later"
     }
    ],
    "avalancheProblems": [
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "NW",
       "NE",
-      "N",
-      "E"
+      "NW",
+      "E",
+      "N"
      ],
-     "validTimePeriod": "all_day",
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "earlier",
      "snowpackStability": "poor",
      "frequency": "few",
+     "avalancheSize": 1
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "NE",
+      "NW",
+      "E",
+      "N"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "S",
+      "SW",
+      "NE",
+      "NW",
+      "E",
+      "W",
+      "N",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "some",
      "avalancheSize": 1
     }
    ],
@@ -117,22 +170,22 @@
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-31T23:00:00Z",
-      "endTime": "2027-01-01T23:00:00Z"
+      "startTime": "2027-01-01T23:00:00Z",
+      "endTime": "2027-01-02T23:00:00Z"
      },
      "highlights": "Con l'intensificarsi delle precipitazioni, ulteriore aumento del pericolo di valanghe."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Sulla dura superficie del manto nevoso sussiste un pericolo di caduta nelle zone ripide.",
-    "comment": "I punti pericolosi sono piuttosto rari e facili da individuare. Le valanghe sono solo di piccole dimensioni e per lo più solo distaccabili in seguito a un forte sovraccarico. Già una valanga di piccole dimensioni può provocare il trascinamento e la caduta di persone. Ciò soprattutto sui pendii molto ripidi ad alta quota. Al di sopra del limite del bosco le valanghe possono subire un distacco nella neve vecchia a cristalli angolari."
+    "highlights": "Con le nevicate e il vento a tratti forte proveniente da ovest, durante il pomeriggio si formerà una situazione valanghiva parzialmente delicata.",
+    "comment": "Mattinata: I punti pericolosi sono piuttosto rari e facili da individuare.\n\nA partire dal pomeriggio cadranno da 20 a 30 cm di neve al di sopra dei 1300 m circa. La neve fresca e la neve ventata si legheranno solo lentamente con la neve vecchia ad alta quota e in alta montagna. Le valanghe sono di dimensioni piuttosto piccole e a livello isolato distaccabili da un singolo appassionato di sport invernali. Ciò soprattutto sui pendii ripidi ad alta quota e in alta montagna.\nGià una valanga di piccole dimensioni può provocare il trascinamento e la caduta di persone."
    },
    "snowpackStructure": {
-    "comment": "A livello locale, cadrà poca neve. Attenzione ai sassi e dossi sempre più affioranti a causa delle alte temperature e dell'erosione da parte del vento. Con le forti oscillazioni di temperatura e il vento da forte a tempestoso, si è formata una crosta superficiale. Ciò soprattutto sui pendii soleggiati ripidi come pure alle quote di media montagna.\nIn quota, all'interno del manto nevoso si trovano isolati strati fragili, principalmente sui pendii ombreggiati.\nA tutte le esposizioni l'innevamento è estremamente variabile su piccola scala. Soprattutto sulle Prealpi così come a bassa quota c'è solo poca neve."
+    "comment": "A livello locale, cadrà neve al di sopra dei 1200 m circa. La neve vecchia è ben consolidata. La neve fresca e la neve ventata si depositeranno su una crosta soprattutto sui pendii molto ripidi esposti al sole e alle quote di media montagna.\n\nAttenzione ai sassi."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-31"
+     "mainDate": "2027-01-01"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -150,11 +203,11 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Auf der harten Schneeoberfläche besteht im Steilgelände Absturzgefahr.",
-      "comment": "Die Gefahrenstellen sind eher selten und gut zu erkennen. Die Lawinen sind nur klein und meist nur mit großer Belastung auslösbar. Schon eine kleine Lawine kann Personen mitreißen und zum Absturz bringen. Dies vor allem an sehr steilen Hängen in hohen Lagen. Lawinen können oberhalb der Waldgrenze im kantig aufgebauten Altschnee ausgelöst werden."
+      "highlights": "Mit Schneefall und teils starkem Westwind entsteht am Nachmittag eine teils heikle Lawinensituation.",
+      "comment": "Vormittag: Die Gefahrenstellen sind eher selten und gut zu erkennen.\n\nAb dem Nachmittag fallen oberhalb von rund 1300 m 20 bis 30 cm Schnee. Neu- und Triebschnee verbinden sich in hohen Lagen und im Hochgebirge nur langsam mit dem Altschnee. Die Lawinen sind eher klein und vereinzelt von einzelnen Wintersportlern auslösbar. Dies vor allem an steilen Hängen in hohen Lagen und im Hochgebirge.\nSchon eine kleine Lawine kann Personen mitreißen und zum Absturz bringen."
      },
      "snowpackStructure": {
-      "comment": "Es fällt lokal wenig Schnee. Achten Sie auf Steine ​​und Bodenwellen, die aufgrund der hohen Temperaturen und der windbedingten Erosion zunehmend zum Vorschein kommen. Mit starken Temperaturschwankungen und starkem bis stürmischem Wind bildete sich eine Oberflächenkruste. Dies vor allem an steilen Sonnenhängen sowie in mittleren Lagen.\nIn der Schneedecke sind in der Höhe einzelne Schwachschichten vorhanden, v.a. an Schattenhängen.\nAn allen Expositionen liegen kleinräumig stark unterschiedliche Schneehöhen. Vor allem in den Voralpen sowie in tiefen Lagen liegt kaum Schnee."
+      "comment": "Es fällt lokal Schnee oberhalb von rund 1200 m. Die Altschneedecke ist gut verfestigt. Neu- und Triebschnee werden vor allem an sehr steilen Sonnenhängen und in mittleren Lagen auf eine Kruste abgelagert.\n\nAchten Sie auf Steine ​​und Bodenwellen,."
      },
      "tendency": [
       {
@@ -163,7 +216,7 @@
      ],
      "regions": {
       "IT-21-VB-03": "Alpi Lepontine Sud",
-      "IT-21-CN-01": "Alpi Cozie Sud di confine",
+      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-TO-04": "Alpi Cozie",
       "IT-21-TO-02": "Alpi Cozie Nord di confine",
       "IT-21-VC-01": "Alpi Pennine"
@@ -171,11 +224,11 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "In steep terrain there is a danger of falling on the hard snow surface.",
-      "comment": "The avalanche prone locations are rather rare and are easy to recognise. The avalanches are only small and can mostly only be released by large loads. Even a small avalanche can sweep people along and give rise to falls. This applies in particular on very steep slopes at high altitude. Above the tree line avalanches can be triggered in the faceted old snow."
+      "highlights": "As a consequence of snowfall and the occasionally strong westerly wind, a sometimes precarious avalanche situation will develop in the afternoon.",
+      "comment": "Late morning: The avalanche prone locations are rather rare and are easy to recognise.\n\n20 to 30 cm of snow will fall from the afternoon above approximately 1300 m. The new snow and wind slabs are bonding only slowly with the old snowpack at high altitudes and in high Alpine regions. The avalanches are rather small and can be released in isolated cases by a single winter sport participant. This applies in particular on steep slopes at high altitudes and in high Alpine regions.\nEven a small avalanche can sweep people along and give rise to falls."
      },
      "snowpackStructure": {
-      "comment": "Little snow will fall in some localities. Watch out for rocks and bumps that are increasingly emerging due to high temperatures and wind erosion. As a consequence of highly fluctuating temperatures and the strong to storm force wind, a crust formed on the surface. This applies in particular on steep sunny slopes as well as at intermediate altitudes.\nIndividual weak layers exist in the snowpack at elevated altitudes, in particular on shady slopes.\nIn all aspects the amount of snow is subject to significant local variations. In particular in the Prealps as well as at low altitude hardly any snow is lying."
+      "comment": "Above approximately 1200 m snow will fall in some localities. The old snowpack is well consolidated. The new snow and wind slabs will be deposited on a crust in particular on very steep sunny slopes and at intermediate altitudes.\n\nWatch out for rocks and bumps."
      },
      "tendency": [
       {
@@ -184,7 +237,7 @@
      ],
      "regions": {
       "IT-21-VB-03": "Alpi Lepontine Sud",
-      "IT-21-CN-01": "Alpi Cozie Sud di confine",
+      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-TO-04": "Alpi Cozie",
       "IT-21-TO-02": "Alpi Cozie Nord di confine",
       "IT-21-VC-01": "Alpi Pennine"
@@ -192,11 +245,11 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Sur la surface de neige dure il existe en terrain raide un risque de chute.",
-      "comment": "Les endroits dangereux sont plutôt rares et facilement identifiables. Les avalanches sont uniquement petites et en général déclenchables seulement avec une surcharge importante. Même une petite avalanche peut entraîner des personnes et les faire chuter. Ceci surtout sur les pentes très raides à haute altitude. Des avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux au-dessus de la limite de la forêt."
+      "highlights": "Avec les chutes de neige et le vent d'ouest parfois fort, une situation avalancheuse partiellement délicate apparaît l'après-midi.",
+      "comment": "L'après-midi: Les endroits dangereux sont plutôt rares et facilement identifiables.\n\nÀ partir de l'après-midi il tombera au-dessus d'environ 1300 m de 20 à 30 cm de neige. La neige fraîche et la neige soufflée ne se lient que lentement avec la neige ancienne à haute altitude et en haute montagne. Les avalanches sont plutôt petites et de manière isolée déclenchables par un seul amateur de sports d'hiver. Ceci surtout sur les pentes raides à haute altitude et en haute montagne.\nMême une petite avalanche peut entraîner des personnes et les faire chuter."
      },
      "snowpackStructure": {
-      "comment": "Il tombe localement peu de neige. Attention aux pierres et aux bosses qui affleurent de plus en plus en raison des températures élevées et de l'érosion due au vent. Avec les fortes variations de température et le vent fort à tempétueux, une croûte de surface s'est formée. Ceci surtout sur les pentes raides ensoleillées comme à moyenne altitude.\nDans le manteau neigeux des couches fragiles isolées sont présentes en altitude, surtout sur les pentes à l'ombre.\nÀ toutes les expositions on trouve des hauteurs de neige très différentes à petite échelle. Surtout dans les Préalpes ainsi qu'à basse altitude il y a très peu de neige."
+      "comment": "Il tombe localement de la neige au-dessus d'environ 1200 m. Le manteau neigeux ancien est bien solidifié. La neige fraîche et la neige soufflée se déposeront sur une surface croûtée surtout sur les pentes très raides ensoleillées et à moyenne altitude.\n\nAttention aux pierres et aux bosses qui affleurent de plus en plus."
      },
      "tendency": [
       {
@@ -205,7 +258,7 @@
      ],
      "regions": {
       "IT-21-VB-03": "Alpi Lepontine Sud",
-      "IT-21-CN-01": "Alpi Cozie Sud di confine",
+      "IT-21-TO-01": "Alpi Graie di confine",
       "IT-21-TO-04": "Alpi Cozie",
       "IT-21-TO-02": "Alpi Cozie Nord di confine",
       "IT-21-VC-01": "Alpi Pennine"

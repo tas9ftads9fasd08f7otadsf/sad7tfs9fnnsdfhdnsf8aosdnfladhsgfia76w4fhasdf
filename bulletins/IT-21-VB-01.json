@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "IT-21-VB-01",
  "languages": [
   "de",
@@ -34,63 +34,43 @@
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 5
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "20ef80e6-d0f7-4840-aaf1-8be51f5b89ce",
+   "bulletinID": "6de05c58-f646-4209-bc8e-1eb1513e98a1",
    "lang": "it",
-   "publicationTime": "2026-12-30T16:16:32Z",
+   "publicationTime": "2026-12-31T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T23:00:00Z",
-    "endTime": "2026-12-31T23:00:00Z"
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T23:00:00Z"
    },
-   "unscheduled": true,
+   "unscheduled": false,
    "regions": [
-    {
-     "regionID": "IT-21-CN-04",
-     "name": "Alpi Marittime Orientali"
-    },
-    {
-     "regionID": "IT-21-CN-05",
-     "name": "Alpi Liguri"
-    },
-    {
-     "regionID": "IT-21-TO-01",
-     "name": "Alpi Graie di confine"
-    },
-    {
-     "regionID": "IT-21-TO-03",
-     "name": "Alpi Graie"
-    },
-    {
-     "regionID": "IT-21-TO-05",
-     "name": "IT-21-TO-05"
-    },
     {
      "regionID": "IT-21-VB-01",
      "name": "Alpi Pennine di confine"
@@ -104,82 +84,125 @@
     {
      "mainValue": "low",
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "2300"
      },
-     "validTimePeriod": "all_day"
+     "validTimePeriod": "earlier"
     },
     {
      "mainValue": "moderate",
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "2300"
      },
-     "validTimePeriod": "all_day"
+     "validTimePeriod": "earlier"
+    },
+    {
+     "mainValue": "moderate",
+     "validTimePeriod": "later"
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "new_snow",
+     "problemType": "wind_slab",
      "aspects": [
-      "NW",
-      "NE",
       "S",
-      "N",
-      "E",
-      "W",
       "SW",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "2000"
-     },
-     "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2
-    },
-    {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "NW",
       "NE",
-      "N",
+      "NW",
+      "W",
       "E",
+      "N",
       "SE"
      ],
      "elevation": {
       "lowerBound": "2300"
      },
-     "validTimePeriod": "all_day",
+     "validTimePeriod": "earlier",
      "snowpackStability": "poor",
      "frequency": "some",
      "avalancheSize": 2
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "S",
+      "SW",
+      "NE",
+      "NW",
+      "W",
+      "E",
+      "N",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "1500"
+     },
+     "validTimePeriod": "earlier",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 1
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "S",
+      "SW",
+      "NE",
+      "NW",
+      "W",
+      "E",
+      "N",
+      "SE"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 2
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "S",
+      "SW",
+      "NE",
+      "NW",
+      "E",
+      "W",
+      "N",
+      "SE"
+     ],
+     "validTimePeriod": "later",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1
     }
    ],
    "tendency": [
     {
      "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-31T23:00:00Z",
-      "endTime": "2027-01-01T23:00:00Z"
+      "startTime": "2027-01-01T23:00:00Z",
+      "endTime": "2027-01-02T23:00:00Z"
      },
      "highlights": "Con l'intensificarsi delle precipitazioni, ulteriore aumento del pericolo di valanghe."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Soprattutto lungo il confine con la Francia e sulla cresta settentrionale delle Alpi cadranno da 5 a 10 cm di neve, localmente anche di più.",
-    "comment": "In alcune regioni, cadrà un po' di neve. I punti pericolosi sono innevati e quindi difficili da individuare. Con neve fresca e vento da moderato a forte proveniente dai quadranti occidentali a partire dalla mattinata nelle conche, nei canaloni e dietro ai cambi di pendenza così come al di sopra del limite del bosco si formeranno accumuli di neve ventata facilmente distaccabili. In alcuni punti la neve fresca e quella ventata poggiano su una superficie del manto di neve vecchia liscia.\n\nSoprattutto sui pendii ombreggiati molto ripidi le valanghe possono subire un distacco nella neve vecchia a cristalli angolari e, a livello isolato raggiungere dimensioni medie. Ciò soprattutto in seguito a un forte sovraccarico.\n\nLungo il confine con la Svizzera e lungo il confine con la Francia e in quota, questi punti pericolosi sono più frequenti."
+    "highlights": "Durante il pomeriggio cadranno sino a 20 cm di neve al di sopra dei 900 m circa.",
+    "comment": "A livello locale ieri sono caduti da 5 a 10 cm di neve. Durante il pomeriggio cadranno sino a 20 cm di neve al di sopra dei 900 m circa.\n\nAd alta quota e in alta montagna: Con neve fresca e vento moderato proveniente dai quadranti occidentali soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza si formeranno accumuli di neve ventata in parte instabili. Possibili valanghe di neve a lastroni e valanghe asciutte di neve a debole coesione. Ciò in alcuni punti già da parte di un singolo appassionato di sport invernali.\n\nAlle quote di media montagna: La neve fresca si depositerà su una crosta. La principale fonte di pericolo è costituita da valanghe di neve a debole coesione. Alle basse quote e sui versanti soleggiati, la neve si depositerà sul suolo nudo."
    },
    "snowpackStructure": {
-    "comment": "In alcune regioni cadranno da 5 a 10 cm di neve, localmente anche di più. Il vento proveniente da ovest causerà il trasporto della neve fresca e, in parte, anche della neve vecchia. I punti pericolosi sono innevati e quindi difficili da individuare. Specialmente al di sopra del limite del bosco l'innevamento è estremamente variabile a seconda dell'azione del vento.\n\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati.\nAlle quote di bassa e media montagna è presente troppo poca neve per la pratica degli sport invernali."
+    "comment": "Ieri è caduta un po' di neve. A partire dal pomeriggio cadrà molta neve.\n\nIl vento proveniente da ovest causerà il trasporto della neve fresca e, in parte, anche della neve vecchia. Con neve fresca e forte vento, gli accumuli di neve ventata, prima piccoli, cresceranno ulteriormente.\n\nPrincipalmente sui pendii ripidi esposti al sole e alle quote di bassa e media montagna: La neve fresca e la neve ventata poggiano su una crosta.\nSoprattutto sui pendii ombreggiati ripidi, all'interno del manto di neve vecchia si trovano isolati strati fragili. A livello isolato le valanghe possono coinvolgere la neve vecchia."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-31"
+     "mainDate": "2027-01-01"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP6",
-      "DP1"
+      "DP6"
      ]
     },
     "RIKI": {
@@ -195,11 +218,11 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Es fallen vor allem entlang der Grenze zu Frankreich und am nördlichen Alpenkamm 5 bis 10 cm Schnee, lokal auch mehr.",
-      "comment": "Es fällt gebietsweise etwas Schnee. Die Gefahrenstellen sind überschneit und damit schwer zu erkennen. Mit Neuschnee und mäßigem bis starkem Wind aus westlichen Richtungen entstehen ab dem Vormittag in Rinnen, Mulden und hinter Geländekanten sowie oberhalb der Waldgrenze leicht auslösbare Triebschneeansammlungen. Neu- und Triebschnee liegen stellenweise auf einer glatten Altschneeoberfläche.\n\nLawinen können vor allem an sehr steilen Schattenhängen im kantig aufgebauten Altschnee ausgelöst werden und vereinzelt mittlere Größe erreichen. Dies vor allem mit großer Belastung.\n\nEntlang der Grenze zur Schweiz und entlang der Grenze zu Frankreich und in der Höhe sind diese Gefahrenstellen häufiger."
+      "highlights": "Am Nachmittag fallen oberhalb von rund 900 m bis zu 20 cm Schnee.",
+      "comment": "Gestern fielen lokal 5 bis 10 cm Schnee. Am Nachmittag fallen oberhalb von rund 900 m bis zu 20 cm Schnee.\n\nHohe Lagen und Hochgebirge: Mit Neuschnee und mäßigem Wind aus westlichen Richtungen entstehen vor allem in Rinnen, Mulden und hinter Geländekanten teils störanfällige Triebschneeansammlungen. Schneebrettlawinen und trockene Lockerschneelawinen sind möglich. Dies teilweise schon durch einzelne Wintersportler.\n\nMittlere Lagen: Der Neuschnee wird auf eine Kruste abgelagert. Lockerschneelawinen sind die Hauptgefahr. In tiefen Lagen und an Sonnenhängen lagert sich der Schnee auf dem schneefreien Boden ab."
      },
      "snowpackStructure": {
-      "comment": "Es fallen gebietsweise 5 bis 10 cm Schnee, lokal auch mehr. Der Westwind verfrachtet den Neuschnee und teilweise auch Altschnee. Die Gefahrenstellen sind überschneit und damit schwer zu erkennen. V.a. oberhalb der Waldgrenze liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen.\n\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen.\nIn tiefen und mittleren Lagen liegt für Schneesport zu wenig Schnee."
+      "comment": "Gestern fiel etwas Schnee. Ab dem Nachmittag fällt viel Schnee.\n\nDer Westwind verfrachtet den Neuschnee und teilweise auch Altschnee. Mit Neuschnee und starkem Wind wachsen die zuvor kleinen Triebschneeansammlungen weiter an.\n\nBesonders steile Sonnenhänge und tiefe und mittlere Lagen: Neu- und Triebschnee liegen auf einer Kruste.\nIn der Altschneedecke sind vor allem an steilen Schattenhängen einzelne Schwachschichten vorhanden. Die Lawinen können vereinzelt im Altschnee anreißen."
      },
      "tendency": [
       {
@@ -207,22 +230,17 @@
       }
      ],
      "regions": {
-      "IT-21-TO-01": "Alpi Graie di confine",
-      "IT-21-CN-04": "Alpi Marittime Orientali",
-      "IT-21-CN-05": "Alpi Liguri",
-      "IT-21-TO-05": "IT-21-TO-05",
-      "IT-21-TO-03": "Alpi Graie",
       "IT-21-VB-01": "Alpi Pennine di confine",
       "IT-21-VB-02": "Alpi Lepontine Nord"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "In particular along the border with France and on the northern Alpine ridge 5 to 10 cm of snow, and even more in some localities, will fall.",
-      "comment": "Some snow will fall in some regions. The avalanche prone locations are covered with new snow and are therefore difficult to recognise. As a consequence of new snow and a moderate to strong wind from westerly directions, easily released wind slabs will form from late morning in gullies and bowls and behind abrupt changes in the terrain as well as above the tree line. In some places new snow and wind slabs are lying on the smooth surface of an old snowpack.\n\nIn particular on very steep shady slopes avalanches can be triggered in the faceted old snow and reach medium size in isolated cases. This applies in particular in case of a large load.\n\nAlong the border with Switzerland and along the border with France and at elevated altitudes these avalanche prone locations are more prevalent."
+      "highlights": "Up to 20 cm of snow will fall in the afternoon above approximately 900 m.",
+      "comment": "In some localities 5 to 10 cm of snow fell yesterday. Up to 20 cm of snow will fall in the afternoon above approximately 900 m.\n\nHigh altitudes and the high Alpine regions: As a consequence of new snow and a moderate wind from westerly directions, sometimes avalanche prone wind slabs will form in particular in gullies and bowls and behind abrupt changes in the terrain. Slab avalanches and dry loose snow avalanches are possible. This applies even in case of a single winter sport participant in some cases.\n\nIntermediate altitudes: The new snow will be deposited on a crust. Loose snow avalanches are the main danger. At low elevations and on sun-exposed slopes, snow will settle on bare ground."
      },
      "snowpackStructure": {
-      "comment": "In some regions 5 to 10 cm of snow, and even more in some localities, will fall. The westerly wind will transport the new snow and, in some cases, old snow as well. The avalanche prone locations are covered with new snow and are therefore difficult to recognise. In particular above the tree line snow depths vary greatly, depending on the infuence of the wind.\n\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes.\nAt low and intermediate altitudes from a snow sport perspective, insufficient snow is lying."
+      "comment": "Some snow fell yesterday. A lot of snow will fall from the afternoon.\n\nThe westerly wind will transport the new snow and, in some cases, old snow as well. As a consequence of new snow and strong wind the previously small wind slabs will increase in size additionally.\n\nEspecially steep sunny slopes and low and intermediate altitudes: The new snow and wind slabs are lying on a crust.\nIndividual weak layers exist in the old snowpack in particular on steep shady slopes. In isolated cases the avalanches can be released in the old snow."
      },
      "tendency": [
       {
@@ -230,22 +248,17 @@
       }
      ],
      "regions": {
-      "IT-21-TO-01": "Alpi Graie di confine",
-      "IT-21-CN-04": "Alpi Marittime Orientali",
-      "IT-21-CN-05": "Alpi Liguri",
-      "IT-21-TO-05": "IT-21-TO-05",
-      "IT-21-TO-03": "Alpi Graie",
       "IT-21-VB-01": "Alpi Pennine di confine",
       "IT-21-VB-02": "Alpi Lepontine Nord"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "Il tombe surtout le long de la frontière française et sur la crête nord des Alpes de 5 à 10 cm de neige, localement plus.",
-      "comment": "Il tombe un peu de neige dans certaines régions. Les endroits dangereux sont recouverts de neige fraîche et ainsi difficilement identifiables. Des accumulations de neige soufflée facilement déclenchables se forment avec la neige fraîche et le vent de secteur ouest modéré à fort à partir de la matinée dans les combes, couloirs et derrière les ruptures de terrain ainsi qu'au-dessus de la limite de la forêt. La neige fraîche et soufflée reposent par endroits sur la surface lisse de la neige ancienne.\n\nDes avalanches peuvent être déclenchées dans la neige ancienne ayant subi une métamorphose constructive à grain anguleux surtout sur les pentes très raides à l'ombre et atteindre une taille moyenne de manière isolée. Ceci surtout avec une surcharge importante.\n\nLe long de la frontière suisse et le long de la frontière française et en altitude ces endroits dangereux sont plus fréquents."
+      "highlights": "L'après-midi il tombera au-dessus d'environ 900 m jusqu'à 20 cm de neige.",
+      "comment": "Hier il est tombé localement de 5 à 10 cm de neige. L'après-midi il tombera au-dessus d'environ 900 m jusqu'à 20 cm de neige.\n\nÀ haute altitude et en haute montagne: Des accumulations de neige soufflée en partie fragiles se forment avec la neige fraîche et le vent de secteur ouest modéré surtout dans les combes, couloirs et derrière les ruptures de terrain. Des avalanches de plaque de neige et des avalanches de neige meuble sèche sont possibles. Ceci parfois déjà par un seul adepte des sports d'hiver.\n\nAux altitudes moyennes: La neige fraîche se dépose sur une surface croûtée. Des avalanches de neige meuble sont le danger principal. À basse altitude et sur les versants ensoleillés, la neige se déposera sur le sol nu."
      },
      "snowpackStructure": {
-      "comment": "Il tombe dans certaines régions de 5 à 10 cm de neige, localement plus. Le vent de l'ouest transporte la neige fraîche et partiellement aussi la neige ancienne. Les endroits dangereux sont recouverts de neige fraîche et ainsi difficilement identifiables. Surtout au-dessus de la limite de la forêt on trouve suivant l'influence du vent des hauteurs de neiges très différentes.\n\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre.\nÀ basse et moyenne altitude il y a trop peu de neige pour les sports d'hiver."
+      "comment": "Hier il est tombé un peu de neige. À partir de l'après-midi il tombera beaucoup de neige.\n\nLe vent de l'ouest transporte la neige fraîche et partiellement aussi la neige ancienne. Les accumulations de neige soufflée auparavant petites se développent encore avec la neige fraîche et le vent fort.\n\nSpécialement sur les pentes raides ensoleillées et à basses et moyennes altitudes: La neige fraîche et la neige soufflée reposent sur une surface croûtée.\nDans le manteau neigeux ancien des couches fragiles isolées sont présentes, surtout sur les pentes raides à l'ombre. Les avalanches peuvent se déclencher dans la neige ancienne de manière isolée."
      },
      "tendency": [
       {
@@ -253,11 +266,6 @@
       }
      ],
      "regions": {
-      "IT-21-TO-01": "Alpi Graie di confine",
-      "IT-21-CN-04": "Alpi Marittime Orientali",
-      "IT-21-CN-05": "Alpi Liguri",
-      "IT-21-TO-05": "IT-21-TO-05",
-      "IT-21-TO-03": "Alpi Graie",
       "IT-21-VB-01": "Alpi Pennine di confine",
       "IT-21-VB-02": "Alpi Lepontine Nord"
      }

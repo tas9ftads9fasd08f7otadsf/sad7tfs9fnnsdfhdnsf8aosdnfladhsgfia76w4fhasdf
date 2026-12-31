@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "SI-3",
  "languages": [
   "de",
@@ -34,43 +34,47 @@
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://static.si.lawinen-warnung.eu/bulletins/latest/SI_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 3
+     "bulletins": 2
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "c75ca7a7-b242-4259-9fb3-fdc9a2a877cc",
+   "bulletinID": "592edad0-dcf4-46f8-bc92-dcb649a5908d",
    "lang": "sl",
-   "publicationTime": "2026-12-30T16:00:00Z",
+   "publicationTime": "2026-12-31T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T16:00:00Z",
-    "endTime": "2026-12-31T16:00:00Z"
+    "startTime": "2026-12-31T16:00:00Z",
+    "endTime": "2027-01-01T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
+    {
+     "regionID": "SI-1",
+     "name": "Zahodne Karavanke"
+    },
     {
      "regionID": "SI-2",
      "name": "Osrednje Karavanke"
@@ -96,42 +100,19 @@
     {
      "mainValue": "moderate",
      "elevation": {
-      "upperBound": "1700"
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "1700"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "E",
-      "SW",
-      "N",
-      "NE",
-      "W",
-      "S",
-      "NW",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "1700"
-     },
-     "validTimePeriod": "all_day",
-     "dangerRatingValue": "considerable",
-     "customData": {
-      "ALBINA": {
-       "avalancheType": "loose"
-      }
-     }
-    },
     {
      "problemType": "wind_slab",
      "aspects": [
@@ -140,7 +121,7 @@
       "NE"
      ],
      "elevation": {
-      "lowerBound": "treeline"
+      "lowerBound": "1800"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "considerable",
@@ -163,7 +144,30 @@
       "SE"
      ],
      "elevation": {
-      "upperBound": "1700"
+      "lowerBound": "1800"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "considerable",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "loose"
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "E",
+      "SW",
+      "N",
+      "NE",
+      "W",
+      "S",
+      "NW",
+      "SE"
+     ],
+     "elevation": {
+      "upperBound": "1800"
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
@@ -176,30 +180,30 @@
    ],
    "tendency": [
     {
-     "tendencyType": "steady",
+     "tendencyType": "increasing",
      "validTime": {
-      "startTime": "2026-12-31T16:00:00Z",
-      "endTime": "2027-01-01T16:00:00Z"
+      "startTime": "2027-01-01T16:00:00Z",
+      "endTime": "2027-01-02T16:00:00Z"
      },
-     "highlights": "V petek bo nevarnost plazov ostala podobna. V soboto se bo nevarnost plazov zaradi močnega jugozahodnega vetra in novega sneženja še povečala."
+     "highlights": "V soboto se bo nevarnost plazov zaradi močnega jugozahodnega vetra in novega sneženja še povečala."
     }
    ],
    "avalancheActivity": {
-    "comment": "V sredo zvečer se bodo na severozahodu države začele pojavljati padavine, v noči na četrtek se bo krepil jugozahodni veter. V četrtek se bodo padavine okrepile, meja sneženja bo čez dan večinoma med 1400 m in 1700 m.\nNad višino meje sneženja se bodo naravno prožili večinoma srednje veliki plazovi suhega nesprijetega snega. Močan do zmeren jugozahodni veter bo oblikoval nove snežne zamete na zavetrnih straneh.\nNevarnost proženja snežnih plazov se bo čez dan povečevala."
+    "comment": "V četrtek je snežilo, ob tem pa se je krepil jugozahodni veter. Meja sneženja se je večinoma gibala med 1500 in 1700 m nadmorske višine.\nV visokogorju se lahko naravno sprožijo manjši do srednje veliki plazovi suhega nesprijetega snega. Glavno nevarnost predstavljajo obsežnejša območja napihanega snega, ki so ob zmernem do močnem jugozahodnem vetru nastala na zavetrnih pobočjih, zlasti v bližini grebenov in v grapah."
    },
    "snowpackStructure": {
-    "comment": "Skupno bo do četrtka zvečer zapadlo do 50 cm novega snega. Sneg se bo slabo sprijemal z večinoma trdo in pomrznjeno staro snežno podlago. Stara snežna odeja je zaradi vetra zelo neenakomerno razporejena, v sredogorju je starega snega malo.\nOkrepljen jugozahodnik bo gradil nove zamete na zavetrnih straneh. Globlje v stari snežni odeji, predvsem na osojnih straneh, se nahajajo šibke plasti osreženih zrn in globinskega sreža."
+    "comment": "Do četrtka zvečer je skupno zapadlo okoli 30 cm novega snega. Nad okoli 1700 m nadmorske višine je padal suh in rahel sneg, ki se je slabo sprijel z večinoma trdo in pomrznjeno staro snežno podlago. Nižje sta se izmenjevala dež in sneg. Novi sneg je bil tam bolj moker in se je bolje sprijel s podlago. Kjer je dež zmočil snežno odejo, bo ta ob ohladitvi pomrznila.\nOkrepljen jugozahodnik je gradil nove zamete na zavetrnih straneh. Globlje v stari snežni odeji, predvsem na osojnih straneh, se nahajajo šibke plasti osreženih zrn in globinskega sreža."
    },
    "weatherForecast": {
-    "comment": "Oblačno bo in megleno s pogostimi padavinami. Meja sneženja bo večinoma med 1400 in 1700 m, v noči na petek pa se bo spustila do okoli 800 m nadmorske višine. Pihal bo zmeren do močan jugozahodnik. Temperatura na 1500 m bo sredi dneva okoli 2 °C, na 2500 m pa -3 °C."
+    "comment": "Pretežno oblačno bo in ponekod občasno megleno. Občasno bo nekaj več jasnine v visokogorju. Čez dan bo še lahko nastala kakšna snežna ploha. Do sredine dneva bo pihal šibak do zmeren jugozahodnik, ki se bo popoldne krepil. Temperatura na 1500 m bo sredi dneva okoli -3 °C, na 2500 m pa -9 °C."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2026-12-31"
+     "mainDate": "2027-01-01"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP5"
+      "DP4"
      ]
     },
     "RIKI": {
@@ -215,17 +219,17 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "comment": "Am Mittwochabend werden im Nordwesten des Landes Niederschläge einsetzen, in der Nacht zum Donnerstag wird der Südwestwind zunehmen. Am Donnerstag werden die Niederschläge zunehmen, die Schneefallgrenze wird tagsüber meist zwischen 1400 m und 1700 m liegen.\nOberhalb der Schneefallgrenze werden sich überwiegend mittelgroße Lawinen aus trockenem, nicht verfestigtem Schnee auf natürliche Weise lösen. Ein starker bis mäßiger Südwestwind wird auf den windgeschützten Hängen neue Schneeverwehungen bilden.\nDie Lawinengefahr wird im Laufe des Tages zunehmen."
+      "comment": "Am Donnerstag schneite es, wobei der Südwestwind zunahm. Die Schneefallgrenze lag größtenteils zwischen 1500 und 1700 m ü. NN.\nIm Hochgebirge können sich kleinere bis mittelgroße Lawinen aus trockenem, nicht verfestigtem Schnee auf natürliche Weise lösen. Die größte Gefahr geht von ausgedehnten Bereichen mit Triebschnee aus, die sich bei mäßigem bis starkem Südwestwind an windgeschützten Hängen gebildet haben, insbesondere in der Nähe von Graten und in Rinnen."
      },
      "snowpackStructure": {
-      "comment": "Insgesamt werden bis Donnerstagabend bis zu 50 cm Neuschnee fallen. Der Schnee wird sich nur schlecht mit der überwiegend harten und gefrorenen alten Schneedecke verbinden. Die alte Schneedecke ist aufgrund des Windes sehr ungleichmäßig verteilt, im Mittelgebirge liegt nur wenig Altschnee.\nEin verstärkter Südwestwind wird auf den windgeschützten Hängen neue Schneeverwehungen bilden. Tiefer in der alten Schneedecke, vor allem auf den exponierten Hängen, befinden sich schwache Schichten aus abgeschliffenen Körnern und Tiefenschnee."
+      "comment": "Bis Donnerstagabend sind insgesamt etwa 30 cm Neuschnee gefallen. Oberhalb von etwa 1700 m ü. NN fiel trockener und leichter Schnee, der sich nur schlecht mit der meist harten und gefrorenen alten Schneedecke verband. In tieferen Lagen wechselten sich Regen und Schnee ab. Der Neuschnee war dort feuchter und hat sich besser mit der Unterlage verbunden. Dort, wo der Regen die Schneedecke durchnässt hat, wird diese bei Abkühlung gefrieren.\nEin verstärkter Südwestwind bildete an den Windschattenhängen neue Triebschneeansammlungen. Tiefer in der alten Schneedecke, vor allem an den Sonnenhängen, befinden sich schwache Schichten aus abgeschliffenen Körnern und Tiefenschnee."
      },
      "weatherForecast": {
-      "comment": "Es wird bewölkt und neblig mit häufigen Niederschlägen. Die Schneefallgrenze liegt größtenteils zwischen 1400 und 1700 m, in der Nacht zum Freitag sinkt sie jedoch auf etwa 800 m über dem Meeresspiegel. Es weht ein mäßiger bis starker Südwestwind. Die Temperatur auf 1500 m liegt zur Mittagszeit bei etwa 2 °C, auf 2500 m bei -3 °C."
+      "comment": "Es wird überwiegend bewölkt sein und stellenweise zeitweise neblig. Im Hochgebirge wird es zeitweise etwas klarer sein. Im Laufe des Tages kann es noch zu vereinzelten Schneeschauern kommen. Bis zur Mittagszeit weht ein schwacher bis mäßiger Südwestwind, der am Nachmittag an Stärke zunimmt. Die Temperatur auf 1500 m liegt zur Mittagszeit bei etwa -3 °C, auf 2500 m bei -9 °C."
      },
      "tendency": [
       {
-       "highlights": "Am Freitag bleibt die Lawinengefahr unverändert. Am Samstag wird die Lawinengefahr aufgrund des starken Südwestwinds und weiterer Schneefälle noch weiter zunehmen."
+       "highlights": "Am Samstag wird die Lawinengefahr aufgrund des starken Südwestwinds und weiterer Schneefälle noch weiter zunehmen."
       }
      ],
      "regions": {
@@ -233,22 +237,23 @@
       "SI-8": "Östliche Julische Alpen",
       "SI-3": "Steiner Alpen",
       "SI-4": "Kamnik-Savinja-Alpen",
+      "SI-1": "Westliche Karawanken",
       "SI-2": "Zentrale Karawanken"
      }
     },
     "en": {
      "avalancheActivity": {
-      "comment": "On Wednesday evening, rainfall will begin in the north-west of the country, and the south-westerly wind will pick up during the night leading into Thursday. On Thursday, the precipitation will intensify, with the snow line generally lying between 1,400 m and 1,700 m during the day.\nAbove the snow line, mostly medium-sized avalanches of dry, unconsolidated snow will occur naturally. A strong to moderate south-westerly wind will form new snow drifts on leeward slopes.\nThe risk of avalanches will increase during the day."
+      "comment": "It snowed on Thursday, whilst a south-westerly wind picked up. The snow line was generally between 1,500 and 1,700 metres above sea level.\nIn the high mountains, small to medium-sized avalanches of dry, unconsolidated snow may be triggered naturally. The main danger is posed by extensive areas of wind-drifted snow, which have formed on leeward slopes in moderate to strong south-westerly winds, particularly near ridges and in gullies."
      },
      "snowpackStructure": {
-      "comment": "In total, up to 50 cm of fresh snow is expected to fall by Thursday evening. The snow will not bond well with the mostly hard and frozen old snow base. Due to the wind, the old snowpack is very unevenly distributed; there is little old snow in the mid-mountain regions.\nA strengthening south-westerly wind will build up new drifts on leeward slopes. Deeper within the old snowpack, particularly on windward slopes, there are weak layers of sheared grains and deep-seated shearing."
+      "comment": "By Thursday evening, a total of around 30 cm of fresh snow had fallen. Above around 1,700 metres above sea level, dry, light snow fell, which did not bond well with the mostly hard and frozen old snowpack. At lower altitudes, rain and snow alternated. The fresh snow there was wetter and bonded better with the underlying layer. Where the rain has wetted the snowpack, it will freeze as temperatures drop.\nA strengthening south-westerly wind was forming new drifts on the leeward slopes. Deeper within the old snowpack, particularly on the windward slopes, there are weak layers of sheared grains and deep-seated shearing."
      },
      "weatherForecast": {
-      "comment": "It will be cloudy and misty with frequent showers. The snow line will generally be between 1,400 and 1,700 metres, but will drop to around 800 metres above sea level during the night leading into Friday. A moderate to strong south-westerly wind will blow. The temperature at 1,500 m will be around 2 °C at midday, and -3 °C at 2,500 m."
+      "comment": "It will be mainly cloudy, with occasional fog in places. There will be occasional clearer spells in the high mountains. A few snow showers may still occur during the day. Until midday, a light to moderate south-westerly wind will blow, strengthening in the afternoon. The temperature at 1,500 m will be around -3 °C at midday, and -9 °C at 2,500 m."
      },
      "tendency": [
       {
-       "highlights": "On Friday, the risk of avalanches will remain similar. On Saturday, the risk of avalanches will increase further due to strong south-westerly winds and fresh snowfall."
+       "highlights": "On Saturday, the risk of avalanches will increase further due to strong south-westerly winds and fresh snowfall."
       }
      ],
      "regions": {
@@ -256,22 +261,23 @@
       "SI-8": "Eastern Julian Alps",
       "SI-3": "Kamnik Alps",
       "SI-4": "Savinja Alps and Carinthia",
+      "SI-1": "Western Karawanks",
       "SI-2": "Central Karawanks"
      }
     },
     "it": {
      "avalancheActivity": {
-      "comment": "Mercoledì sera inizieranno a verificarsi precipitazioni nella parte nord-occidentale del Paese; nella notte tra mercoledì e giovedì il vento da sud-ovest si intensificherà. Giovedì le precipitazioni si intensificheranno; durante il giorno il limite della neve si attesterà prevalentemente tra i 1400 m e i 1700 m.\nAl di sopra del limite della neve si verificheranno valanghe per lo più di media entità, costituite da neve secca e non compatta. Un vento da sud-ovest da forte a moderato formerà nuovi cumuli di neve sui versanti sottovento.\nIl pericolo di valanghe aumenterà nel corso della giornata."
+      "comment": "Giovedì ha nevicato e, nel contempo, il vento da sud-ovest si è intensificato. Il limite della neve si è attestato per lo più tra i 1500 e i 1700 m s.l.m.\nIn alta montagna possono verificarsi valanghe naturali di neve asciutta e non compatta, di dimensioni da piccole a medie. Il pericolo principale è rappresentato dalle estese zone di neve accumulata dal vento, formatisi in presenza di vento da sud-ovest da moderato a forte sui versanti sottovento, in particolare in prossimità delle creste e nei canaloni."
      },
      "snowpackStructure": {
-      "comment": "Complessivamente, entro giovedì sera cadranno fino a 50 cm di neve fresca. La neve si legherà male al manto nevoso pregresso, prevalentemente duro e ghiacciato. Il manto nevoso pregresso è distribuito in modo molto irregolare a causa del vento; nelle zone di media montagna la neve pregressa è scarsa.\nIl vento da sud-ovest in intensificazione formerà nuovi cumuli di neve sui versanti sottovento. Più in profondità nel manto nevoso preesistente, soprattutto sui versanti esposti al sole, si trovano strati deboli di granuli smussati e di neve compatta in profondità."
+      "comment": "Fino a giovedì sera sono caduti complessivamente circa 30 cm di neve fresca. Al di sopra dei 1700 m s.l.m. è caduta neve asciutta e leggera, che si è fissata male al manto nevoso pregresso, per lo più duro e ghiacciato. A quote più basse si sono alternati pioggia e neve. La neve fresca era più umida e si è aderita meglio al sottofondo. Laddove la pioggia ha inumidito il manto nevoso, questo si congelerà con l’abbassarsi delle temperature.\nIl vento da sud-ovest, che si è intensificato, ha formato nuovi cumuli di neve sui versanti sottovento. Più in profondità nel vecchio manto nevoso, soprattutto sui versanti esposti al sole, si trovano strati fragili di granuli scheggiati e di neve scheggiata in profondità."
      },
      "weatherForecast": {
-      "comment": "Il cielo sarà nuvoloso e nebbioso, con precipitazioni frequenti. Il limite della neve si attesterà per lo più tra i 1400 e i 1700 m, ma nella notte tra giovedì e venerdì scenderà fino a circa 800 m s.l.m. Soffierà un vento da sud-ovest da moderato a forte. La temperatura a 1500 m sarà di circa 2 °C a metà giornata, mentre a 2500 m sarà di -3 °C."
+      "comment": "Il cielo sarà prevalentemente nuvoloso e, in alcune zone, occasionalmente nebbioso. In alta montagna si registreranno sporadici schiarimenti. Nel corso della giornata potrebbero verificarsi ancora qualche rovescio di neve. Fino a metà giornata soffierà un vento da sud-ovest da debole a moderato, che nel pomeriggio si intensificherà. La temperatura a 1500 m sarà intorno ai -3 °C a metà giornata, mentre a 2500 m sarà di -9 °C."
      },
      "tendency": [
       {
-       "highlights": "Venerdì il rischio di valanghe rimarrà simile. Sabato il rischio di valanghe aumenterà ulteriormente a causa del forte vento da sud-ovest e delle nuove nevicate."
+       "highlights": "Sabato il rischio di valanghe aumenterà ulteriormente a causa del forte vento da sud-ovest e delle nuove nevicate."
       }
      ],
      "regions": {
@@ -279,6 +285,7 @@
       "SI-8": "Alpi Giulie orientali",
       "SI-3": "Alpi di Kamnik",
       "SI-4": "Alpi di Savinja e Carinzia",
+      "SI-1": "Caravanche occidentali",
       "SI-2": "Caravanche centrali"
      }
     }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "NO-3017",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,75 @@
    }
   },
   {
-   "bulletinID": "nve-475868",
-   "publicationTime": "2026-12-30T14:37:05Z",
+   "bulletinID": "nve-475932",
+   "publicationTime": "2026-12-31T14:36:39Z",
    "validTime": {
     "startTime": "2026-12-31T23:00:00Z",
     "endTime": "2027-01-01T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Det kan vere lett å løyse ut skred i fersk fokksnø.",
+   "highlights": "Et vedvarende svakt lag av kantkorn kan være lett å påvirke. Utbredelsen er usikker. Vær også oppmerksom på fersk fokksnø i vestvendt terreng.",
+   "regions": [
+    {
+     "regionID": "NO-3017",
+     "name": "Svartisen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Fokksnø har vært det mest fremtredende skredproblemet de siste dagene, men en ny observasjon fra Beiarn torsdag viser imidlertid at det også finnes et vedvarende svakt lag av kantkorn dypere i snødekket. Laget er lett å påvirke, og brudd kan forplante seg. Utbredelsen er usikker, men trolig begrenset. Der laget finnes, kan en skikjører løse ut middels store skred.\n\nKraftig vind kan i tillegg føre til at det dannes ustabile fokksnøflak i vestvendt terreng. Det kan ta tid før flakene stabiliserer seg, særlig der de legger seg over rim og kantkorn i snøoverflaten.\n\nLite snø, oppstikkende stein og skare kan gjøre det krevende å ferdes på ski i lavereliggende områder."
+   },
+   "snowpackStructure": {
+    "comment": "I lavereliggende områder er det bart eller et tynt snødekke av is og skare. Snøgrensen er høyest lengst ut på kysten.\n\nSelv om snødekket fortsatt er tynt, øker snødybden fra ca. 300–500 moh. Over denne høyden er snøen tørr og vindpåvirket i varierende grad.\n\nDet er mest snø i nord- og østvendte fjellsider. Det var vest i regionen det kom mest snø i starten av denne uka.\n\nTorsdag ble det observert et lag med kantkorn (1 mm) på ca. 70 cm dybde i tilknytning til et skarelag i Beiarn. Laget bryter lett og glatt, og brudd kan forplante seg (ECTP21). Det ligger også mye kantkorn og rim i overflaten som kan bli et problem senere når det dannes et flak over."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "A persistent weak layer of faceted snow may be easily triggered. Its spatial distribution is uncertain. Also be aware of fresh wind slabs on west-facing slopes.",
+     "avalancheActivity": {
+      "comment": "Fokksnø har vært det mest fremtredende skredproblemet de siste dagene, men en ny observasjon fra Beiarn torsdag viser imidlertid at det også finnes et vedvarende svakt lag av kantkorn dypere i snødekket. Laget er lett å påvirke, og brudd kan forplante seg. Utbredelsen er usikker, men trolig begrenset. Der laget finnes, kan en skikjører løse ut middels store skred.\n\nKraftig vind kan i tillegg føre til at det dannes ustabile fokksnøflak i vestvendt terreng. Det kan ta tid før flakene stabiliserer seg, særlig der de legger seg over rim og kantkorn i snøoverflaten.\n\nLite snø, oppstikkende stein og skare kan gjøre det krevende å ferdes på ski i lavereliggende områder."
+     },
+     "snowpackStructure": {
+      "comment": "I lavereliggende områder er det bart eller et tynt snødekke av is og skare. Snøgrensen er høyest lengst ut på kysten.\n\nSelv om snødekket fortsatt er tynt, øker snødybden fra ca. 300–500 moh. Over denne høyden er snøen tørr og vindpåvirket i varierende grad.\n\nDet er mest snø i nord- og østvendte fjellsider. Det var vest i regionen det kom mest snø i starten av denne uka.\n\nTorsdag ble det observert et lag med kantkorn (1 mm) på ca. 70 cm dybde i tilknytning til et skarelag i Beiarn. Laget bryter lett og glatt, og brudd kan forplante seg (ECTP21). Det ligger også mye kantkorn og rim i overflaten som kan bli et problem senere når det dannes et flak over."
+     },
+     "regions": {
+      "NO-3017": "Svartisen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475984",
+   "publicationTime": "2026-12-31T14:36:39Z",
+   "validTime": {
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Et vedvarende svakt lag av kantkorn kan være lett å påvirke. Utbredelsen er usikker. Vær også oppmerksom på fersk fokksnø i vestvendt terreng.",
    "regions": [
     {
      "regionID": "NO-3017",
@@ -135,7 +196,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "It can be easy to trigger avalanches in wind slabs.",
+     "highlights": "A persistent weak layer of faceted snow may be easily triggered. Its spatial distribution is uncertain. Also be aware of fresh wind slabs on west-facing slopes.",
      "regions": {
       "NO-3017": "Svartisen"
      }

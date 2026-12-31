@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "NO-3022",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -108,14 +108,78 @@
    }
   },
   {
-   "bulletinID": "nve-475822",
-   "publicationTime": "2026-12-30T14:37:05Z",
+   "bulletinID": "nve-475933",
+   "publicationTime": "2026-12-31T14:36:39Z",
    "validTime": {
     "startTime": "2026-12-31T23:00:00Z",
     "endTime": "2027-01-01T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær varsom i terreng som har samla fokksnø. Skred er lettest å løse ut der fokksnølaget er tynt eller mykt.",
+   "highlights": "Lokalt kan det være ustabile fokksnøflak i høyfjellet. Unngå bratte formasjoner der det nylig har blåst inn snø.",
+   "regions": [
+    {
+     "regionID": "NO-3022",
+     "name": "Trollheimen"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Skredfaren er primært knyttet til områder med fokksnø i høyfjellet. Det er for det meste vanskelig å løse ut skred, men vær oppmerksom på lokale forskjeller. Unngå bratte formasjoner der fokksnø nylig har lagt seg.\n\nI høyfjellet har det tidligere vært observert svake lag i forbindelse med mildværsskare. Dersom det oppstår faretegn som for eksempel drønn, bør bratt terreng unngås."
+   },
+   "snowpackStructure": {
+    "comment": "Overflata består av nysnø fra siste dagers snøfall. Snøgrensa har variert, men lokalt er det nå snø på bakken over 100 moh. Det gamle snødekket er svært tynt og stort sett smelteomdanna høyt til fjells etter flere runder med mildvær i desember, seinest 2. juledag. Man må stort sett over tregrensa for å finne såle under nysnøen, noe lavere i indre strøk.\n\nHøyt til fjells, under tynne skarelag og under tynne fokksnøflak kan det ha dannet seg et vedvarende svakt lag av kantkorn. Det er imidlertid ikke et skredproblem per nå."
+   },
+   "weatherReview": {
+    "comment": "Ved Åbittind er det observert naturlig utløste skred str.2 tirsdag."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs can be triggered in the alpine. Avoid recently loaded steep slopes.\nThe region still has quite a thin snow pack, especially in the inner parts towards Oppdal.\n\nOn isolated features, persistent weak layers have been observed. If any danger sign, such as whoompfing sounds, occurs, avoid steep terrain in those areas.",
+     "avalancheActivity": {
+      "comment": "Skredfaren er primært knyttet til områder med fokksnø i høyfjellet. Det er for det meste vanskelig å løse ut skred, men vær oppmerksom på lokale forskjeller. Unngå bratte formasjoner der fokksnø nylig har lagt seg.\n\nI høyfjellet har det tidligere vært observert svake lag i forbindelse med mildværsskare. Dersom det oppstår faretegn som for eksempel drønn, bør bratt terreng unngås."
+     },
+     "snowpackStructure": {
+      "comment": "Overflata består av nysnø fra siste dagers snøfall. Snøgrensa har variert, men lokalt er det nå snø på bakken over 100 moh. Det gamle snødekket er svært tynt og stort sett smelteomdanna høyt til fjells etter flere runder med mildvær i desember, seinest 2. juledag. Man må stort sett over tregrensa for å finne såle under nysnøen, noe lavere i indre strøk.\n\nHøyt til fjells, under tynne skarelag og under tynne fokksnøflak kan det ha dannet seg et vedvarende svakt lag av kantkorn. Det er imidlertid ikke et skredproblem per nå."
+     },
+     "weatherReview": {
+      "comment": "Ved Åbittind er det observert naturlig utløste skred str.2 tirsdag."
+     },
+     "regions": {
+      "NO-3022": "Trollheimen"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-475962",
+   "publicationTime": "2026-12-31T14:36:39Z",
+   "validTime": {
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Lokalt kan det være ustabile fokksnøflak i høyfjellet. Unngå bratte formasjoner der det nylig har blåst inn snø.",
    "regions": [
     {
      "regionID": "NO-3022",
@@ -141,7 +205,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Be careful in lee areas with wind deposited snow, typically behind ridges, ribs and in gullies. Wind slabs are especially easy to trigger where they are thin or soft.",
+     "highlights": "Wind slabs can be triggered in the alpine. Avoid recently loaded steep slopes.\nThe region still has quite a thin snow pack, especially in the inner parts towards Oppdal.\n\nOn isolated features, persistent weak layers have been observed. If any danger sign, such as whoompfing sounds, occurs, avoid steep terrain in those areas.",
      "regions": {
       "NO-3022": "Trollheimen"
      }

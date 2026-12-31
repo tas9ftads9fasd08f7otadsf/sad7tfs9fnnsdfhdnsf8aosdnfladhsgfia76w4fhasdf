@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T01:01:40Z",
+ "generatedAt": "2026-12-31T19:48:52Z",
  "region": "NO-3011",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -111,14 +111,78 @@
    }
   },
   {
-   "bulletinID": "nve-475870",
-   "publicationTime": "2026-12-30T14:37:05Z",
+   "bulletinID": "nve-475926",
+   "publicationTime": "2026-12-31T14:36:38Z",
    "validTime": {
     "startTime": "2026-12-31T23:00:00Z",
     "endTime": "2027-01-01T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Det finnes vedvarende svake lag i snødekke, som gjør at du lett kan løse ut skred, også på avstand. Vær obs på faretegn som skytende sprekker og drønn, det betyr at du påvirker det svake laget.",
+   "highlights": "Det finnes vedvarende svake lag i snødekke, som gjør at du enkelte steder lett kan løse ut skred, også på avstand. Det er vanskelig å vurdere hvor du kan løse ut skred.",
+   "regions": [
+    {
+     "regionID": "NO-3011",
+     "name": "Tromsø"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Høyt i snødekket finnes det et vedvarende svakt lag av kantkorn. Laget har stabilisert seg noe etter pålagringen tidligere i uka, men du kan fortsatt lett løse ut skred i enkelte bratte heng og renner.\nKantkornlaget finnes trolig i alle himmelretninger. Skredfaren er størst der det ligger fokksnø, men det er svært vanskelig å vurdere hvor du kan løse ut skred. Vær derfor varsom når du ferdes på vindpåvirket snø.\n\nSkredproblemet er observert opp til 750 moh. Få observasjoner høyt til fjells gjør at utbredelsen i høyden er usikker."
+   },
+   "snowpackStructure": {
+    "comment": "Nysnø og kraftig vind fra sørvest i begynnelsen av uka gå fokksnøflak over ca. 400moh. Denne fokksnøen la seg sannsynligvis på overflatekantkorn, som i dag gir et utbredt vedvarende svakt lag av kantkorn høyt i snødekket. Flere mildværsperioder i desember har også gitt flere skarelag i snødekket. Klart og kaldt vær de siste dagene har kantet snøkrystallene i overflaten og rundt skarelagene.\n\nUnder ca. 250 moh. er det lite og usammenhengende snø, som i stor grad er svært hardt og is.\n\nDet svake laget med kantkorn høy i snødekket er observert flere steder på Kvaløya og i naboregionen Lyngen. Det har gitt flere faretegn de siste dagene, som drønn og skytende sprekker."
+   },
+   "weatherReview": {
+    "comment": "Onsdag gikk det flere små (str.1) personutløste skred på Katfjordeidet."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "There is a weak layer of faceted snow crystals high in the snowpack. The faceted layer has become somewhat more stable after the recent loading earlier this week, but avalanches can still be easily triggered in some steep slopes, gullies and depressions. The avalanche danger is greatest where wind-drifted snow has accumulated, so exercise caution when travelling in wind-affected terrain. It is very difficult to assess where avalanches can and cannot be triggered.\n\nThe avalanche problem has been observed up to 750 m a.s.l. However, few observations from higher elevations make its vertical extent uncertain.",
+     "avalancheActivity": {
+      "comment": "Høyt i snødekket finnes det et vedvarende svakt lag av kantkorn. Laget har stabilisert seg noe etter pålagringen tidligere i uka, men du kan fortsatt lett løse ut skred i enkelte bratte heng og renner.\nKantkornlaget finnes trolig i alle himmelretninger. Skredfaren er størst der det ligger fokksnø, men det er svært vanskelig å vurdere hvor du kan løse ut skred. Vær derfor varsom når du ferdes på vindpåvirket snø.\n\nSkredproblemet er observert opp til 750 moh. Få observasjoner høyt til fjells gjør at utbredelsen i høyden er usikker."
+     },
+     "snowpackStructure": {
+      "comment": "Nysnø og kraftig vind fra sørvest i begynnelsen av uka gå fokksnøflak over ca. 400moh. Denne fokksnøen la seg sannsynligvis på overflatekantkorn, som i dag gir et utbredt vedvarende svakt lag av kantkorn høyt i snødekket. Flere mildværsperioder i desember har også gitt flere skarelag i snødekket. Klart og kaldt vær de siste dagene har kantet snøkrystallene i overflaten og rundt skarelagene.\n\nUnder ca. 250 moh. er det lite og usammenhengende snø, som i stor grad er svært hardt og is.\n\nDet svake laget med kantkorn høy i snødekket er observert flere steder på Kvaløya og i naboregionen Lyngen. Det har gitt flere faretegn de siste dagene, som drønn og skytende sprekker."
+     },
+     "weatherReview": {
+      "comment": "Onsdag gikk det flere små (str.1) personutløste skred på Katfjordeidet."
+     },
+     "regions": {
+      "NO-3011": "Tromsø"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on some steep slopes. Avalanches can get large enough to bury or even kill you (size 2). Remote triggering is possible."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-476019",
+   "publicationTime": "2026-12-31T14:36:38Z",
+   "validTime": {
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Det finnes vedvarende svake lag i snødekke, som gjør at du enkelte steder lett kan løse ut skred, også på avstand. Det er vanskelig å vurdere hvor du kan løse ut skred.",
    "regions": [
     {
      "regionID": "NO-3011",
@@ -144,7 +208,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "There are persistent weak layers in the snowpack, making avalanches easy to trigger, even remotely. Watch out for signs of instability such as shooting cracks and whumpfing sounds, as these indicate that you are affecting the weak layer.",
+     "highlights": "Persistent weak layers are present in the snowpack, making it easy to trigger avalanches in some locations, even remotely. It is difficult to assess where avalanches can be triggered.",
      "regions": {
       "NO-3011": "Tromsø"
      }
