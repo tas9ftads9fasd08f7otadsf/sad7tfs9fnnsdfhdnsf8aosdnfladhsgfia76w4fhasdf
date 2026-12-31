@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T19:28:32Z",
+ "generatedAt": "2026-12-31T01:01:40Z",
  "region": "GE-MM-01",
  "languages": [
   "en"
@@ -35,12 +35,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "16338294-abbb-516e-aa33-635b0f20dd16",
+   "bulletinID": "8a7f4c0d-2380-569b-b476-da0ec8db82d9",
    "lang": "en",
-   "publicationTime": "2026-12-28T20:02:29Z",
+   "publicationTime": "2026-12-30T21:46:39Z",
    "validTime": {
-    "startTime": "2026-12-28T20:02:29Z",
-    "endTime": "2026-12-30T14:00:00Z"
+    "startTime": "2026-12-30T21:46:39Z",
+    "endTime": "2027-01-01T20:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -75,29 +75,35 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
+     "problemType": "new_snow",
      "aspects": [
       "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
       "W",
       "NW"
      ],
      "elevation": {
-      "lowerBound": "2600"
+      "lowerBound": "2000"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 1,
-     "comment": "On Monday afternoon and evening up to 15cm is likely to have accumulated in the high alpine, with mostly SE winds. Small soft slabs may be easy to trigger in lee areas where snow was deposited around ridgetops.",
+     "frequency": "many",
+     "avalancheSize": 2,
+     "comment": "Up to 20cm of snow could fall and with cold temperatures plus light to moderate N winds up high (but who really knows, wind forecasts around here are quite untrustworthy!) could produce a danger of small storm slabs, mostly size 1, but size 2 possible. On S faces where there was a sun crust, these could move quickly and far, so be aware of the terrain below you and have an exit strategy.",
      "customData": {
       "avalancheGeorgia": {
        "bands": [
-        "highAlpine"
+        "highAlpine",
+        "alpine"
        ],
        "priority": 0,
-       "problemType": "windSlab",
-       "confidence": "moderate",
-       "trend": "improving"
+       "problemType": "stormSlab",
+       "confidence": "high",
+       "trend": "deteriorating"
       }
      }
     },
@@ -133,21 +139,21 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "A little new snow plus some moderate E and SE winds creates a danger of small wind slabs in the high alpine. A weakness is developing near ground in certain places. Test and dig before you drop.\n\nWe encourage you to use our new feature and submit observations - more information we have, the more precise our forecast will be!"
+    "comment": "A moderate snowfall event over Thursday 31st - bringing up to 20cm of new snow with N winds - brings the potential for some storm slab danger, but only small sizes expected. A weakness is developing near ground in certain places. Test and dig before you drop.\n\nWe encourage you to use our new feature and submit observations - more information we have, the more precise our forecast will be!"
    },
    "snowpackStructure": {
     "comment": "Snowpack depth ranges from 50 cm in the Alpine to around 180 cm in places in the High alpine, with much less in the Sub Alpine.\nMost of the snowpack is quite uniform (with hardness ranging from 4F to P with hardness gradually changing between layers)\nRecent snowpits in the high alpine indicate that near the bottom of the snowpack are a couple of weak facet layers - failing on some snow tests. With a thin snowpack, these are likely to be weakening further."
    },
    "travelAdvisory": {
-    "comment": "Flat light\nRocks under a thin layer of snow"
+    "comment": "Low visibility. Very cold temperatures.\nRocks under a thin layer of new snow."
    },
    "weatherForecast": {
-    "comment": "Tuesday and Wednesday are a mix of sun and cloud, light W and NW winds, Freezing level 1700m Tuesday lowering to 1200m by Wednesday evening."
+    "comment": "Light snow over Thursday, up to 20m accumulation at higher elevations possible. Light to moderate N winds. Snow showers on Friday with winds switching to the S, still light to moderate. Freezing level 1150 on Thursday lowering to 300 Friday evening. Brrrr!"
    },
    "customData": {
     "avalancheGeorgia": {
-     "expired": true,
-     "forecastId": 243
+     "expired": false,
+     "forecastId": 244
     },
     "RIKI": {
      "sourceID": "ge-avalanche-georgia"

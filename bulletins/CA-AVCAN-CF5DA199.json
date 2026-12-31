@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T19:28:32Z",
+ "generatedAt": "2026-12-31T01:01:40Z",
  "region": "CA-AVCAN-CF5DA199",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-55f545f5-b411-4f03-8099-2e96fcfceeb6-e4875991",
-   "publicationTime": "2026-12-29T23:00:00Z",
+   "bulletinID": "avcan-74d3cd90-08d5-4cb8-9cff-0150651fb3fb-e4875991",
+   "publicationTime": "2026-12-30T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T23:00:00Z",
-    "endTime": "2026-12-30T23:00:00Z"
+    "startTime": "2026-12-30T23:00:00Z",
+    "endTime": "2026-12-31T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Keep temptation in check and the slope angle low.\nBuried weak layers haven’t improved, avoid large slopes and minimize exposure to runouts.",
+   "highlights": "Stick to low angle slopes with no overhead hazard.\nDeeply buried weak layers remain reactive and if triggered the resulting avalanche could be very large.",
    "regions": [
     {
      "regionID": "CA-AVCAN-636EAB5F",
@@ -94,20 +94,20 @@
       "W",
       "NW"
      ],
-     "avalancheSize": 3,
+     "avalancheSize": 4,
      "comment": "The base of the snowpack is very weak. Reduce your exposure to terrain capable of producing large avalanches. Remember - often there are no signs of instability before a large, human triggered avalanche occurs.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
        "likelihood": "likely_possible",
        "size": {
-        "min": "2.0",
-        "max": "3.5"
+        "min": "1.0",
+        "max": "4.0"
        },
        "elevations": [
+        "btl",
         "alp",
-        "tln",
-        "btl"
+        "tln"
        ]
       }
      }
@@ -119,13 +119,15 @@
       "NE",
       "E",
       "SE",
+      "S",
+      "SW",
       "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Fresh snow has been reactive to riders. Watch for wind loading in open treeline areas and above. Reactive storm snow may persist in sheltered areas with buried surface hoar.",
+     "comment": "Wind slabs could form on most aspects as the wind shifts from south to west.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
@@ -135,24 +137,24 @@
         "max": "2.0"
        },
        "elevations": [
-        "alp",
-        "tln"
+        "tln",
+        "alp"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Explosive control continues to produce avalanches on the buried weak layers, up to size 1.5 in the east, and up to size 3.5 in the larger terrain to the west. Avalanches may start in surface layers and step down to the deeper weak layers.\nEvidence of a natural cycle to size 2 on this layer was also observed earlier this week. While natural activity has likely tapered, human triggering remains likely."
+    "comment": "Over the past few days, explosives have triggered numerous avalanches releasing on the weak layers at the base of the snowpack. These avalanches ranged in size from 1 to 3.5, most were triggered on northerly aspects at treeline and in the alpine."
    },
    "snowpackStructure": {
-    "comment": "Expect wind-affected surfaces in exposed terrain features from primarily southwest winds, while soft snow remains in sheltered terrain. A spotty layer of surface hoar may sit below this, increasing reactivity.\nThe base of the snowpack remains weak and concerning, with large facets and depth hoar (both very weak). This weak layer has produced recent large avalanches and continues to keep hazard elevated in this region.\nOverall, the snowpack is shallow and weak. Treeline snow depths range from 90 to 150 cm."
+    "comment": "The snow surface in exposed terrain is wind affected, with deeper deposits on north and east facing features. In sheltered treeline terrain, a layer of surface hoar could be found down 10 to 40 cm.\nThere are several layers of surface hoar, facets or crust in the mid pack.\nThe base of the snowpack is comprised of weak and concerning large facets and depth hoar . The snowpack is shallow, treeline snow depths range from 90 to 150 cm."
    },
    "travelAdvisory": {
-    "comment": "Be mindful that deep instabilities are still present and have produced recent large avalanches.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nBe careful as you transition into wind-affected terrain."
+    "comment": "Be mindful that deep instabilities are still present and have produced recent large avalanches.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nAvoid shallow snowpack areas, rocky outcrops, and steep terrain where triggering is most likely.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches."
    },
    "weatherForecast": {
-    "comment": "Tuesday Night\nMostly clear skies. 30 km/h south ridgetop wind. Treeline temperature -7 °C.\nWednesday\nPartly cloudy with 0 to 1 cm of snow. 30 km/h south ridgetop wind. Treeline temperature -6 °C.\nThursday\nPartly cloudy with 2 to 4 cm of snow. 30 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nFriday\nMostly sunny. 20 km/h southwest ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Wednesday Night\nMostly cloudy with 1 to 8 cm of snow. 20 km/h south ridgetop wind. Treeline temperature -7 °C.\nThursday\nMostly cloudy in the morning and partly cloudy in the afternoon with 1 to 2 cm of snow. 40 km/h west ridgetop wind. Treeline temperature -7 °C.\nFriday\nMostly sunny. 20 km/h west ridgetop wind. Treeline temperature -9 °C.\nSaturday\nMostly cloudy with 0 to 2 cm of snow. 30 km/h east ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -161,14 +163,13 @@
       "treeline": "considerable",
       "below_treeline": "moderate"
      },
-     "confidence": "high",
+     "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain due to the variability of wind effect on the snowpack.",
       "The snowpack structure is well understood."
      ],
      "owner": "avalanche-canada",
      "title": "Bull-Dogtooth-East Purcell",
-     "forecast": "https://avalanche.ca/forecasts/55f545f5-b411-4f03-8099-2e96fcfceeb6_e48759918f65c70070cfa27b3e625c1a18bd14344d67bb511929179db7425e5c"
+     "forecast": "https://avalanche.ca/forecasts/74d3cd90-08d5-4cb8-9cff-0150651fb3fb_e48759918f65c70070cfa27b3e625c1a18bd14344d67bb511929179db7425e5c"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -183,18 +184,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Maîtrisez la tentation et privilégiez les pentes peu raides.\nLes couches fragiles enfouies ne se sont pas stabilisées ; évitez les pentes importantes et réduisez au minimum l'exposition aux glissements.",
+     "highlights": "Privilégiez les pentes à faible inclinaison ne présentant aucun danger en hauteur.\nLes couches fragiles profondément enfouies restent réactives et, si elles se déclenchent, l'avalanche qui en résulterait pourrait être de très grande ampleur.",
      "avalancheActivity": {
-      "comment": "Les opérations de contrôle par explosion continuent de provoquer des avalanches sur les couches fragiles enfouies, pouvant atteindre une taille de 1,5 à l'est et jusqu'à 3,5 sur les grands versants à l'ouest. Les avalanches peuvent se déclencher dans les couches superficielles et se propager vers les couches fragiles plus profondes.\nDes signes d'un cycle naturel de magnitude 2 sur cette couche ont également été observés en début de semaine. Bien que l'activité naturelle semble s'être atténuée, un déclenchement par l'homme reste probable."
+      "comment": "Au cours des derniers jours, des explosifs ont déclenché de nombreuses avalanches qui se sont formées au niveau des couches fragiles situées à la base du manteau neigeux. La taille de ces avalanches variait entre 1 et 3,5 ; la plupart se sont déclenchées sur des versants exposés au nord, à la limite forestière et en haute montagne."
      },
      "snowpackStructure": {
-      "comment": "Il faut s'attendre à des surfaces altérées par le vent sur les reliefs exposés, principalement sous l'effet des vents du sud-ouest, tandis que la neige reste meuble sur les terrains abrités. Une couche irrégulière de givre de surface pourrait se trouver en dessous, augmentant ainsi la réactivité.\nLa base du manteau neigeux reste fragile et préoccupante, avec de grandes facettes et du givre de profondeur ( tous deux très fragiles). Cette couche fragile a récemment provoqué d’importantes avalanches et continue de maintenir un niveau de danger élevé dans cette région.\nDans l’ensemble, le manteau neigeux est peu épais et fragile. L’épaisseur de neige à la limite forestière varie entre 90 et 150 cm."
+      "comment": "La surface neigeuse sur les terrains exposés est marquée par l'action du vent, avec des dépôts plus épais sur les reliefs orientés au nord et à l'est. Dans les zones abritées à la lisière de la forêt, on peut observer une couche de givre de surface d'une épaisseur de 10 à 40 cm.\nOn observe plusieurs couches de givre de surface, de facettes ou de croûte dans la partie médiane du manteau neigeux.\nLa base du manteau neigeux est constituée de grandes facettes fragiles et préoccupantes ainsi que de givre de profondeur. Le manteau neigeux est peu épais ; l'épaisseur de la neige à la limite forestière varie entre 90 et 150 cm."
      },
      "travelAdvisory": {
-      "comment": "Rappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nFaites attention lorsque vous vous engagez sur un terrain affecté par le vent."
+      "comment": "Rappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nÉvitez les secteurs où le manteau neigeux est mince, les affleurements rocheux et le terrain abrupte où le déclenchement est plus probable.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille."
      },
      "weatherForecast": {
-      "comment": "Mardi soir\nCiel généralement dégagé. Vent de sud soufflant à 30 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\nMercredi\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent du sud soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nJeudi\nCiel partiellement nuageux avec 2 à 4 cm de neige. Vent de sud-ouest soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVendredi\nPrincipalement ensoleillé. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Mercredi soir\nCiel principalement nuageux avec 1 à 8 cm de neige. Vent de sud soufflant à 20 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\nJeudi\nCiel principalement nuageux le matin et partiellement nuageux l'après-midi, avec 1 à 2 cm de neige. Vent d'ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nVendredi\nPrincipalement ensoleillé. Vent d'ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nSamedi\nCiel principalement nuageux avec 0 à 2 cm de neige. Vent d'est de 30 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-636EAB5F": "Dogtooth",
@@ -206,7 +207,7 @@
        "comment": "La base du manteau neigeux est très fragile. Limitez votre exposition aux terrains susceptibles de provoquer de grandes avalanches. N’oubliez pas : il n’y a souvent aucun signe d’instabilité avant qu’une grande avalanche, déclenchée par un être humain, ne se produise."
       },
       {
-       "comment": "La neige fraîche s'est montrée instable pour les skieurs. Méfiez-vous de l'accumulation de neige due au vent dans les zones ouvertes à la lisière de la forêt et au-dessus. La neige de tempête instable peut persister dans les zones abritées recouvertes de givre de surface."
+       "comment": "Des plaques de neige soufflée pourraient se former sur la plupart des versants à mesure que le vent tourne du sud vers l'ouest."
       }
      ]
     }

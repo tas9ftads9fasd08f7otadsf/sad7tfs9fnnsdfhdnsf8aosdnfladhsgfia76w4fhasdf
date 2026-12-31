@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-30T19:28:32Z",
+ "generatedAt": "2026-12-31T01:01:40Z",
  "region": "JP-JAN-HAKUBA",
  "languages": [
   "en"
@@ -35,14 +35,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "jan-11829",
-   "publicationTime": "2026-12-29T21:00:00Z",
+   "bulletinID": "jan-11861",
+   "publicationTime": "2026-12-30T21:00:00Z",
    "validTime": {
-    "startTime": "2026-12-29T21:00:00Z",
-    "endTime": "2026-12-30T13:00:00Z"
+    "startTime": "2026-12-30T21:00:00Z",
+    "endTime": "2026-12-31T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/30 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11829?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/31 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11861?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-HAKUBA",
@@ -51,13 +51,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "high",
+     "mainValue": "considerable",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "low",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -76,14 +76,17 @@
       "W",
       "NW"
      ],
-     "avalancheSize": 3,
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
      "customData": {
       "JAN": {
        "name": "Storm slab",
-       "likelihood": "possible",
+       "likelihood": "unlikely",
        "size": [
         1.0,
-        3.0
+        2.0
        ],
        "sectors": {
         "alpine": {
@@ -94,16 +97,6 @@
          "S": "a"
         },
         "treeline": {
-         "N": "a",
-         "NE": "a",
-         "E": "a",
-         "SE": "a",
-         "S": "a",
-         "SW": "a",
-         "W": "a",
-         "NW": "a"
-        },
-        "below_treeline": {
          "N": "b",
          "NE": "b",
          "E": "b",
@@ -120,33 +113,33 @@
     {
      "problemType": "wind_slab",
      "aspects": [
+      "N",
       "NE",
-      "E",
-      "SE"
+      "E"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Be aware not only of snow accumulating in areas directly downwind, but also of snow carried by winds that circle around the terrain.",
+     "comment": "Be careful of newly formed wind slabs.",
      "customData": {
       "JAN": {
        "name": "Wind slab",
-       "likelihood": "likely",
+       "likelihood": "possible",
        "size": [
         1.0,
-        2.5
+        2.0
        ],
        "sectors": {
         "alpine": {
+         "N": "a",
          "NE": "a",
-         "E": "a",
-         "SE": "a"
+         "E": "b"
         },
         "treeline": {
-         "NE": "a",
-         "E": "a",
-         "SE": "a"
+         "N": "b",
+         "NE": "b",
+         "E": "b"
         }
        }
       }
@@ -154,33 +147,30 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Yesterday (the 29th), visibility was poor due to severe weather, and since there were few people in the mountains, no new avalanches were observed."
+    "comment": "Yesterday (the 30th), visibility was poor and there were few people in the mountains, so no new avalanches were observed."
    },
    "snowpackStructure": {
-    "comment": "The snowfall from the 25th through the morning of the 28th has been in the process of settling and becoming firmer. In addition, the snowfall that began on the evening of the 28th has added 80–120 cm of fresh snow below treeline.\nNear the ridgeline, westerly winds have persisted since the day before yesterday and have reached gale-force levels since yesterday evening. Consequently, it is presumed that snowdrifts are shifting violently."
+    "comment": "Fresh snow that fell from the evening of the 28th through the early morning of the 30th lies on top of older snow that has already settled. The snow depth is approximately 100 cm below treeline, and it is settling steadily.\nStarting in the evening of the 30th, the wind shifted to the southwest, causing a change in the direction of snow drift."
    },
    "travelAdvisory": {
-    "comment": "Avalanche conditions are extremely dangerous.\nThe risk of avalanches has increased due to heavy snowfall over a short period. Even after the snow stops, the weather clears up, and the wind dies down, you must not let your guard down regarding avalanches today.\n\nToday requires careful selection of terrain. The most important factor to consider is slope angle. Choosing gentle slopes is the most effective precaution. Additionally, select small areas of terrain that do not have large start zones for avalanches.\nIn areas with high elevations, there is a possibility of large avalanches. Since large avalanches can travel long distances, you must ensure you stay well clear of avalanche-prone terrain even below treeline in forested areas surrounded by thickets.\n\nAt lower elevations, holes have opened up in the gully bottoms. The fresh snow has made these hard to see, so please allow for a generous safety margin when navigating the terrain. For less experienced groups, this is a good day to enjoy the fresh snow within the ski resort. If you fall in the fresh snow, it may be difficult to get back up. Please keep an eye on one another and enjoy a fun day together."
+    "comment": "Although the heavy snowfall from the storm has begun to subside, you still need to remain highly vigilant depending on the location.\nStart by exploring small areas with gentle slopes, and begin your activities only after confirming that the snowpack is stable. Avoid protruding features and areas where the terrain cannot support the snow, and be mindful of potential “terrain traps” lower down the slope.\nAt lower elevations, the snowpack is still insufficient. Holes in gully beds and cliffs that aren’t fully covered are now harder to spot due to the recent fresh snow. Some routes may be impassable due to thick brush. Do not rely on GPS log data from last season or earlier.\n\nThe weather is forecast to take a turn for the worse again, with a prolonged period of inclement weather expected. Therefore, we strongly recommend prioritizing safety today—through careful planning, cautious actions, and strict time management—to ensure you can safely descend the mountain."
    },
    "weatherForecast": {
-    "comment": "The Japan Meteorological Agency forecasts that northern Nagano Prefecture will initially experience a west-high, east-low pressure pattern, which will gradually give way to high-pressure conditions. However, the area is expected to be affected by a trough of low pressure and moist air. Skies will be cloudy, clearing up from late afternoon into the evening, with snow falling in some areas until just before noon. Winds will be from the north, later shifting to the south. with a forecast high of 2°C (elevation 418 m).\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was -2.3°C (as of 5:00 a.m.), and snowfall over the past 12 hours totaled 1 cm. On the main ridge (elevation 2,400 m), the temperature is -14.4°C (as of 5:00 a.m.), with a westerly wind blowing at an average speed of 11.1 m/s and a maximum gust of 18.8 m/s."
+    "comment": "The Japan Meteorological Agency forecasts that northern Nagano Prefecture will be affected by a low-pressure system accompanied by a trough of low pressure and a front moving off the coast of the Tōkaidō region. Conditions are expected to be cloudy, with rain or snow beginning in the evening, southerly winds, and a high of 8°C (at an elevation of 418 m).\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was -4.6°C (as of 5:00 a.m.), and the snowfall over the past 12 hours was 0 cm."
    },
    "customData": {
     "JAN": {
      "bands": {
-      "alpine": "high",
-      "treeline": "high",
-      "below_treeline": "moderate"
+      "alpine": "considerable",
+      "treeline": "moderate",
+      "below_treeline": "low"
      },
      "confidence": {
-      "alpine": "Low",
+      "alpine": "Fair",
       "treeline": "Fair",
       "below_treeline": "Fair"
      },
-     "notes": {
-      "below_treeline": "Snow conditions vary significantly depending on elevation."
-     },
-     "url": "https://data.nadare.jp/avalanche_informations/11829?locale=en"
+     "url": "https://data.nadare.jp/avalanche_informations/11861?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -188,7 +178,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM1NjIsInB1ciI6ImJsb2JfaWQifX0=--eff56d008f8ccfbda0e92d4a9388c7b54f5bac95/11829.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM2NjYsInB1ciI6ImJsb2JfaWQifX0=--a8f420346d9f9733a091c708fc308f3a981445ea/11861.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "Hakuba",
        "microRegionId": "JP-JAN-HAKUBA"
@@ -200,7 +190,7 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11829?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11861?locale=en"
     }
    }
   }
