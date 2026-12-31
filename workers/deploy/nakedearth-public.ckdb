@@ -2,6 +2,17 @@ DEFINE SCHEMA
 
     CREATE ROLE Admin;
 
+    RECORD TYPE AdminKey (
+        "___createTime" TIMESTAMP,
+        "___createdBy"  REFERENCE,
+        "___etag"       STRING,
+        "___modTime"    TIMESTAMP,
+        "___modifiedBy" REFERENCE,
+        "___recordID"   REFERENCE,
+        writtenAt       TIMESTAMP,
+        GRANT READ, CREATE, WRITE TO Admin
+    );
+
     RECORD TYPE AppFeatures (
         "___createTime" TIMESTAMP,
         "___createdBy"  REFERENCE,
@@ -31,6 +42,18 @@ DEFINE SCHEMA
         parent          STRING QUERYABLE,
         subtreeTs       INT64 QUERYABLE SORTABLE,
         version         INT64 QUERYABLE,
+        GRANT READ, CREATE, WRITE TO Admin,
+        GRANT READ TO "_world"
+    );
+
+    RECORD TYPE CrashReporting (
+        "___createTime" TIMESTAMP,
+        "___createdBy"  REFERENCE,
+        "___etag"       STRING,
+        "___modTime"    TIMESTAMP,
+        "___modifiedBy" REFERENCE,
+        "___recordID"   REFERENCE QUERYABLE,
+        settings        STRING,
         GRANT READ, CREATE, WRITE TO Admin,
         GRANT READ TO "_world"
     );
