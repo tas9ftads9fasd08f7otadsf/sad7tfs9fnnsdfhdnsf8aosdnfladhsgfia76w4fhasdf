@@ -88,4 +88,22 @@ def flatten_outside(grid, known, height):
 def fill_abroad(grid, keep, home, fill, fill_missing):
     """Ground beyond the state (`home`) from `fill` where it has a height, and where ground is."""
     take = ~keep & ~home & ~fill_missing
-    return np.where(take, fill.astype(grid.dtype), grid), keep | take
+    return close_slivers(np.where(take, fill.astype(grid.dtype), grid), keep | take)
+
+
+def close_slivers(grid, ground):
+    """Gaps a pixel or two wide between ground and ground, filled across, and where ground is."""
+    # the region's and the state's outlines differ by a hair, and a pixel between is in neither
+    # past the grid's edge nothing is known, so a gap running off it stays
+    closed = ~_grown(~_grown(ground, False), True)
+    sliver = closed & ~ground
+    if not sliver.any():
+        return grid, ground
+    return np.where(sliver, fill_nodata(grid, ~ground), grid), ground | sliver
+
+
+def _grown(mask, outside):
+    """The mask and the eight pixels round each of its own, `outside` standing past the edge."""
+    wide = np.pad(mask, 1, constant_values=outside)
+    rows = wide[:-2] | wide[1:-1] | wide[2:]
+    return rows[:, :-2] | rows[:, 1:-1] | rows[:, 2:]
