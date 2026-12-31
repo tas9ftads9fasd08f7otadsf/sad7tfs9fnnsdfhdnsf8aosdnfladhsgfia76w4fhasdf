@@ -190,6 +190,34 @@ class Height(unittest.TestCase):
         self.assertTrue(ground[25, 22])
         self.assertFalse(ground[5, 15] or ground[25, 29])
 
+    def test_no_gap_between_the_region_and_abroad(self):
+        # 845 the region's line ran a hair inside the state's: 670 m pits on 2,000 m ridges
+        np = self.np
+        keep = np.zeros((12, 12), dtype=bool)
+        keep[6:, :] = True
+        home = keep.copy()
+        for x in (1, 4, 5, 6):
+            keep[6, x] = False
+        home[:, :2] = True
+        grid = self.h.flatten_outside(np.full((12, 12), 2000.0), keep, 670.0)
+        nothing = np.zeros((12, 12), dtype=bool)
+        g, ground = self.h.fill_abroad(grid, keep, home, np.full((12, 12), 1900.0), nothing)
+        self.assertTrue(all(1900.0 <= g[6, x] <= 2000.0 for x in (4, 5, 6)), g[6].tolist())
+        self.assertTrue(ground[6, 4:7].all())
+        self.assertTrue((g[:5, 0] == 670.0).all(), "a neighbouring region in the state is the plane")
+        self.assertFalse(ground[:5, 0].any())
+
+    def test_wide_gaps_are_no_slivers(self):
+        # 845 a neighbouring region, a corner of it, and no ground at all stay the plane
+        np = self.np
+        for cut in (np.s_[:, 5:], np.s_[:3, :3], np.s_[4:8, 4:8], np.s_[:, :], np.s_[0:0, 0:0]):
+            ground = np.ones((12, 12), dtype=bool)
+            ground[cut] = False
+            grid = np.where(ground, 2000.0, 670.0)
+            g, still = self.h.close_slivers(grid, ground)
+            self.assertEqual(g.tolist(), grid.tolist())
+            self.assertEqual(still.tolist(), ground.tolist())
+
     def test_flatten_outside(self):
         np = self.np
         g = np.array([[1.0, 2.0], [3.0, 4.0]])
