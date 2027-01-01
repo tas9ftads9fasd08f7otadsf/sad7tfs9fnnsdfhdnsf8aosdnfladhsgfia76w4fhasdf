@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "AT-06-04-01",
  "languages": [
   "de",
@@ -53,12 +53,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "0e3661bc-5526-4570-8012-ba5741217433",
+   "bulletinID": "cd5c3325-926b-461a-b8c2-4b5227714195",
    "lang": "de",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T16:00:00Z",
-    "endTime": "2027-01-01T16:00:00Z"
+    "startTime": "2027-01-01T16:00:00Z",
+    "endTime": "2027-01-02T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -115,6 +115,14 @@
      "name": "Mürzsteger Alpen"
     },
     {
+     "regionID": "AT-06-16",
+     "name": "Koralpe Ost"
+    },
+    {
+     "regionID": "AT-06-17",
+     "name": "Seetaler Alpen"
+    },
+    {
      "regionID": "AT-06-18-01",
      "name": "Murberge West"
     },
@@ -145,11 +153,14 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "persistent_weak_layers",
+     "problemType": "wind_slab",
      "aspects": [
-      "NW",
       "N",
-      "NE"
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -163,13 +174,11 @@
      }
     },
     {
-     "problemType": "wind_slab",
+     "problemType": "persistent_weak_layers",
      "aspects": [
-      "SE",
-      "NW",
       "N",
-      "E",
-      "NE"
+      "NE",
+      "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -187,25 +196,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2027-01-01T16:00:00Z",
-      "endTime": "2027-01-02T16:00:00Z"
+      "startTime": "2027-01-02T16:00:00Z",
+      "endTime": "2027-01-03T16:00:00Z"
      },
      "highlights": "Die Lawinengefahr wird in den Gurktaler Alpen sowie in den Niederen Tauern etwas ansteigen."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Triebschnee und Altschneeproblem im Nordsektor.",
-    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze mäßig. Die wechselnden Windrichtungen haben Triebschneeansammlungen in mehreren Expositionen verfrachtet. Die Nordhänge verdienen aufgrund möglicher persistenter Schwachschichten im Altschnee besondere Aufmerksamkeit, speziell in den Hochlagen. Ein Skitourengeher kann schon ausreichen, um ein Schneebrett auszulösen. Abgeblasene Hänge sind hart und eisig (Absturzgefahr)!"
+    "highlights": "Älterer Triebschnee im Nordsektor - frischer Triebschnee im Ost- und Südsektor!",
+    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze mäßig. Die wechselnden Windrichtungen haben Triebschneeansammlungen in mehreren Expositionen verfrachtet. Die Nordhänge verdienen aufgrund möglicher persistenter Schwachschichten im Altschnee besondere Aufmerksamkeit, speziell in den Hochlagen. Ein Skitourengeher kann schon ausreichen, um ein Schneebrett auszulösen. Abgeblasene Hänge sind hart und eisig (Absturzgefahr)! Die frischen Einwehungen sind erkennbar und können umgangen werden."
    },
    "snowpackStructure": {
-    "comment": "In den Nordsektoren entstanden stellenweise frische Triebschneelinsen. Mit der Winddrehung wurden zusätzlich südseitige Leebereiche eingeweht. Der frische Triebschnee kann dort problematisch sein, wo sie auf schwachem Altschnee, harter Oberfläche oder Oberflächenreif abgelagert wird. Die Altschneedecke ist mit Harschschichten sowie mit kantigen Kristallen durchzogen, großteils stabil."
+    "comment": "In den vergangenen 24 Stunden sind 10 bis 20 cm Neuschnee gefallen. In den Nordsektoren haben sich stellenweise frische Triebschneeansammlungen gebildet. Durch die Winddrehung wurden zusätzlich südseitige Leebereiche eingeweht. Die frischen Triebschneeansammlungen sind insbesondere dort störanfällig, wo sie auf schwachen Altschneeschichten, einer harten Schneeoberfläche oder auf Oberflächenreif abgelagert wurden. Die Altschneedecke ist von mehreren Harschschichten und kantig aufgebauten Kristallen durchzogen."
    },
    "weatherForecast": {
-    "comment": "Am Neujahrstag lockert es am Vormittag auf und auf den Bergen zeigt sich die Sonne. Am Nachmittag ziehen von Westen her Wolken auf. In der Obersteiermark setzt Südföhn ein, der kräftig bis stürmisch weht. Die Temperaturen in 2000m liegen bei -5 Grad. In der Nacht von Freitag auf Samstag weht auf den Bergen weiterhin stürmischer Südwind und es schneit ein wenig. Die Schneefallgrenze liegt bei ca. 1000 m."
+    "comment": "Der stürmische Südwestföhn lässt in den frühen Morgenstunden des Samstags rasch nach. Im Tagesverlauf dreht die Höhenströmung auf Nordwest, wobei der Wind mäßig bis lebhaft weht. Die Gipfel bleiben zunächst häufig in Wolken gehüllt und sind nur vorübergehend frei. Vereinzelt ziehen noch schwache Schneeschauer durch, die im Laufe des Vormittags weitgehend abklingen. Am Nachmittag verdichten sich die Wolken von Süden her erneut und es setzt wieder Schneefall ein. Dieser verstärkt sich gegen Abend vor allem entlang der Alpensüdseite. Im Bereich der Koralpe sind dabei auch größere Neuschneemengen zu erwarten.\nDie Temperaturen liegen in 1.500 m Seehöhe zwischen −5 und −1 °C, in 2.000 m zwischen −8 und −5 °C."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2027-01-01"
+     "mainDate": "2027-01-02"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -223,14 +232,14 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Drift snow and old snow problems in the northern sector.",
-      "comment": "The avalanche risk is moderate above the tree line. Shifting wind directions have deposited drifts of wind-blown snow in several aspects. North-facing slopes warrant particular attention due to the possibility of persistent weak layers in the old snow, especially at higher altitudes. A single ski tourer may be enough to trigger a snow slab. Wind-swept slopes are hard and icy (risk of falling)!"
+      "highlights": "Older drift snow in the northern sector – fresh drift snow in the eastern and southern sectors!",
+      "comment": "The avalanche risk is moderate above the tree line. Shifting wind directions have deposited drifts of wind-blown snow in several aspects. North-facing slopes warrant particular attention due to the possibility of persistent weak layers in the old snow, especially at higher altitudes. A single ski tourer may be enough to trigger a snow slab. Wind-swept slopes are hard and icy (risk of falling)! Fresh drifts are visible and can be avoided."
      },
      "snowpackStructure": {
-      "comment": "In the northern sectors, patches of fresh drift snow have formed in places. As the wind changed direction, snow was also blown into sheltered areas on the south-facing slopes. The fresh drift snow can pose a problem where it accumulates on weak old snow, a hard surface or surface hoar. The old snowpack is interspersed with crusted layers and angular crystals, and is largely stable."
+      "comment": "Over the past 24 hours, 10 to 20 cm of fresh snow has fallen. In the northern sectors, fresh drifts have formed in places. As the wind changed direction, snow was also blown into south-facing leeward areas. The fresh drifts are particularly prone to instability where they have settled on weak layers of old snow, a hard snow surface or surface hoar. The old snowpack is interspersed with several layers of crust and angular crystals."
      },
      "weatherForecast": {
-      "comment": "On New Year’s Day, the skies will clear in the morning and the sun will shine in the mountains. In the afternoon, clouds will roll in from the west. In Upper Styria, a southerly foehn wind will set in, blowing strongly to gale-force. Temperatures at 2,000 metres will be around -5 degrees. During the night from Friday to Saturday, a stormy southerly wind will continue to blow in the mountains and there will be light snowfall. The snow line will be at around 1,000 metres."
+      "comment": "The stormy south-westerly foehn will rapidly ease off in the early hours of Saturday morning. As the day progresses, the upper-level flow will veer north-west, with the wind blowing at a moderate to brisk pace. The peaks will initially remain shrouded in cloud for the most part and will only be clear for brief periods. Isolated light snow showers will still pass through, but these will largely subside as the morning progresses. In the afternoon, the clouds will thicken again from the south and snowfall will resume. This will intensify towards the evening, particularly along the southern side of the Alps. Significant amounts of fresh snow are also expected in the Koralpe region.\nTemperatures at 1,500 metres above sea level will range between −5 and −1 °C, and at 2,000 metres between −8 and −5 °C."
      },
      "tendency": [
       {
@@ -238,34 +247,36 @@
       }
      ],
      "regions": {
-      "AT-06-09": "Eisenerzer Alps",
-      "AT-06-18-02": "Eastern Gurktal Alps",
-      "AT-06-18-01": "Western Mur Mountains",
-      "AT-06-06": "Rottenmann Tauern",
-      "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-05": "Wölz Tauern North",
-      "AT-06-10-02": "Hochschwab Mountains",
-      "AT-06-18-03": "Western Gurktal Alps",
-      "AT-06-03": "Ennstal Alps",
-      "AT-06-02": "Totes Gebirge South",
       "AT-06-01": "Dachstein Mountains",
-      "AT-06-11": "Mürzsteg Alps",
+      "AT-06-02": "Totes Gebirge South",
+      "AT-06-03": "Ennstal Alps",
+      "AT-06-04-01": "Schladming Tauern North",
+      "AT-06-04-02": "Schladming Tauern South",
+      "AT-06-05": "Wölz Tauern North",
+      "AT-06-06": "Rottenmann Tauern",
       "AT-06-07-01": "Southern Wölz Tauern",
       "AT-06-08-01": "Triebener Tauern",
-      "AT-06-04-01": "Schladming Tauern North",
-      "AT-06-04-02": "Schladming Tauern South"
+      "AT-06-09": "Eisenerzer Alps",
+      "AT-06-10-01": "Styrian Ybbstaler Alps",
+      "AT-06-10-02": "Hochschwab Mountains",
+      "AT-06-11": "Mürzsteg Alps",
+      "AT-06-16": "Koralpe East",
+      "AT-06-17": "Seetaler Alps",
+      "AT-06-18-01": "Western Mur Mountains",
+      "AT-06-18-02": "Eastern Gurktal Alps",
+      "AT-06-18-03": "Western Gurktal Alps"
      }
     },
     "it": {
      "avalancheActivity": {
-      "highlights": "Neve trasportata dal vento e problema della neve vecchia nel settore nord.",
-      "comment": "Il pericolo di valanghe è moderato al di sopra del limite del bosco. Le direzioni variabili del vento hanno causato accumuli di neve trasportata dal vento su diverse esposizioni. I versanti a nord richiedono particolare attenzione a causa della possibile presenza di strati deboli persistenti nella neve vecchia, specialmente alle quote elevate. È sufficiente la presenza di un solo sciatore alpinista per provocare il distacco di una lastra di neve. I pendii spazzati dal vento sono duri e ghiacciati (pericolo di caduta)!"
+      "highlights": "Neve fresca più vecchia nel settore nord – neve fresca più recente nei settori est e sud!",
+      "comment": "Il pericolo di valanghe è moderato al di sopra del limite del bosco. Le direzioni variabili del vento hanno causato accumuli di neve trasportata dal vento in diverse esposizioni. I versanti esposti a nord meritano particolare attenzione a causa della possibile presenza di strati deboli persistenti nella neve vecchia, specialmente alle quote elevate. È sufficiente la presenza di un solo sciatore alpinista per provocare il distacco di una lastra di neve. I pendii spazzati dal vento sono duri e ghiacciati (pericolo di caduta)! Gli accumuli di neve fresca sono riconoscibili e possono essere aggirati."
      },
      "snowpackStructure": {
-      "comment": "Nei settori settentrionali si sono formate in alcuni punti nuove lenti di neve fresca trasportata dal vento. Con il cambio di direzione del vento, la neve è stata trasportata anche nelle zone sottovento esposte a sud. La neve fresca trasportata dal vento può risultare problematica laddove si deposita su neve vecchia fragile, su una superficie dura o su brina superficiale. Il manto nevoso è attraversato da strati di neve crostosa e da cristalli spigolosi, ma è in gran parte stabile."
+      "comment": "Nelle ultime 24 ore sono caduti dai 10 ai 20 cm di neve fresca. Nei settori settentrionali si sono formati localmente accumuli di neve fresca trasportata dal vento. A causa del cambio di direzione del vento, la neve è stata trasportata anche nelle zone sottovento esposte a sud. Gli accumuli freschi di neve trasportata dal vento sono particolarmente instabili laddove si sono depositati su strati di neve vecchia deboli, su una superficie nevosa dura o su brina superficiale. Il manto nevoso vecchio è attraversato da diversi strati di neve crostosa e da cristalli dalla forma angolare."
      },
      "weatherForecast": {
-      "comment": "Il giorno di Capodanno, in mattinata il cielo si schiarirà e sulle montagne spunterà il sole. Nel pomeriggio arriveranno nuvole da ovest. Nell’Alta Stiria si alzerà il favonio da sud, che soffierà con intensità da forte a tempestosa. Le temperature a 2000 m si attestano sui -5 gradi. Nella notte tra venerdì e sabato, sulle montagne continuerà a soffiare un vento da sud burrascoso e nevicherà leggermente. Il limite delle nevicate si attesta a circa 1000 m."
+      "comment": "Il forte föhn da sud-ovest si attenuerà rapidamente nelle prime ore del mattino di sabato. Nel corso della giornata, la corrente in quota ruoterà verso nord-ovest, con venti da moderati a vivaci. Le cime rimarranno inizialmente spesso avvolte dalle nuvole e saranno libere solo temporaneamente. Si verificano ancora sporadiche e deboli nevicate, che nel corso della mattinata si attenuano in gran parte. Nel pomeriggio le nuvole si addensano nuovamente da sud e riprendono le nevicate, che si intensificano verso sera soprattutto lungo il versante meridionale delle Alpi. Nella zona della Koralpe sono previste anche abbondanti nevicate.\nLe temperature si attestano tra −5 e −1 °C a 1.500 m s.l.m. e tra −8 e −5 °C a 2.000 m s.l.m."
      },
      "tendency": [
       {
@@ -273,22 +284,24 @@
       }
      ],
      "regions": {
-      "AT-06-09": "Alpi dell'Eisenerz",
-      "AT-06-18-02": "Eastern Gurktal Alps",
-      "AT-06-18-01": "Western Mur Mountains",
-      "AT-06-06": "Tauri di Rottenmann",
-      "AT-06-10-01": "Styrian Ybbstaler Alps",
-      "AT-06-05": "Tauri di Wölz settentrionali",
-      "AT-06-10-02": "Monti del Hochschwab",
-      "AT-06-18-03": "Western Gurktal Alps",
-      "AT-06-03": "Alpi dell'Ennstal",
-      "AT-06-02": "Totes Gebirge meridionali",
       "AT-06-01": "Monti del Dachstein",
-      "AT-06-11": "Alpi di Mürzsteg",
-      "AT-06-07-01": "Southern Wölz Tauern",
-      "AT-06-08-01": "Tauri di Trieben",
+      "AT-06-02": "Totes Gebirge meridionali",
+      "AT-06-03": "Alpi dell'Ennstal",
       "AT-06-04-01": "Tauri di Schladming settentrionali",
-      "AT-06-04-02": "Tauri di Schladming meridionali"
+      "AT-06-04-02": "Tauri di Schladming meridionali",
+      "AT-06-05": "Tauri di Wölz settentrionali",
+      "AT-06-06": "Tauri di Rottenmann",
+      "AT-06-07-01": "Tauri di Wölz meridionali",
+      "AT-06-08-01": "Tauri di Trieben",
+      "AT-06-09": "Alpi dell'Eisenerz",
+      "AT-06-10-01": "Alpi dell’Ybbstal in Stiria",
+      "AT-06-10-02": "Monti del Hochschwab",
+      "AT-06-11": "Alpi di Mürzsteg",
+      "AT-06-16": "Koralpe orientale",
+      "AT-06-17": "Alpi di Seetal",
+      "AT-06-18-01": "Murberge occidentali",
+      "AT-06-18-02": "Alpi della Gurktal orientali",
+      "AT-06-18-03": "Alpi della Gurktal occidentali"
      }
     }
    }

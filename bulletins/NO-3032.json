@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "NO-3032",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,72 @@
    }
   },
   {
-   "bulletinID": "nve-475993",
-   "publicationTime": "2026-12-31T14:36:40Z",
+   "bulletinID": "nve-476066",
+   "publicationTime": "2027-01-01T14:44:45Z",
    "validTime": {
     "startTime": "2027-01-01T23:00:00Z",
     "endTime": "2027-01-02T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær varsom der det ligger fersk vindtransportert snø, ellers stort sett stabile forhold og lite snø.",
+   "highlights": "I fjellet finnes enkelte fokksnøflak leområder, ellers stort sett stabile forhold og lite snø.",
+   "regions": [
+    {
+     "regionID": "NO-3032",
+     "name": "Hallingdal"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "I fjellet kan det finnes enkelte mindre fokksnøflak som er mulig å løse ut for en skiløper.\nKaldt og klart vær fører til sakte stabilisering og forholdene ligger til rette for oppbyggende omvandling i snødekket.\n\nVær oppmerksom på at selv små skred kan ha stor konsekvens på grunn av oppstikkende steiner og generelt lite snø."
+   },
+   "snowpackStructure": {
+    "comment": "Snøoverflaten preges nå av tidligere hard vind og litt nysnø siste dager. Det er mer snø i østvendt terreng, mens vestvendte sider har et tynnere snødekke og flere framstikkende steiner. Det er fortsatt generelt lite snø i terrenget.\n\nDet finnes vedvarende svake lag av kantkorn ved bakken. Laget ligger nå flere steder beskyttet under skarelag og harde lag av fokksnø og har derfor vært vanskelig å påvirke.\n\nDet er kantkornutvikling under mildværskaren fra 2. juledag, men ingen tegn til bruddforplantning i laget og foreløpig ikke et skredproblem på grunn av manglende flak over, men bør følges med på dersom mye nysnø eller snøtransport framover."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Isolated wind slabs in mountain lee areas. Otherwise, generally stable conditions and little snow.",
+     "avalancheActivity": {
+      "comment": "I fjellet kan det finnes enkelte mindre fokksnøflak som er mulig å løse ut for en skiløper.\nKaldt og klart vær fører til sakte stabilisering og forholdene ligger til rette for oppbyggende omvandling i snødekket.\n\nVær oppmerksom på at selv små skred kan ha stor konsekvens på grunn av oppstikkende steiner og generelt lite snø."
+     },
+     "snowpackStructure": {
+      "comment": "Snøoverflaten preges nå av tidligere hard vind og litt nysnø siste dager. Det er mer snø i østvendt terreng, mens vestvendte sider har et tynnere snødekke og flere framstikkende steiner. Det er fortsatt generelt lite snø i terrenget.\n\nDet finnes vedvarende svake lag av kantkorn ved bakken. Laget ligger nå flere steder beskyttet under skarelag og harde lag av fokksnø og har derfor vært vanskelig å påvirke.\n\nDet er kantkornutvikling under mildværskaren fra 2. juledag, men ingen tegn til bruddforplantning i laget og foreløpig ikke et skredproblem på grunn av manglende flak over, men bør følges med på dersom mye nysnø eller snøtransport framover."
+     },
+     "regions": {
+      "NO-3032": "Hallingdal"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-476109",
+   "publicationTime": "2027-01-01T14:44:45Z",
+   "validTime": {
+    "startTime": "2027-01-02T23:00:00Z",
+    "endTime": "2027-01-03T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "I fjellet finnes enkelte fokksnøflak leområder, ellers stort sett stabile forhold og lite snø.",
    "regions": [
     {
      "regionID": "NO-3032",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Be aware of isolated wind slabs, otherwise relatively stable conditions and thin snowcover.",
+     "highlights": "Isolated wind slabs in mountain lee areas. Otherwise, generally stable conditions and little snow.",
      "regions": {
       "NO-3032": "Hallingdal"
      }

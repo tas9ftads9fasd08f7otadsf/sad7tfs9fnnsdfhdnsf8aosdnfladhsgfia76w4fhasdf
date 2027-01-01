@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "AT-03-01-01",
  "languages": [
   "de",
@@ -44,14 +44,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "19f7f43a-cc46-486e-8d06-e8aa72140acc",
+   "bulletinID": "38662a58-905b-4a5f-a977-b0969f2cad7a",
    "lang": "de",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:05:28Z",
    "validTime": {
-    "startTime": "2026-12-31T16:00:00Z",
-    "endTime": "2027-01-01T16:00:00Z"
+    "startTime": "2027-01-01T16:00:00Z",
+    "endTime": "2027-01-02T16:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
    "regions": [
     {
      "regionID": "AT-03-01-01",
@@ -84,13 +84,32 @@
    ],
    "avalancheProblems": [
     {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "validTimePeriod": "all_day",
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
+    {
      "problemType": "persistent_weak_layers",
      "aspects": [
       "N",
-      "NW",
-      "SE",
+      "NE",
       "E",
-      "NE"
+      "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
@@ -108,30 +127,25 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2027-01-01T16:00:00Z",
-      "endTime": "2027-01-02T16:00:00Z"
+      "startTime": "2027-01-02T16:00:00Z",
+      "endTime": "2027-01-03T16:00:00Z"
      },
-     "highlights": "Es bleibt kühl und zeitweise stürmisch. Mit etwas Neuschnee kann sich stellenweise frischer Triebschnee bilden."
+     "highlights": "Es bleibt kühl. Mit etwas Neuschnee und Nordwestwind kann sich stellenweise frischer Triebschnee bilden."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Gefahrenstellen oberhalb der Waldgrenze",
-    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze mäßig. Hier können Schneebrettlawinen im älteren Triebschnee ausgelöst werden. Gefahrenstellen befinden sich besonders in Rinnen und Mulden sowie hinter Geländekanten und in steilen Einfahrtsbereichen der erweiterten Nord- und Ostexpositionen. Im schattigen Steilgelände sind Lawinenauslösungen im Altschnee nicht ganz auszuschließen.\nAuf der harten, teils eisigen Schneeoberfläche ist im steilen Gelände ist die Absturzgefahr zu beachten."
+    "highlights": "Gefahrenstellen im Trieb- und Altschnee oberhalb der Waldgrenze",
+    "comment": "Die Lawinengefahr ist oberhalb der Waldgrenze mäßig. Hier können Schneebrettlawinen insbesondere in frischen, vereinzelt in älteren Triebschneeablagerungen ausgelöst werden. Gefahrenstellen befinden sich besonders in Rinnen und Mulden sowie hinter Geländekanten und in steilen Einfahrtsbereichen der erweiterten Nord- und Ostexpositionen. Im schattigen Steilgelände sind Lawinenauslösungen im Altschnee nicht ganz auszuschließen.\nAuf der harten, teils eisigen Schneeoberfläche ist im steilen Gelände ist die Absturzgefahr zu beachten."
    },
    "snowpackStructure": {
-    "comment": "Auf einer weitgehend gut gesetzten und vom Wind bearbeiteten bzw. verharschten Altschneedecke liegt eine unterschiedlich mächtige, meist fortschreitend gesetzte Schneeauflage. Im Bereich von eingelagerten Krusten (Regen) bzw. zur Altschneedecke können aufbauend umgewandelte Formen den Schneedeckenaufbau schwächen. In den Hochlagen nördlicher Expositionen sind vereinzelt noch bodennahe, störanfällige Schwachschichten aus kantigen Kristallen zu finden. Kämme und Rücken sind abgeblasen und oft hart und eisig."
+    "comment": "Auf einer weitgehend gut gesetzten und vom Wind bearbeiteten bzw. verharschten Altschneedecke lagerte sich mit etwas Neuschnee und stürmischem Wind frischer Triebschnee ab. Durch weitern Windeinfluss können diese Gefahrenstellen anwachsen. Im Bereich von eingelagerten Krusten (Regen) bzw. zur Altschneedecke können aufbauend umgewandelte Formen den Schneedeckenaufbau schwächen. In den Hochlagen nördlicher Expositionen sind vereinzelt noch bodennahe, störanfällige Schwachschichten aus kantigen Kristallen zu finden. Kämme und Rücken sind abgeblasen und oft hart und eisig."
    },
    "weatherForecast": {
-    "comment": "In den Abendstunden klingt der Niederschlag von West nach Ost bald ab. In der Nacht auf Freitag beginnen die Wolken von Westen her aufzulockern. Tagsüber lösen sich Restwolken auf und sonniges Wetter setzt sich durch. Erst am Abend treffen von Westen her dichte Wolken ein. Der Wind legt nach zwischenzeitlicher Beruhigung wieder zu und weht ab dem späteren Nachmittag zunehmend stark bis stürmisch aus Süd. Es ist kühler als zuletzt, in 1500 m pendeln die Temperaturen um - 3 Grad."
+    "comment": "In der Nacht auf Samstag ziehen einige stärkere Wolkenfelder durch, regional gibt es auch Regen- und Schneeschauer. Die Schneefallgrenze sinkt auf 700 m bis 1000 m. Der Wind bläst lebhaft, auf den Bergen stürmisch, aus anfangs Süd, in der zweiten Nachthälfte immer öfter aus Südwest bis West. Samstagfrüh kann es vereinzelt noch oberhalb von 800m leicht schneien. Tagsüber ist es dann meist trocken und zeitweise auch länger sonnig. Anfangs bläst der Westwind, vor allem auf den höchsten Bergen, in Sturmstärke. Einzelne stärkere Böen sind auch in den Niederungen möglich. Im Tagesverlauf schwächt sich der Wind aber ab. Es kühlt in allen Lagen ab, die Temperaturen liegen in 1500 m zur Mittagszeit um -3 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2027-01-01",
-     "bulletinPhotos": [
-      {
-       "url": ""
-      }
-     ]
+     "mainDate": "2027-01-02"
     },
     "LWD_Tyrol": {
      "dangerPatterns": []
@@ -149,24 +163,24 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Hazardous areas above the tree line",
-      "comment": "The avalanche risk is moderate above the tree line. Here, slab avalanches may be triggered in older drift snow. Hazardous areas are found particularly in gullies and hollows, as well as behind terrain edges and in steep approach sections of the wider north- and east-facing slopes. On shaded, steep terrain, the possibility of avalanches being triggered in old snow cannot be entirely ruled out.\nOn the hard, partly icy snow surface, the risk of falling must be borne in mind on steep terrain."
+      "highlights": "Hazardous areas in wind-blown and old snow above the tree line",
+      "comment": "The avalanche risk is moderate above the tree line. Here, slab avalanches can be triggered, particularly in fresh drifts and, in isolated cases, in older drifts. Hazardous areas are found particularly in gullies and hollows, as well as behind terrain edges and in steep approach areas on extended north- and east-facing slopes. On shaded steep terrain, avalanches triggered by old snow cannot be entirely ruled out.\nOn the hard, partly icy snow surface in steep terrain, the risk of falling must be borne in mind."
      },
      "snowpackStructure": {
-      "comment": "On top of a largely well-settled and wind-sculpted or crusted layer of old snow lies a layer of fresh snow of varying thickness, which is mostly progressively settled. In areas with embedded crusts (from rain) or at the interface with the old snow cover, structurally transformed features may weaken the snowpack structure. At high altitudes on north-facing slopes, isolated, ground-level weak layers consisting of angular crystals – which are prone to failure – can still be found. Ridges and ridgelines are blown clear and are often hard and icy."
+      "comment": "Fresh drift snow settled on top of a largely well-consolidated and wind-sculpted or crusted layer of old snow, accompanied by some fresh snow and gale-force winds. These hazardous areas may grow in size as a result of further wind activity. In areas with embedded crusts (from rain) or at the interface with the old snowpack, structurally transformed features may weaken the snowpack structure. At high altitudes on north-facing slopes, isolated, unstable weak layers consisting of angular crystals can still be found close to the ground. Ridges and ridgelines have been blown bare and are often hard and icy."
      },
      "weatherForecast": {
-      "comment": "During the evening, the rain will soon ease off from west to east. Overnight into Friday, the clouds will begin to break up from the west. During the day, any remaining clouds will clear and sunny weather will prevail. It is not until the evening that thick clouds will move in from the west. After a brief lull, the wind will pick up again and, from late afternoon onwards, blow increasingly strongly to gale-force from the south. It will be cooler than recently, with temperatures at 1,500 metres hovering around -3 degrees."
+      "comment": "During the night leading into Saturday, some thicker patches of cloud will pass through, with rain and snow showers in some areas. The snow line will drop to between 700 m and 1,000 m. The wind will be brisk, stormy in the mountains, initially from the south, shifting increasingly to the south-west to west in the second half of the night. On Saturday morning, there may still be light snowfall in isolated places above 800 m. During the day, it will then be mostly dry with sunny spells, some of which may last for longer periods. Initially, the westerly wind will blow at gale force, particularly on the highest mountains. Isolated strong gusts are also possible in the lowlands. However, the wind will ease off as the day progresses. It will cool down at all altitudes, with temperatures at 1,500 m around midday at around -3 degrees."
      },
      "tendency": [
       {
-       "highlights": "It will remain cool and occasionally stormy. With a little fresh snow, fresh drift snow may form in places."
+       "highlights": "It’s staying cool. With a bit of fresh snow and a north-westerly wind, fresh drift snow may form in places."
       }
      ],
      "regions": {
       "AT-03-01-01": "Ybbstaler Alps",
-      "AT-03-06": "Gippel - Göller Region",
-      "AT-03-04": "Rax - Schneeberg Region"
+      "AT-03-04": "Rax - Schneeberg Region",
+      "AT-03-06": "Gippel - Göller Region"
      }
     }
    }

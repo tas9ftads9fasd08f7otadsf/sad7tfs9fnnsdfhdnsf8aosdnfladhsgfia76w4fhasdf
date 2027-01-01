@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "NO-3034",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,72 @@
    }
   },
   {
-   "bulletinID": "nve-476001",
-   "publicationTime": "2026-12-31T14:36:40Z",
+   "bulletinID": "nve-476090",
+   "publicationTime": "2027-01-01T14:44:45Z",
    "validTime": {
     "startTime": "2027-01-01T23:00:00Z",
     "endTime": "2027-01-02T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Ustabil fokksnø i bratte leområder bør unngås.",
+   "highlights": "Enkelte steder kan det være ustabile fokksnøflak i høyfjellet. Unngå bratte formasjoner der det nylig har blåst inn snø.",
+   "regions": [
+    {
+     "regionID": "NO-3034",
+     "name": "Hardanger"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Enkelte steder kan det være mulig å løse ut fokksnøflak. Dersom kulden og klarvær slår til, kan det danne svakere lag i snødekket. Unngå bratte områder dersom faretegn som drønn eller oppsprekkende snøoverflate oppstår."
+   },
+   "snowpackStructure": {
+    "comment": "Det ligger mye nysnø i overflaten etter snøvær de siste dagene. I høyfjellet har kraftig vind flyttet mye av nysnøen over i østvendte heng. Torsdag er det vind fra sørøst, så nye områder kan være utsatt.\n\nDet gamle snødekket er preget av mildvær og mye nedbør som regn, også høyt til fjells tidligere i jula. Det er fortsatt lite snø i terrenget med oppstikkende stein og busker og ikke såle under 700–800 moh."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Wind slabs can be triggered on isolated features in the alpine. Cold and clear weather could weaken the snow pack due to facetting.\nWhumpfing and cracking of the snow surface are danger signs and your cue to avoid steep terrain.",
+     "avalancheActivity": {
+      "comment": "Enkelte steder kan det være mulig å løse ut fokksnøflak. Dersom kulden og klarvær slår til, kan det danne svakere lag i snødekket. Unngå bratte områder dersom faretegn som drønn eller oppsprekkende snøoverflate oppstår."
+     },
+     "snowpackStructure": {
+      "comment": "Det ligger mye nysnø i overflaten etter snøvær de siste dagene. I høyfjellet har kraftig vind flyttet mye av nysnøen over i østvendte heng. Torsdag er det vind fra sørøst, så nye områder kan være utsatt.\n\nDet gamle snødekket er preget av mildvær og mye nedbør som regn, også høyt til fjells tidligere i jula. Det er fortsatt lite snø i terrenget med oppstikkende stein og busker og ikke såle under 700–800 moh."
+     },
+     "regions": {
+      "NO-3034": "Hardanger"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-476091",
+   "publicationTime": "2027-01-01T14:44:45Z",
+   "validTime": {
+    "startTime": "2027-01-02T23:00:00Z",
+    "endTime": "2027-01-03T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Enkelte steder kan det være ustabile fokksnøflak i høyfjellet. Unngå bratte formasjoner der det nylig har blåst inn snø.",
    "regions": [
     {
      "regionID": "NO-3034",
@@ -135,7 +193,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Avoid steep slopes with recently formed wind slabs. These could easily be triggered.",
+     "highlights": "Wind slabs can be triggered on isolated features in the alpine. Cold and clear weather could weaken the snow pack due to facetting.\nWhumpfing and cracking of the snow surface are danger signs and your cue to avoid steep terrain.",
      "regions": {
       "NO-3034": "Hardanger"
      }

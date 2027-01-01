@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "SK-06",
  "languages": [
   "en",
@@ -30,26 +30,26 @@
      "format": "caaml5-xml",
      "url": "https://static.laviny.sk/bulletins/latest/sk.xml",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 1
     },
     {
      "language": "en",
      "format": "caaml5-xml",
      "url": "https://static.laviny.sk/bulletins/latest/en.xml",
      "status": "ok",
-     "bulletins": 2
+     "bulletins": 1
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "bfca910f-98fa-4e10-ae2d-b4e11822856a",
+   "bulletinID": "1e6b208e-12eb-4fe6-86ed-d4b9315ece35",
    "lang": "sk",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T23:00:00Z",
-    "endTime": "2027-01-01T23:00:00Z"
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -66,6 +66,14 @@
      "name": "Západné Tatry"
     },
     {
+     "regionID": "SK-04",
+     "name": "Nízke Tatry - východ"
+    },
+    {
+     "regionID": "SK-05",
+     "name": "Nízke Tatry - západ"
+    },
+    {
      "regionID": "SK-06",
      "name": "Veľká Fatra"
     },
@@ -80,56 +88,67 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "1800"
+      "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
-      "upperBound": "1800"
+      "upperBound": "treeline"
      }
     }
    ],
    "avalancheProblems": [
     {
-     "problemType": "persistent_weak_layers",
-     "aspects": [
-      "N",
-      "NE",
-      "W",
-      "E",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "1800"
-     }
-    },
-    {
      "problemType": "drifting_snow",
      "aspects": [
       "N",
       "NE",
-      "E",
       "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
      }
+    },
+    {
+     "problemType": "persistent_weak_layers",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1700"
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "S",
+      "NE",
+      "SE",
+      "W",
+      "E",
+      "NW",
+      "SW"
+     ]
     }
    ],
    "tendency": [
     {
-     "comment": "Ochladením zotrvalá"
+     "comment": "Vplyvom silného vetra a sneženia od cca 1000m n.m. stúpajúca."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Vetrom vytvorené snehové dosky a vankúše na tvrdom podklade.",
-    "comment": "V pohoriach, kde zrážková činnosť nebola tak výrazná trvá mierne lavínové nebezpečenstvo a to hlavne nad pásmom lesa a až kosodreviny. Prírastok do 10cm nového snehu spojený s vetrom vytvoril snehové dosky a vankúše na záveterných svahoch hlavne severných orientácií. Pod nimi sa v kombinácii s ochladením bude tvoriť kritická vrstva hranatozrnného snehu, ktorá spôsobí nestabilitu. Lavínu je možné uvoľniť pri veľkom dodatočnom zaťažení, samovoľné lavíny sa nepredpokladajú."
+    "highlights": "Naviate snehové dosky a vankúše na staršom tvrdom podklade.",
+    "comment": "Uvoľnenie veľkej lavíny je pravdepodobné už pri malom dodatočnom zaťažení a nie sú vylúčené ani stredne veľké samovoľné lavíny, hlavne na severných orientáciách. Vplyvom sneženia a veľmi silného vetra sa budú na záveterných svahoch tvoriť dosky nepreviazané s tvrdým podkladom. Vplyvom ochladenia sa pod nimi tvorí vrstva kritického hranatozrnného snehu. Nad pásmom lesa je pre preto pre všetky pohoria vyhlásené zvýšené lavínové nebezpečenstvo."
    },
    "snowpackStructure": {
-    "comment": "Na starom zmrznutom snehu sú vplyvom vetra vytvorené snehové dosky, pod ktorými sa často nachádza mäkká nestabilná vrstva hranatozrnného snehu. Takto vetrom vytvorené útvary sa rozšíria z východných orientácií aj na severný sektor."
+    "comment": "Väčšinu pohoria tvorí tvrdý sneh, ktorý vznikol ochladením po výdatnom daždi. Nad pásmom lesa sa lokálne hlavne na severných a východných orientáciách vytvorili snehové dosky a vankúše, ktoré s podkladom nie sú previazané. Snehovo najviac vynikajú Nízke Tatry, kde po perióde sneženia nad 1700m n.m. pripadlo 30 a viac centimetrov nového snehu. Ten je uložený na sever orientovaných svahoch kde vytvára veľmi výraznú nestabilitu."
    },
    "source": {
     "provider": {
@@ -145,15 +164,15 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "Wind-formed snow slabs and snow pillows on a hard surface.",
-      "comment": "In mountain ranges where precipitation has not been as heavy, a moderate avalanche danger persists, particularly above the tree line and up to the dwarf pine zone. Up to 10 cm of new snow, combined with wind, has formed snow slabs and pillows on leeward slopes, particularly those facing north. Beneath these, combined with cooling temperatures, a critical layer of angular-grained snow will form, causing instability. An avalanche may be triggered by a large additional load; spontaneous avalanches are not expected."
+      "highlights": "Navigate through snow slabs and drifts on older, hard-packed snow.",
+      "comment": "A large avalanche is likely to be triggered even by a small additional load, and medium-sized spontaneous avalanches cannot be ruled out, especially on north-facing slopes. Due to snowfall and very strong winds, snow slabs unconnected to the hard base will form on leeward slopes. Due to cooling, a layer of critical angular-grained snow is forming beneath them. Above the tree line, an increased avalanche danger has therefore been declared for all mountain ranges."
      },
      "snowpackStructure": {
-      "comment": "Wind has formed snow slabs on the old, frozen snow, beneath which there is often a soft, unstable layer of angular-grained snow. These wind-formed features will spread from eastern-facing slopes to the northern sector as well."
+      "comment": "Most of the mountain range consists of hard snow that formed as a result of cooling following heavy rain. Above the tree line, snow slabs and pillows have formed locally—especially on north- and east-facing slopes—that are not bonded to the underlying surface. The Low Tatras have the most snow, where, following a period of snowfall above 1,700 meters above sea level, 30 centimeters or more of new snow has accumulated. This snow is deposited on north-facing slopes, where it creates significant instability."
      },
      "tendency": [
       {
-       "comment": "Remains cool"
+       "comment": "Due to strong winds and snowfall, conditions are worsening at elevations of approximately 1,000 meters above sea level and higher."
       }
      ],
      "regions": {
@@ -162,6 +181,8 @@
       "SK-07": "Krivánska Malá Fatra",
       "SK-08": "Lúčanská Malá Fatra",
       "SK-03": "Západné Tatry",
+      "SK-04": "Nízke Tatry - východ",
+      "SK-05": "Nízke Tatry - západ",
       "SK-06": "Veľká Fatra"
      }
     }

@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "CH-6122",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "a91dddd6-9638-46a9-a798-17fa445df1f2",
+   "bulletinID": "9a5daf6f-f8d2-48ce-96dd-d1fcc2c2f41c",
    "lang": "de",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T16:00:00Z",
-    "endTime": "2027-01-01T16:00:00Z"
+    "startTime": "2027-01-01T16:00:00Z",
+    "endTime": "2027-01-02T16:00:00Z"
    },
-   "nextUpdate": "2027-01-01T07:00:00Z",
+   "nextUpdate": "2027-01-02T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -93,6 +93,8 @@
       "NE",
       "E",
       "SE",
+      "S",
+      "SW",
       "W",
       "NW"
      ],
@@ -101,29 +103,29 @@
      },
      "validTimePeriod": "all_day",
      "dangerRatingValue": "moderate",
-     "comment": "Im Tagesverlauf entstehen meist kleine Triebschneeansammlungen. Diese können stellenweise leicht ausgelöst werden. Anzahl und Grösse der Gefahrenstellen nehmen mit der Höhe zu. Die Triebschneeansammlungen sollten möglichst umgangen werden.",
+     "comment": "In der Höhe entstehen Triebschneeansammlungen. Diese können stellenweise leicht ausgelöst werden. Anzahl und Grösse der Gefahrenstellen nehmen mit der Höhe zu. Die Triebschneeansammlungen sollten möglichst umgangen werden.",
      "customData": {
       "CH": {
-       "subdivision": "neutral",
-       "coreZoneText": "Gefahrenstufe \"mässig\" (2=) an West- über Nordost- bis Südosthängen über 2000m.",
-       "problemID": "249"
+       "subdivision": "plus",
+       "coreZoneText": "Gefahrenstufe \"mässig\" (2+) an allen Expositionen über 2000m.",
+       "problemID": "186"
       }
      }
     }
    ],
    "tendency": [
     {
-     "comment": "Die Gefahr von trockenen Lawinen steigt an. Einzelne Wintersportler können Lawinen auslösen. Touren erfordern Erfahrung in der Beurteilung der Lawinengefahr."
+     "comment": "Die Gefahr von trockenen Lawinen steigt leicht an. Einzelne Wintersportler können Lawinen auslösen. Touren erfordern Erfahrung in der Beurteilung der Lawinengefahr."
     }
    ],
    "snowpackStructure": {
-    "comment": "Der Schneedeckenaufbau ist meist günstig und die Schneedecke gut verfestigt. Nur sehr vereinzelt finden sich an hoch gelegenen West-, Nord- und Osthängen kantig aufgebaute, weiche Schwachschichten am Boden der Schneedecke."
+    "comment": "Neu- und Triebschnee liegen auf einer meist gut verfestigten Schneedecke. An hoch gelegenen West-, Nord- und Osthängen liegen kantig aufgebaute, weiche Schwachschichten am Boden der Schneedecke. Diese können nur sehr vereinzelt ausgelöst werden."
    },
    "weatherForecast": {
-    "comment": "31.12. 17:00 – 01.01. 17:00Schneefallgrenze: Unter 190 m bis 850 mMaximale Temperatur auf 2000 m: -4.6 °CNeuschnee auf 1500 m: 0 cmNeuschnee auf 2500 m: 0 cmWindgeschwindigkeit: 28 km/hWindrichtung: S"
+    "comment": "01.01. 17:00 – 02.01. 17:00Schneefallgrenze: 300 bis 730 mMaximale Temperatur auf 2000 m: -4.1 °CNeuschnee auf 1500 m: 9 cmNeuschnee auf 2500 m: 13 cmWindgeschwindigkeit: 30 km/hWindrichtung: S"
    },
    "weatherReview": {
-    "comment": "29.12. 17:00 – 30.12. 17:00Schneefallgrenze: 960 bis 1460 mMaximale Temperatur auf 2000 m: 3.6 °CNeuschnee auf 1500 m: 0 cmNeuschnee auf 2500 m: 0 cmWindgeschwindigkeit: 15 km/hWindrichtung: SW30.12. 17:00 – 31.12. 17:00Schneefallgrenze: 910 bis 1400 mMaximale Temperatur auf 2000 m: -1.9 °CNeuschnee auf 1500 m: 6 cmNeuschnee auf 2500 m: 6 cmWindgeschwindigkeit: 24 km/hWindrichtung: S"
+    "comment": "30.12. 17:00 – 31.12. 17:00Schneefallgrenze: 910 bis 1400 mMaximale Temperatur auf 2000 m: -1.9 °CNeuschnee auf 1500 m: 6 cmNeuschnee auf 2500 m: 7 cmWindgeschwindigkeit: 24 km/hWindrichtung: S31.12. 17:00 – 01.01. 17:00Schneefallgrenze: 430 bis 1000 mMaximale Temperatur auf 2000 m: -4.1 °CNeuschnee auf 1500 m: 0 cmNeuschnee auf 2500 m: 0 cmWindgeschwindigkeit: 30 km/hWindrichtung: S"
    },
    "customData": {
     "CH": {
@@ -135,11 +137,33 @@
         "wind_slab"
        ],
        "problemIDs": [
-        "249"
+        "186"
        ]
       }
      ],
      "dangerRatingEvolution": [
+      {
+       "date": "2027-01-02",
+       "dangerRating": {
+        "mainValue": "moderate",
+        "customData": {
+         "CH": {
+          "subdivision": "plus"
+         }
+        }
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "dangerRating": {
+        "mainValue": "considerable",
+        "customData": {
+         "CH": {
+          "subdivision": "minus"
+         }
+        }
+       }
+      },
       {
        "date": "2027-01-01",
        "dangerRating": {
@@ -147,17 +171,6 @@
         "customData": {
          "CH": {
           "subdivision": "neutral"
-         }
-        }
-       }
-      },
-      {
-       "date": "2027-01-02",
-       "dangerRating": {
-        "mainValue": "considerable",
-        "customData": {
-         "CH": {
-          "subdivision": "minus"
          }
         }
        }
@@ -194,17 +207,6 @@
          }
         }
        }
-      },
-      {
-       "date": "2026-12-28",
-       "dangerRating": {
-        "mainValue": "moderate",
-        "customData": {
-         "CH": {
-          "subdivision": "plus"
-         }
-        }
-       }
       }
      ]
     },
@@ -221,17 +223,17 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "The snow layering is mostly favourable and the snowpack well consolidated. Only in very isolated cases are there faceted, soft weak layers at the base of the snowpack on high-altitude west-, north- and east-facing slopes."
+      "comment": "New and wind-drifted snow is lying on a mostly well-consolidated snowpack. On high-altitude west, north and east facing slopes, there are faceted, soft weak layers at the base of the snowpack. These can be triggered only in very isolated cases."
      },
      "weatherForecast": {
-      "comment": "31.12. 17:00 – 01.01. 17:00Snowfall limit: Below 190 m to 850 mMaximum temperature at 2000 m: -4.6 °CFresh snow at 1500 m: 0 cmFresh snow at 2500 m: 0 cmWind speed: 28 km/hWind direction: S"
+      "comment": "01.01. 17:00 – 02.01. 17:00Snowfall limit: 300 to 730 mMaximum temperature at 2000 m: -4.1 °CFresh snow at 1500 m: 9 cmFresh snow at 2500 m: 13 cmWind speed: 30 km/hWind direction: S"
      },
      "weatherReview": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Snowfall limit: 960 to 1460 mMaximum temperature at 2000 m: 3.6 °CFresh snow at 1500 m: 0 cmFresh snow at 2500 m: 0 cmWind speed: 15 km/hWind direction: SW30.12. 17:00 – 31.12. 17:00Snowfall limit: 910 to 1400 mMaximum temperature at 2000 m: -1.9 °CFresh snow at 1500 m: 6 cmFresh snow at 2500 m: 6 cmWind speed: 24 km/hWind direction: S"
+      "comment": "30.12. 17:00 – 31.12. 17:00Snowfall limit: 910 to 1400 mMaximum temperature at 2000 m: -1.9 °CFresh snow at 1500 m: 6 cmFresh snow at 2500 m: 7 cmWind speed: 24 km/hWind direction: S31.12. 17:00 – 01.01. 17:00Snowfall limit: 430 to 1000 mMaximum temperature at 2000 m: -4.1 °CFresh snow at 1500 m: 0 cmFresh snow at 2500 m: 0 cmWind speed: 30 km/hWind direction: S"
      },
      "tendency": [
       {
-       "comment": "The danger of dry avalanches will increase. Single winter sport participants can release avalanches. Backcountry touring calls for experience in the assessment of avalanche danger."
+       "comment": "The danger of dry avalanches will increase slightly. Single winter sport participants can release avalanches. Backcountry touring calls for experience in the assessment of avalanche danger."
       }
      ],
      "regions": {
@@ -239,23 +241,23 @@
      },
      "avalancheProblems": [
       {
-       "comment": "In the course of the day mostly small wind slabs will form. These can be released easily in some places. The number and size of avalanche prone locations will increase with altitude. The wind slabs are to be bypassed as far as possible."
+       "comment": "At elevated altitudes wind slabs will form. These can be released easily in some places. The number and size of avalanche prone locations will increase with altitude. The wind slabs are to be bypassed as far as possible."
       }
      ]
     },
     "fr": {
      "snowpackStructure": {
-      "comment": "La structure du manteau neigeux est généralement favorable et le manteau neigeux est bien consolidé. Ce n'est que de manière très isolée que l'on trouve, sur les pentes ouest, nord et est de haute altitude, des couches fragiles meubles ayant subi une métamorphose constructive à grains anguleux à la base du manteau neigeux."
+      "comment": "La neige fraîche et la neige soufflée reposent sur un manteau neigeux généralement bien consolidé. Sur les pentes à haute altitude exposées à l'ouest, au nord et à l'est, des couches fragiles meubles ayant subi une métamorphose constructive à grains anguleux se trouvent à la base du manteau neigeux. Celles-ci ne peuvent être déclenchées que de manière très isolée."
      },
      "weatherForecast": {
-      "comment": "31.12. 17:00 – 01.01. 17:00Limite des chutes de neige: De moins de 190 m à 850 mTempérature maximale à 2000 m: -4.6 °CNeige fraîche à 1500 m: 0 cmNeige fraîche à 2500 m: 0 cmVitesse du vent: 28 km/hDirection du vent: S"
+      "comment": "01.01. 17:00 – 02.01. 17:00Limite des chutes de neige: De 300 à 730 mTempérature maximale à 2000 m: -4.1 °CNeige fraîche à 1500 m: 9 cmNeige fraîche à 2500 m: 13 cmVitesse du vent: 30 km/hDirection du vent: S"
      },
      "weatherReview": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Limite des chutes de neige: De 960 à 1460 mTempérature maximale à 2000 m: 3.6 °CNeige fraîche à 1500 m: 0 cmNeige fraîche à 2500 m: 0 cmVitesse du vent: 15 km/hDirection du vent: SW30.12. 17:00 – 31.12. 17:00Limite des chutes de neige: De 910 à 1400 mTempérature maximale à 2000 m: -1.9 °CNeige fraîche à 1500 m: 6 cmNeige fraîche à 2500 m: 6 cmVitesse du vent: 24 km/hDirection du vent: S"
+      "comment": "30.12. 17:00 – 31.12. 17:00Limite des chutes de neige: De 910 à 1400 mTempérature maximale à 2000 m: -1.9 °CNeige fraîche à 1500 m: 6 cmNeige fraîche à 2500 m: 7 cmVitesse du vent: 24 km/hDirection du vent: S31.12. 17:00 – 01.01. 17:00Limite des chutes de neige: De 430 à 1000 mTempérature maximale à 2000 m: -4.1 °CNeige fraîche à 1500 m: 0 cmNeige fraîche à 2500 m: 0 cmVitesse du vent: 30 km/hDirection du vent: S"
      },
      "tendency": [
       {
-       "comment": "Le danger d'avalanches sèches augmente. Des amateurs de sports d'hiver seuls peuvent déclencher des avalanches. Les randonnées demandent une expérience dans l'évaluation du danger d'avalanche."
+       "comment": "Le danger d'avalanches sèches augmente légèrement. Des amateurs de sports d'hiver seuls peuvent déclencher des avalanches. Les randonnées demandent une expérience dans l'évaluation du danger d'avalanche."
       }
      ],
      "regions": {
@@ -263,23 +265,23 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Des accumulations de neige soufflée en général petites se forment en cours de journée. Celles-ci peuvent par endroits être facilement déclenchées. Le nombre et la taille des endroits dangereux augmentent avec l'altitude. Les accumulations de neige soufflée devraient être contournées dans la mesure du possible."
+       "comment": "Des accumulations de neige soufflée se forment en altitude. Celles-ci peuvent par endroits être facilement déclenchées. Le nombre et la taille des endroits dangereux augmentent avec l'altitude. Les accumulations de neige soufflée devraient être contournées dans la mesure du possible."
       }
      ]
     },
     "it": {
      "snowpackStructure": {
-      "comment": "La struttura del manto nevoso è per lo più favorevole e il manto nevoso è ben consolidato. Solo a livello molto isolato, sui pendii esposti a ovest, nord ed est ad alta quota si trovano strati deboli soffici a cristalli sfaccettati alla base del manto nevoso."
+      "comment": "La neve fresca e ventata poggia su un manto nevoso per lo più ben consolidato. Sui pendii ad alta quota esposti a ovest, nord ed est sono presenti strati deboli soffici a cristalli sfaccettati alla base del manto nevoso. Questi possono subire un distacco solo a livello molto isolato."
      },
      "weatherForecast": {
-      "comment": "31.12. 17:00 – 01.01. 17:00Limite delle nevicate: Da meno di 190 m a 850 mTemperatura massima a 2000 m: -4.6 °CNeve fresca a 1500 m: 0 cmNeve fresca a 2500 m: 0 cmVelocità del vento: 28 km/hDirezione del vento: S"
+      "comment": "01.01. 17:00 – 02.01. 17:00Limite delle nevicate: Da 300 a 730 mTemperatura massima a 2000 m: -4.1 °CNeve fresca a 1500 m: 9 cmNeve fresca a 2500 m: 13 cmVelocità del vento: 30 km/hDirezione del vento: S"
      },
      "weatherReview": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Limite delle nevicate: Da 960 a 1460 mTemperatura massima a 2000 m: 3.6 °CNeve fresca a 1500 m: 0 cmNeve fresca a 2500 m: 0 cmVelocità del vento: 15 km/hDirezione del vento: SW30.12. 17:00 – 31.12. 17:00Limite delle nevicate: Da 910 a 1400 mTemperatura massima a 2000 m: -1.9 °CNeve fresca a 1500 m: 6 cmNeve fresca a 2500 m: 6 cmVelocità del vento: 24 km/hDirezione del vento: S"
+      "comment": "30.12. 17:00 – 31.12. 17:00Limite delle nevicate: Da 910 a 1400 mTemperatura massima a 2000 m: -1.9 °CNeve fresca a 1500 m: 6 cmNeve fresca a 2500 m: 7 cmVelocità del vento: 24 km/hDirezione del vento: S31.12. 17:00 – 01.01. 17:00Limite delle nevicate: Da 430 a 1000 mTemperatura massima a 2000 m: -4.1 °CNeve fresca a 1500 m: 0 cmNeve fresca a 2500 m: 0 cmVelocità del vento: 30 km/hDirezione del vento: S"
      },
      "tendency": [
       {
-       "comment": "Il pericolo di valanghe asciutte aumenterà. Un singolo appassionato di sport invernali può provocare il distacco di valanghe. Le escursioni richiedono esperienza nella valutazione del pericolo di valanghe."
+       "comment": "Il pericolo di valanghe asciutte aumenterà leggermente. Un singolo appassionato di sport invernali può provocare il distacco di valanghe. Le escursioni richiedono esperienza nella valutazione del pericolo di valanghe."
       }
      ],
      "regions": {
@@ -287,7 +289,7 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Nel corso della giornata si formeranno accumuli di neve ventata per lo più di piccole dimensioni. Questi ultimi in alcuni punti possono facilmente subire un distacco. Il numero e le dimensioni dei punti pericolosi aumenteranno con l'altitudine. Gli accumuli di neve ventata dovrebbero se possibile essere aggirati."
+       "comment": "In quota si formeranno accumuli di neve ventata. Questi ultimi in alcuni punti possono facilmente subire un distacco. Il numero e le dimensioni dei punti pericolosi aumenteranno con l'altitudine. Gli accumuli di neve ventata dovrebbero se possibile essere aggirati."
       }
      ]
     }

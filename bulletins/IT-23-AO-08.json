@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "IT-23-AO-08",
  "languages": [
   "de",
@@ -62,12 +62,12 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "16fb9060-8f3c-48ec-9230-29241401a734",
+   "bulletinID": "e3921794-22cf-4ab3-9370-25bf4e275251",
    "lang": "it",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T23:00:00Z",
-    "endTime": "2027-01-01T23:00:00Z"
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -110,129 +110,75 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "2500"
-     },
-     "validTimePeriod": "earlier"
-    },
-    {
      "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "2500"
-     },
-     "validTimePeriod": "earlier"
-    },
-    {
-     "mainValue": "moderate",
-     "validTimePeriod": "later"
+     "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
     {
      "problemType": "wind_slab",
      "aspects": [
-      "S",
-      "SW",
       "NE",
-      "NW",
-      "E",
-      "W",
+      "SE",
+      "SW",
+      "S",
       "N",
-      "SE"
+      "E"
      ],
      "elevation": {
-      "lowerBound": "2500"
+      "lowerBound": "2300"
      },
-     "validTimePeriod": "earlier",
+     "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
-     "frequency": "some",
-     "avalancheSize": 1
+     "frequency": "few",
+     "avalancheSize": 2
     },
     {
      "problemType": "new_snow",
      "aspects": [
-      "S",
-      "SW",
       "NE",
       "NW",
-      "E",
+      "SE",
+      "SW",
+      "S",
       "W",
       "N",
-      "SE"
+      "E"
      ],
      "elevation": {
       "lowerBound": "2000"
      },
-     "validTimePeriod": "earlier",
+     "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
      "frequency": "few",
-     "avalancheSize": 1
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "S",
-      "SW",
-      "NE",
-      "NW",
-      "E",
-      "W",
-      "N",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "validTimePeriod": "later",
-     "snowpackStability": "very_poor",
-     "frequency": "some",
-     "avalancheSize": 1
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "S",
-      "SW",
-      "NE",
-      "NW",
-      "E",
-      "W",
-      "N",
-      "SE"
-     ],
-     "elevation": {
-      "lowerBound": "1900"
-     },
-     "validTimePeriod": "later",
-     "snowpackStability": "very_poor",
-     "frequency": "some",
-     "avalancheSize": 1
+     "avalancheSize": 2
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "decreasing",
      "validTime": {
-      "startTime": "2027-01-01T23:00:00Z",
-      "endTime": "2027-01-02T23:00:00Z"
+      "startTime": "2027-01-02T23:00:00Z",
+      "endTime": "2027-01-03T23:00:00Z"
      },
-     "highlights": "Fino a sabato cadrà neve sino a bassa quota. Il vento sarà a tratti forte.\nCon neve fresca e forte vento, aumento del pericolo di valanghe asciutte."
+     "highlights": "Il tempo sarà parzialmente soleggiato. Il pericolo di valanghe diminuirà progressivamente."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Al di sopra del limite del bosco, durante il pomeriggio verrà raggiunto il grado di pericolo 2 \"moderato\".\nSulla dura superficie del manto nevoso sussiste un pericolo di caduta in molti punti.",
-    "comment": "Con neve fresca e vento da moderato a forte nel corso della giornata in molti punti si formeranno insidiosi accumuli di neve ventata. Essi dovrebbero essere valutati con attenzione. Già una valanga di piccole dimensioni può provocare il trascinamento e la caduta di persone.\nI nuovi accumuli di neve ventata si formeranno principalmente nelle zone in prossimità delle creste, nelle conche e nei canaloni. Questi ultimi possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali.\nSi può sciare solo nei canaloni sede di accumulo, perché sono più innevati, ma sono anche le zone potenzialmente più instabili.\n\nDurante il pomeriggio, l'attività di valanghe asciutte di piccole e medie dimensioni spontanee aumenterà nettamente."
+    "highlights": "Con neve fresca e vento, progressivo aumento del pericolo di valanghe asciutte.",
+    "comment": "Con neve fresca e vento da moderato a forte negli ultimi due giorni in molti punti si sono formati accumuli di neve ventata in parte instabili. Essi dovrebbero essere valutati con attenzione.\nI nuovi accumuli di neve ventata si formeranno principalmente nelle zone in prossimità delle creste, nelle conche e nei canaloni. Questi ultimi possono subire un distacco già in seguito al passaggio di un singolo appassionato di sport invernali.\nSi può sciare solo nei canaloni sede di accumulo, perché sono più innevati, ma sono anche le zone potenzialmente più instabili.\n\nDurante la notte, l'attività di valanghe asciutte di medie dimensioni spontanee aumenterà. Soprattutto nelle regioni confinanti con quelle interessate dal grado di pericolo 3 \"marcato\", i punti pericolosi aumenteranno."
    },
    "snowpackStructure": {
-    "comment": "Giovedì sono caduti da 2 a 10 cm di neve al di sopra dei 1700 m circa.\nVenerdì: A partire dal pomeriggio cadranno da 15 a 30 cm di neve.\nIl forte vento rimaneggerà intensamente la neve fresca.\nLa neve fresca e la neve ventata degli ultimi due giorni diventeranno progressivamente sempre più instabili.\nSoprattutto al di sopra del limite del bosco l'innevamento è estremamente variabile a seconda dell'azione del vento.\nAttenzione ai sassi che saranno appena nascosti dalla neve fresca. Il manto nevoso è estremamente variabile a distanza di pochi metri. A tutte le altitudini è presente poca neve."
+    "comment": "Sabato: Cadranno da 10 a 20 cm di neve al di sopra dei 1500 m circa. Giovedì sono caduti da 2 a 10 cm di neve al di sopra dei 1700 m circa.\nIl forte vento rimaneggerà intensamente la neve fresca.\nLa neve fresca e la neve ventata degli ultimi due giorni diventeranno progressivamente sempre più instabili.\nSoprattutto al di sopra del limite del bosco l'innevamento è estremamente variabile a seconda dell'azione del vento.\nAttenzione ai sassi che saranno nascosti dalla neve fresca. Il manto nevoso è estremamente variabile a distanza di pochi metri. A tutte le altitudini è ancora presente poca neve."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2027-01-01"
+     "mainDate": "2027-01-02"
     },
     "LWD_Tyrol": {
-     "dangerPatterns": []
+     "dangerPatterns": [
+      "DP6"
+     ]
     },
     "RIKI": {
      "sourceID": "it-23-aineva-valle-d-aosta"
@@ -247,15 +193,15 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Am Nachmittag wird oberhalb der Waldgrenze die Gefahrenstufe 2, \"mäßig\" erreicht.\nAuf der harten Schneeoberfläche besteht vielerorts Absturzgefahr.",
-      "comment": "Mit Neuschnee und mäßigem bis starkem Wind entstehen im Tagesverlauf verbreitet heikle Triebschneeansammlungen. Sie sollten vorsichtig beurteilt werden. Schon eine kleine Lawine kann Personen mitreißen und zum Absturz bringen.\nDie frischen Triebschneeansammlungen entstehen besonders in Kammlagen, Rinnen und Mulden. Diese können schon von einzelnen Wintersportlern ausgelöst werden.\nMan kann nur in den Rinnen fahren, in denen sich Schnee ansammelt, da dort mehr Schnee liegt; allerdings sind dies auch die potenziell instabilsten Bereiche.\n\nDie spontane Aktivität von kleinen und mittleren trockenen Lawinen nimmt am Nachmittag deutlich zu."
+      "highlights": "Allmählicher Anstieg der Gefahr von trockenen Lawinen mit Neuschnee und Wind.",
+      "comment": "Mit Neuschnee und mäßigem bis starkem Wind entstanden in den letzten zwei Tagen verbreitet teils störanfällige Triebschneeansammlungen. Sie sollten vorsichtig beurteilt werden.\nDie frischen Triebschneeansammlungen entstehen besonders in Kammlagen, Rinnen und Mulden. Diese können schon von einzelnen Wintersportlern ausgelöst werden.\nMan kann nur in den Rinnen fahren, in denen sich Schnee ansammelt, da dort mehr Schnee liegt; allerdings sind dies auch die potenziell instabilsten Bereiche.\n\nDie spontane Aktivität von mittleren trockenen Lawinen nimmt in der Nacht zu. Vor allem in den an die Gefahrenstufe 3, \"erheblich\" angrenzenden Gebieten nehmen die Gefahrenstellen zu."
      },
      "snowpackStructure": {
-      "comment": "Am Donnerstag fielen oberhalb von rund 1700 m 2 bis 10 cm Schnee.\nFreitag: Ab dem Nachmittag fallen 15 bis 30 cm Schnee.\nDer starke Wind verfrachtet den Neuschnee intensiv.\nNeu- und Triebschnee der letzten zwei Tage werden zunehmend störanfällig.\nVor allem oberhalb der Waldgrenze liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen.\nAchten Sie auf Steine, die vom Neuschnee kaum verdeckt sind. Die Schneedecke ist kleinräumig sehr unterschiedlich. In allen Höhenlagen liegt wenig Schnee."
+      "comment": "Samstag: Es fallen oberhalb von rund 1500 m 10 bis 20 cm Schnee. Am Donnerstag fielen oberhalb von rund 1700 m 2 bis 10 cm Schnee.\nDer starke Wind verfrachtet den Neuschnee intensiv.\nNeu- und Triebschnee der letzten zwei Tage werden zunehmend störanfällig.\nVor allem oberhalb der Waldgrenze liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen.\nAchten Sie auf Steine, die vom Neuschnee kaum verdeckt sind. Die Schneedecke ist kleinräumig sehr unterschiedlich. In allen Höhenlagen liegt nur noch wenig Schnee."
      },
      "tendency": [
       {
-       "highlights": "Bis Samstag fällt Schnee bis in tiefe Lagen. Der Wind bläst zeitweise stark.\nAnstieg der Gefahr von trockenen Lawinen mit Neuschnee und starkem Wind."
+       "highlights": "Es ist teilweise sonnig. Die Lawinengefahr nimmt allmählich ab."
       }
      ],
      "regions": {
@@ -272,15 +218,15 @@
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "In the afternoon danger level 2 (moderate) will be reached above the tree line.\nIn many places there is a danger of falling on the hard snow surface.",
-      "comment": "As a consequence of new snow and a moderate to strong wind, precarious wind slabs will form in the course of the day over a wide area. They are to be evaluated with care and prudence. Even a small avalanche can sweep people along and give rise to falls.\nThe fresh wind slabs will form especially adjacent to ridgelines and in gullies and bowls. These can be released even by a single winter sport participant.\nYou can only ski in the gullies where snow accumulates, as they have the deepest snow, but they are also the areas that are potentially the most unstable.\n\nIn the afternoon the natural activity of small and medium dry avalanches will appreciably increase."
+      "highlights": "Gradual increase in danger of dry avalanches as a consequence of new snow and wind.",
+      "comment": "As a consequence of new snow and a moderate to strong wind, sometimes avalanche prone wind slabs formed in the last two days over a wide area. They are to be evaluated with care and prudence.\nThe fresh wind slabs will form especially adjacent to ridgelines and in gullies and bowls. These can be released even by a single winter sport participant.\nYou can only ski in the gullies where snow accumulates, as they have the deepest snow, but they are also the areas that are potentially the most unstable.\n\nDuring the night the natural activity of medium dry avalanches will increase. In particular in the regions neighbouring those that are subject to danger level 3 (considerable) the avalanche prone locations will become more prevalent."
      },
      "snowpackStructure": {
-      "comment": "2 to 10 cm of snow fell on Thursday above approximately 1700 m.\nFriday: 15 to 30 cm of snow will fall from the afternoon.\nThe strong wind will transport the new snow significantly.\nThe new snow and wind slabs of the last two days will become increasingly prone to triggering.\nIn particular above the tree line snow depths vary greatly, depending on the infuence of the wind.\nWatch out for stones that will be barely visible beneath the fresh snow. The snowpack will be subject to considerable local variations. In all altitude zones a little snow is lying."
+      "comment": "Saturday: 10 to 20 cm of snow will fall above approximately 1500 m. 2 to 10 cm of snow fell on Thursday above approximately 1700 m.\nThe strong wind will transport the new snow significantly.\nThe new snow and wind slabs of the last two days will become increasingly prone to triggering.\nIn particular above the tree line snow depths vary greatly, depending on the infuence of the wind.\nWatch out for stones that will be barely visible beneath the fresh snow. The snowpack will be subject to considerable local variations. In all altitude zones only a little snow is now lying."
      },
      "tendency": [
       {
-       "highlights": "Down to low altitudes snow will fall until Saturday. The wind will be strong at times.\nIncrease in danger of dry avalanches as a consequence of new snow and strong wind."
+       "highlights": "The weather will be sunny at times. The avalanche danger will decrease gradually."
       }
      ],
      "regions": {
@@ -297,15 +243,15 @@
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "L'après-midi au-dessus de la limite de la forêt le degré de danger 2, \"limité\" sera atteint.\nSur la surface de neige dure il existe en de nombreux endroits un risque de chute.",
-      "comment": "En général des accumulations de neige soufflée délicates se forment avec la neige fraîche et le vent modéré à fort en cours de journée. Elles devraient être évaluées avec prudence. Même une petite avalanche peut entraîner des personnes et les faire chuter.\nLes accumulations récentes de neige soufflée se forment spécialement à proximité des crêtes, dans les combes et couloirs. Celles-ci peuvent déjà être déclenchées par un seul amateur de sports d'hiver.\nOn ne peut skier que dans les couloirs où la neige s'accumule, car ils sont mieux enneigés, mais ce sont aussi les zones potentiellement les plus instables.\n\nL'après-midi l'activité des petites et moyennes avalanches sèches spontanées augmente nettement."
+      "highlights": "Augmentation progressive du danger d'avalanches sèches avec la neige fraîche et le vent.",
+      "comment": "En général des accumulations de neige soufflée en partie fragiles se sont formées avec la neige fraîche et le vent modéré à fort dans les derniers deux jours. Elles devraient être évaluées avec prudence.\nLes accumulations récentes de neige soufflée se forment spécialement à proximité des crêtes, dans les combes et couloirs. Celles-ci peuvent déjà être déclenchées par un seul amateur de sports d'hiver.\nOn ne peut skier que dans les couloirs où la neige s'accumule, car ils sont mieux enneigés, mais ce sont aussi les zones potentiellement les plus instables.\n\nPendant la nuit l'activité des moyennes avalanches sèches spontanées augmente. Surtout dans les régions adjacentes au degré de danger 3, \"marqué\" les endroits dangereux se multiplient."
      },
      "snowpackStructure": {
-      "comment": "Jeudi il est tombé au-dessus d'environ 1700 m de 2 à 10 cm de neige.\nVendredi: À partir de l'après-midi il tombera de 15 à 30 cm de neige.\nLe vent fort transporte intensivement la neige fraîche.\nLa neige fraîche et la neige soufflée des deux derniers jours deviennent de plus en plus fragiles.\nSurtout au-dessus de la limite de la forêt on trouve suivant l'influence du vent des hauteurs de neiges très différentes.\nAttention aux cailloux qui seront à peine recouverts par la neige fraîche. Le manteau neigeux est très variable à petite échelle. À toutes les altitudes il y a peu de neige."
+      "comment": "Samedi: Il tombe au-dessus d'environ 1500 m de 10 à 20 cm de neige. Jeudi il est tombé au-dessus d'environ 1700 m de 2 à 10 cm de neige.\nLe vent fort transporte intensivement la neige fraîche.\nLa neige fraîche et la neige soufflée des deux derniers jours deviennent de plus en plus fragiles.\nSurtout au-dessus de la limite de la forêt on trouve suivant l'influence du vent des hauteurs de neiges très différentes.\nAttention aux cailloux qui seront à peine recouverts par la neige fraîche. Le manteau neigeux est très variable à petite échelle. À toutes les altitudes on ne trouve plus que peu de neige."
      },
      "tendency": [
       {
-       "highlights": "Jusqu'à samedi il tombera de la neige jusqu'à basse altitude. Le vent souffle parfois fortement.\nAugmentation du danger d'avalanches sèches avec la neige fraîche et le vent fort."
+       "highlights": "Il fait un temps partiellement ensoleillé. Le danger d'avalanches diminue progressivement."
       }
      ],
      "regions": {

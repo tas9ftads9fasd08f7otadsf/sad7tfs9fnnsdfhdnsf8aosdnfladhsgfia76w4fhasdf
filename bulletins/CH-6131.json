@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "CH-6131",
  "languages": [
   "de",
@@ -64,14 +64,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "4638ac86-b0d2-4c47-89cd-cf26dbf0bc14",
+   "bulletinID": "aac39920-abc2-4519-979c-fc19e41d9818",
    "lang": "de",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T16:00:00Z",
-    "endTime": "2027-01-01T16:00:00Z"
+    "startTime": "2027-01-01T16:00:00Z",
+    "endTime": "2027-01-02T16:00:00Z"
    },
-   "nextUpdate": "2027-01-01T07:00:00Z",
+   "nextUpdate": "2027-01-02T07:00:00Z",
    "unscheduled": false,
    "regions": [
     {
@@ -87,11 +87,14 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "no_distinct_avalanche_problem",
+     "problemType": "wind_slab",
      "aspects": [
       "N",
       "NE",
       "E",
+      "SE",
+      "S",
+      "SW",
       "W",
       "NW"
      ],
@@ -103,25 +106,25 @@
      "comment": "Einzelne Gefahrenstellen liegen vor allem im extremen Steilgelände. Schon ein Rutsch kann Personen mitreissen und zum Absturz bringen.",
      "customData": {
       "CH": {
-       "coreZoneText": "Gefahrenstufe \"gering\" (1) an West- über Nord- bis Osthängen über 1400m.",
-       "problemID": "334"
+       "coreZoneText": "Gefahrenstufe \"gering\" (1) an allen Expositionen über 1400m.",
+       "problemID": "272"
       }
      }
     }
    ],
    "tendency": [
     {
-     "comment": "Die Gefahr von trockenen Lawinen steigt an. Personen können stellenweise Lawinen auslösen. Eine vorsichtige Routenwahl ist empfohlen."
+     "comment": "Einzelne Gefahrenstellen für trockene Lawinen liegen vor allem an sehr steilen Hängen. Nebst der Verschüttungsgefahr sollte auch die Mitreiss- und Absturzgefahr beachtet werden."
     }
    ],
    "snowpackStructure": {
-    "comment": "Der Schneedeckenaufbau ist meist günstig und die Schneedecke gut verfestigt. Nur sehr vereinzelt finden sich an hoch gelegenen West-, Nord- und Osthängen kantig aufgebaute, weiche Schwachschichten am Boden der Schneedecke."
+    "comment": "Neu- und Triebschnee liegen auf einer meist gut verfestigten Schneedecke. An hoch gelegenen West-, Nord- und Osthängen liegen kantig aufgebaute, weiche Schwachschichten am Boden der Schneedecke. Diese können nur sehr vereinzelt ausgelöst werden."
    },
    "weatherForecast": {
-    "comment": "31.12. 17:00 – 01.01. 17:00Schneefallgrenze: 350 bis 860 mMaximale Temperatur auf 2000 m: -4.1 °CNeuschnee auf 1000 m: 0 cmNeuschnee auf 2000 m: 0 cmWindgeschwindigkeit: 23 km/hWindrichtung: N"
+    "comment": "01.01. 17:00 – 02.01. 17:00Schneefallgrenze: 380 bis 740 mMaximale Temperatur auf 2000 m: -3.3 °CNeuschnee auf 1000 m: 7 cmNeuschnee auf 2000 m: 8 cmWindgeschwindigkeit: 21 km/hWindrichtung: S"
    },
    "weatherReview": {
-    "comment": "29.12. 17:00 – 30.12. 17:00Schneefallgrenze: 1010 bis 1510 mMaximale Temperatur auf 2000 m: 3.8 °CNeuschnee auf 1000 m: RegenNeuschnee auf 2000 m: 0 cmWindgeschwindigkeit: 9 km/hWindrichtung: S30.12. 17:00 – 31.12. 17:00Schneefallgrenze: 860 bis 1440 mMaximale Temperatur auf 2000 m: -1.8 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 8 cmWindgeschwindigkeit: 15 km/hWindrichtung: S"
+    "comment": "30.12. 17:00 – 31.12. 17:00Schneefallgrenze: 860 bis 1440 mMaximale Temperatur auf 2000 m: -1.8 °CNeuschnee auf 1000 m: SchneeregenNeuschnee auf 2000 m: 8 cmWindgeschwindigkeit: 15 km/hWindrichtung: S31.12. 17:00 – 01.01. 17:00Schneefallgrenze: 500 bis 990 mMaximale Temperatur auf 2000 m: -3.1 °CNeuschnee auf 1000 m: 0 cmNeuschnee auf 2000 m: 0 cmWindgeschwindigkeit: 28 km/hWindrichtung: N"
    },
    "customData": {
     "CH": {
@@ -130,29 +133,35 @@
        "category": "dry",
        "validTimePeriod": "all_day",
        "problemTypes": [
-        "no_distinct_avalanche_problem"
+        "wind_slab"
        ],
        "problemIDs": [
-        "334"
+        "272"
        ]
       }
      ],
      "dangerRatingEvolution": [
       {
-       "date": "2027-01-01",
+       "date": "2027-01-02",
        "dangerRating": {
         "mainValue": "low"
        }
       },
       {
-       "date": "2027-01-02",
+       "date": "2027-01-03",
        "dangerRating": {
         "mainValue": "moderate",
         "customData": {
          "CH": {
-          "subdivision": "neutral"
+          "subdivision": "minus"
          }
         }
+       }
+      },
+      {
+       "date": "2027-01-01",
+       "dangerRating": {
+        "mainValue": "low"
        }
       },
       {
@@ -172,12 +181,6 @@
        "dangerRating": {
         "mainValue": "low"
        }
-      },
-      {
-       "date": "2026-12-28",
-       "dangerRating": {
-        "mainValue": "low"
-       }
       }
      ]
     },
@@ -194,17 +197,17 @@
    "translations": {
     "en": {
      "snowpackStructure": {
-      "comment": "The snow layering is mostly favourable and the snowpack well consolidated. Only in very isolated cases are there faceted, soft weak layers at the base of the snowpack on high-altitude west-, north- and east-facing slopes."
+      "comment": "New and wind-drifted snow is lying on a mostly well-consolidated snowpack. On high-altitude west, north and east facing slopes, there are faceted, soft weak layers at the base of the snowpack. These can be triggered only in very isolated cases."
      },
      "weatherForecast": {
-      "comment": "31.12. 17:00 – 01.01. 17:00Snowfall limit: 350 to 860 mMaximum temperature at 2000 m: -4.1 °CFresh snow at 1000 m: 0 cmFresh snow at 2000 m: 0 cmWind speed: 23 km/hWind direction: N"
+      "comment": "01.01. 17:00 – 02.01. 17:00Snowfall limit: 380 to 740 mMaximum temperature at 2000 m: -3.3 °CFresh snow at 1000 m: 7 cmFresh snow at 2000 m: 8 cmWind speed: 21 km/hWind direction: S"
      },
      "weatherReview": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Snowfall limit: 1010 to 1510 mMaximum temperature at 2000 m: 3.8 °CFresh snow at 1000 m: RainFresh snow at 2000 m: 0 cmWind speed: 9 km/hWind direction: S30.12. 17:00 – 31.12. 17:00Snowfall limit: 860 to 1440 mMaximum temperature at 2000 m: -1.8 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 8 cmWind speed: 15 km/hWind direction: S"
+      "comment": "30.12. 17:00 – 31.12. 17:00Snowfall limit: 860 to 1440 mMaximum temperature at 2000 m: -1.8 °CFresh snow at 1000 m: SleetFresh snow at 2000 m: 8 cmWind speed: 15 km/hWind direction: S31.12. 17:00 – 01.01. 17:00Snowfall limit: 500 to 990 mMaximum temperature at 2000 m: -3.1 °CFresh snow at 1000 m: 0 cmFresh snow at 2000 m: 0 cmWind speed: 28 km/hWind direction: N"
      },
      "tendency": [
       {
-       "comment": "The danger of dry avalanches will increase. Persons can release avalanches in some places. Careful route selection is recommended."
+       "comment": "Individual avalanche prone locations for dry avalanches are to be found in particular on very steep slopes. Apart from the danger of being buried, restraint should be exercised as well in view of the danger of avalanches sweeping people along and giving rise to falls."
       }
      ],
      "regions": {
@@ -218,17 +221,17 @@
     },
     "fr": {
      "snowpackStructure": {
-      "comment": "La structure du manteau neigeux est généralement favorable et le manteau neigeux est bien consolidé. Ce n'est que de manière très isolée que l'on trouve, sur les pentes ouest, nord et est de haute altitude, des couches fragiles meubles ayant subi une métamorphose constructive à grains anguleux à la base du manteau neigeux."
+      "comment": "La neige fraîche et la neige soufflée reposent sur un manteau neigeux généralement bien consolidé. Sur les pentes à haute altitude exposées à l'ouest, au nord et à l'est, des couches fragiles meubles ayant subi une métamorphose constructive à grains anguleux se trouvent à la base du manteau neigeux. Celles-ci ne peuvent être déclenchées que de manière très isolée."
      },
      "weatherForecast": {
-      "comment": "31.12. 17:00 – 01.01. 17:00Limite des chutes de neige: De 350 à 860 mTempérature maximale à 2000 m: -4.1 °CNeige fraîche à 1000 m: 0 cmNeige fraîche à 2000 m: 0 cmVitesse du vent: 23 km/hDirection du vent: N"
+      "comment": "01.01. 17:00 – 02.01. 17:00Limite des chutes de neige: De 380 à 740 mTempérature maximale à 2000 m: -3.3 °CNeige fraîche à 1000 m: 7 cmNeige fraîche à 2000 m: 8 cmVitesse du vent: 21 km/hDirection du vent: S"
      },
      "weatherReview": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Limite des chutes de neige: De 1010 à 1510 mTempérature maximale à 2000 m: 3.8 °CNeige fraîche à 1000 m: PluieNeige fraîche à 2000 m: 0 cmVitesse du vent: 9 km/hDirection du vent: S30.12. 17:00 – 31.12. 17:00Limite des chutes de neige: De 860 à 1440 mTempérature maximale à 2000 m: -1.8 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 8 cmVitesse du vent: 15 km/hDirection du vent: S"
+      "comment": "30.12. 17:00 – 31.12. 17:00Limite des chutes de neige: De 860 à 1440 mTempérature maximale à 2000 m: -1.8 °CNeige fraîche à 1000 m: Neige fondueNeige fraîche à 2000 m: 8 cmVitesse du vent: 15 km/hDirection du vent: S31.12. 17:00 – 01.01. 17:00Limite des chutes de neige: De 500 à 990 mTempérature maximale à 2000 m: -3.1 °CNeige fraîche à 1000 m: 0 cmNeige fraîche à 2000 m: 0 cmVitesse du vent: 28 km/hDirection du vent: N"
      },
      "tendency": [
       {
-       "comment": "Le danger d'avalanches sèches augmente. Des amateurs de sports d'hiver peuvent par endroits déclencher des avalanches. Un choix prudent des itinéraires est recommandé."
+       "comment": "Quelques endroits dangereux pour les avalanches sèches se situent surtout sur les pentes très raides. A côté du danger d'ensevelissement, il faut aussi penser au danger d'être emporté et de chuter."
       }
      ],
      "regions": {
@@ -242,17 +245,17 @@
     },
     "it": {
      "snowpackStructure": {
-      "comment": "La struttura del manto nevoso è per lo più favorevole e il manto nevoso è ben consolidato. Solo a livello molto isolato, sui pendii esposti a ovest, nord ed est ad alta quota si trovano strati deboli soffici a cristalli sfaccettati alla base del manto nevoso."
+      "comment": "La neve fresca e ventata poggia su un manto nevoso per lo più ben consolidato. Sui pendii ad alta quota esposti a ovest, nord ed est sono presenti strati deboli soffici a cristalli sfaccettati alla base del manto nevoso. Questi possono subire un distacco solo a livello molto isolato."
      },
      "weatherForecast": {
-      "comment": "31.12. 17:00 – 01.01. 17:00Limite delle nevicate: Da 350 a 860 mTemperatura massima a 2000 m: -4.1 °CNeve fresca a 1000 m: 0 cmNeve fresca a 2000 m: 0 cmVelocità del vento: 23 km/hDirezione del vento: N"
+      "comment": "01.01. 17:00 – 02.01. 17:00Limite delle nevicate: Da 380 a 740 mTemperatura massima a 2000 m: -3.3 °CNeve fresca a 1000 m: 7 cmNeve fresca a 2000 m: 8 cmVelocità del vento: 21 km/hDirezione del vento: S"
      },
      "weatherReview": {
-      "comment": "29.12. 17:00 – 30.12. 17:00Limite delle nevicate: Da 1010 a 1510 mTemperatura massima a 2000 m: 3.8 °CNeve fresca a 1000 m: PioggiaNeve fresca a 2000 m: 0 cmVelocità del vento: 9 km/hDirezione del vento: S30.12. 17:00 – 31.12. 17:00Limite delle nevicate: Da 860 a 1440 mTemperatura massima a 2000 m: -1.8 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 8 cmVelocità del vento: 15 km/hDirezione del vento: S"
+      "comment": "30.12. 17:00 – 31.12. 17:00Limite delle nevicate: Da 860 a 1440 mTemperatura massima a 2000 m: -1.8 °CNeve fresca a 1000 m: Pioggia di neveNeve fresca a 2000 m: 8 cmVelocità del vento: 15 km/hDirezione del vento: S31.12. 17:00 – 01.01. 17:00Limite delle nevicate: Da 500 a 990 mTemperatura massima a 2000 m: -3.1 °CNeve fresca a 1000 m: 0 cmNeve fresca a 2000 m: 0 cmVelocità del vento: 28 km/hDirezione del vento: N"
      },
      "tendency": [
       {
-       "comment": "Il pericolo di valanghe asciutte aumenterà. Un individuo può in alcuni punti provocare il distacco di valanghe. Si raccomanda una prudente scelta dell'itinerario."
+       "comment": "Isolati punti pericolosi per valanghe asciutte si trovano soprattutto sui pendii molto ripidi. Oltre al pericolo di seppellimento, occorre fare attenzione anche al pericolo di trascinamento e caduta."
       }
      ],
      "regions": {

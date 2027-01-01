@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "ES-AR-19",
  "languages": [
   "en",
@@ -53,14 +53,15 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "132e5003-c3eb-4edc-b90c-ef4600e478f8",
+   "bulletinID": "0fe6ffc8-2915-4a35-8bf0-8c6dd6ddde2e",
    "lang": "es",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T16:00:00Z",
-    "endTime": "2027-01-01T16:00:00Z"
+    "startTime": "2027-01-01T16:00:00Z",
+    "endTime": "2027-01-02T16:00:00Z"
    },
    "unscheduled": false,
+   "highlights": "El peligro de aludes aumentará durante la madrugada.",
    "regions": [
     {
      "regionID": "ES-AR-16",
@@ -78,10 +79,46 @@
    "dangerRatings": [
     {
      "mainValue": "low",
+     "elevation": {
+      "upperBound": "2200"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2200"
+     },
      "validTimePeriod": "all_day"
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "W",
+      "NE",
+      "E",
+      "SE",
+      "NW",
+      "N",
+      "S",
+      "SW"
+     ],
+     "elevation": {
+      "lowerBound": "2200"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
+    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -95,9 +132,9 @@
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "none",
+     "frequency": "few",
      "avalancheSize": 2,
-     "dangerRatingValue": "low",
+     "dangerRatingValue": "moderate",
      "customData": {
       "ALBINA": {
        "avalancheType": "slab"
@@ -109,36 +146,29 @@
     {
      "tendencyType": "steady",
      "validTime": {
-      "startTime": "2027-01-01T16:00:00Z",
-      "endTime": "2027-01-02T16:00:00Z"
+      "startTime": "2027-01-02T16:00:00Z",
+      "endTime": "2027-01-03T16:00:00Z"
      },
      "highlights": "El peligro de aludes de placa no disminuirá aún."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Capas débiles persistentes en altitud.",
-    "comment": "Las placas de viento antiguas descansan encima de capas débiles en laderas umbrías por encima de los 2200 m aproximadamente. Estas pueden en algunos lugares ser desencadenadas al paso de una persona y alcanzar un tamaño mediano. Los lugares peligrosos se encuentran sobre todo en las transiciones de manto delgado a grueso, como por ejemplo en la entrada de canales y cubetas y cerca de collados y cordales."
+    "highlights": "El problema de nieve venteada reciente es la principal fuente de peligro. Capas débiles persistentes en altitud.",
+    "comment": "Las placas de viento más recientes descansan encima de capas desfavorables en laderas umbrías protegidas del viento por encima de los 2200 m aproximadamente. Estas pueden en algunos lugares ser desencadenadas fácilmente y alcanzar un tamaño mediano. Los lugares peligrosos se encuentran sobre todo en las transiciones de manto delgado a grueso, como por ejemplo en la entrada de canales y cubetas y cerca de collados y cordales.\nEn la parte basal del manto de nieve antigua hay capas débiles de cristales facetados en las laderas umbrías. Los aludes aquí son de manera aislada de tamaño mediano y pueden ser desencadenados por un solo montañero."
    },
    "snowpackStructure": {
-    "comment": "Manto continuo a partir de los 1900-2000m con espesores de la nieve variables considerablemente, oscilando entre 15 y 40 cm a 2.350 m. A mayor altitud, apenas hay nieve en las zonas expuestas al viento y en zonas de acumulación hay mayores espesores. Superficialmente la nieve es muy variable, con presencia de costras en las solanas y el esquí en general complicado por la falta de espesor y la alta de rugosidad del terreno con muchas rocas que afloran o no están cubiertas.\nEn umbrías, en las zonas con una base relativamente lisa, donde ya existía un manto de nieve, las placas de viento viejas son duras y descansan sobre capas débiles persistentes que siguen activas dando test positivos a la propagación. El resto de lugares sin placas de viento el manto es desfavorable formado por cristales grandes y angulosos de baja cohesión que hacen que haya penetración del esquí y sea probable llegar a las piedras y a la base del manto."
+    "comment": "Manto continuo a partir de los 1900-2000m con espesores de la nieve variables considerablemente, oscilando entre 25 y 50 cm a 2.300 m. Por encima del límite del bosque el manto se ve muy afectado por el viento y espesores variables. Superficialmente la nieve es muy variable, con presencia de costras en las solanas y el esquí en general complicado por la falta de espesor y la alta de rugosidad del terreno con muchas rocas que afloran o no están cubiertas.\nEn umbrías, el manto se encuentra frío, seco y facetado en todas las cotas. En las zonas con una base relativamente lisa, donde ya existía un manto de nieve, las placas de viento viejas son duras y descansan sobre capas débiles persistentes que siguen activas dando test positivos a la propagación. El resto de lugares sin placas de viento el manto es desfavorable formado por cristales grandes y angulosos de baja cohesión que hacen que haya penetración del esquí y sea probable llegar a las piedras y a la base del manto."
    },
    "travelAdvisory": {
     "comment": "Presta especial atención en los cambios de manto fino a manto grueso en terrenos umbríos.\nPrecaución con los obstáculos (tiburones) enterrados, el manto sigue siendo delgado.\nLas zonas peligrosas coinciden en gran medida con los lugares donde es posible esquiar."
    },
    "weatherForecast": {
-    "comment": "FENÓMENOS SIGNIFICATIVOS: Rachas de viento muy fuertes en collados y crestas, con ventiscas. Sensaciones térmicas inferiores a -20 ºC a 3000 m o a -10 ºC a 2000 m. Estado del cielo: Muy nuboso o cubierto. Visibilidad reducida. Precipitaciones: Débiles o localmente moderadas, 2 a 15 mm. Cota de nieve de 1300 a 1800-2000m, 1-10 cm, localmente 15 cm. Viento: Moderado o fuerte del oeste y noroeste, rachas muy fuertes en cotas altas y zonas expuestas, 70 a 80 km/h. Temperatura: pocos cambios, algunas máximas en ligero ascenso. Isocero de 1300 a 2300 m. Fondo de valle (1200 m). Entre -1 ºC y 5 ºC. Viento W 5-15 km/h. Cotas medias (2200 m). Entre -6 ºC y 1 ºC. Viento W y NW 20 a 50 km/h. Cotas altas (3000 m). Entre -14 ºC y -3 ºC. Viento W y NW 60 a 90 km/h."
+    "comment": "FENÓMENOS SIGNIFICATIVOS: Rachas de viento muy fuertes en collados y crestas. Sensaciones térmicas inferiores a -20 ºC a 3000 m o a -10 ºC a 2000 m.\nEstado del cielo: Muy nuboso o cubierto. Visibilidad localmente reducida. Apertura claros por la tarde. Precipitaciones: Generalmente débiles, 1 a 10 mm. Cota de nieve de 2000 a 1400-1600 m, 1-10 cm.\nViento: Moderado o fuerte del oeste y noroeste, probabilidad de rachas muy fuertes en cotas altas, 60-70km/h.\nTemperatura: Cambios ligeros. Mínimas al final del día. Isocero de 2000-2200 a 1200-1400 m\nFondo de valle (1200 m). Entre -0 ºC y 5 ºC. Viento W y NW 10-20 km/h.\nCotas medias (2200 m). Entre -7 ºC y -3ºC. Viento W y NW 30-50 km/h.\nCotas altas (3000 m). Entre -14 ºC y -6 ºC. Viento W y NW 60-90 km/h."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2027-01-01",
+     "mainDate": "2027-01-02",
      "bulletinPhotos": [
-      {
-       "url": "https://static-aludes.aragon.es/media_files/ES-AR/6990f197-8520-4a25-90f6-8b1048e3f894.webp",
-       "copyright": "Irene Terán",
-       "date": "2026-12-28",
-       "microRegionId": "ES-AR-16",
-       "locationName": "Circo Armeña"
-      },
       {
        "url": "https://static-aludes.aragon.es/media_files/ES-AR/e238a63d-014f-492a-9c39-0bc13da71d13.webp",
        "copyright": "Inés, Eloy y Ruper",
@@ -152,6 +182,13 @@
        "date": "2026-12-30",
        "microRegionId": "ES-AR-16",
        "locationName": "Puntons del Ibonet"
+      },
+      {
+       "url": "https://static-aludes.aragon.es/media_files/ES-AR/6990f197-8520-4a25-90f6-8b1048e3f894.webp",
+       "copyright": "Irene Terán",
+       "date": "2026-12-28",
+       "microRegionId": "ES-AR-16",
+       "locationName": "Circo Armeña"
       },
       {
        "url": "https://static-aludes.aragon.es/media_files/ES-AR/e4d3d71f-e91f-4bfd-8120-e8fce6bbea58.webp",
@@ -177,9 +214,10 @@
    },
    "translations": {
     "en": {
+     "highlights": "The avalanche danger will already increase in the late morning.",
      "avalancheActivity": {
-      "highlights": "Weakly bonded old snow at higher altitudes.",
-      "comment": "The old wind slabs are lying on weak layers on shady slopes above approximately 2200 m. They can in some places be released by people and reach medium size. The avalanche prone locations are to be found in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example and adjacent to ridgelines and in pass areas."
+      "highlights": "Fresh wind slabs represent the main danger. Weakly bonded old snow at higher altitudes.",
+      "comment": "The fresh wind slabs are lying on unfavourable layers on wind-protected shady slopes above approximately 2200 m. They can in some places be released easily and reach medium size. The avalanche prone locations are to be found in particular at transitions from a shallow to a deep snowpack, when entering gullies and bowls for example and adjacent to ridgelines and in pass areas.\nFaceted weak layers exist in the bottom section of the old snowpack on shady slopes. In isolated cases the avalanches in these loacations are medium-sized and can be released by a single winter sport participant."
      },
      "snowpackStructure": {
       "comment": "A continuous snowpack from 1,900–2,000 m, with snow depths varying considerably, ranging from 15 to 40 cm at 2,350 m. At higher altitudes, there is hardly any snow in wind-exposed areas, whilst in areas where snow accumulates, depths are greater. On the surface, the snow is highly variable, with crusts present on the sunny slopes; skiing is generally difficult due to the lack of depth and the highly rugged terrain, with many rocks either exposed or uncovered.\nOn the leeward slopes, in areas with a relatively smooth base where a snowpack was already present, old wind slabs are hard and rest on persistent weak layers that remain active, yielding positive results in propagation tests. The hazardous areas largely coincide with the places where it is possible to ski. In the remaining areas without wind slabs, the snowpack is unfavourable, consisting of large, angular crystals with low cohesion, which cause the ski to sink in and make it likely to reach the rocks and the base of the snowpack."
@@ -202,9 +240,10 @@
      }
     },
     "fr": {
+     "highlights": "Le danger d'avalanches augmente dès la matinée.",
      "avalancheActivity": {
-      "highlights": "Neige ancienne fragile en altitude.",
-      "comment": "Les accumulations de neige soufflée anciennes reposent sur des couches fragiles sur les pentes à l'ombre au-dessus d'environ 2200 m. Elles peuvent par endroits être déclenchées par des personnes et atteindre une taille moyenne. Les endroits dangereux se situent surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, et particulièrement à l'entrée des combes et des couloirs ainsi que près des crêtes et des cols."
+      "highlights": "Neige récemment soufflée constituant le danger principal. Neige ancienne fragile en altitude.",
+      "comment": "Les accumulations de neige soufflée fraîches reposent sur des couches défavorables sur les pentes protégées du vent à l'ombre au-dessus d'environ 2200 m. Elles peuvent par endroits être déclenchées facilement et atteindre une taille moyenne. Les endroits dangereux se situent surtout aux transitions entre les endroits peu enneigés et les endroits très enneigés, et particulièrement à l'entrée des combes et des couloirs ainsi que près des crêtes et des cols.\nDans la partie inférieure du manteau neigeux ancien des couches fragiles ayant subi une métamorphose constructive à grains anguleux sont présentes sur les pentes à l'ombre. Les avalanches y sont de manière isolée de taille moyenne et déclenchables par un seul amateur de sports d'hiver."
      },
      "tendency": [
       {

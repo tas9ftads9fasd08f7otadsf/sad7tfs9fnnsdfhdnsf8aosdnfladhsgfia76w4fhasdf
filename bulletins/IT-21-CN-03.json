@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "IT-21-CN-03",
  "languages": [
   "de",
@@ -34,40 +34,40 @@
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 4
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 4
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 4
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://bollettini.aineva.it/albina_files/latest/IT-21_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 5
+     "bulletins": 4
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "7455b0c3-0ccb-43ed-b6a3-72e6f416c67a",
+   "bulletinID": "ddbaf5d6-3175-49eb-abe1-d503e374dd5e",
    "lang": "it",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T23:00:00Z",
-    "endTime": "2027-01-01T23:00:00Z"
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T23:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -82,20 +82,28 @@
     {
      "regionID": "IT-21-CN-05",
      "name": "Alpi Liguri"
+    },
+    {
+     "regionID": "IT-21-TO-03",
+     "name": "Alpi Graie"
+    },
+    {
+     "regionID": "IT-21-TO-05",
+     "name": "IT-21-TO-05"
     }
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
+     "mainValue": "considerable",
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "treeline"
      },
      "validTimePeriod": "all_day"
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "high",
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day"
     }
@@ -104,68 +112,68 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "S",
-      "SW",
       "NE",
       "NW",
+      "SE",
+      "SW",
+      "S",
       "W",
-      "E",
       "N",
-      "SE"
+      "E"
      ],
      "elevation": {
-      "lowerBound": "2000"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "poor",
-     "frequency": "some",
-     "avalancheSize": 2
+     "frequency": "many",
+     "avalancheSize": 3
     },
     {
      "problemType": "new_snow",
      "aspects": [
-      "S",
-      "SW",
       "NE",
       "NW",
-      "E",
+      "SE",
+      "SW",
+      "S",
       "W",
       "N",
-      "SE"
+      "E"
      ],
      "elevation": {
-      "upperBound": "2000"
+      "upperBound": "treeline"
      },
      "validTimePeriod": "all_day",
-     "snowpackStability": "poor",
-     "frequency": "few",
-     "avalancheSize": 1
+     "snowpackStability": "very_poor",
+     "frequency": "some",
+     "avalancheSize": 2
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2027-01-01T23:00:00Z",
-      "endTime": "2027-01-02T23:00:00Z"
-     },
-     "highlights": "Con l'intensificarsi delle precipitazioni, ulteriore aumento del pericolo di valanghe."
+      "startTime": "2027-01-02T23:00:00Z",
+      "endTime": "2027-01-03T23:00:00Z"
+     }
     }
    ],
    "avalancheActivity": {
-    "highlights": "La neve fresca e la neve ventata diventeranno progressivamente sempre più instabili.",
-    "comment": "Soprattutto lungo il confine con la Francia ieri sono caduti da 5 a 15 cm di neve.\n\nCon neve fresca e vento da forte a tempestoso proveniente dai quadranti occidentali soprattutto nelle conche, nei canaloni e dietro ai cambi di pendenza si formeranno accumuli di neve ventata in parte instabili.\n\nCon le nevicate, durante il pomeriggio i punti pericolosi aumenteranno. Soprattutto sui pendii ripidi esposti a ovest, nord ed est: Gli accumuli di neve ventata possono, a livello isolato, subire un distacco in seguito al passaggio di un singolo appassionato di sport invernali."
+    "highlights": "Neve fresca e neve ventata al di sopra del limite del bosco.",
+    "comment": "Da ieri pomeriggio fino al mezzogiorno di oggi cadranno complessivamente dai 40 ai 70 cm oltre i 1500 m circa sulle Cozie Nord e sulle Graie di confine; 35–60 cm sui settori più meridionali, con quota neve decisamente più alta e variabile.\n\nCon neve fresca e vento da moderato a forte proveniente dai quadranti occidentali negli ultimi due giorni si sono formati accumuli di neve ventata in parte spessi. L'abbondante neve fresca e gli accumuli di neve ventata che si formeranno soprattutto lontano dalle creste e in alcuni punti di grandi dmensioni possono subire molto facilmente un distacco provocato a tutte le esposizioni al di sopra del limite del bosco. Ciò specialmente sui pendii ripidi. Nelle regioni più colpite dalle precipitazioni e nelle regioni esposte al favonio, questi punti pericolosi sono più frequenti.\n\nNon sono escluse valanghe in parte di grandi dimensioni.\nLe attività fuoripista richiedono una grande attenzione e la massima prudenza."
    },
    "snowpackStructure": {
-    "comment": "Ieri è caduta un po' di neve. A partire dal pomeriggio cadrà molta neve.\n\nIl vento proveniente da ovest causerà il trasporto della neve fresca e, in parte, anche della neve vecchia. Con neve fresca e forte vento, gli accumuli di neve ventata, prima piccoli, cresceranno ulteriormente.\n\nSui pendii ripidi esposti al sole: La neve fresca e la neve ventata poggiano su una crosta. (-) e all'interno del manto di neve vecchia si trovano croste da fusione e rigelo.\nIl manto di neve vecchia è ben consolidato in molti punti. A livello isolato le valanghe possono coinvolgere la neve vecchia."
+    "comment": "In molte regioni, da ieri è caduta molta neve. Il forte vento ha causato il trasporto di molta neve.\nIn prossimità delle cime l'innevamento è estremamente variabile a seconda dell'azione del vento.\n\nSoprattutto nelle conche e nei canaloni e nelle zone sottovento: Si sono formati spessi accumuli di neve ventata.\nLa neve fresca e la neve ventata si legheranno solo lentamente con la neve vecchia.\n\nAlle quote medie e alte, all'interno del manto nevoso si trovano strati fragili, principalmente sui pendii ombreggiati."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2027-01-01"
+     "mainDate": "2027-01-02"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
-      "DP6"
+      "DP6",
+      "DP1"
      ]
     },
     "RIKI": {
@@ -181,59 +189,50 @@
    "translations": {
     "de": {
      "avalancheActivity": {
-      "highlights": "Neu- und Triebschnee werden zunehmend störanfällig.",
-      "comment": "Gestern fielen vor allem entlang der Grenze zu Frankreich 5 bis 15 cm Schnee.\n\nMit Neuschnee und starkem bis stürmischem Wind aus westlichen Richtungen entstehen vor allem in Rinnen, Mulden und hinter Geländekanten teils störanfällige Triebschneeansammlungen.\n\nMit dem Schneefall nehmen die Gefahrenstellen am Nachmittag zu. Vor allem steile West-, Nord- und Osthänge: Triebschneeansammlungen können vereinzelt von einzelnen Wintersportlern ausgelöst werden."
+      "highlights": "Neu- und Triebschnee oberhalb der Waldgrenze.",
+      "comment": "Seit gestern Nachmittag bis heute Mittag fallen insgesamt 40–70 cm Schnee oberhalb von rund 1500 m in den nördlichen Cottischen Alpen und den Grenzgebieten der Grajischen Alpen; 35–60 cm in den südlicheren Gebieten, mit deutlich höherer und variabler Schneefallgrenze.\n\nMit Neuschnee und mäßigem bis starkem Wind aus westlichen Richtungen entstanden in den letzten zwei Tagen teils dicke Triebschneeansammlungen. Der viele Neuschnee und die vor allem kammfern entstehenden, teils großen Triebschneeansammlungen können an allen Expositionen oberhalb der Waldgrenze sehr leicht ausgelöst werden. Dies besonders an steilen Hängen. In den Hauptniederschlagsgebieten und in den Föhngebieten sind diese Gefahrenstellen häufiger.\n\nTeils große Lawinen sind nicht ausgeschlossen.\nAbseits der Pisten braucht es große Vorsicht und Zurückhaltung."
      },
      "snowpackStructure": {
-      "comment": "Gestern fiel etwas Schnee. Ab dem Nachmittag fällt viel Schnee.\n\nDer Westwind verfrachtet den Neuschnee und teilweise auch Altschnee. Mit Neuschnee und starkem Wind wachsen die zuvor kleinen Triebschneeansammlungen weiter an.\n\nSteile Sonnenhänge: Neu- und Triebschnee liegen auf einer Kruste. (-) und innerhalb der Altschneedecke befinden sich Schmelzharschkrusten.\nDie Altschneedecke ist verbreitet gut verfestigt. Die Lawinen können vereinzelt im Altschnee anreißen."
+      "comment": "Seit gestern fiel verbreitet viel Schnee. Der starke Wind hat viel Schnee verfrachtet.\nIn Gipfellagen liegen je nach Windeinfluss sehr unterschiedliche Schneehöhen.\n\nVor allem Rinnen und Mulden und windgeschützte Lagen: Es entstanden mächtige Triebschneeansammlungen.\nNeu- und Triebschnee verbinden sich nur langsam mit dem Altschnee.\n\nIn der Schneedecke sind in mittleren und hohen Lagen Schwachschichten vorhanden, v.a. an Schattenhängen."
      },
-     "tendency": [
-      {
-       "highlights": "Weiterer Anstieg der Lawinengefahr mit der Intensivierung der Niederschläge."
-      }
-     ],
      "regions": {
       "IT-21-CN-04": "Alpi Marittime Orientali",
       "IT-21-CN-05": "Alpi Liguri",
-      "IT-21-CN-03": "Alpi Cozie Sud"
+      "IT-21-TO-05": "IT-21-TO-05",
+      "IT-21-CN-03": "Alpi Cozie Sud",
+      "IT-21-TO-03": "Alpi Graie"
      }
     },
     "en": {
      "avalancheActivity": {
-      "highlights": "The new snow and wind slabs will become increasingly prone to triggering.",
-      "comment": "In particular along the border with France 5 to 15 cm of snow fell yesterday.\n\nAs a consequence of new snow and a strong to storm force wind from westerly directions, sometimes avalanche prone wind slabs will form in particular in gullies and bowls and behind abrupt changes in the terrain.\n\nAs a consequence of the snowfall the avalanche prone locations will become more prevalent in the afternoon. In particular steep west, north and east facing slopes: Wind slabs can be released by a single winter sport participant in isolated cases."
+      "highlights": "New snow and wind slabs above the tree line.",
+      "comment": "From yesterday afternoon until midday today, a total of 40–70 cm of snow will fall above approximately 1500 m in the Northern Cottian Alps and the border areas of the Graian Alps; 35–60 cm in the southernmost sectors, with a considerably higher and variable snowline.\n\nAs a consequence of new snow and a moderate to strong wind from westerly directions, sometimes deep wind slabs formed in the last two days. The large quantity of fresh snow and the sometimes large wind slabs that are forming above all at a distance from ridgelines can be released very easily in all aspects above the tree line. This applies especially on steep slopes. In regions exposed to heavier precipitation and in the regions exposed to the foehn wind these avalanche prone locations are more prevalent.\n\nOccasionally large avalanches are not ruled out.\nOff-piste activities call for great caution and restraint."
      },
      "snowpackStructure": {
-      "comment": "Some snow fell yesterday. A lot of snow will fall from the afternoon.\n\nThe westerly wind will transport the new snow and, in some cases, old snow as well. As a consequence of new snow and strong wind the previously small wind slabs will increase in size additionally.\n\nSteep sunny slopes: The new snow and wind slabs are lying on a crust. (-) and melt-freeze crusts are present within the old snowpack.\nThe old snowpack will be well bonded over a wide area. In isolated cases the avalanches can be released in the old snow."
+      "comment": "A lot of snow has fallen since yesterday over a wide area. The strong wind has transported a lot of snow.\nIn the vicinity of peaks snow depths vary greatly, depending on the infuence of the wind.\n\nIn particular gullies and bowls and places that are protected from the wind: Deep wind slabs formed.\nThe new snow and wind slabs are bonding only slowly with the old snowpack.\n\nWeak layers exist in the snowpack at intermediate and high altitudes, in particular on shady slopes."
      },
-     "tendency": [
-      {
-       "highlights": "Further increase in avalanche danger as the precipitation becomes more intense."
-      }
-     ],
      "regions": {
       "IT-21-CN-04": "Alpi Marittime Orientali",
       "IT-21-CN-05": "Alpi Liguri",
-      "IT-21-CN-03": "Alpi Cozie Sud"
+      "IT-21-TO-05": "IT-21-TO-05",
+      "IT-21-CN-03": "Alpi Cozie Sud",
+      "IT-21-TO-03": "Alpi Graie"
      }
     },
     "fr": {
      "avalancheActivity": {
-      "highlights": "La neige fraîche et la neige soufflée deviennent de plus en plus fragiles.",
-      "comment": "Hier il est tombé surtout le long de la frontière française de 5 à 15 cm de neige.\n\nDes accumulations de neige soufflée en partie fragiles se forment avec la neige fraîche et le vent de secteur ouest fort à tempétueux surtout dans les combes, couloirs et derrière les ruptures de terrain.\n\nAvec la chute de neige les endroits dangereux se multiplient l'après-midi. Surtout sur les pentes raides exposées à l'ouest, au nord et à l'est: Des accumulations de neige soufflée peuvent être déclenchées de manière isolée par un seul amateur de sports d'hiver."
+      "highlights": "Neige fraîche et soufflée au-dessus de la limite de la forêt.",
+      "comment": "Depuis hier après-midi jusqu'à aujourd'hui à midi, il tombera au total de 40 à 70 cm de neige au-dessus d'environ 1500 m dans les Alpes cottiennes du Nord et les Alpes grées frontalières ; de 35 à 60 cm dans les secteurs les plus méridionaux, avec une limite pluie-neige nettement plus élevée et variable.\n\nDes accumulations de neige soufflée en partie épaisses se sont formées avec la neige fraîche et le vent de secteur ouest modéré à fort dans les derniers deux jours. La neige fraîche abondante et les accumulations de neige soufflée généralement grandes se formant surtout loin des crêtes peuvent être déclenchées très facilement à toutes les expositions au-dessus de la limite de la forêt. Ceci particulièrement sur les pentes raides. Dans les régions concernées par les précipitations principales et dans les régions concernées par le foehn ces endroits dangereux sont plus fréquents.\n\nDes avalanches parfois de grande taille sont envisageables.\nEn dehors des pistes, il faut une grande prudence et retenue."
      },
      "snowpackStructure": {
-      "comment": "Hier il est tombé un peu de neige. À partir de l'après-midi il tombera beaucoup de neige.\n\nLe vent de l'ouest transporte la neige fraîche et partiellement aussi la neige ancienne. Les accumulations de neige soufflée auparavant petites se développent encore avec la neige fraîche et le vent fort.\n\nSur les pentes raides ensoleillées: La neige fraîche et la neige soufflée reposent sur une surface croûtée. (-) et des croûtes de regel sont présentes dans le manteau neigeux ancien.\nEn général le manteau neigeux ancien est bien consolidé. Les avalanches peuvent se déclencher dans la neige ancienne de manière isolée."
+      "comment": "Depuis hier il est tombé en général beaucoup de neige. Le vent fort a transporté beaucoup de neige.\nÀ proximité des sommets on trouve suivant l'influence du vent des hauteurs de neiges très différentes.\n\nSurtout dans les combes et couloirs et endroits abrités du vent: Des accumulations de neige soufflée importantes se sont formées.\nLa neige fraîche et la neige soufflée ne se lient que lentement avec la neige ancienne.\n\nDans le manteau neigeux des couches fragiles sont présentes à moyenne et haute altitude, surtout sur les pentes à l'ombre."
      },
-     "tendency": [
-      {
-       "highlights": "Augmentation étendue du danger d'avalanches avec l'intensification des précipitations."
-      }
-     ],
      "regions": {
       "IT-21-CN-04": "Alpi Marittime Orientali",
       "IT-21-CN-05": "Alpi Liguri",
-      "IT-21-CN-03": "Alpi Cozie Sud"
+      "IT-21-TO-05": "IT-21-TO-05",
+      "IT-21-CN-03": "Alpi Cozie Sud",
+      "IT-21-TO-03": "Alpi Graie"
      }
     }
    }

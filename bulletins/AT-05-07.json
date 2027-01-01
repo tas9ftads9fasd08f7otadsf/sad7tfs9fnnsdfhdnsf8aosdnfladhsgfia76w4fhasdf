@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "AT-05-07",
  "languages": [
   "de",
@@ -44,18 +44,26 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "cc429e60-3bab-4782-a0c7-fa5a8db48f11",
+   "bulletinID": "44a6c6d6-374a-4ee2-b8ae-c510ab5b965c",
    "lang": "de",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T16:00:00Z",
-    "endTime": "2027-01-01T16:00:00Z"
+    "startTime": "2027-01-01T16:00:00Z",
+    "endTime": "2027-01-02T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
     {
+     "regionID": "AT-05-02",
+     "name": "Niedere Tauern Süd"
+    },
+    {
      "regionID": "AT-05-03",
      "name": "Weisseck, Muhrtal"
+    },
+    {
+     "regionID": "AT-05-04",
+     "name": "Niedere Tauern Alpenhauptkamm"
     },
     {
      "regionID": "AT-05-05",
@@ -74,14 +82,14 @@
     {
      "mainValue": "moderate",
      "elevation": {
-      "upperBound": "2200"
+      "upperBound": "treeline"
      },
      "validTimePeriod": "all_day"
     },
     {
      "mainValue": "considerable",
      "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day"
     }
@@ -90,19 +98,21 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "W",
-      "NW",
+      "N",
+      "NE",
       "E",
       "SE",
-      "NE",
-      "N"
+      "S",
+      "SW",
+      "W",
+      "NW"
      ],
      "elevation": {
-      "lowerBound": "2200"
+      "lowerBound": "treeline"
      },
      "validTimePeriod": "all_day",
      "snowpackStability": "very_poor",
-     "frequency": "some",
+     "frequency": "many",
      "avalancheSize": 2,
      "dangerRatingValue": "considerable",
      "customData": {
@@ -114,11 +124,11 @@
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
-      "W",
-      "NW",
-      "E",
+      "N",
       "NE",
-      "N"
+      "E",
+      "W",
+      "NW"
      ],
      "elevation": {
       "lowerBound": "2300"
@@ -137,41 +147,34 @@
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2027-01-01T16:00:00Z",
-      "endTime": "2027-01-02T16:00:00Z"
+      "startTime": "2027-01-02T16:00:00Z",
+      "endTime": "2027-01-03T16:00:00Z"
      },
-     "highlights": "Am Abend und in der Nacht auf Samstag erreicht der Südföhn Orkanstärke und bildet frischen Triebschnee."
+     "highlights": "Mit etwas Neuschnee und Wind weiterhin störanfälliger Triebschnee."
     }
    ],
    "avalancheActivity": {
-    "highlights": "Südföhn wird stärker und bildet frischen Triebschnee",
-    "comment": "Die Lawinengefahr steigt mit aufkommendem Sturm zum Nachmittag hin innerhalb der Stufe an.\n\nGefahrenstellen im frischen Triebschnee nehmen mit der Höhe zu und ab rund 2200 m können Lawinen an einigen Stellen schon leicht durch einzelne Personen ausgelöst werden und mittlere Größe erreichen, vor allem an Steilhängen von West über Nord bis Südost.\n\nAb rund 2300 m sind bei Durchschlagen in den Altschnee an wenigen Stellen auch noch große Lawinen möglich, vor allem im erweiterten Nordsektor. Steile Übergänge von wenig zu viel Schnee sowie generell schneeärmere Geländebereiche sollten diesbezüglich kritisch beurteilt werden."
+    "highlights": "Außergewöhnliches Föhnereignis: Viele Gefahrenstellen im Triebschnee",
+    "comment": "Lawinen können im frischen Triebschnee ab der Waldgrenze an vielen Stellen schon leicht durch einzelne Personen ausgelöst werden und mittlere Größe erreichen. Durch orkanartigen Südföhn werden in allen Expositionen untypische Einwehungen gebildet. Gefahrenstellen befinden sich vermehrt in steilen, schneegefüllten Rinnen, neben abgeblasenen Bereichen und auf großen, windgeschützten Flächen.\n\nAb rund 2300 m sind bei Durchschlagen in den Altschnee an wenigen Stellen auch noch große Lawinen möglich, vor allem im erweiterten Nordsektor. Steile Übergänge von wenig zu viel Schnee sowie generell schneeärmere Geländebereiche sollten diesbezüglich kritisch beurteilt werden.\n\nVereiste Flächen, schlechte Sicht und starker Wind erhöhen die Gefahr im Absturzgelände."
    },
    "snowpackStructure": {
-    "comment": "Lokal bis zu 40 cm Neu- bzw. Triebschnee werden durch Südföhn verfrachtet. Darunter liegt der bereits deutlich gesetzte Schnee aus den ergiebigen Schneefällen zu Weihnachten. In tieferen Lagen, vor allem steil südseitig, ist eine dicke Schmelzkruste eingelagert. Nordseitig findet sich mancherorts noch lockerer Schnee. Weiche Zwischenschichten im Schneepaket sowie kantige Kristalle und Tiefenreif im Altschnee bilden mögliche Schwachschichten."
+    "comment": "Die Schneeoberfläche ist stark windbehandelt, lokal bis zu 30 cm Neu- bzw. Triebschnee der letzten Tage werden durch Südföhn weiter verfrachtet. Orkanartige Windspitzen können den Harschdeckel aufreißen. Darunter liegt der bereits deutlich gesetzte Schnee aus den ergiebigen Schneefällen zu Weihnachten. In tieferen Lagen, vor allem steil südseitig, ist eine dicke Schmelzkruste eingelagert. Nordseitig findet sich mancherorts noch lockerer Schnee. Weiche Zwischenschichten im Schneepaket sowie kantige Kristalle und Tiefenreif im Altschnee bilden mögliche Schwachschichten."
    },
    "weatherForecast": {
-    "comment": "Die Schnee- und Regenschauer klingen über Nacht ab. Am Freitag recht freundlich mit wenigen Wolken und guter Sicht. Am Nachmittag nähern sich Wolken aus Westen, die Sicht bleibt aber meist frei. Entlang des Hauptkamms stauen sich Wolken an den Bergen und es schneit auch leicht. In 2000 m um -7 Grad, in 3000 m um -14 Grad. Ab Mittag setzt erneut Südföhn ein, welcher sich zum Abend hin verstärkt. Dabei sind verbreitet Spitzen bis 80 km/h wahrscheinlich und durchaus Orkanböen möglich."
+    "comment": "Vor allem in der ersten Nachthälfte weht orkanartiger Südföhn, dieser lässt nach Mitternacht markant nach. Am Samstag halten sich meist kompakte Wolken, vor allem in den Hochlagen der Tauern ist die Sicht schlecht. Dort kann es auch zeitweise leicht schneien. Die Temperaturen gehen in allen Höhenlagen zurück, in 2000 m von -4 auf -8 Grad, in 3000 m von -10 auf -15 Grad."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2027-01-01",
+     "mainDate": "2027-01-02",
      "bulletinPhotos": [
       {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/d87a5b55-4329-4029-9c37-ab792d93c2a7.webp",
-       "copyright": "Gerald Kreuzberger",
-       "date": "2026-12-27",
-       "microRegionId": "AT-05-10",
-       "locationName": "Kitzsteinhorn, Grünsteinfindling"
-      },
-      {
-       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/694ee3a7-ab04-4ecf-bec9-7e55ddfa56b2.webp",
-       "copyright": "Andreas Schlick",
-       "date": "2026-12-27",
-       "microRegionId": "AT-05-15",
-       "locationName": "Ronachgeier"
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/cc77bf39-ee41-4d98-9d63-817c150c95d7.webp",
+       "copyright": "Gernot Lachmaier",
+       "date": "2027-01-01",
+       "microRegionId": "AT-05-06",
+       "locationName": "Thomaseck"
       },
       {
        "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/45500197-f67d-4a7e-a092-34cd1e79a8c0.webp",
@@ -179,6 +182,13 @@
        "date": "2026-12-30",
        "microRegionId": "AT-05-05",
        "locationName": "Ritterkopf"
+      },
+      {
+       "url": "https://static.at-05.lawinen-warnung.eu/media_files/AT-05/7b88e245-0774-4017-a44e-f5b70ff9d6ea.webp",
+       "copyright": "foto-webcam.eu",
+       "date": "2027-01-01",
+       "microRegionId": "AT-05-06",
+       "locationName": "Rudolfshütte"
       }
      ]
     },
@@ -198,25 +208,27 @@
    "translations": {
     "en": {
      "avalancheActivity": {
-      "highlights": "The southerly foehn is getting stronger and causing fresh drift snow to form",
-      "comment": "The avalanche risk will increase within the current danger level as the storm builds towards the afternoon.\n\nHazardous areas in fresh drift snow increase with altitude, and from around 2,200 m, avalanches can already be easily triggered by a single person in some places and reach medium size, particularly on steep slopes facing west, north and south-east.\n\nFrom around 2,300 m, large avalanches are still possible in a few places if the snow breaks through into the old snow, particularly in the wider northern sector. Steep transitions from areas with little snow to those with a lot, as well as areas with generally less snow, should be assessed critically in this regard."
+      "highlights": "Unusual Föhn event: Many hazardous areas in the drifted snow",
+      "comment": "In fresh drift snow, avalanches can be easily triggered by a single person in many places from the tree line upwards and can reach medium size. Hurricane-force southerly foehn winds are causing atypical snow drifts to form on all aspects. Hazardous areas are increasingly found in steep, snow-filled gullies, next to areas where snow has been blown away, and on large, wind-sheltered expanses.\n\nFrom around 2,300 m, large avalanches are still possible in a few places where the snow breaks through into the old snow, particularly in the wider northern sector. Steep transitions from areas with little snow to those with a lot, as well as areas with generally less snow, should be assessed critically in this regard.\n\nIcy surfaces, poor visibility and strong winds increase the danger in areas where a fall could occur."
      },
      "snowpackStructure": {
-      "comment": "Up to 40 cm of fresh or drift snow is being blown about by a southerly foehn. Beneath this lies the snow from the heavy Christmas snowfalls, which has already settled considerably. At lower altitudes, particularly on steep south-facing slopes, a thick melt crust has formed. On north-facing slopes, loose snow can still be found in some places. Soft intermediate layers within the snowpack, as well as angular crystals and deep hoar in the old snow, form potential weak layers."
+      "comment": "The snow surface has been heavily wind-blown; locally, up to 30 cm of fresh or drifted snow from the last few days is being further transported by the southerly foehn. Gale-force gusts can tear open the crust. Beneath this lies the snow from the heavy Christmas snowfalls, which has already settled considerably. At lower altitudes, particularly on steep south-facing slopes, a thick melt crust has formed. On north-facing slopes, loose snow can still be found in some places. Soft intermediate layers within the snowpack, as well as angular crystals and deep hoar in the old snow, form potential weak layers."
      },
      "weatherForecast": {
-      "comment": "The snow and rain showers will ease off overnight. Friday will be quite pleasant with few clouds and good visibility. In the afternoon, clouds will approach from the west, but visibility will remain clear for the most part. Along the main ridge, clouds will build up against the mountains and there will also be light snowfall. At 2,000 m, temperatures will be around -7 degrees; at 3,000 m, around -14 degrees. From midday, a southerly foehn will set in again, strengthening towards the evening. Widespread gusts of up to 80 km/h are likely, and gale-force gusts are certainly possible."
+      "comment": "A gale-force southerly foehn will blow, particularly during the first half of the night, before easing off significantly after midnight. On Saturday, thick cloud will generally persist, with poor visibility particularly in the higher elevations of the Tauern. There may also be light snowfall at times in those areas. Temperatures will fall at all altitudes: at 2,000 metres from -4 to -8 degrees, and at 3,000 metres from -10 to -15 degrees."
      },
      "tendency": [
       {
-       "highlights": "This evening and overnight into Saturday, the southerly foehn will reach gale force and cause fresh drift snow to form."
+       "highlights": "With a little fresh snow and wind, drift snow remains prone to instability."
       }
      ],
      "regions": {
-      "AT-05-07": "Venediger Group Central",
-      "AT-05-06": "Glockner Group Central",
+      "AT-05-02": "Lower Tauern South ",
+      "AT-05-03": "Weisseck, Muhr Valley",
+      "AT-05-04": "Lower Tauern Central ",
       "AT-05-05": "Goldberg Group Central",
-      "AT-05-03": "Weisseck, Muhr Valley"
+      "AT-05-06": "Glockner Group Central",
+      "AT-05-07": "Venediger Group Central"
      }
     }
    }

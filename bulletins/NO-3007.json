@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "NO-3007",
  "languages": [
   "en",
@@ -30,22 +30,83 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "nve-475923",
-   "publicationTime": "2026-12-31T14:36:38Z",
+   "bulletinID": "nve-476049",
+   "publicationTime": "2027-01-01T14:44:43Z",
+   "validTime": {
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær likevel forsiktig i bratt terreng der det finnes myke fokksnøflak. Skredfaren er størst der det er mest naturlig å gå på ski. I områder som får regn vil små våte skred kunne løsne av seg selv.",
+   "regions": [
+    {
+     "regionID": "NO-3007",
+     "name": "Vest-Finnmark"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det ventes snø i hele regionen, men mest nedbør i området rundt Sørøya, Kvaløya og Seiland. Her venter vi at nedbøren vil komme som regn opp til ca. 200 moh. Under mildværsgrensen vil regnet kunne føre til små naturlig utløste skred, men disse forventes å være små og med kort utløpslengde.\n\nI høyden på øyene og ellers i regionen der nedbøren faller som snø, vil frisk bris fra nordøst gi nye fokksnøflak i leheng, renner og forsenkninger.\nDer fokksnøen legger seg på overflatekant eller rim vil fokksnøen være svært lett og løse ut, og fokksnøflakene vil trenge tid for å stabiliseres, til tross for milde temeraturer."
+   },
+   "snowpackStructure": {
+    "comment": "Snøfall og vind fra nordøst i området rundt Sørøya, Kvaløya og Seiland de siste dagene gjør at vi antar at det er dannet ferske fokksnøflak i leheng og forsenkninger.\n\nUnder den ferske fokksnøen er snødekket generelt tynt og hardt, med oppstikkende stein.\n\nDer det ikke har kommet ny snø er overflaten preget av skare opp til ca 400 moh. Høyere i terrenget forventer vi at snødekket er vindpåvirket etter kraftig vind fra sørvest i romjula.\n\nKaldt og klart vær har antaglig gitt oppbyggende omvandling i snødekket, med overflatekant og rim i overflaten."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be careful in steep terrain where soft wind-drifted snow slabs may be easy to trigger. In areas receiving rain, be aware that small wet avalanches may release naturally.",
+     "avalancheActivity": {
+      "comment": "Det ventes snø i hele regionen, men mest nedbør i området rundt Sørøya, Kvaløya og Seiland. Her venter vi at nedbøren vil komme som regn opp til ca. 200 moh. Under mildværsgrensen vil regnet kunne føre til små naturlig utløste skred, men disse forventes å være små og med kort utløpslengde.\n\nI høyden på øyene og ellers i regionen der nedbøren faller som snø, vil frisk bris fra nordøst gi nye fokksnøflak i leheng, renner og forsenkninger.\nDer fokksnøen legger seg på overflatekant eller rim vil fokksnøen være svært lett og løse ut, og fokksnøflakene vil trenge tid for å stabiliseres, til tross for milde temeraturer."
+     },
+     "snowpackStructure": {
+      "comment": "Snøfall og vind fra nordøst i området rundt Sørøya, Kvaløya og Seiland de siste dagene gjør at vi antar at det er dannet ferske fokksnøflak i leheng og forsenkninger.\n\nUnder den ferske fokksnøen er snødekket generelt tynt og hardt, med oppstikkende stein.\n\nDer det ikke har kommet ny snø er overflaten preget av skare opp til ca 400 moh. Høyere i terrenget forventer vi at snødekket er vindpåvirket etter kraftig vind fra sørvest i romjula.\n\nKaldt og klart vær har antaglig gitt oppbyggende omvandling i snødekket, med overflatekant og rim i overflaten."
+     },
+     "regions": {
+      "NO-3007": "Vest-Finnmark"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      },
+      {
+       "comment": "Avalanches may release spontaneously on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-476073",
+   "publicationTime": "2027-01-01T08:25:11Z",
    "validTime": {
     "startTime": "2026-12-31T23:00:00Z",
     "endTime": "2027-01-01T22:59:59Z"
@@ -102,14 +163,14 @@
    }
   },
   {
-   "bulletinID": "nve-476013",
-   "publicationTime": "2026-12-31T14:36:38Z",
+   "bulletinID": "nve-476118",
+   "publicationTime": "2027-01-01T14:44:43Z",
    "validTime": {
-    "startTime": "2027-01-01T23:00:00Z",
-    "endTime": "2027-01-02T22:59:59Z"
+    "startTime": "2027-01-02T23:00:00Z",
+    "endTime": "2027-01-03T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær varsom i leområder som samler fersk fokksnø, i hele regionen. En skiløper kan lett løse ut skred i den ferske fokksnøen.",
+   "highlights": "Vær varsom i leområder som samler fersk fokksnø. En skiløper kan lett løse ut skred i den ferske fokksnøen.",
    "regions": [
     {
      "regionID": "NO-3007",
@@ -135,7 +196,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Exercise caution in sheltered areas where fresh wind-drifted snow has accumulated throughout the region. A skier can easily trigger an avalanche in the newly formed wind slabs.",
+     "highlights": "Be careful in steep terrain where soft wind-drifted snow slabs may be easy to trigger.",
      "regions": {
       "NO-3007": "Vest-Finnmark"
      }

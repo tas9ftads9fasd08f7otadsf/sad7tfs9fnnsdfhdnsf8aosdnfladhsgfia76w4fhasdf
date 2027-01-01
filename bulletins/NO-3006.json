@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "NO-3006",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,14 +102,14 @@
    }
   },
   {
-   "bulletinID": "nve-476022",
-   "publicationTime": "2026-12-31T14:36:38Z",
+   "bulletinID": "nve-476048",
+   "publicationTime": "2027-01-01T14:44:43Z",
    "validTime": {
     "startTime": "2027-01-01T23:00:00Z",
     "endTime": "2027-01-02T22:59:59Z"
    },
    "unscheduled": false,
-   "highlights": "Vær varsom i leområder som samler fersk fokksnø, i hele regionen. En skiløper kan lett løse ut skred i den ferske fokksnøen.",
+   "highlights": "Generelt stabile forhold, men vær likevel forsiktig i bratt terreng der det finnes myke fokksnøflak. Skredfaren er størst der det er mest naturlig å gå på ski. I områder som får regn vil små våte skred kunne løsne av seg selv.",
    "regions": [
     {
      "regionID": "NO-3006",
@@ -118,7 +118,68 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate"
+     "mainValue": "low"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Det ventes litt snø i hele regionen, men mest nedbør i området rundt Magerøya, Nordkinnhalvøya og nord på Porsangerhalvøya. Her vil nedbøren komme som regn opp til ca. 200 moh. Under mildværsgrensen vil regnet kunne føre til små naturlig utløste skred, men disse forventes å være små og med kort utløpslengde.\n\nI høyden der nedbøren faller som snø vil frisk bris fra nordøst kunne gi noen nye fokksnøflak. De milde temperaturene gjør at fokksnøflakene stabiliseres raskt.\n\nEllers i regionen vil snøfalle kunne gi enkelte nye fokksnøflak i leheng og renner, men lite vind og begrende snømengder gjør at fokksnøflakene kun ligger i enkelte heng og skjermede formasjoner. Vær alikevel varsom da skredfaren sannsynligvis er størst der en skikjører ønsker å være."
+   },
+   "snowpackStructure": {
+    "comment": "Snøfall og vind fra nordøst på Magerøya, Nordkinnhalvøya og nord på Porsangerhalvøya de siste dagene har gitt et sammenhengende snødekke og fokksnø i leområder og forsenkninger i dette området. Snødekket er fortsatt tynt, og det stikker opp endel stein i terrenget.\n\nEllers er det kommet lite eller ingen snø i regionen de siste dagene. Det er generelt lite snø, oppstikkende stein og begrenset snødekning. Det er observert kantkon under skare, men dette er ikke et aktivt skredproblem."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Generally stable conditions, but still exercise caution in steep terrain where soft wind-drifted snow slabs may be easy to trigger. In areas receiving rain, be aware that small wet avalanches may release naturally.",
+     "avalancheActivity": {
+      "comment": "Det ventes litt snø i hele regionen, men mest nedbør i området rundt Magerøya, Nordkinnhalvøya og nord på Porsangerhalvøya. Her vil nedbøren komme som regn opp til ca. 200 moh. Under mildværsgrensen vil regnet kunne føre til små naturlig utløste skred, men disse forventes å være små og med kort utløpslengde.\n\nI høyden der nedbøren faller som snø vil frisk bris fra nordøst kunne gi noen nye fokksnøflak. De milde temperaturene gjør at fokksnøflakene stabiliseres raskt.\n\nEllers i regionen vil snøfalle kunne gi enkelte nye fokksnøflak i leheng og renner, men lite vind og begrende snømengder gjør at fokksnøflakene kun ligger i enkelte heng og skjermede formasjoner. Vær alikevel varsom da skredfaren sannsynligvis er størst der en skikjører ønsker å være."
+     },
+     "snowpackStructure": {
+      "comment": "Snøfall og vind fra nordøst på Magerøya, Nordkinnhalvøya og nord på Porsangerhalvøya de siste dagene har gitt et sammenhengende snødekke og fokksnø i leområder og forsenkninger i dette området. Snødekket er fortsatt tynt, og det stikker opp endel stein i terrenget.\n\nEllers er det kommet lite eller ingen snø i regionen de siste dagene. Det er generelt lite snø, oppstikkende stein og begrenset snødekning. Det er observert kantkon under skare, men dette er ikke et aktivt skredproblem."
+     },
+     "regions": {
+      "NO-3006": "Finnmarkskysten"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      },
+      {
+       "comment": "Avalanches may release spontaneously on a few steep slopes. Avalanches are relatively harmless to people, but can knock you off balance. Can be dangerous close to terrain traps. (size 1)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-476114",
+   "publicationTime": "2027-01-01T14:44:43Z",
+   "validTime": {
+    "startTime": "2027-01-02T23:00:00Z",
+    "endTime": "2027-01-03T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Generelt stabile forhold, men vær likevel forsiktig i bratt terreng der det finnes myke fokksnøflak.",
+   "regions": [
+    {
+     "regionID": "NO-3006",
+     "name": "Finnmarkskysten"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "low"
     }
    ],
    "lang": "no",
@@ -135,7 +196,7 @@
    },
    "translations": {
     "en": {
-     "highlights": "Exercise caution in sheltered areas where fresh wind-drifted snow has accumulated, throughout the region. A skier can easily trigger an avalanche in the newly formed wind slabs.",
+     "highlights": "Generally stable conditions, but still exercise caution in steep terrain where soft wind-drifted snow slabs may be present.",
      "regions": {
       "NO-3006": "Finnmarkskysten"
      }

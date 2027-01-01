@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "AT-02-19",
  "languages": [
   "ca",
@@ -42,83 +42,72 @@
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_ca_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     },
     {
      "language": "de",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_de_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     },
     {
      "language": "en",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_en_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     },
     {
      "language": "es",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     },
     {
      "language": "fr",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     },
     {
      "language": "it",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     },
     {
      "language": "oc",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     },
     {
      "language": "sl",
      "format": "caaml6-json",
      "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json",
      "status": "ok",
-     "bulletins": 7
+     "bulletins": 6
     }
    ]
   }
  ],
  "bulletins": [
   {
-   "bulletinID": "772fff75-d9f7-4d7d-9f69-6b9bc91e8bfa",
+   "bulletinID": "63d46ba6-602d-4523-9c6a-de9f5ada230f",
    "lang": "de",
-   "publicationTime": "2026-12-31T16:00:00Z",
+   "publicationTime": "2027-01-01T16:21:11Z",
    "validTime": {
-    "startTime": "2026-12-31T16:00:00Z",
-    "endTime": "2027-01-01T16:00:00Z"
+    "startTime": "2027-01-01T16:00:00Z",
+    "endTime": "2027-01-02T16:00:00Z"
    },
-   "unscheduled": false,
+   "unscheduled": true,
+   "highlights": "Spontane Lawinen sind weiterhin möglich.",
    "regions": [
-    {
-     "regionID": "AT-02-04-02",
-     "name": "Nockberge Süd"
-    },
-    {
-     "regionID": "AT-02-12-01",
-     "name": "Gailtaler Alpen Ost"
-    },
-    {
-     "regionID": "AT-02-13",
-     "name": "Villacher Alpe"
-    },
     {
      "regionID": "AT-02-17",
      "name": "Karawanken West"
@@ -134,17 +123,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "low",
-     "elevation": {
-      "upperBound": "1800"
-     },
-     "validTimePeriod": "all_day"
-    },
-    {
      "mainValue": "moderate",
-     "elevation": {
-      "lowerBound": "1800"
-     },
      "validTimePeriod": "all_day"
     }
    ],
@@ -169,28 +148,49 @@
        "avalancheType": "slab"
       }
      }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "N",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "1600"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "very_poor",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "dangerRatingValue": "moderate",
+     "customData": {
+      "ALBINA": {
+       "avalancheType": "slab"
+      }
+     }
     }
    ],
    "tendency": [
     {
-     "tendencyType": "increasing",
+     "tendencyType": "steady",
      "validTime": {
-      "startTime": "2027-01-01T16:00:00Z",
-      "endTime": "2027-01-02T16:00:00Z"
+      "startTime": "2027-01-02T16:00:00Z",
+      "endTime": "2027-01-03T16:00:00Z"
      },
-     "highlights": "Anstieg der Lawinengefahr mit dem teils stürmischen Südwind."
+     "highlights": "Die spontane Lawinenaktivität nimmt ab."
     }
    ],
    "avalancheActivity": {
     "highlights": "Mit Neuschnee und Wind nehmen Anzahl und Größe der Gefahrenstellen zu.",
-    "comment": "Einzelne mittlere spontane Lawinen sind möglich, besonders aus extrem steilen schattseitigen Einzugsgebieten. Lawinen können in steilen Rinnen vereinzelt bis ins Grüne vorstoßen. Die Auslaufbereiche sollten gemieden werden. Mit dem Neuschnee nehmen Anzahl und Größe der Gefahrenstellen zu."
+    "comment": "Mit Neuschnee und starkem Wind sind weiterhin spontane Lawinen möglich, auch mittelgroße, besonders aus extrem steilen Einzugsgebieten oberhalb von rund 1800 m, vereinzelt auch auch an Übergängen in Rinnen und Mulden oberhalb von rund 1600 m. Die Auslaufbereiche sollten gemieden werden. Mit Neuschnee und starkem Wind nehmen Anzahl und Größe der Gefahrenstellen zu. Dies vor allem im Verlaufe der Nacht.\n\nUngünstig sind vor allem Felswandfüße, besonders in den Gebieten mit viel Wind."
    },
    "snowpackStructure": {
-    "comment": "Es fielen oberhalb von rund 1800 m 20 bis 30 cm Schnee, begleitet von mäßigem bis starkem Südwind. Es fallen weitere 15 bis 30 cm Schnee, lokal auch mehr. Neu- und Triebschnee werden vor allem an Nordwest-, Nord- und Nordosthängen in Gipfellagen auf eine ungünstige Altschneeoberfläche abgelagert. Die Altschneedecke ist hart, mit kantig aufgebauten Kristallen an der Oberfläche."
+    "comment": "Seit Donnerstag fielen oberhalb von rund 1800 m 30 bis 50 cm Schnee, begleitet von mäßigem bis starkem Südwind. Es fallen weitere 15 bis 20 cm Schnee, lokal auch mehr. Neu- und Triebschnee liegen vor allem an Nordwest-, Nord- und Nordosthängen in Gipfellagen auf einer ungünstigen Altschneeoberfläche. Die Altschneedecke ist hart, mit kantig aufgebauten Kristallen an der Oberfläche."
    },
    "customData": {
     "ALBINA": {
-     "mainDate": "2027-01-01"
+     "mainDate": "2027-01-02"
     },
     "LWD_Tyrol": {
      "dangerPatterns": [
@@ -209,157 +209,143 @@
    },
    "translations": {
     "ca": {
+     "highlights": "Encara possibles allaus naturals.",
      "avalancheActivity": {
       "highlights": "Amb la neu recent i el vent, el nombre i l'extensió dels indrets perillosos augmentarà.",
-      "comment": "Són possibles de manera aïllada allaus naturals de mida mitjana, sobretot en el cas de desencadenaments originats en zones de sortida extremadament inclinades obagues. (-), en canals inclinades, les allaus poden de manera aïllada arribar fins a zones sense cobertura de neu. S'han d'evitar les zones d'arribada. Amb la neu recent, el nombre i l'extensió dels indrets perillosos augmentarà."
+      "comment": "A conseqüència de la neu recent i el vent fort, són possibles noves allaus naturals, fins i tot de mida mitjana, sobretot en el cas de desencadenaments originats en zones de sortida extremadament inclinades per sobre dels 1800 m aproximadament, de manera aïllada també incloent a l'entrada de canals i cubetes per sobre dels 1600 m aproximadament. S'han d'evitar les zones d'arribada. Amb la neu recent i el vent fort, el nombre i l'extensió dels indrets perillosos augmentarà. Això es dona sobretot en el transcurs de la nit.\n\nSón desfavorables sobretot els indrets a la base de parets rocoses,, sobretot als sectors molt exposats al vent."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa sono caduti 20-30 cm di neve, accompagnato da de moderat a fort el vent del sud. Cadranno ulteriori 15-30 cm di neve, localmente anche di più. La neu recent i les plaques de vent es dipositaran a sobre d'una superfície desfavorable del mantell de neu vella sobretot en vessants orientats a nord-oest, nord i nord-est nella zona delle vette. La neu vella és dura, amb cristalls facetats a la superfície."
+      "comment": "Al di sopra dei 1800 m circa da giovedì sono caduti 30-50 cm di neve, accompagnato da de moderat a fort el vent del sud. Cadranno ulteriori 15-20 cm di neve, localmente anche di più. La neu recent i les plaques de vent descansen a sobre d'una superfície desfavorable del mantell de neu vella sobretot en vessants orientats a nord-oest, nord i nord-est nella zona delle vette. La neu vella és dura, amb cristalls facetats a la superfície."
      },
      "tendency": [
       {
-       "highlights": "Amb el vent del sud amb ratxes molt fortes, augment del perill d'allaus."
+       "highlights": "L'activitat d'allaus naturals ha disminuït."
       }
      ],
      "regions": {
-      "AT-02-04-02": "Nockberge meridional",
       "AT-02-19": "Karawanken oriental",
       "AT-02-18": "Karawanken central",
-      "AT-02-12-01": "Alps orientals de Gailtal",
-      "AT-02-17": "Karawanken occidental",
-      "AT-02-13": "Alps de Villaco"
+      "AT-02-17": "Karawanken occidental"
      }
     },
     "en": {
+     "highlights": "Natural avalanches are still possible.",
      "avalancheActivity": {
       "highlights": "As a consequence of new snow and wind the prevalence and size of the avalanche prone locations will increase.",
-      "comment": "Individual medium-sized natural avalanches are possible, especially in case of releases originating from extremely steep shady starting zones. In steep gullies avalanches can in isolated cases reach areas without any snow cover. The runout zones are to be avoided. As a consequence of the new snow the prevalence and size of the avalanche prone locations will increase."
+      "comment": "As a consequence of new snow and strong wind more natural avalanches are possible, even medium-sized ones, especially in case of releases originating from extremely steep starting zones above approximately 1800 m, in isolated cases also, including at transitions into gullies and bowls above approximately 1600 m. The runout zones are to be avoided. As a consequence of new snow and strong wind the prevalence and size of the avalanche prone locations will increase. This applies in particular during the course of the night.\n\nIn particular bases of rock walls are unfavourable, in the regions exposed to a lot of wind especially."
      },
      "snowpackStructure": {
-      "comment": "Above approximately 1800 m, 20 to 30 cm of snow has fallen, accompanied by moderate to strong southerly winds. A further 15 to 30 cm of snow will fall, and locally even larger amounts. The new snow and wind slabs will be deposited on the unfavourable surface of an old snowpack in particular on northwest, north and northeast facing slopes at summit level. The old snowpack is hard and has faceted crystals on the surface."
+      "comment": "Above approximately 1800 m, 30 to 50 cm of snow has fallen since Thursday,, accompanied by moderate to strong southerly winds. A further 15 to 20 cm of snow will fall, and locally even larger amounts. The new snow and wind slabs are lying on the unfavourable surface of an old snowpack in particular on northwest, north and northeast facing slopes at summit level. The old snowpack is hard and has faceted crystals on the surface."
      },
      "tendency": [
       {
-       "highlights": "Increase in avalanche danger as a consequence of the sometimes storm force southerly wind."
+       "highlights": "The natural avalanche activity will decrease."
       }
      ],
      "regions": {
-      "AT-02-04-02": "Nockberge South",
       "AT-02-19": "Karawanks East",
       "AT-02-18": "Karawanks Central",
-      "AT-02-12-01": "Gailtal Alps East",
-      "AT-02-17": "Karawanks West",
-      "AT-02-13": "Villach Alps"
+      "AT-02-17": "Karawanks West"
      }
     },
     "es": {
+     "highlights": "Aún son posibles avalanchas naturales.",
      "avalancheActivity": {
       "highlights": "Con la nieve reciente y el viento, el número y la extensión de los lugares peligrosos aumentará.",
-      "comment": "Son posibles de manera aislada aludes naturales de tamaño mediano, sobre todo en el caso de desencadenamientos originados en zonas de salida extremadamente inclinadas umbrías. En canales empinadas los aludes pueden de manera aislada alcanzar hasta zonas sin cobertura de nieve. Deben evitarse las zonas de llegada. Con la nieve reciente, el número y la extensión de los lugares peligrosos aumentará."
+      "comment": "A consecuencia de la nieve reciente y el viento fuerte, son posibles de forma aislada avalanchas naturales, incluso de tamaño mediano, sobre todo en el caso de desencadenamientos originados en zonas de salida extremadamente inclinadas por encima de los 1800 m aproximadamente, de manera aislada incluyendo en la entrada de canales y cubetas por encima de los 1600 m aproximadamente. Deben evitarse las zonas de llegada. Con la nieve reciente y el viento fuerte, el número y la extensión de los lugares peligrosos aumentará. Esto se da sobre todo en el transcurso de la noche.\n\nSon desfavorables sobre todo las zonas en la base de las paredes rocosas,, sobre todo en los sectores muy expuestos al viento."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa sono caduti 20-30 cm di neve, accompagnato da de moderado a fuerte del sud. Cadranno ulteriori 15-30 cm di neve, localmente anche di più. La nieve reciente y la nieve venteada se depositarán encima de una superficie desfavorable del manto de nieve antigua sobre todo en laderas orientadas a noroeste, norte y nordeste nella zona delle vette. La nieve antigua es dura, con cristales facetados en superficie."
+      "comment": "Al di sopra dei 1800 m circa da giovedì sono caduti 30-50 cm di neve, accompagnato da de moderado a fuerte del sud. Cadranno ulteriori 15-20 cm di neve, localmente anche di più. La nieve reciente y la nieve venteada descansan encima de una superficie desfavorable del manto de nieve antigua sobre todo en laderas orientadas a noroeste, norte y nordeste nella zona delle vette. La nieve antigua es dura, con cristales facetados en superficie."
      },
      "tendency": [
       {
-       "highlights": "Con el viento del sur con rachas muy fuertes, aumento del peligro de aludes."
+       "highlights": "La actividad de aludes naturales ha disminuido."
       }
      ],
      "regions": {
-      "AT-02-04-02": "Nockberge meridionales",
       "AT-02-19": "Karawanken orientales",
       "AT-02-18": "Karawanken centrales",
-      "AT-02-12-01": "Alpes de la Gailtal orientales",
-      "AT-02-17": "Karawanken occidentales",
-      "AT-02-13": "Alpes de Villaco"
+      "AT-02-17": "Karawanken occidentales"
      }
     },
     "fr": {
+     "highlights": "Des avalanches spontanées sont toujours possibles.",
      "avalancheActivity": {
       "highlights": "Avec la neige fraîche et le vent le nombre et l'étendue des endroits dangereux augmentent.",
-      "comment": "Des avalanches spontanées isolées de moyenne taille sont possibles, notamment à partir des zones de départ extrêmement raides à l'ombre. Des avalanches peuvent de manière isolée avancer jusqu'aux prairies dans des couloirs raides. Les zones de dépôt devraient être évitées. Avec la neige fraîche le nombre et l'étendue des endroits dangereux augmentent."
+      "comment": "Avec la neige fraîche et le vent fort des avalanches spontanées sont toujours possibles, également de taille moyenne, notamment à partir des zones de départ extrêmement raides au-dessus d'environ 1800 m, de manière isolée aussi également aux transitions vers les combes et couloirs au-dessus d'environ 1600 m. Les zones de dépôt devraient être évitées. Avec la neige fraîche et le vent fort le nombre et l'étendue des endroits dangereux augmentent. Ceci surtout en cours de nuit.\n\nCe sont surtout les bases de parois rocheuses qui sont défavorables, notamment dans les régions où le vent a beaucoup soufflé."
      },
      "snowpackStructure": {
-      "comment": "Il est tombé entre 20 et 30 cm de neige au-dessus d'environ 1800 m, sous l'effet d'un vent de sud modéré à fort. Il tombera encore entre 15 et 30 cm de neige, localement aussi plus. La neige fraîche et la neige soufflée se déposeront sur une surface de neige ancienne défavorable surtout sur les pentes exposées au nord-ouest, au nord et au nord-est dans la zone des sommets. Le manteau neigeux ancien est dur, avec des cristaux ayant subi une métamorphose constructive à grains anguleux en surface."
+      "comment": "Depuis jeudi il est tombé entre 30 et 50 cm de neige au-dessus d'environ 1800 m, sous l'effet d'un vent de sud modéré à fort. Il tombera encore entre 15 et 20 cm de neige, localement aussi plus. La neige fraîche et la neige soufflée reposent sur une surface de neige ancienne défavorable surtout sur les pentes exposées au nord-ouest, au nord et au nord-est dans la zone des sommets. Le manteau neigeux ancien est dur, avec des cristaux ayant subi une métamorphose constructive à grains anguleux en surface."
      },
      "tendency": [
       {
-       "highlights": "Augmentation du danger d'avalanches avec le vent de sud parfois tempétueux."
+       "highlights": "L'activité des avalanches spontanées diminue."
       }
      ],
      "regions": {
-      "AT-02-04-02": "Nockberge méridionaux",
       "AT-02-19": "Karawanken orientaux",
       "AT-02-18": "Karawanken centraux",
-      "AT-02-12-01": "Alpes de la Gailtal orientales",
-      "AT-02-17": "Karawanken occidentaux",
-      "AT-02-13": "Alpes de Villaco"
+      "AT-02-17": "Karawanken occidentaux"
      }
     },
     "it": {
+     "highlights": "Ancora possibili valanghe spontanee.",
      "avalancheActivity": {
       "highlights": "Con neve fresca e vento, il numero e le dimensioni dei punti pericolosi aumenteranno.",
-      "comment": "Sono possibili isolate valanghe spontanee di medie dimensioni, soprattutto dai bacini di alimentazione ripidi estremi ombreggiati. Nei canaloni ripidi le valanghe possono a livello isolato avanzare sino alle zone non innevate. Le zone di deposito dovrebbero essere evitate. Con la neve fresca, il numero e le dimensioni dei punti pericolosi aumenteranno."
+      "comment": "Con neve fresca e forte vento, sono ancora possibili valanghe spontanee, anche di medie dimensioni, soprattutto dai bacini di alimentazione ripidi estremi al di sopra dei 1800 m circa, a livello isolato anche, anche nei passaggi che conducono a conche e canaloni al di sopra dei 1600 m circa. Le zone di deposito dovrebbero essere evitate. Con neve fresca e forte vento, il numero e le dimensioni dei punti pericolosi aumenteranno. Ciò soprattutto nel corso della notte.\n\nSfavorevoli sono soprattutto i punti alla base di pareti rocciose, (--), soprattutto nelle aree con molto vento."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa sono caduti 20-30 cm di neve, accompagnato da da moderato a forte proveniente da sud. Cadranno ulteriori 15-30 cm di neve, localmente anche di più. La neve fresca e la neve ventata verranno depositate su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti a nord-ovest, nord e nord-est nella zona delle vette. La neve vecchia è dura, con cristalli sfaccettati in superficie."
+      "comment": "Al di sopra dei 1800 m circa da giovedì sono caduti 30-50 cm di neve, accompagnato da da moderato a forte proveniente da sud. Cadranno ulteriori 15-20 cm di neve, localmente anche di più. La neve fresca e la neve ventata poggiano su una sfavorevole superficie del manto di neve vecchia soprattutto sui pendii esposti a nord-ovest, nord e nord-est nella zona delle vette. La neve vecchia è dura, con cristalli sfaccettati in superficie."
      },
      "tendency": [
       {
-       "highlights": "Con i vento proveniente da sud a tratti tempestoso, aumento del pericolo di valanghe."
+       "highlights": "L'attività di valanghe spontanee diminuirà."
       }
      ],
      "regions": {
-      "AT-02-04-02": "Nockberge meridionali",
       "AT-02-19": "Karawanken orientali",
       "AT-02-18": "Karawanken centrali",
-      "AT-02-12-01": "Alpi della Gailtal orientali",
-      "AT-02-17": "Karawanken occidentali",
-      "AT-02-13": "Alpe di Villaco"
+      "AT-02-17": "Karawanken occidentali"
      }
     },
     "oc": {
+     "highlights": "Encara possibles lauegi naturaus.",
      "avalancheActivity": {
       "highlights": "Damb era nhèu recenta e eth vent, eth nombre e era extension des endrets perilhosi aumentarà.",
-      "comment": "Son possibles de manèra isolada lauegi naturaus de mida mejana, sustot en cas de desencadenaments originadi en zònes de gessuda extrèmament arribentes ombrères. En canaus inclinades es lauegi pòden de manèra isolada arténher enquia zònes sense cobertura de nhèu. Cau evitar es zònes d'arribada. Damb era nhèu recenta, eth nombre e era extension des endrets perilhosi aumentarà."
+      "comment": "A conseqüéncia dera nhèu recenta e eth vent fòrt, son possibles naui lauegi naturaus, tanben de mida mejana, sustot en cas de desencadenaments originadi en zònes de gessuda extrèmament arribentes per dessús des 1800 m aproximativament, de manèra isolada tanben includint ena entrada de canaus e conques per dessús des 1600 m aproximativament. Cau evitar es zònes d'arribada. Damb era nhèu recenta e eth vent fòrt, eth nombre e era extension des endrets perilhosi aumentarà. Açò se da sustot en cors dera net.\n\nDesfavorables son sustot es endrets ath pè de parets rocassoses,, sustot enes sectors fòrça exposadi ath vent."
      },
      "snowpackStructure": {
-      "comment": "Al di sopra dei 1800 m circa sono caduti 20-30 cm di neve, accompagnato da de moderat a fòrt deth sud. Cadranno ulteriori 15-30 cm di neve, localmente anche di più. Era nhèu recenta e es plaques de vent se depositaràn ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en pales orientades ath nòrd-oèst, nòrd e nord-èst nella zona delle vette. Era nhèu vielha ei dura, damb cristaus facetadi en superfícia."
+      "comment": "Al di sopra dei 1800 m circa da giovedì sono caduti 30-50 cm di neve, accompagnato da de moderat a fòrt deth sud. Cadranno ulteriori 15-20 cm di neve, localmente anche di più. Era nhèu recenta e es plaques de vent repòsen ath dessús d'ua superfícia desfavorabla deth mantèth de nhèu vielha sustot en pales orientades ath nòrd-oèst, nòrd e nord-èst nella zona delle vette. Era nhèu vielha ei dura, damb cristaus facetadi en superfícia."
      },
      "tendency": [
       {
-       "highlights": "Damb eth vent deth sud damb bohades plan fòrtes, aument deth perilh de lauegi."
+       "highlights": "Era activitat de lauegi naturaus a diminuït."
       }
      ],
      "regions": {
-      "AT-02-04-02": "Nockberge meridional",
       "AT-02-19": "Karawanken oriental",
       "AT-02-18": "Karawanken central",
-      "AT-02-12-01": "Alps orientals de Gailtal",
-      "AT-02-17": "Karawanken occidental",
-      "AT-02-13": "Alps de Villaco"
+      "AT-02-17": "Karawanken occidental"
      }
     },
     "sl": {
+     "highlights": "Spontani plazovi so še naprej možni..",
      "avalancheActivity": {
       "highlights": "Z novim snegom in vetrom pogostost in obseg ta nevarnih mest se bosta povečala.",
-      "comment": "Posamezni srednji spontani snežni plazovi so možni, zlasti iz izjemno strmih osojna rediščih plazov. V strmih grapah snežni plazovi lahko posamično prodrejo do zelenih površin. Območjem splazitve se je treba izogniti. Z novim snegom pogostost in obseg ta nevarnih mest se bosta povečala."
+      "comment": "Z novim snegom in močnim vetrom še naprej spontano proženi plazovi so možno, tudi srednje veliki, zlasti iz izjemno strmih rediščih plazov nad približno 1800 m, posamično tudi tudi na prehodih v grape in kotanje nad približno 1600 m. Območjem splazitve se je treba izogniti. Z novim snegom in močnim vetrom pogostost in obseg ta nevarnih mest se bosta povečala. To predvsem tekom noči.\n\nPredvsem ob vznožjih skalnih sten. so neugodno, v območjih z močnim vetrom (--), še posebej."
      },
      "snowpackStructure": {
-      "comment": "{⚠ Območje} 20 do 30 cm sneg, v spremstvu zmernim do močnim južni veter. padale so {⚠ nad višino}. {⚠ Območje} dodatnih 15 do 30 cm sneg, krajevno tudi več. padajo {⚠ nad višino}. Nov in napihan sneg se bosta odložila na neugodno površino stare snežne odeje predvsem na severozahodnih, severnih in severovzhodnih pobočjih na vrhovih. Stara snežna odeja je trda, z oglato preoblikovanimi kristali na površini."
+      "comment": "{⚠ Območje} 30 do 50 cm sneg, v spremstvu zmernim do močnim južni veter. od četrtka so padale {⚠ nad višino}. {⚠ Območje} dodatnih 15 do 20 cm sneg, krajevno tudi več. padajo {⚠ nad višino}. Nov in napihan sneg ležita na neugodni površini stare snežne odeje predvsem na severozahodnih, severnih in severovzhodnih pobočjih na vrhovih. Stara snežna odeja je trda, z oglato preoblikovanimi kristali na površini."
      },
      "tendency": [
       {
-       "highlights": "Porast se nevarnost snežnih plazov zaradi delno viharnem južni veter."
+       "highlights": "Spontana plazovna aktivnost bo upada se zmanjša."
       }
      ],
      "regions": {
-      "AT-02-04-02": "Nockberge South",
       "AT-02-19": "Vzhodne Karavanke",
       "AT-02-18": "Osrednje Karavanke",
-      "AT-02-12-01": "Vzhodne Ziljske Alpe",
-      "AT-02-17": "Zahodne Karavanke",
-      "AT-02-13": "Beljaške Alpe"
+      "AT-02-17": "Zahodne Karavanke"
      }
     }
    }

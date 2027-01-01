@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T01:23:05Z",
+ "generatedAt": "2027-01-01T19:48:03Z",
  "region": "NO-3035",
  "languages": [
   "en",
@@ -30,14 +30,14 @@
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/1/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     },
     {
      "language": "en",
      "format": "nve-json",
      "url": "https://api01.nve.no/hydrology/forecast/avalanche/v6.3.0/api/AvalancheWarningByRegion/Detail/{micro_region}/2/",
      "status": "ok",
-     "bulletins": 48
+     "bulletins": 72
     }
    ]
   }
@@ -102,11 +102,69 @@
    }
   },
   {
-   "bulletinID": "nve-475994",
-   "publicationTime": "2026-12-31T14:36:40Z",
+   "bulletinID": "nve-476068",
+   "publicationTime": "2027-01-01T14:44:45Z",
    "validTime": {
     "startTime": "2027-01-01T23:00:00Z",
     "endTime": "2027-01-02T22:59:59Z"
+   },
+   "unscheduled": false,
+   "highlights": "Vær varsom i terreng som har samlet fersk vindtransportert snø. Skred er lettest å løse ut der snødekket er tynt og mykt.",
+   "regions": [
+    {
+     "regionID": "NO-3035",
+     "name": "Vest-Telemark"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "moderate"
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Litt ny nedbør og vind vil kunne gi enkelte ferske flak av myk vindtransportert snø i nye leområder til fjells.\n\nVær oppmerksom på drønn og skytende sprekker i snødekket. Dette er tegn på ustabilitet og kan indikere at det er mulig å påvirke eldre kantkornlag i snødekket."
+   },
+   "snowpackStructure": {
+    "comment": "Nysnø preger nå snøoverflaten. Under dette ligger det harde fokksnøflak fra mandag og tirsdagens harde vind. Det er fortsatt begrenset skiføre mange plasser i regionen, men nysnøen siste dager hjelper godt på og mye terreng begynner å jevnes ut. Mest snø ligger fortsatt i vestlige deler av regionen, men sørlige og østlige deler fikk de siste dager litt påfyll av nysnø.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare. Det er ingen faretegn eller skred observert på dette laget."
+   },
+   "lang": "no",
+   "source": {
+    "provider": {
+     "name": "Norges vassdrags- og energidirektorat (Varsom)",
+     "website": "https://www.varsom.no"
+    }
+   },
+   "customData": {
+    "RIKI": {
+     "sourceID": "no-nve"
+    }
+   },
+   "translations": {
+    "en": {
+     "highlights": "Be cautious in areas with fresh windslabs. Avalanches are easiest to trigger where the snowpack is shallow and soft.",
+     "avalancheActivity": {
+      "comment": "Litt ny nedbør og vind vil kunne gi enkelte ferske flak av myk vindtransportert snø i nye leområder til fjells.\n\nVær oppmerksom på drønn og skytende sprekker i snødekket. Dette er tegn på ustabilitet og kan indikere at det er mulig å påvirke eldre kantkornlag i snødekket."
+     },
+     "snowpackStructure": {
+      "comment": "Nysnø preger nå snøoverflaten. Under dette ligger det harde fokksnøflak fra mandag og tirsdagens harde vind. Det er fortsatt begrenset skiføre mange plasser i regionen, men nysnøen siste dager hjelper godt på og mye terreng begynner å jevnes ut. Mest snø ligger fortsatt i vestlige deler av regionen, men sørlige og østlige deler fikk de siste dager litt påfyll av nysnø.\n\nDet er observasjoner av kantkornet snø ved bakken og noen steder beskyttet under skare. Det er ingen faretegn eller skred observert på dette laget."
+     },
+     "regions": {
+      "NO-3035": "Vest-Telemark"
+     },
+     "avalancheProblems": [
+      {
+       "comment": "You can easily trigger avalanches on a few steep slopes. Avalanches can get large enough to bury or even kill you (size 2)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bulletinID": "nve-476110",
+   "publicationTime": "2027-01-01T14:44:45Z",
+   "validTime": {
+    "startTime": "2027-01-02T23:00:00Z",
+    "endTime": "2027-01-03T22:59:59Z"
    },
    "unscheduled": false,
    "highlights": "Vær varsom i terreng som har samlet fersk vindtransportert snø. Skred er lettest å løse ut der snødekket er tynt og mykt.",
