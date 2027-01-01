@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T19:48:52Z",
+ "generatedAt": "2027-01-01T01:23:05Z",
  "region": "CA-AVCAN-75D4BC1D",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-5981a8a0-dea8-44a9-a68f-ab39c602bdc0-01d157f9",
-   "publicationTime": "2026-12-30T23:00:00Z",
+   "bulletinID": "avcan-7b94adb8-25e7-4c3c-8879-b71e4a5d4509-01d157f9",
+   "publicationTime": "2026-12-31T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T23:00:00Z",
-    "endTime": "2026-12-31T23:00:00Z"
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Choose conservative terrain at upper elevations due to wind slabs and an uncertain deep weak layer.",
+   "highlights": "Carefully assess local conditions and start with conservative terrain.\nA weak layer at the base of the snowpack may exist in areas, though its distribution and reactivity remain uncertain.",
    "regions": [
     {
      "regionID": "CA-AVCAN-458F2AE7",
@@ -69,7 +69,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "treeline"
      }
@@ -98,13 +98,13 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 3,
-     "comment": "A weak layer near the base of the snowpack may exist in deeper, wind-affected areas at treeline and above.",
+     "comment": "A weak layer near the base of the snowpack may exist in deeper, wind-affected areas at treeline and above.\nIts distribution and reactivity remain highly uncertain and may vary significantly across the region.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
        "likelihood": "possible",
        "size": {
-        "min": "1.5",
+        "min": "2.0",
         "max": "3.0"
        },
        "elevations": [
@@ -120,44 +120,46 @@
       "N",
       "NE",
       "E",
-      "SE",
+      "W",
       "NW"
      ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
      "avalancheSize": 2,
-     "comment": "Strong to extreme southerly wind has moved last week's storm snow into wind slabs at all elevations. Any areas with stiff, wind-loaded snow should be treated as suspect.",
+     "comment": "Recent snow has been redistributed by strong southerly winds.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
-       "likelihood": "likely_possible",
+       "likelihood": "possible",
        "size": {
         "min": "1.0",
         "max": "2.0"
        },
        "elevations": [
         "alp",
-        "tln",
-        "btl"
+        "tln"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Observations from this region are very limited. A few 24-hour-old wind slabs were observed in the alpine.\nIf you head out, please submit a trip report to the Mountain Information Network."
+    "comment": "No recent avalanche activity has been reported.\nIf you head out, please submit a trip report to the Mountain Information Network."
    },
    "snowpackStructure": {
-    "comment": "The 5 to 15 cm of snow that fell over the past week is now settling, with the deepest amounts near Kakwa and less near Tumbler Ridge. Strong southerly wind continues to transport this snow and strip open area, forming wind slabs on leeward aspect terrain.\nNear the base of the snowpack, a persistent weak layer of facets, crusts, or both may remain a concern in deeper, wind-affected areas at treeline and above."
+    "comment": "Over the past week, roughly 5 to 20 cm of new snow has accumulated, forming variable, wind-affected surfaces in exposed terrain.\nBeneath the surface, the mid and lower snowpack are largely made up of weak, faceted snow sitting over a basal crust.\nSee this MIN report from the AvCan field team for more details on the snowpack at Core Lodge."
    },
    "travelAdvisory": {
-    "comment": "Avoid steep, rocky, and wind-affected areas where triggering slabs is more likely.\nIn times of uncertainty, conservative terrain choices are our best defense.\nBe mindful that deep instabilities are still present in the snowpack."
+    "comment": "Avoid steep, rocky, and wind-affected areas where triggering slabs is more likely.\nIn times of uncertainty, conservative terrain choices are our best defense.\nCarefully evaluate big and steep terrain features before committing to them.\nBe mindful that deep instabilities are still present in the snowpack."
    },
    "weatherForecast": {
-    "comment": "Wednesday Night\nMostly clear skies. 10 km/h southwest ridgetop wind. Treeline temperature -5 °C.\nThursday\nMix of sun and clouds. 10 km/h southwest ridgetop wind. Treeline temperature -5 °C.\nFriday\nMostly sunny. 30 km/h west ridgetop wind. Treeline temperature -5 °C.\nSaturday\nSunny. 20 km/h southeast ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Thursday Night\nMostly cloudy with 0 to 1 cm of snow. 30 km/h west ridgetop wind. Treeline temperature -6 °C.\nFriday\nMix of sun and clouds. 40 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nSaturday\nMix of sun and clouds. 20 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nSunday\nMostly sunny. 20 km/h south ridgetop wind. Treeline temperature -7 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alpine": "considerable",
+      "alpine": "moderate",
       "treeline": "moderate",
       "below_treeline": "low"
      },
@@ -167,7 +169,7 @@
      ],
      "owner": "avalanche-canada",
      "title": "East Kakwa-Kakwa-Tumbler",
-     "forecast": "https://avalanche.ca/forecasts/5981a8a0-dea8-44a9-a68f-ab39c602bdc0_01d157f91ccbfb515545cfb013e54722d1d373afed28d394b2a776920addcf67"
+     "forecast": "https://avalanche.ca/forecasts/7b94adb8-25e7-4c3c-8879-b71e4a5d4509_01d157f91ccbfb515545cfb013e54722d1d373afed28d394b2a776920addcf67"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -182,18 +184,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Privilégiez les terrains peu exposés en altitude en raison de la présence de plaques de neige soufflée et d'une couche fragile profonde dont la nature est incertaine.",
+     "highlights": "Évaluez soigneusement les conditions locales et commencez par des terrains peu exposés.\nUne couche fragile à la base du manteau neigeux pourrait être présente dans certaines zones, bien que sa répartition et sa réactivité restent incertaines.",
      "avalancheActivity": {
-      "comment": "Les observations dans cette région sont très limitées. Quelques plaques de vent datant de 24 heures ont été observées en haute montagne.\nSi vous partez en excursion, merci de transmettre un compte-rendu d'excursion au Réseau d'information sur la montagne."
+      "comment": "Aucune activité avalancheuse récente n'a été signalée.\nSi vous partez en randonnée, merci de transmettre un compte-rendu de sortie au Mountain Information Network."
      },
      "snowpackStructure": {
-      "comment": "Les 5 à 15 cm de neige tombés au cours de la semaine dernière sont en train de se tasser, les épaisseurs les plus importantes étant observées près de Kakwa et, dans une moindre mesure, près de Tumbler Ridge. Un vent fort soufflant du sud continue de déplacer cette neige et de déblayer les zones dégagées, formant ainsi des plaques de vent sur les versants sous le vent.\nPrès de la base du manteau neigeux, une couche fragile persistante composée de facettes, de croûtes ou des deux peut rester préoccupante dans les zones plus profondes et exposées au vent, à la limite forestière et au-dessus."
+      "comment": "Au cours de la semaine écoulée, il s'est accumulé entre 5 et 20 cm de neige fraîche, formant des surfaces variables et altérées par le vent sur les terrains exposés.\nSous la surface, les couches intermédiaires et inférieures du manteau neigeux sont principalement constituées de neige fragile et facettée reposant sur une croûte de base.\nConsultez ce rapport MIN rédigé par l'équipe de terrain d'AvCan pour plus de détails sur le manteau neigeux à Core Lodge."
      },
      "travelAdvisory": {
-      "comment": "Évitez les secteurs raides, rocheux et affectés par le vent où le déclenchement des plaques est plus probable.\nEn période d'incertitude, la meilleure stratégie est d'opter pour du terrain sûr.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux."
+      "comment": "Évitez les secteurs raides, rocheux et affectés par le vent où le déclenchement des plaques est plus probable.\nEn période d'incertitude, la meilleure stratégie est d'opter pour du terrain sûr.\nÉvaluez attentivemente les reliefs de terrain vastes et abruptes avant de vous y engager.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux."
      },
      "weatherForecast": {
-      "comment": "Mercredi soir\nCiel généralement dégagé. Vent de sud-ouest de 10 km/h au sommet de la crête. Température à la limite forestière : -5 °C.\nJeudi\nTemps partiellement ensoleillé. Vent de sud-ouest de 10 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVendredi\nPrincipalement ensoleillé. Vent de 30 km/h soufflant de l'ouest au sommet des crêtes. Température à la limite forestière : -5 °C.\nSamedi\nEnsoleillé. Vent de sud-est de 20 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Jeudi soir\nCiel principalement nuageux avec 0 à 1 cm de neige. Vent d'ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nVendredi\nTemps variable entre soleil et nuages. Vent de sud-ouest soufflant à 40 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nSamedi\nAlternance de soleil et de nuages. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nDimanche\nPrincipalement ensoleillé. Vent de sud soufflant à 20 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-75D4BC1D": "East Kakwa",
@@ -202,10 +204,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Une couche fragile près de la base du manteau neigeux pourrait être présente dans les zones plus profondes, exposées au vent, à la limite forestière et au-dessus."
+       "comment": "Une couche fragile près de la base du manteau neigeux pourrait être présente dans les zones plus profondes, exposées au vent, à la limite forestière et au-dessus.\nSa répartition et sa réactivité restent très incertaines et peuvent varier considérablement d’un endroit à l’autre de la région."
       },
       {
-       "comment": "Un vent du sud fort, voire extrême, a transformé la neige tombée lors de la tempête de la semaine dernière en plaques de neige soufflée à toutes les altitudes. Toute zone présentant de la neige dure et compactée par le vent doit être considérée comme potentiellement dangereuse."
+       "comment": "La neige tombée récemment a été déplacée par de forts vents du sud."
       }
      ]
     }

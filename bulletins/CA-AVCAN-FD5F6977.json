@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T19:48:52Z",
+ "generatedAt": "2027-01-01T01:23:05Z",
  "region": "CA-AVCAN-FD5F6977",
  "languages": [
   "en",
@@ -45,22 +45,34 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-74d3cd90-08d5-4cb8-9cff-0150651fb3fb-e4875991",
-   "publicationTime": "2026-12-30T23:00:00Z",
+   "bulletinID": "avcan-ba883b05-636a-47d6-80ce-cc9ed2cee8ce-de5c7cdb",
+   "publicationTime": "2026-12-31T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T23:00:00Z",
-    "endTime": "2026-12-31T23:00:00Z"
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Stick to low angle slopes with no overhead hazard.\nDeeply buried weak layers remain reactive and if triggered the resulting avalanche could be very large.",
+   "highlights": "Stick to sheltered terrain for better riding and to avoid wind slabs up high.\nAvoid shallow, rocky start zones where deep weak layers are easiest to trigger.",
    "regions": [
     {
-     "regionID": "CA-AVCAN-636EAB5F",
-     "name": "Dogtooth"
+     "regionID": "CA-AVCAN-0283AD29",
+     "name": "Elkford West"
     },
     {
-     "regionID": "CA-AVCAN-CF5DA199",
-     "name": "East Purcell"
+     "regionID": "CA-AVCAN-2BF13DFD",
+     "name": "Crowsnest North"
+    },
+    {
+     "regionID": "CA-AVCAN-336B2677",
+     "name": "Elkford East"
+    },
+    {
+     "regionID": "CA-AVCAN-5B044AB1",
+     "name": "Akamina"
+    },
+    {
+     "regionID": "CA-AVCAN-D61A5A6D",
+     "name": "Crowsnest South"
     },
     {
      "regionID": "CA-AVCAN-FD5F6977",
@@ -69,19 +81,47 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "treeline"
      }
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NW"
+     ],
+     "avalancheSize": 2,
+     "comment": "Westerly winds have stripped snow from exposed faces and built deep pockets low on leeward slopes. Stay cautious around wind-loaded features near ridge crests and rollovers, as well as unusually low-elevation deposits.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "likely_possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "btl",
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -94,47 +134,18 @@
       "W",
       "NW"
      ],
-     "avalancheSize": 4,
-     "comment": "The base of the snowpack is very weak. Reduce your exposure to terrain capable of producing large avalanches. Remember - often there are no signs of instability before a large, human triggered avalanche occurs.",
-     "customData": {
-      "AVCAN": {
-       "name": "Deep Persistent Slab",
-       "likelihood": "likely_possible",
-       "size": {
-        "min": "1.0",
-        "max": "4.0"
-       },
-       "elevations": [
-        "alp",
-        "tln",
-        "btl"
-       ]
-      }
-     }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW",
-      "NW"
-     ],
      "elevation": {
       "lowerBound": "treeline"
      },
-     "avalancheSize": 2,
-     "comment": "Wind slabs could form on most aspects as the wind shifts from south to west.",
+     "avalancheSize": 3,
+     "comment": "A weak basal snowpack of facets, depth hoar, and a crust remains a concern. These layers are easiest to trigger in shallow areas like rocky start zones.",
      "customData": {
       "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "likely",
+       "name": "Deep Persistent Slab",
+       "likelihood": "possible_unlikely",
        "size": {
-        "min": "1.0",
-        "max": "2.0"
+        "min": "2.0",
+        "max": "3.5"
        },
        "elevations": [
         "tln",
@@ -145,31 +156,32 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Over the past few days, explosives have triggered numerous avalanches releasing on the weak layers at the base of the snowpack. These avalanches ranged in size from 1 to 3.5, most were triggered on northerly aspects at treeline and in the alpine."
+    "comment": "On Tuesday, explosives triggered several wind slabs up to size 2 near Castle Mountain\nWhile no deep persistent slabs have been reported recently, limited observations shouldn't be mistaken for stability. With a generally stable weather forecast for the next few days, natural avalanche activity is unlikely, though human triggering will remain possible."
    },
    "snowpackStructure": {
-    "comment": "The snow surface in exposed terrain is wind affected, with deeper deposits on north and east facing features. In sheltered treeline terrain, a layer of surface hoar could be found down 10 to 40 cm.\nThere are several layers of surface hoar, facets or crust in the mid pack.\nThe base of the snowpack is comprised of weak and concerning large facets and depth hoar . The snowpack is shallow, treeline snow depths range from 90 to 150 cm."
+    "comment": "Expect wind-affected surfaces in exposed terrain, especially east of the Divide, where recent westerly winds have reached extreme speeds. Exposed faces are largely scoured, while deep deposits of wind-transported snow extend well downslope—even into below-treeline terrain.\nA weak layer of facets and depth hoar over a crust exists near the ground and is a prominent concern in this snowpack.\nTreeline snowpack depths average 80 to 150 cm."
    },
    "travelAdvisory": {
-    "comment": "Be mindful that deep instabilities are still present and have produced recent large avalanches.\nRemote triggering is a concern; avoid terrain where triggering overhead slopes is possible.\nAvoid shallow snowpack areas, rocky outcrops, and steep terrain where triggering is most likely.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches."
+    "comment": "Avoid shallow snowpack areas, rocky outcrops, and steep terrain where triggering is most likely.\nAvoid freshly wind-loaded terrain features.\nUse ridges or ribs to avoid areas of wind-loaded snow.\nBe aware of the potential for large avalanches due to buried weak layers."
    },
    "weatherForecast": {
-    "comment": "Wednesday Night\nMostly cloudy with 1 to 8 cm of snow. 20 km/h south ridgetop wind. Treeline temperature -7 °C.\nThursday\nMostly cloudy in the morning and partly cloudy in the afternoon with 1 to 2 cm of snow. 40 km/h west ridgetop wind. Treeline temperature -7 °C.\nFriday\nMostly sunny. 20 km/h west ridgetop wind. Treeline temperature -9 °C.\nSaturday\nMostly cloudy with 0 to 2 cm of snow. 30 km/h east ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Thursday Night\nPartly cloudy. 40 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nFriday\nMix of sun and clouds. 40 km/h west ridgetop wind. Treeline temperature -8 °C.\nSaturday\nMostly cloudy with 2 to 4 cm of snow. 30 km/h southeast ridgetop wind. Treeline temperature -9 °C.\nSunday\nMostly sunny. 30 km/h west ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alpine": "considerable",
-      "treeline": "considerable",
+      "alpine": "moderate",
+      "treeline": "moderate",
       "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "The snowpack structure is well understood."
+      "We are confident that there are persistent slabs in the snowpack, but uncertain about how likely they are to trigger.",
+      "We are confident due to a stable weather pattern."
      ],
      "owner": "avalanche-canada",
-     "title": "Bull-Dogtooth-East Purcell",
-     "forecast": "https://avalanche.ca/forecasts/74d3cd90-08d5-4cb8-9cff-0150651fb3fb_e48759918f65c70070cfa27b3e625c1a18bd14344d67bb511929179db7425e5c"
+     "title": "Akamina-Bull-Crowsnest North-Crowsnest South-Elkford East-Elkford West",
+     "forecast": "https://avalanche.ca/forecasts/ba883b05-636a-47d6-80ce-cc9ed2cee8ce_de5c7cdbcfd6416b67c8940083bd64dcfb53ff4b7af6c650f5903d469cc79c83"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -184,30 +196,33 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Privilégiez les pentes à faible inclinaison ne présentant aucun danger en hauteur.\nLes couches fragiles profondément enfouies restent réactives et, si elles se déclenchent, l'avalanche qui en résulterait pourrait être de très grande ampleur.",
+     "highlights": "Privilégiez les terrains abrités pour profiter davantage de la glisse et éviter les plaques de vent en altitude.\nÉvitez les zones de départ peu profondes et rocheuses, où les couches fragiles profondes sont les plus faciles à déclencher.",
      "avalancheActivity": {
-      "comment": "Au cours des derniers jours, des explosifs ont déclenché de nombreuses avalanches qui se sont formées au niveau des couches fragiles situées à la base du manteau neigeux. La taille de ces avalanches variait entre 1 et 3,5 ; la plupart se sont déclenchées sur des versants exposés au nord, à la limite forestière et en haute montagne."
+      "comment": "Mardi, des explosifs ont provoqué plusieurs plaques de neige soufflée pouvant atteindre la taille 2 près de Castle Mountain\nBien qu'aucune plaque profonde et persistante n'ait été signalée récemment, il ne faut pas confondre le manque d'observations avec une situation stable. Les prévisions météorologiques étant globalement stables pour les prochains jours, l'activité avalancheuse naturelle est peu probable, même si un déclenchement par l'homme reste possible."
      },
      "snowpackStructure": {
-      "comment": "La surface neigeuse sur les terrains exposés est marquée par l'action du vent, avec des dépôts plus épais sur les reliefs orientés au nord et à l'est. Dans les zones abritées à la lisière de la forêt, on peut observer une couche de givre de surface d'une épaisseur de 10 à 40 cm.\nOn observe plusieurs couches de givre de surface, de facettes ou de croûte dans la partie médiane du manteau neigeux.\nLa base du manteau neigeux est constituée de grandes facettes fragiles et préoccupantes ainsi que de givre de profondeur. Le manteau neigeux est peu épais ; l'épaisseur de la neige à la limite forestière varie entre 90 et 150 cm."
+      "comment": "Il faut s'attendre à des surfaces altérées par le vent sur les terrains exposés, en particulier à l'est de la ligne de partage des eaux, où les vents d'ouest ont récemment atteint des vitesses extrêmes. Les versants exposés sont largement érodés, tandis que d'épais dépôts de neige transportée par le vent s'étendent bien en aval, voire jusqu'en dessous de la limite forestière.\nUne couche fragile composée de facettes et de givre de profondeur, reposant sur une croûte, est présente près du sol et constitue une préoccupation majeure dans ce manteau neigeux.\nL'épaisseur moyenne du manteau neigeux à la limite forestière est comprise entre 80 et 150 cm."
      },
      "travelAdvisory": {
-      "comment": "Rappelez-vous que des instabilités profondes sont toujours présentes et qu'elles ont récemment produit des avalanches de grande taille.\nLe déclenchement à distance est problématique; évitez le terrain où le déclenchement des pentes en surplomb est possible.\nÉvitez les secteurs où le manteau neigeux est mince, les affleurements rocheux et le terrain abrupte où le déclenchement est plus probable.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille."
+      "comment": "Évitez les secteurs où le manteau neigeux est mince, les affleurements rocheux et le terrain abrupte où le déclenchement est plus probable.\nÉvitez les reliefs de terrain récemment chargés par le vent.\nUtilisez les crêtes et les arêtes pour éviter les zones de neige chargée par le vent.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison des couches fragiles enfouies."
      },
      "weatherForecast": {
-      "comment": "Mercredi soir\nCiel principalement nuageux avec 1 à 8 cm de neige. Vent de sud soufflant à 20 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\nJeudi\nCiel principalement nuageux le matin et partiellement nuageux l'après-midi, avec 1 à 2 cm de neige. Vent d'ouest de 40 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nVendredi\nPrincipalement ensoleillé. Vent d'ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nSamedi\nCiel principalement nuageux avec 0 à 2 cm de neige. Vent d'est de 30 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Jeudi soir\nCiel partiellement nuageux. Vent de sud-ouest soufflant à 40 km/h au sommet de la crête. Température à la limite forestière : -8 °C.\nVendredi\nTemps variable entre soleil et nuages. Vent de 40 km/h soufflant de l'ouest au sommet des crêtes. Température à la limite forestière : -8 °C.\nSamedi\nCiel principalement nuageux avec 2 à 4 cm de neige. Vent de sud-est de 30 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nDimanche\nPrincipalement ensoleillé. Vent d'ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
-      "CA-AVCAN-636EAB5F": "Dogtooth",
-      "CA-AVCAN-CF5DA199": "East Purcell",
-      "CA-AVCAN-FD5F6977": "Bull"
+      "CA-AVCAN-5B044AB1": "Akamina",
+      "CA-AVCAN-FD5F6977": "Bull",
+      "CA-AVCAN-2BF13DFD": "Crowsnest North",
+      "CA-AVCAN-D61A5A6D": "Crowsnest South",
+      "CA-AVCAN-336B2677": "Elkford East",
+      "CA-AVCAN-0283AD29": "Elkford West"
      },
      "avalancheProblems": [
       {
-       "comment": "La base du manteau neigeux est très fragile. Limitez votre exposition aux terrains susceptibles de provoquer de grandes avalanches. N’oubliez pas : il n’y a souvent aucun signe d’instabilité avant qu’une grande avalanche, déclenchée par un être humain, ne se produise."
+       "comment": "Les vents d'ouest ont balayé la neige des versants exposés et formé des accumulations importantes dans les parties basses des pentes sous le vent. Restez prudents à proximité des formations accumulées par le vent près des crêtes et des passages de crête, ainsi que des dépôts situés à une altitude inhabituellement basse."
       },
       {
-       "comment": "Des plaques de neige soufflée pourraient se former sur la plupart des versants à mesure que le vent tourne du sud vers l'ouest."
+       "comment": "La présence d'un manteau neigeux de base fragile, composé de facettes, de givre de profondeur et d'une croûte, reste préoccupante. Ces couches sont particulièrement susceptibles de se décrocher dans les zones peu profondes, comme les zones de départ rocheuses."
       }
      ]
     }

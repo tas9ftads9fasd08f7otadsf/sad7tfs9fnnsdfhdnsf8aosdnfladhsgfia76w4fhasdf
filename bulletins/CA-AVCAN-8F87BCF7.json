@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2026-12-31T19:48:52Z",
+ "generatedAt": "2027-01-01T01:23:05Z",
  "region": "CA-AVCAN-8F87BCF7",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-abafa270-64c4-43f5-83e2-6ed7c1f4fd03-1a0634e5",
-   "publicationTime": "2026-12-30T23:00:00Z",
+   "bulletinID": "avcan-7e3e9ccd-56ae-4f3b-a099-d07a3acae083-1a0634e5",
+   "publicationTime": "2026-12-31T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T23:00:00Z",
-    "endTime": "2026-12-31T23:00:00Z"
+    "startTime": "2026-12-31T23:00:00Z",
+    "endTime": "2027-01-01T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Wind slabs may be found in isolated areas, and a buried weak layer is still a concern in upper-elevation terrain.",
+   "highlights": "Seek out wind-sheltered slopes at treeline and below for the safest conditions and best riding.\nBasal weak layers are most likely to be triggered on steep slopes with variable depths.",
    "regions": [
     {
      "regionID": "CA-AVCAN-25870AC5",
@@ -91,6 +91,34 @@
    ],
    "avalancheProblems": [
     {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 1,
+     "comment": "Recent strong winds have likely formed reactive wind slabs in leeward terrain.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.0",
+        "max": "1.5"
+       },
+       "elevations": [
+        "tln",
+        "alp"
+       ]
+      }
+     }
+    },
+    {
      "problemType": "persistent_weak_layers",
      "aspects": [
       "N",
@@ -112,36 +140,8 @@
        "name": "Deep Persistent Slab",
        "likelihood": "possible_unlikely",
        "size": {
-        "min": "1.0",
+        "min": "1.5",
         "max": "2.5"
-       },
-       "elevations": [
-        "tln",
-        "alp"
-       ]
-      }
-     }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 1,
-     "comment": "Southerly wind moving recent snow may have built wind slabs in lee areas.",
-     "customData": {
-      "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "possible",
-       "size": {
-        "min": "1.0",
-        "max": "1.5"
        },
        "elevations": [
         "tln",
@@ -155,13 +155,13 @@
     "comment": "Observations from this region are limited, with no recent avalanches reported.\nIf you head out, please submit a trip report to the Mountain Information Network."
    },
    "snowpackStructure": {
-    "comment": "About 30 to 40 cm of recent low-density snow sits in sheltered areas, while recent strong southerly winds have created wind-affected snow in open areas; exposed ridgetops are scoured to rock.\nA weak layer of sugary facets, crusts, or both sits near the bottom of the snowpack. Operators note these layers are continuing to break down. Uncertainty remains in northern areas around Clearwater and Quesnel, where observations are limited.\nSnowpack depths range from 60 to 100 cm at treeline."
+    "comment": "About 20 to 40 cm of recent low-density snow sits in sheltered areas, while recent strong southerly winds have led to wind-affected surfaces in exposed terrain.\nA weak layer of sugary facets, crusts, or both sits near the bottom of the snowpack. In many areas, this layer is breaking down and slowly stabilizing.\nSnowpack depths range from 60 to 100 cm at treeline."
    },
    "travelAdvisory": {
-    "comment": "Avoid steep, rocky, and wind-affected areas where triggering slabs is more likely.\nSeek out sheltered terrain where new snow hasn't been affected by wind.\nBe mindful that deep instabilities are still present in the snowpack."
+    "comment": "Seek out sheltered terrain where new snow hasn't been affected by wind.\nAvoid steep, rocky, and wind-affected areas where triggering slabs is more likely.\nBe mindful that deep instabilities are still present in the snowpack."
    },
    "weatherForecast": {
-    "comment": "Wednesday Night\nMostly cloudy with 1 to 10 cm of snow. 30 km/h southeast ridgetop wind. Treeline temperature -4 °C.\nThursday\nMix of sun and clouds. 20 km/h south ridgetop wind. Treeline temperature -5 °C.\nFriday\nMostly sunny. 20 km/h south ridgetop wind. Treeline temperature -6 °C.\nSaturday\nMix of sun and clouds. 20 km/h east ridgetop wind. Treeline temperature -5 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Thursday Night\nPartly cloudy with 0 to 2 cm of snow. 20 km/h south ridgetop wind. Treeline temperature -6 °C.\nFriday\nMostly cloudy. 20 km/h south ridgetop wind. Treeline temperature -6 °C.\nSaturday\nMix of sun and clouds. 20 km/h south ridgetop wind. Treeline temperature -5 °C.\nSunday\nPartly cloudy with 1 to 2 cm of snow. 30 km/h south ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -176,7 +176,7 @@
      ],
      "owner": "avalanche-canada",
      "title": "Clearwater-North Okanagan-Quesnel-Shuswap-South Okanagan",
-     "forecast": "https://avalanche.ca/forecasts/abafa270-64c4-43f5-83e2-6ed7c1f4fd03_1a0634e547cd901a0e74908afaf9cf44b13f7f28cead6bd3b2feaac4c76c01df"
+     "forecast": "https://avalanche.ca/forecasts/7e3e9ccd-56ae-4f3b-a099-d07a3acae083_1a0634e547cd901a0e74908afaf9cf44b13f7f28cead6bd3b2feaac4c76c01df"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -191,18 +191,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "On peut observer des plaques de neige soufflée dans certaines zones isolées, et la présence d'une couche fragile enfouie reste préoccupante sur les terrains situés à haute altitude.",
+     "highlights": "Privilégiez les pentes à l'abri du vent, à la limite forestière et en contrebas, pour bénéficier des conditions les plus sûres et d'une glisse optimale.\nLes couches fragiles de base sont plus susceptibles de se déclencher sur des pentes raides où leur épaisseur varie.",
      "avalancheActivity": {
       "comment": "Les observations concernant cette région sont limitées ; aucune avalanche n'a été signalée récemment.\nSi vous partez en excursion, merci de transmettre un compte-rendu de sortie au Mountain Information Network."
      },
      "snowpackStructure": {
-      "comment": "Environ 30 à 40 cm de neige récente de faible densité recouvrent les zones abritées, tandis que les vents forts du sud qui ont soufflé récemment ont formé de la neige érodée par le vent dans les zones dégagées ; les crêtes exposées sont dénudées jusqu’à la roche.\nUne couche fragile composée de facettes granuleuses, de croûtes ou des deux se trouve près de la base du manteau neigeux. Les opérateurs notent que ces couches continuent de se dégrader. Une incertitude subsiste dans les zones nordiques autour de Clearwater et de Quesnel, où les observations sont limitées.\nL'épaisseur du manteau neigeux varie entre 60 et 100 cm à la limite forestière."
+      "comment": "Environ 20 à 40 cm de neige récente de faible densité recouvrent les zones abritées, tandis que les vents forts du sud qui ont soufflé récemment ont donné lieu à des surfaces altérées par le vent sur les terrains exposés.\nUne couche fragile composée de facettes granuleuses, de croûtes ou des deux se trouve près de la base du manteau neigeux. Dans de nombreuses zones, cette couche se désagrège et se stabilise lentement.\nL'épaisseur du manteau neigeux varie entre 60 et 100 cm à la limite forestière."
      },
      "travelAdvisory": {
-      "comment": "Évitez les secteurs raides, rocheux et affectés par le vent où le déclenchement des plaques est plus probable.\nRecherchez un terrain abrité où la neige fraîche n'est pas été affectée par le vent.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux."
+      "comment": "Recherchez un terrain abrité où la neige fraîche n'est pas été affectée par le vent.\nÉvitez les secteurs raides, rocheux et affectés par le vent où le déclenchement des plaques est plus probable.\nRappelez-vous que des instabilités profondes sont toujours présentes dans le manteau neigeux."
      },
      "weatherForecast": {
-      "comment": "Mercredi soir\nCiel principalement couvert avec 1 à 10 cm de neige. Vent de sud-est de 30 km/h au sommet de la crête. Température à la limite forestière : -4 °C.\nJeudi\nTemps partiellement ensoleillé. Vent de sud soufflant à 20 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVendredi\nPrincipalement ensoleillé. Vent de sud soufflant à 20 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nSamedi\nTemps partiellement ensoleillé. Vent d'est de 20 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Jeudi soir\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent du sud de 20 km/h au sommet de la crête. Température à la limite forestière : -6 °C.\nVendredi\nCiel principalement nuageux. Vent du sud de 20 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nSamedi\nAlternance de soleil et de nuages. Vent du sud de 20 km/h au sommet des crêtes. Température à la limite forestière : -5 °C.\nDimanche\nCiel partiellement nuageux avec 1 à 2 cm de neige. Vent de sud soufflant à 30 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-8F87BCF7": "Clearwater",
@@ -213,10 +213,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Une couche fragile profonde pourrait persister près du sol, à la limite forestière et au-dessus. Le risque de déclenchement est faible, mais il convient tout de même de faire preuve de prudence sur les pentes raides, rocheuses ou chargées de neige par le vent."
+       "comment": "Les vents violents de ces derniers temps ont probablement formé des plaques de neige réactives dans les zones sous le vent."
       },
       {
-       "comment": "Le vent du sud, qui a déplacé la neige tombée récemment, a peut-être formé des plaques de neige eoliennes dans les zones sous le vent."
+       "comment": "Une couche fragile profonde pourrait persister près du sol, à la limite forestière et au-dessus. Le risque de déclenchement est faible, mais il convient tout de même de faire preuve de prudence sur les pentes raides, rocheuses ou chargées de neige par le vent."
       }
      ]
     }
