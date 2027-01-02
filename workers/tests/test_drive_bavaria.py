@@ -174,5 +174,88 @@ class Bavaria(unittest.TestCase):
             )
 
 
+DOP_BLOCK = "DE_DOP20_E650_N5260.tif"
+
+
+def dop_metalink(*tiles, sha=hashlib.sha256(BODY).hexdigest()):
+    files = "".join(
+        f'<file name="{t}.tif"><size>{len(BODY)}</size><hash type="sha-256">{sha}</hash>'
+        f"<url>https://download1.bayernwolke.de/a/dop20/data/{t}.tif</url></file>"
+        for t in tiles
+    )
+    return f'<?xml version="1.0"?><metalink xmlns="urn:ietf:params:xml:ns:metalink">{files}</metalink>'
+
+
+class Photos(unittest.TestCase):
+    def setUp(self):
+        self.work = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.work)
+        self.floor, bavaria.MIN_DOP_TILES = bavaria.MIN_DOP_TILES, 1
+        self.addCleanup(setattr, bavaria, "MIN_DOP_TILES", self.floor)
+
+    def test_a_tiles_name_is_its_zone_and_corner(self):
+        # 851 32650_5261 is zone 32, km 650 east and 5261 north, one km a side
+        got = bavaria.dop_tiles([dop_metalink("32650_5261", "dop_readme")])
+        self.assertEqual(
+            [(t["name"], t["box"]) for t in got], [("32650_5261.tif", (650_000, 5_261_000, 651_000, 5_262_000))]
+        )
+
+    def test_a_tile_in_both_districts_is_listed_once(self):
+        # 851 Oberbayern and Schwaben share border tiles, which a block must not fetch twice
+        got = bavaria.dop_tiles([dop_metalink("32650_5261"), dop_metalink("32650_5261", "32651_5261")])
+        self.assertEqual([t["name"] for t in got], ["32650_5261.tif", "32651_5261.tif"])
+
+    def test_a_short_list_stops(self):
+        # 851 a list cut short would leave holes in the Alps nobody sees
+        bavaria.MIN_DOP_TILES = self.floor
+        with self.assertRaises(SystemExit):
+            bavaria.dop_tiles([dop_metalink("32650_5261")])
+
+    def test_blocks_are_10_km_named_by_their_corner(self):
+        # 851 the name gives the south-west corner in km of EPSG:25832
+        self.assertEqual(bavaria.dop_block_box(DOP_BLOCK), (650_000, 5_260_000, 660_000, 5_270_000))
+        names = [n for n, _ in bavaria.dop_block_files()]
+        self.assertEqual(len(names), 93)
+        self.assertIn(DOP_BLOCK, names)
+        self.assertEqual(names, sorted(set(names)))
+        for bad in ("DE_DOP20_E650.tif", "DE_DGM1_E650_N5260.tif", DOP_BLOCK + ".part"):
+            with self.subTest(bad), self.assertRaises(SystemExit):
+                bavaria.dop_block_box(bad)
+
+    def test_a_block_takes_only_its_own_tiles_checked_by_sha256(self):
+        # 851 a tile just past the block's edge belongs to the next block
+        net = Net()
+        lists = [dop_metalink("32650_5260", "32659_5269", "32660_5260", "32649_5265")]
+        dest = bavaria.build_dop_block(DOP_BLOCK, self.work, net, lambda url: lists[0])
+        self.assertEqual(sorted(u.rsplit("/", 1)[1] for u, _ in net.fetched), ["32650_5260.tif", "32659_5269.tif"])
+        self.assertEqual([c[0] for c in net.ran], ["gdalbuildvrt", "gdal_translate"])
+        self.assertIn("-addalpha", net.ran[0])
+        self.assertIn("COMPRESS=JPEG", net.ran[1])
+        self.assertEqual(dest, os.path.join(self.work, DOP_BLOCK))
+        self.assertEqual(os.listdir(self.work), [DOP_BLOCK])
+
+    def test_a_tile_whose_sha256_differs_stops_the_block(self):
+        # 851 a swapped tile would go to Drive as if it were the state's
+        net = Net(body=b"other")
+        with self.assertRaises(RuntimeError):
+            bavaria.build_dop_block(DOP_BLOCK, self.work, net, lambda url: dop_metalink("32650_5260"))
+
+    def test_a_block_without_tiles_stops(self):
+        # 851 an empty block would go to Drive as a photo of nothing
+        with self.assertRaises(SystemExit):
+            bavaria.build_dop_block(DOP_BLOCK, self.work, Net(), lambda url: dop_metalink("32700_5300"))
+
+    def test_the_photos_are_an_aerial_source_beside_the_terrain(self):
+        # 851 the blocks go under the aerial root, on split runners, offered by both workflows
+        src = raw.source_or_die("bavaria-aerial")
+        self.assertEqual((src.kind, src.country, src.path), ("aerial", "Germany", ("DOP20 20 cm",)))
+        self.assertIs(src.build, bavaria.build_dop_block)
+        self.assertTrue(src.label.endswith("grid"))
+        for name in ("lidar-aerial-drive.yml", "lidar-aerial-check.yml"):
+            path = os.path.join(os.path.dirname(__file__), "..", "..", ".github", "workflows", name)
+            with open(path, encoding="utf-8") as f:
+                self.assertIn(f'- "{src.label}"', f.read(), name)
+
+
 if __name__ == "__main__":
     unittest.main()
