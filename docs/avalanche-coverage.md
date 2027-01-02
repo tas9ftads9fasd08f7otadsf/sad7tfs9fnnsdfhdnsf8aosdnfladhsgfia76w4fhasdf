@@ -3,6 +3,7 @@
 Which of the 953 regions in the bulletins (`avalanche/*/regions.geojson.json`, January 2027) our
 Drive sources cover, and what is open for the rest: terrain, summer photos and winter photos.
 Terrain sources beyond this page: `avalanche-lidar.md`, `italy-lidar.md`.
+What lies on Drive today, source by source: `drive-status.md`.
 
 ## How it was measured
 
