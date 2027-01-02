@@ -38,3 +38,5 @@ regions of the lower 48 (`us3dep`).
   `09.meta4` lists the state (22 MB); the ten DE-BY regions touch 9 cells, ~9 100 tiles, 25 GB.
 - Sweden's catalogue answers without a login; `dl1.lantmateriet.se` answers 401 to a file.
 - Finland's `avoin-paikkatieto.maanmittauslaitos.fi` answers 401 without a key.
+
+Aerial and winter photos per region, with what lies on Drive: `avalanche-coverage.md`.
