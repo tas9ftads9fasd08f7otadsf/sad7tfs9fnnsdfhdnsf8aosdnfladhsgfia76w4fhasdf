@@ -1,0 +1,55 @@
+name: Publish · range outlines
+
+# Puts the committed `workers/data/outlines` into `maps.json` and CloudKit, without a build.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "CloudKit environment (the App Store app reads production)"
+        type: choice
+        options: [development, production, both]
+        default: development
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Range outlines into maps.json and CloudKit
+    # the catalog the apps read is master's
+    if: github.ref_name == 'master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: catalog-cloudkit-${{ inputs.environment }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Write the outlines into maps.json
+        run: |
+          set -euo pipefail
+          cp maps.json maps.json.base
+          python3 workers/deploy/catalog.py --migrate maps.json
+
+      - name: Commit maps.json
+        env:
+          MAPS_JSON: maps.json
+          BRANCH: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: workers/deploy/catalog.sh
+
+      # its own step, so a refusal fails the run: catalog.sh only warns
+      - name: Publish to CloudKit
+        env:
+          CLOUDKIT_KEY_ID_DEVELOPMENT: ${{ secrets.CLOUDKIT_KEY_ID_DEVELOPMENT }}
+          CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
+          CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.CLOUDKIT_KEY_ID_PRODUCTION }}
+          CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
+          NAKEDEARTH_CLOUDKIT_KEY_ID_DEVELOPMENT: ${{ secrets.NAKEDEARTH_CLOUDKIT_KEY_ID_DEVELOPMENT }}
+          NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_DEVELOPMENT: ${{ secrets.NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_DEVELOPMENT }}
+          NAKEDEARTH_CLOUDKIT_KEY_ID_PRODUCTION: ${{ secrets.NAKEDEARTH_CLOUDKIT_KEY_ID_PRODUCTION }}
+          NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_PRODUCTION: ${{ secrets.NAKEDEARTH_CLOUDKIT_PRIVATE_KEY_PRODUCTION }}
+          CLOUDKIT_ENV: ${{ inputs.environment }}
+        run: python3 workers/deploy/cloudkit.py maps.json

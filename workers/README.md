@@ -1242,6 +1242,12 @@ aj meno assetu výškového modelu nesú jej hash. Manifest ju dá aplikácii
 (`regions.<pohorie>.outline`), aby pohorie kreslila namiesto kraja len v nej;
 `maps.json` má ďalej len bbox. Skúšobný štvorec (`test_km2`) ostáva obdĺžnikom.
 
+**Zverejnenie okraja** bez buildu: workflow *Publish · range outlines*
+([`publish-outlines.yml`](../.github/workflows/publish-outlines.yml), ručne, len z
+`master`) vloží commitnuté okraje do `maps.json` (`catalog.py --migrate`), commitne ho a
+pošle do CloudKitu, odkiaľ ho číta appka. Predvolene len do `development`; `production`
+sa volí zámerne. Okraj dostane len pohorie, ktoré už v katalógu je (aspoň raz zostavené).
+
 **Hranice a prírodné celky** (`boundaries`) robí ten istý `boundaries.yml` ako
 kraj, ale so schémou pohoria `workers/boundaries/range.yml` (`schema: range`,
 filter `range-filter.txt`, do z14): krajské vrstvy tak, ako sú, k tomu časti
