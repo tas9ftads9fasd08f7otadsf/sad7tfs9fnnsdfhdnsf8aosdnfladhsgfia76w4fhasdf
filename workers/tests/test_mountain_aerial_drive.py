@@ -211,6 +211,17 @@ class AerialOnDrive(unittest.TestCase):
         for key in ("karwendel-west", "karwendel-ost"):
             self.assertEqual(settings["maps"]["mountains"]["ranges"][key]["settings"]["aerial_summer"], "bev_dop")
 
+    def test_bavarias_photos_are_where_the_import_puts_them(self):
+        # 851 the settings entry and the import name one folder, credited to Bavaria's survey
+        with open(os.path.join(REPO, "config", "map-settings.json"), encoding="utf-8") as f:
+            settings = json.load(f)
+        src = settings["sources"]["aerial"]["de_dop20"]
+        sources = worker("drive/sources.py", name="drive_sources")
+        found = next(s for s in sources.SOURCES if s.key == "bavaria-aerial")
+        self.assertEqual(src["drive"], [found.country, *found.path])
+        self.assertEqual((src["season"], src["covers"]), ("summer", ["DE"]))
+        self.assertIn("DOP20", settings["credits"][src["credits"][0]]["work"])
+
     def test_south_tyrols_photos_are_where_the_import_puts_them(self):
         # 781 a folder spelled otherwise would leave the range without photos
         with open(os.path.join(REPO, "config", "map-settings.json"), encoding="utf-8") as f:

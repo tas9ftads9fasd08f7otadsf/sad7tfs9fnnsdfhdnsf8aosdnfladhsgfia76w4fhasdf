@@ -19,7 +19,7 @@ Checked 2 January 2027.
 | Italy | Trentino and South Tyrol → 1 m grid | 13 ✅ | South Tyrol orthophoto 2023, 20 cm | 37 ✅ |
 | France, mountains | IGN LiDAR HD → 1 m grid | 91 ✅ | IGN BD ORTHO 20 cm | 297 ✅ |
 | Norway, mountains | Kartverket DTM1 → 1 m grid | 154 ✅ | — | — |
-| Germany, Bavarian Alps | LDBV DGM1 → 1 m grid | 9 ✅ | — | — |
+| Germany, Bavarian Alps | LDBV DGM1 → 1 m grid | 9 ✅ | LDBV DOP20 20 cm, 10 km blocks | 93 planned, import started |
 | New Zealand, mountains | LINZ LiDAR 1 m DEM | 66 ✅ | — | — |
 | Canada | NRCan HRDEM → 1 m grid | 131 ✅ | — | — |
 | USA, lower 48 | USGS 3DEP 1 m → grid | 234 ✅ | — | — |
@@ -31,7 +31,6 @@ have holes inside their cells.
 
 | Where | Terrain | Aerial photos | What it takes |
 |---|---|---|---|
-| Bavaria | on Drive | DOP20, CC BY 4.0 | open: a source like DGM1 (metalinks `091`, `097`) |
 | New Zealand | on Drive | LINZ imagery, CC BY 4.0 | open: public S3 `nz-imagery` |
 | USA, lower 48 | on Drive | NAIP 60 cm, public domain | open |
 | Svalbard (NO-3003) | NPI DTM 2–5 m, open | NPI photos are CC BY-NC | open: `publicdatasets.data.npolar.no` |

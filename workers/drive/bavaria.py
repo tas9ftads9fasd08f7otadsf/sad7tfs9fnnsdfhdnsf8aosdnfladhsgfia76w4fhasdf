@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Bavaria's 1 m terrain (LDBV DGM1) in 50 km EPSG:3035 cells for `raw.py`."""
+"""Bavaria's 1 m terrain (LDBV DGM1) in 50 km EPSG:3035 cells, and its 20 cm photos (DOP20) in 10 km blocks, for `raw.py`."""
 
 import hashlib
 import http.client
 import importlib.util
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -122,4 +123,111 @@ def build_cell(name, work, net, fetch=read, envelope=grid50.envelope):
     dest = net.warp_cell([vrt], os.path.join(work, name), n, e, GRID_M, SRC_EPSG)
     for path in [*parts, listing, vrt]:
         os.remove(path)
+    return dest
+
+
+# the districts whose photo lists hold the Alps: Oberbayern and Schwaben
+DOP_METALINKS = tuple(f"https://geodaten.bayern.de/odd/a/dop20/meta/metalink/{d}.meta4" for d in ("091", "097"))
+# the two lists held 28 783 tiles in January 2027
+MIN_DOP_TILES = 25_000
+DOP_PREFIX = "DE_DOP20"
+# 1 km tiles of ~70 MB: a 10 km block is ~7 GB of them, a 20 km one would not fit a runner
+DOP_BLOCK_KM = 10
+_DOP_TILE = re.compile(r"^32(\d{3})_(\d{4})\.tif$")
+_DOP_BLOCK = re.compile(rf"^{DOP_PREFIX}_E(\d{{3}})_N(\d{{4}})\.tif$")
+# the 10 km EPSG:25832 blocks (south-west corner in km) within 1 km of a DE-BY region (January 2027)
+DOP_BLOCK_ROWS = {
+    5230: [580, 590, 600],
+    5240: [580, 590, 600, 640, 650],
+    5250: [570, 580, 590, 600, 610, 630, 640, 650, 660, 670, 680],
+    5260: [570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 780, 790, 800],
+    5270: [580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 760, 780, 790, 800],
+    5280: [630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800],
+    5290: [680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800],
+    5300: [740, 750, 760, 770, 780, 790],
+}
+
+
+def dop_block_name(e_km, n_km):
+    return f"{DOP_PREFIX}_E{e_km}_N{n_km}.tif"
+
+
+def dop_block_files():
+    """Every photo block, as `(name, "")` sorted, for `raw.py` to build."""
+    return sorted((dop_block_name(e, n), "") for n, es in DOP_BLOCK_ROWS.items() for e in es)
+
+
+def dop_block_box(name):
+    """A block's `(west, south, east, north)` in EPSG:25832 metres."""
+    m = _DOP_BLOCK.match(name)
+    if not m:
+        raise SystemExit(f"::error::{name} is no Bavarian photo block.")
+    e, n = (int(v) * 1000 for v in m.groups())
+    return (e, n, e + DOP_BLOCK_KM * 1000, n + DOP_BLOCK_KM * 1000)
+
+
+def dop_tiles(texts):
+    """`[{name, url, size, sha256, box}]` of the photo lists; `32700_5327` is zone 32, km 700 east, 5327 north."""
+    out = {}
+    for text in texts:
+        for f in ET.fromstring(text).iterfind("m:file", _NS):
+            name = f.get("name", "")
+            m = _DOP_TILE.match(name)
+            url = f.findtext("m:url", "", _NS)
+            if not (m and url):
+                continue
+            x, y = (int(v) * TILE_M for v in m.groups())
+            out[name] = {
+                "name": name,
+                "url": url,
+                "size": int(f.findtext("m:size", "0", _NS)),
+                "sha256": f.findtext("m:hash[@type='sha-256']", "", _NS),
+                "box": (x, y, x + TILE_M, y + TILE_M),
+            }
+    if len(out) < MIN_DOP_TILES:
+        raise SystemExit(
+            f"::error::Bavaria's photo lists hold {len(out)} DOP20 tiles, at least {MIN_DOP_TILES} expected."
+        )
+    return sorted(out.values(), key=lambda t: t["name"])
+
+
+def inside(tile, box):
+    x0, y0, x1, y1 = tile
+    return x0 >= box[0] and y0 >= box[1] and x1 <= box[2] and y1 <= box[3]
+
+
+def build_dop_block(name, work, net, fetch=read):
+    """One 10 km block of 20 cm photos, each tile checked by sha256, masked where none lies, as a JPEG COG."""
+    box = dop_block_box(name)
+    todo = [t for t in dop_tiles([fetch(u) for u in DOP_METALINKS]) if inside(t["box"], box)]
+    if not todo:
+        raise SystemExit(f"::error::Block {name} has no DOP20 tile, though the block list says it does.")
+    net.log(f"{name}: {len(todo)} tiles of 1 km, {sum(t['size'] for t in todo) / 1e9:.1f} GB")
+    sub = os.path.join(work, name[: -len(".tif")])
+    os.makedirs(sub, exist_ok=True)
+
+    def get(tile):
+        path = os.path.join(sub, tile["name"])
+        net.fetch(tile["url"], path, tile["size"])
+        if tile["sha256"] and sha256_of(path) != tile["sha256"]:
+            os.remove(path)
+            raise RuntimeError(f"{tile['name']}: its sha256 is not the metalink's")
+        return path
+
+    with ThreadPoolExecutor(JOBS) as pool:
+        parts = list(pool.map(get, todo))
+    inputs, vrt, dest = (os.path.join(work, name + ext) for ext in (".txt", ".vrt", ""))
+    with open(inputs, "w", encoding="utf-8") as f:
+        f.write("".join(p + "\n" for p in parts))
+    # the border with Tyrol leaves tiles out, which the mask keeps transparent
+    net.run(["gdalbuildvrt", "-q", "-addalpha", "-a_srs", f"EPSG:{SRC_EPSG}", "-input_file_list", inputs, vrt])
+    net.run(
+        [
+            "gdal_translate", "-q", "-of", "COG", "-co", "COMPRESS=JPEG", "-co", "QUALITY=85",
+            "-co", "BIGTIFF=YES", "-co", "NUM_THREADS=ALL_CPUS", vrt, dest,
+        ]
+    )  # fmt: skip
+    for path in [inputs, vrt, *parts]:
+        os.remove(path)
+    os.rmdir(sub)
     return dest

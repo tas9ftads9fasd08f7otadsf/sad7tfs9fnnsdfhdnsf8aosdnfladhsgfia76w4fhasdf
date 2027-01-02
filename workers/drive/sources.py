@@ -307,6 +307,18 @@ SOURCES = (
         build=bavaria.build_cell,
     ),
     Source(
+        "bavaria-aerial",
+        "Germany, Bavarian Alps · LDBV DOP20 → 20 cm grid",
+        "Germany",
+        ("DOP20 20 cm",),
+        bavaria.dop_block_files,
+        3_000_000_000,
+        120_000_000_000,
+        "LDBV DOP20 RGB 20 cm of Bavaria, 10 km blocks, EPSG:25832, CC BY 4.0 (© Bayerische Vermessungsverwaltung)",
+        build=bavaria.build_dop_block,
+        kind="aerial",
+    ),
+    Source(
         "new-zealand",
         "New Zealand mountains · LINZ LiDAR 1 m DEM",
         "New Zealand",
