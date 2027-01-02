@@ -362,12 +362,11 @@ class Manifest(unittest.TestCase):
     def test_the_app_gets_the_outline(self):
         site = self.site("terrain", keys=("vysoke-tatry-zapad", "lomnicky-stit-demo"))
         # 665 a micro-region's range; a key without an outline file keeps its box
-        # 679 under its dashed key
+        # 679 under its dashed key; 850 only the demo has no file
         with env(REGION_KEY="vysoke-tatry-zapad", AREA_BBOX="19.95,49.12,20.18,49.23"):
             reg = manifest.manifest(site)["regions"]["vysoke-tatry-zapad"]
         self.assertEqual(len(reg["outline"]), 1, "one polygon")
         self.assertGreater(len(reg["outline"][0][0]), 100)
-        # 850 the demo is the one range left without an outline file
         with env(REGION_KEY="lomnicky-stit-demo", AREA_BBOX="20.2061,49.1908,20.2201,49.1998"):
             self.assertNotIn("outline", manifest.manifest(site)["regions"]["lomnicky-stit-demo"])
 
