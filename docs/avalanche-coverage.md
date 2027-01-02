@@ -116,6 +116,15 @@ sources. *Reached* is whether this container got an answer from the server.
 | Georgia | NAPR DTM listed, no download found | NAPR orthophoto tiles (`ORTHO_GEORGIA_4`), open by law on the National Geoportal | open by law | — | photos as tiles; ask NAPR for files |
 | Andorra | nothing found | nothing found | — | — | ask the Govern |
 
+From a GitHub runner (`Probe · LiDAR and aerial sources from CI`, 2 January 2027) answered what this
+container could not: Valle d'Aosta's orthophoto download, Piemonte's geoportal, CNIG's download
+centre and ICGC's download viewer. Still no answer from a runner either: Navarra's file server,
+`datacloud.icgc.cat`, Eagle.fvg and IRDAT (no connection), ARSO and e-Prostor (403), GUGiK's
+orthophoto index (no connection), Andorra (503); ANCPI's geoportal is being rebuilt. Those want a
+machine in the country, or the owner's help. Svalbard's terrain is an open directory reached from
+here: `publicdatasets.data.npolar.no/kartdata/S0_Terrengmodell/` (regional 2–5 m models in
+`Delmodell/`, 20 and 50 m mosaics in `Mosaikk/`).
+
 No winter orthophoto turned up in Italy, Norway, Sweden, Poland, Bavaria or the other Austrian
 states; the searches found summer and spring flights only.
 

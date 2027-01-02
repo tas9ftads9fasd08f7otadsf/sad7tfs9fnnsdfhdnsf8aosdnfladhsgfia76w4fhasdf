@@ -1,0 +1,64 @@
+name: Probe · LiDAR and aerial sources from CI
+
+# Asks, from a GitHub runner, the servers a cloud session is refused by, and lists the answers.
+# A run on its own pull request probes the European sources of docs/avalanche-coverage.md.
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/probe-sources.yml"
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Addresses to fetch, separated by spaces (empty: the European sources)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Ask the sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Ask each address
+        env:
+          URLS: ${{ inputs.urls }}
+        # an address that fails must not end the step before the others are asked
+        shell: bash --noprofile --norc -u {0}
+        run: |
+          mkdir -p probe
+          urls="${URLS:-}"
+          if [ -z "$urls" ]; then
+            urls="https://filescartografia.navarra.es/3_ORTOFOTOGRAFIA/
+              https://datacloud.icgc.cat/
+              https://visors.icgc.cat/appdownloads/
+              https://gis.arso.gov.si/lidar/dmr1/
+              https://ipi.eprostor.gov.si/jgp/
+              https://geoportale.regione.vda.it/download/ortofoto/
+              https://eagle.fvg.it/
+              https://irdat.regione.fvg.it/
+              https://www.geoportale.piemonte.it/
+              https://centrodedescargas.cnig.es/CentroDescargas/
+              https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze?SERVICE=WFS&REQUEST=GetCapabilities
+              https://geodata.npolar.no/
+              https://atlas.lmi.is/
+              https://geoportal.ancpi.ro/
+              https://www.ideandorra.ad/
+              https://maps.gov.ge/"
+          fi
+          n=0
+          for url in $urls; do
+            n=$((n + 1))
+            line=$(curl -sS -L -m 60 -A "riki-maps-probe/1" -o "probe/$n.body" \
+              -w '%{http_code} %{content_type} %{size_download}' "$url" 2>&1 | tail -1)
+            title=$(grep -oiE '<title>[^<]{0,80}' "probe/$n.body" 2>/dev/null | head -1 | sed 's/<title>//I')
+            echo "$url → $line ${title:+· $title}" | tee -a probe/index.txt
+          done
+          {
+            echo "## What the runner got"
+            echo
+            sed 's/^/- /' probe/index.txt
+          } >> "$GITHUB_STEP_SUMMARY"
