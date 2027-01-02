@@ -32,6 +32,7 @@ newzealand = load("drive_newzealand", "newzealand.py")
 canada = load("drive_canada", "canada.py")
 usa = load("drive_usa", "usa.py")
 slovakia = load("drive_slovakia", "slovakia.py")
+svalbard = load("drive_svalbard", "svalbard.py")
 
 
 @dataclass(frozen=True)
@@ -294,6 +295,17 @@ SOURCES = (
         650_000_000_000,
         "Kartverket DTM1 (NHM) 1 m, EPSG:3035, CC BY 4.0 (© Kartverket)",
         build=norway.build_cell,
+    ),
+    Source(
+        "svalbard",
+        "Norway, Svalbard · NPI terrain models 2–5 m",
+        "Norway",
+        ("Svalbard DTM 2-5 m",),
+        svalbard.files,
+        1_500_000_000,
+        12_000_000_000,
+        "Norwegian Polar Institute's regional terrain models of Svalbard, 2–5 m, ZIPs as published, "
+        "EPSG:25833 and 25835, CC BY 4.0 (© Norsk Polarinstitutt)",
     ),
     Source(
         "bavaria-grid",
