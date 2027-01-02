@@ -1797,6 +1797,8 @@ LiDAR ide do koreňa `1ijMMNA52eyZlNzbYgDyntKF3f2ReQama` (prepíše ho premenná
 [`1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam`](https://drive.google.com/drive/folders/1a0Fu91kQDyuku0RJXz1mu6ucM_-QGwam)
 (prepíše ho `AERIAL_DRIVE_ROOT`); súbory idú do `<koreň>/<krajina>/<produkt>/`.
 
+Čo už na Drive je a čo chýba, krajina po krajine: `docs/drive-status.md`.
+
 | `source` | čo | kam | za beh |
 |---|---|---|---|
 | Austria · BEV ALS DTM 1 m | 55 dlaždíc, EPSG:3035, CC BY 4.0, 264 GB | vlastný priečinok, `…/20250915/` (už v ňom sú) | ≤ 12 GB, aspoň 1 súbor |
