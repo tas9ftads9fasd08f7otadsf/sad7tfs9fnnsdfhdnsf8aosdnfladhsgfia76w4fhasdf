@@ -96,6 +96,20 @@ class Outline(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(outline.spilled([region], ["X-1"], bbox), want)
 
+    @needs("shapely")
+    def test_an_osm_area_gives_up_another_ranges_microregion(self):
+        # 850 slovenský raj's osm range reached into nízke tatry's micro-region
+        area, taken = self.square(20.0, 49.1, 20.2, 49.2), self.square(20.0, 49.1, 20.1, 49.2)
+        mountains = {"a": {"area": "a", "outline": [1]}, "b": {"area": "b", "eaws": "SK-01"}}
+        areas = {"a": {"bbox": [19.9, 49.0, 20.3, 49.3]}}
+        with (
+            mock.patch.object(outline, "read", return_value=self.eaws(("SK-01", taken))),
+            mock.patch.object(outline, "fetch", return_value=area),
+        ):
+            got = outline.shaped("a", mountains, areas, None)
+        xs = [x for x, _ in got["features"][0]["geometry"]["coordinates"][0]]
+        self.assertEqual((min(xs), max(xs)), (20.1, 20.2))
+
     def test_the_eaws_id_is_written_as_such(self):
         # 665 the file names its micro-region, not OSM relations; 679 as one `eaws` id
         got = outline.outline([self.square(19.95, 49.1, 20.3, 49.3)], [19.9, 49.09, 20.32, 49.32], [], eaws="SK-01")
@@ -322,6 +336,21 @@ class Microregions(unittest.TestCase):
         credit = worker("lib/map_settings.py").credits()["eaws"]
         self.assertEqual((credit["license"], credit["license_url"]), (source["license"], source["license_url"]))
         self.assertIn(source["fetched"], credit["work"])
+
+    def test_no_outline_runs_along_its_box(self):
+        # 850 the bug: a range without a micro-region had rectangle borders
+        for key, entry in self.ranges.items():
+            if key.endswith("-demo"):
+                continue
+            w, s, e, n = self.areas[entry["area"]]["bbox"]
+            geom = self.outline(key)["geometry"]
+            polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+            with self.subTest(key):
+                for ring in (r for poly in polys for r in poly):
+                    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+                        flat = any(abs(x1 - v) < 2e-6 and abs(x2 - v) < 2e-6 for v in (w, e))
+                        flat = flat or any(abs(y1 - v) < 2e-6 and abs(y2 - v) < 2e-6 for v in (s, n))
+                        self.assertFalse(flat, f"an edge on its box at {x1},{y1}")
 
     def test_every_outline_lies_in_its_box(self):
         # 665 the boxes grew to hold the micro-regions, so the download covers what is drawn
