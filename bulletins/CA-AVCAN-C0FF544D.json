@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T19:48:03Z",
+ "generatedAt": "2027-01-02T01:12:34Z",
  "region": "CA-AVCAN-C0FF544D",
  "languages": [
   "en",
@@ -45,11 +45,11 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-11034a01-c366-4652-9237-dfe572981d12-b2a14eb4",
-   "publicationTime": "2026-12-31T23:00:00Z",
+   "bulletinID": "avcan-cb62a490-11b7-463f-84b4-37c90937c850-b2a14eb4",
+   "publicationTime": "2027-01-01T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T23:00:00Z",
-    "endTime": "2027-01-01T23:00:00Z"
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T23:00:00Z"
    },
    "unscheduled": false,
    "highlights": "Observations of natural and human-triggered avalanches have slowed, but weak facets still linger at the base of the snowpack.\nLow-angle, supported slopes with few thin spots are good, conservative choices when dealing with a deep, basal weakness.",
@@ -74,38 +74,6 @@
     }
    ],
    "avalancheProblems": [
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW",
-      "W",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 2,
-     "comment": "Moderate winds, both Northerly and Southerly, and warm temps have formed slabs in open Treeline and Alpine terrain. Watch for these dense deposits of snow on lee features. Human triggering is possible.",
-     "customData": {
-      "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "possible",
-       "size": {
-        "min": "1.0",
-        "max": "2.5"
-       },
-       "elevations": [
-        "alp",
-        "tln"
-       ]
-      }
-     }
-    },
     {
      "problemType": "persistent_weak_layers",
      "aspects": [
@@ -139,6 +107,38 @@
      }
     },
     {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Moderate winds, both Northerly and Southerly, and warm temps have formed slabs in open Treeline and Alpine terrain. Watch for these dense deposits of snow on lee features. Human triggering is possible.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible_unlikely",
+       "size": {
+        "min": "1.0",
+        "max": "2.0"
+       },
+       "elevations": [
+        "alp",
+        "tln"
+       ]
+      }
+     }
+    },
+    {
      "problemType": "persistent_weak_layers",
      "aspects": [
       "N",
@@ -155,10 +155,10 @@
      "customData": {
       "AVCAN": {
        "name": "Persistent Slab",
-       "likelihood": "possible",
+       "likelihood": "possible_unlikely",
        "size": {
-        "min": "2.0",
-        "max": "3.5"
+        "min": "1.5",
+        "max": "3.0"
        },
        "elevations": [
         "btl",
@@ -170,16 +170,16 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Wednesday we observed several natural dry loose and storm slab avalanches in the steep, wind loaded terrain east of Rogers Pass off Mt Macdonald.\nOn Monday a sz 3 off Grizzly Mtn was likely triggered by solar input. Wind loading triggered a sz 2.5 windslab in the Bruins Ridge vicinity."
+    "comment": "Neighbours are reporting sluffing in steep terrain and riders triggering small soft wind slabs.\nWednesday we observed several natural dry loose and storm slab avalanches in the steep, wind loaded terrain east of Rogers Pass off Mt Macdonald.\nOn Monday a sz 3 off Grizzly Mtn was likely triggered by solar input. Wind loading triggered a sz 2.5 windslab in the Bruins Ridge vicinity."
    },
    "snowpackStructure": {
-    "comment": "Moderate winds, which have been shifting from S'ly to N'ly and back, have redistributed the low density surface snow into a wind slab in lee features at Treeline and above.\nThe Dec 6th surface hoar (up to 10mm) is now down 100-150cm.\nThe mid-pack is well settled, but a combo of weak facets & surface hoar at the snowpack's base remain reactive. Large avalanches have been failing in this layer."
+    "comment": "Soft slabs have been deposited by southerly and northerly moderate winds in exposed treeline and alpine terrain.\nThe Dec 6th surface hoar (up to 10mm) is now down 100-150cm.\nThe mid-pack is well settled, but a combo of weak facets & surface hoar at the snowpack's base remain reactive. Large avalanches have been failing in this layer."
    },
    "travelAdvisory": {
-    "comment": "Look for signs of instability: whumphing, hollow sounds, shooting cracks, and recent avalanches.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nAvoid shallow, rocky areas where the snowpack transitions from thick to thin."
+    "comment": "Look for signs of instability: whumphing, hollow sounds, shooting cracks, and recent avalanches.\nAvoid shallow, rocky areas where the snowpack transitions from thick to thin.\nWatch for newly formed and reactive wind slabs as you transition into wind-affected terrain."
    },
    "weatherForecast": {
-    "comment": "High pressure ushers in clear and cool through the weekend.\nTonight: Cloudy. Alp low -10°C. Light ridge wind gusting to 20km/h. FZL at valley bottom.\nFri: Mix of sun/cloud. Alp high -9°C. Ridge wind S 10-20km/h. FZL 700m\nSat: Mix of sun/cloud. Alp high -8°C. Ridge wind light. FZL 900m\nSun: Mix of sun/cloud. High -10°C. Ridge wind light to 15 km/h. FZL 600m\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "A weak ridge of high pressure bring a mix of sun and cloud and isolated flurries\nTonight: Cloudy. Alp low -10°C. Ridge wind east 10 km/h. FZL at valley bottom.\nSat: Mix of sun/cloud w/flurries. Alp high -8°C. Ridge wind light to 20 km/h. FZL 900m\nSun: Mix of sun/cloud w/flurries. High -10°C. Ridge wind south 10 to 25 km/h. FZL 600m\nMon: Mix of sun/cloud w/flurries. Alp high -9°C. Ridge wind S 10-25km/h. FZL 600m\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -194,7 +194,7 @@
      ],
      "owner": "parks-glacier",
      "title": "Glacier",
-     "forecast": "https://avalanche.ca/forecasts/11034a01-c366-4652-9237-dfe572981d12_b2a14eb464567902bcdf5b0cf1efe870416fee4de1d80d5b1f6d9cbc1b3bd73a"
+     "forecast": "https://avalanche.ca/forecasts/cb62a490-11b7-463f-84b4-37c90937c850_b2a14eb464567902bcdf5b0cf1efe870416fee4de1d80d5b1f6d9cbc1b3bd73a"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -210,26 +210,26 @@
     "fr": {
      "highlights": "Les observations d'avalanches naturelles et déclenchées par l'homme se sont espacées, mais des facettes fragiles persistent à la base du manteau neigeux.\nLes pentes à faible pente, bien soutenues et présentant peu de zones fragiles, constituent un choix prudent et sûr face à une faiblesse basale profonde.",
      "avalancheActivity": {
-      "comment": "Mercredi, nous avons observé plusieurs avalanches naturelles de neige sèche et meuble ainsi que des avalanches de plaque de tempête sur les pentes raides et chargées par le vent à l'est du col Rogers, près du mont Macdonald.\nLundi, une avalanche de taille 3 au pied du mont Grizzly a probablement été déclenchée par le rayonnement solaire. Le vent a provoqué une avalanche de plaque de vent de taille 2,5 dans les environs de Bruins Ridge."
+      "comment": "Des riverains signalent des glissements de neige sur des terrains escarpés, et des skieurs déclenchent de petites plaques de neige meuble formées par le vent.\nMercredi, nous avons observé plusieurs avalanches naturelles de neige sèche et meuble ainsi que des avalanches de plaques de neige de tempête sur les pentes raides et chargées par le vent à l'est du col Rogers, au pied du mont Macdonald.\nLundi, une avalanche de taille 3 au pied du mont Grizzly a probablement été déclenchée par le rayonnement solaire. L’accumulation de neige due au vent a provoqué une avalanche de plaque de vent de taille 2,5 dans les environs de Bruins Ridge."
      },
      "snowpackStructure": {
-      "comment": "Des vents modérés, qui ont alterné entre le sud et le nord, ont redistribué la neige de surface à faible densité pour former une plaque de vent dans les zones sous le vent à la limite forestière et au-dessus.\nLe givre de surface du 6 décembre (jusqu’à 10 mm) s’est désormais enfoncé de 100 à 150 cm.\nLa partie médiane du manteau neigeux est bien tassée, mais une combinaison de facettes fragiles et de givre de surface à la base du manteau reste réactive. De grandes avalanches se sont déclenchées dans cette couche."
+      "comment": "Des plaques molles se sont formées sous l'effet de vents modérés de sud et de nord dans les zones exposées à la limite forestière et en altitude.\nLe givre de surface du 6 décembre (jusqu’à 10 mm) se trouve désormais à une profondeur de 100 à 150 cm.\nLa partie centrale du manteau neigeux est bien tassée, mais une combinaison de facettes fragiles et de givre de surface à la base du manteau reste instable. De grandes avalanches se sont déclenchées dans cette couche."
      },
      "travelAdvisory": {
-      "comment": "Recherchez des signes d'instabilité: whoumfs, bruits sourds, fissures qui se propagent dans la neige et avalanches récentes.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nÉvitez les secteurs peu enneigés avec des affleurements rocheux où le manteau neigeux progresse d'épais à mince."
+      "comment": "Recherchez des signes d'instabilité: whoumfs, bruits sourds, fissures qui se propagent dans la neige et avalanches récentes.\nÉvitez les secteurs peu enneigés avec des affleurements rocheux où le manteau neigeux progresse d'épais à mince.\nMéfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent."
      },
      "weatherForecast": {
-      "comment": "Un anticyclone apporte un temps clair et frais tout au long du week-end.\nCe soir: Ciel nuageux. Température minimale dans les Alpes : -10 °C. Vent léger de crête avec des rafales pouvant atteindre 20 km/h. Limite des nuages au fond de la vallée.\nVendredi : Alternance de soleil et de nuages. Température maximale en altitude : -9 °C. Vent de crête du sud de 10 à 20 km/h. Limite des nuages à 700 m\nSamedi : Temps partiellement ensoleillé. Température maximale en altitude : -8 °C. Vent de crête léger. Limite des nuages à 900 m\nDimanche : Alternance de soleil et de nuages. Température maximale de -10 °C. Vent de crête léger à 15 km/h. Limite des conditions de vol (FZL) à 600 m\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Une faible crête anticyclonique apportera un temps partiellement ensoleillé avec des nuages et des averses de neige isolées\nCette nuit: Ciel couvert. Température minimale dans les Alpes : -10 °C. Vent d'est de 10 km/h lié à la crête anticyclonique. Limite des nuages au fond de la vallée.\nSamedi : Alternance de soleil et de nuages avec des averses de neige. Température maximale dans les Alpes : -8 °C. Vent de crête faible à 20 km/h. Limite des nuages à 900 m\nDimanche : alternance de soleil et de nuages avec des averses de neige. Température maximale de -10 °C. Vent de crête du sud de 10 à 25 km/h. Limite des nuages à 600 m\nLun : Temps partiellement ensoleillé avec des averses de neige. Température maximale en altitude : -9 °C. Vent de crête du sud de 10 à 25 km/h. Limite des nuages à 600 m\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-C0FF544D": "Glacier"
      },
      "avalancheProblems": [
       {
-       "comment": "Des vents modérés, tant du nord que du sud, associés à des températures douces, ont formé des plaques de neige dans les zones ouvertes situées à la limite forestière et en altitude. Soyez vigilants face à ces dépôts de neige denses sur les reliefs sous le vent. Un déclenchement par l'homme est possible."
+       "comment": "Les facettes sucrées situées à la base du manteau neigeux ont constitué le plan de rupture des grandes avalanches survenues au cours des dernières semaines. Ces facettes peuvent être déclenchées par l'action humaine dans les zones rocheuses où la couche de neige est mince, ou par des charges importantes (corniches, petites avalanches de surface, etc.)."
       },
       {
-       "comment": "Les facettes sucrées situées à la base du manteau neigeux ont constitué le plan de rupture des grandes avalanches survenues au cours des dernières semaines. Ces facettes peuvent être déclenchées par l'homme dans les zones rocheuses où la couche de neige est mince, ou par des charges importantes (corniches, petites avalanches de surface, etc.)."
+       "comment": "Des vents modérés, tant du nord que du sud, associés à des températures douces, ont formé des plaques de neige dans les zones ouvertes situées à la limite forestière et en altitude. Soyez vigilants face à ces dépôts de neige denses sur les reliefs sous le vent. Un déclenchement par l'homme est possible."
       },
       {
        "comment": "Une couche de neige de 100 à 150 cm repose sur une couche fragile de givre de surface. Cette couche gagne en résistance, mais peut encore se déclencher sous l'effet d'une pression humaine sur des pentes ouvertes et convexes."

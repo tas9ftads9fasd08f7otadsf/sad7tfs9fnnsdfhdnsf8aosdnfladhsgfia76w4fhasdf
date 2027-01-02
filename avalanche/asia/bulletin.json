@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T19:48:03Z",
+ "generatedAt": "2027-01-02T01:12:34Z",
  "continent": "asia",
  "languages": [
   "en"
@@ -61,12 +61,12 @@
  "duplicates": [],
  "bulletins": [
   {
-   "bulletinID": "8a7f4c0d-2380-569b-b476-da0ec8db82d9",
+   "bulletinID": "2e1a55f6-23e6-5b3f-ae2f-4dce3859b23d",
    "lang": "en",
-   "publicationTime": "2026-12-30T21:46:39Z",
+   "publicationTime": "2027-01-01T20:52:40Z",
    "validTime": {
-    "startTime": "2026-12-30T21:46:39Z",
-    "endTime": "2027-01-01T20:00:00Z"
+    "startTime": "2027-01-01T20:52:40Z",
+    "endTime": "2027-01-03T16:00:00Z"
    },
    "unscheduled": false,
    "regions": [
@@ -119,7 +119,7 @@
      "snowpackStability": "poor",
      "frequency": "many",
      "avalancheSize": 2,
-     "comment": "Up to 20cm of snow could fall and with cold temperatures plus light to moderate N winds up high (but who really knows, wind forecasts around here are quite untrustworthy!) could produce a danger of small storm slabs, mostly size 1, but size 2 possible. On S faces where there was a sun crust, these could move quickly and far, so be aware of the terrain below you and have an exit strategy.",
+     "comment": "Up to 30cm of snow with cold temperatures plus light to moderate N winds on December 31st up high was reported\nThese conditions could produce a danger of small storm slabs, mostly size 1, but size 2 possible.\nOn S faces where there was a sun crust, these could move quickly and far, so be aware of the terrain below you and have an exit strategy.",
      "customData": {
       "avalancheGeorgia": {
        "bands": [
@@ -129,7 +129,7 @@
        "priority": 0,
        "problemType": "stormSlab",
        "confidence": "high",
-       "trend": "deteriorating"
+       "trend": "improving"
       }
      }
     },
@@ -162,24 +162,57 @@
        "trend": "deteriorating"
       }
      }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "2000"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "poor",
+     "frequency": "some",
+     "avalancheSize": 1,
+     "comment": "As fresh dry snow is rather uncohesive, it can produce loose dry avalanches under a load of a single rider on steep slopes.\nEspecially so on SE, S and SW slopes where crust has recently formed",
+     "customData": {
+      "avalancheGeorgia": {
+       "bands": [
+        "highAlpine",
+        "alpine"
+       ],
+       "priority": 2,
+       "problemType": "looseDry",
+       "confidence": "moderate",
+       "trend": "improving"
+      }
+     }
     }
    ],
    "avalancheActivity": {
-    "comment": "A moderate snowfall event over Thursday 31st - bringing up to 20cm of new snow with N winds - brings the potential for some storm slab danger, but only small sizes expected. A weakness is developing near ground in certain places. Test and dig before you drop.\n\nWe encourage you to use our new feature and submit observations - more information we have, the more precise our forecast will be!"
+    "comment": "Recent snowfall of December 31st and January 01st turned out to be more fruitful than it was predicted bringing up to 30 cm of fresh dry snow in the high alpine. Storm slab and loose dry danger remains but will now be improving as new snow will begin to settle down.\nA weakness is developing near ground in certain places - test and dig before you drop.\n\nSkies will finally clear providing good visibility - we again encourage you to use our new feature and submit observations - more information we have, the more precise our forecast will be!"
    },
    "snowpackStructure": {
-    "comment": "Snowpack depth ranges from 50 cm in the Alpine to around 180 cm in places in the High alpine, with much less in the Sub Alpine.\nMost of the snowpack is quite uniform (with hardness ranging from 4F to P with hardness gradually changing between layers)\nRecent snowpits in the high alpine indicate that near the bottom of the snowpack are a couple of weak facet layers - failing on some snow tests. With a thin snowpack, these are likely to be weakening further."
+    "comment": "Snowpack depth ranges from 50 cm in the Alpine to around 180 cm in places in the High alpine, with much less in the Sub Alpine.\nMost of the snowpack is quite uniform (with hardness ranging from 4F to P with hardness gradually changing between layers)\nRecent snowpits in the high alpine indicate that near the bottom of the snowpack are a couple of weak facet layers - failing on some snow tests. With a thin snowpack, these are likely to be weakening further.\nPatches of surface hoar were spotted around Sadzele top before the current snowfall."
    },
    "travelAdvisory": {
-    "comment": "Low visibility. Very cold temperatures.\nRocks under a thin layer of new snow."
+    "comment": "Watch out for rocks - total snowpack depth is still not enough to cover them securely.\nHowever fresh loose and unsupportive snow hides the rocks quite well.\nLots of glide full profile slides over rocky surfaces were spotted recently - their potential remains high in the early season."
    },
    "weatherForecast": {
-    "comment": "Light snow over Thursday, up to 20m accumulation at higher elevations possible. Light to moderate N winds. Snow showers on Friday with winds switching to the S, still light to moderate. Freezing level 1150 on Thursday lowering to 300 Friday evening. Brrrr!"
+    "comment": "Air temps at the resort level (2000 m.) will gradually rise through Sunday but will stay below 0C.\nClear on Saturday with some clouds on Sunday.\nLight S/W winds throughout the forecast period.\nNo precipitation is forecasted."
    },
    "customData": {
     "avalancheGeorgia": {
      "expired": false,
-     "forecastId": 244
+     "forecastId": 245
     },
     "RIKI": {
      "sourceID": "ge-avalanche-georgia"
@@ -193,14 +226,14 @@
    }
   },
   {
-   "bulletinID": "jan-11862",
-   "publicationTime": "2026-12-30T22:00:00Z",
+   "bulletinID": "jan-11927",
+   "publicationTime": "2027-01-01T22:00:00Z",
    "validTime": {
-    "startTime": "2026-12-30T22:00:00Z",
-    "endTime": "2026-12-31T13:00:00Z"
+    "startTime": "2027-01-01T22:00:00Z",
+    "endTime": "2027-01-02T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2026/12/31 07:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11862?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/02 07:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11927?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-CENTRAL-HOKKAIDO",
@@ -209,19 +242,64 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "high",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
     }
    ],
    "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "avalancheSize": 3,
+     "comment": "Abundant available snow for transport, combined with persistent winds at all elevations, will promote wind slab formation.",
+     "customData": {
+      "JAN": {
+       "name": "Wind slab",
+       "likelihood": "certain",
+       "size": [
+        1.0,
+        3.0
+       ],
+       "sectors": {
+        "alpine": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
+        },
+        "treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
+        },
+        "below_treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
+        }
+       }
+      }
+     }
+    },
     {
      "problemType": "new_snow",
      "aspects": [
@@ -235,14 +313,14 @@
       "NW"
      ],
      "avalancheSize": 2,
-     "comment": "More likely to trigger on convex, unsupported terrain.",
+     "comment": "In wind-sheltered areas, heavy precipitation is likely to form storm slabs that may be reactive to human triggering.",
      "customData": {
       "JAN": {
        "name": "Storm slab",
-       "likelihood": "likely",
+       "likelihood": "very_likely",
        "size": [
         1.0,
-        2.0
+        2.5
        ],
        "sectors": {
         "alpine": {
@@ -251,70 +329,27 @@
          "E": "b",
          "SE": "b",
          "S": "b",
+         "SW": "b"
+        },
+        "treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
          "SW": "b",
          "W": "b",
          "NW": "b"
         },
-        "treeline": {
-         "N": "a",
-         "NE": "a",
-         "E": "a",
-         "SE": "a",
-         "S": "a",
-         "SW": "a",
-         "W": "a",
-         "NW": "a"
-        },
         "below_treeline": {
          "N": "a",
          "NE": "a",
          "E": "a",
          "SE": "a",
          "S": "a",
-         "SW": "a",
-         "W": "a",
-         "NW": "a"
-        }
-       }
-      }
-     }
-    },
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE"
-     ],
-     "avalancheSize": 2,
-     "comment": "Wind-exposed, open glades at treeline and below treeline are of greater concern at these elevations.",
-     "customData": {
-      "JAN": {
-       "name": "Wind slab",
-       "likelihood": "possible",
-       "size": [
-        1.0,
-        2.5
-       ],
-       "sectors": {
-        "alpine": {
-         "N": "a",
-         "NE": "a",
-         "E": "a",
-         "SE": "a"
-        },
-        "treeline": {
-         "N": "a",
-         "NE": "a",
-         "E": "a",
-         "SE": "a"
-        },
-        "below_treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b"
+         "SW": "b",
+         "W": "b",
+         "NW": "b"
         }
        }
       }
@@ -333,11 +368,11 @@
       "NW"
      ],
      "avalancheSize": 1,
-     "comment": "Unlikely to produce avalanches larger than Size 1, but use caution above terrain traps.",
+     "comment": "This problem will be found on steep terrain",
      "customData": {
       "JAN": {
        "name": "Dry loose snow",
-       "likelihood": "possible",
+       "likelihood": "likely",
        "size": [
         1.0,
         1.0
@@ -348,68 +383,24 @@
          "NE": "b",
          "E": "b",
          "SE": "b",
-         "S": "b",
-         "SW": "b",
-         "W": "b",
-         "NW": "b"
+         "S": "b"
         },
         "treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
-         "W": "b",
-         "NW": "b"
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
         },
         "below_treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
-         "W": "b",
-         "NW": "b"
-        }
-       }
-      }
-     }
-    },
-    {
-     "problemType": "gliding_snow",
-     "aspects": [
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW"
-     ],
-     "avalancheSize": 2,
-     "comment": "This problem has developed early in this winter and has the potential to produce large avalanches.",
-     "customData": {
-      "JAN": {
-       "name": "Glide slab",
-       "likelihood": "unlikely",
-       "size": [
-        1.5,
-        2.5
-       ],
-       "sectors": {
-        "treeline": {
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b"
-        },
-        "below_treeline": {
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b"
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "a",
+         "NW": "a"
         }
        }
       }
@@ -417,35 +408,35 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Multiple reports of small dry loose avalanches. Glide cracks are beginning to develop, with one reported release within Furano Resort. A skier-triggered Size 1 storm slab was reported on a N-facing aspect at 560 m on Otoe Yama."
+    "comment": "No new avalanches reported however very limited observations"
    },
    "snowpackStructure": {
-    "comment": "Approximately 15–25 cm of new snow has fallen over the past 48 hours, adding to the 50–70 cm of recent storm snow. Density inversions within the new and previous storm snow mean the upper snowpack is slightly upside down in places, exhibiting soft storm slab characteristics and giving easy hand shear results.\n\nThe mid to lower snowpack appears generally well settled. However, reports of hard ECTP results with sudden collapse approximately 75 cm down from areas north of the region, combined with recent CT results at a similar depth in the Furano area, introduce uncertainty regarding the stability of the mid-snowpack across the region. If an avalanche failed on this layer it would likely result in avalanches bigger than size 2.\n\nSouthwesterly winds have redistributed snow at high treeline and in alpine terrain. Wind-exposed areas are scoured, while lee slopes have accumulated wind-deposited snow, resulting in variable snow depths and potentially sensitive wind-loaded pockets.\n\nGlide cracks are already present and growing.\n\nHS: 180–260 cm at approximately 1,000 m elevation."
+    "comment": "Approximately 20–50 cm of new snow has fallen over the past 48 hours, adding to 50–70 cm of recent storm snow. Density inversions within the storm snow continue to create slightly upside-down conditions in places, with soft storm slab characteristics and easy hand shear results.\n\nThe mid to lower snowpack generally appears well settled. However, there have been reports of ECTP results on a layer formed on 18 December, now buried approximately 70–120 cm deep, indicating potential instability within the mid-snowpack.\n\nWesterly winds have redistributed snow at all elevations. Wind-exposed areas are scoured, while lee slopes have accumulated wind-deposited snow, creating variable snow depths and potentially sensitive wind-loaded pockets. Cornices are continuing to form along ridgelines. Glide cracks are present and continuing to grow.\n\nHS: 200–300 cm at approximately 1,000 m elevation."
    },
    "travelAdvisory": {
-    "comment": "It's going to be a tricky week in the Central Hokkaido backcountry, with considerable avalanche hazard at treeline and alpine elevations. Careful route selection and terrain choices will be important, particularly given the uncertainty surrounding the stability of the mid-snowpack across the region. An avalanche failing on this layer could produce avalanches larger than Size 2.\n\nStorm slabs may also be difficult to identify, especially on the descent, and could catch people out. Avoid convex, unsupported slopes on both the uptrack and descent, and be mindful of terrain traps.\n\nThe snowpack remains in its early-season state, with exposed creeks, partially buried trees and bushes, and incomplete gully exits all requiring consideration when travelling through the terrain.\n\nDays are short and temperatures remain cold, so factor these conditions into your plans and allow plenty of time to get back before dark.\n\nA volcanic eruption advisory has been issued for Tokachidake. Please check the link below for further details.\n\nWishing you all a Happy New Year!"
+    "comment": "A good day to let this storm cycle pass, with natural avalanche activity likely. Careful route selection and conservative travel practices are critical, even in simple terrain. With the high hazard, avoiding avalanche terrain is strongly recommended. Large avalanche runouts may extend well onto low-angle terrain, so avoid areas exposed to overhead hazard. Whiteout conditions will make navigation difficult, and with short daylight hours, even a minor incident, such as losing a ski, could quickly escalate into a life-threatening situation.\n\nA volcanic eruption advisory has been issued for Tokachidake. Please check the link below for further details."
    },
    "weatherForecast": {
-    "comment": "Light snowfall is expected across Central Hokkaido today, including Furano, Asahidake and the northern Daisetsuzan area. Conditions are forecast to be relatively cloudy during the morning, with snow developing around midday and continuing through the afternoon. Furano is forecast to receive around 2–4 cm, with approximately 1–2 cm across the Asahidake and northern Daisetsuzan areas during the day. Snowfall is expected to continue overnight, with further accumulations developing into Friday.\n\nWinds will generally be southerly to southwesterly. Around Furano, winds are forecast to shift towards the west during the afternoon, with gusts reaching approximately 40 km/h. Across the higher elevations of Asahidake, winds are expected to reach 14–18 km/h, with similar speeds across the northern Daisetsuzan area. Stronger westerly winds are expected to develop overnight and into Friday.\n\nTemperatures will remain cold, ranging from approximately -5°C at 1,200 m to -16°C at 1,600 m. The freezing level will remain at sea level. Further snowfall is expected into Friday, with stronger westerly winds developing over the weekend."
+    "comment": "The forecast for 2 January expects unsettled conditions across Central Hokkaido, with periods of moderate to heavy snowfall expected throughout the day and continuing overnight. Furano is forecast to receive approximately 5–10 cm, with further snowfall expected around Asahidake and the northern Daisetsuzan area. Winds are expected to strengthen, particularly at higher elevations, with strong gusts likely across exposed alpine terrain. Reduced visibility and significant wind redistribution of new snow are likely. Temperatures will remain cold, ranging from approximately -5°C at 1,200 m to -16°C at 1,600 m. The freezing level will remain at sea level. Further snowfall and strong winds are expected to continue into Sunday."
    },
    "customData": {
     "JAN": {
      "bands": {
-      "alpine": "considerable",
-      "treeline": "considerable",
-      "below_treeline": "moderate"
+      "alpine": "high",
+      "treeline": "high",
+      "below_treeline": "considerable"
      },
      "confidence": {
-      "alpine": "Low",
-      "treeline": "Low",
+      "alpine": "Good",
+      "treeline": "Good",
       "below_treeline": "Fair"
      },
      "notes": {
-      "alpine": "Very limited observations in the region",
-      "treeline": "limited observations in the region",
-      "below_treeline": "limited observations"
+      "alpine": "The ongoing storm is contributing to the elevated avalanche hazard.",
+      "treeline": "The ongoing storm is contributing to the elevated avalanche hazard.",
+      "below_treeline": "Strong winds and heavy precipitation continue at lower elevations. Upper BTL terrain, particularly open glades, may be trending towards High hazard."
      },
-     "url": "https://data.nadare.jp/avalanche_informations/11862?locale=en"
+     "url": "https://data.nadare.jp/avalanche_informations/11927?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -453,7 +444,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM2NjcsInB1ciI6ImJsb2JfaWQifX0=--1186c1547da8fb9e4c9d44f6c29f7e3e0a0cabec/11862.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3OTIsInB1ciI6ImJsb2JfaWQifX0=--558c68471f484240d9a65f3c94ca36c55130c53f/11927.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "Central Hokkaido",
        "microRegionId": "JP-JAN-CENTRAL-HOKKAIDO"
@@ -465,19 +456,19 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11862?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11927?locale=en"
     }
    }
   },
   {
-   "bulletinID": "jan-11894",
-   "publicationTime": "2026-12-31T21:00:00Z",
+   "bulletinID": "jan-11926",
+   "publicationTime": "2027-01-01T21:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T21:00:00Z",
-    "endTime": "2027-01-01T13:00:00Z"
+    "startTime": "2027-01-01T21:00:00Z",
+    "endTime": "2027-01-02T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/01 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11894?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/02 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11926?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-HAKUBA",
@@ -486,13 +477,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "high",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "low",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -511,36 +502,45 @@
       "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
-     "comment": "Be on the lookout for new storm slabs forming due to snowfall. As the snowfall intensifies, the size of these slabs will increase.",
      "customData": {
       "JAN": {
        "name": "Storm slab",
        "likelihood": "possible",
        "size": [
         1.0,
-        2.0
+        2.5
        ],
        "sectors": {
         "alpine": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b"
-        },
-        "treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
          "W": "b",
          "NW": "b"
+        },
+        "treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "b",
+         "NW": "b"
+        },
+        "below_treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "a",
+         "NW": "a"
         }
        }
       }
@@ -551,31 +551,37 @@
      "aspects": [
       "NE",
       "E",
-      "SE"
+      "SE",
+      "S"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 1,
-     "comment": "Please be aware that snowfall is intensifying, accompanied by strong winds. Depending on how the weather develops, the risk may increase.",
+     "avalancheSize": 2,
+     "comment": "You need to be careful not only directly downwind but also in the surrounding area.",
      "customData": {
       "JAN": {
        "name": "Wind slab",
-       "likelihood": "possible",
+       "likelihood": "likely",
        "size": [
         1.0,
-        1.5
+        2.5
        ],
        "sectors": {
         "alpine": {
-         "NE": "b",
-         "E": "b",
-         "SE": "b"
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
         },
         "treeline": {
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
+        },
+        "below_treeline": {
          "NE": "b",
          "E": "b",
-         "SE": "b"
+         "SE": "b",
+         "S": "b"
         }
        }
       }
@@ -583,33 +589,30 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "No new avalanches were observed yesterday (the 31st)."
+    "comment": "Yesterday (the 1st), visibility was poor and there were few people in the mountains, so no new avalanches were observed."
    },
    "snowpackStructure": {
-    "comment": "The snowfall resulting from a series of severe weather events that persisted from the 25th to the 30th has reached approximately 100 cm below treeline; it is settling steadily and becoming more compact. Several weak spots have been observed within this snowpack. Beneath this layer lies a Melt-Freeze layer, and layers weakened by faceting have also been observed; therefore, continued caution is necessary.\nIn areas with high elevation, the next snowfall has already begun, and new snow is accumulating on top of the old snow mentioned above. During the night, approximately 10 cm of snow fell below treeline."
+    "comment": "Snowfall from the storm that began yesterday morning has accumulated on top of old snow that has been settling gradually. When the precipitation first began, it was rain below 1,100 meters, but as time passed, it turned to snow across all elevation zones. Heavy snowfall continued until late last night, resulting in approximately 70–90 cm of snow accumulation below treeline. Although snowfall is continuing—albeit at a reduced intensity—the rate of snow settling is currently outpacing the intensity of the snowfall. Above the treeline, fierce westerly winds are blowing, and it is presumed that snow redistribution is active."
    },
    "travelAdvisory": {
-    "comment": "Today is a day when the avalanche danger level will rise as wind and snow intensify.\n\nThe existing snowpack is generally stable, but avalanches can easily occur if a large amount of snow accumulates in a short period of time. JAN’s avalanche bulletin is a current report, not a forecast. Please pay close attention to future snowfall and increasing wind speeds. The Japan Meteorological Agency issued a “Nagano Prefecture Weather Analysis Report (Heavy Snow)” at 4:28 p.m. on December 31, forecasting 50 cm of snowfall over the next 24 hours. We recommend that groups with little experience remain within the ski resort. Even experienced groups should exercise caution and allow for a safety margin.\nIn the gully bottoms at lower elevations, there are numerous openings in the snowpack with water flowing beneath them. These constitute extremely dangerous “terrain traps,” so please proceed with caution."
+    "comment": "Conditions are extremely dangerous.\n\nEven if you are in the woods, if there is a large start zone above you, that location may not be safe. Today is a day when you need the experience and skills to plan your route with extreme caution when traveling in the mountains.\n\nWe recommend staying within the ski resort. When skiing within the resort, please be sure to stay within the designated skiing areas. This is for your own safety and is also crucial for the safety of other visitors. Nearly all avalanche accidents at ski resorts over the past 35 years have occurred in closed areas. When skiing on ungroomed slopes, make it a habit to ski in groups and check on each other’s safety. If you see someone who has fallen along the way, show a spirit of camaraderie and help one another."
    },
    "weatherForecast": {
-    "comment": "The Japan Meteorological Agency forecasts that northern Nagano Prefecture will experience a strong winter-type pressure pattern, with the area expected to be affected by a trough of low pressure and cold air. Snow is expected in some areas, accompanied by thunderstorms starting before noon. Winds will shift from southerly to northerly, with a high of 5°C (at an elevation of 418 m).\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was 0.3°C (as of 5:00 a.m.), and snowfall over the past 12 hours was 0 cm."
+    "comment": "The Japan Meteorological Agency forecasts that a strong winter-type pressure pattern will continue over northern Nagano Prefecture, with snow and occasional thunderstorms in some areas, southerly winds, and a high of 2°C (at an elevation of 418 m).\nThe Nagano Regional Meteorological Observatory issued the 5th Nagano Prefecture Weather Advisory (Heavy Snow) at 4:07 p.m. on the 1st, forecasting 50 cm of snowfall along the mountainous areas of the Daikita region over the 24-hour period ending at 6:00 p.m. on the 2nd.\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was -5.9°C (as of 5:00 a.m.), and the snowfall over the past 12 hours was 0 cm."
    },
    "customData": {
     "JAN": {
      "bands": {
-      "alpine": "moderate",
-      "treeline": "moderate",
-      "below_treeline": "low"
+      "alpine": "high",
+      "treeline": "high",
+      "below_treeline": "considerable"
      },
      "confidence": {
-      "alpine": "Low",
+      "alpine": "Fair",
       "treeline": "Fair",
       "below_treeline": "Fair"
      },
-     "notes": {
-      "alpine": "Information on new snowfall is limited."
-     },
-     "url": "https://data.nadare.jp/avalanche_informations/11894?locale=en"
+     "url": "https://data.nadare.jp/avalanche_informations/11926?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -617,7 +620,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3MjYsInB1ciI6ImJsb2JfaWQifX0=--7dfffc621a8b34af6ecf338e1128eb1a3fbf4f80/11894.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3OTEsInB1ciI6ImJsb2JfaWQifX0=--9e2bc8d024fc21b80b6aac948a83979bda54d827/11926.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "Hakuba",
        "microRegionId": "JP-JAN-HAKUBA"
@@ -629,19 +632,19 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11894?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11926?locale=en"
     }
    }
   },
   {
-   "bulletinID": "jan-11893",
-   "publicationTime": "2026-12-31T20:00:00Z",
+   "bulletinID": "jan-11929",
+   "publicationTime": "2027-01-01T22:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T20:00:00Z",
-    "endTime": "2027-01-01T13:00:00Z"
+    "startTime": "2027-01-01T22:00:00Z",
+    "endTime": "2027-01-02T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/01 05:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11893?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/02 07:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11929?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-KAGURA",
@@ -650,13 +653,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "high",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "low",
+     "mainValue": "moderate",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -675,182 +678,27 @@
       "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 1,
-     "comment": "Be cautious of avalanches triggered on extremely steep slopes",
+     "avalancheSize": 3,
+     "comment": "Caution is required when triggering avalanches on steep slopes",
      "customData": {
       "JAN": {
        "name": "Storm slab",
-       "likelihood": "possible",
-       "size": [
-        1.0,
-        1.5
-       ],
-       "sectors": {
-        "alpine": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
-         "W": "b",
-         "NW": "b"
-        }
-       }
-      }
-     }
-    }
-   ],
-   "avalancheActivity": {
-    "comment": "Yesterday (the 31st), there were no reports of new avalanches, but information is limited because few people are in the alpine area."
-   },
-   "snowpackStructure": {
-    "comment": "The snow that fell from the 29th to the 30th has gradually been in the process of settling. Yesterday, due to solar radiation, a crust formed on the surface of steep south-facing slopes. While no instability has been reported in the middle to lower layers of the snowpack at this time, be aware that the interface between the crust buried on the 25th in the lower snowpack and the snow layer above it may experience weakened bonding in the future."
-   },
-   "travelAdvisory": {
-    "comment": "Be cautious of storm slabs on extremely steep slopes where bonding has not yet occurred. Due to limited information, we recommend that you ski on small slopes while checking for bonding. “Terrain traps” such as deep gullies, cliffs, rocks, and standing trees are exposed, which can cause significant damage even if an avalanche is small. At lower elevations, snow cover is thin, making skiing difficult. Please also be careful not to fall into gullys. The Japan Meteorological Agency forecasts that winter weather conditions will intensify, bringing snowfall and strong winds. Please remain vigilant for changes in weather conditions as you travel."
-   },
-   "weatherForecast": {
-    "comment": "As of 4:00 a.m., the temperature at the AMeDAS Fujiwara station is 1.6°C, and there has been no snowfall in the past 24 hours. According to the Japan Meteorological Agency, a low-pressure system is moving eastward across Japan, creating a strong winter-type pressure pattern. As a result of the influence of a trough of low pressure and cold air, the forecast calls for cloudy skies followed by snow in the afternoon in the foothills of northern Gunma Prefecture."
-   },
-   "customData": {
-    "JAN": {
-     "bands": {
-      "alpine": "moderate",
-      "treeline": "low",
-      "below_treeline": "low"
-     },
-     "confidence": {
-      "alpine": "Low",
-      "treeline": "Fair",
-      "below_treeline": "Fair"
-     },
-     "notes": {
-      "alpine": "There is no information regarding snow accumulation.",
-      "treeline": "There is little information about snowfall.",
-      "below_treeline": "There is no information regarding the effects of rising temperatures."
-     },
-     "url": "https://data.nadare.jp/avalanche_informations/11893?locale=en"
-    },
-    "RIKI": {
-     "sourceID": "jp-jan"
-    },
-    "ALBINA": {
-     "bulletinPhotos": [
-      {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3MjUsInB1ciI6ImJsb2JfaWQifX0=--55a790b078129cbc836ebfb68ef792ebd94569c0/11893.png",
-       "copyright": "Japan Avalanche Network",
-       "locationName": "Kagura Tanigawa Hotaka",
-       "microRegionId": "JP-JAN-KAGURA"
-      }
-     ]
-    }
-   },
-   "lang": "en",
-   "source": {
-    "provider": {
-     "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11893?locale=en"
-    }
-   }
-  },
-  {
-   "bulletinID": "jan-11895",
-   "publicationTime": "2026-12-31T21:00:00Z",
-   "validTime": {
-    "startTime": "2026-12-31T21:00:00Z",
-    "endTime": "2027-01-01T13:00:00Z"
-   },
-   "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/01 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11895?locale=en",
-   "regions": [
-    {
-     "regionID": "JP-JAN-SW-HOKKAIDO",
-     "name": "SW Hokkaido"
-    }
-   ],
-   "dangerRatings": [
-    {
-     "mainValue": "considerable",
-     "elevation": {
-      "lowerBound": "treeline"
-     }
-    },
-    {
-     "mainValue": "moderate",
-     "elevation": {
-      "upperBound": "treeline"
-     }
-    }
-   ],
-   "avalancheProblems": [
-    {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "W",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 2,
-     "comment": "Strong southerly winds have created a wind slab near ridgeline on lee slopes.",
-     "customData": {
-      "JAN": {
-       "name": "Wind slab",
        "likelihood": "likely",
        "size": [
-        1.0,
-        2.0
+        2.0,
+        3.0
        ],
        "sectors": {
         "alpine": {
          "N": "a",
          "NE": "a",
          "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
          "W": "a",
          "NW": "a"
         },
-        "treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "W": "b",
-         "NW": "b"
-        }
-       }
-      }
-     }
-    },
-    {
-     "problemType": "new_snow",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "SE",
-      "S",
-      "SW",
-      "W",
-      "NW"
-     ],
-     "avalancheSize": 1,
-     "comment": "Storm slabs linger at mid-elevations in steep, unsupported terrain. Be wary of natural trigger points such as convex rolls.",
-     "customData": {
-      "JAN": {
-       "name": "Storm slab",
-       "likelihood": "possible",
-       "size": [
-        1.0,
-        1.5
-       ],
-       "sectors": {
         "treeline": {
          "N": "a",
          "NE": "a",
@@ -877,30 +725,35 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "We have received reports of multiple size 1 wind slabs on Mt Shiribetsu yesterday. These avalanches were reported at approximately 950 on an easterly aspect."
+    "comment": "Yesterday (the 1st), there were no reports of new avalanches, but the avalanche bulletin is limited because few people are in the mountains."
    },
    "snowpackStructure": {
-    "comment": "Overnight 5 to 10 cm of new snow has fallen across the region. Generally the upper snowpack appears to be well settled although at higher elevations southerly winds have created fresh wind slab on lee slopes. In the mid pack multiple crusts are now breaking down and becoming less of a concern."
+    "comment": "Due to the severe weather that began on the 1st, more than 50 cm of snow has accumulated on top of the existing snowpack, but there is no information regarding snowpack bonding. On steep, south-facing slopes, the crust has become buried at the interface with this new snowfall. No instability has been reported in the middle to lower layers of the snowpack at this time."
    },
    "travelAdvisory": {
-    "comment": "We are forecast for deteriorating weather conditions through the day today. We expect blizzard conditions by late afternoon as a deep low-pressure system brings gale-force winds and heavy snowfall in the afternoon. This will likely increase the avalanche hazard at all elevation bands later in the day. Move out of upper elevations and steep terrain as the wind speeds increase and snow is transported onto lee slopes, building wind slab."
+    "comment": "Heavy snowfall has created dangerous avalanche conditions. Be cautious of storm slabs on steep slopes where bonding of the snowpack has not yet occurred. We recommend limiting your activities to gently sloping forested areas. “Terrain traps”—such as deep gullies, cliffs, rocks, and standing trees—are exposed and can cause significant damage even from small avalanches. At lower elevations, snowpack depth is insufficient, making skiing difficult. Please also be careful not to fall into gullies. The Japan Meteorological Agency forecasts that a strong winter-type pressure pattern will persist, bringing heavy snowfall. Please remain vigilant for changes in weather conditions while out on the mountain."
    },
    "weatherForecast": {
-    "comment": "We expect wind speed to reach gale force late in the day today. Snowfall will increase by evening as blizzard conditions set in. Temperatures will lower throughout the day after as the overnight southerly flow swings back to the northwest."
+    "comment": "As of 6:00 a.m., the temperature at the AMeDAS Fujiwara station was -7.5°C, with 28 cm of snowfall over the past 24 hours; at an elevation of around 1,300 m, approximately 50 cm of snow fell. According to the Japan Meteorological Agency, a strong winter-type pressure pattern is expected to persist, and the forecast calls for cloudy skies in northern Gunma Prefecture, with snow beginning before noon."
    },
    "customData": {
     "JAN": {
      "bands": {
-      "alpine": "considerable",
-      "treeline": "moderate",
+      "alpine": "high",
+      "treeline": "considerable",
       "below_treeline": "moderate"
      },
      "confidence": {
-      "alpine": "Fair",
-      "treeline": "Fair",
+      "alpine": "Low",
+      "treeline": "Low",
       "below_treeline": "Fair"
      },
-     "url": "https://data.nadare.jp/avalanche_informations/11895?locale=en"
+     "notes": {
+      "alpine": "No information on wind conditions or snowfall amounts",
+      "treeline": "No information on wind conditions or snowfall amounts",
+      "below_treeline": "There is no information on wind conditions, snowfall amounts, or rainfall."
+     },
+     "url": "https://data.nadare.jp/avalanche_informations/11929?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -908,7 +761,181 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3MjcsInB1ciI6ImJsb2JfaWQifX0=--9073e9df859efa1da69569e5e5aac4ff6d2cee74/11895.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3OTQsInB1ciI6ImJsb2JfaWQifX0=--30de75843c933cb838fc055f33ce0c03f93758e7/11929.png",
+       "copyright": "Japan Avalanche Network",
+       "locationName": "Kagura Tanigawa Hotaka",
+       "microRegionId": "JP-JAN-KAGURA"
+      }
+     ]
+    }
+   },
+   "lang": "en",
+   "source": {
+    "provider": {
+     "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+     "website": "https://data.nadare.jp/avalanche_informations/11929?locale=en"
+    }
+   }
+  },
+  {
+   "bulletinID": "jan-11928",
+   "publicationTime": "2027-01-01T21:00:00Z",
+   "validTime": {
+    "startTime": "2027-01-01T21:00:00Z",
+    "endTime": "2027-01-02T13:00:00Z"
+   },
+   "unscheduled": false,
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/02 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11928?locale=en",
+   "regions": [
+    {
+     "regionID": "JP-JAN-SW-HOKKAIDO",
+     "name": "SW Hokkaido"
+    }
+   ],
+   "dangerRatings": [
+    {
+     "mainValue": "high",
+     "elevation": {
+      "lowerBound": "treeline"
+     }
+    },
+    {
+     "mainValue": "considerable",
+     "elevation": {
+      "upperBound": "treeline"
+     }
+    }
+   ],
+   "avalancheProblems": [
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW"
+     ],
+     "avalancheSize": 2,
+     "comment": "Further snowfall in the last 24 hours combined with strong to gale westerly winds will have created wind slab on easterly aspects. We expect this slab to be reactive both naturally and to human triggers on upper elevations. Avoid this terrain today.",
+     "customData": {
+      "JAN": {
+       "name": "Wind slab",
+       "likelihood": "likely",
+       "size": [
+        1.0,
+        2.5
+       ],
+       "sectors": {
+        "alpine": {
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
+        },
+        "treeline": {
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
+        },
+        "below_treeline": {
+         "NE": "b",
+         "E": "b",
+         "SE": "b",
+         "S": "b",
+         "SW": "b"
+        }
+       }
+      }
+     }
+    },
+    {
+     "problemType": "new_snow",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "avalancheSize": 2,
+     "comment": "In protected areas at lower elevations not affected by the wind, storm slabs may be found in steep terrain. Testing is required to understand how this latest new snow has bonded to the previous snow surface.",
+     "customData": {
+      "JAN": {
+       "name": "Storm slab",
+       "likelihood": "likely",
+       "size": [
+        1.0,
+        2.0
+       ],
+       "sectors": {
+        "treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "a",
+         "NW": "a"
+        },
+        "below_treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "a",
+         "NW": "a"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "avalancheActivity": {
+    "comment": "Multiple size 1 natural and skier-triggered wind slabs were observed on Mt Shiribetsu yesterday. These avalanches were reported on easterly aspects above 700m."
+   },
+   "snowpackStructure": {
+    "comment": "We have received 50cm of new snow in the south of the region that appears to taper to 20cm in the Kiroro region. The latest new snow has been wind-affected by strong to gale westerly winds on lee slopes, creating slab. The latest new snow overlies a generally well-settled upper pack. Cornice formations have also been observed growing."
+   },
+   "travelAdvisory": {
+    "comment": "With strong gale west to northwest winds and over 50cm of new snow in the south of the region today, we expect natural avalanche activity to be occurring on lee slopes. Avoid easterly wind-loaded aspects in the tree line and alpine today, and use conservative decision-making on all aspects and elevations. Human-triggered avalanches are likely in steep terrain today."
+   },
+   "weatherForecast": {
+    "comment": "Snow will continue throughout the day, with gale-force northwesterly winds at high elevations. Wind speeds will slowly decrease throughout the day, but we expect poor visibility and blizzard conditions."
+   },
+   "customData": {
+    "JAN": {
+     "bands": {
+      "alpine": "high",
+      "treeline": "considerable",
+      "below_treeline": "considerable"
+     },
+     "confidence": {
+      "alpine": "Low",
+      "treeline": "Fair",
+      "below_treeline": "Fair"
+     },
+     "notes": {
+      "alpine": "Uncertainty surrounds the new snow volume across the region due to the wind effect at higher elevations."
+     },
+     "url": "https://data.nadare.jp/avalanche_informations/11928?locale=en"
+    },
+    "RIKI": {
+     "sourceID": "jp-jan"
+    },
+    "ALBINA": {
+     "bulletinPhotos": [
+      {
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3OTMsInB1ciI6ImJsb2JfaWQifX0=--c0f97c2b60de8c14eb4821ed59e91b33110a088a/11928.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "SW Hokkaido",
        "microRegionId": "JP-JAN-SW-HOKKAIDO"
@@ -920,7 +947,7 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11895?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11928?locale=en"
     }
    }
   }

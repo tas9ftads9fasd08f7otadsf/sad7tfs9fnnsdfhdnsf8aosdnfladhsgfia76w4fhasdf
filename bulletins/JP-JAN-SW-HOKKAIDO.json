@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T19:48:03Z",
+ "generatedAt": "2027-01-02T01:12:34Z",
  "region": "JP-JAN-SW-HOKKAIDO",
  "languages": [
   "en"
@@ -35,14 +35,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "jan-11895",
-   "publicationTime": "2026-12-31T21:00:00Z",
+   "bulletinID": "jan-11928",
+   "publicationTime": "2027-01-01T21:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T21:00:00Z",
-    "endTime": "2027-01-01T13:00:00Z"
+    "startTime": "2027-01-01T21:00:00Z",
+    "endTime": "2027-01-02T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/01 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11895?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/02 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11928?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-SW-HOKKAIDO",
@@ -51,13 +51,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "high",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "moderate",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -67,39 +67,43 @@
     {
      "problemType": "wind_slab",
      "aspects": [
-      "N",
       "NE",
       "E",
-      "W",
-      "NW"
+      "SE",
+      "S",
+      "SW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
-     "comment": "Strong southerly winds have created a wind slab near ridgeline on lee slopes.",
+     "comment": "Further snowfall in the last 24 hours combined with strong to gale westerly winds will have created wind slab on easterly aspects. We expect this slab to be reactive both naturally and to human triggers on upper elevations. Avoid this terrain today.",
      "customData": {
       "JAN": {
        "name": "Wind slab",
        "likelihood": "likely",
        "size": [
         1.0,
-        2.0
+        2.5
        ],
        "sectors": {
         "alpine": {
-         "N": "a",
          "NE": "a",
          "E": "a",
-         "W": "a",
-         "NW": "a"
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
         },
         "treeline": {
-         "N": "b",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a"
+        },
+        "below_treeline": {
          "NE": "b",
          "E": "b",
-         "W": "b",
-         "NW": "b"
+         "SE": "b",
+         "S": "b",
+         "SW": "b"
         }
        }
       }
@@ -117,15 +121,15 @@
       "W",
       "NW"
      ],
-     "avalancheSize": 1,
-     "comment": "Storm slabs linger at mid-elevations in steep, unsupported terrain. Be wary of natural trigger points such as convex rolls.",
+     "avalancheSize": 2,
+     "comment": "In protected areas at lower elevations not affected by the wind, storm slabs may be found in steep terrain. Testing is required to understand how this latest new snow has bonded to the previous snow surface.",
      "customData": {
       "JAN": {
        "name": "Storm slab",
-       "likelihood": "possible",
+       "likelihood": "likely",
        "size": [
         1.0,
-        1.5
+        2.0
        ],
        "sectors": {
         "treeline": {
@@ -139,14 +143,14 @@
          "NW": "a"
         },
         "below_treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
-         "W": "b",
-         "NW": "b"
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "a",
+         "NW": "a"
         }
        }
       }
@@ -154,30 +158,33 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "We have received reports of multiple size 1 wind slabs on Mt Shiribetsu yesterday. These avalanches were reported at approximately 950 on an easterly aspect."
+    "comment": "Multiple size 1 natural and skier-triggered wind slabs were observed on Mt Shiribetsu yesterday. These avalanches were reported on easterly aspects above 700m."
    },
    "snowpackStructure": {
-    "comment": "Overnight 5 to 10 cm of new snow has fallen across the region. Generally the upper snowpack appears to be well settled although at higher elevations southerly winds have created fresh wind slab on lee slopes. In the mid pack multiple crusts are now breaking down and becoming less of a concern."
+    "comment": "We have received 50cm of new snow in the south of the region that appears to taper to 20cm in the Kiroro region. The latest new snow has been wind-affected by strong to gale westerly winds on lee slopes, creating slab. The latest new snow overlies a generally well-settled upper pack. Cornice formations have also been observed growing."
    },
    "travelAdvisory": {
-    "comment": "We are forecast for deteriorating weather conditions through the day today. We expect blizzard conditions by late afternoon as a deep low-pressure system brings gale-force winds and heavy snowfall in the afternoon. This will likely increase the avalanche hazard at all elevation bands later in the day. Move out of upper elevations and steep terrain as the wind speeds increase and snow is transported onto lee slopes, building wind slab."
+    "comment": "With strong gale west to northwest winds and over 50cm of new snow in the south of the region today, we expect natural avalanche activity to be occurring on lee slopes. Avoid easterly wind-loaded aspects in the tree line and alpine today, and use conservative decision-making on all aspects and elevations. Human-triggered avalanches are likely in steep terrain today."
    },
    "weatherForecast": {
-    "comment": "We expect wind speed to reach gale force late in the day today. Snowfall will increase by evening as blizzard conditions set in. Temperatures will lower throughout the day after as the overnight southerly flow swings back to the northwest."
+    "comment": "Snow will continue throughout the day, with gale-force northwesterly winds at high elevations. Wind speeds will slowly decrease throughout the day, but we expect poor visibility and blizzard conditions."
    },
    "customData": {
     "JAN": {
      "bands": {
-      "alpine": "considerable",
-      "treeline": "moderate",
-      "below_treeline": "moderate"
+      "alpine": "high",
+      "treeline": "considerable",
+      "below_treeline": "considerable"
      },
      "confidence": {
-      "alpine": "Fair",
+      "alpine": "Low",
       "treeline": "Fair",
       "below_treeline": "Fair"
      },
-     "url": "https://data.nadare.jp/avalanche_informations/11895?locale=en"
+     "notes": {
+      "alpine": "Uncertainty surrounds the new snow volume across the region due to the wind effect at higher elevations."
+     },
+     "url": "https://data.nadare.jp/avalanche_informations/11928?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -185,7 +192,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3MjcsInB1ciI6ImJsb2JfaWQifX0=--9073e9df859efa1da69569e5e5aac4ff6d2cee74/11895.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3OTMsInB1ciI6ImJsb2JfaWQifX0=--c0f97c2b60de8c14eb4821ed59e91b33110a088a/11928.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "SW Hokkaido",
        "microRegionId": "JP-JAN-SW-HOKKAIDO"
@@ -197,7 +204,7 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11895?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11928?locale=en"
     }
    }
   }

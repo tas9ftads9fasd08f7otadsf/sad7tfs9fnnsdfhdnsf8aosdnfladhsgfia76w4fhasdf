@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T19:48:03Z",
+ "generatedAt": "2027-01-02T01:12:34Z",
  "region": "CA-AVCAN-44806EE3",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-a9fe8f62-168d-4249-b5e5-bfa354d4db12-dc2d124f",
-   "publicationTime": "2026-12-31T23:00:00Z",
+   "bulletinID": "avcan-f12ce853-1121-4373-8525-e2480dfffff7-dc2d124f",
+   "publicationTime": "2027-01-01T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T23:00:00Z",
-    "endTime": "2027-01-01T23:00:00Z"
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Avoid steep, wind-loaded, committing terrain.\nRecent snow and southerly winds have built reactive storm slabs & persistent weak layers remain a concern.",
+   "highlights": "Widespread storm slabs and lingering, persistent weak layers remain the main concerns.\nUse small, low-consequence slopes to test the bond of the recent snow.",
    "regions": [
     {
      "regionID": "CA-AVCAN-43384295",
@@ -93,7 +93,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "treeline"
      }
@@ -119,11 +119,11 @@
       "NW"
      ],
      "avalancheSize": 2,
-     "comment": "Recent snow and southerly winds have built reactive storm slabs, especially on wind-loaded lee features. Storm slabs could step down to deeper weak layers, resulting in very large avalanches.",
+     "comment": "Recent snow and southwesterly winds built widespread storm slabs, especially on wind-loaded lee features. Storm slabs could step down to deeper weak layers, resulting in very large avalanches.",
      "customData": {
       "AVCAN": {
        "name": "Storm Slab",
-       "likelihood": "likely",
+       "likelihood": "likely_possible",
        "size": {
         "min": "1.0",
         "max": "2.0"
@@ -149,7 +149,7 @@
       "NW"
      ],
      "avalancheSize": 3,
-     "comment": "Persistent weak layers are present in the mid- and lower snowpack across the region, though their distribution varies. Avoid steep, committing terrain, especially at treeline, where buried surface hoar is most likely to remain intact.",
+     "comment": "Persistent weak layers are present in the mid- and lower snowpack, though their distribution and reactivity vary. Back-off to low-angle terrain if you encounter any signs of instability.",
      "customData": {
       "AVCAN": {
        "name": "Persistent Slab",
@@ -159,40 +159,41 @@
         "max": "3.0"
        },
        "elevations": [
+        "tln",
         "alp",
-        "btl",
-        "tln"
+        "btl"
        ]
       }
      }
     }
    ],
    "avalancheActivity": {
-    "comment": "Recent activity has been confined to storm slabs and wind loading, with no step-downs to persistent weak layers observed.\nThursday: Explosive control near Kootenay Pass triggered numerous size 2 storm slabs.\n\nWednesday: Several ski cuts across the region produced size 1–1.5 storm slabs.\n\nTuesday: Several ski cuts and a small, remotely triggered avalanche (from 40 m away) occurred in steep terrain."
+    "comment": "Recent activity has been confined to storm slabs and wind loading, with no step-downs to persistent weak layers observed.\nThursday: Numerous size 1 to 2 storm slabs were triggered naturally, by skiers, and with explosives.\n\nWednesday: Several ski cuts across the region produced size 1–1.5 storm slabs.\n\nTuesday: Several ski cuts and a small, remotely triggered avalanche (from 40 m away) occurred in steep terrain."
    },
    "snowpackStructure": {
-    "comment": "15 to 25 cm of snow has fallen over the past few days with moderate to strong southerly winds, and up to 10 cm more is forecast Thursday night. This will continue building reactive storm slabs, especially on wind-loaded lee features.\nTwo surface hoar layers may be present in the mid-snowpack across the region, while a deeply buried surface hoar/facet/crust combination sits near the ground. Recent reactivity on these layers has been limited."
+    "comment": "Over the past few days, 15 to 35 cm of snow fell alongside light to moderate southwesterly winds, building widespread storm slabs, most notably on wind-loaded leeward features. While these slabs are gradually gaining strength, they still need time to fully bond.\nTwo surface hoar layers may linger in the mid-snowpack, above a deeply buried surface hoar, facet, and crust combination near the ground. Although no avalanches have been reported on these persistent weak layers in the past week, they continue to produce reactive results in snowpack tests and remain a concern."
    },
    "travelAdvisory": {
-    "comment": "Continue to make conservative terrain choices while the storm snow settles and stabilizes.\nBe aware of the potential for large avalanches due to buried surface hoar.\nBe especially cautious as you transition into wind-affected terrain.\nFresh snow rests on a problematic persistent slab, don't let good riding lure you into complacency."
+    "comment": "Closely monitor how the new snow is bonding to the old surface.\nBe aware of the potential for large avalanches due to buried surface hoar.\nContinue to make conservative terrain choices while the storm snow settles and stabilizes.\nBe especially cautious as you transition into wind-affected terrain."
    },
    "weatherForecast": {
-    "comment": "Thursday Night\nMostly cloudy with 2 to 10 cm of snow. 20 km/h south ridgetop wind. Treeline temperature -7 °C.\nFriday\nMostly cloudy. 20 km/h southwest ridgetop wind. Treeline temperature -7 °C.\nSaturday\nPartly cloudy with 0 to 2 cm of snow. 20 km/h east ridgetop wind. Treeline temperature -6 °C.\nSunday\nPartly cloudy with 0 to 1 cm of snow. 20 km/h southwest ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Friday Night\nPartly cloudy. 20 km/h east ridgetop wind. Treeline temperature -7 °C.\nSaturday\nPartly cloudy with 0 to 2 cm of snow. 10 km/h west ridgetop wind. Treeline temperature -7 °C.\nSunday\nMostly cloudy with 0 to 1 cm of snow. 20 km/h south ridgetop wind. Treeline temperature -8 °C.\nMonday\nMostly cloudy with 1 to 5 cm of snow. 20 km/h southwest ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alpine": "considerable",
+      "alpine": "moderate",
       "treeline": "moderate",
       "below_treeline": "moderate"
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain about how quickly persistent slabs are gaining strength."
+      "We are uncertain about how quickly persistent slabs are gaining strength.",
+      "We are confident due to a stable weather pattern."
      ],
      "owner": "avalanche-canada",
      "title": "Bonnington-Crawford-Grohman-Kootenay Pass-Moyie-Norns-Rossland-St. Mary-Ymir",
-     "forecast": "https://avalanche.ca/forecasts/a9fe8f62-168d-4249-b5e5-bfa354d4db12_dc2d124f2b2796d26540b7e2c019f2cec1602ab7abf5265b5de8b9f2703088c4"
+     "forecast": "https://avalanche.ca/forecasts/f12ce853-1121-4373-8525-e2480dfffff7_dc2d124f2b2796d26540b7e2c019f2cec1602ab7abf5265b5de8b9f2703088c4"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -207,18 +208,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Évitez les terrains escarpés, exposés au vent et présentant un risque élevé.\nLes chutes de neige récentes et les vents du sud ont formé des plaques de neige réactives, et la persistance de couches fragiles reste préoccupante.",
+     "highlights": "La présence généralisée de plaques de neige formées par la tempête et la persistance de couches fragiles constituent toujours les principales sources de préoccupation.\nChoisissez des pentes petites et peu exposées pour tester l'adhérence de la neige fraîche.",
      "avalancheActivity": {
-      "comment": "L'activité récente s'est limitée à des plaques de neige de tempête et à des charges dues au vent ; aucune descente vers des couches fragiles persistantes n'a été observée.\nJeudi : des opérations de contrôle par explosion près du col Kootenay ont déclenché de nombreuses plaques de neige de tempête de taille 2.\n\nMercredi : plusieurs coupes à ski réalisées dans toute la région ont provoqué des plaques de neige de taille 1 à 1,5.\n\nMardi : plusieurs coupes à ski et une petite avalanche déclenchée à distance (à 40 m) se sont produites sur un terrain escarpé."
+      "comment": "L'activité récente s'est limitée à des plaques de neige de tempête et à des accumulations dues au vent ; aucune descente vers des couches fragiles persistantes n'a été observée.\nJeudi : de nombreuses plaques de neige de tempête de taille 1 à 2 se sont déclenchées naturellement, par des skieurs et à l'aide d'explosifs.\n\nMercredi : plusieurs coupes à ski réalisées dans toute la région ont provoqué des plaques de neige de taille 1 à 1,5.\n\nMardi : plusieurs traces de ski et une petite avalanche déclenchée à distance (à 40 m) se sont produites sur un terrain escarpé."
      },
      "snowpackStructure": {
-      "comment": "Entre 15 et 25 cm de neige sont tombés ces derniers jours, accompagnés de vents du sud modérés à forts, et jusqu’à 10 cm supplémentaires sont prévus dans la nuit de jeudi. Cela continuera à former des plaques de neige réactives, en particulier sur les reliefs sous le vent soumis à des accumulations dues au vent.\nDeux couches de givre de surface pourraient être présentes au milieu du manteau neigeux dans toute la région, tandis qu’une combinaison de givre de surface, de facettes et de croûte, profondément enfouie, se trouve près du sol. La réactivité récente de ces couches a été limitée."
+      "comment": "Au cours des derniers jours, 15 à 35 cm de neige sont tombés sous l’effet de vents du sud-ouest légers à modérés, formant des plaques de tempête généralisées, notamment sur les reliefs sous le vent chargés par le vent. Bien que ces plaques gagnent progressivement en résistance, elles ont encore besoin de temps pour se consolider pleinement.\nDeux couches de givre de surface pourraient persister au milieu du manteau neigeux, au-dessus d’une combinaison profondément enfouie de givre de surface, de facettes et de croûte près du sol. Bien qu’aucune avalanche n’ait été signalée sur ces couches fragiles persistantes au cours de la semaine écoulée, elles continuent de donner des résultats réactifs lors des tests du manteau neigeux et restent préoccupantes."
      },
      "travelAdvisory": {
-      "comment": "Continuez d'opter pour du terrain sûr pendant que la neige de tempête se tasse et de stabilise.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison du givre de surface enfoui.\nSoyez particulièrement prudent lorsque vous vous engagez en terrain affecté par le vent.\nLa neige fraîche repose sur une plaque persistante problématique, ne vous laisser pas séduire par les bonnes conditions de neige."
+      "comment": "Surveillez bien comment la neige fraîche adhère à la vieille surface.\nSoyez conscient de la possibilité d'avalanches de grande taille en raison du givre de surface enfoui.\nContinuez d'opter pour du terrain sûr pendant que la neige de tempête se tasse et de stabilise.\nSoyez particulièrement prudent lorsque vous vous engagez en terrain affecté par le vent."
      },
      "weatherForecast": {
-      "comment": "Jeudi soir\nCiel principalement couvert avec 2 à 10 cm de neige. Vent du sud de 20 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\nVendredi\nCiel principalement nuageux. Vent de sud-ouest soufflant à 20 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nSamedi\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent de 20 km/h soufflant de l'est au sommet des crêtes. Température à la limite forestière : -6 °C.\nDimanche\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Vendredi soir\nPartiellement nuageux. Vent d'est de 20 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\nSamedi\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent d'ouest de 10 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nDimanche\nCiel principalement couvert avec 0 à 1 cm de neige. Vent de sud soufflant à 20 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nLundi\nCiel principalement couvert avec 1 à 5 cm de neige. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-44806EE3": "Bonnington",
@@ -233,10 +234,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Les récentes chutes de neige et les vents du sud ont favorisé la formation de plaques de neige réactives, en particulier sur les reliefs sous le vent soumis à des charges de vent. Ces plaques pourraient se propager jusqu'à des couches fragiles plus profondes, provoquant ainsi des avalanches de très grande ampleur."
+       "comment": "Les récentes chutes de neige et les vents du sud-ouest ont favorisé la formation de plaques de neige de tempête sur une grande partie du territoire, en particulier sur les reliefs sous le vent soumis à des accumulations de neige dues au vent. Ces plaques de neige de tempête pourraient se propager jusqu'à des couches fragiles plus profondes, provoquant ainsi des avalanches de très grande ampleur."
       },
       {
-       "comment": "Des couches fragiles persistantes sont présentes dans les parties moyennes et inférieures du manteau neigeux dans toute la région, bien que leur répartition varie. Évitez les terrains escarpés et engageants, en particulier à la limite forestière, où le givre de surface enfoui est le plus susceptible de rester intact."
+       "comment": "Des couches fragiles persistantes sont présentes dans les parties médianes et inférieures du manteau neigeux, bien que leur répartition et leur réactivité varient. Éloignez-vous vers des terrains à faible pente si vous constatez le moindre signe d'instabilité."
       }
      ]
     }

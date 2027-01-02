@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T19:48:03Z",
+ "generatedAt": "2027-01-02T01:12:34Z",
  "region": "CA-AVCAN-756B1981",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-01d2d523-04ca-454e-b0b3-ccf042d1d55e-b9186826",
-   "publicationTime": "2026-12-31T23:00:00Z",
+   "bulletinID": "avcan-2996ed52-1b52-4f1c-9c84-2d83a5c09b36-b9186826",
+   "publicationTime": "2027-01-01T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T23:00:00Z",
-    "endTime": "2027-01-01T23:00:00Z"
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Watch for wind slabs in exposed terrain.\nWeak layers at the base of the snowpack remain most concerning on steep, rocky slopes with variable snow depth.",
+   "highlights": "Deeply buried weak layers are becoming harder to trigger, though the consequences remain severe.\nTriggering is most likely on steep, rocky slopes with variable snow depth.",
    "regions": [
     {
      "regionID": "CA-AVCAN-756B1981",
@@ -79,35 +79,6 @@
    ],
    "avalancheProblems": [
     {
-     "problemType": "wind_slab",
-     "aspects": [
-      "N",
-      "NE",
-      "E",
-      "W",
-      "NW"
-     ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 2,
-     "comment": "Recent snow and winds have formed fresh wind slabs in leeward terrain.\nWind slabs could step down to deeper weak layers, creating very large avalanches.",
-     "customData": {
-      "AVCAN": {
-       "name": "Wind Slab",
-       "likelihood": "possible",
-       "size": {
-        "min": "1.0",
-        "max": "2.5"
-       },
-       "elevations": [
-        "alp",
-        "tln"
-       ]
-      }
-     }
-    },
-    {
      "problemType": "persistent_weak_layers",
      "aspects": [
       "N",
@@ -123,7 +94,7 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 3,
-     "comment": "A weak layer near the base of the snowpack exists at treeline and above, primarily in wind-loaded areas.\nAvoid large, wind-loaded, thick-to-thin features in the alpine or treeline.",
+     "comment": "A persistent weak layer persists near the base of the snowpack. Triggering is most likely in areas with variable, thin-to-thick snowpack depth, though uncertainty remains regarding its current reactivity in other areas.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
@@ -138,19 +109,50 @@
        ]
       }
      }
+    },
+    {
+     "problemType": "wind_slab",
+     "aspects": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ],
+     "elevation": {
+      "lowerBound": "treeline"
+     },
+     "avalancheSize": 2,
+     "comment": "Despite generally light recent winds, reactive wind slabs may persist in alpine terrain, particularly near ridge crests and steep rollovers.",
+     "customData": {
+      "AVCAN": {
+       "name": "Wind Slab",
+       "likelihood": "possible",
+       "size": {
+        "min": "1.0",
+        "max": "2.5"
+       },
+       "elevations": [
+        "alp"
+       ]
+      }
+     }
     }
    ],
    "avalancheActivity": {
-    "comment": "A few natural wind slab avalanches (size 1 to 2) have been reported over the past few days, primarily on north through northeast aspects.\nObservations from this region are currently very limited."
+    "comment": "A few natural wind slab avalanches (size 1 to 2) have been reported over the past few days, primarily on north through northeast aspects.\nRecent observations from this region have been very limited."
    },
    "snowpackStructure": {
-    "comment": "Approximately 50 to 80 cm of snow has fallen since just before Christmas. This storm snow is generally well-settled and bonded, except in exposed terrain where wind has redistributed snow to form wind slabs on leeward features.\nA widespread weak layer of facets overlying a crust persists near the base of the snowpack at treeline and in the alpine."
+    "comment": "5 to 10 cm of new, low-density snow overlies another 30 to 70 cm of storm snow from last week, which continues to settle and bond with recent mild temperatures and generally light winds.\nThe mid-snowpack is well settled with no significant layers of concern.\nAt treeline and above, a widespread weak layer of facets and a crust persist near the base of the snowpack.\nFor more details from the Morfee area, check out the AvCan North Rockies team's MIN report."
    },
    "travelAdvisory": {
-    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches.\nAvoid thin areas like rocky outcrops where you're most likely to trigger avalanches on deep weak layers.\nSheltered slopes at lower elevations will offer the safest conditions."
+    "comment": "Avoid thin areas like rocky outcrops where you're most likely to trigger avalanches on deep weak layers.\nIn times of uncertainty, conservative terrain choices are our best defense.\nIf triggered, wind slabs may step down to deeper layers, causing larger avalanches.\nSheltered slopes at lower elevations will offer the safest conditions."
    },
    "weatherForecast": {
-    "comment": "Thursday Night\nCloudy with 0 to 3 cm of snow. 20 km/h southwest ridgetop wind. Treeline temperature -5 °C.\nFriday\nMostly cloudy with 0 to 1 cm of snow. 20 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nSaturday\nMostly cloudy. 20 km/h southwest ridgetop wind. Treeline temperature -7 °C.\nSunday\nMostly clear skies with 0 to 1 cm of snow. 20 km/h southeast ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Friday Night\nCloudy. 20 km/h southwest ridgetop wind. Treeline temperature -9 °C.\nSaturday\nCloudy. 20 km/h southwest ridgetop wind. Treeline temperature -9 °C.\nSunday\nMostly cloudy with 0 to 1 cm of snow. 20 km/h south ridgetop wind. Treeline temperature -8 °C.\nMonday\nMostly cloudy. 20 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
@@ -166,7 +168,7 @@
      ],
      "owner": "avalanche-canada",
      "title": "McGregor-Pine Pass",
-     "forecast": "https://avalanche.ca/forecasts/01d2d523-04ca-454e-b0b3-ccf042d1d55e_b91868264de62d55f7725bb4518ce51732c69823643eb78dec6ed26d153c2ef7"
+     "forecast": "https://avalanche.ca/forecasts/2996ed52-1b52-4f1c-9c84-2d83a5c09b36_b91868264de62d55f7725bb4518ce51732c69823643eb78dec6ed26d153c2ef7"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -181,18 +183,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Faites attention aux plaques de vent sur les terrains exposés.\nLes couches fragiles à la base du manteau neigeux restent particulièrement préoccupantes sur les pentes raides et rocheuses où l'épaisseur de la neige est variable.",
+     "highlights": "Les couches fragiles profondément enfouies sont de plus en plus difficiles à déclencher, même si les conséquences restent graves.\nLe déclenchement est le plus probable sur des pentes raides et rocheuses présentant une épaisseur de neige variable.",
      "avalancheActivity": {
-      "comment": "Quelques avalanches naturelles de plaque de vent (de taille 1 à 2) ont été signalées ces derniers jours, principalement sur les versants exposés au nord et au nord-est.\nLes observations provenant de cette région sont actuellement très limitées."
+      "comment": "Quelques avalanches naturelles de plaques de vent (de taille 1 à 2) ont été signalées ces derniers jours, principalement sur les versants exposés au nord et au nord-est.\nLes observations récentes dans cette région ont été très limitées."
      },
      "snowpackStructure": {
-      "comment": "Entre 50 et 80 cm de neige sont tombés depuis peu avant Noël. Cette neige de tempête est généralement bien tassée et consolidée, sauf sur les terrains exposés où le vent a redistribué la neige, formant des plaques de vent sur les reliefs sous le vent.\nUne couche fragile étendue, composée de facettes et recouvrant une croûte, persiste près de la base du manteau neigeux à la limite forestière et en zone alpine."
+      "comment": "Une couche de 5 à 10 cm de neige fraîche peu dense recouvre les 30 à 70 cm de neige tombée lors de la tempête de la semaine dernière, qui continue de se tasser et de se consolider sous l'effet des températures douces récentes et des vents généralement faibles.\nLa partie médiane du manteau neigeux est bien tassée et ne présente aucune couche significative susceptible de poser problème.\nÀ la limite forestière et au-dessus, une couche fragile étendue composée de facettes et d’une croûte persiste près de la base du manteau neigeux.\nPour plus de détails sur la région de Morfee, consultez le rapport MINde l'équipe AvCan North Rockies ."
      },
      "travelAdvisory": {
-      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille.\nÉvitez les secteurs où le manteau neigeux est mince comme les affleurements rocheux où le déclenchement d'avalanches sur des couches fragiles profondes est probable.\nLes conditions les plus sécuritaires seront sur les pentes abritées en basse altitude."
+      "comment": "Évitez les secteurs où le manteau neigeux est mince comme les affleurements rocheux où le déclenchement d'avalanches sur des couches fragiles profondes est probable.\nEn période d'incertitude, la meilleure stratégie est d'opter pour du terrain sûr.\nSi elles sont déclenchées, les plaques à vent peuvent entrainer des couches sous-jacentes, provoquant des avalanches de plus grande taille.\nLes conditions les plus sécuritaires seront sur les pentes abritées en basse altitude."
      },
      "weatherForecast": {
-      "comment": "Jeudi soir\nCiel couvert avec 0 à 3 cm de neige. Vent de sud-ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -5 °C.\nVendredi\nCiel principalement nuageux avec 0 à 1 cm de neige. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nSamedi\nCiel principalement nuageux. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nDimanche\nCiel généralement dégagé avec 0 à 1 cm de neige. Vent de sud-est de 20 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Vendredi soir\nCiel couvert. Vent de sud-ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -9 °C.\nSamedi\nCiel couvert. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nDimanche\nCiel principalement couvert avec 0 à 1 cm de neige. Vent de sud soufflant à 20 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nLundi\nCiel principalement nuageux. Vent de sud-ouest de 20 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-AB8CF4EC": "McGregor",
@@ -200,10 +202,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "Les récentes chutes de neige et les vents ont formé des plaques de neige fraîches sous l'effet du vent sur les versants sous le vent.\nCes plaques de neige soufflée pourraient se propager jusqu'à des couches fragiles plus profondes, provoquant ainsi de très grandes avalanches."
+       "comment": "Une couche fragile persiste près de la base du manteau neigeux. Le risque de déclenchement est le plus élevé dans les zones où l'épaisseur du manteau neigeux est variable, allant de mince à épaisse, bien qu'une incertitude subsiste quant à sa réactivité actuelle dans d'autres zones."
       },
       {
-       "comment": "Une couche fragile près de la base du manteau neigeux est présente à la limite forestière et au-dessus, principalement dans les zones soumises à des accumulations dues au vent.\nÉvitez les formations de grande taille, chargées par le vent et présentant une épaisseur variable, en zone alpine ou à la limite forestière."
+       "comment": "Malgré des vents généralement faibles ces derniers temps, des plaques de neige éoliennes instables pourraient persister en haute montagne, notamment à proximité des crêtes et des pentes abruptes."
       }
      ]
     }

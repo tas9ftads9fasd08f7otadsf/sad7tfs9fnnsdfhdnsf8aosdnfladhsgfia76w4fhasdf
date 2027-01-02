@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T19:48:03Z",
+ "generatedAt": "2027-01-02T01:12:34Z",
  "region": "JP-JAN-HAKUBA",
  "languages": [
   "en"
@@ -35,14 +35,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "jan-11894",
-   "publicationTime": "2026-12-31T21:00:00Z",
+   "bulletinID": "jan-11926",
+   "publicationTime": "2027-01-01T21:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T21:00:00Z",
-    "endTime": "2027-01-01T13:00:00Z"
+    "startTime": "2027-01-01T21:00:00Z",
+    "endTime": "2027-01-02T13:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/01 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11894?locale=en",
+   "highlights": "The danger rating posted is based on the current condition, not a forecast.\nNot for use inside ski resorts.\nIssued 2027/01/02 06:00 JST, valid until 22:00 JST the same day.\n日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN): https://data.nadare.jp/avalanche_informations/11926?locale=en",
    "regions": [
     {
      "regionID": "JP-JAN-HAKUBA",
@@ -51,13 +51,13 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "moderate",
+     "mainValue": "high",
      "elevation": {
       "lowerBound": "treeline"
      }
     },
     {
-     "mainValue": "low",
+     "mainValue": "considerable",
      "elevation": {
       "upperBound": "treeline"
      }
@@ -76,36 +76,45 @@
       "W",
       "NW"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
      "avalancheSize": 2,
-     "comment": "Be on the lookout for new storm slabs forming due to snowfall. As the snowfall intensifies, the size of these slabs will increase.",
      "customData": {
       "JAN": {
        "name": "Storm slab",
        "likelihood": "possible",
        "size": [
         1.0,
-        2.0
+        2.5
        ],
        "sectors": {
         "alpine": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b"
-        },
-        "treeline": {
-         "N": "b",
-         "NE": "b",
-         "E": "b",
-         "SE": "b",
-         "S": "b",
-         "SW": "b",
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
          "W": "b",
          "NW": "b"
+        },
+        "treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "b",
+         "NW": "b"
+        },
+        "below_treeline": {
+         "N": "a",
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a",
+         "SW": "a",
+         "W": "a",
+         "NW": "a"
         }
        }
       }
@@ -116,31 +125,37 @@
      "aspects": [
       "NE",
       "E",
-      "SE"
+      "SE",
+      "S"
      ],
-     "elevation": {
-      "lowerBound": "treeline"
-     },
-     "avalancheSize": 1,
-     "comment": "Please be aware that snowfall is intensifying, accompanied by strong winds. Depending on how the weather develops, the risk may increase.",
+     "avalancheSize": 2,
+     "comment": "You need to be careful not only directly downwind but also in the surrounding area.",
      "customData": {
       "JAN": {
        "name": "Wind slab",
-       "likelihood": "possible",
+       "likelihood": "likely",
        "size": [
         1.0,
-        1.5
+        2.5
        ],
        "sectors": {
         "alpine": {
-         "NE": "b",
-         "E": "b",
-         "SE": "b"
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
         },
         "treeline": {
+         "NE": "a",
+         "E": "a",
+         "SE": "a",
+         "S": "a"
+        },
+        "below_treeline": {
          "NE": "b",
          "E": "b",
-         "SE": "b"
+         "SE": "b",
+         "S": "b"
         }
        }
       }
@@ -148,33 +163,30 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "No new avalanches were observed yesterday (the 31st)."
+    "comment": "Yesterday (the 1st), visibility was poor and there were few people in the mountains, so no new avalanches were observed."
    },
    "snowpackStructure": {
-    "comment": "The snowfall resulting from a series of severe weather events that persisted from the 25th to the 30th has reached approximately 100 cm below treeline; it is settling steadily and becoming more compact. Several weak spots have been observed within this snowpack. Beneath this layer lies a Melt-Freeze layer, and layers weakened by faceting have also been observed; therefore, continued caution is necessary.\nIn areas with high elevation, the next snowfall has already begun, and new snow is accumulating on top of the old snow mentioned above. During the night, approximately 10 cm of snow fell below treeline."
+    "comment": "Snowfall from the storm that began yesterday morning has accumulated on top of old snow that has been settling gradually. When the precipitation first began, it was rain below 1,100 meters, but as time passed, it turned to snow across all elevation zones. Heavy snowfall continued until late last night, resulting in approximately 70–90 cm of snow accumulation below treeline. Although snowfall is continuing—albeit at a reduced intensity—the rate of snow settling is currently outpacing the intensity of the snowfall. Above the treeline, fierce westerly winds are blowing, and it is presumed that snow redistribution is active."
    },
    "travelAdvisory": {
-    "comment": "Today is a day when the avalanche danger level will rise as wind and snow intensify.\n\nThe existing snowpack is generally stable, but avalanches can easily occur if a large amount of snow accumulates in a short period of time. JAN’s avalanche bulletin is a current report, not a forecast. Please pay close attention to future snowfall and increasing wind speeds. The Japan Meteorological Agency issued a “Nagano Prefecture Weather Analysis Report (Heavy Snow)” at 4:28 p.m. on December 31, forecasting 50 cm of snowfall over the next 24 hours. We recommend that groups with little experience remain within the ski resort. Even experienced groups should exercise caution and allow for a safety margin.\nIn the gully bottoms at lower elevations, there are numerous openings in the snowpack with water flowing beneath them. These constitute extremely dangerous “terrain traps,” so please proceed with caution."
+    "comment": "Conditions are extremely dangerous.\n\nEven if you are in the woods, if there is a large start zone above you, that location may not be safe. Today is a day when you need the experience and skills to plan your route with extreme caution when traveling in the mountains.\n\nWe recommend staying within the ski resort. When skiing within the resort, please be sure to stay within the designated skiing areas. This is for your own safety and is also crucial for the safety of other visitors. Nearly all avalanche accidents at ski resorts over the past 35 years have occurred in closed areas. When skiing on ungroomed slopes, make it a habit to ski in groups and check on each other’s safety. If you see someone who has fallen along the way, show a spirit of camaraderie and help one another."
    },
    "weatherForecast": {
-    "comment": "The Japan Meteorological Agency forecasts that northern Nagano Prefecture will experience a strong winter-type pressure pattern, with the area expected to be affected by a trough of low pressure and cold air. Snow is expected in some areas, accompanied by thunderstorms starting before noon. Winds will shift from southerly to northerly, with a high of 5°C (at an elevation of 418 m).\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was 0.3°C (as of 5:00 a.m.), and snowfall over the past 12 hours was 0 cm."
+    "comment": "The Japan Meteorological Agency forecasts that a strong winter-type pressure pattern will continue over northern Nagano Prefecture, with snow and occasional thunderstorms in some areas, southerly winds, and a high of 2°C (at an elevation of 418 m).\nThe Nagano Regional Meteorological Observatory issued the 5th Nagano Prefecture Weather Advisory (Heavy Snow) at 4:07 p.m. on the 1st, forecasting 50 cm of snowfall along the mountainous areas of the Daikita region over the 24-hour period ending at 6:00 p.m. on the 2nd.\nAt the AMeDAS Hakuba station (elevation 703 m), the temperature was -5.9°C (as of 5:00 a.m.), and the snowfall over the past 12 hours was 0 cm."
    },
    "customData": {
     "JAN": {
      "bands": {
-      "alpine": "moderate",
-      "treeline": "moderate",
-      "below_treeline": "low"
+      "alpine": "high",
+      "treeline": "high",
+      "below_treeline": "considerable"
      },
      "confidence": {
-      "alpine": "Low",
+      "alpine": "Fair",
       "treeline": "Fair",
       "below_treeline": "Fair"
      },
-     "notes": {
-      "alpine": "Information on new snowfall is limited."
-     },
-     "url": "https://data.nadare.jp/avalanche_informations/11894?locale=en"
+     "url": "https://data.nadare.jp/avalanche_informations/11926?locale=en"
     },
     "RIKI": {
      "sourceID": "jp-jan"
@@ -182,7 +194,7 @@
     "ALBINA": {
      "bulletinPhotos": [
       {
-       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3MjYsInB1ciI6ImJsb2JfaWQifX0=--7dfffc621a8b34af6ecf338e1128eb1a3fbf4f80/11894.png",
+       "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzM3OTEsInB1ciI6ImJsb2JfaWQifX0=--9e2bc8d024fc21b80b6aac948a83979bda54d827/11926.png",
        "copyright": "Japan Avalanche Network",
        "locationName": "Hakuba",
        "microRegionId": "JP-JAN-HAKUBA"
@@ -194,7 +206,7 @@
    "source": {
     "provider": {
      "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
-     "website": "https://data.nadare.jp/avalanche_informations/11894?locale=en"
+     "website": "https://data.nadare.jp/avalanche_informations/11926?locale=en"
     }
    }
   }

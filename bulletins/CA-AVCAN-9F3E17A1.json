@@ -1,7 +1,7 @@
 {
  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
  "version": 1,
- "generatedAt": "2027-01-01T19:48:03Z",
+ "generatedAt": "2027-01-02T01:12:34Z",
  "region": "CA-AVCAN-9F3E17A1",
  "languages": [
   "en",
@@ -45,14 +45,14 @@
  ],
  "bulletins": [
   {
-   "bulletinID": "avcan-d2a5d09b-5fd7-4379-91f4-29196d087a7c-6fac60cd",
-   "publicationTime": "2026-12-31T23:00:00Z",
+   "bulletinID": "avcan-0b5d5dac-dd3a-4dfc-999b-7c96a0942da2-6fac60cd",
+   "publicationTime": "2027-01-01T23:00:00Z",
    "validTime": {
-    "startTime": "2026-12-31T23:00:00Z",
-    "endTime": "2027-01-01T23:00:00Z"
+    "startTime": "2027-01-01T23:00:00Z",
+    "endTime": "2027-01-02T23:00:00Z"
    },
    "unscheduled": false,
-   "highlights": "Avoid steep, shallow, rocky areas, and resist venturing into complex alpine terrain.\nDeep instabilities remain, alongside fresh wind slabs on lee slopes.",
+   "highlights": "Fresh wind slabs and a weak base remain the main concerns. Steer clear of cornices, thin spots, and wind-loaded slopes.",
    "regions": [
     {
      "regionID": "CA-AVCAN-0C78233A",
@@ -65,7 +65,7 @@
    ],
    "dangerRatings": [
     {
-     "mainValue": "considerable",
+     "mainValue": "moderate",
      "elevation": {
       "lowerBound": "treeline"
      }
@@ -94,11 +94,11 @@
       "lowerBound": "treeline"
      },
      "avalancheSize": 3,
-     "comment": "The snowpack base is very weak, with large, unconsolidated facets and a crust. While this layer is mainly a concern above 1600 m, recent large avalanches have run from the alpine into below treeline terrain. Avoid overhead hazard.",
+     "comment": "The snowpack base is weak, with large, unconsolidated facets over a crust. While this layer is mainly a concern above 1,600 m, previous large avalanches have run from the alpine well into below treeline terrain. Avoid overhead hazard.",
      "customData": {
       "AVCAN": {
        "name": "Deep Persistent Slab",
-       "likelihood": "possible",
+       "likelihood": "possible_unlikely",
        "size": {
         "min": "2.0",
         "max": "3.5"
@@ -118,17 +118,19 @@
       "E",
       "SE",
       "S",
+      "SW",
+      "W",
       "NW"
      ],
      "elevation": {
       "lowerBound": "treeline"
      },
      "avalancheSize": 2,
-     "comment": "Fresh wind slabs have formed on leeward features at treeline and above. These wind slabs may be more reactive where they overlie a thin layer of surface hoar.",
+     "comment": "Recent wind has varied in direction, so watch for wind slabs on all aspects at upper elevations. These wind slabs may be more reactive where they overlie a thin layer of surface hoar.",
      "customData": {
       "AVCAN": {
        "name": "Wind Slab",
-       "likelihood": "likely",
+       "likelihood": "likely_possible",
        "size": {
         "min": "1.0",
         "max": "2.0"
@@ -142,32 +144,31 @@
     }
    ],
    "avalancheActivity": {
-    "comment": "Recent storm snow and wind loading have produced numerous size 1–2 slabs, natural, explosive, and skier-triggered.\nDeep persistent slab activity has increased over the past week, highlighted by two large slabs triggered on Tuesday (see photos). On Saturday near Fernie, explosives stepped down to basal weak layers, triggering very large avalanches up to size 3.5 off steep, shallow rock faces."
+    "comment": "On Thursday, numerous size 1–2 slabs were reported, including natural, explosive, and skier-triggered avalanches.\nDeep persistent slab activity was highlighted by two large slabs triggered by cornice falls on Tuesday (see photos). Last Saturday near Fernie, explosive control stepped down to the basal weak layer, triggering very large avalanches up to size 3.5 off steep, shallow rock faces."
    },
    "snowpackStructure": {
-    "comment": "Moderate westerly winds have redistributed 10 to 15 cm of new snow at upper elevations. This has built up cornices and potentially reactive wind slabs in lee terrain features. Soft, non-wind-affected snow can still be found in sheltered treeline terrain and below. A layer of small surface hoar has been reported under the new snow in parts of the region.\nA deep persistent weak layer of facets, crust and/or depth hoar crystals exists near the base of the snowpack. This layer is most likely to be triggered in shallow, rocky snowpack areas, or with heavy loads like a falling cornice.\nTreeline snowpack depths average 100 to 160 cm."
+    "comment": "Shifting, moderate winds have redistributed 10 to 15 cm of new snow at upper elevations. This has built up cornices and wind slabs in lee features. Around 5 cm of new snow is in the forecast for Saturday. A layer of small surface hoar has been reported under the new snow in isolated parts of the region.\nA deep, persistent weak layer of facets, crust and/or depth hoar crystals exists near the base of the snowpack. This layer is most likely to be triggered in shallow, rocky snowpack areas, or with heavy loads like a falling cornice.\nTreeline snowpack depths average 100 to 160 cm."
    },
    "travelAdvisory": {
-    "comment": "Watch for newly formed and reactive wind slabs as you transition into wind-affected terrain.\nChoose low-angled, sheltered terrain where new snow hasn't been wind-affected.\nIn areas where deep persistent slabs may exist, avoid shallow or variable depth snowpacks and slopes above cliffs.\nCornice failures could trigger large and destructive avalanches."
+    "comment": "Be especially cautious as you transition into wind-affected terrain.\nIn areas where deep persistent slabs may exist, avoid shallow or variable depth snowpacks and slopes above cliffs.\nCornice failures could trigger large and destructive avalanches."
    },
    "weatherForecast": {
-    "comment": "Thursday Night\nPartly cloudy with 0 to 2 cm of snow. 20 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nFriday\nPartly cloudy with 0 to 1 cm of snow. 30 km/h southwest ridgetop wind. Treeline temperature -6 °C.\nSaturday\nMostly cloudy with 1 to 5 cm of snow. 20 km/h east ridgetop wind. Treeline temperature -7 °C.\nSunday\nMostly cloudy with 0 to 1 cm of snow. 30 km/h west ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
+    "comment": "Friday Night\nPartly cloudy with 0 to 2 cm of snow. 20 km/h east ridgetop wind. Treeline temperature -7 °C.\nSaturday\nMostly cloudy with 0 to 5 cm of snow. 20 km/h east ridgetop wind. Treeline temperature -7 °C.\nSunday\nMostly cloudy. 30 km/h southwest ridgetop wind. Treeline temperature -8 °C.\nMonday\nMostly cloudy with 2 to 5 cm of snow. 30 km/h west ridgetop wind. Treeline temperature -9 °C.\nMore details can be found in the Mountain Weather Forecast."
    },
    "customData": {
     "AVCAN": {
      "bands": {
-      "alpine": "considerable",
+      "alpine": "moderate",
       "treeline": "moderate",
       "below_treeline": "low"
      },
      "confidence": "moderate",
      "confidenceStatements": [
-      "We are uncertain about how quickly deep persistent slabs are gaining strength.",
-      "We are confident due to a stable weather pattern."
+      "We are uncertain about how quickly deep persistent slabs are gaining strength."
      ],
      "owner": "avalanche-canada",
      "title": "Flathead-Lizard",
-     "forecast": "https://avalanche.ca/forecasts/d2a5d09b-5fd7-4379-91f4-29196d087a7c_6fac60cd5ac4a045fcd025cf062ad403b7be1a1c55e440417fd47428f2d046d4"
+     "forecast": "https://avalanche.ca/forecasts/0b5d5dac-dd3a-4dfc-999b-7c96a0942da2_6fac60cd5ac4a045fcd025cf062ad403b7be1a1c55e440417fd47428f2d046d4"
     },
     "RIKI": {
      "sourceID": "ca-avalanche-canada"
@@ -182,18 +183,18 @@
    },
    "translations": {
     "fr": {
-     "highlights": "Évitez les zones escarpées, peu profondes et rocheuses, et évitez de vous aventurer sur des terrains alpins complexes.\nDes instabilités profondes persistent, ainsi que des plaques de neige fraîche soufflée sur les versants sous le vent.",
+     "highlights": "Les plaques de neige fraîche formées par le vent et une base fragile restent les principales sources de préoccupation. Évitez les corniches, les zones de faible épaisseur et les pentes chargées par le vent.",
      "avalancheActivity": {
-      "comment": "Les récentes chutes de neige dues à la tempête et la charge due au vent ont donné lieu à de nombreuses avalanches de type « plaque » de taille 1 à 2, qu’elles soient naturelles, explosives ou déclenchées par des skieurs.\nL'activité des plaques profondes et persistantes s'est intensifiée au cours de la semaine dernière, comme en témoignent notamment deux importantes plaques déclenchées mardi (voir photos). Samedi, près de Fernie, des explosions ont atteint les couches fragiles de base, provoquant de très grandes avalanches pouvant atteindre la taille 3,5 au pied de parois rocheuses raides et peu profondes."
+      "comment": "Jeudi, de nombreuses avalanches de type « slab » de niveau 1 à 2 ont été signalées, notamment des avalanches naturelles, explosives et déclenchées par des skieurs.\nL'activité persistante des avalanches de plaque profonde a été mise en évidence par deux importantes avalanches de plaque déclenchées mardi par des chutes de corniches (voir photos). Samedi dernier, près de Fernie, des opérations de contrôle explosif ont atteint la couche fragile basale, déclenchant de très grandes avalanches d'une ampleur allant jusqu'à 3,5 sur des parois rocheuses raides et peu profondes."
      },
      "snowpackStructure": {
-      "comment": "Des vents modérés d'ouest ont redistribué 10 à 15 cm de neige fraîche en haute altitude. Cela a entraîné la formation de corniches et de plaques de neige soufflée potentiellement instables dans les zones sous le vent. On trouve encore de la neige molle, non affectée par le vent, dans les zones abritées à la limite forestière et en dessous. Une couche de petit givre de surface a été signalée sous la neige fraîche dans certaines parties de la région.\nUne couche faible, profonde et persistante, composée de facettes, d’une croûte et/ou de cristaux de givre de profondeur, est présente près de la base du manteau neigeux. Cette couche est susceptible de se décrocher dans les zones où le manteau neigeux est peu épais et rocheux, ou sous l’effet de charges importantes, comme la chute d’une corniche.\nL'épaisseur moyenne du manteau neigeux à la limite forestière est comprise entre 100 et 160 cm."
+      "comment": "Des vents modérés et changeants ont redistribué 10 à 15 cm de neige fraîche en haute altitude. Cela a entraîné la formation de corniches et de plaques de vent dans les zones sous le vent. Environ 5 cm de neige fraîche sont prévus pour samedi. Une couche de petit givre de surface a été signalée sous la neige fraîche dans certaines zones isolées de la région.\nUne couche fragile, profonde et persistante, composée de facettes, d’une croûte et/ou de cristaux de givre de profondeur, est présente près de la base du manteau neigeux. Cette couche est susceptible de se décrocher dans les zones où le manteau neigeux est peu épais et rocheux, ou sous l’effet de charges importantes, comme la chute d’une corniche.\nL'épaisseur moyenne du manteau neigeux à la limite forestière est comprise entre 100 et 160 cm."
      },
      "travelAdvisory": {
-      "comment": "Méfiez-vous des nouvelles plaques à vent réactives lorsque vous vous engager en terrain affecté par le vent.\nOptez pour du terrain peu incliné, abrité du vent où la neige fraîche n'a pas été affectée par le vent.\nDans les zones où les plaques profondes persistantes existent, évitez les endroits où le manteau neigeux est mince ou variable et les pentes au -essus des parois rocheuses.\nLes chutes de corniches peuvent déclencher des avalanches de grande taille et destructrices."
+      "comment": "Soyez particulièrement prudent lorsque vous vous engagez en terrain affecté par le vent.\nDans les zones où les plaques profondes persistantes existent, évitez les endroits où le manteau neigeux est mince ou variable et les pentes au -essus des parois rocheuses.\nLes chutes de corniches peuvent déclencher des avalanches de grande taille et destructrices."
      },
      "weatherForecast": {
-      "comment": "Jeudi soir\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent de sud-ouest de 20 km/h au sommet de la crête. Température à la limite forestière : -6 °C.\nVendredi\nCiel partiellement nuageux avec 0 à 1 cm de neige. Vent de sud-ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -6 °C.\nSamedi\nCiel principalement nuageux avec 1 à 5 cm de neige. Vent de 20 km/h soufflant de l'est au sommet des crêtes. Température à la limite forestière : -7 °C.\nDimanche\nCiel principalement couvert avec 0 à 1 cm de neige. Vent de 30 km/h soufflant de l'ouest au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
+      "comment": "Vendredi soir\nCiel partiellement nuageux avec 0 à 2 cm de neige. Vent d'est de 20 km/h au sommet de la crête. Température à la limite forestière : -7 °C.\nSamedi\nCiel principalement nuageux avec 0 à 5 cm de neige. Vent d'est de 20 km/h au sommet des crêtes. Température à la limite forestière : -7 °C.\nDimanche\nCiel principalement nuageux. Vent de sud-ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -8 °C.\nLundi\nCiel principalement nuageux avec 2 à 5 cm de neige. Vent d'ouest de 30 km/h au sommet des crêtes. Température à la limite forestière : -9 °C.\nVous trouverez plus de détails dans les prévisions météorologiques de montagne."
      },
      "regions": {
       "CA-AVCAN-9F3E17A1": "Flathead",
@@ -201,10 +202,10 @@
      },
      "avalancheProblems": [
       {
-       "comment": "La base du manteau neigeux est très fragile, avec de grandes facettes non consolidées et une croûte. Bien que cette couche soit surtout préoccupante au-dessus de 1 600 m, de grandes avalanches se sont récemment déclenchées depuis la zone alpine jusqu'en dessous de la limite forestière. Évitez les risques de chute de neige au-dessus de votre tête."
+       "comment": "La base du manteau neigeux est fragile, avec de grandes facettes non consolidées reposant sur une croûte. Bien que cette couche soit principalement préoccupante au-dessus de 1 600 m, d'importantes avalanches se sont déjà déclenchées depuis la zone alpine jusqu'à bien en deçà de la limite forestière. Évitez les risques liés aux chutes de neige au-dessus de votre tête."
       },
       {
-       "comment": "Des plaques de neige soufflée se sont formées sur les reliefs sous le vent, à la limite forestière et au-dessus. Ces plaques de neige soufflée peuvent être plus instables lorsqu'elles recouvrent une fine couche de givre de surface."
+       "comment": "Les vents récents ont changé de direction ; il convient donc de faire attention aux plaques de vent sur toutes les expositions en haute altitude. Ces plaques de vent peuvent être plus instables lorsqu’elles recouvrent une fine couche de givre de surface."
       }
      ]
     }
