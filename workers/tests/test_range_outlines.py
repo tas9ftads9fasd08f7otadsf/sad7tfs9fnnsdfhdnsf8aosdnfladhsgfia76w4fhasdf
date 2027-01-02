@@ -76,10 +76,10 @@ class CatalogOutlines(unittest.TestCase):
         self.assertEqual(got["vysoke_tatry_zapad"], got["vysoke-tatry-zapad"])
         self.assertEqual(len(got["vysoke-tatry-zapad"]["outline"]), 1)
 
-    # 811
+    # 811 850
     def test_a_box_and_a_quick_test_have_none(self):
-        got = self.named(slovensky__raj={"outline": [[[]]]}, pieniny__test4km2={"outline": [[[]]]})
-        self.assertEqual(got, {"slovensky-raj": {}, "pieniny-test4km2": {}})
+        got = self.named(lomnicky__stit__demo={"outline": [[[]]]}, pieniny__test4km2={"outline": [[[]]]})
+        self.assertEqual(got, {"lomnicky-stit-demo": {}, "pieniny-test4km2": {}})
 
     # 811
     def test_a_catalog_without_ranges_is_left_alone(self):

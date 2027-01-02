@@ -230,9 +230,9 @@ class Plan(unittest.TestCase):
 
     def test_every_range_has_an_outline(self):
         # 665 every micro-region's range has an edge, not its box
-        # 679 slovenský raj lies wholly in the model's coverage, so it keeps its box
+        # 850 slovenský raj and pieniny are cut to their osm mountain range
         for key, entry in registry("mountains").items():
-            if key in ("slovensky-raj", "lomnicky-stit-demo"):  # 800 the demo is a bare square
+            if key == "lomnicky-stit-demo":  # 800 the demo is a bare square
                 self.assertIsNone(plan.outline_file(key), key)
             else:
                 self.assertIsNotNone(plan.outline_file(key), key)
@@ -360,15 +360,16 @@ class Manifest(unittest.TestCase):
         self.assertEqual(catalog.tiles_paths(got, reg)["boundaries"], "tiles/vysoke_tatry-range-boundaries.pmtiles")
 
     def test_the_app_gets_the_outline(self):
-        site = self.site("terrain", keys=("vysoke-tatry-zapad", "slovensky-raj"))
+        site = self.site("terrain", keys=("vysoke-tatry-zapad", "lomnicky-stit-demo"))
         # 665 a micro-region's range; a key without an outline file keeps its box
         # 679 under its dashed key
         with env(REGION_KEY="vysoke-tatry-zapad", AREA_BBOX="19.95,49.12,20.18,49.23"):
             reg = manifest.manifest(site)["regions"]["vysoke-tatry-zapad"]
         self.assertEqual(len(reg["outline"]), 1, "one polygon")
         self.assertGreater(len(reg["outline"][0][0]), 100)
-        with env(REGION_KEY="slovensky-raj", AREA_BBOX="20.2,48.85,20.55,49.0"):
-            self.assertNotIn("outline", manifest.manifest(site)["regions"]["slovensky-raj"])
+        # 850 the demo is the one range left without an outline file
+        with env(REGION_KEY="lomnicky-stit-demo", AREA_BBOX="20.2061,49.1908,20.2201,49.1998"):
+            self.assertNotIn("outline", manifest.manifest(site)["regions"]["lomnicky-stit-demo"])
 
     def test_roads_paths_and_photos(self):
         site = self.site("transport", "paths")

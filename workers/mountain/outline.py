@@ -4,6 +4,7 @@
     python3 workers/mountain/outline.py --mountain=vysoke-tatry-zapad
     python3 workers/mountain/outline.py --all
 
+An OSM area gives up what lies in another range's micro-region.
 A range wholly inside its model and naming no areas keeps its box: no file is written.
 """
 
@@ -103,10 +104,11 @@ def pieces(geom):
     return [p for p in getattr(geom, "geoms", [geom]) if p.geom_type == "Polygon"]
 
 
-def outline(areas, bbox, relations, coverage=None, model=MODEL, eaws=""):
+def outline(areas, bbox, relations, coverage=None, model=MODEL, eaws="", taken=()):
     """The areas' union (or the box) in `bbox` and `coverage`; None when that is the box.
 
-    `relations` or `eaws` (a micro-region id) name where the areas came from.
+    `relations` or `eaws` (a micro-region id) name where the areas came from;
+    `taken` are other ranges' micro-regions.
     """
     from shapely.geometry import box, mapping, shape  # noqa: PLC0415
     from shapely.ops import unary_union  # noqa: PLC0415
@@ -115,6 +117,9 @@ def outline(areas, bbox, relations, coverage=None, model=MODEL, eaws=""):
     cut = unary_union([shape(a) for a in areas]).intersection(frame) if areas else frame
     if coverage is not None:
         cut = cut.intersection(shape(coverage))
+    if taken:
+        # simplified first, so the shared border stays the micro-region's own
+        cut = cut.simplify(TOLERANCE, preserve_topology=True).difference(unary_union([shape(t) for t in taken]))
     parts = [p for p in pieces(cut) if km2(p) >= MIN_KM2]
     if not parts:
         raise SystemExit(f"::error::Nothing of {eaws or relations or 'the box'} {bbox} lies inside {model}'s coverage.")
@@ -122,7 +127,7 @@ def outline(areas, bbox, relations, coverage=None, model=MODEL, eaws=""):
     if not areas and whole.area >= WHOLE * frame.area:
         return None
     # neighbouring micro-regions share their border only while neither is simplified
-    shaped = whole if eaws else whole.simplify(TOLERANCE, preserve_topology=True)
+    shaped = whole if eaws or taken else whole.simplify(TOLERANCE, preserve_topology=True)
     geom = json.loads(json.dumps(mapping(shaped)), parse_float=lambda v: round(float(v), 6))
     return {
         "type": "FeatureCollection",
@@ -208,7 +213,9 @@ def shaped(key, mountains, areas, coverage, model=MODEL):
             print(f"::warning::{key}: micro-region {i} reaches past its box {bbox}; the box cuts it.")
     else:
         found = [fetch(r) for r in relations]
-    return outline(found, bbox, relations, coverage, model, eaws=eaws)
+    others = sorted({m["eaws"] for k, m in mountains.items() if k != key and m.get("eaws")})
+    taken = microregions(others) if relations and not eaws else []
+    return outline(found, bbox, relations, coverage, model, eaws=eaws, taken=taken)
 
 
 if __name__ == "__main__":

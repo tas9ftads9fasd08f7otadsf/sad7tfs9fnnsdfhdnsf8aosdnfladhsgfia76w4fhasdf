@@ -1188,8 +1188,8 @@ EAWS id (`eaws`) je údaj vedľa kľúča, nikdy kľúč; pohorie, ktoré EAWS n
 | `lucanska-mala-fatra` | SK-08 Lúčanská Malá Fatra |
 | `kandersteg` | CH-1231 Kandersteg (Švajčiarsko) |
 | `grodner-dolomiten` | IT-32-BZ-18-02 Grödner Dolomiten, aj Alta Badia (Taliansko) |
-| `slovensky-raj` | – (okraj je bbox v pokrytí modelu) |
-| `pieniny` | – (okraj je bbox v pokrytí modelu) |
+| `slovensky-raj` | – (okraj je pohorie Slovenský raj z OSM) |
+| `pieniny` | – (okraj je pohorie Pieniny z OSM, v pokrytí modelu) |
 | `lomnicky-stit-demo` | – (ukážka: 1 km² okolo Lomnického štítu) |
 
 Kľúč s koncovkou `-demo` je malá ukážka: appka ju ponúka len v režime ladenia a sama ju
@@ -1227,8 +1227,9 @@ publikuje regions.avalanches.org, názvy `sk-names.json`, odkiaľ a z ktorého d
 ho aj tak uvádza. Nový stav sa vezme z regions.avalanches.org a zapíše do `source.json`.
 Tvary sa nezjednodušujú – susedné mikroregióny tak
 zdieľajú hranicu bod po bode a neprekryjú sa (zjednodušené každý zvlášť sa prekrývali
-o 1 700 m²). Pohorie bez `eaws` môže mať `outline`, hranicu územia z OSM, a bez
-oboch je bbox. Výrez (`area`) má každé pohorie vlastný, na mieru mikroregiónu; keby
+o 1 700 m²). Pohorie bez `eaws` má `outline`, územie z OSM (pohorie
+`natural=mountain_range`) bez mikroregiónov iných pohorí, a bez oboch je bbox – to
+zostalo len ukážke. Výrez (`area`) má každé pohorie vlastný, na mieru mikroregiónu; keby
 ho mikroregión presahoval, výrez ho oreže a `outline.py` varuje.
 `workers/mountain/outline.py --all` urobí okraj každého pohoria: mikroregión, územia
 z OSM alebo bbox, v bboxe a v pokrytí modelu (relácia Slovenska z Nominatimu),
